@@ -162,6 +162,9 @@ function main() {
     for (const rid of lesson.relatedLessonIds) {
       if (!lessonIds.has(rid)) errors.push(`[lesson:${lesson.id}] Unknown relatedLessonId ${rid}`);
     }
+    if (['dom-06', 'dom-07', 'dom-08', 'dom-17'].includes(lesson.domainId) && !lesson.cautionNotice) {
+      errors.push(`[lesson:${lesson.id}] Sensitive domain ${lesson.domainId} requires an explicit cautionNotice`);
+    }
   }
 
   for (const pathItem of corpus.paths) {

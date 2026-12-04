@@ -38,6 +38,7 @@ export interface DomainShard {
   domain: Domain;
   lessons: Lesson[];
   quizzes: QuizQuestion[];
+  claims?: ClaimRecord[];
 }
 
 const cache = new Map<string, Promise<unknown>>();
@@ -69,7 +70,7 @@ export const contentClient = {
   getGeoJson: (file: string) => fetchJsonCached<unknown>(`/content/geo/${file}`),
   getSearchDocs: () => fetchJsonCached<SearchDocument[]>('/content/search-index.json'),
 
-  async getLessonById(lessonId: string): Promise<{ lesson: Lesson; quizzes: QuizQuestion[] } | null> {
+  async getLessonById(lessonId: string): Promise<{ lesson: Lesson; quizzes: QuizQuestion[]; claims: ClaimRecord[] } | null> {
     const idx = await this.getLessonIndex();
     const summary = idx.find((l) => l.id === lessonId);
     if (!summary) return null;
@@ -77,6 +78,7 @@ export const contentClient = {
     const lesson = shard.lessons.find((l) => l.id === lessonId);
     if (!lesson) return null;
     const quizzes = shard.quizzes.filter((q) => q.lessonId === lessonId);
-    return { lesson, quizzes };
+    const claims = (shard.claims ?? []).filter((c) => c.lessonId === lessonId);
+    return { lesson, quizzes, claims };
   },
 };

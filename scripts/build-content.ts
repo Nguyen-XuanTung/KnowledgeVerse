@@ -48,7 +48,7 @@ function main() {
 
   writeJson(path.join(outDir, 'registries.json'), {
     sources: corpus.sources,
-    claims: corpus.claims.filter((c) => publishedLessonIds.has(c.lessonId)),
+    claims: [],
     licenses: corpus.licenses,
     assets: publishedAssets,
     videos: publishedVideos,
@@ -77,11 +77,14 @@ function main() {
 
   for (const domain of corpus.domains) {
     const domLessons = publishedLessons.filter((l) => l.domainId === domain.id);
+    const domLessonIds = new Set(domLessons.map((l) => l.id));
     const domQuizzes = corpus.quizzes.filter((q) => q.domainId === domain.id && publishedLessonIds.has(q.lessonId));
+    const domClaims = corpus.claims.filter((c) => domLessonIds.has(c.lessonId));
     writeJson(path.join(outDir, 'domains', `${domain.id}.json`), {
       domain,
       lessons: domLessons,
       quizzes: domQuizzes,
+      claims: domClaims,
     });
 
     for (const l of domLessons) {

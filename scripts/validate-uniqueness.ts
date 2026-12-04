@@ -29,8 +29,10 @@ function jaccard(a: Set<string>, b: Set<string>): number {
 
 function main() {
   const corpus = loadCorpus();
-  const threshold = 0.35;
+  const threshold = 0.32;
+  const layerDupThreshold = 0.45;
   const duplicates: Array<{ a: string; b: string; score: number }> = [];
+  const layerDuplicates: Array<{ lessonId: string; pair: string; score: number }> = [];
 
   const lessonShingles = corpus.lessons.map((lesson) => ({
     id: lesson.id,
@@ -44,6 +46,20 @@ function main() {
       ].join(' '),
     ),
   }));
+
+  for (const lesson of corpus.lessons) {
+    const qS = buildShingles(lesson.quickSummary);
+    const eS = buildShingles(lesson.exploreSections.explanation);
+    const dS = buildShingles(lesson.deepLayer.detailedMechanism);
+    const qe = jaccard(qS, eS);
+    const ed = jaccard(eS, dS);
+    if (qe >= layerDupThreshold) {
+      layerDuplicates.push({ lessonId: lesson.id, pair: 'quickSummary <-> explanation', score: Number(qe.toFixed(3)) });
+    }
+    if (ed >= layerDupThreshold) {
+      layerDuplicates.push({ lessonId: lesson.id, pair: 'explanation <-> detailedMechanism', score: Number(ed.toFixed(3)) });
+    }
+  }
 
   for (let i = 0; i < lessonShingles.length; i++) {
     for (let j = i + 1; j < lessonShingles.length; j++) {
@@ -69,10 +85,15 @@ function main() {
     }
   }
 
-  if (duplicates.length > 0 || duplicateAssets.length > 0) {
-    console.error(`Uniqueness validation failed: ${duplicates.length} lesson pairs, ${duplicateAssets.length} asset collisions`);
+  if (duplicates.length > 0 || layerDuplicates.length > 0 || duplicateAssets.length > 0) {
+    console.error(
+      `Uniqueness validation failed: ${duplicates.length} cross-lesson pairs, ${layerDuplicates.length} within-lesson layer overlaps, ${duplicateAssets.length} asset collisions`,
+    );
     for (const d of duplicates.slice(0, 30)) {
       console.error(`  - Lessons ${d.a} <-> ${d.b} similarity=${d.score}`);
+    }
+    for (const ld of layerDuplicates.slice(0, 20)) {
+      console.error(`  - Within ${ld.lessonId} (${ld.pair}) similarity=${ld.score}`);
     }
     for (const a of duplicateAssets.slice(0, 20)) {
       console.error(`  - Asset collision: ${a}`);

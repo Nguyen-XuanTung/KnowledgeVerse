@@ -42,6 +42,21 @@ type DeepenKey =
   | 'evidence'
   | 'further';
 
+function renderParagraphs(text: string) {
+  const parts = text
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (parts.length <= 1) return <p>{text}</p>;
+  return (
+    <>
+      {parts.map((para, idx) => (
+        <p key={idx}>{para}</p>
+      ))}
+    </>
+  );
+}
+
 export function LessonReaderPage() {
   const { lessonId = '' } = useParams();
   const [lesson, setLesson] = useState<Lesson | null>(null);
@@ -92,7 +107,7 @@ export function LessonReaderPage() {
         setAssets(reg.assets);
         setVideos(reg.videos);
         setSources(reg.sources);
-        setClaims(reg.claims.filter((c) => c.lessonId === res.lesson.id));
+        setClaims(res.claims.length > 0 ? res.claims : reg.claims.filter((c) => c.lessonId === res.lesson.id));
         setRelatedSummaries(
           idx.filter(
             (item) =>
@@ -328,16 +343,17 @@ export function LessonReaderPage() {
         {(mode === 'explore' || mode === 'deep') && (
           <>
             <h2>Bối cảnh và hiện tượng</h2>
-            <p>{lesson.exploreSections.context}</p>
-            <p>{lesson.exploreSections.explanation}</p>
+            {renderParagraphs(lesson.exploreSections.context)}
+            {renderParagraphs(lesson.exploreSections.explanation)}
+            {lessonAssets[1] && <FigureLightbox asset={lessonAssets[1]} />}
 
             <h2>Ví dụ đời thường</h2>
-            <p>{lesson.exploreSections.everydayExample}</p>
+            {renderParagraphs(lesson.exploreSections.everydayExample)}
 
             <h2>Cơ chế vận hành</h2>
-            <p>{lesson.exploreSections.mechanism}</p>
+            {renderParagraphs(lesson.exploreSections.mechanism)}
 
-            {lessonAssets.slice(1).map((asset) => (
+            {lessonAssets.slice(2).map((asset) => (
               <FigureLightbox key={asset.assetId} asset={asset} />
             ))}
 
@@ -360,18 +376,18 @@ export function LessonReaderPage() {
         {mode === 'deep' && (
           <>
             <h2>Nền tảng lý thuyết</h2>
-            <p>{lesson.deepLayer.foundationalConcepts}</p>
+            {renderParagraphs(lesson.deepLayer.foundationalConcepts)}
 
             <h2>Phân tích cơ chế chuyên sâu</h2>
-            <p>{lesson.deepLayer.detailedMechanism}</p>
+            {renderParagraphs(lesson.deepLayer.detailedMechanism)}
 
             <h2>Dữ liệu và bằng chứng thực nghiệm</h2>
-            <p>{lesson.deepLayer.empiricalData}</p>
-            <p>{lesson.deepLayer.keyExperimentsOrMethods}</p>
+            {renderParagraphs(lesson.deepLayer.empiricalData)}
+            {renderParagraphs(lesson.deepLayer.keyExperimentsOrMethods)}
 
             <h2>Quan điểm học thuật và giới hạn kiến thức</h2>
-            <p>{lesson.deepLayer.scholarlyPerspectives}</p>
-            <p>{lesson.deepLayer.limitsAndOpenQuestions}</p>
+            {renderParagraphs(lesson.deepLayer.scholarlyPerspectives)}
+            {renderParagraphs(lesson.deepLayer.limitsAndOpenQuestions)}
           </>
         )}
       </div>
