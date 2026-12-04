@@ -1,0 +1,89 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { ensureDefaultLocalState, getUserPreferences, saveUserPreferences } from './infrastructure/db.ts';
+import { Layout } from './ui/components/Layout.tsx';
+
+const TodayPage = lazy(() => import('./ui/pages/TodayPage.tsx').then((m) => ({ default: m.TodayPage })));
+const ExplorePage = lazy(() => import('./ui/pages/ExplorePage.tsx').then((m) => ({ default: m.ExplorePage })));
+const DomainPage = lazy(() => import('./ui/pages/DomainPage.tsx').then((m) => ({ default: m.DomainPage })));
+const LessonReaderPage = lazy(() => import('./ui/pages/LessonReaderPage.tsx').then((m) => ({ default: m.LessonReaderPage })));
+const LabsPage = lazy(() => import('./ui/pages/LabsPage.tsx').then((m) => ({ default: m.LabsPage })));
+const LabDetailPage = lazy(() => import('./ui/pages/LabDetailPage.tsx').then((m) => ({ default: m.LabDetailPage })));
+const VideoExplorerPage = lazy(() => import('./ui/pages/VideoExplorerPage.tsx').then((m) => ({ default: m.VideoExplorerPage })));
+const GraphPage = lazy(() => import('./ui/pages/GraphPage.tsx').then((m) => ({ default: m.GraphPage })));
+const TimelinePage = lazy(() => import('./ui/pages/TimelinePage.tsx').then((m) => ({ default: m.TimelinePage })));
+const WorldExplorerPage = lazy(() => import('./ui/pages/WorldExplorerPage.tsx').then((m) => ({ default: m.WorldExplorerPage })));
+const MythsPage = lazy(() => import('./ui/pages/MythsPage.tsx').then((m) => ({ default: m.MythsPage })));
+const BigQuestionsPage = lazy(() => import('./ui/pages/BigQuestionsPage.tsx').then((m) => ({ default: m.BigQuestionsPage })));
+const PathsPage = lazy(() => import('./ui/pages/PathsPage.tsx').then((m) => ({ default: m.PathsPage })));
+const QuizReviewPage = lazy(() => import('./ui/pages/QuizReviewPage.tsx').then((m) => ({ default: m.QuizReviewPage })));
+const SearchPage = lazy(() => import('./ui/pages/SearchPage.tsx').then((m) => ({ default: m.SearchPage })));
+const LibraryPage = lazy(() => import('./ui/pages/LibraryPage.tsx').then((m) => ({ default: m.LibraryPage })));
+const SettingsPage = lazy(() => import('./ui/pages/SettingsPage.tsx').then((m) => ({ default: m.SettingsPage })));
+
+function resolveTheme(pref: 'system' | 'light' | 'dark'): 'light' | 'dark' {
+  if (pref === 'light' || pref === 'dark') return pref;
+  if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    return 'dark';
+  }
+  return 'light';
+}
+
+export function App() {
+  const [themePref, setThemePref] = useState<'system' | 'light' | 'dark'>('system');
+  const effectiveTheme = resolveTheme(themePref);
+
+  useEffect(() => {
+    void ensureDefaultLocalState().then(() =>
+      getUserPreferences().then((prefs) => {
+        setThemePref(prefs.theme);
+        document.documentElement.setAttribute('data-font-size', prefs.fontSize);
+      }),
+    );
+  }, []);
+
+  useEffect(() => {
+    const resolved = resolveTheme(themePref);
+    document.documentElement.setAttribute('data-theme', resolved);
+    if (themePref === 'light' || themePref === 'dark') {
+      localStorage.setItem('kv_theme', themePref);
+    } else {
+      localStorage.removeItem('kv_theme');
+    }
+  }, [themePref]);
+
+  const handleToggleTheme = async () => {
+    const next = effectiveTheme === 'dark' ? 'light' : 'dark';
+    setThemePref(next);
+    await saveUserPreferences({ theme: next });
+  };
+
+  return (
+    <BrowserRouter>
+      <Layout theme={effectiveTheme} onToggleTheme={() => void handleToggleTheme()}>
+        <Suspense fallback={<div className="surface-panel">Đang tải trang...</div>}>
+          <Routes>
+            <Route path="/" element={<TodayPage />} />
+            <Route path="/explore" element={<ExplorePage />} />
+            <Route path="/domain/:domainId" element={<DomainPage />} />
+            <Route path="/lesson/:lessonId" element={<LessonReaderPage />} />
+            <Route path="/labs" element={<LabsPage />} />
+            <Route path="/labs/:simId" element={<LabDetailPage />} />
+            <Route path="/videos" element={<VideoExplorerPage />} />
+            <Route path="/graph" element={<GraphPage />} />
+            <Route path="/timelines" element={<TimelinePage />} />
+            <Route path="/maps" element={<WorldExplorerPage />} />
+            <Route path="/myths" element={<MythsPage />} />
+            <Route path="/questions" element={<BigQuestionsPage />} />
+            <Route path="/paths" element={<PathsPage />} />
+            <Route path="/review" element={<QuizReviewPage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/library" element={<LibraryPage />} />
+            <Route path="/settings" element={<SettingsPage onThemePreferenceChange={setThemePref} />} />
+            <Route path="*" element={<TodayPage />} />
+          </Routes>
+        </Suspense>
+      </Layout>
+    </BrowserRouter>
+  );
+}

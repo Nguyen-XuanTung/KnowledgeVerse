@@ -1,0 +1,126 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import type { Branch, Domain, LearningPath, Lesson } from '../../domain/schemas/index.ts';
+import { contentClient } from '../../infrastructure/contentClient.ts';
+import { DIFFICULTY_VI, EPISTEMIC_LABELS_VI, labelVi } from '../utils/labelsVi.ts';
+
+export function DomainPage() {
+  const { domainId = 'dom-01' } = useParams();
+  const [domain, setDomain] = useState<Domain | null>(null);
+  const [branches, setBranches] = useState<Branch[]>([]);
+  const [paths, setPaths] = useState<LearningPath[]>([]);
+  const [lessons, setLessons] = useState<Lesson[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    Promise.all([contentClient.getTaxonomy(), contentClient.getDomainShard(domainId)])
+      .then(([tax, shard]) => {
+        if (!mounted) return;
+        setDomain(shard.domain);
+        setLessons(shard.lessons);
+        setBranches(tax.branches.filter((b) => b.domainId === domainId));
+        setPaths(tax.paths.filter((p) => p.domainId === domainId));
+        setLoading(false);
+      })
+      .catch(() => {
+        if (mounted) setLoading(false);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [domainId]);
+
+  if (loading) return <div className="surface-panel">Đang tải dữ liệu lĩnh vực...</div>;
+  if (!domain) return <div className="surface-panel">Không tìm thấy lĩnh vực này.</div>;
+
+  return (
+    <div style={{ display: 'grid', gap: '1.5rem' }}>
+      <div>
+        <Link to="/explore" className="btn btn-sm btn-ghost">
+          <ArrowLeft size={15} aria-hidden="true" />
+          <span>Quay lại 24 lĩnh vực</span>
+        </Link>
+      </div>
+
+      <header className="page-header" style={{ marginBottom: 0 }}>
+        <h1 className="page-title">{domain.title}</h1>
+        <p className="page-subtitle">{domain.summary}</p>
+        {domain.cautionNotice && (
+          <div className="notice-box notice-warning" style={{ marginTop: '0.85rem' }}>
+            {domain.cautionNotice}
+          </div>
+        )}
+      </header>
+
+      {paths.length > 0 && (
+        <section>
+          <h2 className="section-heading">Lộ trình học đề xuất</h2>
+          <div className="grid-3">
+            {paths.map((p) => (
+              <div key={p.id} className="surface-panel" style={{ display: 'grid', gap: '0.4rem' }}>
+                <strong>{p.title}</strong>
+                <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>{p.description}</p>
+                <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+                  {p.lessonIds.length} bài | ~{p.estimatedMinutes} phút
+                </div>
+                {p.lessonIds[0] && (
+                  <Link to={`/lesson/${p.lessonIds[0]}`} className="btn btn-sm btn-primary" style={{ marginTop: '0.25rem' }}>
+                    Bắt đầu lộ trình
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section>
+        <h2 className="section-heading">Các nhánh kiến thức ({branches.length})</h2>
+        <div style={{ display: 'grid', gap: '1rem' }}>
+          {branches.map((br) => {
+            const brLessons = lessons.filter((l) => l.branchId === br.id);
+            return (
+              <div key={br.id} className="surface-panel">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <h3 style={{ margin: 0, fontSize: '1.04rem' }}>{br.title}</h3>
+                  <span className="badge">{labelVi(DIFFICULTY_VI, br.difficulty)}</span>
+                </div>
+                <p style={{ margin: '0.35rem 0 0.75rem 0', fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>
+                  Mục tiêu: {br.learningGoal}
+                </p>
+                {brLessons.length > 0 ? (
+                  <div className="editorial-list">
+                    {brLessons.map((les) => (
+                      <div key={les.id} className="editorial-row" style={{ padding: '0.65rem 0' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                          <div>
+                            <Link to={`/lesson/${les.id}`} style={{ fontWeight: 600 }}>
+                              {les.title}
+                            </Link>
+                            <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+                              {les.readingMinutesExplore} phút | {labelVi(EPISTEMIC_LABELS_VI, les.epistemicStatus)}
+                            </div>
+                          </div>
+                          <Link to={`/lesson/${les.id}`} className="btn btn-sm">
+                            <span>Đọc</span>
+                            <ArrowRight size={14} aria-hidden="true" />
+                          </Link>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+                    Nhánh đang được cập nhật thêm bài viết mới.
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}

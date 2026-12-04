@@ -1,0 +1,112 @@
+import { Compass, FlaskConical, Home, Library, Moon, Search, Settings, Sun } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+
+interface LayoutProps {
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+  children: ReactNode;
+}
+
+const NAV_ITEMS = [
+  { to: '/', label: 'Hôm nay', icon: Home, end: true },
+  { to: '/explore', label: 'Khám phá', icon: Compass, end: false },
+  { to: '/labs', label: 'Thí nghiệm', icon: FlaskConical, end: false },
+  { to: '/library', label: 'Thư viện', icon: Library, end: false },
+];
+
+export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
+  const location = useLocation();
+  const isExploreGroup =
+    location.pathname.startsWith('/explore') ||
+    location.pathname.startsWith('/domain') ||
+    location.pathname.startsWith('/lesson') ||
+    location.pathname.startsWith('/videos') ||
+    location.pathname.startsWith('/graph') ||
+    location.pathname.startsWith('/timelines') ||
+    location.pathname.startsWith('/maps') ||
+    location.pathname.startsWith('/myths') ||
+    location.pathname.startsWith('/questions') ||
+    location.pathname.startsWith('/paths');
+
+  return (
+    <div className="app-shell">
+      <header className="app-header">
+        <div className="app-header-inner">
+          <Link to="/" className="brand-link" aria-label="KnowledgeVerse Trang chủ">
+            <img src="/icons/logo.svg" alt="" width={28} height={28} aria-hidden="true" />
+            <span className="brand-name">KnowledgeVerse</span>
+          </Link>
+
+          <nav className="desktop-nav" aria-label="Điều hướng chính">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active =
+                item.to === '/explore'
+                  ? isExploreGroup
+                  : item.end
+                    ? location.pathname === item.to
+                    : location.pathname.startsWith(item.to);
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className="desktop-nav-link"
+                  aria-current={active ? 'page' : undefined}
+                >
+                  <Icon size={17} aria-hidden="true" />
+                  <span>{item.label}</span>
+                </NavLink>
+              );
+            })}
+          </nav>
+
+          <div className="header-actions">
+            <Link to="/search" className="icon-btn" aria-label="Tìm kiếm tri thức">
+              <Search size={18} aria-hidden="true" />
+              <span className="sr-only">Tìm kiếm</span>
+            </Link>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={onToggleTheme}
+              aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+            >
+              {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+            </button>
+            <Link to="/settings" className="icon-btn" aria-label="Cài đặt và đồng bộ">
+              <Settings size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="app-main" id="main-content">
+        {children}
+      </main>
+
+      <nav className="bottom-nav" aria-label="Điều hướng di động">
+        {NAV_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const active =
+            item.to === '/explore'
+              ? isExploreGroup
+              : item.end
+                ? location.pathname === item.to
+                : location.pathname.startsWith(item.to);
+          return (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className="bottom-nav-link"
+              aria-current={active ? 'page' : undefined}
+            >
+              <Icon size={20} aria-hidden="true" />
+              <span>{item.label}</span>
+            </NavLink>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
