@@ -1,0 +1,576 @@
+[
+  {
+    "id": "quiz-04-101",
+    "domainId": "dom-04",
+    "lessonId": "les-04-11",
+    "conceptId": "con-04-01",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Trong hệ mã hóa khóa công khai RSA với mô đun N = p x q, cơ sở toán học nào tạo nên tính bất đối xứng giúp mọi người mã hóa dễ dàng nhưng kẻ nghe lén rất khó giải mã?",
+    "options": [
+      "Nhân hai số nguyên tố lớn rất nhanh nhưng phân tích ngược tích N thành p và q lại cực kỳ tốn kém về tính toán",
+      "Thuật toán mã hóa RSA giữ bí mật công thức lũy thừa đồng dư không cho công chúng biết",
+      "Khóa công khai e luôn phải là số nguyên tố nhỏ hơn 10 nên không ai đoán ra được",
+      "Phép chia lấy phần dư modulo N không thể thực hiện trên máy tính thông thường"
+    ],
+    "correctAnswer": "Nhân hai số nguyên tố lớn rất nhanh nhưng phân tích ngược tích N thành p và q lại cực kỳ tốn kém về tính toán",
+    "explanation": "RSA là hàm cửa sập một chiều: người gửi chỉ cần lũy thừa đồng dư với (N, e) công khai rất nhanh, còn tìm khóa bí mật d đòi hỏi biết p và q để tính (p-1)(q-1).",
+    "distractorRationales": {
+      "Thuật toán mã hóa RSA giữ bí mật công thức lũy thừa đồng dư không cho công chúng biết": "Công thức và cặp khóa công khai (N, e) đều được công bố rộng rãi.",
+      "Khóa công khai e luôn phải là số nguyên tố nhỏ hơn 10 nên không ai đoán ra được": "Trong thực tế e thường được chọn cố định công khai như 65.537.",
+      "Phép chia lấy phần dư modulo N không thể thực hiện trên máy tính thông thường": "Phép lũy thừa đồng dư chạy rất nhanh nhờ kỹ thuật bình phương và nhân lặp."
+    },
+    "sourceId": "src-nist-cryptography"
+  },
+  {
+    "id": "quiz-04-102",
+    "domainId": "dom-04",
+    "lessonId": "les-04-11",
+    "conceptId": "con-04-03",
+    "format": "fill_blank",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Xét ví dụ minh họa nhỏ của RSA với p = 5, q = 11 (N = 55) và số mũ công khai e = 3. Nếu thông điệp bản rõ là M = 2, bản mã C tính theo công thức C = M^e mod N bằng bao nhiêu (nhập một số nguyên)?",
+    "acceptedAnswers": [
+      "8"
+    ],
+    "correctAnswer": "8",
+    "explanation": "Thay M = 2, e = 3 và N = 55 vào công thức mã hóa đồng dư: C = 2^3 mod 55 = 8 mod 55 = 8.",
+    "distractorRationales": {},
+    "sourceId": "src-nist-cryptography"
+  },
+  {
+    "id": "quiz-04-103",
+    "domainId": "dom-04",
+    "lessonId": "les-04-12",
+    "conceptId": "con-04-04",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Theo định luật Benford, trong một tập dữ liệu số tự nhiên trải rộng nhiều bậc độ lớn, chữ số đầu tiên nào xuất hiện với tần suất cao nhất (khoảng 30,1%)?",
+    "options": [
+      "Chữ số 1",
+      "Chữ số 5",
+      "Chữ số 9",
+      "Tất cả các chữ số từ 1 đến 9 đều xấp xỉ 11,1%"
+    ],
+    "correctAnswer": "Chữ số 1",
+    "explanation": "Xác suất chữ số dẫn đầu d theo định luật Benford bằng log10(1 + 1/d); tại d = 1 cho log10(2) xấp xỉ 30,10%, cao gấp gần 7 lần so với d = 9 (4,58%).",
+    "distractorRationales": {
+      "Chữ số 5": "Chữ số 5 chỉ chiếm khoảng 7,92% theo phân phối logarit.",
+      "Chữ số 9": "Chữ số 9 có khoảng logarit hẹp nhất nên xuất hiện ít nhất, chỉ khoảng 4,58%.",
+      "Tất cả các chữ số từ 1 đến 9 đều xấp xỉ 11,1%": "Phân phối đều 11,1% trái với quy luật tăng trưởng nhân và tính bất biến tỷ lệ."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-04-104",
+    "domainId": "dom-04",
+    "lessonId": "les-04-12",
+    "conceptId": "con-04-05",
+    "format": "true_false",
+    "difficulty": "discovery",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Nếu bảng thống kê chiều cao (tính bằng centimet) của 2.000 người trưởng thành có tới hơn 90% số liệu bắt đầu bằng chữ số 1 thay vì 30,1%, ta có thể kết luận ngay bảng dữ liệu đó bị chỉnh sửa giả mạo theo định luật Benford.",
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Định luật Benford chỉ áp dụng cho dữ liệu trải qua nhiều bậc độ lớn; chiều cao người trưởng thành bị bó hẹp trong khoảng 140 đến 200 cm (cùng một bậc độ lớn) nên tự nhiên bắt đầu chủ yếu bằng chữ số 1.",
+    "distractorRationales": {
+      "Đúng": "Dữ liệu có biên độ hẹp hoặc gán ngưỡng cố định không thỏa điều kiện đa bậc độ lớn của định luật Benford."
+    },
+    "sourceId": "src-openstax-calculus-1"
+  },
+  {
+    "id": "quiz-04-105",
+    "domainId": "dom-04",
+    "lessonId": "les-04-13",
+    "conceptId": "con-04-06",
+    "format": "phenomenon_explanation",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Tính chất 'không nhớ' (Markov property) của một xích Markov thời gian rời rạc có nghĩa là gì?",
+    "options": [
+      "Xác suất chuyển sang trạng thái ở bước kế tiếp chỉ phụ thuộc vào trạng thái hiện tại, không phụ thuộc vào chuỗi trạng thái trước đó",
+      "Hệ thống luôn quên hết trọng số của ma trận chuyển và đổi ngẫu nhiên sau mỗi bước",
+      "Xác suất có mặt tại mọi trạng thái luôn giữ nguyên đúng 1/N ở mọi thời điểm",
+      "Không thể tính được phân phối dừng dài hạn của hệ thống bằng đại số tuyến tính"
+    ],
+    "correctAnswer": "Xác suất chuyển sang trạng thái ở bước kế tiếp chỉ phụ thuộc vào trạng thái hiện tại, không phụ thuộc vào chuỗi trạng thái trước đó",
+    "explanation": "Tính chất Markov cho phép biểu diễn hoàn chỉnh động lực một bước của hệ bằng ma trận chuyển trạng thái P duy nhất và tìm phân phối dài hạn qua phương trình pi = pi P.",
+    "distractorRationales": {
+      "Hệ thống luôn quên hết trọng số của ma trận chuyển và đổi ngẫu nhiên sau mỗi bước": "Trong xích Markov đồng nhất, ma trận chuyển P cố định theo thời gian; cái 'quên' là lịch sử đường đi quá khứ.",
+      "Xác suất có mặt tại mọi trạng thái luôn giữ nguyên đúng 1/N ở mọi thời điểm": "Phân phối dừng thường không đồng đều mà dồn nhiều hơn về các trạng thái có nhiều liên kết uy tín trỏ tới.",
+      "Không thể tính được phân phối dừng dài hạn của hệ thống bằng đại số tuyến tính": "Phân phối dừng chính là vectơ riêng ứng với trị riêng bằng 1 của ma trận chuyển."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-04-106",
+    "domainId": "dom-04",
+    "lessonId": "les-04-13",
+    "conceptId": "con-04-07",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Trong thuật toán PageRank, vì sao mô hình người lướt web ngẫu nhiên cần thêm xác suất nhảy ngẫu nhiên (1 - d, khoảng 15%) tới một trang bất kỳ trên toàn mạng?",
+    "options": [
+      "Để tránh bị kẹt vĩnh viễn tại các trang ngõ cụt không có liên kết ra hoặc các cụm trang cô lập khép kín",
+      "Để bảo đảm mọi trang web mới lập đều có điểm cao hơn các trang lớn ngay lập tức",
+      "Để loại bỏ hoàn toàn vai trò của mọi đường liên kết giữa các trang web",
+      "Để buộc ma trận chuyển trạng thái trở thành ma trận toàn số 0"
+    ],
+    "correctAnswer": "Để tránh bị kẹt vĩnh viễn tại các trang ngõ cụt không có liên kết ra hoặc các cụm trang cô lập khép kín",
+    "explanation": "Xác suất nhảy ngẫu nhiên 1 - d bảo đảm người lướt web có thể thoát ra khỏi bẫy liên kết hoặc ngõ cụt, giúp đồ thị liên thông mạnh và tồn tại phân phối dừng duy nhất.",
+    "distractorRationales": {
+      "Để bảo đảm mọi trang web mới lập đều có điểm cao hơn các trang lớn ngay lập tức": "Phần nhảy đều chỉ tạo mức nền nhỏ; trang lớn có nhiều liên kết uy tín vẫn giữ điểm cao hơn hẳn.",
+      "Để loại bỏ hoàn toàn vai trò của mọi đường liên kết giữa các trang web": "Với d = 0,85, cấu trúc liên kết vẫn chiếm tới 85% trọng số chuyển trạng thái.",
+      "Để buộc ma trận chuyển trạng thái trở thành ma trận toàn số 0": "Ngược lại, phép trộn này khiến mọi phần tử của ma trận Google đều dương."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-04-107",
+    "domainId": "dom-04",
+    "lessonId": "les-04-14",
+    "conceptId": "con-04-08",
+    "format": "fill_blank",
+    "difficulty": "discovery",
+    "skillTested": "application",
+    "prompt": "Trong một ngăn kéo tối có trộn lẫn 10 chiếc tất đen, 8 chiếc tất trắng và 6 chiếc tất xám. Cần rút ra ít nhất bao nhiêu chiếc tất (không nhìn màu) để bảo đảm chắc chắn 100% có ít nhất một đôi tất cùng màu (nhập một số nguyên)?",
+    "acceptedAnswers": [
+      "4",
+      "4 chiếc"
+    ],
+    "correctAnswer": "4",
+    "explanation": "Có 3 màu tất đóng vai trò 3 chuồng bồ câu. Trong trường hợp xui nhất, 3 chiếc đầu có thể mang 3 màu khác nhau; chiếc thứ 4 chắc chắn trùng màu với một trong 3 chiếc trước.",
+    "distractorRationales": {},
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-04-108",
+    "domainId": "dom-04",
+    "lessonId": "les-04-14",
+    "conceptId": "con-04-09",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Vì sao nguyên lý chuồng bồ câu khẳng định không thể tồn tại một phần mềm nén không mất dữ liệu nào làm giảm kích thước của mọi tệp tin có độ dài n bit?",
+    "options": [
+      "Vì tổng số chuỗi nhị phân ngắn hơn n bit (2^n - 1) ít hơn số lượng chuỗi dài đúng n bit (2^n) nên ít nhất hai tệp sẽ phải trùng mã nén",
+      "Vì máy tính không có đủ dung lượng RAM để mở tệp có độ dài n bit",
+      "Vì mọi tệp tin ngẫu nhiên đều chứa toàn số 0 nên không thể nén tiếp",
+      "Vì thuật toán nén luôn phải xóa bỏ bớt một nửa dữ liệu gốc"
+    ],
+    "correctAnswer": "Vì tổng số chuỗi nhị phân ngắn hơn n bit (2^n - 1) ít hơn số lượng chuỗi dài đúng n bit (2^n) nên ít nhất hai tệp sẽ phải trùng mã nén",
+    "explanation": "Một thuật toán nén không mất dữ liệu phải là ánh xạ 1-1 khả nghịch; khi không gian đầu ra nhỏ hơn không gian đầu vào, nguyên lý chuồng bồ câu buộc phải có va chạm khiến không thể giải nén duy nhất.",
+    "distractorRationales": {
+      "Vì máy tính không có đủ dung lượng RAM để mở tệp có độ dài n bit": "Đây là giới hạn toán học tuyệt đối về lực lượng tập hợp, không phụ thuộc phần cứng RAM.",
+      "Vì mọi tệp tin ngẫu nhiên đều chứa toàn số 0 nên không thể nén tiếp": "Chuỗi toàn số 0 lại rất dễ nén; chính những chuỗi ngẫu nhiên không có quy luật mới không thể nén ngắn hơn.",
+      "Vì thuật toán nén luôn phải xóa bỏ bớt một nửa dữ liệu gốc": "Nén không mất dữ liệu (như ZIP) khôi phục nguyên vẹn 100% bit gốc đối với dữ liệu có cấu trúc dư thừa."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-04-109",
+    "domainId": "dom-04",
+    "lessonId": "les-04-15",
+    "conceptId": "con-04-11",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Trong bảng số liệu điều trị sỏi thận minh họa nghịch lý Simpson, phác đồ A có tỷ lệ thành công cao hơn phác đồ B ở cả nhóm sỏi nhỏ lẫn nhóm sỏi lớn, nhưng tỷ lệ gộp chung của A (78%) lại thấp hơn B (83%). Nguyên nhân trực tiếp là gì?",
+    "options": [
+      "Phác đồ A được bác sĩ chỉ định cho tỷ trọng ca sỏi lớn khó chữa cao hơn nhiều so với phác đồ B",
+      "Các bác sĩ cộng sai phép chia phân số khi tổng hợp bảng cuối cùng",
+      "Phác đồ B tự động làm tan viên sỏi lớn nhanh hơn phác đồ A trong mọi điều kiện",
+      "Tổng số bệnh nhân được điều trị bằng hai phác đồ không bằng nhau"
+    ],
+    "correctAnswer": "Phác đồ A được bác sĩ chỉ định cho tỷ trọng ca sỏi lớn khó chữa cao hơn nhiều so với phác đồ B",
+    "explanation": "Vì biến độ nặng (kích thước sỏi) phân bổ lệch mạnh sang phác đồ A, tỷ lệ tổng hợp có trọng số của A bị kéo xuống thấp hơn dù A vượt trội trong từng phân nhóm tương đương.",
+    "distractorRationales": {
+      "Các bác sĩ cộng sai phép chia phân số khi tổng hợp bảng cuối cùng": "Các phép tính tỷ lệ gộp đều đúng hoàn toàn về số học; sự đảo chiều đến từ trọng số mẫu không cân bằng.",
+      "Phác đồ B tự động làm tan viên sỏi lớn nhanh hơn phác đồ A trong mọi điều kiện": "Trên nhóm sỏi lớn tách riêng, phác đồ A đạt 73% cao hơn mức 69% của B.",
+      "Tổng số bệnh nhân được điều trị bằng hai phác đồ không bằng nhau": "Trong bộ dữ liệu kinh điển, cả A và B đều có đúng 350 ca, nhưng phân bổ giữa ca nặng và ca nhẹ lệch nhau."
+    },
+    "sourceId": "src-openstax-intro-stats"
+  },
+  {
+    "id": "quiz-04-110",
+    "domainId": "dom-04",
+    "lessonId": "les-04-15",
+    "conceptId": "con-04-12",
+    "format": "true_false",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Khi gặp nghịch lý Simpson, nguyên tắc thống kê luôn bắt buộc ta phải tin vào số liệu tách nhóm và vứt bỏ hoàn toàn số liệu gộp trong mọi tình huống.",
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Việc nên dùng số liệu phân tầng hay số liệu gộp phụ thuộc vào cấu trúc nhân quả: nếu biến phân tầng là nguyên nhân chung gây nhiễu thì cần tách tầng, nhưng nếu nó là biến trung gian nằm trên đường tác động của thuốc thì tách tầng lại gây sai lệch.",
+    "distractorRationales": {
+      "Đúng": "Phân tích Bayes và biểu đồ nhân quả cho thấy hai bảng dữ liệu giống hệt nhau có thể đòi hỏi hai cách đọc ngược nhau tùy hướng nhân quả."
+    },
+    "sourceId": "src-sep-bayesian"
+  },
+  {
+    "id": "quiz-04-111",
+    "domainId": "dom-04",
+    "lessonId": "les-04-16",
+    "conceptId": "con-04-14",
+    "format": "application",
+    "difficulty": "discovery",
+    "skillTested": "application",
+    "prompt": "Khi mô hình hóa bài toán xếp lịch thi đại học thành bài toán tô màu đồ thị (mỗi môn thi là một đỉnh), hai đỉnh nào cần được nối với nhau bằng một cạnh?",
+    "options": [
+      "Hai môn học có ít nhất một sinh viên đăng ký thi cả hai môn đó",
+      "Hai môn học thuộc cùng một khoa hoặc có cùng số tín chỉ",
+      "Hai môn học có lịch giảng dạy vào các ngày khác nhau trong tuần",
+      "Tất cả mọi cặp môn học trong trường đều phải nối với nhau"
+    ],
+    "correctAnswer": "Hai môn học có ít nhất một sinh viên đăng ký thi cả hai môn đó",
+    "explanation": "Cạnh nối biểu thị xung đột không thể xếp cùng ca thi (cùng màu); hai môn không có sinh viên học chung thì hoàn toàn có thể thi trùng giờ (cùng màu).",
+    "distractorRationales": {
+      "Hai môn học thuộc cùng một khoa hoặc có cùng số tín chỉ": "Cùng khoa nhưng không có sinh viên nào thi chung cả hai môn thì vẫn xếp chung ca thi được.",
+      "Hai môn học có lịch giảng dạy vào các ngày khác nhau trong tuần": "Lịch học hàng tuần không trực tiếp tạo xung đột ngày thi nếu không có sinh viên trùng môn.",
+      "Tất cả mọi cặp môn học trong trường đều phải nối với nhau": "Nếu nối tất cả mọi cặp, mỗi môn phải thi một ca riêng rẽ gây lãng phí tối đa."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-04-112",
+    "domainId": "dom-04",
+    "lessonId": "les-04-16",
+    "conceptId": "con-04-15",
+    "format": "fill_blank",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Xét một đồ thị vòng khép kín gồm 5 đỉnh nối nối tiếp thành hình ngũ giác (C5). Sắc số (số màu tối thiểu) để tô hợp lệ đồ thị này sao cho hai đỉnh kề nhau luôn khác màu là bao nhiêu (nhập một số nguyên)?",
+    "acceptedAnswers": [
+      "3",
+      "3 màu"
+    ],
+    "correctAnswer": "3",
+    "explanation": "Với chu trình độ dài lẻ như ngũ giác 5 đỉnh, nếu thử tô xen kẽ 2 màu Đỏ và Xanh quanh vòng thì đỉnh thứ 5 sẽ kề với cả đỉnh 4 và đỉnh 1 mang hai màu khác nhau, nên bắt buộc cần màu thứ 3.",
+    "distractorRationales": {},
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-04-113",
+    "domainId": "dom-04",
+    "lessonId": "les-04-17",
+    "conceptId": "con-04-16",
+    "format": "simulation_prediction",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Trong mô phỏng ước lượng số pi bằng phương pháp Monte Carlo (sim-41), nếu muốn sai số chuẩn của ước lượng giảm đi một nửa (tức chính xác gấp đôi), bạn cần tăng số điểm lấy mẫu ngẫu nhiên N lên bao nhiêu lần?",
+    "options": [
+      "Gấp 4 lần",
+      "Gấp 2 lần",
+      "Gấp 10 lần",
+      "Không cần tăng N vì chỉ cần đổi hạt giống ngẫu nhiên"
+    ],
+    "correctAnswer": "Gấp 4 lần",
+    "explanation": "Sai số chuẩn của ước lượng Monte Carlo tỷ lệ với 1/sqrt(N); muốn 1/sqrt(N) giảm 2 lần thì căn bậc hai của N phải tăng 2 lần, tức N tăng 2^2 = 4 lần.",
+    "distractorRationales": {
+      "Gấp 2 lần": "Tăng N gấp 2 lần chỉ giúp sai số giảm đi sqrt(2) khoảng 1,41 lần.",
+      "Gấp 10 lần": "Tăng N gấp 10 lần giúp sai số giảm khoảng 3,16 lần.",
+      "Không cần tăng N vì chỉ cần đổi hạt giống ngẫu nhiên": "Đổi seed chỉ tạo quỹ đạo dao động khác ở cùng mức biên độ sai số chuẩn."
+    },
+    "sourceId": "src-mit-ocw",
+    "simulationId": "sim-41"
+  },
+  {
+    "id": "quiz-04-114",
+    "domainId": "dom-04",
+    "lessonId": "les-04-17",
+    "conceptId": "con-04-18",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Lý do chính khiến tích phân Monte Carlo vượt trội hơn hẳn phương pháp chia lưới ô vuông đều (tổng Riemann) ở các bài toán có số chiều không gian d lớn (ví dụ d = 20) là gì?",
+    "options": [
+      "Tốc độ hội tụ O(1/sqrt(N)) của Monte Carlo không phụ thuộc vào số chiều d, tránh được bùng nổ số ô lưới theo hàm mũ",
+      "Monte Carlo luôn cho kết quả chính xác tuyệt đối 100% không có sai số ngẫu nhiên",
+      "Tổng Riemann không thể định nghĩa được cho không gian từ 3 chiều trở lên",
+      "Monte Carlo chỉ cần đúng 1 điểm mẫu duy nhất ở tâm miền tích phân"
+    ],
+    "correctAnswer": "Tốc độ hội tụ O(1/sqrt(N)) của Monte Carlo không phụ thuộc vào số chiều d, tránh được bùng nổ số ô lưới theo hàm mũ",
+    "explanation": "Chia lưới m khoảng trên mỗi trục trong không gian d chiều đòi hỏi m^d ô, bùng nổ theo hàm mũ; trong khi sai số Monte Carlo vẫn giữ tốc độ 1/sqrt(N) ở mọi số chiều.",
+    "distractorRationales": {
+      "Monte Carlo luôn cho kết quả chính xác tuyệt đối 100% không có sai số ngẫu nhiên": "Monte Carlo là ước lượng xác suất nên luôn có sai số thống kê giảm theo 1/sqrt(N).",
+      "Tổng Riemann không thể định nghĩa được cho không gian từ 3 chiều trở lên": "Tổng Riemann vẫn định nghĩa được cho d chiều bất kỳ nhưng chi phí tính toán bùng nổ m^d.",
+      "Monte Carlo chỉ cần đúng 1 điểm mẫu duy nhất ở tâm miền tích phân": "Lấy 1 điểm đơn lẻ có phương sai cực lớn; cần N đủ lớn để trung bình mẫu hội tụ."
+    },
+    "sourceId": "src-openstax-calculus-1"
+  },
+  {
+    "id": "quiz-04-115",
+    "domainId": "dom-04",
+    "lessonId": "les-04-18",
+    "conceptId": "con-04-19",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Trong Khách sạn vô hạn Hilbert đang kín chỗ mọi phòng đánh số 1, 2, 3..., để đón thêm một đoàn xe chở vô hạn đếm được khách mới mà không đuổi ai đi, lễ tân yêu cầu mỗi khách cũ ở phòng số n chuyển sang phòng nào?",
+    "options": [
+      "Phòng số 2n (để lại toàn bộ các phòng số lẻ cho khách mới)",
+      "Phòng số n + 1 (chỉ mở trống đúng một phòng số 1)",
+      "Phòng số n - 1 (dồn về phía đầu sảnh)",
+      "Không thể xếp thêm vì vô hạn phòng đã kín hoàn toàn"
+    ],
+    "correctAnswer": "Phòng số 2n (để lại toàn bộ các phòng số lẻ cho khách mới)",
+    "explanation": "Ánh xạ n -> 2n đưa toàn bộ khách cũ vào tập các phòng chẵn 2, 4, 6..., mở trống toàn bộ vô hạn phòng lẻ 1, 3, 5... để đón đoàn khách vô hạn đếm được mới.",
+    "distractorRationales": {
+      "Phòng số n + 1 (chỉ mở trống đúng một phòng số 1)": "Cách này chỉ giải phóng được đúng 1 phòng cho 1 khách mới, không đủ cho vô hạn khách.",
+      "Phòng số n - 1 (dồn về phía đầu sảnh)": "Khách ở phòng số 1 sẽ không có phòng số 0 hợp lệ để chuyển tới.",
+      "Không thể xếp thêm vì vô hạn phòng đã kín hoàn toàn": "Khách sạn vô hạn đếm được có thể ghép đôi 1-1 với tập con thực sự của chính nó."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-04-116",
+    "domainId": "dom-04",
+    "lessonId": "les-04-18",
+    "conceptId": "con-04-20",
+    "format": "true_false",
+    "difficulty": "discovery",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Nếu một đoàn hành khách mang mã số tương ứng với tất cả các số thực trong đoạn (0, 1) cùng đến Khách sạn vô hạn Hilbert, lễ tân vẫn có thể dùng quy tắc đánh số thông minh để xếp mỗi người vào một phòng số tự nhiên riêng biệt.",
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Khách sạn Hilbert chỉ có vô hạn đếm được số phòng (lực lượng aleph_0), còn tập số thực trên khoảng (0, 1) là vô hạn không đếm được nên không thể thiết lập song ánh vào tập phòng số tự nhiên.",
+    "distractorRationales": {
+      "Đúng": "Theo chứng minh đường chéo của Cantor, mọi danh sách đánh số bằng số tự nhiên đều bỏ sót vô số số thực."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-04-117",
+    "domainId": "dom-04",
+    "lessonId": "les-04-19",
+    "conceptId": "con-04-21",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Định lý bất toàn thứ nhất của Kurt Gödel (1931) khẳng định điều gì về một hệ tiên đề hình thức nhất quán, đệ quy và đủ mạnh để biểu diễn số học cơ bản?",
+    "options": [
+      "Luôn tồn tại ít nhất một mệnh đề đúng về mặt số học nhưng không thể chứng minh hay bác bỏ bên trong hệ đó",
+      "Mọi hệ tiên đề toán học đều chắc chắn chứa mâu thuẫn nội tại và sụp đổ",
+      "Không có mệnh đề toán học nào có thể được chứng minh bằng suy luận logic",
+      "Chỉ cần thêm một tiên đề mới vào hệ là hệ thống sẽ trở nên hoàn chỉnh vĩnh viễn"
+    ],
+    "correctAnswer": "Luôn tồn tại ít nhất một mệnh đề đúng về mặt số học nhưng không thể chứng minh hay bác bỏ bên trong hệ đó",
+    "explanation": "Gödel chỉ ra khoảng cách tất yếu giữa 'đúng' và 'chứng minh được trong một hệ cố định đủ mạnh': luôn có câu G tự quy chiếu đúng nhưng nằm ngoài tầm chứng minh của hệ.",
+    "distractorRationales": {
+      "Mọi hệ tiên đề toán học đều chắc chắn chứa mâu thuẫn nội tại và sụp đổ": "Định lý không nói hệ số học bị mâu thuẫn, mà nói nếu nó nhất quán thì nó không thể đầy đủ.",
+      "Không có mệnh đề toán học nào có thể được chứng minh bằng suy luận logic": "Đại đa số định lý số học thông thường vẫn chứng minh chặt chẽ bình thường.",
+      "Chỉ cần thêm một tiên đề mới vào hệ là hệ thống sẽ trở nên hoàn chỉnh vĩnh viễn": "Nếu thêm câu G làm tiên đề mới, hệ mở rộng lại sinh ra một câu Gödel mới không chứng minh được."
+    },
+    "sourceId": "src-sep-goedel"
+  },
+  {
+    "id": "quiz-04-118",
+    "domainId": "dom-04",
+    "lessonId": "les-04-19",
+    "conceptId": "con-04-22",
+    "format": "true_false",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Theo định lý bất toàn thứ hai của Gödel, một hệ tiên đề số học nhất quán đủ mạnh có thể tự dùng các suy luận nội tại của chính mình để chứng minh rằng bản thân mình hoàn toàn không có mâu thuẫn.",
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Định lý bất toàn thứ hai chứng minh rằng một hệ nhất quán đủ mạnh không thể tự chứng minh chính tính nhất quán của bản thân nó bên trong hệ; muốn chứng minh điều đó phải đứng từ một hệ mạnh hơn bên ngoài.",
+    "distractorRationales": {
+      "Đúng": "Hệ chỉ có thể tự chứng minh được tính nhất quán của mình nếu hệ đó bị mâu thuẫn (vì hệ mâu thuẫn chứng minh được mọi mệnh đề)."
+    },
+    "sourceId": "src-sep-goedel"
+  },
+  {
+    "id": "quiz-04-119",
+    "domainId": "dom-04",
+    "lessonId": "les-04-20",
+    "conceptId": "con-04-24",
+    "format": "application",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Ba cử tri có thứ tự ưu tiên trên 3 phương án A, B, C lần lượt là (A>B>C), (B>C>A) và (C>A>B). Nếu dùng bỏ phiếu đa số từng cặp, điều gì xảy ra?",
+    "options": [
+      "Xuất hiện chu trình nghịch lý Condorcet: A thắng B (2-1), B thắng C (2-1) nhưng C lại thắng A (2-1)",
+      "Phương án A thắng áp đảo cả B và C với tỷ số 3-0",
+      "Ba phương án hòa nhau với số phiếu bằng đúng 1-1-1 ở mọi cặp so sánh",
+      "Phương án B luôn được xếp cao hơn cả A và C"
+    ],
+    "correctAnswer": "Xuất hiện chu trình nghịch lý Condorcet: A thắng B (2-1), B thắng C (2-1) nhưng C lại thắng A (2-1)",
+    "explanation": "Dù mỗi cá nhân đều có thứ tự bắc cầu hợp lý, phép tổng hợp đa số từng cặp tạo ra vòng tròn không bắc cầu khiến không có người thắng Condorcet duy nhất.",
+    "distractorRationales": {
+      "Phương án A thắng áp đảo cả B và C với tỷ số 3-0": "Người 2 và người 3 đều xếp C trên A nên A thua C trong đối đầu trực tiếp.",
+      "Ba phương án hòa nhau với số phiếu bằng đúng 1-1-1 ở mọi cặp so sánh": "Trong mỗi cặp so sánh giữa 2 phương án với 3 cử tri không có lá phiếu trắng, tỷ số luôn là 2-1 hoặc 3-0.",
+      "Phương án B luôn được xếp cao hơn cả A và C": "Người 1 và người 3 đều xếp A trên B nên B thua A khi so đôi."
+    },
+    "sourceId": "src-sep-game-theory"
+  },
+  {
+    "id": "quiz-04-120",
+    "domainId": "dom-04",
+    "lessonId": "les-04-20",
+    "conceptId": "con-04-25",
+    "format": "multiple_choice",
+    "difficulty": "mechanism",
+    "skillTested": "recognition",
+    "prompt": "Định lý bất khả thi Arrow khẳng định đối với từ 3 phương án trở lên, không tồn tại quy tắc tổng hợp thứ tự xếp hạng nào thỏa mãn đồng thời 3 điều kiện nào sau đây?",
+    "options": [
+      "Tính nhất trí Pareto, tính độc lập với lựa chọn không liên quan (IIA) và tính phi độc tài",
+      "Bỏ phiếu kín, bỏ phiếu qua bưu điện và bỏ phiếu trực tuyến",
+      "Mỗi cử tri có một lá phiếu, tổng số phiếu là số lẻ và thời gian bầu cử kéo dài 1 ngày",
+      "Tính đối xứng thời tiết, tính bình phương khoảng cách và tính phân phối chuẩn"
+    ],
+    "correctAnswer": "Tính nhất trí Pareto, tính độc lập với lựa chọn không liên quan (IIA) và tính phi độc tài",
+    "explanation": "Arrow chứng minh toán học rằng bất kỳ hàm phúc lợi xã hội nào từ thứ tự cá nhân sang thứ tự tập thể thỏa mãn nhất trí Pareto và IIA trên miền sở thích tự do đều tất yếu là quy tắc độc tài.",
+    "distractorRationales": {
+      "Bỏ phiếu kín, bỏ phiếu qua bưu điện và bỏ phiếu trực tuyến": "Đây là các hình thức tổ chức hậu cần chứ không phải tiên đề toán học của hàm tổng hợp thứ hạng.",
+      "Mỗi cử tri có một lá phiếu, tổng số phiếu là số lẻ và thời gian bầu cử kéo dài 1 ngày": "Ngay cả với số cử tri lẻ như 3 người vẫn không thể thỏa mãn đồng thời bộ tiên đề Arrow.",
+      "Tính đối xứng thời tiết, tính bình phương khoảng cách và tính phân phối chuẩn": "Các khái niệm này không nằm trong lý thuyết lựa chọn xã hội của Arrow."
+    },
+    "sourceId": "src-sep-game-theory"
+  },
+  {
+    "id": "quiz-04-121",
+    "domainId": "dom-04",
+    "lessonId": "les-dd-04-02",
+    "conceptId": "con-04-02",
+    "format": "multiple_choice",
+    "difficulty": "deep",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao chuẩn mật mã hiện đại như NIST SP 800-56B bắt buộc sử dụng lược đồ đệm xác suất (như RSA-OAEP) thay vì dùng công thức lũy thừa đồng dư trực tiếp lên bản rõ thô?",
+    "options": [
+      "Vì RSA thô có tính tất định và đồng cấu nhân, cho phép kẻ tấn công đoán bản rõ ngắn hoặc ghép bản mã, nên cần trộn ngẫu nhiên bằng OAEP",
+      "Vì nếu không có đệm OAEP thì hàm phi(N) sẽ bằng 0 và không tìm được khóa bí mật d",
+      "Vì đệm OAEP giúp rút ngắn độ dài mô đun N từ 2.048 bit xuống còn 64 bit mà vẫn an toàn",
+      "Vì máy tính không thể tính lũy thừa đồng dư nếu thông điệp chưa được chuyển thành chuỗi toàn số 1"
+    ],
+    "correctAnswer": "Vì RSA thô có tính tất định và đồng cấu nhân, cho phép kẻ tấn công đoán bản rõ ngắn hoặc ghép bản mã, nên cần trộn ngẫu nhiên bằng OAEP",
+    "explanation": "Đệm OAEP chèn yếu tố ngẫu nhiên và hàm băm hai vòng để đảm bảo cùng một thông điệp cho hai bản mã khác nhau ở mỗi lần mã hóa và ngăn chặn các tấn công đại số.",
+    "distractorRationales": {
+      "Vì nếu không có đệm OAEP thì hàm phi(N) sẽ bằng 0 và không tìm được khóa bí mật d": "Giá trị phi(N) = (p-1)(q-1) chỉ phụ thuộc hai số nguyên tố p và q, không phụ thuộc đệm.",
+      "Vì đệm OAEP giúp rút ngắn độ dài mô đun N từ 2.048 bit xuống còn 64 bit mà vẫn an toàn": "Độ dài N vẫn phải đạt tối thiểu 2.048 bit để chống thuật toán sàng trường số.",
+      "Vì máy tính không thể tính lũy thừa đồng dư nếu thông điệp chưa được chuyển thành chuỗi toàn số 1": "Máy tính tính lũy thừa đồng dư trên mọi số nguyên 0 <= M < N bình thường."
+    },
+    "sourceId": "src-nist-cryptography"
+  },
+  {
+    "id": "quiz-04-122",
+    "domainId": "dom-04",
+    "lessonId": "les-dd-04-02",
+    "conceptId": "con-04-03",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Trong triển khai thực tế của RSA, kỹ thuật dùng Định lý số dư Trung Hoa (CRT) giúp tăng tốc quá trình nào lên khoảng 4 lần và tiềm ẩn rủi ro kênh kề gì nếu không kiểm tra đầu ra?",
+    "options": [
+      "Tăng tốc giải mã và ký số bằng khóa bí mật; nếu có lỗi phần cứng trên một nhánh dư (tấn công Bellcore), kẻ tấn công có thể khôi phục thừa số nguyên tố của N",
+      "Tăng tốc phép mã hóa công khai của người gửi lên 4 lần; rủi ro là làm lộ khóa công khai e",
+      "Tăng tốc việc chọn số nguyên tố ngẫu nhiên lên 4 lần; rủi ro là làm bản mã ngắn đi một nửa",
+      "Tăng tốc thuật toán phân tích thừa số của kẻ tấn công; rủi ro là khiến hàm băm SHA-256 bị đụng độ"
+    ],
+    "correctAnswer": "Tăng tốc giải mã và ký số bằng khóa bí mật; nếu có lỗi phần cứng trên một nhánh dư (tấn công Bellcore), kẻ tấn công có thể khôi phục thừa số nguyên tố của N",
+    "explanation": "Người giữ p và q có thể giải mã riêng theo mod p và mod q (dài một nửa bit của N) rồi ghép lại bằng CRT; nhưng lỗi tính toán ở một nhánh cho phép lấy gcd(M_lỗi^e - C, N) để tách ngay thừa số.",
+    "distractorRationales": {
+      "Tăng tốc phép mã hóa công khai của người gửi lên 4 lần; rủi ro là làm lộ khóa công khai e": "Người gửi không biết p và q nên không thể dùng CRT, hơn nữa e vốn đã công khai.",
+      "Tăng tốc việc chọn số nguyên tố ngẫu nhiên lên 4 lần; rủi ro là làm bản mã ngắn đi một nửa": "CRT không dùng để sinh số nguyên tố và vẫn xuất ra bản rõ hoặc chữ ký đúng kích thước chuẩn.",
+      "Tăng tốc thuật toán phân tích thừa số của kẻ tấn công; rủi ro là khiến hàm băm SHA-256 bị đụng độ": "CRT dùng cho chủ sở hữu khóa bí mật chứ không phải công cụ của kẻ phân tích N."
+    },
+    "sourceId": "src-nist-cryptography"
+  },
+  {
+    "id": "quiz-04-123",
+    "domainId": "dom-04",
+    "lessonId": "les-dd-04-03",
+    "conceptId": "con-04-04",
+    "format": "phenomenon_explanation",
+    "difficulty": "deep",
+    "skillTested": "mechanism",
+    "prompt": "Theo giải tích điều hòa trên vòng tròn đơn vị [0, 1), vì sao dãy số hoàn toàn tất định như lũy thừa của 2 (1, 2, 4, 8, 16...) vẫn hội tụ về đúng tần suất chữ số dẫn đầu của định luật Benford?",
+    "options": [
+      "Vì log10(2) là số vô tỷ nên phần lẻ của n x log10(2) phân phối đều khắp đường tròn [0, 1) theo định lý Weyl",
+      "Vì dãy lũy thừa của 2 chỉ gồm toàn các số nguyên tố lẻ",
+      "Vì log10(2) bằng đúng một phân số hữu tỷ đơn giản là 3/10",
+      "Vì mọi chữ số đầu của lũy thừa 2 đều luân phiên đúng chu kỳ 9 phần tử"
+    ],
+    "correctAnswer": "Vì log10(2) là số vô tỷ nên phần lẻ của n x log10(2) phân phối đều khắp đường tròn [0, 1) theo định lý Weyl",
+    "explanation": "Với góc xoay vô tỷ log10(2), định lý phân phối đều mô đun 1 của Weyl bảo đảm các điểm đáp xuống đều đặn trên [0, 1), khiến tỷ lệ rơi vào cung [log10(d), log10(d+1)) hội tụ về log10(1 + 1/d).",
+    "distractorRationales": {
+      "Vì dãy lũy thừa của 2 chỉ gồm toàn các số nguyên tố lẻ": "Các số 2^n đều là số chẵn (trừ 2^0 = 1).",
+      "Vì log10(2) bằng đúng một phân số hữu tỷ đơn giản là 3/10": "Nếu log10(2) bằng 0,3 hữu tỷ thì phần lẻ chỉ dừng ở 10 điểm hữu hạn trên vòng tròn chứ không phân phối đều.",
+      "Vì mọi chữ số đầu của lũy thừa 2 đều luân phiên đúng chu kỳ 9 phần tử": "Vì log10(2) vô tỷ nên dãy chữ số đầu không bao giờ lặp chu kỳ hữu hạn."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-04-124",
+    "domainId": "dom-04",
+    "lessonId": "les-dd-04-03",
+    "conceptId": "con-04-05",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Trong kiểm toán pháp y một bảng dữ liệu gồm 200.000 hóa đơn theo định luật Benford, vì sao kiểm toán viên thường ưu tiên chỉ số độ lệch trung bình tuyệt đối MAD thay vì chỉ dựa vào p-value của kiểm định Chi bình phương?",
+    "options": [
+      "Vì thống kê Chi bình phương tăng tỷ lệ tuyến tính theo cỡ mẫu N nên với N quá lớn nó dễ báo sai khác có ý nghĩa thống kê dù độ lệch thực tế rất nhỏ",
+      "Vì kiểm định Chi bình phương không thể tính được khi có 9 nhóm chữ số từ 1 đến 9",
+      "Vì chỉ số MAD luôn bằng 0 ngay cả khi toàn bộ bảng dữ liệu bị làm giả",
+      "Vì độ lệch trung bình tuyệt đối MAD chỉ xem xét chữ số 1 và bỏ qua các chữ số 2 đến 9"
+    ],
+    "correctAnswer": "Vì thống kê Chi bình phương tăng tỷ lệ tuyến tính theo cỡ mẫu N nên với N quá lớn nó dễ báo sai khác có ý nghĩa thống kê dù độ lệch thực tế rất nhỏ",
+    "explanation": "Trong công thức Chi bình phương, khi nhân N lên 100 lần mà giữ nguyên tỷ lệ lệch, giá trị Chi bình phương tăng gấp 100 lần và dễ bác bỏ giả thuyết khớp; còn MAD đo chênh lệch tỷ lệ trung bình nên ổn định qua mọi cỡ mẫu.",
+    "distractorRationales": {
+      "Vì kiểm định Chi bình phương không thể tính được khi có 9 nhóm chữ số từ 1 đến 9": "Kiểm định Chi bình phương độ phù hợp hoạt động bình thường với 8 bậc tự do trên 9 nhóm chữ số.",
+      "Vì chỉ số MAD luôn bằng 0 ngay cả khi toàn bộ bảng dữ liệu bị làm giả": "Dữ liệu giả mạo lệch chuẩn Benford sẽ làm MAD tăng vọt vượt ngưỡng 0,015.",
+      "Vì độ lệch trung bình tuyệt đối MAD chỉ xem xét chữ số 1 và bỏ qua các chữ số 2 đến 9": "MAD lấy trung bình trị tuyệt đối sai lệch trên tất cả 9 chữ số từ 1 đến 9."
+    },
+    "sourceId": "src-openstax-intro-stats"
+  },
+  {
+    "id": "quiz-04-125",
+    "domainId": "dom-04",
+    "lessonId": "les-dd-04-04",
+    "conceptId": "con-04-06",
+    "format": "multiple_choice",
+    "difficulty": "deep",
+    "skillTested": "mechanism",
+    "prompt": "Theo định lý Perron-Frobenius áp dụng cho ma trận Google G = d M + (1 - d)/N E (với 0 < d < 1), tính chất đại số quan trọng nhất nào bảo đảm thuật toán PageRank luôn hội tụ về đúng một bảng xếp hạng toàn dương?",
+    "options": [
+      "Mọi phần tử của G đều dương chặt nên trị riêng lớn nhất bằng 1 là duy nhất và vectơ riêng ứng với nó có mọi thành phần đều dương",
+      "Mọi trị riêng của ma trận G đều bằng đúng 0 nên phép lặp dừng lại sau 1 bước",
+      "Ma trận G luôn là ma trận đối xứng nên mọi vectơ riêng đều bằng nhau",
+      "Định thức của ma trận G luôn bằng 0 nên hệ phương trình có vô số bảng xếp hạng khác nhau"
+    ],
+    "correctAnswer": "Mọi phần tử của G đều dương chặt nên trị riêng lớn nhất bằng 1 là duy nhất và vectơ riêng ứng với nó có mọi thành phần đều dương",
+    "explanation": "Nhờ hệ số nhảy ngẫu nhiên (1 - d)/N > 0, G là ma trận ngẫu nhiên toàn dương nên thỏa điều kiện Perron-Frobenius, bảo đảm tính tồn tại và duy nhất của phân phối dừng toàn dương.",
+    "distractorRationales": {
+      "Mọi trị riêng của ma trận G đều bằng đúng 0 nên phép lặp dừng lại sau 1 bước": "Mọi ma trận ngẫu nhiên đều có trị riêng bằng 1 ứng với phân phối dừng.",
+      "Ma trận G luôn là ma trận đối xứng nên mọi vectơ riêng đều bằng nhau": "Liên kết web có hướng nên ma trận chuyển thường không đối xứng và các trang có điểm xếp hạng khác nhau.",
+      "Định thức của ma trận G luôn bằng 0 nên hệ phương trình có vô số bảng xếp hạng khác nhau": "Trị riêng 1 có bội đại số bằng 1 nên sau khi chuẩn hóa tổng điểm bằng 1, phân phối dừng là duy nhất."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-04-126",
+    "domainId": "dom-04",
+    "lessonId": "les-dd-04-04",
+    "conceptId": "con-04-07",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "interpretation",
+    "prompt": "Trong phương pháp lặp lũy thừa tính PageRank trên ma trận Google G có hệ số suy giảm d, yếu tố nào khống chế trực tiếp tốc độ thu hẹp sai số qua từng vòng lặp k?",
+    "options": [
+      "Mô đun trị riêng lớn thứ hai bị chặn trên bởi đúng d, khiến sai số giảm theo lũy thừa d^k",
+      "Số lượng từ khóa xuất hiện trên trang chủ của các trang web",
+      "Bình phương số lượng đỉnh của đồ thị web N^2",
+      "Giá trị nghịch đảo của hệ số suy giảm 1/d tăng vọt theo từng bước"
+    ],
+    "correctAnswer": "Mô đun trị riêng lớn thứ hai bị chặn trên bởi đúng d, khiến sai số giảm theo lũy thừa d^k",
+    "explanation": "Định lý phổ ma trận Google chứng minh |lambda_2(G)| <= d; do đó thành phần sai lệch dọc theo các vectơ riêng phụ suy giảm nhanh theo tỷ lệ d^k, với d = 0,85 chỉ cần khoảng 50 bước lặp.",
+    "distractorRationales": {
+      "Số lượng từ khóa xuất hiện trên trang chủ của các trang web": "PageRank thuần túy phân tích cấu trúc ma trận liên kết chứ không đếm từ khóa.",
+      "Bình phương số lượng đỉnh của đồ thị web N^2": "Tốc độ hội tụ theo số vòng lặp k phụ thuộc khe phổ 1 - d chứ không đòi hỏi N^2 vòng lặp.",
+      "Giá trị nghịch đảo của hệ số suy giảm 1/d tăng vọt theo từng bước": "Thành phần sai số nhân với lambda_j^k có độ lớn <= d^k giảm dần về 0 vì d < 1."
+    },
+    "sourceId": "src-mit-ocw"
+  }
+]
