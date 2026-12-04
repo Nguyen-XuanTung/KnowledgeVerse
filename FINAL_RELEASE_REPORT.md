@@ -9,12 +9,12 @@
 ## 2. Quy mô học liệu và tính năng đã kiểm chứng từ nguồn thống kê duy nhất
 
 - Hệ thống phân loại tri thức: 24 lĩnh vực, 240 nhánh kiến thức, 72 lộ trình học, đồ thị tri thức 648 khái niệm với 1401 liên kết (DAG không vòng lặp).
-- Bài học xuất bản: 342 bài độc lập (300 khám phá, 42 chuyên sâu Deep Dive), 0 bài nháp.
-- Kiểm tra hiểu biết và phản biện: 732 câu hỏi có căn cứ, 300 phân tích Hiểu lầm và Sự thật, 30 Câu hỏi lớn.
+- Bài học xuất bản: 407 bài độc lập (350 khám phá, 57 chuyên sâu Deep Dive), 0 bài nháp.
+- Kiểm tra hiểu biết và phản biện: 862 câu hỏi có căn cứ, 300 phân tích Hiểu lầm và Sự thật, 30 Câu hỏi lớn.
 - Khám phá trực quan và tương tác: 40 dòng thời gian, 30 bản đồ chuyên đề, 60 phòng thí nghiệm tương tác (54 mô hình định lượng, 6 mô hình minh họa cơ chế).
 - Tài nguyên hình ảnh đã xuất bản: 56 (gồm 28 ảnh tư liệu thực tế, 3 sơ đồ raster và 25 sơ đồ SVG nguyên bản; đã kiểm định ngữ nghĩa: 15/56).
 - Thư viện video: 72 video khả dụng (Tiếng Việt: 3, Tiếng Anh: 69; nhúng `youtube-nocookie`: 72, liên kết ngoài: 0; phụ đề Việt xác minh: 72).
-- Nguồn và tuyên bố: 102 nguồn, 734 tuyên bố đối chiếu (0 `human_reviewed`).
+- Nguồn và tuyên bố: 102 nguồn, 864 tuyên bố đối chiếu (0 `human_reviewed`).
 
 ## 3. Kết quả kiểm thử và giới hạn minh bạch
 
