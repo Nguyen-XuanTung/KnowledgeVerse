@@ -1,5 +1,6 @@
 import { Bookmark, CheckCircle2, ExternalLink, Play } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { VideoRecord } from '../../domain/schemas/index.ts';
 
 const ALLOWED_EMBED_HOSTS = new Set(['www.youtube-nocookie.com', 'www.youtube.com']);
@@ -34,6 +35,13 @@ export function PrivacyVideoPlayer({
     ? `${Math.floor(video.durationSeconds / 60)} phút ${video.durationSeconds % 60} giây`
     : 'Chưa xác minh thời lượng chính xác';
 
+  const captionBadge =
+    video.captionAvailability === 'verified_captions' && video.vietnameseCaptionAvailable
+      ? 'Có phụ đề tiếng Việt (đã xác minh)'
+      : video.captionAvailability === 'auto_captions'
+        ? 'Phụ đề tự động'
+        : 'Phụ đề chưa xác minh';
+
   return (
     <article className="surface-panel" style={{ marginBottom: '1rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -46,14 +54,20 @@ export function PrivacyVideoPlayer({
         <div className="chip-row">
           <span className="badge">{video.language === 'vi' ? 'Tiếng Việt' : 'Tiếng Anh'}</span>
           <span className="badge">{durationLabel}</span>
-          <span className="badge">
-            {video.vietnameseCaptionAvailable ? 'Có phụ đề tiếng Việt' : 'Không ghi nhận phụ đề tiếng Việt'}
-          </span>
+          <span className="badge">{captionBadge}</span>
         </div>
       </div>
 
-      <div style={{ marginTop: '0.75rem', fontSize: '0.9rem' }}>
-        <p style={{ margin: '0 0 0.4rem 0' }}><strong>Vì sao nên xem:</strong> {video.whyWatch}</p>
+      <div style={{ marginTop: '0.75rem', fontSize: '0.9rem', display: 'grid', gap: '0.35rem' }}>
+        <p style={{ margin: 0 }}><strong>Vì sao nên xem:</strong> {video.whyWatch}</p>
+        {video.summaryVi && (
+          <p style={{ margin: 0 }}><strong>Tóm tắt tiếng Việt:</strong> {video.summaryVi}</p>
+        )}
+        {video.backgroundVi && (
+          <p style={{ margin: 0, color: 'var(--ink-secondary)' }}>
+            <strong>Kiến thức nền trước khi xem:</strong> {video.backgroundVi}
+          </p>
+        )}
         <p style={{ margin: 0, color: 'var(--ink-secondary)' }}>
           <strong>Mục tiêu:</strong> {video.learningObjectives.join('; ')}
         </p>
@@ -119,7 +133,28 @@ export function PrivacyVideoPlayer({
             ))}
           </ul>
         </div>
+        {video.glossaryVi && video.glossaryVi.length > 0 && (
+          <div style={{ fontSize: '0.84rem', marginBottom: '0.5rem', color: 'var(--ink-secondary)' }}>
+            <strong>Thuật ngữ quan trọng:</strong>{' '}
+            {video.glossaryVi.map((g, i) => (
+              <span key={g.term}>
+                {i > 0 ? '; ' : ''}
+                <code>{g.term}</code>: {g.meaningVi}
+              </span>
+            ))}
+          </div>
+        )}
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
+          {video.relatedLessonIds && video.relatedLessonIds.map((lid) => (
+            <Link key={lid} to={`/lesson/${lid}`} className="btn btn-sm">
+              Đọc bài liên quan ({lid})
+            </Link>
+          ))}
+          {video.relatedSimulationId && (
+            <Link to={`/labs/${video.relatedSimulationId}`} className="btn btn-sm">
+              Thử mô phỏng ({video.relatedSimulationId})
+            </Link>
+          )}
           {onToggleWatchLater && (
             <button type="button" className="btn btn-sm" onClick={onToggleWatchLater}>
               <Bookmark size={15} aria-hidden="true" />

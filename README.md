@@ -28,7 +28,7 @@ Nền tảng khám phá tri thức phổ thông bằng tiếng Việt: kết h�
 | Hiểu lầm vs Sự thật & Câu hỏi lớn | 300 hiểu lầm, 30 câu hỏi lớn | Phân tách rõ kiến thức xác lập, giả thuyết và vấn đề còn tranh luận |
 | Dòng thời gian & Bản đồ chuyên đề | 40 dòng thời gian, 30 bản đồ | Thể hiện rõ Quần đảo Hoàng Sa, Quần đảo Trường Sa và Biển Đông |
 | Phòng thí nghiệm tương tác | 60 mô phỏng | 54 mô hình định lượng và 6 mô hình minh họa cơ chế |
-| Hình ảnh & Video | 55 ảnh/sơ đồ duy nhất, 72 video | 28 ảnh tư liệu, 3 sơ đồ raster, 24 SVG nguyên bản |
+| Hình ảnh & Video | 56 ảnh/sơ đồ duy nhất, 72 video | 28 ảnh tư liệu, 3 sơ đồ raster, 25 SVG nguyên bản |
 <!-- STATS:END -->
 
 ## Kiến trúc kỹ thuật
