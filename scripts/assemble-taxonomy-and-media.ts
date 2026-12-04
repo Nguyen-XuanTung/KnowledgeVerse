@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {
   AssetRecordSchema,
@@ -16,7 +17,7 @@ import {
 } from '../src/domain/schemas/index.ts';
 import { validatePrerequisiteDag } from '../src/domain/graph/knowledgeGraph.ts';
 
-const SCRATCH_DIR = 'C:\\Users\\LaptopK1\\.gemini\\antigravity\\brain\\fa44dcae-2f69-4fd2-a833-490754f060d5\\scratch';
+const SCRATCH_DIR = process.env.SCRATCH_DIR || path.join(os.tmpdir(), 'knowledgeverse-scratch');
 const ROOT = process.cwd();
 
 function cleanViProse(s: string): string {

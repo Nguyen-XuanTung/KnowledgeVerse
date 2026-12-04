@@ -83,7 +83,8 @@ export function loadCorpus(): LoadedCorpus {
   const lessons: Lesson[] = [];
   const quizzes: QuizQuestion[] = [];
   for (const file of listJsonFiles(path.join(CONTENT_DIR, 'domains'))) {
-    if (file.endsWith('quizzes.json') || file.includes(`${path.sep}quizzes${path.sep}`)) {
+    const base = path.basename(file);
+    if (base.startsWith('quizzes') || file.includes(`${path.sep}quizzes${path.sep}`)) {
       const data = readJsonSafe<QuizQuestion[]>(file, []);
       if (Array.isArray(data)) quizzes.push(...data);
     } else {

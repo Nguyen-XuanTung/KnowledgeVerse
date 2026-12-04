@@ -1,0 +1,239 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-04-01",
+    "slug": "tai-sao-chi-can-23-nguoi-xac-suat-trung-sinh-nhat-vuot-50-phan-tram",
+    "title": "Tại sao chỉ cần 23 người thì xác suất trùng sinh nhật vượt 50%?",
+    "domainId": "dom-04",
+    "branchId": "br-04-01",
+    "conceptIds": [
+      "con-04-01",
+      "con-04-02"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "aliases": [
+      "nghịch lý sinh nhật",
+      "birthday paradox",
+      "xác suất phần bù",
+      "mô phỏng Monte Carlo"
+    ],
+    "tags": [
+      "xác suất",
+      "tổ hợp",
+      "nghịch lý sinh nhật",
+      "Monte Carlo",
+      "trực giác toán học"
+    ],
+    "heroAssetId": "diag-04-birthday-pairs",
+    "visualAssetIds": [
+      "diag-04-birthday-pairs"
+    ],
+    "videoIds": [
+      "OUQVhnuTMVU"
+    ],
+    "simulationId": "sim-36",
+    "prerequisiteLessonIds": [],
+    "relatedLessonIds": [
+      "les-04-02",
+      "les-01-01"
+    ],
+    "quickSummary": "Nghịch lý sinh nhật không mâu thuẫn về logic mà chỉ trái với trực giác tuyến tính của con người. Trong một phòng gồm 23 người, ta không đi tìm người trùng sinh nhật với riêng mình (chỉ có 22 cặp so sánh), mà xét bất kỳ hai người nào trùng nhau trong tổng số 23 × 22 / 2 = 253 cặp độc lập, đẩy xác suất trùng lên chính xác 50,73%.",
+    "exploreSections": {
+      "context": "Nếu bước vào một lớp học có 23 học sinh và hỏi liệu có ít nhất hai bạn cùng ngày sinh nhật hay không, đa số mọi người sẽ đoán xác suất chỉ quanh mức 23/365, tức khoảng 6%. Thực tế toán học lại cho kết quả lớn hơn 50%, và với một đội bóng đá 23 người cộng trọng tài trên sân, việc trùng sinh nhật xảy ra nhiều hơn cả việc tung đồng xu ngửa.",
+      "explanation": "Lý do trực giác bị đánh lừa nằm ở sự nhầm lẫn giữa hai bài toán hoàn toàn khác nhau. Nếu cố định ngày sinh của riêng bạn và hỏi trong 22 người còn lại có ai trùng với bạn hay không, bạn chỉ có 22 cặp so sánh nên xác suất trùng đúng là thấp (khoảng 5,86%). Nhưng nghịch lý sinh nhật hỏi xác suất có ít nhất một cặp bất kỳ trong 23 người trùng sinh nhật nhau. Khi người thứ nhất không chỉ so với bạn mà mọi người đều có thể ghép đôi với nhau, số cặp so sánh tăng theo hàm bậc hai n(n-1)/2. Với n = 23, số cặp đạt 23 × 22 / 2 = 253 cặp. Để tính nhanh xác suất chính xác, ta tính phần bù: xác suất tất cả 23 người đều có ngày sinh khác nhau hoàn toàn. Người thứ nhất chọn tự do 365/365; người thứ hai chỉ còn 364/365 ngày chưa dùng; người thứ ba còn 363/365; tiếp tục nhân đến người thứ 23 là 343/365. Tích của 23 phân số này bằng 0,4927, tức xác suất mọi người khác ngày sinh là 49,27%. Lấy 1 trừ đi phần bù đó, ta được xác suất có ít nhất hai người trùng sinh nhật là 50,73%. Nếu chạy mô phỏng Monte Carlo lặp lại hàng nghìn phòng ngẫu nhiên 23 người, tần suất thực nghiệm hội tụ ngay sát mức 50,73% này.",
+      "everydayExample": "Trong một giải bóng đá World Cup gồm 32 đội tuyển với 23 cầu thủ mỗi đội, thống kê qua nhiều kỳ giải cho thấy thường có hơn một nửa số đội sở hữu ít nhất một cặp cầu thủ cùng ngày và tháng sinh nhật. Ngay cả trong một phòng họp công ty cỡ vừa khoảng 30 người (435 cặp), xác suất trùng sinh nhật đã vọt lên hơn 70%.",
+      "mechanism": "Sức mạnh của nghịch lý đến từ tăng trưởng tổ hợp C(n, 2) = n(n-1)/2 kết hợp với tính chất nhân của xác suất độc lập. Với mô hình chuẩn hóa giả định một năm có 365 ngày với xác suất sinh đồng đều như nhau và bỏ qua năm nhuận 29/2 cùng các cặp sinh đôi cùng trứng, xác suất không trùng giảm nhanh theo hàm gần mũ khi số cặp vượt ngưỡng hàng trăm. Với n = 50 người (1.225 cặp), xác suất trùng lên tới 97,04%; với n = 70 người, xác suất vượt qua 99,9%. Trong thực tế dân số học, ngày sinh có tính mùa vụ nhẹ (không hoàn toàn đồng đều 1/365), điều này thực ra càng làm xác suất trùng thực tế hơi cao hơn một chút so với giá trị lý thuyết 50,73%.",
+      "commonMisconceptions": [
+        "Cần tới ít nhất 183 người (một nửa số ngày trong năm) mới đạt xác suất trùng sinh nhật 50%: đây là lỗi ước lượng tuyến tính từ phép chia 365/2; ngay cả với bài toán dễ hơn nhiều là tìm người trùng ngày sinh với riêng bạn, bạn vẫn cần tới 253 người mới đạt xác suất trên 50%, chứ không phải 183, còn với bất kỳ cặp nào trong nhóm thì chỉ cần 23 người.",
+        "Mô phỏng Monte Carlo luôn phải cho ra đúng 50,73% trong 100 lần chạy thử: do biến động ngẫu nhiên ở cỡ mẫu nhỏ, 100 lần thử có thể dao động khoảng 41% đến 60%, và chỉ tiệm cận sát 50,73% khi tăng số phép thử lên hàng nghìn hoặc hàng chục nghìn.",
+        "Nếu tính thêm ngày 29/2 hoặc tính mùa vụ sinh nở thì nghịch lý biến mất: thực tế sự phân bố không đều nhẹ giữa các tháng còn làm xác suất trùng tăng nhẹ chứ không làm giảm xuống."
+      ],
+      "realWorldApplications": [
+        "An toàn thông tin và mật mã học: thiết kế độ dài bit của hàm băm mật mã (như SHA-256) nhằm chống lại tấn công ngày sinh (birthday attack), nơi kẻ tấn công chỉ cần thử khoảng căn bậc hai của không gian đầu ra là dễ tìm thấy hai thông điệp trùng mã băm.",
+        "Kiểm định chất lượng bộ sinh số giả ngẫu nhiên và phát hiện va chạm khóa định danh (UUID) trong hệ thống phân tán quy mô lớn.",
+        "Ước lượng xác suất trùng hợp ngẫu nhiên trong điều tra dữ liệu y tế, hồ sơ ADN hoặc phân tích trùng lặp cơ sở dữ liệu."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Nghịch lý sinh nhật (thường gắn với Richard von Mises năm 1939) là ví dụ kinh điển minh họa sự khác biệt giữa phép cộng tuyến tính n/365 và không gian cặp tổ hợp bậc hai C(n,2). Trong xác suất, biến cố 'có ít nhất một cặp trùng' dễ tính nhất thông qua biến cố đối lập 'mọi phần tử đều phân biệt'.",
+      "detailedMechanism": "Khi mô hình hóa N ngày đồng đều (N = 365) cho n lựa chọn độc lập, xác suất không có va chạm là P_khác = prod_{i=0}^{n-1} (1−i/N). Dùng xấp xỉ Taylor bậc nhất 1−x xấp xỉ e^{-x} cho x nhỏ, ta thu được P_khác xấp xỉ exp(−sum_{i=0}^{n-1} i/N) = exp(−n(n-1)/(2N)). Đặt P_khác = 0,5 suy ra n(n-1)/(2N) xấp xỉ ln(2), hay n xấp xỉ sqrt(2 N ln 2) xấp xỉ 1,177 sqrt(N). Thay N = 365 cho ngay xấp xỉ 22,5, giải thích chính xác vì sao ngưỡng 50% rơi ngay tại số nguyên n = 23 và tổng quát hóa thành quy tắc căn bậc hai N trong mật mã học.",
+      "empiricalData": "Tính toán chính xác với 365 ngày đồng đều (không năm nhuận): tại n = 22, xác suất trùng là 47,57%; tại n = 23, xác suất trùng là 50,73%; tại n = 30 là 70,63%; tại n = 50 là 97,04%; và tại n = 70 là 99,92%. Trong hàm băm n-bit (không gian N = 2^n giá trị), xác suất đụng độ vượt 50% sau khoảng 2^(n/2) phép thử.",
+      "keyExperimentsOrMethods": "Phương pháp Monte Carlo sử dụng bộ sinh số ngẫu nhiên với hạt giống (seed) cố định cho phép kiểm chứng trực quan: mỗi lần thử rút ngẫu nhiên n số nguyên từ 1 đến 365 có hoàn lại và kiểm tra xem có giá trị lặp lại hay không. Độ lệch chuẩn của ước lượng tỷ lệ p qua M phép thử giảm theo tỷ lệ sqrt(p(1-p)/M).",
+      "scholarlyPerspectives": "Trong mật mã học và khoa học máy tính, nguyên lý nghịch lý sinh nhật là cơ sở định cỡ cho chuẩn hàm băm: để đảm bảo mức an toàn 128 bit chống đụng độ, hàm băm cần đầu ra ít nhất 256 bit (như SHA-256), vì tấn công ngày sinh chỉ tốn cỡ 2^128 phép tính thay vì 2^256.",
+      "limitsAndOpenQuestions": "Mô hình 365 ngày chuẩn hóa bỏ qua năm nhuận 29/2 (tần suất khoảng 1/1.461), các cặp sinh đôi cùng gia đình nếu lấy mẫu trong cùng lớp học hay cộng đồng hẹp, và biến động sinh theo mùa (tháng cuối hè hoặc đầu thu thường có tỷ lệ sinh cao hơn nhẹ ở nhiều quốc gia)."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Thay vì đứng một mình tìm xem trong 22 người kia có ai sinh cùng ngày với riêng bạn không, hãy tưởng tượng cả 23 người bắt tay kiểm tra sinh nhật với tất cả mọi người khác trong phòng. Lúc đó không chỉ có 22 cái bắt tay, mà có tới 253 cái bắt tay! Có quá nhiều cơ hội để hai người bất kỳ trùng ngày sinh nên tỷ lệ vượt quá một nửa rất nhanh.",
+      "everydayAnalogy": "Giống như trò ghép đôi trong một buổi họp mặt: nếu bạn chỉ đi hỏi từng người xem có cùng quê với mình không thì khó tìm, nhưng nếu để mọi người tự hỏi lẫn nhau xem có hai người nào cùng quê không thì khả năng xuất hiện ít nhất một cặp đồng hương cao hơn gấp bội.",
+      "whyTrueEvidence": "Bằng chứng gồm chứng minh đại số chính xác tích 23 phân số cho ra 1 trừ 0,4927 bằng 0,5073 (50,73%), xấp xỉ giải tích 1,177 sqrt(365) và hàng nghìn phép mô phỏng Monte Carlo độc lập trong sim-36 đều hội tụ về đúng mức 50,73%.",
+      "furtherReadingNotes": [
+        "MIT OpenCourseWare (Introduction to Probability and Statistics): Phân tích biến cố phần bù và nghịch lý sinh nhật.",
+        "Royal Society / Cryptography Primer: Tấn công ngày sinh (Birthday attack) đối với hàm băm mật mã.",
+        "Thử mô phỏng Monte Carlo sim-36 tại n = 23 (50,73%) và n = 50 (97,04%), rồi đổi seed để quan sát dao động mẫu quanh đường lý thuyết."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-04-01",
+        "title": "Xác suất trùng sinh nhật chính xác và số cặp so sánh",
+        "latex": "P(\\text{trùng}) = 1 - \\prod_{i=0}^{n-1} \\frac{365 - i}{365} \\quad ; \\quad \\text{Số cặp} = \\frac{n(n-1)}{2}",
+        "meaning": "Tính xác suất có ít nhất hai người trong nhóm n người trùng ngày sinh thông qua phần bù tất cả đều khác ngày sinh, gắn liền với số cặp bắt tay tăng theo bậc hai.",
+        "variables": [
+          {
+            "symbol": "n",
+            "name": "Số người trong nhóm",
+            "unit": "người"
+          },
+          {
+            "symbol": "P(\\text{trùng})",
+            "name": "Xác suất có ít nhất một cặp trùng sinh nhật",
+            "unit": "không thứ nguyên (0 đến 1)"
+          }
+        ],
+        "conditions": "Giả định một năm có 365 ngày sinh với xác suất đồng đều 1/365 cho mỗi người độc lập, bỏ qua ngày 29/2 và anh em sinh đôi.",
+        "workedExample": "Tại n = 23, số cặp so sánh là 23 × 22 / 2 = 253 cặp. Tích xác suất 23 người khác ngày sinh là (365/365) × (364/365) × ... × (343/365) = 0,492703. Do đó P(trùng) = 1 trừ 0,492703 bằng 0,507297, tức 50,73%.",
+        "limits": "Không áp dụng trực tiếp nếu trong nhóm có nhiều cặp sinh đôi hoặc phân bố ngày sinh thực tế lệch mạnh khỏi giả định đồng đều 365 ngày."
+      }
+    ],
+    "claimIds": [
+      "clm-04-01-01",
+      "clm-04-01-02",
+      "clm-04-01-03"
+    ],
+    "sourceIds": [
+      "src-mit-ocw",
+      "src-royal-society"
+    ],
+    "lastReviewedDate": "2026-12-04"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-04-02",
+    "slug": "nghich-ly-monty-hall-dinh-luat-so-lon-va-phan-phoi-chuan",
+    "title": "Nghịch lý Monty Hall, định luật số lớn và phân phối chuẩn",
+    "domainId": "dom-04",
+    "branchId": "br-04-02",
+    "conceptIds": [
+      "con-04-04",
+      "con-04-05"
+    ],
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 8,
+    "readingMinutesDeep": 15,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "aliases": [
+      "bài toán Monty Hall",
+      "xác suất có điều kiện",
+      "định luật số lớn",
+      "định lý giới hạn trung tâm và phân phối chuẩn"
+    ],
+    "tags": [
+      "xác suất có điều kiện",
+      "Monty Hall",
+      "định luật số lớn",
+      "phân phối chuẩn",
+      "thống kê"
+    ],
+    "heroAssetId": "mat-mandelbrot-fractal",
+    "visualAssetIds": [
+      "mat-mandelbrot-fractal",
+      "diag-04-birthday-pairs"
+    ],
+    "videoIds": [],
+    "simulationId": "sim-40",
+    "prerequisiteLessonIds": [
+      "les-04-01"
+    ],
+    "relatedLessonIds": [
+      "les-04-01",
+      "les-05-01"
+    ],
+    "quickSummary": "Trong bài toán Monty Hall, việc đổi sang cửa còn lại làm tăng gấp đôi cơ hội thắng từ 1/3 lên 2/3 vì hành động mở cửa sai có chủ đích của người dẫn đã dồn thông tin xác suất. Trong chuỗi thử nghiệm lặp lại, định luật số lớn đảm bảo tần suất thực nghiệm hội tụ về xác suất lý thuyết, còn định lý giới hạn trung tâm giải thích vì sao trung bình của nhiều yếu tố ngẫu nhiên độc lập luôn tạo nên đường cong phân phối chuẩn hình chuông.",
+    "exploreSections": {
+      "context": "Con người thường mắc hai sai lầm lớn khi đánh giá sự ngẫu nhiên: tin rằng hai lựa chọn còn lại luôn chia đều 50/50 bất kể thông tin bổ sung, và kỳ vọng các chuỗi ngắn vài lần tung đồng xu phải cân bằng ngay lập tức. Xác suất có điều kiện, định luật số lớn và phân phối chuẩn cung cấp bộ khung chính xác để sửa những lệch lạc trực giác đó.",
+      "explanation": "Trong trò chơi Monty Hall, có 3 cánh cửa đóng kín: sau một cửa là chiếc xe hơi, sau hai cửa kia là dê. Bạn chọn ngẫu nhiên một cửa (giả sử cửa số 1), nên xác suất bạn chọn trúng xe ngay từ đầu là 1/3, còn xác suất xe nằm ở hai cửa kia gộp lại là 2/3. Tiếp theo, người dẫn chương trình (người biết chắc vị trí xe) mở một trong hai cửa bạn không chọn mà chắc chắn chỉ có dê (chẳng hạn cửa số 3), rồi hỏi bạn có muốn đổi sang cửa số 2 không. Nhiều người nghĩ chỉ còn hai cửa nên tỷ lệ là 50/50. Nhưng thực ra nếu bạn đổi cửa, bạn thắng đúng trong trường hợp ban đầu bạn chọn trúng dê (xác suất 2/3), và chỉ thua khi ban đầu bạn đã may mắn chọn trúng xe (xác suất 1/3). Nếu chơi thử 3.000 ván trong mô phỏng Monty Hall (sim-37), định luật số lớn đảm bảo tỷ lệ thắng khi đổi cửa hội tụ sát 66,7% còn giữ nguyên chỉ khoảng 33,3%. Tương tự, khi lấy trung bình nhiều biến ngẫu nhiên độc lập có cùng phân phối bất kỳ (dù phẳng hoàn toàn như gieo xúc xắc hay phân phối đều trong sim-40), biểu đồ tần suất của các giá trị trung bình mẫu nhanh chóng uốn thành đường cong hình chuông đối xứng gọi là phân phối chuẩn.",
+      "everydayExample": "Chiều cao của hàng nghìn người trưởng thành, sai số đo đạc bằng thước hoặc điểm trung bình nhiều bài kiểm tra nhỏ đều phân bố gần đường cong hình chuông, tập trung dày quanh mức trung bình và thưa dần ở hai đuôi. Đó là vì mỗi kết quả là tổng hợp của hàng chục yếu tố di truyền, dinh dưỡng và môi trường nhỏ cộng lại với nhau.",
+      "mechanism": "Cơ chế của Monty Hall dựa trên định lý Bayes: hành động của người dẫn không phải phép mở ngẫu nhiên vô tình không trúng xe, mà là phép lọc có điều kiện bắt buộc né chiếc xe, nhờ vậy dồn toàn bộ khối xác suất 2/3 của cặp cửa chưa chọn vào duy nhất cánh cửa còn đóng. Về mặt hội tụ thống kê, định luật số lớn phát biểu rằng trung bình mẫu của các biến ngẫu nhiên độc lập cùng phân phối hội tụ về kỳ vọng lý thuyết khi cỡ mẫu n tiến ra vô cùng. Còn định lý giới hạn trung tâm (CLT) khẳng định phân phối của trung bình mẫu được chuẩn hóa sẽ hội tụ về phân phối chuẩn với phương sai thu hẹp theo tỷ lệ 1/n, ngay cả khi biến gốc ban đầu không hề có dạng chuông (kể cả phân phối đều phẳng).",
+      "commonMisconceptions": [
+        "Sau khi mở một cửa có dê, hai cửa còn lại có xác suất bằng nhau 50/50: xác suất chỉ là 50/50 nếu người dẫn mở cửa hoàn toàn ngẫu nhiên và tình cờ không trúng xe; khi người dẫn biết vị trí xe và luôn né xe, thông tin điều kiện làm cửa đổi mang xác suất 2/3.",
+        "Định luật số lớn nghĩa là nếu đồng xu vừa ra 5 lần sấp liên tiếp thì lần thứ 6 chắc chắn dễ ra ngửa hơn để bù lại: mỗi lần tung độc lập vẫn có xác suất 50/50 (ngụy biện con bạc); định luật số lớn chỉ nói tỷ lệ tích lũy tiến gần 50% khi số lần tung đủ lớn chứ không tạo lực kéo bù trừ ở lượt kế tiếp.",
+        "Mọi hiện tượng tự nhiên và tài chính đều tuân theo phân phối chuẩn: nhiều hiện tượng có cấu trúc tự đồng dạng hoặc đuôi dày (như biến động cực đoan thị trường hay độ dài đường bờ biển fractal) không thể mô tả đầy đủ bằng phân phối chuẩn."
+      ],
+      "realWorldApplications": [
+        "Thiết kế thử nghiệm A/B trực tuyến và thử nghiệm lâm sàng để tính cỡ mẫu n đủ lớn nhằm phân biệt tín hiệu thật với nhiễu ngẫu nhiên dựa trên định lý giới hạn trung tâm.",
+        "Cập nhật xác suất chẩn đoán y khoa và bộ lọc thư rác theo quy tắc Bayes khi có thêm thông tin bằng chứng mới.",
+        "Kiểm soát sai số quy trình sản xuất công nghiệp (Six Sigma) dựa trên độ lệch chuẩn của phân phối chuẩn."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Xác suất có điều kiện P(A|B) = P(A giao B) / P(B) cho phép cập nhật mức độ tin cậy khi biết biến cố B đã xảy ra. Luật số lớn yếu (Khinchin) và luật số lớn mạnh (Kolmogorov) đặt nền móng cho phép ước lượng tần suất, trong khi định lý giới hạn trung tâm Lindeberg-Lévy gắn tổng các biến độc lập với phân phối Gaussian.",
+      "detailedMechanism": "Gọi X_1, ..., X_n là các biến ngẫu nhiên độc lập cùng phân phối có kỳ vọng mu và phương sai hữu hạn sigma^2 > 0. Khi đó trung bình mẫu X_bar_n có kỳ vọng mu và độ lệch chuẩn sigma / sqrt(n). Khi n tăng gấp 4 lần, bề rộng phân phối chuẩn của trung bình mẫu thu hẹp đi một nửa (sai số chuẩn giảm 2 lần). Với bài toán Monty Hall tổng quát có N cửa (1 xe, N-1 dê) và người dẫn mở N-2 cửa có dê, xác suất thắng khi đổi sang cửa còn lại tăng lên (N-1)/N; khi N = 100, giữ cửa chỉ thắng 1% còn đổi cửa thắng tới 99%.",
+      "empiricalData": "Trong mô phỏng phân phối đều trên [0, 1] (có mu = 0,5 và độ lệch chuẩn sigma = 1/sqrt(12) xấp xỉ 0,289), khi lấy cỡ mẫu n = 1, biểu đồ là hình chữ nhật phẳng; nhưng chỉ cần n = 15, phân phối trung bình mẫu đã tạo hình chuông rõ rệt với độ lệch chuẩn thu hẹp còn khoảng 0,289 / sqrt(15) xấp xỉ 0,075. Trong phân phối chuẩn, khoảng mu cộng trừ 1, 2 và 3 độ lệch chuẩn chứa lần lượt khoảng 68,27%, 95,45% và 99,73% tổng xác suất.",
+      "keyExperimentsOrMethods": "Máy Galton (bảng đinh rơi bi) do Francis Galton giới thiệu thế kỷ 19 minh họa vật lý cách hàng trăm quả bi rẽ trái phải ngẫu nhiên qua từng hàng đinh tích tụ thành đúng đường cong hình chuông nhị thức tiệm cận phân phối chuẩn. Trên máy tính, mô phỏng Monty Hall (sim-37) và mô phỏng CLT (sim-40) tái hiện tức thời sự hội tụ này với số ván thử lớn.",
+      "scholarlyPerspectives": "Nghịch lý Monty Hall từng gây tranh cãi gay gắt năm 1990 khi Marilyn vos Savant trả lời đúng nên đổi cửa, thu hút hàng nghìn thư phản đối kể cả từ một số nhà toán học do đánh mất giả định người dẫn mở cửa có hiểu biết. Ngày nay bài toán trở thành giáo trình chuẩn cho xác suất có điều kiện. Song song đó, hình học fractal như tập hợp Mandelbrot cho thấy thế giới toán học còn chứa những cấu trúc không trơn và phân phối luật lũy thừa nằm ngoài phạm vi đường cong chuông cổ điển.",
+      "limitsAndOpenQuestions": "Định lý giới hạn trung tâm đòi hỏi các biến phải có phương sai hữu hạn và mức độ độc lập nhất định. Với các phân phối đuôi nặng có phương sai vô hạn (như phân phối Cauchy hoặc một số phân phối Pareto), trung bình mẫu không hội tụ về phân phối chuẩn mà tuân theo phân phối ổn định Lévy."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Trong Monty Hall, cánh cửa bạn chọn lúc đầu chỉ giữ 1/3 cơ hội trúng xe, còn hai cánh cửa bạn bỏ lại cùng nhau nắm tới 2/3 cơ hội. Khi người dẫn chỉ ra một cửa chắc chắn là dê trong hai cửa đó, toàn bộ 2/3 cơ hội không biến mất mà dồn hết vào cánh cửa đóng còn lại, nên đổi cửa là thắng gấp đôi!",
+      "everydayAnalogy": "Hãy tưởng tượng trò chơi có 100 cánh cửa: bạn chọn cửa số 1 (cơ hội trúng 1%). Người dẫn biết đáp án liền mở 98 cửa sai và chỉ để lại cửa số 73. Rõ ràng cửa số 73 được 'sống sót' qua phép lọc có chủ đích nên giữ tới 99% cơ hội chứa giải thưởng.",
+      "whyTrueEvidence": "Bằng chứng gồm liệt kê đầy đủ không gian mẫu 3 trường hợp đồng xác suất cho thấy chiến lược đổi cửa thắng trong 2 trên 3 trường hợp, thí nghiệm mô phỏng 3.000 ván hội tụ sát 66,7% và kết quả biểu đồ chuông từ máy Galton lẫn mô phỏng định lý giới hạn trung tâm.",
+      "furtherReadingNotes": [
+        "MIT OpenCourseWare: Xác suất có điều kiện, định lý Bayes và định lý giới hạn trung tâm.",
+        "Thử mô phỏng sim-37 với 3.000 ván để kiểm chứng tỷ lệ thắng khi đổi cửa hội tụ sát 66,7% so với 33,3% khi giữ cửa.",
+        "Mở mô phỏng sim-40 và so sánh biểu đồ tại n = 1 (phân phối đều phẳng) với n = 15 (đường cong hình chuông chuẩn)."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-04-02",
+        "title": "Xác suất Monty Hall và Định lý giới hạn trung tâm (CLT)",
+        "latex": "P(\\text{thắng khi đổi}) = \\frac{2}{3} \\quad ; \\quad \\bar{X}_n \\xrightarrow{d} \\mathcal{N}\\left(\\mu, \\frac{\\sigma^2}{n}\\right)",
+        "meaning": "Cập nhật xác suất có điều kiện làm chiến lược đổi cửa trong Monty Hall thắng 2/3 trường hợp; còn trung bình của n biến độc lập cùng phân phối hội tụ về phân phối chuẩn với phương sai thu hẹp theo n.",
+        "variables": [
+          {
+            "symbol": "\\bar{X}_n",
+            "name": "Trung bình mẫu của n quan sát độc lập",
+            "unit": "cùng đơn vị với X"
+          },
+          {
+            "symbol": "\\mu",
+            "name": "Kỳ vọng lý thuyết của biến gốc",
+            "unit": "cùng đơn vị với X"
+          },
+          {
+            "symbol": "\\sigma^2",
+            "name": "Phương sai của biến gốc",
+            "unit": "đơn vị bình phương"
+          },
+          {
+            "symbol": "n",
+            "name": "Cỡ mẫu trên mỗi lần lấy trung bình",
+            "unit": "số mẫu"
+          }
+        ],
+        "conditions": "Monty Hall giả định người dẫn biết vị trí giải thưởng và luôn mở một cửa không có xe; CLT yêu cầu các biến độc lập (hoặc tương quan yếu) và phương sai hữu hạn.",
+        "workedExample": "Với biến đều trên [0, 1] có trung bình 0,5 và độ lệch chuẩn 0,289, khi lấy trung bình mỗi mẫu gồm n = 16 lần rút, trung bình mẫu vẫn quanh 0,5 nhưng độ lệch chuẩn giảm còn 0,289 / sqrt(16) = 0,072 và dạng phân phối chuyển thành hình chuông.",
+        "limits": "Nếu người dẫn mở ngẫu nhiên vô tình có thể trúng xe (và loại bỏ các ván lộ xe) thì xác suất còn lại trở thành 50/50; CLT cũng không cho phân phối chuẩn nếu dữ liệu gốc có phương sai vô hạn."
+      }
+    ],
+    "claimIds": [
+      "clm-04-02-01",
+      "clm-04-02-02",
+      "clm-04-02-03"
+    ],
+    "sourceIds": [
+      "src-mit-ocw",
+      "src-royal-society"
+    ],
+    "lastReviewedDate": "2026-12-04"
+  }
+]

@@ -1,0 +1,151 @@
+[
+  {
+    "id": "qz-20-01-01",
+    "domainId": "dom-20",
+    "lessonId": "les-20-01",
+    "conceptId": "con-20-01",
+    "format": "simulation_prediction",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Trong mô phỏng cổng logic (sim-52), nếu chọn cổng XOR và đặt đầu vào A = 1, B = 1 thì đầu ra là bao nhiêu?",
+    "options": [
+      "0, vì cổng XOR chỉ xuất 1 khi hai đầu vào khác nhau",
+      "1, vì cả hai đầu vào đều đang ở mức logic cao",
+      "0, vì mọi cổng logic có hai đầu vào bằng 1 đều xuất 0",
+      "2, vì hai tín hiệu mức 1 cộng lại tăng gấp đôi điện áp"
+    ],
+    "correctAnswer": "0, vì cổng XOR chỉ xuất 1 khi hai đầu vào khác nhau",
+    "explanation": "Cổng XOR (Exclusive OR) trả về 1 khi đúng một trong hai đầu vào bằng 1. Khi A = 1 và B = 1, bit tổng trong phép cộng nhị phân là 0 và bit nhớ sang hàng cao hơn (do cổng AND tính) là 1.",
+    "distractorRationales": {
+      "1, vì cả hai đầu vào đều đang ở mức logic cao": "Đó là hành vi của cổng AND hoặc cổng OR, không phải cổng XOR.",
+      "0, vì mọi cổng logic có hai đầu vào bằng 1 đều xuất 0": "Cổng AND và cổng OR đều xuất 1 khi A = 1 và B = 1.",
+      "2, vì hai tín hiệu mức 1 cộng lại tăng gấp đôi điện áp": "Mạch logic nhị phân chỉ có hai trạng thái bit là 0 và 1, không có bit giá trị 2."
+    },
+    "sourceId": "src-mit-ocw",
+    "simulationId": "sim-52"
+  },
+  {
+    "id": "qz-20-01-02",
+    "domainId": "dom-20",
+    "lessonId": "les-20-01",
+    "conceptId": "con-20-02",
+    "format": "simulation_prediction",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Dựa vào quy tắc trọng số nhị phân trong mô phỏng sim-53, chuỗi 8 bit 01000001 tương ứng với số thập phân nào (mã ASCII của chữ cái A)?",
+    "options": [
+      "65",
+      "64",
+      "33",
+      "129"
+    ],
+    "correctAnswer": "65",
+    "explanation": "Từ phải sang trái (chỉ số 0 đến 7), bit bằng 1 nằm ở vị trí 6 (2^6 = 64) và vị trí 0 (2^0 = 1), nên giá trị thập phân là 64 + 1 = 65.",
+    "distractorRationales": {
+      "33": "Số 33 là 32 + 1, tương ứng chuỗi 00100001.",
+      "64": "Số 64 ứng với chuỗi 01000000 vì thiếu bit cuối ở vị trí 2^0.",
+      "129": "Số 129 là 128 + 1, tương ứng chuỗi 10000001."
+    },
+    "sourceId": "src-mit-ocw",
+    "simulationId": "sim-53"
+  },
+  {
+    "id": "qz-20-01-03",
+    "domainId": "dom-20",
+    "lessonId": "les-20-01",
+    "conceptId": "con-20-03",
+    "format": "simulation_prediction",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Kết hợp hiểu biết về chu kỳ thực thi của CPU và mô phỏng thuật toán sắp xếp (sim-54): khi số phần tử tăng từ 100 lên 1.000, vì sao thuật toán O(n log n) tiết kiệm rất nhiều chu kỳ CPU hơn thuật toán O(n^2)?",
+    "options": [
+      "Vì số phép so sánh của O(n^2) tăng gấp 100 lần khi n tăng 10 lần, trong khi O(n log n) tăng chậm hơn nhiều",
+      "Vì thuật toán O(n log n) tự động ép xung nhịp CPU lên gấp đôi mà không tốn thêm điện năng",
+      "Vì bộ nhớ RAM không cần lưu trữ dữ liệu khi chạy thuật toán O(n log n)",
+      "Vì thuật toán O(n^2) chỉ chạy được trên hệ thập phân chứ không chạy trên bit nhị phân"
+    ],
+    "correctAnswer": "Vì số phép so sánh của O(n^2) tăng gấp 100 lần khi n tăng 10 lần, trong khi O(n log n) tăng chậm hơn nhiều",
+    "explanation": "Khi n tăng từ 100 lên 1.000 (gấp 10 lần), n^2 tăng gấp 100 lần (từ 10.000 lên 1.000.000 phép), còn n log2(n) chỉ tăng từ khoảng 664 lên gần 10.000 phép, giúp giảm mạnh số chu kỳ Fetch-Decode-Execute của CPU.",
+    "distractorRationales": {
+      "Vì thuật toán O(n log n) tự động ép xung nhịp CPU lên gấp đôi mà không tốn thêm điện năng": "Thuật toán phần mềm không thay đổi tần số xung nhịp phần cứng của CPU.",
+      "Vì bộ nhớ RAM không cần lưu trữ dữ liệu khi chạy thuật toán O(n log n)": "Mọi thuật toán sắp xếp đều phải đọc và ghi dữ liệu trong bộ nhớ.",
+      "Vì thuật toán O(n^2) chỉ chạy được trên hệ thập phân chứ không chạy trên bit nhị phân": "Mọi thuật toán trên máy tính số đều thực thi dưới dạng mã máy nhị phân."
+    },
+    "sourceId": "src-mit-ocw",
+    "simulationId": "sim-54"
+  },
+  {
+    "id": "qz-20-02-01",
+    "domainId": "dom-20",
+    "lessonId": "les-20-02",
+    "conceptId": "con-20-16",
+    "format": "image_identification",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Quan sát sơ đồ đường đi gói tin qua Internet (diag-20-internet-packets): bước nào chịu trách nhiệm chuyển tên miền thân thiện (như example.org) thành địa chỉ IP dạng số trước khi gói tin lên đường?",
+    "options": [
+      "Hệ thống phân giải tên miền DNS",
+      "Giao thức kiểm soát truyền tải TCP",
+      "Lớp mã hóa truyền tải TLS",
+      "Lớp sợi quang phản xạ toàn phần"
+    ],
+    "correctAnswer": "Hệ thống phân giải tên miền DNS",
+    "explanation": "DNS đóng vai trò danh bạ phân tán giúp trình duyệt tra cứu địa chỉ IP tương ứng với tên miền, sau đó mới gửi gói tin IP và thiết lập phiên TCP/TLS tới máy chủ.",
+    "distractorRationales": {
+      "Giao thức kiểm soát truyền tải TCP": "TCP bảo đảm gói tin đến đủ và đúng thứ tự sau khi đã có địa chỉ IP đích.",
+      "Lớp mã hóa truyền tải TLS": "TLS mã hóa và xác thực kênh truyền sau khi kết nối tầng vận chuyển được mở.",
+      "Lớp sợi quang phản xạ toàn phần": "Cáp quang là môi trường truyền xung ánh sáng vật lý, không tra cứu tên miền."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "qz-20-02-02",
+    "domainId": "dom-20",
+    "lessonId": "les-20-02",
+    "conceptId": "con-20-17",
+    "format": "simulation_prediction",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Trong mô phỏng truyền gói tin mạng (sim-56), vì sao việc nâng cấp đường truyền từ 50 Mbps lên 500 Mbps trên tuyến cáp quang dài 12.000 km hầu như không thể đưa độ trễ ping về gần 0 ms?",
+    "options": [
+      "Vì tốc độ lan truyền xung ánh sáng trong thủy tinh bị giới hạn khoảng 200.000 km/s",
+      "Vì băng thông càng cao thì bộ định tuyến càng phải chia gói tin nhỏ hơn và chậm hơn",
+      "Vì giao thức DNS luôn giữ gói tin lại 100 ms ở mọi chặng định tuyến",
+      "Vì cáp quang chỉ truyền được ánh sáng vào ban ngày khi có đủ nguồn sáng"
+    ],
+    "correctAnswer": "Vì tốc độ lan truyền xung ánh sáng trong thủy tinh bị giới hạn khoảng 200.000 km/s",
+    "explanation": "Băng thông cao giúp đẩy gói tin vào dây nhanh hơn, nhưng thời gian tín hiệu đi hết quãng đường 12.000 km (khứ hồi 24.000 km) bị chặn dưới bởi tốc độ ánh sáng trong sợi thủy tinh (~200.000 km/s), tương đương khoảng 120 ms khứ hồi.",
+    "distractorRationales": {
+      "Vì băng thông càng cao thì bộ định tuyến càng phải chia gói tin nhỏ hơn và chậm hơn": "Kích thước MTU của gói tin IP (thường 1.500 byte) không bị thu nhỏ khi tăng băng thông.",
+      "Vì giao thức DNS luôn giữ gói tin lại 100 ms ở mọi chặng định tuyến": "DNS chỉ tham gia lúc phân giải tên miền ban đầu, không can thiệp vào từng gói tin truyền sau đó.",
+      "Vì cáp quang chỉ truyền được ánh sáng vào ban ngày khi có đủ nguồn sáng": "Cáp quang dùng tia laser hoặc LED phát sáng bên trong lõi sợi kín hoàn toàn."
+    },
+    "sourceId": "src-rfc-ietf",
+    "simulationId": "sim-56"
+  },
+  {
+    "id": "qz-20-02-03",
+    "domainId": "dom-20",
+    "lessonId": "les-20-02",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Giao thức TLS (tạo nên HTTPS) giải quyết rủi ro nào khi gói tin của bạn đi qua nhiều bộ định tuyến trung gian trên Internet công cộng?",
+    "options": [
+      "Mã hóa nội dung, phát hiện sửa đổi dữ liệu và xác thực danh tính máy chủ qua chứng chỉ số",
+      "Ẩn hoàn toàn địa chỉ IP đích để không bộ định tuyến nào biết cần chuyển gói tin tới đâu",
+      "Xác minh nội dung bài viết trên trang web đó có trung thực về mặt khoa học hay không",
+      "Tăng tốc độ ánh sáng bên trong lõi cáp quang vượt qua giới hạn vật lý"
+    ],
+    "correctAnswer": "Mã hóa nội dung, phát hiện sửa đổi dữ liệu và xác thực danh tính máy chủ qua chứng chỉ số",
+    "explanation": "TLS bảo vệ tính bí mật và toàn vẹn của phần nội dung (payload) và chứng thực tên miền máy chủ, trong khi phần tiêu đề địa chỉ IP vẫn cần đọc được để các bộ định tuyến chuyển tiếp gói tin.",
+    "distractorRationales": {
+      "Ẩn hoàn toàn địa chỉ IP đích để không bộ định tuyến nào biết cần chuyển gói tin tới đâu": "Nếu giấu địa chỉ IP đích ở gói IP thông thường thì bộ định tuyến không thể định tuyến gói tin tới máy chủ.",
+      "Xác minh nội dung bài viết trên trang web đó có trung thực về mặt khoa học hay không": "TLS chỉ xác thực danh tính kỹ thuật của tên miền, không kiểm định chất lượng hay sự thật của thông tin.",
+      "Tăng tốc độ ánh sáng bên trong lõi cáp quang vượt qua giới hạn vật lý": "Mã hóa không thể làm tín hiệu truyền nhanh hơn tốc độ ánh sáng trong môi trường cáp."
+    },
+    "sourceId": "src-rfc-ietf"
+  }
+]

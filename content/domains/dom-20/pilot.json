@@ -1,0 +1,277 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-20-01",
+    "slug": "bit-nhi-phan-cong-logic-va-cpu",
+    "title": "Từ bit nhị phân và cổng logic đến bộ xử lý CPU hiện đại",
+    "domainId": "dom-20",
+    "branchId": "br-20-01",
+    "conceptIds": [
+      "con-20-01",
+      "con-20-02",
+      "con-20-03"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "aliases": [
+      "he nhi phan",
+      "cong logic",
+      "bo vi xu ly cpu",
+      "transistor",
+      "dai so boole"
+    ],
+    "tags": [
+      "nhị phân",
+      "cổng logic",
+      "CPU",
+      "kiến trúc máy tính",
+      "thuật toán"
+    ],
+    "heroAssetId": "com-cpu-evolution",
+    "visualAssetIds": [
+      "com-cpu-evolution"
+    ],
+    "videoIds": [
+      "IAkj32VPcUE"
+    ],
+    "simulationId": "sim-52",
+    "prerequisiteLessonIds": [],
+    "relatedLessonIds": [
+      "les-20-02",
+      "les-22-02",
+      "les-21-01"
+    ],
+    "quickSummary": "Máy tính biểu diễn mọi con số, văn bản, hình ảnh bằng hai mức điện áp tượng trưng cho bit 0 và 1. Hàng tỷ công tắc bán dẫn transistor ghép thành các cổng logic như AND, OR, XOR và NAND để tạo nên mạch cộng, thanh ghi và bộ xử lý CPU thực thi hàng tỷ chu kỳ lệnh mỗi giây theo kiến trúc chương trình lưu sẵn.",
+    "exploreSections": {
+      "context": "Khi bạn gõ một phím hay chạm màn hình điện thoại, bên dưới lớp giao diện mượt mà chỉ tồn tại các xung điện áp đóng ngắt cực nhanh. Câu hỏi cốt lõi của khoa học máy tính là làm sao hai trạng thái đơn giản có dòng điện và không có dòng điện lại xử lý được phép toán phức tạp, đồ họa và phần mềm.",
+      "explanation": "Nền tảng đầu tiên là hệ nhị phân (base 2), trong đó mỗi chữ số gọi là một bit mang giá trị 0 hoặc 1, và 8 bit hợp thành 1 byte biểu diễn từ 0 đến 255. Để tính toán trên các bit này, kỹ sư dùng đại số Boole thông qua các cổng logic phần cứng: cổng AND chỉ xuất 1 khi cả hai đầu vào bằng 1, cổng OR xuất 1 khi ít nhất một đầu vào bằng 1, cổng NOT đảo bit, còn cổng XOR xuất 1 khi hai đầu vào khác nhau. Đáng chú ý, cổng NAND là cổng phổ quát vì chỉ cần kết hợp nhiều cổng NAND là dựng được mọi mạch logic khác.",
+      "everydayExample": "Công tắc cầu thang hai chiều trong nhà bật đèn khi một công tắc ở trên và một công tắc ở dưới ở trạng thái khác nhau, nhưng tắt đèn khi cả hai cùng gạt về một phía. Hành vi đó chính là bảng chân trị của cổng XOR, thành phần dùng để tính chữ số tổng trong mạch cộng nhị phân của CPU.",
+      "mechanism": "Ghép cổng XOR (tính tổng) và cổng AND (tính bit nhớ) tạo ra mạch bán cộng (half-adder); nối tiếp hàng chục mạch cộng toàn phần cho phép CPU cộng số 64 bit trong một nhịp xung. Bộ xử lý trung tâm CPU gồm khối điều khiển (CU), khối số học và logic (ALU) cùng các thanh ghi tốc độ cực cao. CPU vận hành theo chu kỳ ba bước liên tục: Nạp lệnh (Fetch) từ bộ nhớ thông qua bộ đếm chương trình, Giải mã lệnh (Decode) để biết cần làm phép gì, và Thực thi lệnh (Execute) trên ALU rồi ghi kết quả lại thanh ghi hoặc RAM. Hiệu năng phần mềm không chỉ phụ thuộc tốc độ phần cứng mà còn phụ thuộc độ phức tạp thuật toán như O(n log n) so với O(n^2).",
+      "commonMisconceptions": [
+        "Hiểu nhầm rằng CPU hiểu trực tiếp ngôn ngữ lập trình như Python hay JavaScript. Thực tế CPU chỉ giải mã chuỗi bit mã máy cụ thể (tập lệnh x86 hoặc ARM); mọi ngôn ngữ bậc cao đều phải qua trình biên dịch hoặc thông dịch.",
+        "Cho rằng tăng xung nhịp GHz là cách duy nhất tăng tốc máy tính. Từ giữa thập niên 2000, giới hạn tản nhiệt khiến các hãng chuyển sang tăng số nhân xử lý, tối ưu bộ nhớ đệm L1/L2/L3 và thiết kế thuật toán hiệu quả hơn.",
+        "Tưởng rằng bit 0 là hoàn toàn mất điện 0 V tuyệt đối. Trong thực tế mạch số, bit 0 và 1 tương ứng hai dải điện áp chuẩn (ví dụ dưới 0,3 V và quanh 1,0 V) nhằm chống nhiễu."
+      ],
+      "realWorldApplications": [
+        "Bộ xử lý 64 bit trong điện thoại thông minh và máy tính xách tay xử lý hàng tỷ phép tính dấu phẩy động mỗi giây.",
+        "Mạch logic khả trình FPGA và chip tăng tốc chuyên dụng phục vụ viễn thông, thiết bị y tế và tính toán khoa học.",
+        "Thuật toán sắp xếp và tìm kiếm tối ưu giúp cơ sở dữ liệu phản hồi trong vài mili giây trên hàng triệu bản ghi."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Năm 1937, Claude Shannon chứng minh trong luận văn thạc sĩ tại MIT rằng đại số Boole mô tả chính xác hoạt động của mạch rơle đóng ngắt, đặt nền móng cho thiết kế mạch số. Kiến trúc von Neumann (1945) tiếp tục hợp nhất dữ liệu và mã lệnh vào cùng một không gian bộ nhớ, giúp máy tính chuyển từ thiết bị chuyên dụng gắn dây cứng sang cỗ máy đa năng nạp phần mềm linh hoạt.",
+      "detailedMechanism": "Trong công nghệ CMOS hiện đại, mỗi cổng logic được tạo bởi cặp transistor PMOS và NMOS bổ trợ, chỉ tiêu thụ dòng điện đáng kể vào thời điểm chuyển trạng thái từ 0 sang 1 hoặc ngược lại. Để không lãng phí thời gian chờ RAM vốn chậm hơn CPU hàng trăm chu kỳ xung nhịp, bộ xử lý hiện đại dùng kỹ thuật đường ống lệnh (pipelining), dự đoán nhánh (branch prediction), thực thi ngoài thứ tự và hệ thống phân cấp bộ nhớ đệm (L1, L2, L3 cache) khai thác tính cục bộ của dữ liệu.",
+      "empiricalData": "Từ bộ vi xử lý thương mại Intel 4004 ra mắt năm 1971 với 2.300 transistor ở tiến trình 10 micromet, các chip máy chủ và máy tính hiện đại tính đến giai đoạn 2024 đến 2025 đã tích hợp hơn 50 tỷ đến 100 tỷ transistor trên tiến trình 3 nanomet đến 4 nanomet.",
+      "keyExperimentsOrMethods": "Thiết kế mạch tích hợp VLSI, kiểm chứng mô phỏng cổng logic cấp thanh ghi (RTL) và đo lường độ phức tạp thời gian thuật toán trên bộ dữ liệu kích thước tăng dần.",
+      "scholarlyPerspectives": "Trong khi kiến trúc von Neumann thống trị điện toán phổ thông suốt tám thập kỷ, giới nghiên cứu kiến trúc máy tính hiện thảo luận nút thắt cổ chai truyền dữ liệu giữa CPU và bộ nhớ (von Neumann bottleneck), thúc đẩy hướng điện toán trong bộ nhớ và kiến trúc chuyên biệt cho trí tuệ nhân tạo.",
+      "limitsAndOpenQuestions": "Khi kích thước transistor tiến sát giới hạn vài nguyên tử, hiệu ứng xuyên hầm lượng tử và tản nhiệt giới hạn khả năng thu nhỏ truyền thống, đặt ra câu hỏi về tương lai của chip 3D, quang tử và máy tính lượng tử."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Hãy hình dung CPU như một đầu bếp làm việc cực nhanh trong căn bếp nhỏ: thanh ghi là nguyên liệu ngay trên thớt, bộ nhớ đệm là gia vị trên kệ tay với, RAM là tủ lạnh, còn ổ cứng là kho hàng dưới tầng hầm. Mọi món ăn phức tạp đều được chia thành chuỗi thao tác cực nhỏ dựa trên công tắc 0 và 1.",
+      "everydayAnalogy": "Hệ nhị phân và cổng logic giống như hệ thống biển báo đường sắt có hai trạng thái đóng hoặc mở kết hợp với nhau: chỉ từ những ngã rẽ đơn giản, mạng lưới đường ray đủ lớn có thể điều phối hàng nghìn chuyến tàu đi đúng lộ trình.",
+      "whyTrueEvidence": "Mọi thiết bị điện tử số từ đồng hồ điện tử đến siêu máy tính đều được chế tạo và kiểm nghiệm dựa trên phương trình chuyển mạch Boole của Shannon (1937) và kiến trúc tập lệnh phần cứng chuẩn hóa.",
+      "furtherReadingNotes": [
+        "Thử nghiệm trực tiếp 3 mô phỏng đi kèm trong mục Thí nghiệm: sim-52 (Cổng logic AND, OR, XOR, NAND), sim-53 (Hệ nhị phân 8-bit) và sim-54 (Thuật toán sắp xếp từng bước).",
+        "Xem tài liệu nhập môn kiến trúc máy tính trên MIT OpenCourseWare (6.004 / Computation Structures)."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-20-01-binary",
+        "title": "Biểu diễn số nguyên không dấu 8 bit (1 byte)",
+        "latex": "N = \\sum_{i=0}^{7} b_i \\cdot 2^i",
+        "meaning": "Giá trị thập phân của một byte bằng tổng từng bit nhân với lũy thừa của 2 tương ứng theo vị trí từ phải sang trái.",
+        "variables": [
+          {
+            "symbol": "N",
+            "name": "Giá trị số nguyên thập phân",
+            "unit": "Không đơn vị (0 đến 255)"
+          },
+          {
+            "symbol": "b_i",
+            "name": "Giá trị bit tại vị trí i",
+            "unit": "0 hoặc 1"
+          },
+          {
+            "symbol": "i",
+            "name": "Chỉ số vị trí bit từ 0 đến 7",
+            "unit": "Số nguyên"
+          }
+        ],
+        "conditions": "Áp dụng cho số nguyên không dấu 8 bit (uint8).",
+        "workedExample": "Chuỗi nhị phân 00101010 có bit bằng 1 tại vị trí i = 5, i = 3 và i = 1. Tổng giá trị là 32 + 8 + 2 = 42.",
+        "limits": "Để biểu diễn số âm cần quy ước bù 2 (two's complement), còn số thực cần chuẩn dấu phẩy động IEEE 754."
+      },
+      {
+        "id": "frm-20-01-halfadder",
+        "title": "Phép cộng hai bit đơn (Half Adder)",
+        "latex": "S = A \\oplus B \\quad ; \\quad C = A \\land B",
+        "meaning": "Tổng S của hai bit được tính bằng cổng XOR và bit nhớ C sang hàng cao hơn được tính bằng cổng AND.",
+        "variables": [
+          {
+            "symbol": "A, B",
+            "name": "Hai bit đầu vào",
+            "unit": "0 hoặc 1"
+          },
+          {
+            "symbol": "S",
+            "name": "Bit tổng ở hàng hiện tại",
+            "unit": "0 hoặc 1"
+          },
+          {
+            "symbol": "C",
+            "name": "Bit nhớ (Carry)",
+            "unit": "0 hoặc 1"
+          }
+        ],
+        "conditions": "Cộng hai bit độc lập chưa tính bit nhớ từ hàng thấp hơn truyền vào.",
+        "workedExample": "Khi A = 1 và B = 1, cổng XOR cho S = 0 và cổng AND cho C = 1, tạo kết quả nhị phân 10 (tức số 2 thập phân).",
+        "limits": "Khi cộng số nhiều bit cần mạch cộng toàn phần (Full Adder) nhận thêm bit nhớ đầu vào."
+      }
+    ],
+    "claimIds": [
+      "clm-20-01-01",
+      "clm-20-01-02",
+      "clm-20-01-03"
+    ],
+    "sourceIds": [
+      "src-mit-ocw"
+    ],
+    "lastReviewedDate": "2026-12-04"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-20-02",
+    "slug": "internet-hoat-dong-ra-sao",
+    "title": "Internet hoạt động ra sao?",
+    "domainId": "dom-20",
+    "branchId": "br-20-02",
+    "conceptIds": [
+      "con-20-04",
+      "con-20-16",
+      "con-20-17"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 15,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "aliases": [
+      "internet hoat dong ra sao",
+      "tcp ip dns tls",
+      "goi tin mang",
+      "cap quang bien",
+      "do tre ping"
+    ],
+    "tags": [
+      "Internet",
+      "DNS",
+      "TCP/IP",
+      "TLS",
+      "cáp quang"
+    ],
+    "heroAssetId": "com-fiber-optic",
+    "visualAssetIds": [
+      "com-fiber-optic",
+      "diag-20-internet-packets"
+    ],
+    "videoIds": [
+      "IADOV8UZO34",
+      "-ShwJqAalOk"
+    ],
+    "simulationId": "sim-56",
+    "prerequisiteLessonIds": [
+      "les-20-01"
+    ],
+    "relatedLessonIds": [
+      "les-20-01",
+      "les-22-02",
+      "les-24-01"
+    ],
+    "quickSummary": "Internet là mạng lưới các mạng máy tính kết nối bằng cáp quang, sóng vô tuyến và bộ định tuyến, vận hành dựa trên bộ giao thức chuẩn mở. Khi bạn mở một trang web, DNS dịch tên miền sang địa chỉ IP, dữ liệu được cắt thành nhiều gói tin chuyển mạch qua các nút mạng, TCP bảo đảm gói tin đến đủ và đúng thứ tự, còn TLS mã hóa nội dung để ngăn nghe lén trên đường truyền.",
+    "exploreSections": {
+      "context": "Mỗi giây có hàng tỷ yêu cầu tải trang web, gửi tin nhắn hay phát video đi xuyên qua đại dương trên hệ thống cáp quang ngầm dưới đáy biển. Điều kỳ diệu là không có một máy chủ trung tâm nào điều khiển toàn bộ Internet, nhưng dữ liệu từ Hà Nội vẫn tìm đúng đến một máy chủ ở châu Âu hay châu Mỹ chỉ trong khoảng một phần mười giây.",
+      "explanation": "Quy trình truy cập web diễn ra theo nhiều tầng giao thức phối hợp chặt chẽ. Đầu tiên, hệ thống tên miền DNS (Domain Name System) hoạt động như danh bạ phân tán để tra cứu tên miền dễ nhớ thành địa chỉ IP dạng số của máy chủ đích. Tiếp theo, giao thức IP gắn địa chỉ nguồn và địa chỉ đích lên từng mảnh dữ liệu nhỏ gọi là gói tin (packet), rồi các bộ định tuyến (router) dọc đường chuyển tiếp từng chặng dựa trên bảng định tuyến. Vì IP chỉ chuyển tiếp theo nỗ lực tốt nhất và gói tin có thể đi lạc hoặc thất lạc, giao thức TCP đứng phía trên thiết lập kết nối, đánh số thứ tự từng gói và yêu cầu gửi lại gói bị mất. Cuối cùng, lớp bảo mật TLS (trên HTTPS) xác thực danh tính máy chủ qua chứng chỉ số và thỏa thuận khóa mã hóa để các trạm trung gian không đọc hay sửa được nội dung.",
+      "everydayExample": "Gửi một cuốn sách dày qua đường bưu điện bằng cách xé thành từng trang đánh số từ 1 đến 200, bỏ mỗi trang vào một phong bì có ghi địa chỉ người nhận là cách hoạt động của TCP/IP. Các phong bì có thể đi qua những xe tải khác nhau và đến lệch thứ tự, nhưng người nhận dựa vào số trang để ghép lại nguyên vẹn cuốn sách và nhắn lại người gửi gửi bù nếu thiếu trang số 47.",
+      "mechanism": "Ở lớp vật lý, hầu hết lưu lượng liên lục địa chạy bằng xung ánh sáng trong lõi sợi thủy tinh siêu tinh khiết của cáp quang nhờ hiện tượng phản xạ toàn phần. Tuy nhiên, ánh sáng trong lõi thủy tinh chiết suất khoảng 1,5 truyền chậm hơn chân không, chỉ đạt khoảng 200.000 km/s. Vì thế, ngay cả khi bạn nâng cấp gói cước Internet gia đình từ 50 Mbps lên 500 Mbps (tăng băng thông, tức lượng bit đẩy vào ống mỗi giây), độ trễ lan truyền vật lý cho một gói tin đi vòng qua quãng đường 12.000 km vẫn có ngưỡng sàn không thể giảm xuống bằng không.",
+      "commonMisconceptions": [
+        "Nhầm lẫn giữa băng thông (Mbps) và độ trễ (ping/ms). Băng thông giống như số làn xe trên cao tốc, còn độ trễ phụ thuộc vào tốc độ ánh sáng trong cáp quang và quãng đường địa lý.",
+        "Cho rằng dữ liệu Internet đi qua vệ tinh là chủ yếu. Thực tế hơn 95% lưu lượng liên lục địa toàn cầu truyền qua mạng lưới cáp quang biển dưới đáy đại dương vì độ trễ thấp hơn nhiều và dung lượng lớn hơn hàng nghìn lần so với vệ tinh địa tĩnh.",
+        "Nghĩ rằng biểu tượng ổ khóa HTTPS bảo đảm trang web đó đáng tin cậy về nội dung. Giao thức TLS chỉ mã hóa đường truyền giữa bạn và tên miền máy chủ đã xác thực, không kiểm chứng xem chủ sở hữu tên miền đó có nói sự thật hay không."
+      ],
+      "realWorldApplications": [
+        "Hệ thống thanh toán trực tuyến và ngân hàng số dựa vào TLS 1.3 để bảo vệ mật khẩu và thông tin thẻ.",
+        "Mạng phân phối nội dung (CDN) đặt bản sao dữ liệu gần người dùng hơn để cắt giảm độ trễ vật lý trên cáp quang.",
+        "Truyền hình trực tuyến và gọi video dùng giao thức tối ưu độ trễ kết hợp điều chỉnh tốc độ bit thích ứng khi nghẽn mạng."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Internet được xây dựng trên nguyên lý thiết kế đầu cuối (end-to-end principle) và chuyển mạch gói (packet switching) do Paul Baran và Donald Davies đề xuất độc lập vào thập niên 1960, thay thế mô hình chuyển mạch kênh cứng nhắc của mạng điện thoại cũ. Nhờ chia nhỏ dữ liệu và định tuyến động, một tuyến cáp bị đứt không làm sập toàn mạng vì giao thức BGP tự động chuyển lưu lượng sang đường dự phòng.",
+      "detailedMechanism": "Khi trình duyệt mở kết nối HTTPS, quy trình chuẩn bắt đầu bằng bắt tay ba bước TCP (SYN, SYN-ACK, ACK) để đồng bộ số thứ tự ban đầu, nối tiếp bằng bắt tay TLS 1.3 dùng thuật toán trao đổi khóa bất đối xứng như ECDHE và xác thực chữ ký số qua chuỗi chứng chỉ X.509. Sau đó, toàn bộ dữ liệu HTTP được mã hóa đối xứng tốc độ cao bằng thuật toán như AES-GCM hoặc ChaCha20-Poly1305. Trên hạ tầng liên mạng, các hệ thống tự trị (AS) trao đổi thông tin đường đi bằng giao thức BGP (Border Gateway Protocol).",
+      "empiricalData": "Theo các thông số kỹ thuật chuẩn IETF RFC 8446 (TLS 1.3, năm 2018) và dữ liệu đo đạc hạ tầng viễn thông quốc tế đến năm 2024, bắt tay TLS 1.3 giảm xuống còn 1 vòng khứ hồi (1-RTT) thay vì 2 vòng như TLS 1.2, trong khi thời gian khứ hồi vật lý thuần túy trên tuyến cáp quang dài 12.000 km đạt ngưỡng tối thiểu khoảng 120 ms trước khi tính trễ xếp hàng tại bộ định tuyến.",
+      "keyExperimentsOrMethods": "Phân tích gói tin bằng bộ bắt gói (packet capture), đo lộ trình chặng qua traceroute và mô phỏng tách bạch trễ lan truyền với trễ truyền gói.",
+      "scholarlyPerspectives": "Trong cộng đồng kỹ thuật mạng IETF, giao thức QUIC (RFC 9000, năm 2021) tích hợp sẵn vận chuyển tin cậy và mã hóa TLS 1.3 chạy trên nền UDP nhằm khắc phục hiện tượng nghẽn đầu hàng (head-of-line blocking) của TCP truyền thống trên web hiện đại (HTTP/3).",
+      "limitsAndOpenQuestions": "Hệ thống định tuyến BGP và DNS truyền thống vốn thiết kế dựa trên sự tin cậy lẫn nhau giữa các nhà mạng nên vẫn đối mặt thách thức về chiếm quyền tuyến BGP hoặc đầu độc bộ nhớ đệm nếu thiếu mở rộng bảo mật như RPKI và DNSSEC."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Để gửi một bức ảnh qua Internet: DNS tìm số nhà của người nhận, IP dán tem địa chỉ lên từng mảnh ảnh nhỏ, TCP kiểm đếm để không sót mảnh nào, TLS bỏ các mảnh vào két sắt khóa mật mã, còn cáp quang bắn các tia sáng đi dưới đáy biển.",
+      "everydayAnalogy": "Băng thông là độ rộng của ống nước, còn độ trễ là thời gian giọt nước đầu tiên chảy từ đầu ống tới cuối ống. Dù ống nước to gấp mười lần, giọt nước vẫn cần từng ấy thời gian để đi hết chiều dài đường ống.",
+      "whyTrueEvidence": "Kiến trúc TCP/IP, DNS và TLS được chuẩn hóa công khai trong các tài liệu RFC của IETF (như RFC 791, RFC 9293, RFC 8446) và có thể kiểm chứng trực tiếp bằng công cụ traceroute hoặc mô phỏng mạng.",
+      "furtherReadingNotes": [
+        "Trải nghiệm mô phỏng sim-56 (Truyền gói tin mạng và độ trễ) để tách bạch tốc độ ánh sáng trong cáp quang với băng thông đường truyền.",
+        "Tham khảo đặc tả chuẩn tại RFC Editor của IETF (rfc-editor.org)."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-20-02-latency",
+        "title": "Độ trễ truyền một gói tin qua tuyến cáp quang",
+        "latex": "t_{\\text{truyền}} = \\frac{d}{v_{\\text{quang}}} + \\frac{L_{\\text{gói}}}{B}",
+        "meaning": "Tổng thời gian đưa một gói tin tới đích gồm thời gian tín hiệu ánh sáng đi hết chiều dài cáp quang cộng thời gian đẩy toàn bộ bit của gói tin ra đường truyền.",
+        "variables": [
+          {
+            "symbol": "d",
+            "name": "Chiều dài tuyến cáp quang",
+            "unit": "km"
+          },
+          {
+            "symbol": "v_{\\text{quang}}",
+            "name": "Tốc độ ánh sáng trong lõi thủy tinh (c/n)",
+            "unit": "km/s (~200.000 km/s)"
+          },
+          {
+            "symbol": "L_{\\text{gói}}",
+            "name": "Kích thước gói tin",
+            "unit": "bit (ví dụ 12.000 bit = 1.500 byte)"
+          },
+          {
+            "symbol": "B",
+            "name": "Băng thông đường truyền",
+            "unit": "bit/s"
+          }
+        ],
+        "conditions": "Chưa tính trễ xử lý và trễ xếp hàng tại các bộ định tuyến trung gian.",
+        "workedExample": "Với khoảng cách d = 10.000 km, trễ lan truyền một chiều là 10.000 / 200.000 = 0,05 giây (50 ms), tức khứ hồi tối thiểu 100 ms. Với gói 1.500 byte (12.000 bit) trên mạng 50 Mbps, thời gian đẩy gói chỉ là 0,24 ms, nhỏ hơn rất nhiều so với trễ lan truyền địa lý.",
+        "limits": "Khi mạng tắc nghẽn hoặc mất gói phải truyền lại bằng TCP, độ trễ thực tế tăng lên đáng kể."
+      }
+    ],
+    "claimIds": [
+      "clm-20-02-01",
+      "clm-20-02-02",
+      "clm-20-02-03"
+    ],
+    "sourceIds": [
+      "src-rfc-ietf",
+      "src-w3c-web",
+      "src-mit-ocw"
+    ],
+    "lastReviewedDate": "2026-12-04"
+  }
+]

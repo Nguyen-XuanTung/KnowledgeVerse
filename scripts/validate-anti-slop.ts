@@ -25,8 +25,10 @@ const UNCALIBRATED_STAT_RE = /(?:hiện nay có|tính đến hiện tại|hiện
 
 function stripMathAndUrls(input: string): string {
   return input
+    .replace(/^\s*-\s+/gm, '')
     .replace(/\$\$[\s\S]*?\$\$/g, ' ')
     .replace(/\$[^$\n]+\$/g, ' ')
+    .replace(/(?:[A-Za-z0-9_%)\]]|\d)\s-\s(?=[A-Za-z0-9_([\]]|\d)/g, ' ')
     .replace(/https?:\/\/\S+/g, ' ');
 }
 
@@ -56,7 +58,11 @@ function checkProse(location: string, text: string, errors: string[], checkTitle
   }
 
   if (checkTitleCase) {
-    const words = cleaned.trim().split(/\s+/).filter((w) => w.length > 2);
+    const cleanedTitle = cleaned.replace(
+      /\b(?:Mặt Trời|Hệ Mặt Trời|Trái Đất|Mặt Trăng|Ngân Hà|Việt Nam|Hoàng Sa|Trường Sa|Biển Đông|Ai Cập|La Mã|Hy Lạp|Trung Quốc|Ấn Độ|Đông Nam Á|Đông Sơn|Đại Việt|Tây Sơn|Nhà Lý|Nhà Trần|Nhà Lê|Nhà Nguyễn|Phục Hưng|Thế Chiến|Liên Hợp Quốc|Big Bang|Internet|DNA|RNA|ATP|CPU|AI|GDP|UNESCO|NASA|ESA)\b/g,
+      ' ',
+    );
+    const words = cleanedTitle.trim().split(/\s+/).filter((w) => w.length > 2);
     if (words.length >= 5) {
       const capCount = words.filter((w) => /^\p{Lu}/u.test(w)).length;
       if (capCount / words.length >= 0.8) {

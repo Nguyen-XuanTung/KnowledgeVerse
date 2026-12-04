@@ -116,7 +116,7 @@ export function WorldExplorerPage() {
               touchAction: touchZoomEnabled ? 'pan-x pan-y pinch-zoom' : 'pan-y',
             }}
           >
-            <svg viewBox="0 0 720 400" role="img" aria-label={activeMap.title} style={{ width: '100%', height: 'auto', display: 'block' }}>
+            <svg viewBox="0 0 720 400" role="img" aria-label={activeMap.title} style={{ width: '100%', maxHeight: '430px', height: 'auto', display: 'block', margin: '0 auto' }}>
               {features.map((feat, fIdx) => {
                 if (feat.geometry.type === 'Polygon') {
                   const rings = feat.geometry.coordinates as number[][][];
@@ -156,10 +156,38 @@ export function WorldExplorerPage() {
               {activeMap.markers.map((marker) => {
                 const [mx, my] = projectLonLat(marker.lon, marker.lat, activeMap.center, zoom);
                 const selected = marker.id === activeMarker?.id;
+                let textAnchor: 'start' | 'middle' | 'end' = 'middle';
+                let dx = 0;
+                let dy = -9;
+                if (marker.name.includes('Hoàng Sa')) {
+                  textAnchor = 'start';
+                  dx = 10;
+                  dy = 4;
+                } else if (marker.name.includes('Đà Nẵng')) {
+                  textAnchor = 'end';
+                  dx = -9;
+                  dy = 4;
+                } else if (marker.name.includes('Trường Sa')) {
+                  textAnchor = 'start';
+                  dx = 9;
+                  dy = 4;
+                } else if (marker.name.includes('Hồ Chí Minh')) {
+                  textAnchor = 'start';
+                  dx = 9;
+                  dy = -3;
+                } else if (marker.name.includes('Phú Quốc')) {
+                  textAnchor = 'end';
+                  dx = -9;
+                  dy = 3;
+                } else if (marker.name.includes('Cà Mau') || marker.name.includes('Đất Mũi')) {
+                  textAnchor = 'middle';
+                  dx = 0;
+                  dy = 15;
+                }
                 return (
                   <g key={marker.id} onClick={() => setActiveMarkerId(marker.id)} style={{ cursor: 'pointer' }}>
                     <circle cx={mx} cy={my} r={selected ? 7.5 : 5.5} fill={selected ? '#DC2626' : '#1D4ED8'} stroke="#FFFFFF" strokeWidth={1.5} />
-                    <text x={mx} y={my - 9} textAnchor="middle" fontSize="10.5" fill="#111827" fontWeight="600">
+                    <text x={mx + dx} y={my + dy} textAnchor={textAnchor} fontSize="10" fill="#111827" fontWeight="600">
                       {marker.name}
                     </text>
                   </g>

@@ -1,0 +1,151 @@
+[
+  {
+    "id": "qz-21-01-01",
+    "domainId": "dom-21",
+    "lessonId": "les-21-01",
+    "conceptId": "con-21-04",
+    "format": "simulation_prediction",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong mô phỏng thuật toán hạ gradient (sim-57) với hàm mục tiêu f(x) = (x-1)^2 + 0,5, điều gì xảy ra khi đặt tốc độ học quá lớn (ví dụ 1,05)?",
+    "options": [
+      "Bước cập nhật vọt lố qua điểm cực tiểu, làm giá trị x dao động mạnh và ngày càng phân kỳ",
+      "Mô hình tự động dừng lại chính xác tại điểm x = 1 sau đúng một bước",
+      "Độ dốc đạo hàm tự động bằng 0 nên trọng số không thể thay đổi thêm",
+      "Hàm mất mát biến mất hoàn toàn và không cần tính đạo hàm nữa"
+    ],
+    "correctAnswer": "Bước cập nhật vọt lố qua điểm cực tiểu, làm giá trị x dao động mạnh và ngày càng phân kỳ",
+    "explanation": "Với hàm f(x) = (x-1)^2 + 0,5, bước cập nhật là x_mới = x trừ 2*η*(x-1). Khi η > 1, hệ số nhân (1 trừ 2η) có trị tuyệt đối lớn hơn 1 nên mỗi bước lại nảy sang phía đối diện xa cực tiểu hơn trước.",
+    "distractorRationales": {
+      "Mô hình tự động dừng lại chính xác tại điểm x = 1 sau đúng một bước": "Để đi thẳng về x = 1 sau đúng 1 bước trên hàm bậc hai này cần η = 0,5, không phải 1,05.",
+      "Độ dốc đạo hàm tự động bằng 0 nên trọng số không thể thay đổi thêm": "Đạo hàm chỉ bằng 0 tại điểm cực tiểu x = 1, còn khi ở xa cực tiểu đạo hàm rất lớn.",
+      "Hàm mất mát biến mất hoàn toàn và không cần tính đạo hàm nữa": "Tốc độ học chỉ nhân vào gradient chứ không xóa hàm mục tiêu."
+    },
+    "sourceId": "src-stanford-ai",
+    "simulationId": "sim-57"
+  },
+  {
+    "id": "qz-21-01-02",
+    "domainId": "dom-21",
+    "lessonId": "les-21-01",
+    "conceptId": "con-21-10",
+    "format": "simulation_prediction",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Trong mô phỏng Perceptron và Sigmoid (sim-58), với trọng số w1 = 1,5, w2 = 1,5 và bias b = -1,0, đầu ra y_hat gần nhất với giá trị nào khi x1 = 1 và x2 = 1?",
+    "options": [
+      "Khoảng 0,88 (tín hiệu kích hoạt cao)",
+      "Đúng bằng 2,0 (bằng tổng z trước Sigmoid)",
+      "Khoảng 0,12 (tín hiệu gần tắt)",
+      "Đúng bằng 0,50 (ngưỡng trung tính)"
+    ],
+    "correctAnswer": "Khoảng 0,88 (tín hiệu kích hoạt cao)",
+    "explanation": "Ta tính z = 1,5(1) + 1,5(1) + (-1,0) = 2,0. Đưa qua hàm Sigmoid 1 / (1 + e^-2) cho kết quả khoảng 0,881, nằm gần mức 1 để biểu thị khả năng kích hoạt cao.",
+    "distractorRationales": {
+      "Đúng bằng 2,0 (bằng tổng z trước Sigmoid)": "2,0 là giá trị z trước khi qua hàm Sigmoid; hàm Sigmoid luôn nén kết quả về khoảng (0, 1).",
+      "Khoảng 0,12 (tín hiệu gần tắt)": "0,12 là giá trị của Sigmoid(-2), xảy ra khi z = -2 chứ không phải z = +2.",
+      "Đúng bằng 0,50 (ngưỡng trung tính)": "Sigmoid chỉ trả về 0,50 khi tổng z = 0."
+    },
+    "sourceId": "src-stanford-ai",
+    "simulationId": "sim-58"
+  },
+  {
+    "id": "qz-21-01-03",
+    "domainId": "dom-21",
+    "lessonId": "les-21-01",
+    "conceptId": "con-21-01",
+    "format": "image_identification",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Quan sát sơ đồ mạng nơ ron nhiều lớp (diag-21-neural-net): vai trò chính của mũi tên lan truyền ngược từ lớp đầu ra về các lớp trước là gì?",
+    "options": [
+      "Tính mức độ đóng góp của từng trọng số vào sai số dự đoán để điều chỉnh giảm mất mát",
+      "Xóa bỏ toàn bộ các lớp ẩn và biến mạng thành một phép cộng đơn giản",
+      "Thu thập thêm ảnh chụp từ Internet ngay trong lúc mô hình đang dự đoán",
+      "Đảo ngược đầu ra thành đầu vào để sinh ra dữ liệu thô ban đầu"
+    ],
+    "correctAnswer": "Tính mức độ đóng góp của từng trọng số vào sai số dự đoán để điều chỉnh giảm mất mát",
+    "explanation": "Lan truyền ngược dùng quy tắc dây chuyền vi phân tính đạo hàm của hàm mất mát theo từng trọng số từ lớp cuối ngược về lớp đầu, cung cấp hướng cập nhật cho thuật toán hạ gradient.",
+    "distractorRationales": {
+      "Xóa bỏ toàn bộ các lớp ẩn và biến mạng thành một phép cộng đơn giản": "Các lớp ẩn phi tuyến là yếu tố giúp mạng học đặc trưng phức tạp; lan truyền ngược chỉ điều chỉnh trọng số chứ không xóa lớp.",
+      "Thu thập thêm ảnh chụp từ Internet ngay trong lúc mô hình đang dự đoán": "Lan truyền ngược tính toán trên sai số của lô dữ liệu huấn luyện hiện có, không phải trình thu thập web.",
+      "Đảo ngược đầu ra thành đầu vào để sinh ra dữ liệu thô ban đầu": "Mũi tên ngược truyền tín hiệu gradient sai số, không tái tạo dữ liệu đầu vào."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "qz-21-02-01",
+    "domainId": "dom-21",
+    "lessonId": "les-21-02",
+    "conceptId": "con-21-19",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao một mô hình ngôn ngữ lớn có thể viết ra câu trả lời sai sự thật (ảo giác) bằng văn phong rất tự tin và trôi chảy?",
+    "options": [
+      "Vì mô hình tối ưu xác suất xuất hiện hợp ngữ cảnh của token tiếp theo chứ không kiểm chứng sự thật ngoài đời",
+      "Vì bộ xử lý GPU cố tình đảo ngẫu nhiên các con số trong câu trả lời để tiết kiệm điện",
+      "Vì toàn bộ dữ liệu huấn luyện trên Internet đều chứa 100% thông tin bịa đặt",
+      "Vì kiến trúc Transformer không thể xử lý văn bản có dấu câu tiếng Việt"
+    ],
+    "correctAnswer": "Vì mô hình tối ưu xác suất xuất hiện hợp ngữ cảnh của token tiếp theo chứ không kiểm chứng sự thật ngoài đời",
+    "explanation": "LLM dự đoán chuỗi token có xác suất ngôn ngữ cao nhất dựa trên mẫu học được; khi gặp câu hỏi ngoài vùng dữ liệu chắc chắn, nó vẫn tiếp tục ghép từ trôi chảy thay vì kiểm chứng với thực tế.",
+    "distractorRationales": {
+      "Vì bộ xử lý GPU cố tình đảo ngẫu nhiên các con số trong câu trả lời để tiết kiệm điện": "GPU thực hiện phép nhân ma trận chính xác theo trọng số và tham số lấy mẫu, không tự ý bịa số để tiết kiệm điện.",
+      "Vì toàn bộ dữ liệu huấn luyện trên Internet đều chứa 100% thông tin bịa đặt": "Dữ liệu huấn luyện chứa rất nhiều thông tin đúng, nhưng việc nén thống kê vào trọng số không tạo ra cơ chế tra cứu sự thật tuyệt đối.",
+      "Vì kiến trúc Transformer không thể xử lý văn bản có dấu câu tiếng Việt": "Tokenizer hiện đại xử lý bình thường tiếng Việt có dấu; ảo giác xảy ra ở cả tiếng Anh lẫn tiếng Việt."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "qz-21-02-02",
+    "domainId": "dom-21",
+    "lessonId": "les-21-02",
+    "conceptId": "con-21-04",
+    "format": "simulation_prediction",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Quan sát mô phỏng phân cụm K-Means (sim-59): cơ chế máy tính tự nhóm dữ liệu không gán nhãn vào K cụm dựa trên tiêu chí nào qua mỗi vòng lặp?",
+    "options": [
+      "Gán mỗi điểm về tâm cụm gần nhất rồi cập nhật tâm cụm thành trung bình tọa độ các điểm trong cụm đó",
+      "Đoán nhãn ngẫu nhiên cho từng điểm và giữ nguyên tâm cụm cố định không đổi",
+      "Chỉ giữ lại một cụm duy nhất và xóa bỏ mọi điểm nằm ở rìa dữ liệu",
+      "Sắp xếp các điểm theo thứ tự chữ cái của tên tệp dữ liệu"
+    ],
+    "correctAnswer": "Gán mỗi điểm về tâm cụm gần nhất rồi cập nhật tâm cụm thành trung bình tọa độ các điểm trong cụm đó",
+    "explanation": "Thuật toán K-Means lặp lại hai bước gán nhãn theo khoảng cách gần nhất và dịch chuyển tâm cụm về trung bình nhóm điểm, làm giảm tổng bình phương khoảng cách trong cụm.",
+    "distractorRationales": {
+      "Đoán nhãn ngẫu nhiên cho từng điểm và giữ nguyên tâm cụm cố định không đổi": "Nếu không cập nhật tâm cụm và không gán theo khoảng cách, thuật toán không hội tụ về cấu trúc cụm.",
+      "Chỉ giữ lại một cụm duy nhất và xóa bỏ mọi điểm nằm ở rìa dữ liệu": "K-Means giữ toàn bộ điểm dữ liệu và phân chia vào đúng K cụm.",
+      "Sắp xếp các điểm theo thứ tự chữ cái của tên tệp dữ liệu": "Phân cụm hình học dựa trên khoảng cách trong không gian vector đặc trưng, không dựa trên tên tệp."
+    },
+    "sourceId": "src-stanford-ai",
+    "simulationId": "sim-59"
+  },
+  {
+    "id": "qz-21-02-03",
+    "domainId": "dom-21",
+    "lessonId": "les-21-02",
+    "conceptId": "con-21-25",
+    "format": "simulation_prediction",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Trong mô phỏng ranh giới quyết định tuyến tính (sim-60), kết hợp với vấn đề đạo đức AI, nhận định nào sau đây phản ánh đúng giới hạn của một bộ phân loại AI?",
+    "options": [
+      "Ranh giới thẳng không tách được dữ liệu xoắn phức tạp, và mô hình sẽ sao chép thiên kiến nếu dữ liệu nhãn lịch sử bị lệch",
+      "Đường phân tách tuyến tính luôn đạt độ chính xác 100% bất kể phân bố dữ liệu ra sao",
+      "Chỉ cần đặt lại độ dốc đường thẳng là mọi thiên kiến xã hội trong dữ liệu tự động biến mất",
+      "Bộ phân loại AI tự chịu trách nhiệm pháp lý thay cho tổ chức triển khai khi ra quyết định sai"
+    ],
+    "correctAnswer": "Ranh giới thẳng không tách được dữ liệu xoắn phức tạp, và mô hình sẽ sao chép thiên kiến nếu dữ liệu nhãn lịch sử bị lệch",
+    "explanation": "Một mặt phẳng tuyến tính không phân loại được các mẫu phi tuyến lồng nhau, đồng thời bất kỳ mô hình học máy nào cũng phản ánh sự mất cân bằng hoặc định kiến sẵn có trong tập dữ liệu huấn luyện.",
+    "distractorRationales": {
+      "Đường phân tách tuyến tính luôn đạt độ chính xác 100% bất kể phân bố dữ liệu ra sao": "Dữ liệu không phân tách tuyến tính (như bài toán XOR hoặc hai vòng tròn đồng tâm) không thể tách bằng một đường thẳng.",
+      "Chỉ cần đặt lại độ dốc đường thẳng là mọi thiên kiến xã hội trong dữ liệu tự động biến mất": "Chỉnh một tham số không giải quyết được vấn đề đại diện thiếu hoặc gắn nhãn thiên lệch trong dữ liệu gốc.",
+      "Bộ phân loại AI tự chịu trách nhiệm pháp lý thay cho tổ chức triển khai khi ra quyết định sai": "Hệ thống phần mềm không phải chủ thể pháp lý; trách nhiệm kiểm định và giải trình thuộc về con người và tổ chức vận hành."
+    },
+    "sourceId": "src-sep-philosophy",
+    "simulationId": "sim-60"
+  }
+]

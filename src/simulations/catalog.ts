@@ -114,7 +114,7 @@ export const SIMULATION_CATALOG: SimSpec[] = [
     assumptions: ['Bỏ qua hấp thụ khí quyển biến thiên theo mây và độ ẩm'],
     limitations: ['Không tính đến trễ nhiệt đại dương (đỉnh nóng thường rơi sau hạ chí vài tuần)'],
     challengePrompt: 'Đặt độ nghiêng trục bằng 0 độ và thay đổi ngày trong năm từ 1 đến 365 để kiểm tra.',
-    relatedLessonIds: ['les-02-01'],
+    relatedLessonIds: ['les-01-01', 'les-11-01'],
   },
   {
     id: 'sim-06',
@@ -757,7 +757,7 @@ export const SIMULATION_CATALOG: SimSpec[] = [
     assumptions: ['Người dẫn chương trình biết vị trí giải thưởng và luôn mở một cửa không có xe'],
     limitations: ['Nếu người dẫn mở ngẫu nhiên và vô tình lộ xe thì quy tắc xác suất thay đổi'],
     challengePrompt: 'Tăng số ván lên 3000 để xem tỷ lệ thắng hội tụ sát 66.7% và 33.3%.',
-    relatedLessonIds: ['les-04-01'],
+    relatedLessonIds: ['les-04-02'],
   },
   {
     id: 'sim-38',
@@ -961,7 +961,7 @@ export const SIMULATION_CATALOG: SimSpec[] = [
     assumptions: ['Lãi suất cố định hàng năm, chưa trừ lạm phát hoặc thuế'],
     limitations: ['Lợi suất thực tế trên thị trường biến động và có thể âm trong ngắn hạn'],
     challengePrompt: 'Đặt lãi suất 9%/năm và kiểm tra Quy tắc 72 (~8 năm gấp đôi).',
-    relatedLessonIds: ['les-17-01'],
+    relatedLessonIds: ['les-17-02'],
   },
   {
     id: 'sim-48',
@@ -1022,7 +1022,7 @@ export const SIMULATION_CATALOG: SimSpec[] = [
     assumptions: ['Phân phối lợi suất hàng năm chuẩn hóa độc lập'],
     limitations: ['Đây là mô hình giáo dục xác suất, không phải công cụ dự báo hay tư vấn đầu tư'],
     challengePrompt: 'Giữ lợi suất 8%, tăng biến động từ 5% lên 30% để thấy độ phân tán các kịch bản.',
-    relatedLessonIds: ['les-17-01'],
+    relatedLessonIds: ['les-17-02'],
   },
   {
     id: 'sim-51',
@@ -1043,7 +1043,7 @@ export const SIMULATION_CATALOG: SimSpec[] = [
     assumptions: ['Giá bán và biến phí đơn vị không đổi theo quy mô'],
     limitations: ['Chưa tính dòng tiền theo thời điểm thu nợ hay khấu hao thuế'],
     challengePrompt: 'Giảm giá bán từ 10 xuống 7 và xem sản lượng hòa vốn tăng gấp đôi.',
-    relatedLessonIds: ['les-17-01'],
+    relatedLessonIds: ['les-17-02'],
   },
   {
     id: 'sim-52',

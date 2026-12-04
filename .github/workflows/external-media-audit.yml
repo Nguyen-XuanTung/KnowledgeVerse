@@ -1,0 +1,19 @@
+name: External Media and Video Health Audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 0'
+
+jobs:
+  audit-media:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci
+      - run: npx tsx scripts/fetch-verified-media.ts --check
+      - run: npx tsx scripts/verify-videos.ts

@@ -29,14 +29,29 @@ function resolveTheme(pref: 'system' | 'light' | 'dark'): 'light' | 'dark' {
   return 'light';
 }
 
+function getInitialThemePref(): 'system' | 'light' | 'dark' {
+  if (typeof window !== 'undefined') {
+    const saved = localStorage.getItem('kv_theme');
+    if (saved === 'light' || saved === 'dark') {
+      return saved;
+    }
+  }
+  return 'system';
+}
+
 export function App() {
-  const [themePref, setThemePref] = useState<'system' | 'light' | 'dark'>('system');
+  const [themePref, setThemePref] = useState<'system' | 'light' | 'dark'>(getInitialThemePref);
   const effectiveTheme = resolveTheme(themePref);
 
   useEffect(() => {
     void ensureDefaultLocalState().then(() =>
       getUserPreferences().then((prefs) => {
-        setThemePref(prefs.theme);
+        const storedTheme = localStorage.getItem('kv_theme');
+        if (prefs.theme !== 'system') {
+          setThemePref(prefs.theme);
+        } else if (storedTheme !== 'light' && storedTheme !== 'dark') {
+          setThemePref(prefs.theme);
+        }
         document.documentElement.setAttribute('data-font-size', prefs.fontSize);
       }),
     );

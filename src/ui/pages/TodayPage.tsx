@@ -125,8 +125,11 @@ export function TodayPage() {
 
   if (loading) {
     return (
-      <div className="surface-panel" role="status" aria-live="polite">
-        Đang chuẩn bị phiên khám phá tri thức hôm nay...
+      <div style={{ display: 'grid', gap: '1.25rem' }}>
+        <header className="page-header" style={{ marginBottom: 0 }}>
+          <h1 className="page-title">Hôm nay khám phá gì?</h1>
+          <p className="page-subtitle">Đang chuẩn bị phiên khám phá tri thức hôm nay...</p>
+        </header>
       </div>
     );
   }

@@ -15,6 +15,7 @@ async function loadKatex() {
 
 export function FormulaBlock({ formula }: { formula: FormulaBlockType }) {
   const [html, setHtml] = useState<string>('');
+  const [varHtmlMap, setVarHtmlMap] = useState<Record<string, string>>({});
 
   useEffect(() => {
     let mounted = true;
@@ -26,7 +27,16 @@ export function FormulaBlock({ formula }: { formula: FormulaBlockType }) {
           throwOnError: false,
           strict: false,
         });
+        const vars: Record<string, string> = {};
+        for (const v of formula.variables) {
+          vars[v.symbol] = katex.default.renderToString(v.symbol, {
+            displayMode: false,
+            throwOnError: false,
+            strict: false,
+          });
+        }
         setHtml(rendered);
+        setVarHtmlMap(vars);
       })
       .catch(() => {
         if (mounted) setHtml('');
@@ -34,7 +44,7 @@ export function FormulaBlock({ formula }: { formula: FormulaBlockType }) {
     return () => {
       mounted = false;
     };
-  }, [formula.latex]);
+  }, [formula.latex, formula.variables]);
 
   return (
     <section className="surface-panel" style={{ marginBottom: '1rem' }} aria-label={`Công thức: ${formula.title}`}>
@@ -68,13 +78,22 @@ export function FormulaBlock({ formula }: { formula: FormulaBlockType }) {
               </tr>
             </thead>
             <tbody>
-              {formula.variables.map((v) => (
-                <tr key={v.symbol} style={{ borderBottom: '1px solid var(--border-hairline)' }}>
-                  <td style={{ padding: '6px 8px', fontFamily: 'var(--font-mono)' }}>{v.symbol}</td>
-                  <td style={{ padding: '6px 8px' }}>{v.name}</td>
-                  <td style={{ padding: '6px 8px' }}>{v.unit}</td>
-                </tr>
-              ))}
+              {formula.variables.map((v) => {
+                const renderedSym = varHtmlMap[v.symbol];
+                return (
+                  <tr key={v.symbol} style={{ borderBottom: '1px solid var(--border-hairline)' }}>
+                    <td style={{ padding: '6px 8px' }}>
+                      {renderedSym ? (
+                        <span dangerouslySetInnerHTML={{ __html: renderedSym }} />
+                      ) : (
+                        <span style={{ fontFamily: 'var(--font-mono)' }}>{v.symbol}</span>
+                      )}
+                    </td>
+                    <td style={{ padding: '6px 8px' }}>{v.name}</td>
+                    <td style={{ padding: '6px 8px' }}>{v.unit}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

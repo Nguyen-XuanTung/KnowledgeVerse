@@ -1,0 +1,437 @@
+[
+  {
+    "id": "qz-w7-19",
+    "domainId": "dom-20",
+    "lessonId": "les-20-03",
+    "conceptId": "con-20-07",
+    "format": "multiple_choice",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong hệ điều hành hiện đại, bộ nhớ đệm TLB (Translation Lookaside Buffer) nằm trên CPU có chức năng chính là gì?",
+    "options": [
+      "Lưu tạm các ánh xạ địa chỉ trang ảo sang khung trang vật lý vừa dùng để tránh phải tra bảng phân trang nhiều tầng trong RAM",
+      "Lưu trữ vĩnh viễn toàn bộ tệp ảnh và video của người dùng khi tắt máy",
+      "Thay thế hoàn toàn vai trò của ổ cứng SSD trong máy tính xách tay",
+      "Tăng tốc độ kết nối Wi-Fi bằng cách nén gói tin TCP"
+    ],
+    "correctAnswer": "Lưu tạm các ánh xạ địa chỉ trang ảo sang khung trang vật lý vừa dùng để tránh phải tra bảng phân trang nhiều tầng trong RAM",
+    "explanation": "Nếu không có TLB, mỗi lần CPU đọc hoặc ghi một biến trong RAM sẽ phải tốn thêm 4 lần truy cập RAM để đi qua bảng phân trang 4 tầng. TLB giữ các bản dịch trang gần đây với độ trễ dưới 1 nanô giây.",
+    "distractorRationales": {
+      "Lưu trữ vĩnh viễn toàn bộ tệp ảnh và video của người dùng khi tắt máy": "TLB là bộ nhớ đệm phần cứng rất nhỏ mất dữ liệu khi tắt nguồn.",
+      "Thay thế hoàn toàn vai trò của ổ cứng SSD trong máy tính xách tay": "TLB chỉ giữ vài chục đến vài nghìn mục dịch địa chỉ trang chứ không lưu dữ liệu tệp tin.",
+      "Tăng tốc độ kết nối Wi-Fi bằng cách nén gói tin TCP": "TLB thuộc khối quản lý bộ nhớ MMU của CPU, không xử lý giao thức mạng."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "qz-w7-20",
+    "domainId": "dom-20",
+    "lessonId": "les-20-03",
+    "conceptId": "con-20-08",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Vì sao ngay cả khi máy tính còn dư nhiều gigabyte RAM vật lý, hệ điều hành vẫn sử dụng cơ chế bộ nhớ ảo cho từng tiến trình?",
+    "options": [
+      "Để cô lập không gian địa chỉ giữa các tiến trình, ngăn lỗi con trỏ ghi đè dữ liệu của nhau và thực thi quyền đọc, ghi, cấm thực thi theo từng trang",
+      "Để bắt buộc mọi ứng dụng phải ghi dữ liệu ra ổ đĩa thay vì dùng thanh RAM nhanh hơn",
+      "Để giảm số lượng bit trong mỗi byte từ 8 bit xuống còn 4 bit",
+      "Để phần mềm người dùng truy cập trực tiếp vào bảng mạch phần cứng mà không cần nhân hệ điều hành"
+    ],
+    "correctAnswer": "Để cô lập không gian địa chỉ giữa các tiến trình, ngăn lỗi con trỏ ghi đè dữ liệu của nhau và thực thi quyền đọc, ghi, cấm thực thi theo từng trang",
+    "explanation": "Bộ nhớ ảo trước hết là cơ chế bảo vệ và trừu tượng hóa không gian địa chỉ: hai tiến trình có thể dùng cùng một con số địa chỉ ảo nhưng ánh xạ tới hai khung RAM vật lý tách biệt hoàn toàn.",
+    "distractorRationales": {
+      "Để bắt buộc mọi ứng dụng phải ghi dữ liệu ra ổ đĩa thay vì dùng thanh RAM nhanh hơn": "Khi RAM còn dư, hệ điều hành giữ các trang đang dùng trên RAM chứ không đẩy ra đĩa.",
+      "Để giảm số lượng bit trong mỗi byte từ 8 bit xuống còn 4 bit": "Kích thước 1 byte luôn là 8 bit, không liên quan đến bộ nhớ ảo.",
+      "Để phần mềm người dùng truy cập trực tiếp vào bảng mạch phần cứng mà không cần nhân hệ điều hành": "Ngược lại, bộ nhớ ảo và chế độ nhân ngăn ứng dụng chạm trái phép vào phần cứng."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "qz-w7-21",
+    "domainId": "dom-20",
+    "lessonId": "les-20-04",
+    "conceptId": "con-20-10",
+    "format": "simulation_prediction",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Khi thử nghiệm mô phỏng thuật toán sắp xếp (sim-54) và mở rộng quy mô từ 10 phần tử lên 1.000.000 phần tử, vì sao thư viện chuẩn ngôn ngữ lập trình chọn cấu trúc O(n log n) như Merge Sort hoặc Introsort thay vì sắp xếp nổi bọt O(n^2)?",
+    "options": [
+      "Vì với 1 triệu phần tử, O(n^2) đòi hỏi cỡ 10^12 phép toán trong khi O(n log n) chỉ cần khoảng 20 triệu phép toán",
+      "Vì thuật toán O(n^2) không hoạt động được nếu trong mảng có số nguyên lớn hơn 100",
+      "Vì thuật toán O(n log n) tự động tăng dung lượng bộ nhớ đệm L1 của CPU lên gấp 1.000 lần",
+      "Vì sắp xếp nổi bọt chỉ sắp xếp được theo thứ tự giảm dần chứ không sắp xếp tăng dần"
+    ],
+    "correctAnswer": "Vì với 1 triệu phần tử, O(n^2) đòi hỏi cỡ 10^12 phép toán trong khi O(n log n) chỉ cần khoảng 20 triệu phép toán",
+    "explanation": "Phương trình truy hồi T(n) = 2T(n/2) + O(n) cho chi phí tăng gần tuyến tính nhân hệ số log2(n) (~20 khi n = 10^6), giúp tiết kiệm khoảng 50.000 lần số phép so sánh so với tăng trưởng bình phương n^2.",
+    "distractorRationales": {
+      "Vì thuật toán O(n^2) không hoạt động được nếu trong mảng có số nguyên lớn hơn 100": "Sắp xếp nổi bọt đúng về mặt logic với mọi giá trị số, chỉ chậm về tốc độ khi n lớn.",
+      "Vì thuật toán O(n log n) tự động tăng dung lượng bộ nhớ đệm L1 của CPU lên gấp 1.000 lần": "Dung lượng phần cứng L1 là cố định, không do thuật toán thay đổi.",
+      "Vì sắp xếp nổi bọt chỉ sắp xếp được theo thứ tự giảm dần chứ không sắp xếp tăng dần": "Chiều sắp xếp chỉ phụ thuộc vào phép so sánh lớn hơn hay nhỏ hơn."
+    },
+    "sourceId": "src-mit-ocw",
+    "simulationId": "sim-54"
+  },
+  {
+    "id": "qz-w7-22",
+    "domainId": "dom-20",
+    "lessonId": "les-20-04",
+    "conceptId": "con-20-12",
+    "format": "simulation_prediction",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Trong mô phỏng tìm đường ngắn nhất trên đồ thị lưới (sim-55), thuật toán BFS (Breadth-First Search) sử dụng cấu trúc dữ liệu nào để bảo đảm đỉnh gần điểm xuất phát luôn được thăm trước?",
+    "options": [
+      "Hàng đợi FIFO (First-In, First-Out)",
+      "Ngăn xếp LIFO (Last-In, First-Out)",
+      "Mảng chưa sắp xếp quét ngẫu nhiên",
+      "Bảng băm chỉ lưu nút đích cuối cùng"
+    ],
+    "correctAnswer": "Hàng đợi FIFO (First-In, First-Out)",
+    "explanation": "Hàng đợi FIFO bảo đảm toàn bộ các đỉnh ở khoảng cách k bước đều được xử lý xong trước khi chuyển sang các đỉnh ở khoảng cách k + 1 bước, nhờ đó tìm ra đường đi ít cạnh nhất trên đồ thị không trọng số.",
+    "distractorRationales": {
+      "Ngăn xếp LIFO (Last-In, First-Out)": "Ngăn xếp LIFO tạo ra Tìm kiếm theo chiều sâu (DFS), không bảo đảm tìm được đường ngắn nhất ngay lần đầu chạm đích.",
+      "Mảng chưa sắp xếp quét ngẫu nhiên": "Duyệt ngẫu nhiên không bảo đảm thứ tự khoảng cách và dễ lặp vô hạn.",
+      "Bảng băm chỉ lưu nút đích cuối cùng": "BFS cần lưu danh sách các đỉnh biên đang chờ mở rộng theo thứ tự lớp khoảng cách."
+    },
+    "sourceId": "src-mit-ocw",
+    "simulationId": "sim-55"
+  },
+  {
+    "id": "qz-w7-23",
+    "domainId": "dom-20",
+    "lessonId": "les-20-05",
+    "conceptId": "con-20-13",
+    "format": "multiple_choice",
+    "difficulty": "deep",
+    "skillTested": "mechanism",
+    "prompt": "Vai trò của Biểu diễn trung gian (Intermediate Representation, như LLVM IR) trong kiến trúc trình biên dịch hiện đại là gì?",
+    "options": [
+      "Làm lớp cầu nối độc lập kiến trúc để hàng loạt tối ưu hóa dùng chung mà không cần viết lại cho từng cặp ngôn ngữ và CPU",
+      "Thay thế hoàn toàn ngôn ngữ lập trình bậc cao để lập trình viên viết tay hàng ngày",
+      "Nén tệp hình ảnh PNG và JPEG trước khi gửi qua trình duyệt web",
+      "Khởi động lại hệ điều hành mỗi khi mã nguồn có lỗi cú pháp"
+    ],
+    "correctAnswer": "Làm lớp cầu nối độc lập kiến trúc để hàng loạt tối ưu hóa dùng chung mà không cần viết lại cho từng cặp ngôn ngữ và CPU",
+    "explanation": "Nhờ dùng chung một chuẩn IR ở tầng giữa, hệ thống có M ngôn ngữ đầu vào và N kiến trúc chip đích chỉ cần viết M phần đầu và N phần cuối (M + N mô đun) thay vì M x N trình biên dịch rời rạc.",
+    "distractorRationales": {
+      "Thay thế hoàn toàn ngôn ngữ lập trình bậc cao để lập trình viên viết tay hàng ngày": "IR được thiết kế cho máy và bộ tối ưu xử lý, không nhằm thay thế ngôn ngữ bậc cao thân thiện với con người.",
+      "Nén tệp hình ảnh PNG và JPEG trước khi gửi qua trình duyệt web": "Đây là tác vụ xử lý đa phương tiện, không phải nhiệm vụ của biểu diễn trung gian trình biên dịch.",
+      "Khởi động lại hệ điều hành mỗi khi mã nguồn có lỗi cú pháp": "Lỗi cú pháp được phát hiện và báo lỗi ngay ở phần đầu (parser) trước khi sinh IR."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "qz-w7-24",
+    "domainId": "dom-20",
+    "lessonId": "les-20-05",
+    "conceptId": "con-20-14",
+    "format": "multiple_choice",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Động cơ thực thi như V8 (JavaScript) hoặc JVM (Java) kết hợp thông dịch và biên dịch tức thời (JIT) bằng chiến lược nào để vừa khởi động nhanh vừa chạy vòng lặp tính toán tốc độ cao?",
+    "options": [
+      "Khởi chạy nhanh bằng thông dịch bytecode, đồng thời theo dõi các đoạn mã chạy lặp nhiều lần (hot paths) để biên dịch sang mã máy tối ưu ngay lúc chạy",
+      "Biên dịch toàn bộ mã nguồn của tất cả trang web trên Internet từ trước khi người dùng mua máy tính",
+      "Chuyển toàn bộ biến số sang hệ thập phân dạng văn bản trước khi đưa vào CPU",
+      "Tắt bỏ bộ nhớ đệm CPU để tránh phải kiểm tra kiểu dữ liệu"
+    ],
+    "correctAnswer": "Khởi chạy nhanh bằng thông dịch bytecode, đồng thời theo dõi các đoạn mã chạy lặp nhiều lần (hot paths) để biên dịch sang mã máy tối ưu ngay lúc chạy",
+    "explanation": "Biên dịch JIT tận dụng thông tin hồ sơ chạy thực tế (profiling): những hàm chỉ chạy một lần lúc tải trang không cần tốn công tối ưu sâu, còn các hàm nóng chạy hàng triệu lần được biên dịch thành mã máy gốc cực nhanh.",
+    "distractorRationales": {
+      "Biên dịch toàn bộ mã nguồn của tất cả trang web trên Internet từ trước khi người dùng mua máy tính": "Không thể biên dịch trước toàn bộ mã nguồn động trên web trước khi người dùng truy cập.",
+      "Chuyển toàn bộ biến số sang hệ thập phân dạng văn bản trước khi đưa vào CPU": "Xử lý văn bản thập phân làm chương trình chậm hơn rất nhiều so với số nhị phân trong thanh ghi.",
+      "Tắt bỏ bộ nhớ đệm CPU để tránh phải kiểm tra kiểu dữ liệu": "Bộ nhớ đệm CPU là phần cứng luôn giúp tăng tốc truy cập bộ nhớ và không kiểm tra kiểu dữ liệu."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "qz-w7-25",
+    "domainId": "dom-20",
+    "lessonId": "les-20-06",
+    "conceptId": "con-20-17",
+    "format": "simulation_prediction",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Kết hợp công thức Tích Băng thông và Độ trễ (BDP) và mô phỏng mạng (sim-56): trên tuyến cáp quang có băng thông 100 Mbps và thời gian khứ hồi RTT = 120 ms, lượng dữ liệu tối đa đang bay trên dây cần thiết để lấp đầy đường truyền là bao nhiêu?",
+    "options": [
+      "1,5 MB (12 triệu bit)",
+      "120 KB",
+      "100 MB",
+      "12.000 MB"
+    ],
+    "correctAnswer": "1,5 MB (12 triệu bit)",
+    "explanation": "Ta có BDP = B * RTT = 100.000.000 bit/s * 0,12 s = 12.000.000 bit. Chia cho 8 bit mỗi byte thu được 1.500.000 byte (1,5 MB). Nếu cửa sổ TCP nhỏ hơn mức này, bên gửi phải dừng chờ ACK dù đường truyền vẫn còn chỗ.",
+    "distractorRationales": {
+      "120 KB": "Giá trị này quá nhỏ do nhầm đơn vị ms với giây hoặc tính thiếu hệ số băng thông.",
+      "100 MB": "100 Mbps là tốc độ theo bit trên giây, không phải 100 MB đang bay trong 0,12 giây.",
+      "12.000 MB": "Con số này nhầm lẫn phép nhân 100 * 120 mà quên đổi ms sang giây và bit sang byte."
+    },
+    "sourceId": "src-rfc-ietf",
+    "simulationId": "sim-56"
+  },
+  {
+    "id": "qz-w7-26",
+    "domainId": "dom-20",
+    "lessonId": "les-20-06",
+    "conceptId": "con-20-18",
+    "format": "multiple_choice",
+    "difficulty": "deep",
+    "skillTested": "mechanism",
+    "prompt": "Giao thức HTTP/3 chạy trên nền QUIC (UDP) giải quyết nhược điểm 'nghẽn đầu hàng tầng vận chuyển' (TCP head-of-line blocking) bằng cách nào?",
+    "options": [
+      "Ghép nhiều luồng dữ liệu độc lập vào cùng một kết nối QUIC nên mất gói ở luồng này không chặn tiến trình giải mã các luồng khác",
+      "Loại bỏ hoàn toàn mọi gói tin bị mất mà không bao giờ gửi lại dữ liệu bị thiếu",
+      "Buộc trình duyệt mở 100 kết nối TCP riêng biệt cho mỗi hình ảnh trên trang web",
+      "Tắt bỏ lớp mã hóa TLS để bộ định tuyến đọc được nội dung trang web"
+    ],
+    "correctAnswer": "Ghép nhiều luồng dữ liệu độc lập vào cùng một kết nối QUIC nên mất gói ở luồng này không chặn tiến trình giải mã các luồng khác",
+    "explanation": "Trong TCP, hệ điều hành bắt buộc giao nhận một dòng byte liên tục nên một gói rơi làm nghẽn toàn bộ các luồng HTTP/2 chạy chung trên kết nối TCP đó. QUIC quản lý từng luồng độc lập ngay tầng vận chuyển.",
+    "distractorRationales": {
+      "Loại bỏ hoàn toàn mọi gói tin bị mất mà không bao giờ gửi lại dữ liệu bị thiếu": "QUIC vẫn là giao thức truyền tải tin cậy có phát hiện mất gói và gửi lại từng luồng cần thiết.",
+      "Buộc trình duyệt mở 100 kết nối TCP riêng biệt cho mỗi hình ảnh trên trang web": "HTTP/3 không dùng TCP mà dùng một kết nối QUIC trên nền UDP cho nhiều luồng.",
+      "Tắt bỏ lớp mã hóa TLS để bộ định tuyến đọc được nội dung trang web": "Ngược lại, QUIC tích hợp bắt buộc mã hóa TLS 1.3 ngay trong thiết kế giao thức."
+    },
+    "sourceId": "src-rfc-ietf"
+  },
+  {
+    "id": "qz-w7-27",
+    "domainId": "dom-20",
+    "lessonId": "les-20-07",
+    "conceptId": "con-20-20",
+    "format": "multiple_choice",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Cơ sở dữ liệu quan hệ sử dụng cơ chế Nhật ký ghi trước (Write-Ahead Logging, WAL) nhằm bảo đảm trực tiếp hai tính chất nào trong ACID khi máy chủ mất điện đột ngột?",
+    "options": [
+      "Tính Nguyên tử (Atomicity) và Tính Bền vững (Durability)",
+      "Chỉ tăng tốc độ sắp xếp bảng chữ cái tiếng Việt",
+      "Thay thế hoàn toàn nhu cầu sao lưu dự phòng sang máy chủ khác",
+      "Tự động nén dung lượng ảnh đại diện của người dùng"
+    ],
+    "correctAnswer": "Tính Nguyên tử (Atomicity) và Tính Bền vững (Durability)",
+    "explanation": "Mọi thay đổi được ghi tuần tự vào tệp WAL và đồng bộ xuống đĩa trước khi xác nhận giao dịch. Khi khởi động lại sau sự cố, CSDL đọc WAL để làm lại (redo) giao dịch đã chốt (Durability) và hoàn tác (undo) giao dịch dở dang (Atomicity).",
+    "distractorRationales": {
+      "Chỉ tăng tốc độ sắp xếp bảng chữ cái tiếng Việt": "Việc sắp xếp liên quan đến bộ đối chiếu (collation) và chỉ mục, không phải mục tiêu của WAL.",
+      "Thay thế hoàn toàn nhu cầu sao lưu dự phòng sang máy chủ khác": "WAL bảo vệ trước mất điện trên đĩa hiện tại; nếu hỏng phần cứng đĩa vật lý vẫn cần bản sao lưu hoặc sao chép sang nút khác.",
+      "Tự động nén dung lượng ảnh đại diện của người dùng": "WAL lưu nhật ký thay đổi trang dữ liệu chứ không thực hiện nén ảnh ứng dụng."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "qz-w7-28",
+    "domainId": "dom-20",
+    "lessonId": "les-20-07",
+    "conceptId": "con-20-19",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Tại sao một quản trị viên cơ sở dữ liệu không nên tạo chỉ mục B+Tree cho tất cả 30 cột trong một bảng có hàng triệu lượt cập nhật mỗi ngày?",
+    "options": [
+      "Mỗi chỉ mục tăng thêm gánh nặng cập nhật cây và dung lượng lưu trữ khi thực hiện lệnh chèn, sửa, xóa dữ liệu",
+      "B+Tree chỉ cho phép đánh tối đa 2 chỉ mục trên toàn bộ cơ sở dữ liệu",
+      "Đánh nhiều chỉ mục làm mất tính nhất quán của phép trừ số nguyên trong CPU",
+      "Chỉ mục B+Tree làm các câu lệnh SELECT theo khóa chính chạy chậm hơn quét toàn bảng"
+    ],
+    "correctAnswer": "Mỗi chỉ mục tăng thêm gánh nặng cập nhật cây và dung lượng lưu trữ khi thực hiện lệnh chèn, sửa, xóa dữ liệu",
+    "explanation": "Chỉ mục giúp truy vấn đọc khớp điều kiện chạy nhanh qua O(log n) bước đọc trang, nhưng mỗi thao tác INSERT, UPDATE hay DELETE phải đồng thời cập nhật lại cấu trúc của mọi cây chỉ mục liên quan.",
+    "distractorRationales": {
+      "B+Tree chỉ cho phép đánh tối đa 2 chỉ mục trên toàn bộ cơ sở dữ liệu": "Các hệ quản trị CSDL cho phép tạo nhiều chỉ mục tùy ý chứ không giới hạn ở con số 2.",
+      "Đánh nhiều chỉ mục làm mất tính nhất quán của phép trừ số nguyên trong CPU": "Chỉ mục không ảnh hưởng tới phép toán số học trên thanh ghi CPU.",
+      "Chỉ mục B+Tree làm các câu lệnh SELECT theo khóa chính chạy chậm hơn quét toàn bảng": "Khóa chính vốn dựa trên chỉ mục B+Tree để tra cứu nhanh hơn hẳn quét tuần tự."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "qz-w7-29",
+    "domainId": "dom-20",
+    "lessonId": "les-20-08",
+    "conceptId": "con-20-23",
+    "format": "multiple_choice",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Sự khác biệt bản chất giữa 'mã hóa' (như AES) và 'hàm băm mật mã' (như SHA-256) là gì?",
+    "options": [
+      "Mã hóa là quá trình hai chiều có thể giải mã lại bản rõ bằng khóa, còn hàm băm là ánh xạ một chiều nén dữ liệu thành dấu vân tay cố định không thể giải mã ngược",
+      "Hàm băm dễ giải mã ngược bằng khóa công khai còn mã hóa AES không thể giải mã được",
+      "Mã hóa chỉ dùng cho số điện thoại còn hàm băm chỉ dùng cho tệp âm thanh",
+      "Cả hai đều có đầu ra độ dài thay đổi tỷ lệ thuận với kích thước tệp đầu vào"
+    ],
+    "correctAnswer": "Mã hóa là quá trình hai chiều có thể giải mã lại bản rõ bằng khóa, còn hàm băm là ánh xạ một chiều nén dữ liệu thành dấu vân tay cố định không thể giải mã ngược",
+    "explanation": "Hàm băm SHA-256 luôn xuất ra chuỗi 256 bit bất kể đầu vào là 1 ký tự hay 10 gigabyte nên thông tin gốc không thể khôi phục ngược lại; tính năng này phù hợp để kiểm tra toàn vẹn tệp tin và xác minh mật khẩu kèm salt.",
+    "distractorRationales": {
+      "Hàm băm dễ giải mã ngược bằng khóa công khai còn mã hóa AES không thể giải mã được": "Điều này hoàn toàn ngược lại: AES giải mã được bằng khóa bí mật còn hàm băm một chiều không giải mã ngược được.",
+      "Mã hóa chỉ dùng cho số điện thoại còn hàm băm chỉ dùng cho tệp âm thanh": "Cả hai đều xử lý chuỗi bit bất kỳ không phân biệt định dạng ứng dụng.",
+      "Cả hai đều có đầu ra độ dài thay đổi tỷ lệ thuận với kích thước tệp đầu vào": "Đầu ra của hàm băm chuẩn như SHA-256 có độ dài cố định 256 bit."
+    },
+    "sourceId": "src-rfc-ietf"
+  },
+  {
+    "id": "qz-w7-30",
+    "domainId": "dom-20",
+    "lessonId": "les-20-08",
+    "conceptId": "con-20-24",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Để tạo chữ ký số xác thực một bản cập nhật phần mềm và chứng minh bản cập nhật đó không bị sửa đổi giữa đường, tác giả phần mềm cần thực hiện thao tác nào bằng khóa nào?",
+    "options": [
+      "Tính giá trị băm của bản cập nhật rồi ký bằng Khóa bí mật (private key) của tác giả; người dùng kiểm chứng bằng Khóa công khai tương ứng",
+      "Mã hóa toàn bộ tệp bằng Khóa công khai của tác giả rồi yêu cầu người dùng tự đoán mật khẩu",
+      "Gửi thẳng Khóa bí mật kèm trong tệp tin tải về để máy người dùng tự ký lại",
+      "Chỉ đổi tên tệp thành định dạng HTTPS là đủ chứng minh nguồn gốc"
+    ],
+    "correctAnswer": "Tính giá trị băm của bản cập nhật rồi ký bằng Khóa bí mật (private key) của tác giả; người dùng kiểm chứng bằng Khóa công khai tương ứng",
+    "explanation": "Vì chỉ tác giả mới giữ khóa bí mật, chữ ký tạo ra gắn chặt với dấu vân tay hàm băm của tệp tin; nếu bất kỳ bit nào của tệp bị kẻ xấu chỉnh sửa, phép xác minh bằng khóa công khai sẽ lập tức báo lỗi không khớp.",
+    "distractorRationales": {
+      "Mã hóa toàn bộ tệp bằng Khóa công khai của tác giả rồi yêu cầu người dùng tự đoán mật khẩu": "Khóa công khai là công khai cho mọi người, không dùng để chứng minh danh tính người tạo.",
+      "Gửi thẳng Khóa bí mật kèm trong tệp tin tải về để máy người dùng tự ký lại": "Nếu công khai khóa bí mật thì bất kỳ kẻ tấn công nào cũng có thể giả mạo chữ ký của tác giả.",
+      "Chỉ đổi tên tệp thành định dạng HTTPS là đủ chứng minh nguồn gốc": "Đổi tên tệp không cung cấp bất kỳ bảo đảm mật mã học nào."
+    },
+    "sourceId": "src-rfc-ietf"
+  },
+  {
+    "id": "qz-w7-31",
+    "domainId": "dom-20",
+    "lessonId": "les-20-09",
+    "conceptId": "con-20-25",
+    "format": "multiple_choice",
+    "difficulty": "deep",
+    "skillTested": "interpretation",
+    "prompt": "Theo Định lý CAP trong hệ thống phân tán, khi xảy ra sự cố chia cắt mạng (Network Partition) giữa hai cụm máy chủ lưu trữ dữ liệu, kiến trúc sư hệ thống buộc phải lựa chọn sự đánh đổi nào?",
+    "options": [
+      "Chọn giữa Nhất quán tuyến tính (từ chối thao tác ở phân vùng không đủ chuẩn) và Sẵn sàng phản hồi (cho phép ghi nhận tạm thời và chấp nhận dữ liệu lệch nhau cho tới khi mạng nối lại)",
+      "Chọn tăng xung nhịp CPU lên gấp đôi để gói tin nhảy qua đoạn cáp quang bị đứt",
+      "Chọn loại bỏ hoàn toàn khả năng chia cắt mạng bằng cách chỉ dùng giao thức UDP",
+      "Chọn lưu toàn bộ dữ liệu vào thanh ghi L1 của một máy chủ duy nhất"
+    ],
+    "correctAnswer": "Chọn giữa Nhất quán tuyến tính (từ chối thao tác ở phân vùng không đủ chuẩn) và Sẵn sàng phản hồi (cho phép ghi nhận tạm thời và chấp nhận dữ liệu lệch nhau cho tới khi mạng nối lại)",
+    "explanation": "Vì chia cắt mạng là sự cố vật lý không thể loại bỏ hoàn toàn trên hệ thống phân tán, hai phân vùng không liên lạc được với nhau không thể vừa giữ dữ liệu khớp tức thời (C) vừa trả lời thành công mọi yêu cầu ở cả hai phía (A).",
+    "distractorRationales": {
+      "Chọn tăng xung nhịp CPU lên gấp đôi để gói tin nhảy qua đoạn cáp quang bị đứt": "Tăng xung nhịp CPU không khắc phục được đứt kết nối mạng giữa hai máy chủ.",
+      "Chọn loại bỏ hoàn toàn khả năng chia cắt mạng bằng cách chỉ dùng giao thức UDP": "Giao thức UDP vẫn chạy trên cùng hạ tầng cáp và bộ định tuyến vật lý nên vẫn bị chia cắt khi mất đường truyền.",
+      "Chọn lưu toàn bộ dữ liệu vào thanh ghi L1 của một máy chủ duy nhất": "Làm vậy không còn là hệ thống phân tán chịu lỗi đa máy chủ và dung lượng thanh ghi L1 cực nhỏ."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "qz-w7-32",
+    "domainId": "dom-20",
+    "lessonId": "les-20-09",
+    "conceptId": "con-20-26",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Một cụm điều phối đồng thuận dùng giao thức Raft gồm 5 máy chủ. Theo công thức đa số quá bán (Quorum), tối đa bao nhiêu máy chủ có thể dừng hoạt động cùng lúc mà cụm vẫn tiếp tục chốt được lệnh ghi mới một cách an toàn?",
+    "options": [
+      "2 máy chủ, vì vẫn còn 3 máy hoạt động đạt đa số quá bán của 5",
+      "4 máy chủ, vì chỉ cần 1 máy còn sống tự phong làm lãnh đạo",
+      "3 máy chủ, vì 2 máy còn lại tự chia làm hai nhóm 1 người",
+      "0 máy chủ, vì Raft chỉ chạy khi toàn bộ 5 máy đều trực tuyến"
+    ],
+    "correctAnswer": "2 máy chủ, vì vẫn còn 3 máy hoạt động đạt đa số quá bán của 5",
+    "explanation": "Với N = 2f + 1 = 5, ta có f = 2 và ngưỡng đa số Q = 3. Chừng nào còn ít nhất 3 máy liên lạc được với nhau, cụm vẫn bầu được lãnh đạo hợp lệ và xác nhận nhật ký mà không sợ sinh ra hai lãnh đạo song song.",
+    "distractorRationales": {
+      "4 máy chủ, vì chỉ cần 1 máy còn sống tự phong làm lãnh đạo": "Một máy đơn lẻ không đạt đa số 3/5 nên tuyệt đối không được phép tự chốt lệnh ghi.",
+      "3 máy chủ, vì 2 máy còn lại tự chia làm hai nhóm 1 người": "2 máy còn lại nhỏ hơn ngưỡng quorum 3 phiếu nên cụm buộc phải tạm ngừng ghi.",
+      "0 máy chủ, vì Raft chỉ chạy khi toàn bộ 5 máy đều trực tuyến": "Mục tiêu của Raft chính là giúp cụm vẫn hoạt động khi một thiểu số nút gặp sự cố."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "qz-w7-33",
+    "domainId": "dom-20",
+    "lessonId": "les-20-10",
+    "conceptId": "con-20-28",
+    "format": "multiple_choice",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "So với Máy ảo (Virtual Machine) truyền thống chạy qua hypervisor, vì sao Container (như Docker) có thể khởi động chỉ trong vài trăm mili giây và tiêu tốn ít RAM nền hơn?",
+    "options": [
+      "Vì các container chia sẻ chung nhân hệ điều hành chủ và dùng cơ chế namespaces cùng cgroups của nhân thay vì khởi động cả một nhân hệ điều hành khách riêng",
+      "Vì container tự động tắt hết toàn bộ bảo mật cách ly tiến trình và bộ nhớ ảo",
+      "Vì container không cần dùng bộ nhớ RAM mà chạy trực tiếp trên cáp quang",
+      "Vì máy ảo không thể chạy trên chip CPU 64 bit hiện đại"
+    ],
+    "correctAnswer": "Vì các container chia sẻ chung nhân hệ điều hành chủ và dùng cơ chế namespaces cùng cgroups của nhân thay vì khởi động cả một nhân hệ điều hành khách riêng",
+    "explanation": "Container thực chất là các tiến trình được nhân Linux cô lập góc nhìn tài nguyên (namespaces), giới hạn mức tiêu thụ (cgroups) và dùng tệp ảnh phân tầng OverlayFS nên không phải giả lập BIOS hay nạp thêm một nhân hệ điều hành mới.",
+    "distractorRationales": {
+      "Vì container tự động tắt hết toàn bộ bảo mật cách ly tiến trình và bộ nhớ ảo": "Container vẫn giữ đầy đủ cách ly bảng phân trang tiến trình, namespaces và cgroups.",
+      "Vì container không cần dùng bộ nhớ RAM mà chạy trực tiếp trên cáp quang": "Mọi tiến trình phần mềm đều phải nạp vào RAM để CPU thực thi.",
+      "Vì máy ảo không thể chạy trên chip CPU 64 bit hiện đại": "Chip x86-64 và ARM64 đều tích hợp phần cứng hỗ trợ trực tiếp ảo hóa cho máy ảo."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "qz-w7-34",
+    "domainId": "dom-20",
+    "lessonId": "les-20-10",
+    "conceptId": "con-20-29",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Trong hạ tầng điện toán đám mây công cộng, vì sao các nhà cung cấp thường chạy các container của khách hàng khác nhau bên trong các máy ảo hoặc microVM thay vì cho tất cả dùng chung trực tiếp một nhân Linux duy nhất?",
+    "options": [
+      "Để tạo thêm lớp ranh giới cách ly phần cứng ở tầng hypervisor, ngăn mã độc từ một khách hàng khai thác lỗ hổng nhân Linux ảnh hưởng sang khách hàng khác",
+      "Để cố tình làm chậm thời gian khởi động của container xuống hàng chục phút",
+      "Để vô hiệu hóa tính năng tự động mở rộng của Kubernetes",
+      "Vì giao thức HTTP không hoạt động được nếu thiếu lớp hypervisor"
+    ],
+    "correctAnswer": "Để tạo thêm lớp ranh giới cách ly phần cứng ở tầng hypervisor, ngăn mã độc từ một khách hàng khai thác lỗ hổng nhân Linux ảnh hưởng sang khách hàng khác",
+    "explanation": "Do container dùng chung một nhân hệ điều hành chủ với bề mặt lời gọi hệ thống rất lớn, môi trường đám mây đa người thuê (multi-tenant) thường kết hợp microVM hoặc VM để đạt ranh giới bảo mật kép.",
+    "distractorRationales": {
+      "Để cố tình làm chậm thời gian khởi động của container xuống hàng chục phút": "Các microVM như Firecracker được tối ưu khởi động chỉ khoảng trăm mili giây chứ không kéo dài hàng chục phút.",
+      "Để vô hiệu hóa tính năng tự động mở rộng của Kubernetes": "Kubernetes hoạt động rất phổ biến trên các nút máy ảo đám mây để mở rộng cả ở mức container lẫn mức nút.",
+      "Vì giao thức HTTP không hoạt động được nếu thiếu lớp hypervisor": "HTTP hoạt động bình thường trên máy chủ vật lý trần không cần ảo hóa."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "qz-w7-35",
+    "domainId": "dom-20",
+    "lessonId": "les-dd-20",
+    "conceptId": "con-20-22",
+    "format": "multiple_choice",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Vì sao chuẩn TLS 1.3 (RFC 8446) loại bỏ hoàn toàn phương thức trao đổi khóa RSA tĩnh và bắt buộc dùng trao đổi khóa tạm thời như ECDHE?",
+    "options": [
+      "Để bảo đảm Bí mật chuyển tiếp hoàn hảo (PFS): dù khóa bí mật dài hạn của máy chủ bị lộ trong tương lai, kẻ nghe lén từng ghi lại lưu lượng cũ vẫn không giải mã được quá khứ",
+      "Vì thuật toán RSA không còn giải mã được các số nguyên lớn hơn 100",
+      "Vì ECDHE chỉ cần 1 bit cho khóa công khai thay vì 32 byte",
+      "Để bắt buộc mọi kết nối web phải mất tối thiểu 4 vòng khứ hồi RTT mới tải được trang"
+    ],
+    "correctAnswer": "Để bảo đảm Bí mật chuyển tiếp hoàn hảo (PFS): dù khóa bí mật dài hạn của máy chủ bị lộ trong tương lai, kẻ nghe lén từng ghi lại lưu lượng cũ vẫn không giải mã được quá khứ",
+    "explanation": "Trong RSA vận chuyển khóa cũ, khóa phiên được mã hóa bằng chính khóa công khai dài hạn nên lộ khóa bí mật dài hạn sẽ mở khóa toàn bộ dữ liệu đã ghi âm trước đó. ECDHE sinh khóa tạm thời cho từng phiên rồi hủy bỏ ngay, chỉ dùng khóa dài hạn để ký CertificateVerify.",
+    "distractorRationales": {
+      "Vì thuật toán RSA không còn giải mã được các số nguyên lớn hơn 100": "Về toán học RSA vẫn chạy đúng trên số nguyên hàng nghìn bit và vẫn được dùng cho chữ ký số xác thực trong TLS 1.3.",
+      "Vì ECDHE chỉ cần 1 bit cho khóa công khai thay vì 32 byte": "Khóa công khai đường cong X25519 dài 32 byte (256 bit), không phải 1 bit.",
+      "Để bắt buộc mọi kết nối web phải mất tối thiểu 4 vòng khứ hồi RTT mới tải được trang": "Ngược lại, TLS 1.3 gửi sẵn key_share ECDHE trong ClientHello để rút ngắn bắt tay xuống còn 1-RTT."
+    },
+    "sourceId": "src-rfc-ietf"
+  },
+  {
+    "id": "qz-w7-36",
+    "domainId": "dom-20",
+    "lessonId": "les-dd-20",
+    "conceptId": "con-20-24",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "mechanism",
+    "prompt": "Trong hệ mật RSA nhỏ làm ví dụ học tập với p = 5, q = 11 (n = 55, phi(n) = 40) và số mũ công khai e = 3, số mũ bí mật d thỏa mãn e * d đồng dư 1 (mod 40) là giá trị nào?",
+    "options": [
+      "d = 27",
+      "d = 13",
+      "d = 3",
+      "d = 41"
+    ],
+    "correctAnswer": "d = 27",
+    "explanation": "Kiểm tra phép nhân modulo: 3 * 27 = 81 = 2 * 40 + 1, chia cho 40 dư đúng 1. Do đó d = 27 là nghịch đảo modulo của e = 3 theo phi(n) = 40.",
+    "distractorRationales": {
+      "d = 13": "3 * 13 = 39, chia 40 dư 39 (tức -1), không đồng dư với 1.",
+      "d = 3": "3 * 3 = 9, chia 40 dư 9 chứ không phải 1.",
+      "d = 41": "3 * 41 = 123 = 3 * 40 + 3, chia 40 dư 3 chứ không phải 1."
+    },
+    "sourceId": "src-mit-ocw"
+  }
+]
