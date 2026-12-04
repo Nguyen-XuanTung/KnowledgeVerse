@@ -141,6 +141,23 @@ function main() {
     if (claim.verificationStatus === 'human_reviewed') {
       errors.push(`[claim:${claim.claimId}] Automated pipeline must not mark human_reviewed without human review`);
     }
+    if (claim.locator.trim().length < 8) {
+      errors.push(`[claim:${claim.claimId}] Claim locator is too vague ("${claim.locator}")`);
+    }
+    if (claim.limitationNote.trim().length < 10) {
+      errors.push(`[claim:${claim.claimId}] Claim limitationNote is too brief`);
+    }
+  }
+
+  for (const source of corpus.sources) {
+    try {
+      const u = new URL(source.url);
+      if (u.pathname === '/' || u.pathname === '') {
+        errors.push(`[source:${source.sourceId}] Bare homepage URL (${source.url}) is disallowed; link specific section, textbook, dataset, or fact-sheet`);
+      }
+    } catch {
+      errors.push(`[source:${source.sourceId}] Invalid URL (${source.url})`);
+    }
   }
 
   for (const lesson of corpus.lessons) {

@@ -1,6 +1,6 @@
 # Báo cáo nguồn học thuật và bản quyền
 
-- Tổng số nguồn học thuật / cơ quan chính thức đã đăng ký: 32
+- Tổng số nguồn học thuật / cơ quan chính thức đã đăng ký: 102
 - Tổng số tuyên bố gắn nguồn đối chiếu: 578
 - Phân bố giấy phép tài nguyên hình ảnh xuất bản: cc_by: 28, public_domain: 10, cc_by_sa: 16, cc0: 1
 - Tài nguyên phi thương mại (NC), không cho phép phái sinh (ND) hoặc chưa rõ bản quyền bị loại khỏi kho xuất bản mặc định.

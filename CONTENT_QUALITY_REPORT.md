@@ -11,7 +11,7 @@ Mọi số liệu dưới đây được sinh từ nguồn thống kê duy nhấ
 - Số câu hỏi lớn (Big Questions): 30
 - Số dòng thời gian (Time Machine): 40
 - Số bản đồ chuyên đề (World Explorer): 30
-- Số nguồn học thuật đã đăng ký: 32
+- Số nguồn học thuật đã đăng ký: 102
 - Số tuyên bố đã đối chiếu nguồn (Claim Verification): 578
 - Phân loại trạng thái kiểm chứng: cross_checked: 201, source_checked: 63
 - Số bản ghi được thẩm định bởi chuyên gia con người (human_reviewed): 0
