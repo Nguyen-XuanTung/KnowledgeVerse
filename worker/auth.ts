@@ -75,11 +75,14 @@ export async function createSession(
   const now = new Date();
   const expires = new Date(now.getTime() + SESSION_TTL_SECONDS * 1000);
 
+  const nowIso = now.toISOString();
+  await db.prepare('DELETE FROM sessions WHERE expires_at <= ?').bind(nowIso).run();
+
   await db
     .prepare(
       'INSERT INTO sessions (id, user_id, token_hash, csrf_token, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)',
     )
-    .bind(sessionId, user.id, tokenHash, csrfToken, expires.toISOString(), now.toISOString())
+    .bind(sessionId, user.id, tokenHash, csrfToken, expires.toISOString(), nowIso)
     .run();
 
   const isHttps = new URL(c.req.url).protocol === 'https:';
@@ -119,7 +122,7 @@ export async function readSession(c: Context<{ Bindings: Env }>): Promise<Authen
 
   if (!row) return null;
   if (Date.parse(row.expires_at) <= Date.now()) {
-    await c.env.DB!.prepare('DELETE FROM sessions WHERE id = ?').bind(row.session_id).run();
+    await c.env.DB!.prepare('DELETE FROM sessions WHERE expires_at <= ?').bind(new Date().toISOString()).run();
     return null;
   }
 

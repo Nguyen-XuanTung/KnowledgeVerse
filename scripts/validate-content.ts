@@ -70,7 +70,7 @@ function main() {
   const validateArray = <T>(
     label: string,
     items: T[],
-    schema: { safeParse: (v: unknown) => { success: boolean; error?: { issues: Array<{ path: (string | number)[]; message: string }> } } },
+    schema: { safeParse: (v: unknown) => { success: boolean; error?: { issues: Array<{ path: PropertyKey[]; message: string }> } } },
     getId: (item: T) => string,
   ) => {
     const seen = new Set<string>();
@@ -79,7 +79,7 @@ function main() {
       const id = getId(item);
       if (!res.success && res.error) {
         for (const issue of res.error.issues) {
-          errors.push(`[${label}:${id || index}] ${issue.path.join('.')}: ${issue.message}`);
+          errors.push(`[${label}:${id || index}] ${issue.path.map(String).join('.')}: ${issue.message}`);
         }
       }
       if (id) {

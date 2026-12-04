@@ -8,6 +8,7 @@ import {
   type UserNote,
   type UserPreferences,
 } from '../domain/schemas/index.ts';
+import { parseBoundedJson } from '../domain/security/safeJson.ts';
 
 export interface BookmarkEntry {
   id: string;
@@ -162,10 +163,12 @@ export async function exportUserBackup(): Promise<UserBackupBundle> {
 export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 
 export async function importUserBackup(rawJson: string): Promise<{ importedItems: number }> {
-  if (new Blob([rawJson]).size > MAX_BACKUP_BYTES) {
-    throw new Error('Tệp sao lưu vượt quá giới hạn an toàn 5 MB.');
-  }
-  const parsedJson = JSON.parse(rawJson) as unknown;
+  const parsedJson = parseBoundedJson(rawJson, {
+    maxBytes: MAX_BACKUP_BYTES,
+    maxDepth: 10,
+    maxKeys: 250_000,
+    maxArrayLength: 30_000,
+  });
   const bundle = UserBackupBundleSchema.parse(parsedJson);
 
   await kvDb.transaction(

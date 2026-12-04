@@ -22,7 +22,11 @@
 
 ## 4. Dependency Audit and Runtime Mitigations
 
-`npm audit --omit=dev` (checked on 2026-12-04) reported two open advisories in runtime dependencies with no unmitigated client exploitation path in the current release:
-
-1. `katex` (`0.11.0 .. 0.18.1`, low severity): Upstream advisory affects untrusted user-supplied LaTeX formulas rendered with permissive flags. In KnowledgeVerse, `FormulaBlock` renders only schema-validated static formulas authored in `content/domains/`, never arbitrary user input.
-2. `zod` (`< 4.6.6`, high severity): Upstream advisory concerns unbounded recursive or large collection parsing denial-of-service. All browser backup imports in `src/infrastructure/db.ts` enforce a strict 5 MB file size limit prior to JSON parsing, and Worker sync routes (`/api/v1/sync/items`) cap batch payloads at 200 items per authenticated request.
+- Upgraded runtime and test dependencies cleanly without forced overrides:
+  - `zod`: upgraded from `3.24.2` to `4.6.7` (resolving `GHSA-mrhx-c7xc-m3w5`, constrained oversized collection memory exhaustion).
+  - `katex`: upgraded from `0.16.21` to `0.19.1` (resolving `GHSA-238p-pmpm-9mq7`, prototype pollution trust bypass).
+  - `vitest`: upgraded from `3.0.7` to `5.1.2` (resolving dev advisories on `vitest`, `@vitest/mocker`, and `tinypool`).
+- Post-upgrade `npm audit --omit=dev` and full `npm audit` report **0 vulnerabilities**.
+- Beyond upstream library patches and payload size caps, both Worker endpoints and client IndexedDB sync/backup import enforce iterative `parseBoundedJson` structural verification (`src/domain/security/safeJson.ts`) checking UTF-8 byte cap, maximum nesting depth, array/key count bounds, own-key prototype pollution rejection (`__proto__`, `constructor`, `prototype`), and strict per-item Zod schema validation before D1 or IndexedDB writes.
+- Session lifecycle management opportunistically prunes expired D1 session rows (`expires_at <= now`), and authenticated sync (`POST /api/v1/sync/items`) and account deletion (`DELETE /api/v1/account`) enforce per-user rate limits in addition to per-IP auth limits.
+- Cloud sync remains strictly fail-closed (`503 CLOUD_AUTH_NOT_CONFIGURED`) when `AUTH_SECRET` is absent, preserving full offline/guest capability without exposing unconfigured auth routes.

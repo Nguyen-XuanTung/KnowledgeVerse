@@ -37,6 +37,13 @@ class MockD1Database implements D1Database {
           for (const [k, s] of db.sessions.entries()) {
             if (s.token_hash === bound[0]) db.sessions.delete(k);
           }
+        } else if (query.startsWith('DELETE FROM sessions WHERE expires_at')) {
+          const cutoff = bound[0] as string;
+          for (const [k, s] of db.sessions.entries()) {
+            if ((s.expires_at as string) <= cutoff) db.sessions.delete(k);
+          }
+        } else if (query.startsWith('DELETE FROM sessions WHERE id')) {
+          db.sessions.delete(bound[0] as string);
         } else if (query.startsWith('DELETE FROM users WHERE id')) {
           const uid = bound[0] as string;
           db.users.delete(uid);
@@ -163,6 +170,14 @@ describe('Worker API Integration, Security & User Isolation', () => {
     expect(regB.status).toBe(201);
     const cookieB = regB.headers.get('Set-Cookie')!.split(';')[0]!;
 
+    const validNotePayload = JSON.stringify({
+      id: 'note-1',
+      lessonId: 'les-01-01',
+      noteText: 'Alice secret note',
+      createdAt: '2026-12-04T10:00:00Z',
+      updatedAt: '2026-12-04T10:00:00Z',
+    });
+
     // Reject sync write without CSRF token
     const noCsrf = await app.request(
       '/api/v1/sync/items',
@@ -170,32 +185,87 @@ describe('Worker API Integration, Security & User Isolation', () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Cookie: cookieA },
         body: JSON.stringify({
-          items: [{ itemKey: 'note:1', itemType: 'note', payloadJson: '{"noteText":"Alice secret"}', updatedAt: '2026-12-04T10:00:00Z' }],
+          items: [{ itemKey: 'note:1', itemType: 'note', payloadJson: validNotePayload, updatedAt: '2026-12-04T10:00:00Z' }],
         }),
       },
       env,
     );
     expect(noCsrf.status).toBe(403);
 
-    // Sync write with valid CSRF token
+    // Reject invalid inner schema for sync payload
+    const badSchemaSync = await app.request(
+      '/api/v1/sync/items',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: cookieA, 'X-CSRF-Token': bodyA.csrfToken },
+        body: JSON.stringify({
+          items: [{ itemKey: 'note:bad', itemType: 'note', payloadJson: '{"noteText":"missing fields"}', updatedAt: '2026-12-04T10:00:00Z' }],
+        }),
+      },
+      env,
+    );
+    expect(badSchemaSync.status).toBe(400);
+
+    // Sync write with valid CSRF token and valid schema
     const writeA = await app.request(
       '/api/v1/sync/items',
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Cookie: cookieA, 'X-CSRF-Token': bodyA.csrfToken },
         body: JSON.stringify({
-          items: [{ itemKey: 'note:1', itemType: 'note', payloadJson: '{"noteText":"Alice secret"}', updatedAt: '2026-12-04T10:00:00Z' }],
+          items: [{ itemKey: 'note:1', itemType: 'note', payloadJson: validNotePayload, updatedAt: '2026-12-04T10:00:00Z' }],
         }),
       },
       env,
     );
     expect(writeA.status).toBe(200);
 
+    // Second device login as Alice sees synced note item cleanly
+    const loginDeviceB = await app.request(
+      '/api/v1/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'alice_vn', password: 'StrongPassword123' }),
+      },
+      env,
+    );
+    expect(loginDeviceB.status).toBe(200);
+    const cookieA2 = loginDeviceB.headers.get('Set-Cookie')!.split(';')[0]!;
+    const readA2 = await app.request('/api/v1/sync/items', { headers: { Cookie: cookieA2 } }, env);
+    expect(readA2.status).toBe(200);
+    expect(((await readA2.json()) as { items: Array<{ itemKey: string }> }).items).toHaveLength(1);
+
     // User B reads sync items: MUST NOT see Alice's data
     const readB = await app.request('/api/v1/sync/items', { headers: { Cookie: cookieB } }, env);
     expect(readB.status).toBe(200);
     const dataB = (await readB.json()) as { items: unknown[] };
     expect(dataB.items).toHaveLength(0);
+
+    // Reject oversized / deep-nested JSON payloads cleanly (413 / 400)
+    const oversize = await app.request(
+      '/api/v1/reports',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '9.9.9.9' },
+        body: JSON.stringify({ targetType: 'general', targetId: 'x', category: 'technical_bug', description: 'a'.repeat(9000) }),
+      },
+      env,
+    );
+    expect(oversize.status).toBe(413);
+
+    let deep: unknown = 'leaf';
+    for (let i = 0; i < 20; i++) deep = { nested: deep };
+    const deepRes = await app.request(
+      '/api/v1/reports',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '9.9.9.9' },
+        body: JSON.stringify(deep),
+      },
+      env,
+    );
+    expect(deepRes.status).toBe(400);
 
     // User A reads sync items: sees own item
     const readA = await app.request('/api/v1/sync/items', { headers: { Cookie: cookieA } }, env);

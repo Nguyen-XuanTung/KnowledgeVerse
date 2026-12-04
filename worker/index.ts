@@ -1,5 +1,20 @@
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import { z } from 'zod';
+import {
+  BookmarkEntrySchema,
+  LessonProgressSchema,
+  SrsCardStateSchema,
+  UserCollectionSchema,
+  UserNoteSchema,
+  UserPreferencesSchema,
+  VideoStateEntrySchema,
+} from '../src/domain/schemas/user.ts';
+import {
+  BoundedJsonError,
+  PayloadTooLargeError,
+  parseBoundedJson,
+  type SafeJsonLimits,
+} from '../src/domain/security/safeJson.ts';
 import {
   createSession,
   destroySession,
@@ -10,6 +25,40 @@ import {
 } from './auth.ts';
 import { applyApiSecurityHeaders, checkAllowedOrigin, checkRateLimit } from './securityHeaders.ts';
 import type { Env } from './types.ts';
+
+const SYNC_PAYLOAD_SCHEMAS = {
+  progress: LessonProgressSchema,
+  srs: SrsCardStateSchema,
+  note: UserNoteSchema,
+  collection: UserCollectionSchema,
+  bookmark: BookmarkEntrySchema,
+  preferences: UserPreferencesSchema,
+  video_state: VideoStateEntrySchema,
+} as const;
+
+async function readBoundedJsonBody(
+  c: Context<{ Bindings: Env }>,
+  limits: SafeJsonLimits,
+): Promise<{ ok: true; data: unknown } | { ok: false; status: 400 | 413; error: string }> {
+  let raw = '';
+  try {
+    raw = await c.req.text();
+  } catch {
+    return { ok: false, status: 400, error: 'INVALID_BODY' };
+  }
+  try {
+    return { ok: true, data: parseBoundedJson(raw, limits) };
+  } catch (err) {
+    if (err instanceof PayloadTooLargeError) {
+      return { ok: false, status: 413, error: 'PAYLOAD_TOO_LARGE' };
+    }
+    return {
+      ok: false,
+      status: 400,
+      error: err instanceof BoundedJsonError ? err.message : 'INVALID_JSON',
+    };
+  }
+}
 
 const CredentialsSchema = z.object({
   username: z.string().trim().min(3).max(48).regex(/^[a-zA-Z0-9_.-]+$/),
@@ -66,8 +115,10 @@ export function createWorkerApp() {
       return c.json({ error: 'RATE_LIMITED', message: 'Bạn đã gửi quá nhiều báo cáo trong giờ này.' }, 429);
     }
 
-    const body = await c.req.json().catch(() => null);
-    const parsed = ReportSchema.safeParse(body);
+    const bodyRes = await readBoundedJsonBody(c, { maxBytes: 8192, maxDepth: 6, maxKeys: 40, maxArrayLength: 20 });
+    if (!bodyRes.ok) return c.json({ error: bodyRes.error }, bodyRes.status);
+
+    const parsed = ReportSchema.safeParse(bodyRes.data);
     if (!parsed.success) {
       return c.json({ error: 'INVALID_REPORT', details: parsed.error.issues }, 400);
     }
@@ -117,8 +168,10 @@ export function createWorkerApp() {
     const rl = await checkRateLimit(c.env.DB, `reg:${clientIp}`, 5, 3600);
     if (!rl.allowed) return c.json({ error: 'RATE_LIMITED' }, 429);
 
-    const body = await c.req.json().catch(() => null);
-    const parsed = CredentialsSchema.safeParse(body);
+    const bodyRes = await readBoundedJsonBody(c, { maxBytes: 4096, maxDepth: 4, maxKeys: 20, maxArrayLength: 10 });
+    if (!bodyRes.ok) return c.json({ error: bodyRes.error }, bodyRes.status);
+
+    const parsed = CredentialsSchema.safeParse(bodyRes.data);
     if (!parsed.success) {
       return c.json({ error: 'INVALID_INPUT', details: parsed.error.issues }, 400);
     }
@@ -155,8 +208,10 @@ export function createWorkerApp() {
     const rl = await checkRateLimit(c.env.DB, `login:${clientIp}`, 12, 900);
     if (!rl.allowed) return c.json({ error: 'RATE_LIMITED' }, 429);
 
-    const body = await c.req.json().catch(() => null);
-    const parsed = CredentialsSchema.safeParse(body);
+    const bodyRes = await readBoundedJsonBody(c, { maxBytes: 4096, maxDepth: 4, maxKeys: 20, maxArrayLength: 10 });
+    if (!bodyRes.ok) return c.json({ error: bodyRes.error }, bodyRes.status);
+
+    const parsed = CredentialsSchema.safeParse(bodyRes.data);
     if (!parsed.success) {
       return c.json({ error: 'INVALID_INPUT' }, 400);
     }
@@ -229,15 +284,47 @@ export function createWorkerApp() {
     const session = await readSession(c);
     if (!session) return c.json({ error: 'UNAUTHORIZED' }, 401);
 
+    const rl = await checkRateLimit(c.env.DB, `sync:${session.userId}`, 60, 900);
+    if (!rl.allowed) return c.json({ error: 'RATE_LIMITED' }, 429);
+
     const csrfHeader = c.req.header('X-CSRF-Token');
     if (!csrfHeader || csrfHeader !== session.csrfToken) {
       return c.json({ error: 'INVALID_CSRF_TOKEN' }, 403);
     }
 
-    const body = await c.req.json().catch(() => null);
-    const parsed = SyncUpsertSchema.safeParse(body);
+    const bodyRes = await readBoundedJsonBody(c, {
+      maxBytes: 524_288,
+      maxDepth: 8,
+      maxKeys: 10_000,
+      maxArrayLength: 200,
+    });
+    if (!bodyRes.ok) return c.json({ error: bodyRes.error }, bodyRes.status);
+
+    const parsed = SyncUpsertSchema.safeParse(bodyRes.data);
     if (!parsed.success) {
       return c.json({ error: 'INVALID_SYNC_PAYLOAD', details: parsed.error.issues }, 400);
+    }
+
+    for (const item of parsed.data.items) {
+      let innerPayload: unknown;
+      try {
+        innerPayload = parseBoundedJson(item.payloadJson, {
+          maxBytes: 16_384,
+          maxDepth: 6,
+          maxKeys: 1000,
+          maxArrayLength: 2000,
+        });
+      } catch (err) {
+        return c.json(
+          { error: 'INVALID_SYNC_ITEM_JSON', itemKey: item.itemKey, detail: err instanceof Error ? err.message : 'ERR' },
+          400,
+        );
+      }
+      const schema = SYNC_PAYLOAD_SCHEMAS[item.itemType];
+      const itemRes = schema.safeParse(innerPayload);
+      if (!itemRes.success) {
+        return c.json({ error: 'INVALID_SYNC_ITEM_SCHEMA', itemKey: item.itemKey }, 400);
+      }
     }
 
     if (parsed.data.items.length > 0) {
@@ -267,6 +354,9 @@ export function createWorkerApp() {
     }
     const session = await readSession(c);
     if (!session) return c.json({ error: 'UNAUTHORIZED' }, 401);
+
+    const rl = await checkRateLimit(c.env.DB, `acct_del:${session.userId}`, 3, 3600);
+    if (!rl.allowed) return c.json({ error: 'RATE_LIMITED' }, 429);
 
     const csrfHeader = c.req.header('X-CSRF-Token');
     if (!csrfHeader || csrfHeader !== session.csrfToken) {

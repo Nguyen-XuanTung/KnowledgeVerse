@@ -1,3 +1,13 @@
+import {
+  BookmarkEntrySchema,
+  LessonProgressSchema,
+  SrsCardStateSchema,
+  UserCollectionSchema,
+  UserNoteSchema,
+  UserPreferencesSchema,
+  VideoStateEntrySchema,
+} from '../domain/schemas/user.ts';
+import { parseBoundedJson } from '../domain/security/safeJson.ts';
 import { mergeSyncRecords, type SyncRecord } from '../domain/sync/syncEngine.ts';
 import { exportUserBackup, kvDb, saveUserPreferences } from './db.ts';
 
@@ -99,6 +109,13 @@ export async function runCloudDeltaSync(csrfToken: string): Promise<{ pushed: nu
       updatedAt: b.updatedAt,
       deleted: false,
     })),
+    ...(await kvDb.videoStates.toArray()).map((vs) => ({
+      itemKey: `vs:${vs.videoId}`,
+      itemType: 'video_state' as const,
+      payloadJson: JSON.stringify(vs),
+      updatedAt: vs.updatedAt,
+      deleted: false,
+    })),
   ];
 
   const getResp = await fetch('/api/v1/sync/items', { credentials: 'include' });
@@ -107,22 +124,36 @@ export async function runCloudDeltaSync(csrfToken: string): Promise<{ pushed: nu
 
   const merged = mergeSyncRecords(localRecords, remoteRecords);
 
-  // Apply remote-newer records locally without wiping anything unmerged
+  // Apply remote-newer records locally with strict schema validation
   for (const item of merged) {
     if (item.deleted) continue;
-    const data = JSON.parse(item.payloadJson) as Record<string, unknown>;
+    const raw = parseBoundedJson(item.payloadJson, {
+      maxBytes: 16_384,
+      maxDepth: 6,
+      maxKeys: 1000,
+      maxArrayLength: 2000,
+    });
     if (item.itemType === 'preferences') {
-      await saveUserPreferences(data);
+      const valid = UserPreferencesSchema.safeParse(raw);
+      if (valid.success) await saveUserPreferences(valid.data);
     } else if (item.itemType === 'progress') {
-      await kvDb.progress.put(data as never);
+      const valid = LessonProgressSchema.safeParse(raw);
+      if (valid.success) await kvDb.progress.put(valid.data);
     } else if (item.itemType === 'srs') {
-      await kvDb.srsCards.put(data as never);
+      const valid = SrsCardStateSchema.safeParse(raw);
+      if (valid.success) await kvDb.srsCards.put(valid.data);
     } else if (item.itemType === 'note') {
-      await kvDb.notes.put(data as never);
+      const valid = UserNoteSchema.safeParse(raw);
+      if (valid.success) await kvDb.notes.put(valid.data);
     } else if (item.itemType === 'collection') {
-      await kvDb.collections.put(data as never);
+      const valid = UserCollectionSchema.safeParse(raw);
+      if (valid.success) await kvDb.collections.put(valid.data);
     } else if (item.itemType === 'bookmark') {
-      await kvDb.bookmarks.put(data as never);
+      const valid = BookmarkEntrySchema.safeParse(raw);
+      if (valid.success) await kvDb.bookmarks.put(valid.data);
+    } else if (item.itemType === 'video_state') {
+      const valid = VideoStateEntrySchema.safeParse(raw);
+      if (valid.success) await kvDb.videoStates.put(valid.data);
     }
   }
 
