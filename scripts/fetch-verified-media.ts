@@ -152,6 +152,7 @@ export async function fetchWikimediaImage(spec: MediaFetchSpec, outDir: string):
     captionVi: spec.captionVi,
     relatedLessonIds: spec.relatedLessonIds,
     reviewStatus: 'source_checked',
+    semanticAuditStatus: 'unverified',
     lastVerifiedDate: new Date().toISOString().slice(0, 10),
   };
 }

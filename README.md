@@ -15,19 +15,21 @@ Nền tảng khám phá tri thức phổ thông bằng tiếng Việt: kết h�
 | --- | --- | --- |
 | ![Bài đọc tri thức](docs/screenshots/06-article-reader.png) | ![Bản đồ Việt Nam](docs/screenshots/15-world-explorer.png) | ![Mô phỏng Nghịch lý sinh nhật](docs/screenshots/18-math-sim.png) |
 
-## Quy mô tri thức trong phiên bản v1.0
+## Quy mô tri thức trong phiên bản hiện tại
 
+<!-- STATS:START -->
 | Thành phần | Số lượng đã kiểm chứng | Ghi chú phạm vi |
 | --- | --- | --- |
 | Lĩnh vực tri thức | 24 | Bao phủ Vũ trụ, Vật lý, Hóa học, Toán học, Sinh học, Y học, Não bộ, Tâm lý, Lịch sử, Địa lý, Kinh tế, AI |
 | Nhánh kiến thức & Lộ trình | 240 nhánh, 72 lộ trình | Phân bổ đều 10 nhánh và 3 lộ trình cho mỗi lĩnh vực |
-| Bài học xuất bản độc lập | 264 bài (240 nhánh + 24 chuyên sâu) | 0 bài nháp, vượt kiểm tra trùng lặp Jaccard 4-gram và chống AI slop |
-| Đồ thị tri thức | 648 khái niệm, 1.401 liên kết | Đảm bảo cấu trúc DAG không vòng lặp |
+| Bài học xuất bản độc lập | 264 bài (240 khám phá + 24 chuyên sâu) | 0 bài nháp, vượt kiểm tra trùng lặp Jaccard 4-gram và chống AI slop |
+| Đồ thị tri thức | 648 khái niệm, 1401 liên kết | Đảm bảo cấu trúc DAG không vòng lặp |
 | Câu hỏi kiểm tra hiểu biết | 576 câu | Trắc nghiệm và điền khuyết có giải thích căn cứ |
 | Hiểu lầm vs Sự thật & Câu hỏi lớn | 300 hiểu lầm, 30 câu hỏi lớn | Phân tách rõ kiến thức xác lập, giả thuyết và vấn đề còn tranh luận |
 | Dòng thời gian & Bản đồ chuyên đề | 40 dòng thời gian, 30 bản đồ | Thể hiện rõ Quần đảo Hoàng Sa, Quần đảo Trường Sa và Biển Đông |
-| Phòng thí nghiệm tương tác | 60 mô phỏng | 41 mô hình định lượng RK4/PRNG và 19 mô hình minh họa cơ chế |
-| Hình ảnh & Video | 55 ảnh/sơ đồ duy nhất, 72 video | 31 ảnh Wikimedia/NASA, 24 SVG nguyên bản, 72 video oEmbed `youtube-nocookie` |
+| Phòng thí nghiệm tương tác | 60 mô phỏng | 54 mô hình định lượng và 6 mô hình minh họa cơ chế |
+| Hình ảnh & Video | 55 ảnh/sơ đồ duy nhất, 72 video | 28 ảnh tư liệu, 3 sơ đồ raster, 24 SVG nguyên bản |
+<!-- STATS:END -->
 
 ## Kiến trúc kỹ thuật
 

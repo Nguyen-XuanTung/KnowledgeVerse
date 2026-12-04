@@ -1,48 +1,36 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { SIMULATION_CATALOG } from '../src/simulations/catalog.ts';
 import { loadCorpus, ROOT_DIR } from './lib/contentLoader.ts';
+import { computeCanonicalStats } from './lib/corpusStats.ts';
 
 function main() {
   const corpus = loadCorpus();
+  const stats = computeCanonicalStats(corpus);
   const benchPath = path.join(ROOT_DIR, 'docs', 'benchmarks', 'benchmark-results.json');
   const bench = fs.existsSync(benchPath) ? JSON.parse(fs.readFileSync(benchPath, 'utf8')) : null;
 
-  const publishedLessons = corpus.lessons.filter((l) => l.verificationStatus !== 'draft' && l.verificationStatus !== 'withdrawn');
-  const draftLessons = corpus.lessons.filter((l) => l.verificationStatus === 'draft');
-  const deepDives = publishedLessons.filter((l) => l.isDeepDive);
-  const statusCounts = new Map<string, number>();
-  for (const l of corpus.lessons) {
-    statusCounts.set(l.verificationStatus, (statusCounts.get(l.verificationStatus) ?? 0) + 1);
-  }
-
-  const photos = corpus.assets.filter((a) => a.mediaKind !== 'diagram_svg' && a.mediaKind !== 'chart_svg');
-  const diagrams = corpus.assets.filter((a) => a.mediaKind === 'diagram_svg' || a.mediaKind === 'chart_svg');
-  const assetUsageCount = publishedLessons.reduce((sum, l) => sum + new Set([l.heroAssetId, ...l.visualAssetIds]).size, 0);
-
-  const availVideos = corpus.videos.filter((v) => v.availabilityStatus === 'available');
-  const embedVideos = availVideos.filter((v) => v.embedStatus === 'embeddable');
-  const extVideos = availVideos.filter((v) => v.embedStatus === 'external_only');
-
-  const quantSims = SIMULATION_CATALOG.filter((s) => s.modelType === 'quantitative');
-  const illusSims = SIMULATION_CATALOG.filter((s) => s.modelType === 'illustrative_model');
+  const publishedLessons = corpus.lessons.filter(
+    (l) => l.verificationStatus !== 'draft' && l.verificationStatus !== 'withdrawn',
+  );
 
   // 1. CURRICULUM_MAP.md
   const domRows = corpus.domains.map((d) => {
     const brCount = corpus.branches.filter((b) => b.domainId === d.id).length;
-    const lesCount = publishedLessons.filter((l) => l.domainId === d.id).length;
+    const domPub = publishedLessons.filter((l) => l.domainId === d.id);
+    const discCount = domPub.filter((l) => !l.isDeepDive).length;
+    const deepCount = domPub.filter((l) => l.isDeepDive).length;
     const pathCount = corpus.paths.filter((p) => p.domainId === d.id).length;
-    return `| ${d.order} | ${d.title} | ${brCount} | ${lesCount} | ${pathCount} |`;
+    return `| ${d.order} | ${d.title} | ${brCount} | ${discCount} | ${deepCount} | ${pathCount} |`;
   });
   fs.writeFileSync(
     path.join(ROOT_DIR, 'CURRICULUM_MAP.md'),
     [
       '# Bản đồ chương trình học KnowledgeVerse',
       '',
-      `Tổng quan: ${corpus.domains.length} lĩnh vực, ${corpus.branches.length} nhánh kiến thức, ${publishedLessons.length} bài học xuất bản, ${corpus.paths.length} lộ trình học.`,
+      `Tổng quan: ${stats.domains} lĩnh vực, ${stats.branches} nhánh kiến thức, ${stats.publishedLessons} bài học xuất bản (${stats.publishedDiscoveryLessons} khám phá, ${stats.publishedDeepDives} chuyên sâu), ${stats.paths} lộ trình học.`,
       '',
-      '| STT | Lĩnh vực | Số nhánh | Số bài xuất bản | Lộ trình |',
-      '| --- | --- | --- | --- | --- |',
+      '| STT | Lĩnh vực | Số nhánh | Bài khám phá | Bài chuyên sâu | Lộ trình |',
+      '| --- | --- | --- | --- | --- | --- |',
       ...domRows,
       '',
     ].join('\n'),
@@ -50,30 +38,36 @@ function main() {
   );
 
   // 2. CONTENT_QUALITY_REPORT.md
+  const statusSummary = Object.entries(stats.verificationStatusCounts)
+    .map(([k, v]) => `${k}: ${v}`)
+    .join(', ');
   fs.writeFileSync(
     path.join(ROOT_DIR, 'CONTENT_QUALITY_REPORT.md'),
     [
       '# Báo cáo kiểm định chất lượng học liệu',
       '',
-      'Các số liệu dưới đây được tổng hợp trực tiếp từ kho dữ liệu thực tế (không gộp khái niệm và không tính bản nháp vào nội dung xuất bản).',
+      'Mọi số liệu dưới đây được sinh từ nguồn thống kê duy nhất `scripts/lib/corpusStats.ts` trên dữ liệu thực tế.',
       '',
-      `- Tổng số bài học đã xuất bản (độc lập): ${publishedLessons.length}`,
-      `- Bài chuyên sâu (Deep Dive): ${deepDives.length}`,
-      `- Bài còn ở trạng thái nháp (draft): ${draftLessons.length}`,
-      `- Số câu hỏi kiểm tra có căn cứ: ${corpus.quizzes.length}`,
-      `- Số bài giải thích hiểu lầm (Myth vs Fact): ${corpus.myths.length}`,
-      `- Số câu hỏi lớn (Big Questions): ${corpus.bigQuestions.length}`,
-      `- Số dòng thời gian (Time Machine): ${corpus.timelines.length}`,
-      `- Số bản đồ chuyên đề (World Explorer): ${corpus.maps.length}`,
-      `- Số tuyên bố đã đối chiếu nguồn (Claim Verification): ${corpus.claims.length}`,
-      `- Phân loại trạng thái kiểm chứng: ${Array.from(statusCounts.entries()).map(([k, v]) => `${k}: ${v}`).join(', ')}`,
-      `- Số bản ghi được thẩm định bởi chuyên gia con người (human_reviewed): ${statusCounts.get('human_reviewed') ?? 0}`,
+      `- Tổng số bài học đã xuất bản (độc lập): ${stats.publishedLessons}`,
+      `- Bài khám phá độc lập: ${stats.publishedDiscoveryLessons} / mục tiêu 1.200`,
+      `- Bài chuyên sâu (Deep Dive): ${stats.publishedDeepDives} / mục tiêu 240`,
+      `- Bài còn ở trạng thái nháp (draft): ${stats.draftLessons}`,
+      `- Số câu hỏi kiểm tra có căn cứ: ${stats.quizzes} / mục tiêu 6.000`,
+      `- Số bài giải thích hiểu lầm (Myth vs Fact): ${stats.myths}`,
+      `- Số câu hỏi lớn (Big Questions): ${stats.bigQuestions}`,
+      `- Số dòng thời gian (Time Machine): ${stats.timelines}`,
+      `- Số bản đồ chuyên đề (World Explorer): ${stats.maps}`,
+      `- Số nguồn học thuật đã đăng ký: ${stats.sources}`,
+      `- Số tuyên bố đã đối chiếu nguồn (Claim Verification): ${stats.claims}`,
+      `- Phân loại trạng thái kiểm chứng: ${statusSummary}`,
+      `- Số bản ghi được thẩm định bởi chuyên gia con người (human_reviewed): ${stats.humanReviewedCount}`,
       '',
       '## Cổng kiểm định tự động đã chạy',
       '',
       '- Kiểm tra Zod schema cho toàn bộ 16 loại thực thể.',
       '- Kiểm tra tính toàn vẹn khóa ngoại (sourceId, assetId, videoId, lessonId, branchId) và phát hiện vòng lặp trên đồ thị tiên quyết.',
-      '- Kiểm tra chống AI slop (cấm em-dash, en-dash, gạch nối lạm dụng, emoji, viết hoa kiểu tiếng Anh, cụm từ sáo rỗng, số liệu thiếu năm tham chiếu).',
+      '- Kiểm tra phân loại tài nguyên ảnh (không cho phép ảnh raster gắn nhầm loại SVG) và nguồn không trỏ về trang chủ chung.',
+      '- Kiểm tra chống AI slop trên toàn bộ học liệu JSON và các báo cáo Markdown.',
       '- Kiểm tra độ tương đồng ngữ nghĩa bằng 4-gram Jaccard trên toàn bộ kho bài học.',
       '',
     ].join('\n'),
@@ -86,30 +80,36 @@ function main() {
     [
       '# Báo cáo tài nguyên hình ảnh và video',
       '',
-      `- Ảnh tư liệu / khoa học / lịch sử duy nhất đã xác minh: ${photos.length}`,
-      `- Sơ đồ vector SVG biên soạn nguyên bản: ${diagrams.length}`,
-      `- Tổng tài nguyên hình ảnh duy nhất: ${corpus.assets.length}`,
-      `- Tổng lượt gắn kết hình ảnh trong các bài học: ${assetUsageCount}`,
-      `- Tổng số video trong danh mục kiểm định: ${corpus.videos.length}`,
-      `- Video còn hoạt động (oEmbed HTTP 200): ${availVideos.length}`,
-      `- Video hỗ trợ nhúng tăng cường quyền riêng tư (youtube-nocookie): ${embedVideos.length}`,
-      `- Video chỉ mở liên kết ngoài: ${extVideos.length}`,
+      'Số liệu tổng hợp trực tiếp từ `scripts/lib/corpusStats.ts` và kiểm đối chiếu với tệp trên đĩa `public/media/`.',
+      '',
+      `- Tổng tài nguyên hình ảnh duy nhất đã xuất bản: ${stats.assetsPublished} / mục tiêu 2.000 (trên đĩa: ${stats.assetFilesOnDiskPhotos} tệp raster trong \`photos/\`, ${stats.assetFilesOnDiskDiagrams} tệp SVG trong \`diagrams/\`)`,
+      `- Ảnh tư liệu / khoa học / lịch sử / giải phẫu thực tế (raster): ${stats.assetsPhotoRaster}`,
+      `- Sơ đồ minh họa dạng ảnh raster (\`diagram_raster\`): ${stats.assetsDiagramRaster}`,
+      `- Sơ đồ vector SVG biên soạn nguyên bản: ${stats.assetsSvgVector}`,
+      `- Tài nguyên hình ảnh đã kiểm định ngữ nghĩa khớp bài học (\`verified_semantic\`): ${stats.assetsSemanticallyAudited} / ${stats.assetsPublished}`,
+      `- Tổng lượt gắn kết hình ảnh trong các bài học: ${stats.assetLessonLinks}`,
+      `- Tổng số video trong danh mục kiểm định: ${stats.videosTotal} / mục tiêu 600 (còn hoạt động: ${stats.videosAvailable})`,
+      `- Phân bố ngôn ngữ video hoạt động: Tiếng Việt ${stats.videosVietnamese}, Tiếng Anh ${stats.videosEnglish}`,
+      `- Hỗ trợ nhúng \`youtube-nocookie\`: ${stats.videosEmbeddable} (chỉ mở liên kết ngoài: ${stats.videosExternalOnly})`,
+      `- Video có phụ đề tiếng Việt xác minh được: ${stats.videosWithVerifiedCaptions}`,
       '',
     ].join('\n'),
     'utf8',
   );
 
   // 4. SOURCE_AND_LICENSE_REPORT.md
-  const licCounts = new Map<string, number>();
-  for (const a of corpus.assets) licCounts.set(a.license, (licCounts.get(a.license) ?? 0) + 1);
+  const licSummary = Object.entries(stats.assetLicenses)
+    .map(([k, v]) => `${k}: ${v}`)
+    .join(', ');
   fs.writeFileSync(
     path.join(ROOT_DIR, 'SOURCE_AND_LICENSE_REPORT.md'),
     [
       '# Báo cáo nguồn học thuật và bản quyền',
       '',
-      `- Tổng số nguồn học thuật / cơ quan chính thức đã đăng ký: ${corpus.sources.length}`,
-      `- Phân bố giấy phép tài nguyên hình ảnh xuất bản: ${Array.from(licCounts.entries()).map(([k, v]) => `${k}: ${v}`).join(', ')}`,
-      '- Tài nguyên phi thương mại (NC) hoặc chưa rõ bản quyền bị loại khỏi kho xuất bản mặc định.',
+      `- Tổng số nguồn học thuật / cơ quan chính thức đã đăng ký: ${stats.sources}`,
+      `- Tổng số tuyên bố gắn nguồn đối chiếu: ${stats.claims}`,
+      `- Phân bố giấy phép tài nguyên hình ảnh xuất bản: ${licSummary}`,
+      '- Tài nguyên phi thương mại (NC), không cho phép phái sinh (ND) hoặc chưa rõ bản quyền bị loại khỏi kho xuất bản mặc định.',
       '- Bản quyền mã nguồn và nội dung biên soạn thuộc tác giả dự án; chi tiết tách biệt giấy phép được ghi tại `CONTENT_LICENSES.md` và `THIRD_PARTY_NOTICES.md`.',
       '',
     ].join('\n'),
@@ -122,17 +122,92 @@ function main() {
     [
       '# Báo cáo kiểm thử 60 phòng thí nghiệm tương tác',
       '',
-      `- Tổng số mô phỏng hoạt động: ${SIMULATION_CATALOG.length}`,
-      `- Mô hình định lượng có phương trình: ${quantSims.length}`,
-      `- Mô hình minh họa cơ chế: ${illusSims.length}`,
-      '- Kiểm tra trường hợp chuẩn trong Vitest (`tests/unit/simulations.test.ts`): Định luật Ohm, Giãn nở thời gian tương đối tính (v = 0.866c), Phản xạ toàn phần Snell, Nghịch lý sinh nhật (n = 23 đạt 50.73% và lặp lại đúng theo random seed), Lãi kép, Phương trình trao đổi MV = PY, Hệ nhị phân 8-bit, Cổng logic XOR.',
-      ...(bench ? [`- Thời gian tính toán trung bình mỗi khung hình: ${bench.simulations.avgFrameMs} ms (tối đa ${bench.simulations.maxFrameMs} ms).`] : []),
+      'Số liệu phân loại được tính trực tiếp từ `SIMULATION_CATALOG` thông qua `scripts/lib/corpusStats.ts`.',
+      '',
+      `- Tổng số mô phỏng hoạt động: ${stats.simulationsTotal}`,
+      `- Mô hình định lượng có phương trình: ${stats.simulationsQuantitative}`,
+      `- Mô hình minh họa cơ chế: ${stats.simulationsIllustrative}`,
+      '- Kiểm tra trường hợp chuẩn trong Vitest (`tests/unit/simulations.test.ts`): Định luật Ohm, Giãn nở thời gian tương đối tính (v = 0,866c), Phản xạ toàn phần Snell, Nghịch lý sinh nhật (n = 23 đạt 50,73% và lặp lại đúng theo random seed), Lãi kép, Phương trình trao đổi MV = PY, Hệ nhị phân 8-bit, Cổng logic XOR.',
+      ...(bench
+        ? [`- Thời gian tính toán trung bình mỗi khung hình: ${bench.simulations.avgFrameMs} ms (tối đa ${bench.simulations.maxFrameMs} ms).`]
+        : []),
       '',
     ].join('\n'),
     'utf8',
   );
 
-  console.log('Generated dynamic reports from verified corpus data.');
+  // 6. FINAL_RELEASE_REPORT.md
+  const meetsAllV11Goals =
+    stats.publishedDiscoveryLessons >= 1200 &&
+    stats.publishedDeepDives >= 240 &&
+    stats.assetsPublished >= 2000 &&
+    stats.videosAvailable >= 600 &&
+    stats.quizzes >= 6000;
+
+  fs.writeFileSync(
+    path.join(ROOT_DIR, 'FINAL_RELEASE_REPORT.md'),
+    [
+      '# Báo cáo phát hành KnowledgeVerse',
+      '',
+      '## 1. Địa chỉ vận hành và mã nguồn',
+      '',
+      '- Phiên bản production (Cloudflare Workers Free + Static Assets + D1): https://knowledgeverse.hanpath.workers.dev',
+      '- Kho mã nguồn chính thức: https://github.com/Nguyen-XuanTung/KnowledgeVerse.git (nhánh `main`)',
+      `- Đạt đủ cả 5 chỉ tiêu mở rộng quy mô lớn (1.200 khám phá, 240 chuyên sâu, 2.000 hình ảnh, 600 video, 6.000 câu hỏi): ${meetsAllV11Goals ? 'Đạt' : 'Chưa đạt hết, báo cáo trung thực số thực tế bên dưới'}`,
+      '',
+      '## 2. Quy mô học liệu và tính năng đã kiểm chứng từ nguồn thống kê duy nhất',
+      '',
+      `- Hệ thống phân loại tri thức: ${stats.domains} lĩnh vực, ${stats.branches} nhánh kiến thức, ${stats.paths} lộ trình học, đồ thị tri thức ${stats.concepts} khái niệm với ${stats.edges} liên kết (DAG không vòng lặp).`,
+      `- Bài học xuất bản: ${stats.publishedLessons} bài độc lập (${stats.publishedDiscoveryLessons} khám phá, ${stats.publishedDeepDives} chuyên sâu Deep Dive), ${stats.draftLessons} bài nháp.`,
+      `- Kiểm tra hiểu biết và phản biện: ${stats.quizzes} câu hỏi có căn cứ, ${stats.myths} phân tích Hiểu lầm và Sự thật, ${stats.bigQuestions} Câu hỏi lớn.`,
+      `- Khám phá trực quan và tương tác: ${stats.timelines} dòng thời gian, ${stats.maps} bản đồ chuyên đề, ${stats.simulationsTotal} phòng thí nghiệm tương tác (${stats.simulationsQuantitative} mô hình định lượng, ${stats.simulationsIllustrative} mô hình minh họa cơ chế).`,
+      `- Tài nguyên hình ảnh đã xuất bản: ${stats.assetsPublished} (gồm ${stats.assetsPhotoRaster} ảnh tư liệu thực tế, ${stats.assetsDiagramRaster} sơ đồ raster và ${stats.assetsSvgVector} sơ đồ SVG nguyên bản; đã kiểm định ngữ nghĩa: ${stats.assetsSemanticallyAudited}/${stats.assetsPublished}).`,
+      `- Thư viện video: ${stats.videosAvailable} video khả dụng (Tiếng Việt: ${stats.videosVietnamese}, Tiếng Anh: ${stats.videosEnglish}; nhúng \`youtube-nocookie\`: ${stats.videosEmbeddable}, liên kết ngoài: ${stats.videosExternalOnly}; phụ đề Việt xác minh: ${stats.videosWithVerifiedCaptions}).`,
+      `- Nguồn và tuyên bố: ${stats.sources} nguồn, ${stats.claims} tuyên bố đối chiếu (${stats.humanReviewedCount} \`human_reviewed\`).`,
+      '',
+      '## 3. Kết quả kiểm thử và giới hạn minh bạch',
+      '',
+      '- Chi tiết kết quả kiểm thử đơn vị, tích hợp Worker và E2E được ghi trong [TEST_REPORT.md](TEST_REPORT.md).',
+      '- Chi tiết đo lường hiệu năng được ghi trong [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md).',
+      '- Đánh giá bảo mật phụ thuộc và đồng bộ được ghi trong [SECURITY_REVIEW.md](SECURITY_REVIEW.md).',
+      '- Mọi báo cáo được sinh đồng bộ từ `scripts/lib/corpusStats.ts` qua lệnh `npm run reports` để loại bỏ sai lệch số liệu giữa các tài liệu.',
+      '',
+    ].join('\n'),
+    'utf8',
+  );
+
+  // 7. Update README.md canonical stats block cleanly
+  const readmePath = path.join(ROOT_DIR, 'README.md');
+  if (fs.existsSync(readmePath)) {
+    const readme = fs.readFileSync(readmePath, 'utf8');
+    const statsBlock = [
+      '<!-- STATS:START -->',
+      '| Thành phần | Số lượng đã kiểm chứng | Ghi chú phạm vi |',
+      '| --- | --- | --- |',
+      `| Lĩnh vực tri thức | ${stats.domains} | Bao phủ Vũ trụ, Vật lý, Hóa học, Toán học, Sinh học, Y học, Não bộ, Tâm lý, Lịch sử, Địa lý, Kinh tế, AI |`,
+      `| Nhánh kiến thức & Lộ trình | ${stats.branches} nhánh, ${stats.paths} lộ trình | Phân bổ đều 10 nhánh và 3 lộ trình cho mỗi lĩnh vực |`,
+      `| Bài học xuất bản độc lập | ${stats.publishedLessons} bài (${stats.publishedDiscoveryLessons} khám phá + ${stats.publishedDeepDives} chuyên sâu) | ${stats.draftLessons} bài nháp, vượt kiểm tra trùng lặp Jaccard 4-gram và chống AI slop |`,
+      `| Đồ thị tri thức | ${stats.concepts} khái niệm, ${stats.edges} liên kết | Đảm bảo cấu trúc DAG không vòng lặp |`,
+      `| Câu hỏi kiểm tra hiểu biết | ${stats.quizzes} câu | Trắc nghiệm và điền khuyết có giải thích căn cứ |`,
+      `| Hiểu lầm vs Sự thật & Câu hỏi lớn | ${stats.myths} hiểu lầm, ${stats.bigQuestions} câu hỏi lớn | Phân tách rõ kiến thức xác lập, giả thuyết và vấn đề còn tranh luận |`,
+      `| Dòng thời gian & Bản đồ chuyên đề | ${stats.timelines} dòng thời gian, ${stats.maps} bản đồ | Thể hiện rõ Quần đảo Hoàng Sa, Quần đảo Trường Sa và Biển Đông |`,
+      `| Phòng thí nghiệm tương tác | ${stats.simulationsTotal} mô phỏng | ${stats.simulationsQuantitative} mô hình định lượng và ${stats.simulationsIllustrative} mô hình minh họa cơ chế |`,
+      `| Hình ảnh & Video | ${stats.assetsPublished} ảnh/sơ đồ duy nhất, ${stats.videosAvailable} video | ${stats.assetsPhotoRaster} ảnh tư liệu, ${stats.assetsDiagramRaster} sơ đồ raster, ${stats.assetsSvgVector} SVG nguyên bản |`,
+      '<!-- STATS:END -->',
+    ].join('\n');
+    const updated = readme.replace(/<!-- STATS:START -->[\s\S]*?<!-- STATS:END -->/, statsBlock);
+    if (updated !== readme) {
+      fs.writeFileSync(readmePath, updated, 'utf8');
+    }
+  }
+
+  console.log('Generated unified reports from canonical stats:', {
+    lessons: `${stats.publishedDiscoveryLessons} discovery + ${stats.publishedDeepDives} deep = ${stats.publishedLessons}`,
+    assets: `${stats.assetsPhotoRaster} photos + ${stats.assetsDiagramRaster} diagram_raster + ${stats.assetsSvgVector} svg = ${stats.assetsPublished}`,
+    videos: `${stats.videosAvailable} available (${stats.videosVietnamese} vi, ${stats.videosEnglish} en)`,
+    simulations: `${stats.simulationsQuantitative} quantitative + ${stats.simulationsIllustrative} illustrative = ${stats.simulationsTotal}`,
+    quizzes: stats.quizzes,
+  });
 }
 
 main();

@@ -569,6 +569,7 @@ function main() {
       captionVi: d.captionVi,
       relatedLessonIds: d.relatedLessonIds,
       reviewStatus: 'automated_reviewed',
+      semanticAuditStatus: 'unverified',
       lastVerifiedDate: today,
     };
     byId.set(record.assetId, record);

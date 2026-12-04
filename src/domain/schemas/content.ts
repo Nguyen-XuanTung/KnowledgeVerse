@@ -79,6 +79,7 @@ export const AssetRecordSchema = z.object({
   mediaKind: z.enum([
     'photograph',
     'diagram_svg',
+    'diagram_raster',
     'chart_svg',
     'historical_artifact',
     'astronomical',
@@ -98,6 +99,7 @@ export const AssetRecordSchema = z.object({
   captionVi: z.string().min(8),
   relatedLessonIds: z.array(z.string()),
   reviewStatus: ClaimVerificationStatusSchema,
+  semanticAuditStatus: z.enum(['verified_semantic', 'unverified']).default('unverified'),
   lastVerifiedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 
@@ -118,9 +120,21 @@ export const VideoRecordSchema = z.object({
   relatedTopics: z.array(z.string()).min(1),
   learningObjectives: z.array(z.string()).min(1),
   whyWatch: z.string().min(12),
+  summaryVi: z.string().optional(),
+  backgroundVi: z.string().optional(),
+  glossaryVi: z
+    .array(
+      z.object({
+        term: z.string().min(1),
+        meaningVi: z.string().min(3),
+      }),
+    )
+    .default([]),
   keyConcepts: z.array(z.string()).min(1),
   verifiedKeyTakeaways: z.array(z.string()).min(1),
   verifiedTimestamps: z.array(z.object({ time: z.string(), label: z.string() })).default([]),
+  relatedLessonIds: z.array(z.string()).default([]),
+  relatedSimulationId: z.string().optional(),
   lastCheckedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   availabilityStatus: z.enum(['available', 'unavailable']),
   embedStatus: z.enum(['embeddable', 'external_only']),

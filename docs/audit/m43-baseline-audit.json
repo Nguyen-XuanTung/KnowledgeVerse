@@ -1,0 +1,27 @@
+{
+  "auditedAt": "2026-12-05T05:48:00+07:00",
+  "baselineCommit": "14374bc",
+  "baselineTag": "v1.0.0",
+  "discrepanciesResolved": [
+    {
+      "id": "disc-media-split",
+      "description": "FINAL_RELEASE_REPORT.md stated 31 photos + 24 SVGs (by folder) while MEDIA_COVERAGE_REPORT.md stated 28 photos + 27 SVGs (by mediaKind).",
+      "rootCause": "Three raster files in public/media/photos/ (che-periodic-table-vi.png, mat-mandelbrot-fractal.png, bio-dna-double-helix.jpg) had mediaKind='diagram_svg' in content/registries/assets.json.",
+      "resolution": "Added 'diagram_raster' to AssetRecordSchema.mediaKind, reclassified the 3 files to 'diagram_raster', added mediaKind vs file-extension check in scripts/validate-content.ts, and unified reporting in scripts/lib/corpusStats.ts: 28 raster photos + 3 diagram_raster + 24 SVG vectors = 55."
+    },
+    {
+      "id": "disc-simulation-split",
+      "description": "FINAL_RELEASE_REPORT.md stated 41 quantitative + 19 illustrative while SIMULATION_VALIDATION_REPORT.md stated 54 quantitative + 6 illustrative.",
+      "rootCause": "FINAL_RELEASE_REPORT.md was handwritten with an outdated manual count instead of reading SIMULATION_CATALOG (which had 54 quantitative and 6 illustrative_model).",
+      "resolution": "Unified simulation counts via scripts/lib/corpusStats.ts and scheduled full scientific classification audit of all 60 engines in M56."
+    }
+  ],
+  "earlyScientificFindings": [
+    "les-02-01 & sim-13: need clearer explanation that sunset rays suffer strong exponential attenuation at short wavelengths rather than claiming zero blue photons remain.",
+    "sim-45: mathProb.ts oppType===2 branch always returned 'C' regardless of previous move.",
+    "sim-09: uses analytical first-order cosine approximation instead of integrating nonlinear pendulum ODE via rk4Step.",
+    "sim-58: implements single neuron rather than 2-layer XOR playground.",
+    "sources.json: several official agency sources point to root domain homepages rather than specific chapters/fact-sheets.",
+    "assets semantic match: some baseline lessons reuse loosely related images (e.g. les-02-02 uses Earth + black hole diagram instead of time dilation light clock)."
+  ]
+}

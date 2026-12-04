@@ -74,11 +74,20 @@ export function loadCorpus(): LoadedCorpus {
     { concepts: [], edges: [] },
   );
 
-  const sources = readJsonSafe<SourceRecord[]>(path.join(regDir, 'sources.json'), []);
-  const claims = readJsonSafe<ClaimRecord[]>(path.join(regDir, 'claims.json'), []);
+  const loadShardedRegistry = <T>(baseFile: string, subDir: string): T[] => {
+    const items: T[] = [...readJsonSafe<T[]>(path.join(regDir, baseFile), [])];
+    for (const file of listJsonFiles(path.join(regDir, subDir))) {
+      const data = readJsonSafe<T[]>(file, []);
+      if (Array.isArray(data)) items.push(...data);
+    }
+    return items;
+  };
+
+  const sources = loadShardedRegistry<SourceRecord>('sources.json', 'sources');
+  const claims = loadShardedRegistry<ClaimRecord>('claims.json', 'claims');
   const licenses = readJsonSafe<LicenseRecord[]>(path.join(regDir, 'licenses.json'), []);
-  const assets = readJsonSafe<AssetRecord[]>(path.join(regDir, 'assets.json'), []);
-  const videos = readJsonSafe<VideoRecord[]>(path.join(regDir, 'videos.json'), []);
+  const assets = loadShardedRegistry<AssetRecord>('assets.json', 'assets');
+  const videos = loadShardedRegistry<VideoRecord>('videos.json', 'videos');
 
   const lessons: Lesson[] = [];
   const quizzes: QuizQuestion[] = [];

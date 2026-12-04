@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   AssetRecordSchema,
   BigQuestionSchema,
@@ -16,7 +18,8 @@ import {
   TimelineSchema,
   VideoRecordSchema,
 } from '../src/domain/schemas/index.ts';
-import { loadCorpus } from './lib/contentLoader.ts';
+import { loadCorpus, ROOT_DIR } from './lib/contentLoader.ts';
+import { computeCanonicalStats } from './lib/corpusStats.ts';
 
 function detectPrerequisiteCycle(
   edges: Array<{ source: string; target: string; relation: string }>,
@@ -123,6 +126,14 @@ function main() {
     if (asset.reviewStatus !== 'draft' && (asset.commercialReuseStatus === 'excluded_nc' || asset.license === 'non_commercial' || asset.license === 'unknown')) {
       errors.push(`[asset:${asset.assetId}] Published asset cannot use NC or unknown license`);
     }
+    const isSvgPath = asset.localPath.toLowerCase().endsWith('.svg');
+    const isSvgKind = asset.mediaKind === 'diagram_svg' || asset.mediaKind === 'chart_svg';
+    if (!isSvgPath && isSvgKind) {
+      errors.push(`[asset:${asset.assetId}] Raster asset (${asset.localPath}) must not use *_svg mediaKind (${asset.mediaKind})`);
+    }
+    if (isSvgPath && asset.mediaKind !== 'diagram_svg' && asset.mediaKind !== 'chart_svg' && asset.mediaKind !== 'map_graphic') {
+      errors.push(`[asset:${asset.assetId}] SVG asset (${asset.localPath}) must use diagram_svg, chart_svg, or map_graphic`);
+    }
   }
 
   for (const claim of corpus.claims) {
@@ -177,6 +188,23 @@ function main() {
   for (const mapItem of corpus.maps) {
     if (!mapItem.sovereigntyVerified) {
       errors.push(`[map:${mapItem.id}] Sovereignty verification flag must be true`);
+    }
+  }
+
+  // Enforce canonical report consistency across generated documentation
+  const stats = computeCanonicalStats(corpus);
+  const mediaRepPath = path.join(ROOT_DIR, 'MEDIA_COVERAGE_REPORT.md');
+  const simRepPath = path.join(ROOT_DIR, 'SIMULATION_VALIDATION_REPORT.md');
+  if (fs.existsSync(mediaRepPath)) {
+    const rep = fs.readFileSync(mediaRepPath, 'utf8');
+    if (!rep.includes(`Ảnh tư liệu / khoa học / lịch sử / giải phẫu thực tế (raster): ${stats.assetsPhotoRaster}`)) {
+      errors.push('[reports] MEDIA_COVERAGE_REPORT.md is out of sync with corpusStats (run npm run reports)');
+    }
+  }
+  if (fs.existsSync(simRepPath)) {
+    const rep = fs.readFileSync(simRepPath, 'utf8');
+    if (!rep.includes(`Mô hình định lượng có phương trình: ${stats.simulationsQuantitative}`)) {
+      errors.push('[reports] SIMULATION_VALIDATION_REPORT.md is out of sync with corpusStats (run npm run reports)');
     }
   }
 
