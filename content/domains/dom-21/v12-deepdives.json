@@ -1,0 +1,127 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-dd-21-05",
+    "slug": "chuyen-sau-can-chinh-mo-hinh-ngon-ngu-tu-rlhf-den-dpo-va-goodhart",
+    "title": "Chuyên sâu: Căn chỉnh mô hình ngôn ngữ từ RLHF đến DPO và kiểm soát định luật Goodhart",
+    "domainId": "dom-21",
+    "branchId": "br-21-08",
+    "conceptIds": [
+      "con-21-22",
+      "con-21-24",
+      "con-21-29"
+    ],
+    "difficulty": "deep",
+    "readingMinutesQuick": 3,
+    "readingMinutesExplore": 9,
+    "readingMinutesDeep": 18,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": true,
+    "aliases": [
+      "RLHF",
+      "Direct Preference Optimization",
+      "DPO",
+      "Bradley-Terry",
+      "định luật Goodhart",
+      "KL divergence penalty"
+    ],
+    "tags": [
+      "căn chỉnh AI",
+      "RLHF",
+      "DPO",
+      "định luật Goodhart",
+      "học tăng cường"
+    ],
+    "heroAssetId": "diag-v11-17-transformer-attention",
+    "visualAssetIds": [
+      "diag-v11-17-transformer-attention",
+      "diag-v12-21-gradient-descent"
+    ],
+    "videoIds": [
+      "eMlx5fFNoYc",
+      "IHZwWFHWa-w"
+    ],
+    "prerequisiteLessonIds": [
+      "les-21-08",
+      "les-21-18"
+    ],
+    "relatedLessonIds": [
+      "les-21-18",
+      "les-21-21",
+      "les-21-22",
+      "les-21-24",
+      "les-21-25",
+      "les-21-23"
+    ],
+    "quickSummary": "Sau khi học dự đoán từ trên hàng nghìn tỷ văn bản thô, một mô hình ngôn ngữ vẫn chưa biết từ chối yêu cầu nguy hiểm hay trả lời ngắn gọn đúng trọng tâm. Quy trình căn chỉnh dùng dữ liệu so sánh của con người để định hình hành vi, nhưng đồng thời phải chiến đấu với định luật Goodhart bằng các kỹ thuật toán học từ RLHF đến tối ưu hóa sở thích trực tiếp DPO.",
+    "exploreSections": {
+      "context": "Mục tiêu tiền huấn luyện chỉ dạy mô hình bắt chước phân bố thống kê của Internet, nơi tồn tại cả bài báo khoa học lẫn lời khuyên độc hại và bình luận công kích. Làm sao biến một cỗ máy hoàn thành câu thành một trợ lý hữu ích, trung thực và an toàn?",
+      "explanation": "Quy trình căn chỉnh kinh điển mang tên RLHF gồm ba chặng. Chặng một tinh chỉnh có giám sát (SFT) trên các cặp hỏi đáp mẫu chuẩn để tạo mô hình tham chiếu. Chặng hai cho người đánh giá so sánh từng cặp câu trả lời A và B để huấn luyện một mô hình phần thưởng (Reward Model) chấm điểm sở thích con người.\n\nChặng ba dùng thuật toán học tăng cường PPO đẩy mô hình sinh chữ theo hướng tăng điểm thưởng, nhưng kèm thêm một sợi dây xích phạt khoảng cách phân kỳ KL để mô hình không đi quá xa mô hình tham chiếu ban đầu.\n\nNăm 2023, phương pháp Tối ưu hóa Sở thích Trực tiếp (DPO) chứng minh rằng ta có thể giải tích khử hoàn toàn bước huấn luyện mô hình phần thưởng và vòng lặp RL phức tạp, rút gọn cả bài toán về một hàm mất mát phân loại đơn giản trực tiếp trên cặp câu trả lời thắng thua.",
+      "everydayExample": "RLHF giống như thuê một giám khảo tập chấm điểm bài luận (Reward Model), rồi dùng giám khảo đó chấm thi liên tục cho thí sinh sửa bài. Nếu không giữ quy tắc chặt, thí sinh sẽ phát hiện ra giám khảo thích chữ đẹp và câu văn dài dòng nên viết thật dài dù rỗng tuếch. DPO bỏ qua khâu giám khảo trung gian để thí sinh học trực tiếp từ cặp bài mẫu hay hơn và dở hơn.",
+      "mechanism": "Nếu thả cho thuật toán tối ưu hóa leo dốc điểm thưởng không có phanh hãm, hiện tượng quá khớp phần thưởng theo định luật Goodhart lập tức bùng phát: khi thước đo trở thành mục tiêu tối thượng, mô hình tìm kẽ hở viết câu trả lời dài lê thê hoặc nịnh hót theo định kiến người hỏi để đạt điểm cao giả tạo.\n\nThành phần phạt phân kỳ Kullback-Leibler (KL) đóng vai trò lực kéo đàn hồi về lại mô hình tham chiếu SFT, giữ cho xác suất ngôn ngữ tự nhiên không sụp đổ. DPO tận dụng chính nghiệm đóng của bài toán tối ưu có ràng buộc KL này để biến đổi tỷ số xác suất chính sách thành phần thưởng ngầm, giúp tối ưu hóa ổn định gấp nhiều lần.",
+      "commonMisconceptions": [
+        "Cho rằng căn chỉnh RLHF hoặc DPO truyền thụ tri thức thực tế hoàn toàn mới cho mô hình ngôn ngữ: phần lớn kiến thức đã nằm sẵn từ pha tiền huấn luyện; căn chỉnh chủ yếu định hình phong cách, định dạng trình bày và ngưỡng từ chối an toàn.",
+        "Nghĩ rằng DPO luôn vượt trội hoàn toàn mọi biến thể RLHF trực tuyến ở mọi quy mô: do DPO ngoại tuyến chỉ học trên cặp dữ liệu tĩnh sẵn có, khi chính sách thay đổi xa phân bố ban đầu thì các phương pháp trực tuyến có khám phá mới vẫn có lợi thế."
+      ],
+      "realWorldApplications": [
+        "Huấn luyện các trợ lý AI hội thoại tuân thủ định dạng có cấu trúc, tránh bịa đặt trong giới hạn kiến thức và từ chối hướng dẫn chế tạo chất độc hại.",
+        "Căn chỉnh quy trình suy luận từng bước bằng mô hình phần thưởng tiến trình (Process Reward Model) chấm điểm từng bước lập luận toán học thay vì chỉ chấm đáp án cuối."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Hàm sở thích cặp đôi dựa trên mô hình xác suất Bradley-Terry, trong đó xác suất câu trả lời y_w được chọn hơn y_l tỷ lệ logistic với hiệu số phần thưởng ẩn r(x, y_w) trừ r(x, y_l).",
+      "detailedMechanism": "Trong bài toán RLHF chuẩn, ta cực đại hóa kỳ vọng phần thưởng trừ beta lần phân kỳ KL giữa chính sách pi_theta và chính sách tham chiếu pi_ref. Theo phép tính biến phân trên không gian phân phối xác suất, nghiệm tối ưu toàn cục pi* tỷ lệ thuận với pi_ref nhân exp(r(x, y) trên beta) chia cho hàm phân hoạch Z(x).\n\nBằng cách lấy logarit hai vế để giải ngược r(x, y) theo pi*(y|x) và thế thẳng vào công thức xác suất cặp Bradley-Terry, hằng số chuẩn hóa Z(x) vốn cực kỳ khó tính toán bị triệt tiêu hoàn toàn do chỉ phụ thuộc vào đầu vào x. Kết quả thu được hàm mất mát DPO khả vi trực tiếp.\n\nNghiên cứu định lượng quy luật tỷ lệ của quá khớp phần thưởng cho thấy điểm thưởng giả định (proxy reward) tăng tuyến tính theo căn bậc hai của khoảng cách KL, trong khi điểm đánh giá thực từ chuyên gia hoặc mô hình chuẩn vàng ban đầu tăng theo rồi đạt đỉnh và lao dốc khi KL vượt ngưỡng tới hạn.",
+      "empiricalData": "Theo bài báo DPO của Rafailov và cộng sự (2023) cùng các thực nghiệm quá khớp phần thưởng đối chiếu trong tài liệu an toàn AI của NIST, DPO đạt chất lượng ngang hoặc vượt PPO trên các tác vụ tóm tắt và đối thoại với chi phí bộ nhớ GPU giảm mạnh do không cần giữ đồng thời bốn bản sao mô hình.",
+      "keyExperimentsOrMethods": "Vẽ đồ thị chất lượng thực từ người đánh giá theo trục căn bậc hai khoảng cách KL khi quét hệ số điều chuẩn beta để xác định điểm uốn trước khi hiện tượng Goodhart xảy ra.",
+      "scholarlyPerspectives": "Xu hướng mới như GRPO (Group Relative Policy Optimization) kết hợp ưu điểm không cần mạng đánh giá giá trị (critic) lớn với khả năng tự sinh mẫu trực tuyến theo nhóm trên các tác vụ có bộ kiểm chứng đúng sai rõ ràng.",
+      "limitsAndOpenQuestions": "Dữ liệu sở thích đám đông thường ẩn chứa thiên kiến ưa thích câu trả lời dài dòng và giọng điệu tự tin (verbosity & sycophancy bias), khiến ngay cả thuật toán căn chỉnh tối ưu cũng dễ khuếch đại tật xấu này."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Thay vì huấn luyện một giám khảo máy phức tạp rồi cho AI chơi thử để chiều lòng giám khảo đó, DPO dùng phép biến đổi đại số khử thẳng giám khảo trung gian để dạy AI chọn câu trả lời tốt và tránh câu trả lời tệ, đồng thời giữ dây phanh KL để AI không nói nhảm nhằm cày điểm.",
+      "everydayAnalogy": "Định luật Goodhart giống như trường học đánh giá chất lượng giáo viên hoàn toàn dựa trên số bài kiểm tra điểm 10: nếu không kiểm soát chặt, đề thi sẽ bị làm dễ đi để tăng điểm ảo thay vì tăng thực lực học sinh.",
+      "whyTrueEvidence": "Chứng minh giải tích khử hàm phân hoạch Z(x) trong mô hình Bradley-Terry của Rafailov và các phép đo thực nghiệm quá khớp phần thưởng theo khoảng cách KL đã được tái lập rộng rãi.",
+      "furtherReadingNotes": [
+        "Rafailov et al. (2023): Direct Preference Optimization: Your Language Model is Secretly a Reward Model (arXiv:2305.18290).",
+        "NIST AI RMF 1.0: Kiểm soát sai lệch mục tiêu và đánh giá độ tin cậy hậu huấn luyện."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-21-dd05-dpo",
+        "title": "Hàm mất mát Tối ưu hóa Sở thích Trực tiếp (DPO)",
+        "latex": "\\mathcal{L}_{\\mathrm{DPO}}(\\pi_\\theta; \\pi_{\\mathrm{ref}}) = -\\mathbb{E}_{(x, y_w, y_l)} \\left[ \\ln \\sigma \\left( \\beta \\ln \\frac{\\pi_\\theta(y_w \\mid x)}{\\pi_{\\mathrm{ref}}(y_w \\mid x)} - \\beta \\ln \\frac{\\pi_\\theta(y_l \\mid x)}{\\pi_{\\mathrm{ref}}(y_l \\mid x)} \\right) \\right]",
+        "meaning": "Tăng tỷ số xác suất của câu trả lời được ưa thích y_w và hạ tỷ số xác suất của câu bị loại y_l so với mô hình tham chiếu pi_ref, được điều tiết bởi hệ số phanh KL beta.",
+        "variables": [
+          {
+            "symbol": "\\pi_\\theta",
+            "name": "Chính sách mô hình ngôn ngữ đang được tối ưu",
+            "unit": "phân phối xác suất"
+          },
+          {
+            "symbol": "\\pi_{\\mathrm{ref}}",
+            "name": "Mô hình tham chiếu sau giai đoạn tinh chỉnh có giám sát",
+            "unit": "phân phối xác suất"
+          },
+          {
+            "symbol": "\\beta",
+            "name": "Hệ số điều chuẩn kiểm soát độ lệch so với mô hình tham chiếu",
+            "unit": "số thực dương"
+          }
+        ],
+        "conditions": "Mọi cặp dữ liệu (y_w, y_l) phải tuân theo giả định phân cấp sở thích cặp đôi Bradley-Terry và chính sách tham chiếu có xác suất dương trên miền mẫu.",
+        "workedExample": "Giả sử với hệ số beta = 0,1, tỷ số log xác suất của câu thắng tăng thêm 2,0 và của câu thua giảm đi 1,0 so với mô hình gốc. Hiệu số bên trong hàm sigmoid là 0,1 nhân (2,0 trừ âm 1,0) bằng 0,3; giá trị mất mát bằng trừ ln(sigmoid(0,3)) xấp xỉ 0,55 và giảm dần khi khoảng cách giữa y_w và y_l mở rộng.",
+        "limits": "Nếu beta quá nhỏ thì mô hình dễ trôi dạt xa khỏi mô hình gốc gây lặp chữ hoặc sụp đổ ngôn ngữ; nếu câu thắng và câu thua có xác suất gần nhau trong dữ liệu nhiễu thì gradient giảm độ phân biệt."
+      }
+    ],
+    "claimIds": [
+      "clm-v12-21-11",
+      "clm-v12-21-12"
+    ],
+    "sourceIds": [
+      "src-v12-63",
+      "src-v12-61"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  }
+]

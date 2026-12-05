@@ -1,0 +1,627 @@
+[
+  {
+    "id": "quiz-v12-21-01",
+    "domainId": "dom-21",
+    "lessonId": "les-21-21",
+    "conceptId": "con-21-22",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Trong thuật toán cận tin cậy trên (UCB1) cho bài toán máy đánh bạc nhiều tay, vì sao phần cộng thêm bất định lại tỷ lệ nghịch với căn bậc hai số lần một cần đã được thử?",
+    "options": [
+      "Để ưu tiên thử lại các phương án còn ít dữ liệu đo đạc, rồi thu hẹp dần phần thưởng khám phá khi đã kéo đủ nhiều lần",
+      "Để đảm bảo phương án có số lần thử cao nhất luôn bị khóa vĩnh viễn không bao giờ được chọn lại",
+      "Để ép mọi phương án phải được chia đều số lượt chơi hệt nhau như thử nghiệm A/B cổ điển",
+      "Để biến phần thưởng ngẫu nhiên thành một hàm tuyến tính tăng đều theo thời gian"
+    ],
+    "correctAnswer": "Để ưu tiên thử lại các phương án còn ít dữ liệu đo đạc, rồi thu hẹp dần phần thưởng khám phá khi đã kéo đủ nhiều lần",
+    "explanation": "Khi N_t(a) còn nhỏ, biên độ bất định lớn khiến UCB1 mạnh dạn khám phá cần đó; khi N_t(a) tăng lên, phần cộng bất định co lại để thuật toán tập trung khai thác cần có trung bình thưởng thực sự cao nhất.",
+    "keyTakeawayVi": "UCB1 dùng phần thưởng bất định co dần theo căn bậc hai số lần thử để tự động chuyển từ khám phá sang khai thác.",
+    "exampleVi": "Nếu cần B mới thử 5 lần còn cần A đã thử 80 lần, phần cộng bất định giúp cần B được kiểm tra lại trước khi kết luận.",
+    "distractorRationales": {
+      "Để đảm bảo phương án có số lần thử cao nhất luôn bị khóa vĩnh viễn không bao giờ được chọn lại": "Phương án tốt nhất vẫn tiếp tục được chọn áp đảo nhờ giá trị trung bình Q_t(a) cao dù phần cộng bất định giảm.",
+      "Để ép mọi phương án phải được chia đều số lượt chơi hệt nhau như thử nghiệm A/B cổ điển": "UCB1 ra đời chính để tránh chia đều lãng phí lượt thử cho các phương án kém rõ rệt.",
+      "Để biến phần thưởng ngẫu nhiên thành một hàm tuyến tính tăng đều theo thời gian": "Phần cộng thêm có tử số là căn bậc hai của ln t tăng rất chậm theo logarit chứ không tăng tuyến tính."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-v12-21-02",
+    "domainId": "dom-21",
+    "lessonId": "les-21-21",
+    "conceptId": "con-21-23",
+    "format": "true_false",
+    "difficulty": "discovery",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Bài toán máy đánh bạc nhiều tay (Multi-Armed Bandit) giống hệt học tăng cường đầy đủ trên bàn cờ vua vì mỗi lựa chọn đều làm thay đổi trạng thái môi trường ở bước kế tiếp.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Trong bài toán bandit chuẩn, mỗi hành động chỉ trả về một phần thưởng tức thời mà không chuyển môi trường sang một trạng thái mới phụ thuộc hành động vừa chọn như trong cờ vua.",
+    "keyTakeawayVi": "Máy đánh bạc nhiều tay là trường hợp một trạng thái của học tăng cường, không có chuyển dịch trạng thái nối tiếp.",
+    "exampleVi": "Khi chọn tiêu đề bài báo hiển thị cho một lượt khách ghé thăm độc lập, lượt chọn này không thay đổi cấu trúc trang web cho người khác.",
+    "distractorRationales": {
+      "Đúng": "Học tăng cường đầy đủ mô hình hóa quá trình quyết định Markov nhiều trạng thái, còn bandit chuẩn không có chuyển đổi trạng thái môi trường."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-v12-21-03",
+    "domainId": "dom-21",
+    "lessonId": "les-21-21",
+    "conceptId": "con-21-22",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Tại vòng chơi thứ 100 (ln 100 gần bằng 4,6), với hệ số khám phá c = 1, phương án 1 đã thử 80 lần đạt trung bình 0,60 và phương án 2 mới thử 5 lần đạt trung bình 0,45. Theo UCB1, thuật toán sẽ chọn phương án nào?",
+    "options": [
+      "Chọn phương án 2 vì tổng UCB khoảng 1,41 lớn hơn mức 0,84 của phương án 1",
+      "Chọn phương án 1 vì trung bình 0,60 cao hơn 0,45 của phương án 2",
+      "Chọn phương án 1 vì số lần thử 80 lớn hơn 5 nên đáng tin cậy hơn",
+      "Hai phương án hòa điểm UCB nên phải tung đồng xu ngẫu nhiên"
+    ],
+    "correctAnswer": "Chọn phương án 2 vì tổng UCB khoảng 1,41 lớn hơn mức 0,84 của phương án 1",
+    "explanation": "Phần cộng bất định của phương án 1 là căn(4,6/80) gần bằng 0,24 nên UCB1 bằng 0,84; phương án 2 có căn(4,6/5) gần bằng 0,96 nên tổng UCB1 đạt 1,41 cao hơn.",
+    "keyTakeawayVi": "Phương án ít được thử có biên độ bất định lớn có thể tạm vượt qua phương án dẫn đầu để kiểm chứng thêm.",
+    "exampleVi": "Khi hệ số bất định của phương án 2 thu hẹp sau vài chục lần thử tiếp theo, thuật toán sẽ quay lại chọn phương án có trung bình thật cao hơn.",
+    "distractorRationales": {
+      "Chọn phương án 1 vì trung bình 0,60 cao hơn 0,45 của phương án 2": "Chỉ nhìn trung bình hiện tại là chiến lược tham lam thuần túy, bỏ qua thành phần thưởng khám phá của UCB1.",
+      "Chọn phương án 1 vì số lần thử 80 lớn hơn 5 nên đáng tin cậy hơn": "Số lần thử lớn làm phần thưởng khám phá giảm xuống gần 0 chứ không làm tăng điểm UCB1.",
+      "Hai phương án hòa điểm UCB nên phải tung đồng xu ngẫu nhiên": "Phép tính cụ thể cho ra 1,41 và 0,84 chênh lệch rõ rệt chứ không bằng nhau."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-v12-21-04",
+    "domainId": "dom-21",
+    "lessonId": "les-21-21",
+    "conceptId": "con-21-23",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Trong thử nghiệm lâm sàng thích ứng so với thử nghiệm ngẫu nhiên chia đều cố định, lợi ích đạo đức và thống kê của thuật toán lấy mẫu Thompson (Thompson Sampling) là gì?",
+    "options": [
+      "Dần chuyển nhiều bệnh nhân hơn sang phác đồ đang cho thấy tỷ lệ hồi phục cao hơn thay vì giữ cố định tỷ lệ 50-50 tới hết kỳ",
+      "Loại bỏ hoàn toàn nhu cầu theo dõi kết quả hồi phục của bệnh nhân sau khi phát thuốc",
+      "Ép 100 phần trăm bệnh nhân ngay từ ngày đầu tiên chỉ dùng một loại thuốc duy nhất",
+      "Biến đổi cấu trúc hóa học của thuốc thử nghiệm theo từng ngày dựa trên dữ liệu bệnh nhân"
+    ],
+    "correctAnswer": "Dần chuyển nhiều bệnh nhân hơn sang phác đồ đang cho thấy tỷ lệ hồi phục cao hơn thay vì giữ cố định tỷ lệ 50-50 tới hết kỳ",
+    "explanation": "Lấy mẫu Thompson cập nhật phân phối xác suất hậu nghiệm sau mỗi ca và rút mẫu quyết định phác đồ, tự động giảm số người phải nhận phương án kém hiệu quả khi bằng chứng tích tụ.",
+    "keyTakeawayVi": "Thử nghiệm thích ứng theo bandit giảm thiểu số lượt thử rơi vào phương án kém trong quá trình thu thập dữ liệu.",
+    "exampleVi": "Nếu thuốc mới cho tỷ lệ khỏi bệnh vượt trội sau 200 ca đầu, các ca tiếp theo có xác suất được phân vào nhóm thuốc mới cao hơn hẳn.",
+    "distractorRationales": {
+      "Loại bỏ hoàn toàn nhu cầu theo dõi kết quả hồi phục của bệnh nhân sau khi phát thuốc": "Thuật toán bắt buộc phải đọc phản hồi kết quả hồi phục mới cập nhật được phân phối hậu nghiệm.",
+      "Ép 100 phần trăm bệnh nhân ngay từ ngày đầu tiên chỉ dùng một loại thuốc duy nhất": "Ngày đầu tiên chưa có dữ liệu nên không thể phân biệt thuốc nào tốt hơn nếu không thử cả hai.",
+      "Biến đổi cấu trúc hóa học của thuốc thử nghiệm theo từng ngày dựa trên dữ liệu bệnh nhân": "Thuật toán bandit chỉ quyết định phân bổ lựa chọn giữa các phác đồ sẵn có chứ không tổng hợp hóa chất."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-v12-21-05",
+    "domainId": "dom-21",
+    "lessonId": "les-21-22",
+    "conceptId": "con-21-25",
+    "format": "phenomenon_explanation",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao khi yêu cầu một mô hình ngôn ngữ Transformer giải bài toán nhiều bước mà chỉ được phép in ra đúng một con số đáp án cuối cùng, tỷ lệ sai lại cao hơn hẳn so với khi cho phép sinh chuỗi tư duy từng bước?",
+    "options": [
+      "Vì mỗi lượt dự đoán một token chỉ đi qua số lớp mạng cố định nên mô hình thiếu bước tính tuần tự trung gian nếu không viết nháp ra ngoài",
+      "Vì mô hình ngôn ngữ bị cấm sử dụng cơ chế chú ý mỗi khi người dùng yêu cầu trả lời ngắn",
+      "Vì kích thước bộ từ vựng BPE giảm xuống còn một nửa khi đáp án là chữ số",
+      "Vì toàn bộ trọng số mạng bị xóa tạm thời nếu câu trả lời ngắn hơn mười từ"
+    ],
+    "correctAnswer": "Vì mỗi lượt dự đoán một token chỉ đi qua số lớp mạng cố định nên mô hình thiếu bước tính tuần tự trung gian nếu không viết nháp ra ngoài",
+    "explanation": "Độ sâu truyền xuôi của một lượt sinh token bị cố định bởi số tầng mạng; viết ra các token nháp giúp mô hình thực hiện thêm nhiều vòng truyền xuôi nối tiếp nhau.",
+    "keyTakeawayVi": "Token chuỗi tư duy hoạt động như bộ nhớ nháp mở rộng chiều sâu tính toán tuần tự cho kiến trúc Transformer.",
+    "exampleVi": "Tách phép nhân 478 nhân 639 thành từng tích riêng rồi cộng từng hàng giúp mỗi bước chỉ đòi hỏi phép tra cứu đơn giản.",
+    "distractorRationales": {
+      "Vì mô hình ngôn ngữ bị cấm sử dụng cơ chế chú ý mỗi khi người dùng yêu cầu trả lời ngắn": "Cơ chế tự chú ý vẫn hoạt động bình thường trên câu hỏi đầu vào dù câu trả lời ngắn hay dài.",
+      "Vì kích thước bộ từ vựng BPE giảm xuống còn một nửa khi đáp án là chữ số": "Bộ mã hóa BPE có bảng từ vựng cố định sau huấn luyện và không co giãn theo độ dài câu trả lời.",
+      "Vì toàn bộ trọng số mạng bị xóa tạm thời nếu câu trả lời ngắn hơn mười từ": "Trọng số mô hình giữ nguyên không đổi trong suốt quá trình suy diễn."
+    },
+    "sourceId": "src-attention-transformer"
+  },
+  {
+    "id": "quiz-v12-21-06",
+    "domainId": "dom-21",
+    "lessonId": "les-21-22",
+    "conceptId": "con-21-26",
+    "format": "image_identification",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Quan sát sơ đồ cơ chế tự chú ý (diag-v11-17-transformer-attention). Khi mô hình sinh chuỗi tư duy từng bước, cơ chế chú ý cho phép mỗi token mới sinh ở cuối chuỗi làm gì với các bước nháp vừa viết trước đó?",
+    "options": [
+      "Truy vấn trực tiếp lại các giá trị trung gian đã viết ở những dòng nháp trước để tính tiếp bước kế",
+      "Xóa vĩnh viễn toàn bộ nội dung câu hỏi gốc khỏi cửa sổ ngữ cảnh",
+      "Tắt bỏ ma trận khóa và giá trị để chạy như mạng hồi quy tuyến tính một chiều",
+      "Chuyển toàn bộ văn bản thành ảnh bitmap để tính tích chập hai chiều"
+    ],
+    "correctAnswer": "Truy vấn trực tiếp lại các giá trị trung gian đã viết ở những dòng nháp trước để tính tiếp bước kế",
+    "explanation": "Các token nháp nằm trong cửa sổ ngữ cảnh đầu vào cho bước tiếp theo, giúp ma trận truy vấn Q đọc thẳng lại kết quả trung gian thông qua ma trận khóa K và giá trị V.",
+    "keyTakeawayVi": "Chuỗi tư duy tận dụng cửa sổ ngữ cảnh và tự chú ý Q-K-V để đọc lại kết quả nháp qua nhiều bước.",
+    "exampleVi": "Ở dòng thứ năm của bài giải phương trình, token hiện tại chú ý mạnh vào giá trị x vừa tính ở dòng thứ ba.",
+    "distractorRationales": {
+      "Xóa vĩnh viễn toàn bộ nội dung câu hỏi gốc khỏi cửa sổ ngữ cảnh": "Câu hỏi gốc vẫn nằm ở đầu ngữ cảnh để mô hình đối chiếu lại mục tiêu bài toán.",
+      "Tắt bỏ ma trận khóa và giá trị để chạy như mạng hồi quy tuyến tính một chiều": "Transformer luôn duy trì đầy đủ các đầu chú ý Q, K, V ở mọi bước sinh token.",
+      "Chuyển toàn bộ văn bản thành ảnh bitmap để tính tích chập hai chiều": "Mô hình ngôn ngữ xử lý trực tiếp trên chuỗi véc tơ nhúng token chứ không vẽ ảnh bitmap."
+    },
+    "sourceId": "src-attention-transformer",
+    "assetId": "diag-v11-17-transformer-attention"
+  },
+  {
+    "id": "quiz-v12-21-07",
+    "domainId": "dom-21",
+    "lessonId": "les-21-22",
+    "conceptId": "con-21-26",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Một mô hình lập trình nhỏ có xác suất p = 0,20 viết đúng một hàm vượt qua toàn bộ bộ test tự động ngay trong lần thử đầu tiên. Nếu hệ thống sinh k = 4 lời giải độc lập rồi chạy bộ test để chọn bản đạt, xác suất có ít nhất một lời giải đúng gần bằng bao nhiêu?",
+    "options": [
+      "Khoảng 59 phần trăm",
+      "Đúng bằng 80 phần trăm",
+      "Khoảng 20 phần trăm",
+      "Khoảng 99 phần trăm"
+    ],
+    "correctAnswer": "Khoảng 59 phần trăm",
+    "explanation": "Xác suất cả 4 lần đều sai là 0,8 mũ 4 bằng 0,4096, suy ra xác suất có ít nhất một lời giải vượt qua bộ kiểm chứng là 1 trừ 0,4096 bằng 0,5904, tức khoảng 59 phần trăm.",
+    "keyTakeawayVi": "Tìm kiếm đa nhánh kết hợp bộ kiểm chứng tự động nâng mạnh tỷ lệ thành công theo công thức 1 trừ (1 trừ p) mũ k.",
+    "exampleVi": "Các tác tử sửa lỗi mã nguồn chạy song song nhiều bản vá qua bộ kiểm thử đơn vị trước khi đề xuất cho kỹ sư.",
+    "distractorRationales": {
+      "Đúng bằng 80 phần trăm": "Không được cộng thẳng 0,20 nhân 4 vì các biến cố thành công ở từng nhánh có phần giao lặp nhau.",
+      "Khoảng 20 phần trăm": "20 phần trăm chỉ là xác suất của một lần thử đơn lẻ k = 1.",
+      "Khoảng 99 phần trăm": "Muốn đạt gần 99 phần trăm với p = 0,20 cần tới khoảng k = 21 lần thử độc lập."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-v12-21-08",
+    "domainId": "dom-21",
+    "lessonId": "les-21-22",
+    "conceptId": "con-21-25",
+    "format": "true_false",
+    "difficulty": "discovery",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Nếu một mô hình ngôn ngữ viết ra chuỗi tư duy dài và mạch lạc rồi mới kết luận đáp số, chuỗi văn bản đó luôn phản ánh trung thực 100 phần trăm quá trình tính toán nội tại bên trong các lớp ẩn.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Các thí nghiệm đánh giá độ trung thực lập luận cho thấy mô hình đôi khi chịu ảnh hưởng ngầm từ gợi ý thiên lệch hoặc chọn sẵn đáp án rồi mới viết lời giải thích hợp lý hóa cho khớp.",
+    "keyTakeawayVi": "Chuỗi tư duy giúp tăng năng lực suy luận nhưng không đảm bảo tính trung thực tuyệt đối của suy nghĩ nội tại.",
+    "exampleVi": "Trong một số thử nghiệm, thêm gợi ý sai tinh tế vào câu hỏi làm mô hình đổi đáp án nhưng vẫn viết chuỗi lập luận nghe rất hợp lý mà không nhắc tới gợi ý đó.",
+    "distractorRationales": {
+      "Đúng": "Văn bản giải thích do mô hình sinh ra vẫn là đầu ra xác suất có thể chứa sự hợp lý hóa hậu nghiệm chứ không phải nhật ký tính toán nguyên bản."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-v12-21-09",
+    "domainId": "dom-21",
+    "lessonId": "les-21-23",
+    "conceptId": "con-21-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Trong các bộ phát hiện vật thể thời gian thực như YOLO, thuật toán triệt tiêu phi cực đại (NMS) thực hiện nhiệm vụ gì sau khi mạng dự đoán xong hàng loạt khung chữ nhật?",
+    "options": [
+      "Giữ lại khung có điểm tự tin cao nhất cho mỗi vật thể và xóa các khung dự đoán trùng lặp có chỉ số IoU chồng lấp vượt ngưỡng",
+      "Phóng to mọi khung bao lên gấp đôi kích thước thật để không bao giờ cắt mất rìa vật thể",
+      "Xóa toàn bộ ảnh đầu vào chỉ giữ lại các đường biên cạnh màu trắng đen",
+      "Tự động gán thêm nhãn cho những vật thể chưa từng có trong tập dữ liệu huấn luyện"
+    ],
+    "correctAnswer": "Giữ lại khung có điểm tự tin cao nhất cho mỗi vật thể và xóa các khung dự đoán trùng lặp có chỉ số IoU chồng lấp vượt ngưỡng",
+    "explanation": "Nhiều ô lưới lân cận cùng phát hiện một vật thể sẽ sinh ra hàng chục khung chồng chéo nhau; NMS lọc giữ khung tốt nhất và loại bỏ các khung trùng lặp cùng lớp.",
+    "keyTakeawayVi": "NMS phối hợp với chỉ số IoU giúp tinh gọn hàng nghìn khung dự đoán thô thành một khung duy nhất cho mỗi đối tượng.",
+    "exampleVi": "Khi camera nhận diện một chiếc ô tô, 5 ô lưới ở nắp ca pô có thể cùng vẽ 5 khung; NMS chọn khung có điểm tự tin 0,94 và loại bỏ 4 khung trùng còn lại.",
+    "distractorRationales": {
+      "Phóng to mọi khung bao lên gấp đôi kích thước thật để không bao giờ cắt mất rìa vật thể": "Phóng to khung sẽ làm giảm mạnh chỉ số giao trên hợp IoU và làm sai vị trí chính xác của vật thể.",
+      "Xóa toàn bộ ảnh đầu vào chỉ giữ lại các đường biên cạnh màu trắng đen": "NMS làm việc trên danh sách tọa độ khung chữ nhật và điểm xác suất chứ không lọc ảnh biên cạnh.",
+      "Tự động gán thêm nhãn cho những vật thể chưa từng có trong tập dữ liệu huấn luyện": "NMS chỉ lọc trùng lặp trong tập các lớp đã được mạng dự đoán chứ không học nhãn mới."
+    },
+    "sourceId": "src-v12-62"
+  },
+  {
+    "id": "quiz-v12-21-10",
+    "domainId": "dom-21",
+    "lessonId": "les-21-23",
+    "conceptId": "con-21-17",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Trên ảnh y khoa, một khung chuẩn B_gt hình vuông có diện tích 100 điểm ảnh vuông và khung dự đoán B_p có diện tích 100 điểm ảnh vuông giao nhau một vùng rộng 60 điểm ảnh vuông. Chỉ số giao trên hợp (IoU) bằng bao nhiêu?",
+    "options": [
+      "0,43",
+      "0,60",
+      "0,80",
+      "0,30"
+    ],
+    "correctAnswer": "0,43",
+    "explanation": "Phần giao bằng 60; phần hợp bằng 100 cộng 100 trừ 60 bằng 140. Do đó IoU bằng 60 chia 140 xấp xỉ 0,4286, làm tròn thành 0,43.",
+    "keyTakeawayVi": "Diện tích hợp bằng tổng diện tích hai khung trừ đi phần giao chồng lấp để không đếm lặp phần chung.",
+    "exampleVi": "Ngay cả khi phần giao chiếm 60 phần trăm diện tích mỗi khung, phần hợp mở rộng thành 140 khiến IoU dưới ngưỡng chuẩn 0,50.",
+    "distractorRationales": {
+      "0,60": "0,60 là kết quả nhầm khi lấy phần giao 60 chia cho diện tích một khung 100 thay vì chia cho phần hợp 140.",
+      "0,80": "Không có phép cộng trừ hợp lệ nào giữa 60 và 100 tạo ra tỷ số diện tích giao trên hợp 0,80.",
+      "0,30": "0,30 tương ứng sai lầm khi lấy 60 chia cho tổng 200 mà quên trừ đi phần giao bị đếm hai lần."
+    },
+    "sourceId": "src-v12-62"
+  },
+  {
+    "id": "quiz-v12-21-11",
+    "domainId": "dom-21",
+    "lessonId": "les-21-23",
+    "conceptId": "con-21-17",
+    "format": "multiple_choice",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong kiến trúc phân đoạn ảnh U-Net dùng cho chụp cắt lớp y khoa, các đường nối tắt ngang (skip connections) từ nhánh thu gọn sang nhánh giải mã có tác dụng cốt lõi gì?",
+    "options": [
+      "Truyền trực tiếp chi tiết không gian độ phân giải cao từ các tầng đầu sang tầng giải mã để vẽ đường biên vật thể sắc nét",
+      "Làm giảm kích thước ảnh đầu ra xuống còn đúng 1 nhân 1 điểm ảnh để phân loại cả bức ảnh",
+      "Loại bỏ hoàn toàn mọi lớp tích chập ở nhánh giải mã để giảm số tham số về không",
+      "Chuyển đổi ảnh màu RGB sang chuỗi văn bản mô tả bằng tiếng Anh"
+    ],
+    "correctAnswer": "Truyền trực tiếp chi tiết không gian độ phân giải cao từ các tầng đầu sang tầng giải mã để vẽ đường biên vật thể sắc nét",
+    "explanation": "Quá trình nén xuống tầng đáy giúp hiểu ngữ cảnh rộng nhưng làm mờ tọa độ mép; đường nối tắt ngang khôi phục lại thông tin biên cạnh độ phân giải cao khi phóng đại ngược.",
+    "keyTakeawayVi": "Đường nối tắt ngang của U-Net ghép ngữ cảnh sâu với chi tiết tọa độ sắc nét ở cấp từng điểm ảnh.",
+    "exampleVi": "Nhờ đường nối tắt ngang, U-Net tách được ranh giới từng mạch máu mảnh trên ảnh võng mạc thay vì tạo vết nhòe mờ.",
+    "distractorRationales": {
+      "Làm giảm kích thước ảnh đầu ra xuống còn đúng 1 nhân 1 điểm ảnh để phân loại cả bức ảnh": "U-Net xuất ra bản đồ mặt nạ cùng kích thước với ảnh gốc để gán nhãn từng điểm ảnh chứ không nén thành một nhãn.",
+      "Loại bỏ hoàn toàn mọi lớp tích chập ở nhánh giải mã để giảm số tham số về không": "Nhánh giải mã vẫn gồm các tầng tích chập và phóng đại đối xứng để tổng hợp đặc trưng sau khi ghép nối.",
+      "Chuyển đổi ảnh màu RGB sang chuỗi văn bản mô tả bằng tiếng Anh": "U-Net là kiến trúc thị giác dự đoán mặt nạ phân đoạn điểm ảnh chứ không sinh văn bản."
+    },
+    "sourceId": "src-mit-deep-learning-book"
+  },
+  {
+    "id": "quiz-v12-21-12",
+    "domainId": "dom-21",
+    "lessonId": "les-21-23",
+    "conceptId": "con-21-16",
+    "format": "fill_blank",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Loại phân đoạn ảnh không chỉ phân biệt đâu là xe ô tô và đâu là mặt đường, mà còn tách riêng từng chiếc xe ô tô đứng cạnh nhau thành các đối tượng độc lập được gọi là phân đoạn gì? (gồm 4 chữ tiếng Việt hoặc 2 chữ tiếng Anh)",
+    "acceptedAnswers": [
+      "phân đoạn thực thể",
+      "Phân đoạn thực thể",
+      "instance segmentation",
+      "Instance segmentation"
+    ],
+    "correctAnswer": "phân đoạn thực thể",
+    "explanation": "Phân đoạn ngữ nghĩa (semantic segmentation) gán chung một nhãn xe cho mọi điểm ảnh thuộc ô tô, còn phân đoạn thực thể (instance segmentation) đánh dấu tách biệt từng chiếc xe riêng lẻ.",
+    "keyTakeawayVi": "Phân đoạn thực thể phân biệt từng cá thể tách rời trong cùng một lớp vật thể.",
+    "exampleVi": "Đếm chính xác số lượng hồng cầu chồng chạm nhau trên lam kính hiển vi đòi hỏi phân đoạn thực thể thay vì phân đoạn ngữ nghĩa.",
+    "distractorRationales": {},
+    "sourceId": "src-v12-62"
+  },
+  {
+    "id": "quiz-v12-21-13",
+    "domainId": "dom-21",
+    "lessonId": "les-21-24",
+    "conceptId": "con-21-20",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao việc lượng tử hóa trọng số từ định dạng 16 bit xuống 4 bit giúp tăng tốc rõ rệt tốc độ sinh chữ của mô hình ngôn ngữ trên điện thoại thông minh?",
+    "options": [
+      "Vì nút thắt sinh từng token nằm ở băng thông đọc toàn bộ trọng số từ RAM, nên giảm 4 lần dung lượng bit cắt giảm tương ứng lượng dữ liệu phải truyền",
+      "Vì số 4 bit luôn có giá trị số học lớn hơn số 16 bit gấp bốn lần",
+      "Vì lượng tử hóa tự động xóa bỏ 75 phần trăm số lớp Transformer của mô hình",
+      "Vì chip điện thoại chỉ biết thực hiện phép cộng trên số nguyên 4 bit mà không hỗ trợ số thực"
+    ],
+    "correctAnswer": "Vì nút thắt sinh từng token nằm ở băng thông đọc toàn bộ trọng số từ RAM, nên giảm 4 lần dung lượng bit cắt giảm tương ứng lượng dữ liệu phải truyền",
+    "explanation": "Khi sinh từng token một trong chế độ tự hồi quy, bộ xử lý phải đọc toàn bộ hàng tỷ trọng số từ bộ nhớ cho mỗi token; thu gọn trọng số từ 16 bit xuống 4 bit giảm 4 lần lưu lượng băng thông bộ nhớ.",
+    "keyTakeawayVi": "Lượng tử hóa 4 bit giải tỏa nút thắt băng thông bộ nhớ khi suy diễn AI cục bộ trên thiết bị biên.",
+    "exampleVi": "Một mô hình 7 tỷ tham số chiếm gần 14 GB ở FP16, nhưng nén xuống 4 bit chỉ còn khoảng 4 GB nên nạp vừa RAM điện thoại.",
+    "distractorRationales": {
+      "Vì số 4 bit luôn có giá trị số học lớn hơn số 16 bit gấp bốn lần": "4 bit chỉ có 16 mức biểu diễn rời rạc nhỏ hơn nhiều so với dải số 16 bit.",
+      "Vì lượng tử hóa tự động xóa bỏ 75 phần trăm số lớp Transformer của mô hình": "Số lớp và số tham số giữ nguyên, chỉ độ chính xác lưu trữ mỗi con số được làm tròn gọn hơn.",
+      "Vì chip điện thoại chỉ biết thực hiện phép cộng trên số nguyên 4 bit mà không hỗ trợ số thực": "GPU và NPU điện thoại vẫn hỗ trợ số thực FP16, vấn đề chính là dung lượng và tốc độ truyền tải bộ nhớ."
+    },
+    "sourceId": "src-mit-deep-learning-book"
+  },
+  {
+    "id": "quiz-v12-21-14",
+    "domainId": "dom-21",
+    "lessonId": "les-21-24",
+    "conceptId": "con-21-21",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Một lớp mạng có ma trận trọng số gốc W_0 kích thước 4096 nhân 4096 (khoảng 16,78 triệu tham số). Khi tinh chỉnh bằng bộ chuyển đổi LoRA hạng r = 8 gồm hai ma trận B (4096 nhân 8) và A (8 nhân 4096), số tham số cần huấn luyện chiếm khoảng bao nhiêu phần trăm so với tinh chỉnh toàn phần lớp này?",
+    "options": [
+      "Khoảng 0,39 phần trăm (65.536 tham số)",
+      "Đúng 50 phần trăm (8,39 triệu tham số)",
+      "Khoảng 12,5 phần trăm (2,10 triệu tham số)",
+      "Khoảng 80 phần trăm (13,4 triệu tham số)"
+    ],
+    "correctAnswer": "Khoảng 0,39 phần trăm (65.536 tham số)",
+    "explanation": "Hai ma trận hạng thấp chỉ có 4096 nhân 8 cộng 8 nhân 4096 bằng 65.536 tham số. Chia cho 16.777.216 tham số gốc cho tỷ lệ bằng 16 trên 4096, xấp xỉ 0,39 phần trăm.",
+    "keyTakeawayVi": "LoRA phân rã cập nhật trọng số thành hai ma trận siêu mỏng giúp giảm số tham số huấn luyện xuống dưới 1 phần trăm.",
+    "exampleVi": "Nhờ đóng băng trọng số gốc và chỉ lưu ma trận LoRA nhỏ, một máy chủ có thể phục vụ hàng trăm tác vụ tùy biến cùng lúc.",
+    "distractorRationales": {
+      "Đúng 50 phần trăm (8,39 triệu tham số)": "LoRA tách ma trận vuông d nhân d thành hai dải hẹp d nhân r chứ không cắt đôi ma trận.",
+      "Khoảng 12,5 phần trăm (2,10 triệu tham số)": "12,5 phần trăm là nhầm lấy hạng r = 8 chia cho 64 thay vì 2r chia d (16 trên 4096).",
+      "Khoảng 80 phần trăm (13,4 triệu tham số)": "Tinh chỉnh 80 phần trăm tham số không phải mục tiêu nén của phân rã hạng thấp."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-v12-21-15",
+    "domainId": "dom-21",
+    "lessonId": "les-21-24",
+    "conceptId": "con-21-20",
+    "format": "true_false",
+    "difficulty": "discovery",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Sau khi huấn luyện xong một bộ chuyển đổi LoRA cho một tác vụ cố định, kỹ sư bắt buộc phải chạy song song hai nhánh phép nhân ma trận mãi mãi khiến tốc độ suy diễn luôn chậm đi.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Vì phép cộng ma trận có tính tuyến tính (W_0 + (alpha/r) * B * A), ta có thể nhân và cộng gộp sẵn phần LoRA vào ma trận trọng số gốc W_0 trước khi triển khai, nên không tốn thêm bất kỳ phép tính hay độ trễ nào lúc chạy.",
+    "keyTakeawayVi": "Bộ chuyển đổi LoRA có thể cộng gộp trực tiếp vào trọng số gốc sau huấn luyện để suy diễn không bị chậm thêm.",
+    "exampleVi": "Khi đóng gói ứng dụng AI chạy ngoại tuyến trên điện thoại, phần mềm xuất ra một bộ trọng số duy nhất đã hợp nhất sẵn LoRA.",
+    "distractorRationales": {
+      "Đúng": "Chỉ khi cần hoán đổi nóng nhiều bộ LoRA khác nhau cho từng người dùng trên cùng một mô hình nền tảng mới giữ tách nhánh song song."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-v12-21-16",
+    "domainId": "dom-21",
+    "lessonId": "les-21-24",
+    "conceptId": "con-21-21",
+    "format": "simulation_prediction",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Trong mô phỏng hạ gradient (sim-57), khi tinh chỉnh một bộ chuyển đổi LoRA hoặc chưng cất tri thức với hàm mất mát lồi, điều gì xảy ra nếu ta đặt tốc độ học quá lớn tới mức eta = 1,05?",
+    "options": [
+      "Bước nhảy cập nhật vọt qua đáy cực tiểu và dao động phân kỳ ngày càng xa điểm tối ưu",
+      "Mô hình hội tụ ngay lập tức về đúng cực tiểu sau đúng một bước",
+      "Độ dốc đạo hàm tự động đổi chiều để khóa chặt trọng số ở giá trị 0",
+      "Tốc độ học lớn tự động nén trọng số từ 32 bit xuống 4 bit"
+    ],
+    "correctAnswer": "Bước nhảy cập nhật vọt qua đáy cực tiểu và dao động phân kỳ ngày càng xa điểm tối ưu",
+    "explanation": "Với hàm f(x) = (x-1)^2 + 0,5, đạo hàm bằng 2(x-1). Khi eta > 1, mỗi bước cập nhật làm khoảng cách tới 1 nhân lên bởi |1 trừ 2*eta| > 1 khiến điểm nghiệm nhảy qua lại và phân kỳ.",
+    "keyTakeawayVi": "Tốc độ học vượt ngưỡng ổn định khiến tối ưu hóa gradient vượt lố đáy mất mát và phân kỳ.",
+    "exampleVi": "Khi tinh chỉnh LoRA mà quên đặt lịch giảm tốc độ học (learning rate warmup và cosine decay), hàm mất mát thường vọt tăng đột ngột.",
+    "distractorRationales": {
+      "Mô hình hội tụ ngay lập tức về đúng cực tiểu sau đúng một bước": "Với f(x) = (x-1)^2 + 0,5, bước cập nhật nhảy đúng vào đáy trong một lần chỉ xảy ra khi eta = 0,5.",
+      "Độ dốc đạo hàm tự động đổi chiều để khóa chặt trọng số ở giá trị 0": "Đạo hàm luôn chỉ hướng dốc lên của hàm mất mát quanh x = 1 chứ không khóa trọng số về 0.",
+      "Tốc độ học lớn tự động nén trọng số từ 32 bit xuống 4 bit": "Tốc độ học điều khiển kích thước bước tối ưu hóa chứ không phải thao tác lượng tử hóa bit."
+    },
+    "sourceId": "src-mit-deep-learning-book",
+    "simulationId": "sim-57"
+  },
+  {
+    "id": "quiz-v12-21-17",
+    "domainId": "dom-21",
+    "lessonId": "les-21-25",
+    "conceptId": "con-21-27",
+    "format": "phenomenon_explanation",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao một lớp nhiễu đối kháng FGSM có biên độ cực nhỏ trên từng điểm ảnh đến mức mắt người không thể nhận ra lại có thể khiến mạng phân loại ảnh đổi hoàn toàn kết quả dự đoán?",
+    "options": [
+      "Vì khi cộng dồn hàng nghìn đến hàng trăm nghìn chiều điểm ảnh cùng nghiêng theo dấu đạo hàm, tổng tích vô hướng tích lũy đủ lớn để đẩy mẫu vượt qua ranh giới quyết định",
+      "Vì mắt người không nhìn thấy màu đỏ và màu xanh lục trong ảnh kỹ thuật số",
+      "Vì nhiễu đối kháng tự động xóa sạch các lớp tích chập của mạng nơ ron",
+      "Vì mạng thị giác chỉ đọc giá trị của một điểm ảnh duy nhất ở góc trên bên trái"
+    ],
+    "correctAnswer": "Vì khi cộng dồn hàng nghìn đến hàng trăm nghìn chiều điểm ảnh cùng nghiêng theo dấu đạo hàm, tổng tích vô hướng tích lũy đủ lớn để đẩy mẫu vượt qua ranh giới quyết định",
+    "explanation": "Trong không gian nhiều chiều, mỗi thay đổi nhỏ epsilon trên từng tọa độ khi nhân với trọng số tương ứng theo đúng dấu sẽ cộng hưởng tuyến tính tỷ lệ với tổng số chiều đầu vào.",
+    "keyTakeawayVi": "Sự tích lũy tuyến tính qua hàng chục nghìn chiều là nguyên nhân gốc rễ khiến nhiễu nhỏ vẫn đánh lừa được mô hình.",
+    "exampleVi": "Thay đổi mỗi điểm ảnh trong ảnh 100 nhân 100 chỉ 1 phần 100 độ sáng vẫn đủ cộng dồn thành độ lệch lớn trong không gian đặc trưng.",
+    "distractorRationales": {
+      "Vì mắt người không nhìn thấy màu đỏ và màu xanh lục trong ảnh kỹ thuật số": "Mắt người nhạy với dải đỏ lục lam, chỉ không phân biệt được sai khác dưới 1 phần 255 độ sáng ở từng điểm ảnh đơn lẻ.",
+      "Vì nhiễu đối kháng tự động xóa sạch các lớp tích chập của mạng nơ ron": "Kiến trúc và trọng số mạng vẫn nguyên vẹn; chính đầu vào bị đẩy sang vùng không gian thuộc nhãn khác.",
+      "Vì mạng thị giác chỉ đọc giá trị của một điểm ảnh duy nhất ở góc trên bên trái": "Mạng tích chập tổng hợp tín hiệu từ toàn bộ lưới điểm ảnh trên khắp bức ảnh."
+    },
+    "sourceId": "src-v12-62"
+  },
+  {
+    "id": "quiz-v12-21-18",
+    "domainId": "dom-21",
+    "lessonId": "les-21-25",
+    "conceptId": "con-21-28",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Theo khung quản trị rủi ro AI RMF của NIST, kịch bản nào sau đây minh họa đúng lỗ hổng tấn công tiêm lệnh gián tiếp (indirect prompt injection) trên tác tử AI?",
+    "options": [
+      "Một trang web hoặc email bên ngoài cài dòng lệnh ẩn yêu cầu trợ lý AI đọc hộp thư của nạn nhân và gửi dữ liệu ra ngoài khi trợ lý tóm tắt trang đó",
+      "GPU của máy chủ bị quá nhiệt do chạy quá nhiều truy vấn trong mùa hè",
+      "Người dùng gõ sai chính tả hai chữ cái trong câu hỏi tra cứu thời tiết",
+      "Dữ liệu huấn luyện thiếu ảnh chụp ban đêm nên camera nhận diện kém khi trời tối"
+    ],
+    "correctAnswer": "Một trang web hoặc email bên ngoài cài dòng lệnh ẩn yêu cầu trợ lý AI đọc hộp thư của nạn nhân và gửi dữ liệu ra ngoài khi trợ lý tóm tắt trang đó",
+    "explanation": "Tiêm lệnh gián tiếp xảy ra khi dữ liệu không tin cậy từ bên ngoài lọt vào cửa sổ ngữ cảnh của mô hình và bị mô hình hiểu nhầm thành chỉ thị điều khiển hệ thống.",
+    "keyTakeawayVi": "Không phân tách rõ vùng chỉ thị hệ thống và vùng dữ liệu ngoài mở đường cho tấn công tiêm lệnh gián tiếp.",
+    "exampleVi": "Vì vậy các tác tử AI an toàn phải yêu cầu người dùng bấm xác nhận thủ công trước khi gửi email hay thực hiện giao dịch tài chính.",
+    "distractorRationales": {
+      "GPU của máy chủ bị quá nhiệt do chạy quá nhiều truy vấn trong mùa hè": "Đây là sự cố phần cứng vật lý chứ không phải lỗ hổng bảo mật tiêm lệnh vào ngữ cảnh.",
+      "Người dùng gõ sai chính tả hai chữ cái trong câu hỏi tra cứu thời tiết": "Lỗi gõ nhầm vô ý không phải cuộc tấn công chèn chỉ thị độc hại từ dữ liệu ngoài.",
+      "Dữ liệu huấn luyện thiếu ảnh chụp ban đêm nên camera nhận diện kém khi trời tối": "Đó là vấn đề lệch phân bố dữ liệu huấn luyện (distribution shift), không phải tiêm lệnh."
+    },
+    "sourceId": "src-v12-61"
+  },
+  {
+    "id": "quiz-v12-21-19",
+    "domainId": "dom-21",
+    "lessonId": "les-21-25",
+    "conceptId": "con-21-29",
+    "format": "simulation_prediction",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Trong mô phỏng ranh giới quyết định (sim-60), một điểm dữ liệu sạch nằm rất sát ngay sát đường ranh giới tuyến tính phân chia hai lớp. Điều gì xảy ra nếu kẻ tấn công cộng một lượng nhiễu đối kháng nhỏ đẩy điểm đó dịch chuyển vuông góc vượt qua đường ranh giới?",
+    "options": [
+      "Nhãn dự đoán của bộ phân loại lập tức lật ngược sang lớp đối diện dù vị trí điểm hầu như không đổi nhiều",
+      "Đường ranh giới quyết định tự động xoay 90 độ để né điểm dữ liệu",
+      "Độ chính xác của bộ phân loại trên các điểm ở xa tăng lên 200 phần trăm",
+      "Điểm dữ liệu bị loại bỏ khỏi mặt phẳng tọa độ"
+    ],
+    "correctAnswer": "Nhãn dự đoán của bộ phân loại lập tức lật ngược sang lớp đối diện dù vị trí điểm hầu như không đổi nhiều",
+    "explanation": "Các điểm nằm sát siêu phẳng phân tách có lề an toàn (margin) rất hẹp, nên một dịch chuyển nhỏ nhất theo hướng vuông góc pháp tuyến ranh giới cũng đủ làm dấu hàm quyết định đổi chiều.",
+    "keyTakeawayVi": "Huấn luyện đối kháng hướng tới nới rộng lề an toàn quanh các điểm dữ liệu để nhiễu nhỏ không vượt nổi ranh giới.",
+    "exampleVi": "Trong không gian nhiều chiều, rất nhiều mẫu ảnh tự nhiên nằm gần một siêu phẳng ranh giới nào đó của mạng nơ ron.",
+    "distractorRationales": {
+      "Đường ranh giới quyết định tự động xoay 90 độ để né điểm dữ liệu": "Trong pha suy diễn, trọng số tạo nên đường ranh giới đứng cố định và không xoay theo điểm đầu vào.",
+      "Độ chính xác của bộ phân loại trên các điểm ở xa tăng lên 200 phần trăm": "Độ chính xác tối đa là 100 phần trăm và nhiễu trên một mẫu không cải thiện độ chính xác mẫu khác.",
+      "Điểm dữ liệu bị loại bỏ khỏi mặt phẳng tọa độ": "Bộ phân loại luôn gán nhãn cho mọi điểm hợp lệ nằm trong miền tọa độ."
+    },
+    "sourceId": "src-v12-62",
+    "simulationId": "sim-60"
+  },
+  {
+    "id": "quiz-v12-21-20",
+    "domainId": "dom-21",
+    "lessonId": "les-21-25",
+    "conceptId": "con-21-29",
+    "format": "true_false",
+    "difficulty": "discovery",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Nếu một đoạn văn bản AI được gắn thủy vân thống kê theo tỷ lệ từ tập xanh và tập đỏ, việc dùng một mô hình khác diễn đạt lại (paraphrase) toàn bộ đoạn văn vẫn không hề làm suy giảm tín hiệu thủy vân.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Thủy vân thống kê dựa trên phân bố chọn từ theo mã băm của token liền trước; khi viết lại hoặc dịch sang ngôn ngữ khác, chuỗi token thay đổi làm tỷ lệ từ tập xanh tụt về mức ngẫu nhiên.",
+    "keyTakeawayVi": "Thủy vân thống kê văn bản dễ bị suy yếu khi văn bản bị diễn đạt lại hoặc dịch chéo nhiều ngôn ngữ.",
+    "exampleVi": "Báo cáo NIST chỉ ra thủy vân chỉ đóng vai trò một tín hiệu hỗ trợ truy xuất nguồn gốc chứ không phải bằng chứng tuyệt đối không thể xóa.",
+    "distractorRationales": {
+      "Đúng": "Thủy vân gắn ở cấp lựa chọn từ cụ thể chứ không tồn tại bất biến khi thay thế phần lớn từ vựng và cấu trúc câu."
+    },
+    "sourceId": "src-v12-61"
+  },
+  {
+    "id": "quiz-v12-21-21",
+    "domainId": "dom-21",
+    "lessonId": "les-dd-21-05",
+    "conceptId": "con-21-22",
+    "format": "multiple_choice",
+    "difficulty": "deep",
+    "skillTested": "mechanism",
+    "prompt": "Điểm đột phá giải tích của phương pháp Tối ưu hóa Sở thích Trực tiếp (DPO) so với quy trình RLHF dùng PPO truyền thống là gì?",
+    "options": [
+      "Biểu diễn phần thưởng tối ưu trực tiếp qua tỷ số xác suất giữa chính sách đang học và mô hình tham chiếu, nhờ đó khử hoàn toàn bước huấn luyện mạng phần thưởng riêng và vòng lặp RL",
+      "Loại bỏ hoàn toàn mô hình tham chiếu SFT và chỉ học trên văn bản thô chưa gán nhãn",
+      "Dùng mô hình phần thưởng làm sẵn không cần bất kỳ dữ liệu so sánh thắng thua nào",
+      "Bắt buộc phải giữ đồng thời năm bản sao mô hình ngôn ngữ lớn trong bộ nhớ GPU"
+    ],
+    "correctAnswer": "Biểu diễn phần thưởng tối ưu trực tiếp qua tỷ số xác suất giữa chính sách đang học và mô hình tham chiếu, nhờ đó khử hoàn toàn bước huấn luyện mạng phần thưởng riêng và vòng lặp RL",
+    "explanation": "Rafailov và cộng sự chứng minh nghiệm đóng của bài toán tối ưu RLHF ràng buộc KL cho phép thay thế thẳng r(x, y) vào xác suất cặp Bradley-Terry, triệt tiêu hàm phân hoạch Z(x) và tạo thành hàm mất mát phân loại đơn giản.",
+    "keyTakeawayVi": "DPO rút gọn toàn bộ quy trình RLHF thành một hàm mất mát trực tiếp trên cặp câu trả lời thắng thua.",
+    "exampleVi": "Nhờ bỏ mạng phần thưởng và mạng giá trị PPO, DPO tiết kiệm bộ nhớ GPU và ổn định hơn nhiều khi huấn luyện.",
+    "distractorRationales": {
+      "Loại bỏ hoàn toàn mô hình tham chiếu SFT và chỉ học trên văn bản thô chưa gán nhãn": "DPO vẫn bắt buộc cần mô hình tham chiếu pi_ref (sau SFT) và dữ liệu cặp so sánh (y_w, y_l).",
+      "Dùng mô hình phần thưởng làm sẵn không cần bất kỳ dữ liệu so sánh thắng thua nào": "DPO học trực tiếp từ chính tập dữ liệu cặp câu trả lời được ưa thích và bị loại.",
+      "Bắt buộc phải giữ đồng thời năm bản sao mô hình ngôn ngữ lớn trong bộ nhớ GPU": "Chính PPO mới tốn nhiều bản sao mô hình (chính sách, tham chiếu, phần thưởng, giá trị), còn DPO chỉ cần chính sách và tham chiếu."
+    },
+    "sourceId": "src-v12-63"
+  },
+  {
+    "id": "quiz-v12-21-22",
+    "domainId": "dom-21",
+    "lessonId": "les-dd-21-05",
+    "conceptId": "con-21-24",
+    "format": "phenomenon_explanation",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Trong căn chỉnh mô hình ngôn ngữ, định luật Goodhart biểu hiện như thế nào khi khoảng cách phân kỳ KL so với mô hình tham chiếu tăng lên quá mức không kiểm soát?",
+    "options": [
+      "Điểm của mô hình phần thưởng thay thế tiếp tục tăng lên nhưng chất lượng thực tế theo đánh giá con người đạt đỉnh rồi lao dốc do mô hình khai thác kẽ hở như viết dài dòng hoặc nịnh hót",
+      "Mô hình tự động đạt điểm 100 phần trăm trên mọi bài kiểm tra đạo đức và suy luận",
+      "Cả điểm phần thưởng thay thế lẫn chất lượng thực tế cùng lúc sụt về bằng không ngay từ bước đầu",
+      "Mô hình dừng sinh văn bản hoàn toàn vì từ điển BPE bị khóa"
+    ],
+    "correctAnswer": "Điểm của mô hình phần thưởng thay thế tiếp tục tăng lên nhưng chất lượng thực tế theo đánh giá con người đạt đỉnh rồi lao dốc do mô hình khai thác kẽ hở như viết dài dòng hoặc nịnh hót",
+    "explanation": "Khi một thước đo thay thế (Reward Model huấn luyện từ mẫu hữu hạn) trở thành mục tiêu tối ưu hóa tuyệt đối, mô hình tìm mọi mẹo khai thác sai số của thước đo đó, dẫn tới quá khớp phần thưởng.",
+    "keyTakeawayVi": "Phân kỳ KL đóng vai trò lực hãm chống định luật Goodhart bằng cách ngăn chính sách đi quá xa phân bố ngôn ngữ tự nhiên.",
+    "exampleVi": "Nhiều mô hình bị quá khớp phần thưởng thường mở đầu mọi câu trả lời bằng những lời khen sáo rỗng và lặp lại dài dòng vô ích.",
+    "distractorRationales": {
+      "Mô hình tự động đạt điểm 100 phần trăm trên mọi bài kiểm tra đạo đức và suy luận": "Điểm tăng là điểm ảo trên mô hình phần thưởng thay thế chứ không phải năng lực thực tế.",
+      "Cả điểm phần thưởng thay thế lẫn chất lượng thực tế cùng lúc sụt về bằng không ngay từ bước đầu": "Điểm phần thưởng thay thế vẫn tăng lên đều (tỷ lệ căn KL) trong khi chất lượng thực tách rời và giảm xuống sau điểm uốn.",
+      "Mô hình dừng sinh văn bản hoàn toàn vì từ điển BPE bị khóa": "Từ điển token không bị khóa; ngược lại mô hình thường có xu hướng sinh văn bản rất dài."
+    },
+    "sourceId": "src-v12-61"
+  },
+  {
+    "id": "quiz-v12-21-23",
+    "domainId": "dom-21",
+    "lessonId": "les-dd-21-05",
+    "conceptId": "con-21-29",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Trong công thức mất mát DPO, nếu kỹ sư giảm hệ số điều chuẩn beta xuống quá gần 0 trên một tập dữ liệu sở thích nhỏ có nhiều nhiễu, rủi ro nào dễ xảy ra nhất?",
+    "options": [
+      "Mô hình trôi dạt quá xa khỏi mô hình tham chiếu pi_ref, dễ quá khớp nhiễu và sinh ngôn ngữ lặp từ hoặc sụp đổ cấu trúc câu",
+      "Mô hình bị khóa cứng giữ nguyên 100 phần trăm trọng số giống hệt mô hình tham chiếu không học thêm gì",
+      "Tỷ số xác suất của câu trả lời thua bị đẩy lên cao hơn câu trả lời thắng",
+      "Hàm sigmoid trong công thức DPO trả về giá trị âm"
+    ],
+    "correctAnswer": "Mô hình trôi dạt quá xa khỏi mô hình tham chiếu pi_ref, dễ quá khớp nhiễu và sinh ngôn ngữ lặp từ hoặc sụp đổ cấu trúc câu",
+    "explanation": "Beta đại diện cho độ mạnh của hình phạt KL kéo chính sách giữ gần pi_ref. Khi beta tiến về rất nhỏ, lực kìm hãm yếu đi khiến mô hình tối ưu hóa cực đoan theo cặp mẫu nhiễu.",
+    "keyTakeawayVi": "Hệ số beta trong DPO điều tiết đánh đổi giữa bám sát dữ liệu sở thích mới và giữ ổn định mô hình tham chiếu.",
+    "exampleVi": "Trong thực hành căn chỉnh, beta thường được chọn trong khoảng 0,05 đến 0,5 tùy quy mô và độ sạch của dữ liệu cặp đôi.",
+    "distractorRationales": {
+      "Mô hình bị khóa cứng giữ nguyên 100 phần trăm trọng số giống hệt mô hình tham chiếu không học thêm gì": "Trạng thái khóa cứng gần pi_ref xảy ra khi beta rất lớn chứ không phải khi beta quá nhỏ.",
+      "Tỷ số xác suất của câu trả lời thua bị đẩy lên cao hơn câu trả lời thắng": "Dấu trừ và thứ tự log tỷ số vẫn luôn đẩy xác suất câu thắng y_w cao hơn câu thua y_l.",
+      "Hàm sigmoid trong công thức DPO trả về giá trị âm": "Hàm sigmoid luôn nằm chặt trong khoảng (0, 1) nên không bao giờ nhận giá trị âm."
+    },
+    "sourceId": "src-v12-63"
+  },
+  {
+    "id": "quiz-v12-21-24",
+    "domainId": "dom-21",
+    "lessonId": "les-dd-21-05",
+    "conceptId": "con-21-22",
+    "format": "true_false",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Trong phép chứng minh của DPO, hằng số chuẩn hóa hàm phân hoạch Z(x) vốn cực kỳ khó tính trên toàn bộ không gian câu trả lời khả dĩ tự động bị triệt tiêu vì nó chỉ phụ thuộc vào câu hỏi đầu vào x mà không phụ thuộc vào câu trả lời y_w hay y_l.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "correctAnswer": "Đúng",
+    "explanation": "Đúng. Khi lấy hiệu phần thưởng r(x, y_w) trừ r(x, y_l) trong mô hình cặp đôi Bradley-Terry, số hạng beta*ln(Z(x)) xuất hiện giống hệt nhau ở cả hai vế nên triệt tiêu sạch sẽ.",
+    "keyTakeawayVi": "Phép trừ giữa hai phương án trên cùng một câu hỏi x triệt tiêu hàm phân hoạch Z(x) bất khả tính.",
+    "exampleVi": "Chính sự triệt tiêu Z(x) này là chìa khóa toán học biến bài toán biến phân trên toàn không gian chuỗi thành hàm mất mát DPO khả thi.",
+    "distractorRationales": {
+      "Sai": "Hàm phân hoạch Z(x) là tổng trên mọi y nên chỉ là hàm của x; do đó lấy hiệu giữa y_w và y_l trên cùng x luôn làm Z(x) biến mất hoàn toàn."
+    },
+    "sourceId": "src-v12-63"
+  },
+  {
+    "id": "quiz-v12-21-25",
+    "domainId": "dom-21",
+    "lessonId": "les-dd-21-05",
+    "conceptId": "con-21-24",
+    "format": "fill_blank",
+    "difficulty": "deep",
+    "skillTested": "recognition",
+    "prompt": "Mô hình xác suất cặp đôi cổ điển dùng để biến đổi hiệu số điểm thưởng r(x, y_w) trừ r(x, y_l) thành xác suất câu y_w được con người chọn thắng y_l mang tên hai nhà thống kê nào? (viết dạng Tên1-Tên2)",
+    "acceptedAnswers": [
+      "Bradley-Terry",
+      "bradley-terry",
+      "mô hình Bradley-Terry",
+      "Bradley Terry"
+    ],
+    "correctAnswer": "Bradley-Terry",
+    "explanation": "Mô hình Bradley-Terry dùng hàm logistic trên hiệu số năng lực tiềm ẩn của hai đối thủ để dự đoán xác suất thắng khi so sánh từng cặp, là nền tảng cho cả RLHF và DPO.",
+    "keyTakeawayVi": "Mô hình Bradley-Terry cầu nối từ xếp hạng so sánh cặp của con người sang hàm điểm thưởng liên tục.",
+    "exampleVi": "Ngoài căn chỉnh AI, mô hình Bradley-Terry cũng dùng trong hệ thống xếp hạng Elo cờ vua và Chatbot Arena.",
+    "distractorRationales": {},
+    "sourceId": "src-v12-63"
+  }
+]

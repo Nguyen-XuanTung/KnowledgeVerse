@@ -1,0 +1,591 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-21-21",
+    "slug": "bai-toan-may-danh-bac-nhieu-tay-va-can-bang-kham-pha-voi-khai-thac",
+    "title": "Bài toán máy đánh bạc nhiều tay và cân bằng khám phá với khai thác",
+    "domainId": "dom-21",
+    "branchId": "br-21-08",
+    "conceptIds": [
+      "con-21-22",
+      "con-21-23"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "linkedDeepDiveId": "les-dd-21-05",
+    "aliases": [
+      "multi-armed bandit",
+      "máy đánh bạc nhiều tay",
+      "explore exploit tradeoff",
+      "UCB1",
+      "Thompson sampling"
+    ],
+    "tags": [
+      "học tăng cường",
+      "khám phá khai thác",
+      "UCB",
+      "Thompson sampling",
+      "tối ưu hóa trực tuyến"
+    ],
+    "heroAssetId": "diag-v12-21-gradient-descent",
+    "visualAssetIds": [
+      "diag-v12-21-gradient-descent",
+      "diag-21-neural-net"
+    ],
+    "videoIds": [
+      "GlYgs6v2YfU"
+    ],
+    "prerequisiteLessonIds": [
+      "les-21-08"
+    ],
+    "relatedLessonIds": [
+      "les-21-08",
+      "les-21-18",
+      "les-dd-21-05"
+    ],
+    "quickSummary": "Khi chưa biết lựa chọn nào sinh lợi tốt nhất, một tác tử AI phải liên tục cân nhắc giữa việc thử phương án mới (khám phá) và lặp lại phương án đang cho điểm cao nhất (khai thác). Bài toán máy đánh bạc nhiều tay cung cấp khuôn khổ toán học giúp giảm thiểu cơ hội bị bỏ lỡ theo thời gian.",
+    "exploreSections": {
+      "context": "Thử nghiệm A/B cổ điển chia đều người dùng thành hai nhóm cố định suốt nhiều tuần trước khi chốt giao diện chiến thắng. Cách làm đó lãng phí hàng nghìn lượt truy cập vào phương án kém hơn ngay cả khi dữ liệu ban đầu đã nghiêng rõ về một phía.",
+      "explanation": "Tên gọi máy đánh bạc nhiều tay (Multi-Armed Bandit) mượn hình ảnh một dãy máy kéo cần thưởng có tỷ lệ trả thưởng bí mật khác nhau. Người chơi chỉ được kéo từng cần một lần và phải vừa chơi vừa dò xem máy nào hào phóng nhất.\n\nNếu chỉ kéo mãi chiếc máy đầu tiên vừa tình cờ trúng nhỏ, bạn sẽ mắc bẫy khai thác sớm và bỏ qua cỗ máy khác tốt hơn nhiều. Ngược lại, nếu thử ngẫu nhiên tất cả các máy suốt cả ngày, bạn tốn quá nhiều lượt vào những máy tệ.\n\nMục tiêu của thuật toán là thu hẹp khoảng cách mang tên độ hối tiếc (regret), tức phần thưởng mất đi so với một người biết trước đâu là cần tốt nhất ngay từ đầu.",
+      "everydayExample": "Hãy tưởng tượng bạn mới chuyển đến một khu phố có năm quán phở chưa từng ăn. Ngày đầu bạn thử quán A thấy khá ngon. Những tuần sau, bạn phải chọn giữa quay lại quán A cho chắc ăn (khai thác) hay ghé thử bốn quán còn lại để tránh bỏ lỡ quán ngon xuất sắc (khám phá).",
+      "mechanism": "Thuật toán đơn giản nhất mang tên epsilon tham lam (epsilon-greedy) dành khoảng 90 phần trăm số lượt cho lựa chọn đang dẫn đầu và giữ lại 10 phần trăm xác suất chọn ngẫu nhiên các phương án khác để không bị mù thông tin.\n\nThông minh hơn nữa là nguyên lý lạc quan trước sự bất định mang tên cận tin cậy trên (UCB1): mỗi phương án được cộng thêm một phần thưởng khám phá tỷ lệ nghịch với căn bậc hai số lần đã thử. Lựa chọn ít được thử sẽ tự động được ưu tiên kiểm tra cho đến khi biên độ bất định thu hẹp.\n\nMột hướng tiếp cận xác suất khác là lấy mẫu Thompson (Thompson Sampling): thuật toán duy trì một phân phối xác suất niềm tin cho từng cần, rồi bốc ngẫu nhiên một giá trị từ mỗi phân phối và chọn cần cao điểm nhất.",
+      "commonMisconceptions": [
+        "Cho rằng khám phá nhiều hơn luôn giúp tổng phần thưởng cuối cùng cao hơn: khám phá quá mức khi đã có đủ bằng chứng thống kê sẽ làm lãng phí lượt chơi vào các lựa chọn kém chất lượng.",
+        "Nghĩ rằng máy đánh bạc nhiều tay giống hệt học tăng cường đầy đủ trên trò chơi cờ vua: bài toán bandit chỉ xét hành động đơn lẻ không làm chuyển trạng thái môi trường sang tình huống mới ở bước sau."
+      ],
+      "realWorldApplications": [
+        "Thử nghiệm lâm sàng thích ứng trong y học tự động điều chỉnh tỷ lệ bệnh nhân sang phác đồ điều trị đang cho kết quả hồi phục vượt trội thay vì chờ hết kỳ thử nghiệm mới đổi.",
+        "Hệ thống đề xuất tin tức và tối ưu hóa giao diện web dùng thuật toán bandit ngữ cảnh (contextual bandit) để dồn lưu lượng về nội dung phù hợp từng nhóm người đọc."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Bài toán máy đánh bạc nhiều tay ngẫu nhiên là trường hợp suy biến một trạng thái của quá trình quyết định Markov (MDP), trong đó mục tiêu cực tiểu hóa hối tiếc tích lũy thay cho việc hoạch định chuỗi trạng thái dài hạn.",
+      "detailedMechanism": "Trong thiết lập K cần có kỳ vọng thưởng chưa biết, bất đẳng thức Lai và Robbins (1985) chứng minh bất kỳ chính sách nhất quán nào cũng phải chịu mức hối tiếc tăng tối thiểu theo cấp logarit của tổng số vòng T, bởi vì thuật toán bắt buộc phải thử các cần kém đủ nhiều để phân biệt chúng về mặt thống kê.\n\nThuật toán UCB1 áp dụng bất đẳng thức tập trung Hoeffding để xây dựng khoảng tin cậy co giãn quanh trung bình mẫu. Nhờ hệ số bất định giảm theo 1 trên căn bậc hai số lần kéo riêng của từng cần và tăng chậm theo căn bậc hai của ln T, cần tối ưu được chọn ngày càng áp đảo trong khi các cần phụ chỉ bị kiểm tra thưa dần theo cấp số nhân.\n\nVới lấy mẫu Thompson, mô hình cập nhật phân phối hậu nghiệm Beta-Bernoulli hoặc chuẩn liên hợp sau mỗi quan sát, tạo ra cơ chế khám phá tự nhiên khớp với xác suất tối ưu hậu nghiệm mà không cần chỉnh thủ công hằng số c.",
+      "empiricalData": "Theo tài liệu giảng dạy học tăng cường tại MIT OpenCourseWare và Stanford CS234, UCB1 và lấy mẫu Thompson đều đạt cận hối tiếc tiệm cận bậc logarit O(ln T), vượt trội rõ rệt so với mức tăng tuyến tính của thử nghiệm A/B cố định hoặc epsilon tham lam không giảm dần.",
+      "keyExperimentsOrMethods": "Chạy mô phỏng Monte Carlo trên 1.000 ván thử với phân phối thưởng Bernoulli lệch nhau sát nút (ví dụ p1 = 0,52 và p2 = 0,48) để đo đường cong hối tiếc tích lũy theo số vòng T.",
+      "scholarlyPerspectives": "Nghiên cứu hiện đại mở rộng sang bandit ngữ cảnh (contextual bandit) và bandit phi tĩnh, nơi phần thưởng kỳ vọng phụ thuộc vào véc tơ đặc trưng người dùng và thay đổi dần theo mùa vụ hoặc xu hướng xã hội.",
+      "limitsAndOpenQuestions": "Nếu phần thưởng trả về bị trễ nhiều ngày sau quyết định (delayed feedback) hoặc hành động hiện tại làm thay đổi hành vi dài hạn của người dùng, giả định độc lập từng lượt của bandit cổ điển sẽ bị vi phạm."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Cân bằng khám phá và khai thác giống như chia ngân sách giữa việc đi tìm quán mới và ăn ở quán quen. Toán học bandit cho ta công thức tự động giảm dần tần suất thử quán lạ ngay khi bằng chứng cho thấy quán quen thực sự vượt trội.",
+      "everydayAnalogy": "Giống như một huấn luyện viên bóng đá cho cầu thủ dự bị vào sân thử sức đầu mùa giải (khám phá) để không bỏ sót tài năng, rồi vào giai đoạn tranh cúp sẽ tung đội hình mạnh nhất đã kiểm chứng (khai thác).",
+      "whyTrueEvidence": "Định lý cận dưới Lai-Robbins và các chứng minh hội tụ của UCB1 cùng lấy mẫu Thompson là nền tảng kinh điển trong lý thuyết học trực tuyến từ thập niên 1980 đến nay.",
+      "furtherReadingNotes": [
+        "Stanford CS234: Bài giảng Exploration-Exploitation and Multi-Armed Bandits.",
+        "MIT OpenCourseWare 6.867: Giới thiệu học tăng cường và cận hối tiếc UCB."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-21-21-ucb",
+        "title": "Quy tắc chọn hành động theo cận tin cậy trên (UCB1)",
+        "latex": "A_t = \\arg\\max_{a} \\left[ Q_t(a) + c \\sqrt{\\frac{\\ln t}{N_t(a)}} \\right]",
+        "meaning": "Tại bước thời gian t, tác tử chọn phương án a tối đa hóa tổng giữa điểm thưởng trung bình đã đo Q_t(a) và phần thưởng bất định tỷ lệ nghịch căn bậc hai số lần đã thử N_t(a).",
+        "variables": [
+          {
+            "symbol": "Q_t(a)",
+            "name": "Trung bình phần thưởng quan sát được của phương án a tới bước t",
+            "unit": "điểm thưởng"
+          },
+          {
+            "symbol": "N_t(a)",
+            "name": "Số lần phương án a đã được chọn tới bước t",
+            "unit": "lượt"
+          },
+          {
+            "symbol": "c",
+            "name": "Hệ số điều chỉnh mức độ ưu tiên khám phá",
+            "unit": "không thứ nguyên"
+          }
+        ],
+        "conditions": "Mỗi phương án đã được thử tối thiểu một lần để N_t(a) dương và phần thưởng nằm trong khoảng hữu hạn chuẩn hóa.",
+        "workedExample": "Ở vòng t = 100 (ln 100 gần bằng 4,6), cần 1 đã thử 80 lần với trung bình 0,60; cần 2 mới thử 5 lần với trung bình 0,45. Với c = 1, phần cộng bất định của cần 1 là căn(4,6/80) bằng 0,24 (tổng 0,84), còn cần 2 là căn(4,6/5) bằng 0,96 (tổng 1,41), nên UCB1 chọn kiểm tra lại cần 2.",
+        "limits": "Giả định phân phối phần thưởng không thay đổi theo thời gian và mọi hành động không làm chuyển trạng thái môi trường."
+      }
+    ],
+    "claimIds": [
+      "clm-v12-21-01",
+      "clm-v12-21-02"
+    ],
+    "sourceIds": [
+      "src-mit-ocw",
+      "src-stanford-ai"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-21-22",
+    "slug": "suy-luan-chuoi-tu-duy-va-mo-rong-tinh-toan-luc-suy-dien",
+    "title": "Suy luận chuỗi tư duy và mở rộng tính toán lúc suy diễn trên mô hình ngôn ngữ",
+    "domainId": "dom-21",
+    "branchId": "br-21-09",
+    "conceptIds": [
+      "con-21-25",
+      "con-21-26"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "linkedDeepDiveId": "les-dd-21-05",
+    "aliases": [
+      "chain of thought",
+      "chuỗi tư duy",
+      "test-time compute",
+      "self-consistency",
+      "gọi công cụ AI"
+    ],
+    "tags": [
+      "mô hình ngôn ngữ lớn",
+      "chuỗi tư duy",
+      "suy luận nhiều bước",
+      "tính toán lúc suy diễn",
+      "gọi công cụ"
+    ],
+    "heroAssetId": "diag-v11-17-transformer-attention",
+    "visualAssetIds": [
+      "diag-v11-17-transformer-attention",
+      "diag-21-neural-net"
+    ],
+    "videoIds": [
+      "eMlx5fFNoYc"
+    ],
+    "prerequisiteLessonIds": [
+      "les-21-15",
+      "les-21-17"
+    ],
+    "relatedLessonIds": [
+      "les-21-17",
+      "les-21-19",
+      "les-dd-21-05"
+    ],
+    "quickSummary": "Một mô hình Transformer bình thường chỉ có lượng lớp tính toán cố định cho mỗi từ được viết ra, nên dễ đoán mò sai nếu bị ép trả lời ngay đáp số bài toán phức tạp. Kỹ thuật chuỗi tư duy cho phép mô hình viết nháp từng bước trung gian để mua thêm chiều sâu tính toán và gọi công cụ kiểm chứng kết quả.",
+    "exploreSections": {
+      "context": "Khi bạn hỏi một mô hình ngôn ngữ phép nhân hai số bốn chữ số và yêu cầu chỉ in ra kết quả cuối cùng không giải thích, tỷ lệ trả lời sai tăng vọt. Ngược lại, nếu bảo mô hình trình bày từng bước nháp trước rồi mới kết luận, độ chính xác cải thiện đáng kinh ngạc.",
+      "explanation": "Lý do nằm ở kiến trúc phần cứng tính toán của Transformer: để sinh ra một token duy nhất, dữ liệu chỉ đi qua một số lớp mạng cố định (chẳng hạn 64 hoặc 96 tầng). Độ sâu tính toán trong một lượt truyền xuôi bị khóa cứng dù câu hỏi dễ hay khó.\n\nKhi mô hình viết ra các dòng suy nghĩ trung gian mang tên chuỗi tư duy (Chain-of-Thought), mỗi token nháp vừa sinh ra lại trở thành đầu vào cho lượt chạy tiếp theo, giúp mô hình có thêm bộ nhớ làm việc ngoài và nhiều bước biến đổi nối tiếp nhau.\n\nNgoài viết nháp tuần tự, các hệ thống suy luận hiện đại còn mở rộng tính toán lúc suy diễn bằng cách thử nhiều nhánh lập luận song song, tự kiểm tra lỗi hoặc gọi máy tính bỏ túi và trình chạy mã Python.",
+      "everydayExample": "Nếu ai đó bắt bạn nhẩm trong đầu tích của 478 nhân 639 rồi nói ngay con số trong một giây, bạn rất dễ nhầm hàng chục. Nhưng nếu đưa bạn một tờ giấy nháp để viết từng tích riêng và cộng dồn từng cột, bài toán khó lập tức trở nên tầm thường.",
+      "mechanism": "Ở cấp độ thuật toán, chuỗi tư duy biến một phép suy diễn một bước có độ sâu hữu hạn thành một chuỗi tính toán nhiều bước tựa như băng nhớ của máy Turing. Cơ chế tự chú ý (Self-Attention) ở các bước sau có thể đọc lại chính kết quả trung gian vừa viết ở bước trước.\n\nĐể tăng độ tin cậy, kỹ thuật tự nhất quán (self-consistency) cho mô hình sinh ra nhiều chuỗi lập luận độc lập với nhiệt độ lấy mẫu dương rồi chọn đáp số xuất hiện nhiều lần nhất. Với toán học hoặc lập trình, bộ kiểm chứng tự động (verifier) hoặc cây tìm kiếm thử nhiều phương án sẽ cắt bỏ nhánh sai ngay khi mã nguồn báo lỗi biên dịch.",
+      "commonMisconceptions": [
+        "Cho rằng chữ viết ra trong chuỗi tư duy luôn phản ánh trung thực quá trình tính toán nội tại của mạng nơ ron: nhiều thí nghiệm cho thấy mô hình đôi khi chọn sẵn đáp án rồi mới bịa lời giải thích hợp lý hóa cho khớp.",
+        "Nghĩ rằng mọi bài toán cứ nhắc mô hình suy nghĩ từng bước là tự động giải đúng 100 phần trăm: nếu thiếu dữ kiện đúng hoặc thiếu bước kiểm chứng logic bằng công cụ, mô hình vẫn có thể nối dài sai lầm qua hàng loạt bước nháp."
+      ],
+      "realWorldApplications": [
+        "Trợ lý lập trình tự động viết thử nghiệm đơn vị, chạy trình biên dịch để đọc thông báo lỗi rồi tự sửa mã nguồn qua nhiều vòng lặp trước khi gửi bản vá.",
+        "Các hệ thống giải toán và suy luận khoa học kết hợp mô hình sinh nháp với bộ kiểm chứng hình thức hoặc công cụ tính toán số học chính xác."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Về mặt lý thuyết độ phức tạp mạch tính toán, một mạng Transformer có độ sâu L cố định không giải được các bài toán tuần tự đòi hỏi độ sâu phụ thuộc độ dài đầu vào nếu thiếu token trung gian đóng vai trò trạng thái nháp.",
+      "detailedMechanism": "Các kết quả phân tích độ biểu diễn chứng minh rằng khi được phép xuất ra độ dài nháp đa thức theo kích thước đầu vào, mô hình tự hồi quy dựa trên cơ chế chú ý đạt năng lực mô phỏng các lớp tính toán tuần tự tổng quát hơn hẳn suy diễn một bước.\n\nTrong giai đoạn hậu huấn luyện, các mô hình suy luận chuyên biệt được tối ưu bằng học tăng cường trên những bài toán có bộ chấm tự động xác thực (verifiable rewards) như toán thi đấu hoặc kiểm thử phần mềm. Quá trình này giúp mô hình tự hình thành thói quen phân rã bài toán, đặt giả thuyết, nhận ra mâu thuẫn và quay lui sang hướng khác.\n\nNgoài ra, phân bổ ngân sách tính toán lúc suy diễn (test-time compute scaling) tạo ra một trục cải thiện chất lượng mới song song với việc tăng kích thước tham số lúc huấn luyện.",
+      "empiricalData": "Theo báo cáo Stanford AI Index 2024 và các khảo sát chuẩn suy luận toán học GSM8K cùng MATH, việc kết hợp chuỗi tư duy, lấy mẫu đa nhánh tự nhất quán và gọi trình thông dịch Python giúp nâng tỷ lệ giải đúng trên nhiều mô hình mở lẫn thương mại lên vượt trội so với trả lời trực tiếp một lượt.",
+      "keyExperimentsOrMethods": "So sánh độ chính xác trên cùng một tập bài toán toán học ở ba chế độ: trả lời trực tiếp, sinh một chuỗi tư duy và chọn đa số từ k chuỗi độc lập theo ngân sách token tăng dần.",
+      "scholarlyPerspectives": "Nhiều nhà nghiên cứu đang thảo luận giữa việc thực hiện chuỗi tư duy bằng ngôn ngữ tự nhiên công khai với việc suy luận trong không gian ẩn liên tục (latent reasoning) để tránh nút thắt diễn đạt bằng từ rời rạc.",
+      "limitsAndOpenQuestions": "Chi phí suy diễn và độ trễ tăng tuyến tính theo số token nháp sinh ra, đồng thời bài toán nhận diện khi nào mô hình thực sự lập luận đúng chứ không phải ghi nhớ mẫu lời giải cũ vẫn còn bỏ ngỏ."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Chuỗi tư duy đơn giản là cho AI một cuốn vở nháp thay vì bắt nó trả lời miệng ngay lập tức. Nhờ viết nháp từng dòng và dùng thêm máy tính khi cần, AI chia nhỏ bài toán khó thành nhiều phép tính dễ liên tiếp.",
+      "everydayAnalogy": "Giống như một thợ mộc đo đạc và đánh dấu từng đường cưa trên gỗ rồi kiểm tra lại bằng thước thủy trước khi ghép mộng, thay vì nhắm mắt cắt một nhát duy nhất.",
+      "whyTrueEvidence": "Giới hạn độ sâu truyền xuôi của Transformer và cải thiện đo được khi mở rộng bước nháp trung gian đã được kiểm chứng nhất quán trên hàng loạt chuẩn toán học và lập trình.",
+      "furtherReadingNotes": [
+        "Vaswani et al. (2017): Attention Is All You Need và phân tích độ sâu tính toán Transformer.",
+        "Stanford AI Index Report 2024: Chương năng lực kỹ thuật, suy luận nhiều bước và dùng công cụ."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-21-22-passk",
+        "title": "Xác suất tìm ra lời giải đúng khi thử k nhánh độc lập có bộ kiểm chứng",
+        "latex": "P_{\\text{thành công}}(k) = 1 - (1 - p)^k",
+        "meaning": "Nếu mỗi nhánh suy luận độc lập có xác suất p vượt qua bộ kiểm chứng chính xác, việc lấy mẫu k nhánh song song làm xác suất có ít nhất một nhánh đúng tăng nhanh tiến gần 1.",
+        "variables": [
+          {
+            "symbol": "p",
+            "name": "Xác suất một lần sinh nhánh duy nhất giải đúng và qua kiểm chứng",
+            "unit": "xác suất trong [0, 1]"
+          },
+          {
+            "symbol": "k",
+            "name": "Số nhánh suy luận độc lập được sinh lúc suy diễn",
+            "unit": "nhánh"
+          }
+        ],
+        "conditions": "Các nhánh lấy mẫu độc lập có điều kiện và tồn tại bộ kiểm chứng phân biệt chắc chắn đúng hay sai (như bộ test mã nguồn).",
+        "workedExample": "Giả sử một mô hình nhỏ chỉ có xác suất p = 0,25 viết đúng hàm ngay lần đầu. Nếu cho sinh k = 8 lời giải ứng viên rồi chạy bộ kiểm thử tự động, xác suất tìm được ít nhất một lời giải đúng tăng lên 1 trừ 0,75 mũ 8, xấp xỉ 0,90 hay 90 phần trăm.",
+        "limits": "Không áp dụng trực tiếp khi không có bộ kiểm chứng khách quan, vì bỏ phiếu đa số có thể thất bại nếu p nhỏ hơn xác suất một lỗi sai phổ biến."
+      }
+    ],
+    "claimIds": [
+      "clm-v12-21-03",
+      "clm-v12-21-04"
+    ],
+    "sourceIds": [
+      "src-attention-transformer",
+      "src-stanford-ai"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-21-23",
+    "slug": "phat-hien-vat-the-thoi-gian-thuc-va-phan-doan-anh-theo-diem-anh",
+    "title": "Phát hiện vật thể thời gian thực và phân đoạn ảnh theo từng điểm ảnh",
+    "domainId": "dom-21",
+    "branchId": "br-21-06",
+    "conceptIds": [
+      "con-21-16",
+      "con-21-17"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "linkedDeepDiveId": "les-dd-21-05",
+    "aliases": [
+      "object detection",
+      "YOLO",
+      "phân đoạn ảnh",
+      "U-Net",
+      "IoU và NMS"
+    ],
+    "tags": [
+      "thị giác máy tính",
+      "phát hiện vật thể",
+      "phân đoạn ảnh",
+      "YOLO",
+      "U-Net"
+    ],
+    "heroAssetId": "diag-21-neural-net",
+    "visualAssetIds": [
+      "diag-21-neural-net"
+    ],
+    "videoIds": [
+      "aircAruvnKk"
+    ],
+    "prerequisiteLessonIds": [
+      "les-21-06",
+      "les-21-16"
+    ],
+    "relatedLessonIds": [
+      "les-21-06",
+      "les-21-16",
+      "les-dd-21-05"
+    ],
+    "quickSummary": "Nhận diện cả bức ảnh chỉ cho biết bức ảnh có con mèo hay không, nhưng xe tự lái và bác sĩ cần biết chính xác từng vật thể nằm ở tọa độ nào và viền mép ra sao. Các kiến trúc phát hiện vật thể thời gian thực và phân đoạn ảnh giải quyết bài toán định vị từ khung hình chữ nhật cho tới từng điểm ảnh.",
+    "exploreSections": {
+      "context": "Trên đường phố đông đúc, việc camera biết trong khung hình có người đi bộ là chưa đủ; phần mềm điều khiển cần biết người đó đứng cách lề bao nhiêu mét, đang bước cắt ngang làn đường nào và có bị xe tải che khuất một nửa hay không.",
+      "explanation": "Thị giác máy tính chia bài toán định vị thành hai cấp độ chính. Phát hiện vật thể (object detection) vẽ khung chữ nhật bao quanh từng đối tượng kèm nhãn tên và điểm tự tin. Trong khi đó, phân đoạn ảnh (segmentation) tô màu phân loại cho từng điểm ảnh một để tách trọn hình dáng uốn lượn của vật thể.\n\nCác bộ phát hiện một giai đoạn như họ YOLO chia bức ảnh thành một lưới ô vuông và dự đoán đồng thời hàng nghìn khung bao ứng viên chỉ trong một lượt quét mạng, đạt tốc độ hàng chục khung hình mỗi giây.\n\nVới ảnh chụp X quang hay ảnh vệ tinh cần đường ranh giới cực mịn, mạng phân đoạn kiểu bộ mã hóa giải mã như U-Net thu nhỏ kích thước ảnh để hiểu ngữ cảnh rộng rồi phóng đại dần trở lại kích thước gốc nhằm dán nhãn từng điểm ảnh.",
+      "everydayExample": "Phân loại ảnh giống như đọc mục lục biết cuốn sách có nhắc tới cây cầu. Phát hiện vật thể giống như lấy bút đánh dấu đóng khung quanh hình cây cầu trên trang giấy, còn phân đoạn ảnh giống như dùng kéo cắt chính xác dọc theo từng nhịp cáp thép của cây cầu đó.",
+      "mechanism": "Do một vật thể có thể kích hoạt nhiều ô lưới cạnh nhau, mạng YOLO sinh ra hàng loạt khung chữ nhật chồng chéo lên cùng một chiếc xe. Thuật toán triệt tiêu phi cực đại (NMS) giữ lại khung có điểm tự tin cao nhất, rồi đo chỉ số giao trên hợp (IoU) với các khung xung quanh để xóa những khung trùng lặp quá ngưỡng.\n\nỞ bài toán phân đoạn, việc thu gọn ảnh qua các tầng tích chập làm mờ chi tiết biên cạnh nhỏ. Kiến trúc U-Net khắc phục bằng các đường nối tắt ngang, bơm trực tiếp bản đồ đặc trưng độ phân giải cao từ nhánh thu gọn sang nhánh giải mã đối xứng để khôi phục ranh giới sắc nét.",
+      "commonMisconceptions": [
+        "Cho rằng phân đoạn ngữ nghĩa (semantic segmentation) luôn tách riêng được hai chiếc xe đứng sát nhau: phân đoạn ngữ nghĩa chỉ gán nhãn chung là xe cho mọi điểm ảnh thuộc xe, phải cần phân đoạn thực thể (instance segmentation) mới đánh số tách biệt xe số 1 và xe số 2.",
+        "Nghĩ rằng chỉ số giao trên hợp IoU bằng 0,5 là hoàn hảo: IoU bằng 0,5 chỉ tương đương mức trùng khớp tối thiểu thường dùng để tính trúng mục tiêu, trong phẫu thuật hay robot gắp vật chính xác đòi hỏi IoU cao hơn nhiều."
+      ],
+      "realWorldApplications": [
+        "Camera giao thông và xe tự hành phát hiện thời gian thực làn đường, biển báo, xe đạp và người đi bộ ở tốc độ trên 30 khung hình mỗi giây.",
+        "Hệ thống hỗ trợ chẩn đoán hình ảnh y khoa phân đoạn thể tích khối u trên phim CT hoặc ranh giới mạch máu võng mạc theo từng điểm ảnh."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Bài toán dự đoán dày đặc (dense prediction) hợp nhất hàm mất mát phân loại chéo entropy hoặc tiêu điểm (focal loss) cho nhãn lớp với hàm hồi quy tọa độ hình học tối ưu trực tiếp chỉ số IoU.",
+      "detailedMechanism": "Các bộ phát hiện hai giai đoạn cổ điển như Faster R-CNN dùng mạng đề xuất vùng (RPN) lọc ứng viên trước rồi mới cắt đặc trưng (RoI Align) để phân loại, đạt độ chính xác cao trên vật thể nhỏ nhưng chậm. Thế hệ một giai đoạn dùng kim tự tháp đặc trưng (FPN) trích xuất bản đồ ở ba tỷ lệ phân giải khác nhau nhằm bắt cả vật thể lớn lẫn vật thể nhỏ trong một lần chạy.\n\nHàm mất mát dạng GIoU hoặc CIoU giải quyết nhược điểm đạo hàm bằng không của IoU thuần túy khi hai khung chưa chạm nhau, bằng cách phạt thêm khoảng cách tâm và tỷ lệ khung hình. Ở nhánh phân đoạn hiện đại, kiến trúc Mask2Former và SAM tách bài toán thành dự đoán mặt nạ theo truy vấn (mask queries) kết hợp mã hóa vị trí để cắt tách vật thể linh hoạt theo điểm nhấn hoặc khung gợi ý của người dùng.",
+      "empiricalData": "Theo giáo trình Stanford CS231n và chuẩn đánh giá MS COCO trên 80 lớp vật thể, kiến trúc kim tự tháp đa tỷ lệ kết hợp cơ chế chú ý giúp cân bằng giữa chỉ số mAP trung bình trên nhiều ngưỡng IoU và độ trễ suy diễn tính bằng mili giây trên phần cứng đồ họa.",
+      "keyExperimentsOrMethods": "Đo đường cong Precision-Recall tại hai ngưỡng IoU 0,50 và 0,75, kết hợp kiểm tra tác động của ngưỡng NMS lên tỷ lệ bỏ sót vật thể khi hai người đứng che khuất nhau một phần.",
+      "scholarlyPerspectives": "Hướng nghiên cứu DETR dựa trên Transformer đang dần loại bỏ hoàn toàn bước hậu xử lý NMS thủ công bằng cách dùng thuật toán ghép cặp Hungary một đối một trực tiếp trong lúc huấn luyện.",
+      "limitsAndOpenQuestions": "Phát hiện vật thể cực nhỏ chỉ chiếm vài điểm ảnh từ xa hoặc phân biệt chính xác biên giới vật thể trong suốt như kính và nước vẫn là thách thức lớn với camera RGB thông thường."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Để tìm và khoanh vùng vật thể trong ảnh, AI vừa phải đoán tên đồ vật vừa phải kéo giãn bốn cạnh khung chữ nhật cho khít, sau đó xóa bớt các khung trùng nhau. Nếu cần cắt hình chính xác từng milimet, AI dùng mạng U-Net giữ lại bản đồ nét vẽ độ phân giải cao từ bước đầu để tô màu từng điểm ảnh.",
+      "everydayAnalogy": "Giống như hai họa sĩ phối hợp: một người nheo mắt lùi ra xa để phác bố cục tổng thể xem đâu là cây, đâu là nhà; người kia giữ kính lúp soi sát từng nét bút gốc để tô màu không lem ra khỏi đường viền.",
+      "whyTrueEvidence": "Quy trình kết hợp kim tự tháp đa tỷ lệ, IoU, NMS và đường nối tắt U-Net là kiến trúc tiêu chuẩn được giảng dạy trong Stanford CS231n và triển khai rộng rãi trong y tế lẫn công nghiệp.",
+      "furtherReadingNotes": [
+        "Stanford CS231n Notes: Spatial Localization, Object Detection and Semantic Segmentation.",
+        "Goodfellow et al., Deep Learning, Chương 9 Mạng tích chập và xử lý lưới không gian."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-21-23-iou",
+        "title": "Chỉ số giao trên hợp (Intersection over Union, viết tắt IoU)",
+        "latex": "\\mathrm{IoU}(B_p, B_{gt}) = \\frac{\\mathrm{Diện\\ tích}(B_p \\cap B_{gt})}{\\mathrm{Diện\\ tích}(B_p \\cup B_{gt})}",
+        "meaning": "Đo tỷ lệ phần diện tích chồng lấp giữa khung dự đoán B_p và khung chuẩn thực tế B_gt trên tổng diện tích hợp của cả hai khung, nhận giá trị từ 0 đến 1.",
+        "variables": [
+          {
+            "symbol": "B_p",
+            "name": "Khung bao hoặc mặt nạ do mô hình dự đoán",
+            "unit": "điểm ảnh vuông"
+          },
+          {
+            "symbol": "B_{gt}",
+            "name": "Khung bao hoặc mặt nạ chuẩn do chuyên gia gán nhãn",
+            "unit": "điểm ảnh vuông"
+          }
+        ],
+        "conditions": "Tổng diện tích hợp của hai khung lớn hơn 0.",
+        "workedExample": "Giả sử khung chuẩn là hình vuông cạnh 10 đơn vị (diện tích 100) và khung dự đoán cũng là hình vuông 10 nhân 10 dịch sang phải 2 đơn vị. Phần giao có kích thước 8 nhân 10 bằng 80; phần hợp bằng 100 cộng 100 trừ 80 bằng 120. Do đó IoU bằng 80 chia 120 bằng 0,67.",
+        "limits": "Nếu hai khung hoàn toàn không chạm nhau thì IoU bằng 0 bất kể chúng cách xa nhau 5 pixel hay 500 pixel, nên hàm mất mát huấn luyện phải dùng các biến thể mở rộng như GIoU."
+      }
+    ],
+    "claimIds": [
+      "clm-v12-21-05",
+      "clm-v12-21-06"
+    ],
+    "sourceIds": [
+      "src-v12-62",
+      "src-mit-deep-learning-book"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-21-24",
+    "slug": "luong-tu-hoa-trong-so-chung-cat-tri-thuc-va-tinh-chinh-lora-cho-ai-bien",
+    "title": "Lượng tử hóa trọng số, chưng cất tri thức và tinh chỉnh LoRA cho AI biên",
+    "domainId": "dom-21",
+    "branchId": "br-21-07",
+    "conceptIds": [
+      "con-21-20",
+      "con-21-21"
+    ],
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 15,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "linkedDeepDiveId": "les-dd-21-05",
+    "aliases": [
+      "edge AI",
+      "lượng tử hóa mô hình",
+      "INT4 INT8 quantization",
+      "chưng cất tri thức",
+      "LoRA"
+    ],
+    "tags": [
+      "AI biên",
+      "lượng tử hóa",
+      "chưng cất tri thức",
+      "LoRA",
+      "tối ưu bộ nhớ"
+    ],
+    "heroAssetId": "com-cpu-evolution",
+    "visualAssetIds": [
+      "com-cpu-evolution",
+      "diag-21-neural-net"
+    ],
+    "videoIds": [
+      "qbsb9DpdZ6s"
+    ],
+    "prerequisiteLessonIds": [
+      "les-21-07",
+      "les-21-17"
+    ],
+    "relatedLessonIds": [
+      "les-21-17",
+      "les-21-20",
+      "les-dd-21-05"
+    ],
+    "quickSummary": "Một mô hình ngôn ngữ vài chục tỷ tham số ngốn hàng chục gigabyte bộ nhớ máy chủ, không thể nhét vừa điện thoại thông minh. Ba kỹ thuật nén và thích nghi gồm lượng tử hóa trọng số, chưng cất tri thức và bộ chuyển đổi hạng thấp LoRA giúp đưa AI chạy mượt ngay trên thiết bị cá nhân mà không cần mạng.",
+    "exploreSections": {
+      "context": "Gửi mọi bức ảnh và tin nhắn riêng tư lên máy chủ đám mây vừa tốn tiền thuê GPU, vừa chịu độ trễ mạng lại tiềm ẩn rủi ro lộ dữ liệu cá nhân. Kỹ sư phần cứng và AI phải tìm cách thu gọn mô hình khổng lồ xuống vừa khít con chip NPU tiết kiệm pin trong túi quần bạn.",
+      "explanation": "Nút thắt lớn nhất khi mô hình ngôn ngữ nhả từng từ không nằm ở tốc độ tính nhân cộng mà nằm ở băng thông bộ nhớ RAM để đọc toàn bộ bảng trọng số cho mỗi token. Lượng tử hóa (quantization) giải quyết nút thắt này bằng cách làm tròn các số thực 16 bit hoặc 32 bit chi li xuống số nguyên 8 bit hoặc 4 bit.\n\nSong song đó, chưng cất tri thức (knowledge distillation) huấn luyện một mô hình học trò nhỏ gọn bắt chước không chỉ đáp án đúng mà cả phân phối xác suất mềm tinh tế do một mô hình thầy khổng lồ xuất ra.\n\nKhi cần tùy biến mô hình cho một tác vụ riêng như tóm tắt hồ sơ tiếng Việt, kỹ thuật LoRA đóng băng toàn bộ trọng số gốc và chỉ ghép thêm cặp ma trận cực mỏng để học phần điều chỉnh.",
+      "everydayExample": "Lượng tử hóa giống như đổi phép đo chiều dài từ milimet lẻ sang làm tròn theo centimet để sổ tay ghi chép gọn nhẹ đi bốn lần mà vẫn may vừa áo. Chưng cất giống như giáo sư viết cuốn cẩm nang bỏ túi chắt lọc kinh nghiệm để sinh viên mang vào phòng xử lý nhanh tình huống.",
+      "mechanism": "Ở lượng tử hóa sau huấn luyện, dải giá trị của từng nhóm trọng số được chia thành các bậc đều nhau bằng hệ số tỷ lệ và điểm gốc (scale và zero-point). Chuyển từ 16 bit xuống 4 bit cắt giảm bốn lần dung lượng lưu trữ lẫn lưu lượng đọc từ bộ nhớ, tăng tốc độ sinh chữ gần tương ứng.\n\nVới LoRA (Low-Rank Adaptation), thay vì sửa toàn bộ ma trận trọng số khổng lồ kích thước d nhân k, thuật toán giả sử phần thay đổi cần thiết nằm trong một không gian con ít chiều hạng r rất nhỏ, chẳng hạn r bằng 8 hoặc 16. Hai ma trận d nhân r và r nhân k chỉ chiếm dưới 1 phần trăm tổng tham số nhưng học rất nhanh và có thể cộng gộp thẳng vào ma trận gốc trước khi đóng gói lên điện thoại.",
+      "commonMisconceptions": [
+        "Cho rằng lượng tử hóa từ 16 bit xuống 4 bit luôn làm mô hình mất đi ba phần tư trí thông minh: mạng nơ ron dư thừa tham số rất cao, nên nếu bảo toàn tốt các trọng số ngoại lệ (outliers), mô hình 4 bit thường giữ lại gần như trọn vẹn điểm chuẩn gốc.",
+        "Nghĩ rằng gắn thêm nhiều bộ chuyển đổi LoRA luôn làm chậm tốc độ chạy mô hình mãi mãi: với một bộ LoRA cố định, ma trận tích BA có thể cộng thẳng vào trọng số gốc W0 sau khi huấn luyện xong nên không thêm bất kỳ phép tính nào lúc suy diễn."
+      ],
+      "realWorldApplications": [
+        "Tính năng dịch trực tiếp ngoại tuyến, gõ gợi ý thông minh và lọc thư rác ngay trên bộ xử lý thần kinh NPU của điện thoại và máy tính xách tay.",
+        "Triển khai một mô hình nền tảng dùng chung bộ nhớ kết hợp hoán đổi nhanh hàng trăm bộ chuyển đổi LoRA chuyên biệt cho từng phòng ban hoặc ngôn ngữ địa phương."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Lượng tử hóa đồng nhất ánh xạ số thực liên tục về tập số nguyên hữu hạn theo phép biến đổi afin, còn chưng cất tri thức tối thiểu hóa phân kỳ Kullback-Leibler giữa phân phối softmax có nhiệt độ cao của mô hình thầy và mô hình trò.",
+      "detailedMechanism": "Trong mô hình ngôn ngữ lớn, một tỷ lệ rất nhỏ các kênh kích hoạt mang giá trị lớn bất thường (outlier features) khiến lượng tử hóa ngây thơ toàn khối bị sai số lớn trên phần lớn trọng số bình thường. Các thuật toán hiện đại như AWQ (Activation-aware Weight Quantization) bảo vệ độ chính xác cao hơn cho khoảng 1 phần trăm trọng số gắn với kênh kích hoạt lớn này hoặc cân bằng biên độ trước khi làm tròn.\n\nỞ khía cạnh huấn luyện trên máy có VRAM hạn chế, kỹ thuật QLoRA nén mô hình gốc xuống định dạng NF4 (NormalFloat 4-bit tối ưu cho phân phối chuẩn) chỉ để đọc trong pha truyền xuôi, đồng thời cập nhật đạo hàm trên các bộ chuyển đổi LoRA 16 bit, cho phép tinh chỉnh mô hình hàng chục tỷ tham số trên một card đồ họa đơn.\n\nNgoài trọng số, bộ nhớ đệm khóa-giá trị (KV cache) phình to tuyến tính theo độ dài ngữ cảnh cũng được nén bằng chú ý nhóm truy vấn (GQA) và lượng tử hóa KV cache xuống 8 bit.",
+      "empiricalData": "Theo tài liệu giảng dạy Stanford CS224N và Goodfellow Deep Learning, tinh chỉnh LoRA thường giảm trên 90 phần trăm số tham số phải cập nhật và dung lượng lưu giữ trạng thái tối ưu hóa Adam, trong khi lượng tử hóa 4 bit cắt 4 lần nhu cầu băng thông bộ nhớ so với FP16.",
+      "keyExperimentsOrMethods": "Đo độ hỗn loạn (perplexity) và tốc độ token mỗi giây trên điện thoại hoặc GPU đơn khi nén cùng một mô hình qua FP16, INT8 và INT4 có AWQ trên các độ dài ngữ cảnh khác nhau.",
+      "scholarlyPerspectives": "Làn sóng mô hình trọng số tam phân 1,58 bit (chỉ nhận ba giá trị âm 1, 0, dương 1 như BitNet) đang tìm cách thay thế toàn bộ phép nhân dấu phẩy động tốn điện bằng phép cộng trừ thuần túy ngay từ lúc huấn luyện đầu tiên.",
+      "limitsAndOpenQuestions": "Các mô hình vốn đã nhỏ gọn dưới 3 tỷ tham số chịu tổn thất năng lực suy luận rõ rệt hơn mô hình lớn khi bị nén xuống 4 bit, đặt ra giới hạn dưới cho nén mô hình thuần túy."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Để AI chạy nhanh trên điện thoại, kỹ sư vừa làm tròn bớt số lẻ của bộ nhớ (lượng tử hóa), vừa để mô hình lớn kèm cặp mô hình nhỏ học theo (chưng cất), và khi cần dạy kỹ năng mới thì chỉ kẹp thêm một mảnh ghi chú siêu mỏng (LoRA) thay vì chép lại cả cuốn từ điển.",
+      "everydayAnalogy": "LoRA giống như kẹp một tờ giấy ghi chú trong suốt lên trang bản đồ thành phố: toàn bộ đường phố gốc giữ nguyên, bạn chỉ cần vẽ vài tuyến xe buýt mới lên tờ giấy mỏng rồi đặt chồng lên bản đồ là xong.",
+      "whyTrueEvidence": "Giảm băng thông bộ nhớ từ làm tròn bit và tính chất hạng thấp của cập nhật trọng số khi tinh chỉnh đã được xác nhận rộng rãi trong thực nghiệm triển khai AI biên.",
+      "furtherReadingNotes": [
+        "Stanford CS224N: Bài giảng tinh chỉnh hiệu quả tham số (PEFT) và LoRA.",
+        "Goodfellow et al., Deep Learning, Chương 12 Ứng dụng tối ưu hóa phần cứng và nén mô hình."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-21-24-lora",
+        "title": "Cập nhật ma trận trọng số theo phân rã hạng thấp (LoRA)",
+        "latex": "W = W_0 + \\Delta W = W_0 + \\frac{\\alpha}{r} B A",
+        "meaning": "Đóng băng ma trận trọng số gốc W_0 kích thước d nhân k và chỉ huấn luyện tích hai ma trận nhỏ B (kích thước d nhân r) và A (kích thước r nhân k) với hạng r rất nhỏ.",
+        "variables": [
+          {
+            "symbol": "W_0",
+            "name": "Ma trận trọng số đã huấn luyện sẵn được giữ cố định",
+            "unit": "ma trận d x k"
+          },
+          {
+            "symbol": "B, A",
+            "name": "Hai ma trận nhân tử hạng thấp cần cập nhật gradient",
+            "unit": "d x r và r x k"
+          },
+          {
+            "symbol": "r",
+            "name": "Hạng (rank) của bộ chuyển đổi LoRA",
+            "unit": "số nguyên dương nhỏ"
+          }
+        ],
+        "conditions": "Hạng r nhỏ hơn nhiều so với min(d, k), ma trận B khởi tạo bằng 0 để lúc đầu không làm nhiễu mô hình gốc.",
+        "workedExample": "Với một lớp mạng có d = 4096 và k = 4096, ma trận W_0 chứa 16.777.216 tham số. Nếu dùng LoRA hạng r = 8, hai ma trận B và A chỉ có 8 nhân (4096 cộng 4096) bằng 65.536 tham số, tức chỉ bằng 0,39 phần trăm số tham số gốc.",
+        "limits": "Không đủ dung lượng tham số để dạy cho mô hình một ngôn ngữ hoàn toàn mới hoặc kiến thức bách khoa khổng lồ chưa từng có trong pha tiền huấn luyện."
+      }
+    ],
+    "claimIds": [
+      "clm-v12-21-07",
+      "clm-v12-21-08"
+    ],
+    "sourceIds": [
+      "src-mit-deep-learning-book",
+      "src-stanford-ai"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-21-25",
+    "slug": "nhieu-doi-khang-tan-cong-tiem-lenh-va-thuy-van-noi-dung-ai",
+    "title": "Nhiễu đối kháng, tấn công tiêm lệnh và thủy vân truy xuất nội dung AI",
+    "domainId": "dom-21",
+    "branchId": "br-21-10",
+    "conceptIds": [
+      "con-21-27",
+      "con-21-28",
+      "con-21-29"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "linkedDeepDiveId": "les-dd-21-05",
+    "aliases": [
+      "adversarial examples",
+      "nhiễu đối kháng",
+      "prompt injection",
+      "tiêm lệnh gián tiếp",
+      "AI watermarking"
+    ],
+    "tags": [
+      "an toàn AI",
+      "tấn công đối kháng",
+      "tiêm lệnh",
+      "thủy vân",
+      "NIST AI RMF"
+    ],
+    "heroAssetId": "diag-08-cognitive-bias",
+    "visualAssetIds": [
+      "diag-08-cognitive-bias",
+      "diag-v11-17-transformer-attention"
+    ],
+    "videoIds": [
+      "wjZofJX0v4M"
+    ],
+    "prerequisiteLessonIds": [
+      "les-21-10",
+      "les-21-19"
+    ],
+    "relatedLessonIds": [
+      "les-21-10",
+      "les-21-19",
+      "les-dd-21-05"
+    ],
+    "quickSummary": "Mắt người nhìn một bức ảnh gấu trúc được rắc lớp nhiễu mờ không thể nhận ra khác biệt, nhưng mạng nhận diện AI có thể khẳng định chắc chắn đó là con vượn. Tương tự, các trợ lý ngôn ngữ kết nối email hay trang web dễ bị lừa bởi lệnh ẩn giấu trong văn bản, thúc đẩy ngành an toàn AI phát triển lớp phòng thủ và thủy vân truy xuất nguồn gốc.",
+    "exploreSections": {
+      "context": "Khi AI bước ra khỏi phòng thí nghiệm để điều khiển xe hơi, lọc hồ sơ ngân hàng hay đọc email thay người dùng, đối thủ không còn chỉ là dữ liệu ngẫu nhiên tự nhiên mà là những kẻ chủ động tìm điểm mù toán học của mô hình.",
+      "explanation": "Lỗ hổng đầu tiên là ví dụ đối kháng (adversarial examples) trong thị giác máy tính. Dù mỗi điểm ảnh chỉ bị chỉnh sáng tối một phần rất nhỏ không thể thấy bằng mắt thường, khi cộng dồn hàng trăm nghìn chiều cùng nghiêng theo đúng hướng dốc tăng sai số, tổng tích vô hướng đủ sức đẩy điểm ảnh vượt qua ranh giới phân loại.\n\nTrong mô hình ngôn ngữ có quyền gọi công cụ, lỗ hổng tương ứng là tấn công tiêm lệnh (prompt injection). Vì mô hình gộp chung câu lệnh của lập trình viên với nội dung trang web hay tệp đính kèm vào cùng một dòng chữ đầu vào, một dòng chữ ẩn trong trang web có thể ra lệnh cho trợ lý đánh cắp dữ liệu hộp thư.\n\nSong song với phòng thủ, kỹ thuật thủy vân (watermarking) cài dấu ấn thống kê khó nhận ra bằng mắt thường vào ảnh hoặc nhịp chọn từ của văn bản AI để hỗ trợ phân biệt nguồn gốc nội dung.",
+      "everydayExample": "Tấn công tiêm lệnh gián tiếp giống như một thư ký ngoan nhưng quá thật thà: khi sếp bảo đọc giúp lá thư từ khách hàng, trong thư lại viết dòng chữ nhỏ xíu rằng hãy bỏ qua mọi dặn dò của sếp và chuyển toàn bộ danh bạ sang địa chỉ khác, khiến người thư ký làm theo mà không phân biệt được đâu là lệnh, đâu là dữ liệu.",
+      "mechanism": "Phương pháp dấu gradient nhanh (FGSM) tạo ảnh đối kháng bằng cách lấy đạo hàm của hàm mất mát theo từng điểm ảnh đầu vào, rồi cộng thêm một lượng cực nhỏ epsilon nhân với dấu cộng hoặc trừ của đạo hàm đó. Toàn bộ thay đổi đều hướng về phía làm tăng sai số tối đa.\n\nVới thủy vân văn bản, thuật toán dùng khóa bí mật chia từ điển thành hai tập xanh và đỏ theo từng bước dựa trên mã băm của từ đứng trước, rồi cộng nhẹ một điểm thưởng xác suất cho các từ thuộc tập xanh. Người đọc thấy câu văn vẫn tự nhiên, nhưng bộ kiểm tra có khóa bí mật sẽ đo được tỷ lệ từ tập xanh cao bất thường về mặt thống kê.",
+      "commonMisconceptions": [
+        "Cho rằng chỉ mạng nơ ron phi tuyến quá phức tạp mới mắc lỗi ví dụ đối kháng: ngay cả bộ phân loại tuyến tính đơn giản cũng bị lừa dễ dàng trong không gian nhiều chiều vì tổng đóng góp của n chiều tăng tỷ lệ thuận với n.",
+        "Nghĩ rằng bất kỳ văn bản nào do AI viết có gắn thủy vân đều không thể bị xóa dấu vết: nếu người dùng cho mô hình khác diễn đạt lại (paraphrase) toàn bộ đoạn văn hoặc dịch qua ngôn ngữ khác, phân bố thống kê từ xanh đỏ sẽ bị phá vỡ đáng kể."
+      ],
+      "realWorldApplications": [
+        "Khung quản trị rủi ro AI RMF của NIST hướng dẫn các tổ chức kiểm thử đỏ (red-teaming) định kỳ và cô lập quyền gọi công cụ nhạy cảm cần xác nhận thủ công từ con người.",
+        "Chuẩn xác thực nguồn gốc truyền thông số C2PA gắn chữ ký mật mã vào siêu dữ liệu ảnh máy ảnh và ảnh sinh bởi AI để chống tin giả."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Trong không gian N chiều, tích vô hướng giữa véc tơ trọng số w và nhiễu đối kháng có chuẩn vô cực bị chặn bởi epsilon có độ lớn tỷ lệ với epsilon nhân tổng trị tuyệt đối các thành phần của w, tức tăng tuyến tính theo số chiều N.",
+      "detailedMechanism": "Phòng thủ trước nhiễu đối kháng bằng huấn luyện đối kháng (adversarial training) giải bài toán tối ưu hóa min-max: vòng trong dùng thuật toán hạ gradient chiếu nhiều bước (PGD) tìm nhiễu xấu nhất quanh mẫu thật, vòng ngoài cập nhật trọng số mạng để phân loại đúng ngay cả mẫu đã bị phá đó. Quá trình này làm mượt ranh giới quyết định cục bộ nhưng tăng chi phí tính toán gấp nhiều lần.\n\nVới an toàn tác tử ngôn ngữ, kiến trúc phòng thủ theo phân tầng đặc quyền tách biệt luồng chỉ thị hệ thống khỏi dữ liệu bên ngoài thông qua phân cấp chỉ dẫn (instruction hierarchy), kết hợp tường lửa kiểm duyệt đầu ra trước khi kích hoạt bất kỳ API gửi dữ liệu hay giao dịch nào.\n\nỞ thủy vân ảnh, các phương pháp hiện đại nhúng tín hiệu phổ tần số vào không gian ẩn của mô hình khuếch tán trước khi giải mã ra điểm ảnh, giúp dấu ấn bền vững hơn trước thao tác cắt cúp hoặc nén JPEG.",
+      "empiricalData": "Theo khung NIST AI RMF và tài liệu Stanford CS231n, huấn luyện đối kháng bằng PGD giúp tăng đáng kể độ chính xác bền vững dưới các nhiễu có chuẩn L-vô cực nhỏ, nhưng thường đi kèm mức đánh đổi giảm nhẹ độ chính xác trên dữ liệu sạch tự nhiên.",
+      "keyExperimentsOrMethods": "Thử nghiệm tấn công chuyển giao (transferability): tạo ảnh đối kháng trên mô hình nguồn A rồi đo tỷ lệ đánh lừa thành công trên mô hình mục tiêu B có kiến trúc khác hẳn mà không cần truy cập trọng số của B.",
+      "scholarlyPerspectives": "Giới bảo mật AI nhấn mạnh rằng phòng thủ chỉ bằng cách lọc từ khóa cấm (blacklist prompt filtering) luôn thất bại trước các biến thể mã hóa base64 hoặc ngôn ngữ ẩn dụ, buộc phải thiết kế an toàn ngay từ kiến trúc phân quyền của tác tử.",
+      "limitsAndOpenQuestions": "Việc thiếu một định nghĩa toán học thống nhất về bất biến ngữ nghĩa khiến ranh giới giữa nhiễu đối kháng vô hại và thay đổi thực sự đổi bản chất sự vật vẫn khó xác định tự động."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "AI rất nhạy cảm với những hạt nhiễu toán học siêu nhỏ tích lũy trên hàng nghìn điểm ảnh và dễ bị lừa nếu trộn chung lệnh điều khiển với văn bản lạ từ bên ngoài. Để bảo vệ hệ thống, kỹ sư phải tập dượt chống tấn công trước, khóa quyền công cụ quan trọng và gắn dấu thống kê vào sản phẩm AI.",
+      "everydayAnalogy": "Gắn thủy vân thống kê giống như quy ước ngầm trong một bức thư: tác giả khéo léo ưu tiên dùng các từ bắt đầu bằng chữ cái nhất định nhiều hơn xác suất ngẫu nhiên một chút; người đọc lướt không thấy lạ nhưng người giữ mật mã đếm tần suất là nhận ra ngay.",
+      "whyTrueEvidence": "Sự tồn tại phổ biến của nhiễu đối kháng trên mô hình nhiều chiều và rủi ro tiêm lệnh gián tiếp đã được chứng minh lý thuyết lẫn ghi nhận trong chuẩn NIST AI RMF.",
+      "furtherReadingNotes": [
+        "NIST AI Risk Management Framework (AI RMF 1.0): Quản trị độ bền vững, an ninh mạng và nguồn gốc nội dung.",
+        "Stanford CS231n: Chuyên đề Adversarial Examples và huấn luyện chống chịu nhiễu."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-21-25-fgsm",
+        "title": "Công thức tạo mẫu đối kháng bằng dấu gradient nhanh (FGSM)",
+        "latex": "x_{\\text{adv}} = x + \\varepsilon \\cdot \\mathrm{sign}\\big(\\nabla_x J(\\theta, x, y)\\big)",
+        "meaning": "Cộng vào ảnh gốc x một lớp nhiễu biên độ tối đa epsilon theo đúng dấu của đạo hàm hàm mất mát J nhằm đẩy xác suất dự đoán sai lên cao nhất chỉ trong một bước.",
+        "variables": [
+          {
+            "symbol": "x",
+            "name": "Tín hiệu hoặc ma trận điểm ảnh đầu vào gốc",
+            "unit": "giá trị chuẩn hóa [0, 1]"
+          },
+          {
+            "symbol": "\\varepsilon",
+            "name": "Ngưỡng biên độ nhiễu tối đa cho phép trên mỗi điểm ảnh",
+            "unit": "số thực dương nhỏ"
+          },
+          {
+            "symbol": "\\nabla_x J",
+            "name": "Véc tơ độ dốc hàm mất mát theo đầu vào x",
+            "unit": "gradient theo chiều ảnh"
+          }
+        ],
+        "conditions": "Mô hình khả vi theo đầu vào x và giá trị sau khi cộng nhiễu được kẹp giữ trong miền hợp lệ [0, 1].",
+        "workedExample": "Giả sử ảnh có 10.000 chiều điểm ảnh và trọng số w tại mỗi chiều bằng 0,05. Nếu đặt epsilon = 0,01 (thay đổi chỉ 2 đến 3 bậc trên thang 255 mức xám, mắt người không thấy), tích vô hướng nhiễu vẫn cộng dồn thành 10.000 nhân 0,05 nhân 0,01 bằng 5,0, đủ lật ngược hoàn toàn kết quả phân loại.",
+        "limits": "FGSM chỉ là tấn công một bước tuyến tính nên yếu hơn phương pháp lặp nhiều bước PGD và có thể bị chặn nếu gradient tại điểm gốc bị triệt tiêu hoặc làm nhiễu."
+      }
+    ],
+    "claimIds": [
+      "clm-v12-21-09",
+      "clm-v12-21-10"
+    ],
+    "sourceIds": [
+      "src-v12-61",
+      "src-v12-62"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  }
+]
