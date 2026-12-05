@@ -25,6 +25,9 @@ const EVAL_QUERIES: SearchEvalCase[] = [
   { query: 'internet hoat dong', expectedKeywords: ['internet', 'tcp', 'dns'] },
   { query: 'hoang sa truong sa', expectedKeywords: ['viet nam', 'hoang sa', 'truong sa'] },
   { query: 'mang no ron ai', expectedKeywords: ['no ron', 'ai', 'gradient'] },
+  { query: 'nhay cung luc', expectedKeywords: ['nhay', 'khoi tam', 'trai dat'] },
+  { query: 'mat trang bien mat', expectedKeywords: ['mat trang', 'thuy trieu', 'truc'] },
+  { query: 'cao 10 met binh phuong lap phuong', expectedKeywords: ['10 met', 'binh phuong', 'lap phuong'] },
 ];
 
 function percentile(values: number[], p: number): number {
@@ -136,7 +139,7 @@ function main() {
   const graphPath = cStart && cEnd ? findConceptualPath(cStart, cEnd, corpus.concepts, corpus.edges) : [];
   const graphPathMs = performance.now() - tGraph0;
 
-  // 4. Simulation Engine Benchmark (all 60 labs x 20 frames)
+  // 4. Simulation Engine Benchmark (all 90 labs x 20 frames)
   const simTimes: number[] = [];
   for (const spec of SIMULATION_CATALOG) {
     const defaults = getDefaultParams(spec);

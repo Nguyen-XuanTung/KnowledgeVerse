@@ -97,7 +97,9 @@ export function WhatIfPage() {
       }
       setLoading(false);
     };
-    void loadAll();
+    void loadAll().catch(() => {
+      if (mounted) setLoading(false);
+    });
     const onStateChanged = () => {
       void Promise.all([kvDb.progress.toArray(), kvDb.bookmarks.toArray()]).then(([prog, bms]) => {
         const pMap: Record<string, LessonProgress> = {};

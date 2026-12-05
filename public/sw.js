@@ -1,4 +1,4 @@
-const APP_SHELL_CACHE = 'kv-shell-v1.1';
+const APP_SHELL_CACHE = 'kv-shell-v1.2';
 const OFFLINE_PACK_CACHE = 'kv-offline-packs-v1';
 const SHELL_ASSETS = [
   '/',

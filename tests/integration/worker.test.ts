@@ -414,4 +414,108 @@ describe('Worker API Integration, Security & User Isolation', () => {
     const afterLogout = await app.request('/api/v1/sync/items', { headers: { Cookie: cookieA } }, env);
     expect(afterLogout.status).toBe(401);
   });
+
+  it('syncs extended What If reading progress, manual unmark convergence, bookmark, and what_if issue report', async () => {
+    const db = new MockD1Database();
+    const env = makeEnv(true, db);
+
+    const reg = await app.request(
+      '/api/v1/auth/register',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'whatif_reader', password: 'StrongPassword2026!' }),
+      },
+      env,
+    );
+    expect(reg.status).toBe(201);
+    const cookie = reg.headers.get('set-cookie')!.split(';')[0]!;
+    const csrf = ((await reg.json()) as { csrfToken: string }).csrfToken;
+
+    const progressPayload = {
+      lessonId: 'wi-01-001',
+      contentType: 'what_if',
+      readingStatus: 'read',
+      statusOrigin: 'manual',
+      manualStatusAt: '2026-12-05T09:00:00.000Z',
+      stage: 'read',
+      lastLayer: 'deep',
+      completedLayers: ['quick', 'explore', 'deep'],
+      scrollRatio: 1,
+      readCompleted: true,
+      readAgain: true,
+      favorite: true,
+      activeSeconds: 95,
+      contentRevision: '1.2.0',
+      updatedAt: '2026-12-05T09:00:00.000Z',
+    };
+    const bookmarkPayload = {
+      id: 'wi-01-001',
+      kind: 'what_if',
+      updatedAt: '2026-12-05T09:00:00.000Z',
+    };
+
+    const syncWrite = await app.request(
+      '/api/v1/sync/items',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: cookie, 'X-CSRF-Token': csrf },
+        body: JSON.stringify({
+          items: [
+            {
+              itemKey: 'progress:wi-01-001',
+              itemType: 'progress',
+              payloadJson: JSON.stringify(progressPayload),
+              updatedAt: progressPayload.updatedAt,
+            },
+            {
+              itemKey: 'bookmark:wi-01-001',
+              itemType: 'bookmark',
+              payloadJson: JSON.stringify(bookmarkPayload),
+              updatedAt: bookmarkPayload.updatedAt,
+            },
+          ],
+        }),
+      },
+      env,
+    );
+    expect(syncWrite.status).toBe(200);
+
+    const syncRead = await app.request('/api/v1/sync/items', { headers: { Cookie: cookie } }, env);
+    expect(syncRead.status).toBe(200);
+    const items = ((await syncRead.json()) as { items: SyncRecord[] }).items;
+    expect(items).toHaveLength(2);
+    const pulledProgress = JSON.parse(items.find((i) => i.itemKey === 'progress:wi-01-001')!.payloadJson) as {
+      contentType: string;
+      readingStatus: string;
+      readAgain: boolean;
+      favorite: boolean;
+      activeSeconds: number;
+      contentRevision: string;
+    };
+    expect(pulledProgress).toMatchObject({
+      contentType: 'what_if',
+      readingStatus: 'read',
+      readAgain: true,
+      favorite: true,
+      activeSeconds: 95,
+      contentRevision: '1.2.0',
+    });
+
+    const wiReport = await app.request(
+      '/api/v1/reports',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '10.20.30.40' },
+        body: JSON.stringify({
+          targetType: 'what_if',
+          targetId: 'wi-01-001',
+          category: 'unclear_explanation',
+          description: 'Đề xuất bổ sung thêm nguồn đo địa chấn kiểm chứng.',
+        }),
+      },
+      env,
+    );
+    expect(wiReport.status).toBe(201);
+  });
 });

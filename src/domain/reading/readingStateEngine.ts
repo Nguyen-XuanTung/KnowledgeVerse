@@ -100,6 +100,13 @@ export function recordReadingSessionProgress(
     layerSet.add(params.layer);
   }
 
+  const prevScrollRatio = prev?.scrollRatio ?? 0;
+  const nextScrollRatio =
+    (prevStatus === 'read' && clampedRatio === 0) ||
+    (prevScrollRatio > 0.1 && clampedRatio < 0.05 && (params.deltaActiveSeconds ?? 0) < 5)
+      ? prevScrollRatio
+      : clampedRatio;
+
   return {
     ...prev,
     lessonId: params.contentId,
@@ -109,7 +116,7 @@ export function recordReadingSessionProgress(
     stage: preserveHigherStage(prev, nextCompleted ? 'read' : 'unread'),
     lastLayer: params.layer,
     completedLayers: Array.from(layerSet),
-    scrollRatio: prevStatus === 'read' && clampedRatio === 0 ? (prev?.scrollRatio ?? 0) : clampedRatio,
+    scrollRatio: nextScrollRatio,
     readCompleted: nextCompleted,
     readAgain: prev?.readAgain ?? false,
     favorite: prev?.favorite ?? false,

@@ -7,11 +7,12 @@ test.describe('PWA Safe Upgrade & Responsive Mobile Layout', () => {
     const versionJson = (await versionResp.json()) as {
       appVersion: string;
       contentVersion: string;
-      stats: { lessons: number; assets: number; videos: number; quizzes: number; simulations: number };
+      stats: { lessons: number; whatIfArticles: number; collections: number; assets: number; videos: number; quizzes: number; simulations: number };
     };
-    expect(versionJson.appVersion).toBe('1.1.0');
-    expect(versionJson.stats.lessons).toBeGreaterThanOrEqual(576);
-    expect(versionJson.stats.simulations).toBe(60);
+    expect(versionJson.appVersion).toBe('1.2.0');
+    expect(versionJson.stats.lessons).toBeGreaterThanOrEqual(720);
+    expect(versionJson.stats.whatIfArticles).toBeGreaterThanOrEqual(180);
+    expect(versionJson.stats.simulations).toBe(90);
 
     // Simulate v1.0 user saving a bookmark and note in IndexedDB
     await page.goto('/lesson/les-02-01');

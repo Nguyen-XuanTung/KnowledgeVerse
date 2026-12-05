@@ -97,6 +97,7 @@ export function LessonReaderPage() {
   const [reportStatus, setReportStatus] = useState('');
   const [loading, setLoading] = useState(true);
   const activeSecRef = useRef(0);
+  const restoringScrollRef = useRef(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-zen-mode', zenMode ? 'true' : 'false');
@@ -156,9 +157,13 @@ export function LessonReaderPage() {
         setLoading(false);
 
         if (savedProg && savedProg.scrollRatio > 0.05) {
+          restoringScrollRef.current = true;
           setTimeout(() => {
             const docH = document.documentElement.scrollHeight - window.innerHeight;
             if (docH > 100) window.scrollTo({ top: docH * savedProg.scrollRatio });
+            setTimeout(() => {
+              restoringScrollRef.current = false;
+            }, 150);
           }, 120);
         }
       })
@@ -199,6 +204,7 @@ export function LessonReaderPage() {
       }).then(setProgress);
     };
     const onScroll = () => {
+      if (restoringScrollRef.current) return;
       const ratio = computeRatio();
       setScrollPct(Math.round(ratio * 100));
       if (timer) clearTimeout(timer);
