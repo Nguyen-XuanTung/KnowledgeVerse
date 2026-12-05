@@ -47,4 +47,7 @@ Tổng **5/5 tệp, 24/24 ca kiểm thử đạt**:
 
 ## 6. Kiểm thử xác minh trên Production trực tuyến (`https://knowledgeverse.hanpath.workers.dev`)
 
-- Đang chờ cập nhật kết quả kiểm thử trực tuyến cho phiên bản triển khai v1.2 mới nhất.
+- `GET /version.json` trả mã `200` với `appVersion: "1.2.0"`, `contentVersion: "cfb5d67eb2d3"`, thống kê `720` bài học nền, `180` bài What If?, `100` bộ sưu tập biên tập, `1.800` câu hỏi nền, `541` câu hỏi What If?, `262` tài nguyên hình ảnh, `244` video và `90` mô phỏng; `GET /api/v1/health` trả `ok: true` và `cloudAuthConfigured: true`.
+- `GET /api/v1/sync/items` khi chưa đăng nhập trả `401`; chế độ khách trên trình duyệt hoạt động đầy đủ và không gửi yêu cầu `/api/*` thừa nhờ cờ `kv_cloud_active`.
+- Kiểm chứng xác thực hai phiên (`Session A` đăng ký, `Session B` đăng nhập lại), đẩy tiến độ `wi-01-001`, dấu trang `what_if` và ghi chú, kiểm chứng hợp nhất ghi chú đồng thời kết hợp ưu tiên bỏ đánh dấu đã đọc thủ công (`manualStatusAt`), vô hiệu hóa `401` sau `POST /api/v1/auth/logout`, xóa sạch tài khoản thử nghiệm qua `DELETE /api/v1/account`, và xác nhận D1 `knowledgeverse-db` có `user_count = 0`, `session_count = 0`, `sync_count = 0`.
+- Chạy `tests/e2e/what-if.spec.ts` và `tests/e2e/pwa-upgrade.spec.ts` trực tiếp trên `https://knowledgeverse.hanpath.workers.dev` (`chromium-desktop` và `webkit-mobile`): **16/16 ca đạt** trong `44,2 giây` với 0 lỗi tràn ngang từ `320px` đến `430px` và 0 vi phạm trợ năng `axe-core`.
