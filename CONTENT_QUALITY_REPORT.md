@@ -5,18 +5,18 @@ Mọi số liệu dưới đây được sinh từ nguồn thống kê duy nhấ
 - Tổng số bài học nền đã xuất bản (độc lập): 720
 - Bài khám phá độc lập (nền): 600
 - Bài chuyên sâu (Deep Dive nền): 120
-- Bài What If? | Nếu như đã xuất bản: 60 / mục tiêu dài hạn 2.400 (30 nhóm chủ đề, 0 bản nháp)
+- Bài What If? | Nếu như đã xuất bản: 80 / mục tiêu dài hạn 2.400 (30 nhóm chủ đề, 0 bản nháp)
 - Kho câu hỏi What If? dự phòng đã phân loại: 900
 - Bộ sưu tập biên tập tuyển chọn: 0
-- Tổng bài viết xuất bản toàn KnowledgeVerse: 780
-- Số câu hỏi kiểm tra: 1800 (nền) + 181 (What If?) = 1981
+- Tổng bài viết xuất bản toàn KnowledgeVerse: 800
+- Số câu hỏi kiểm tra: 1800 (nền) + 241 (What If?) = 2041
 - Số bài giải thích hiểu lầm (Myth vs Fact): 300
 - Số câu hỏi lớn (Big Questions): 30
 - Số dòng thời gian (Time Machine): 40
 - Số bản đồ chuyên đề (World Explorer): 30
 - Số nguồn học thuật đã đăng ký: 210
-- Số tuyên bố đã đối chiếu nguồn (Claim Verification): 1611
-- Phân loại trạng thái kiểm chứng: cross_checked: 707, source_checked: 73
+- Số tuyên bố đã đối chiếu nguồn (Claim Verification): 1651
+- Phân loại trạng thái kiểm chứng: cross_checked: 727, source_checked: 73
 - Số bản ghi được thẩm định bởi chuyên gia con người (human_reviewed): 0
 
 ## Cổng kiểm định tự động đã chạy

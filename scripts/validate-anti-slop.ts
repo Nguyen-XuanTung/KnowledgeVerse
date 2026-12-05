@@ -86,7 +86,7 @@ function scanObjectStrings(prefix: string, value: unknown, errors: string[], tit
     const isExternalVideo = typeof obj.videoId === 'string' && typeof obj.canonicalUrl === 'string';
     for (const [k, v] of Object.entries(obj)) {
       if (
-        k === 'latex' || k === 'url' || k === 'sourceUrl' || k === 'originalUrl' ||
+        k === 'latex' || k === 'formulaLatex' || k === 'url' || k === 'sourceUrl' || k === 'originalUrl' ||
         k === 'licenseUrl' || k === 'canonicalUrl' || k === 'embedUrl' || k === 'sha256' ||
         k === 'perceptualHash' || k === 'doi' || k === 'id' || k === 'slug' ||
         (isExternalVideo && (k === 'title' || k === 'channel'))

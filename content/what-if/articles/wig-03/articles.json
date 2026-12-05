@@ -338,5 +338,687 @@
     "claimIds": ["clm-wi-03-002-a", "clm-wi-03-002-b"],
     "sourceIds": ["src-wi-07", "src-wi-01", "src-wi-16"],
     "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-03-003",
+    "slug": "neu-he-mat-troi-co-hai-ngoi-sao-o-trung-tam",
+    "question": "Nếu Hệ Mặt Trời có hai ngôi sao ở trung tâm?",
+    "groupId": "wig-03",
+    "primaryDomainId": "dom-01",
+    "secondaryDomainIds": ["dom-02", "dom-11"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng đặt cặp sao đôi vào trung tâm Hệ Mặt Trời",
+    "hypothesisSummary": "Giả định thay thế Mặt Trời đơn độc bằng một cặp sao giống Mặt Trời (mỗi sao 1,0 M_Sun) quay quanh khối tâm chung ở khoảng cách tách biệt 0,25 AU hoặc một ngôi sao thứ hai quay rộng tại 20 AU.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "simplified_model",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Hành tinh có thể quay ổn định ở khoảng cách bất kỳ giữa hai ngôi sao?",
+        "verdictVi": "Sai: vùng bất ổn hấp dẫn quanh cặp sao sẽ hất văng hoặc kéo rơi hành tinh nếu quỹ đạo nằm quá gần khoảng cách giữa hai sao.",
+        "isPlausible": false
+      },
+      {
+        "label": "Quỹ đạo quanh cặp sao khít (kiểu P) giúp nhận ánh sáng từ cả hai mặt trời và tạo bóng đôi?",
+        "verdictVi": "Đúng: khi hai sao cách nhau 0,25 AU và hành tinh quay ngoài 0,6 AU, bầu trời xuất hiện hai mặt trời cùng hai bóng đổ lệch góc.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu cặp sao đều sáng như Mặt Trời, vùng nhận nắng 1.361 W/m^2 dịch ra xa hơn 1 AU?",
+        "verdictVi": "Đúng: tổng độ sáng gấp đôi đẩy khoảng cách nhận bức xạ tương đương Trái Đất từ 1,00 AU ra 1,41 AU.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Trung tâm hệ hành tinh gồm hai ngôi sao quay quanh khối tâm chung theo mô hình P (khoảng cách hai sao a_b = 0,25 AU, tổng khối lượng 2,0 M_Sun) hoặc mô hình S (sao thứ hai ở a_b = 20 AU)."
+      ],
+      "unchanged": [
+        "Giữ nguyên định luật vạn vật hấp dẫn Newton, định luật Kepler mở rộng cho tổng khối lượng sao và quy luật nghịch đảo bình phương của bức xạ."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng khối lượng cặp sao (mô hình P)",
+          "symbol": "M_tot",
+          "value": "2,0",
+          "unit": "M_Sun",
+          "basis": "assumed",
+          "uncertainty": "tương ứng hai sao lùn vàng G2V mỗi sao 1,0 M_Sun"
+        },
+        {
+          "name": "Khoảng cách giữa hai sao trung tâm (mô hình P)",
+          "symbol": "a_b",
+          "value": "0,25",
+          "unit": "AU",
+          "basis": "assumed"
+        },
+        {
+          "name": "Bán kính ổn định tối thiểu kiểu P",
+          "symbol": "a_crit_P",
+          "value": "0,60",
+          "unit": "AU",
+          "basis": "derived",
+          "uncertainty": "tăng lên ~0,90 AU nếu quỹ đạo cặp sao có độ lệch tâm e_b = 0,4",
+          "sourceId": "src-nasa-exoplanets"
+        },
+        {
+          "name": "Quỹ đạo nhận bức xạ 1.361 W/m^2 quanh 2 sao 1 L_Sun",
+          "symbol": "a_hab",
+          "value": "1,41",
+          "unit": "AU",
+          "basis": "derived",
+          "sourceId": "src-openstax-astronomy-2e"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Bài toán ba vật thể hạn chế và ngưỡng cộng hưởng mất ổn định quỹ đạo quanh sao đôi",
+      "Định luật Kepler thứ ba mở rộng theo tổng khối lượng trung tâm (T^2 = a^3 / M_tot)",
+      "Cân bằng bức xạ tổng hợp từ hai nguồn sáng có khoảng cách góc biến thiên theo thời gian"
+    ],
+    "shortAnswer": "Trong một hệ sao đôi, hành tinh không thể lượn lờ tùy ý ở vùng giữa hai ngôi sao vì nhiễu loạn hấp dẫn sẽ nhanh chóng ném nó ra khỏi hệ. Chỉ có hai vùng sống sót bền vững: quay rất sát quanh một ngôi sao khi sao kia ở rất xa (quỹ đạo kiểu S), hoặc quay vòng rộng bên ngoài cả hai ngôi sao cặp đôi gần nhau (quỹ đạo kiểu P). Khi hai mặt trời sáng ngang Mặt Trời ghép đôi ở tâm, khoảng cách có nhiệt độ ôn hòa bị đẩy ra khoảng 1,41 AU và mỗi vật trên mặt đất sẽ in hai chiếc bóng song hành đổi vị trí suốt cả tháng.",
+    "quickLayer": "Khác với một điểm hút đơn giản, hai ngôi sao quay quanh nhau tạo ra trường hấp dẫn dao động liên tục theo từng nhịp chu kỳ của chúng. Hành tinh nào rơi vào dải không gian kề cận quỹ đạo cặp sao sẽ bị giật năng lượng từng vòng và văng mất trong thời gian thiên văn ngắn ngủi. Để tồn tại qua hàng tỷ năm, hành tinh buộc phải chọn kiểu S (làm vệ tinh sát một sao chủ) hoặc kiểu P (quay bao trùm cả cặp sao ở bán kính tối thiểu gấp khoảng 2,4 lần khoảng cách hai sao). Trên bầu trời, cặp sao đôi liên tục che khuất nhau gây nhật thực định kỳ và khiến tổng lượng nắng dao động theo chu kỳ quay của hai mặt trời.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung hai người đang nắm tay xoay tròn giữa sân trường. Nếu bạn chạy vòng thật rộng bên ngoài sân, chuyển động kéo của hai người hòa lại gần như một tâm đứng yên; hoặc nếu chỉ đứng ôm sát quanh một người trong khi người kia đứng cách xa cả chục mét, bạn vẫn giữ được thăng bằng. Nhưng nếu bạn cố chạy luồn lách ngay sát mép vòng tay xoay đó, cú vung tay sẽ hất bạn ngã văng ngay lập tức.",
+      "mechanism": "Ở bài toán ba vật thể, lực hút tổng hợp từ hai khối cầu chuyển động tuần hoàn sinh ra các dải cộng hưởng quỹ đạo mạnh làm độ lệch tâm của hành tinh tăng vọt. Mô phỏng số chuẩn hóa cho thấy với hai sao có độ lệch tâm quỹ đạo bằng 0, vùng bao ngoài kiểu P chỉ ổn định khi bán trục lớn hành tinh lớn hơn khoảng 2,4 lần khoảng cách tách biệt giữa hai sao, còn quỹ đạo kiểu S quanh một sao đòi hỏi bán kính nhỏ hơn khoảng 0,25 lần khoảng cách hai sao. Khi khoảng cách giữa hai sao biến thiên hoặc khi hai sao có độ sáng khác nhau, khoảng cách từ hành tinh tới từng nguồn sáng thay đổi liên tục theo chu kỳ sao đôi. Cứ nửa vòng sao đôi, hai ngôi sao lại che khuất nhau (nhật thực đôi) làm thông lượng sáng giảm đột ngột trong vài giờ trước khi bừng sáng trở lại.",
+      "consequences": "Nếu Hệ Mặt Trời có hai ngôi sao 1,0 M_Sun cách nhau 0,25 AU ở trung tâm, Sao Thủy ở 0,39 AU sẽ bị quét sạch khỏi hệ vì nằm trong vùng bất ổn P. Trái Đất muốn giữ mức bức xạ trung bình 1.361 W/m^2 cần nằm tại khoảng 1,41 AU với một năm dài khoảng 434 ngày Trái Đất do khối lượng hút trung tâm tăng gấp đôi. Cảnh quan hàng ngày xuất hiện hai mặt trời chuyển động đuổi nhau trên vòm trời theo chu kỳ ~32 ngày của cặp sao, tạo ra hai cái bóng có độ đậm nhạt và màu sắc hơi khác nhau nếu hai sao có nhiệt độ bề mặt khác biệt. Ngược lại, trong kịch bản kiểu S với sao thứ hai nằm ở 20 AU (cỡ quỹ đạo Sao Thiên Vương), Trái Đất ở 1 AU vẫn giữ được quỹ đạo gần như nguyên vẹn nhưng các hành tinh vòng ngoài như Sao Thổ hay Sao Hải Vương sẽ bị xé loạn.",
+      "surprisingFinding": "Kính thiên văn Kepler và TESS đã phát hiện hàng chục hành tinh kiểu P ngoài đời thực (như Kepler-16b), chứng minh hai mặt trời trên bầu trời không chỉ là viễn cảnh phim ảnh mà là cấu trúc phổ biến trong Ngân Hà."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét cặp sao đồng khối lượng $M_1 = M_2 = 1{,}0\\,M_\\odot$ ($M_{\\text{tot}} = 2{,}0\\,M_\\odot$) quay tròn quanh khối tâm chung với khoảng cách $a_b = 0{,}25\\text{ AU}$. Chu kỳ tự quay của cặp sao tuân theo định luật Kepler III: $T_b = \\sqrt{\\frac{a_b^3}{M_{\\text{tot}}}} = \\sqrt{\\frac{0{,}25^3}{2{,}0}} \\approx 0{,}0884\\text{ năm} \\approx 32{,}3\\text{ ngày}$. Theo tiêu chí ổn định thực nghiệm của Holman và Wiegert (1999) cho hệ sao đôi tròn ($\\mu = 0{,}5, e_b = 0$), bán trục lớn tới hạn kiểu P là $a_c \\approx (1{,}60 + 4{,}12\\mu - 5{,}09\\mu^2)\\,a_b \\approx 2{,}39\\,a_b \\approx 0{,}60\\text{ AU}$. Khi đặt hành tinh tại vị trí nhận thông lượng bằng $1.361\\text{ W/m}^2$ từ tổng độ sáng $L_{\\text{tot}} = 2\\,L_\\odot$, ta có $a_{\\text{hab}} = \\sqrt{2}\\text{ AU} \\approx 1{,}414\\text{ AU}$, hoàn toàn nằm an toàn bên ngoài $a_c$. Chu kỳ quỹ đạo của hành tinh tại đó là $T_p = \\sqrt{\\frac{1{,}414^3}{2{,}0}} \\approx 1{,}189\\text{ năm} \\approx 434\\text{ ngày}$. Độ biến thiên bức xạ theo chu kỳ $T_b$ do từng sao tiến lại gần hơn khoảng $0{,}125\\text{ AU}$ đạt biên độ đỉnh khoảng $\\pm 4\\%$ quanh giá trị trung bình, chưa kể pha che khuất nhật thực.",
+      "sensitivityAndEdgeCases": "Nếu quỹ đạo giữa hai ngôi sao không tròn mà dẹt ($e_b = 0{,}5$), ranh giới ổn định kiểu P bị đẩy ra tận $a_c \\approx 3{,}7\\,a_b \\approx 0{,}93\\text{ AU}$, đồng thời lực kéo tuần hoàn kích thích độ lệch tâm cho hành tinh khiến khí hậu biến động mạnh theo chu kỳ dài. Trong trường hợp sao thứ hai nhỏ hơn nhiều (như sao lùn đỏ $0{,}3\\,M_\\odot$ có độ sáng chỉ $0{,}01\\,L_\\odot$), quỹ đạo bị nhiễu đáng kể về lực hút nhưng bức xạ nhiệt lại gần như hoàn toàn do ngôi sao chính chi phối.",
+      "alternativeScenarios": [
+        "Kịch bản A (Cặp sao khít kiểu P ở 0,25 AU): Vùng nội hệ dưới 0,6 AU bị xóa sổ, hành tinh đá ở ~1,4 AU hưởng khí hậu ấm với hai bóng đổ và các kỳ nhật thực lặp lại mỗi ~16 ngày.",
+        "Kịch bản B (Sao đồng hành rộng kiểu S ở 20 AU): Trái Đất ở 1 AU vẫn an toàn và có thêm một ngôi sao sáng rực rỡ cả ban ngày trên bầu trời, nhưng các hành tinh khí khổng lồ vòng ngoài mất ổn định."
+      ],
+      "limitations": "Mô hình 3 vật thể đồng phẳng bỏ qua nhiễu loạn từ các hành tinh khổng lồ trong hệ và độ nghiêng mặt phẳng quỹ đạo giữa cặp sao với mặt phẳng hành tinh."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-03-003",
+      "title": "Tính chu kỳ quỹ đạo hành tinh kiểu P quanh cặp sao trung tâm",
+      "modelType": "newtonian",
+      "formulaLatex": "T_p = \\sqrt{\\frac{a^3}{(M_1 + M_2) / M_\\odot}} \\quad ; \\quad a_c \\approx 2{,}39\\,a_b",
+      "steps": [
+        {
+          "label": "Tính bán kính tới hạn ổn định kiểu P cho cặp sao tròn cách nhau 0,25 AU",
+          "expression": "a_c = 2,39 x 0,25 AU",
+          "result": "~ 0,60 AU",
+          "note": "Quỹ đạo nhỏ hơn 0,60 AU (như Sao Thủy ở 0,39 AU) bị hất văng"
+        },
+        {
+          "label": "Tính bán kính nhận bức xạ tương đương Trái Đất từ 2 sao 1 L_Sun",
+          "expression": "a_hab = sqrt(2,0) x 1,00 AU",
+          "result": "~ 1,41 AU",
+          "note": "Nằm xa bên ngoài vùng bất ổn 0,60 AU"
+        },
+        {
+          "label": "Tính chu kỳ năm của hành tinh tại 1,41 AU quanh cặp sao 2,0 M_Sun",
+          "expression": "T_p = sqrt((1,414)^3 / 2,0)",
+          "result": "~ 1,19 năm (~ 434 ngày)",
+          "note": "Một năm dài hơn Trái Đất dù khối lượng tâm hút tăng gấp đôi"
+        }
+      ],
+      "interactiveInputs": [
+        {
+          "key": "semiMajorAu",
+          "label": "Bán trục lớn quỹ đạo hành tinh",
+          "min": 0.5,
+          "max": 5.0,
+          "step": 0.1,
+          "defaultValue": 1.4,
+          "unit": "AU"
+        },
+        {
+          "key": "starMassSolar",
+          "label": "Tổng khối lượng cặp sao trung tâm",
+          "min": 0.5,
+          "max": 3.0,
+          "step": 0.1,
+          "defaultValue": 2.0,
+          "unit": "M_Sun"
+        }
+      ],
+      "computePreset": "orbital_period_mass",
+      "outputLabel": "Chu kỳ quỹ đạo hành tinh quanh cặp sao",
+      "outputUnit": "năm",
+      "uncertaintyRange": "Ngưỡng ổn định kiểu P dao động từ 2,2 a_b (sao chênh khối lượng) đến 3,8 a_b (quỹ đạo sao đôi dẹt)",
+      "independentCheck": "Kiểm tra thứ nguyên: (AU)^3 chia (M_Sun) dưới căn bậc hai trả về đơn vị năm Trái Đất theo định luật Kepler III chuẩn hóa."
+    },
+    "heroAssetId": "diag-wi-010-binary-stars",
+    "visualAssetIds": [
+      "diag-wi-010-binary-stars",
+      "ast-earth-apollo17",
+      "diag-v12-02-stellar-lifecycle"
+    ],
+    "videoIds": ["EUU0-ZpFoK4"],
+    "simulationId": "sim-wi-03",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-01-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại định luật hấp dẫn và cấu trúc chuyển động quỹ đạo trong Hệ Mặt Trời."
+      },
+      {
+        "lessonId": "les-01-08",
+        "relation": "analogous_hypothesis",
+        "noteVi": "Đối chiếu với các ngoại hành tinh quay quanh sao đôi thực tế như Kepler-16b."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu phổ bức xạ sao và cách ánh sáng từ hai nguồn tạo bóng đôi."
+      }
+    ],
+    "aliases": [
+      "he mat troi co hai ngoi sao",
+      "hanh tinh hai mat troi",
+      "quy dao kieu p va kieu s"
+    ],
+    "tags": ["sao đôi", "quỹ đạo kiểu P", "quỹ đạo kiểu S", "ngoại hành tinh"],
+    "claimIds": ["clm-wi-03-003-a", "clm-wi-03-003-b"],
+    "sourceIds": ["src-wi-01", "src-nasa-exoplanets", "src-openstax-astronomy-2e"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-03-004",
+    "slug": "neu-mot-hanh-tinh-da-chi-co-ban-ngay-vinh-vien-o-nua-mat",
+    "question": "Nếu một hành tinh đá chỉ có ban ngày vĩnh viễn ở nửa mặt?",
+    "groupId": "wig-03",
+    "primaryDomainId": "dom-01",
+    "secondaryDomainIds": ["dom-11", "dom-02"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng hành tinh đá bị khóa thủy triều đồng bộ 1:1 với sao chủ",
+    "hypothesisSummary": "Giả định một hành tinh đá có đại dương và khí quyển quay quanh sao chủ trong trạng thái khóa thủy triều đồng bộ 1:1, khiến một bán cầu luôn hướng thẳng về sao và bán cầu kia chìm trong bóng đêm vĩnh viễn.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "simplified_model",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Nửa ban ngày chắc chắn thiêu cháy cạn khô mọi đại dương vì nắng chiếu không ngừng?",
+        "verdictVi": "Không hẳn: nếu hành tinh có đủ nước và khí quyển, mây đối lưu dày mọc ngay tại điểm hạ nhật sẽ phản xạ mạnh ánh sao giúp hạ nhiệt đáng kể.",
+        "isPlausible": false
+      },
+      {
+        "label": "Không khí ẩm bốc lên tại vùng nóng nhất và gió bề mặt thổi từ nửa đêm về nửa ngày?",
+        "verdictVi": "Đúng: sự chênh áp suất nhiệt duy trì vòng tuần hoàn đối lưu quy mô bán cầu kèm gió bề mặt hướng về điểm hạ nhật.",
+        "isPlausible": true
+      },
+      {
+        "label": "Vành đai hoàng hôn quanh ranh giới ngày đêm là vùng có bức xạ dịu và nhiệt độ ôn hòa nhất?",
+        "verdictVi": "Đúng: ánh sáng chiếu là là gần chân trời tại dải chạng vạng giúp tránh nắng gắt đỉnh đầu lẫn băng giá cực độ ở mặt tối.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Chu kỳ tự quay quanh trục của hành tinh đá bằng đúng chu kỳ quay quanh sao chủ (khóa thủy triều 1:1), loại bỏ luân phiên ngày đêm."
+      ],
+      "unchanged": [
+        "Giữ nguyên bán kính và khối lượng cỡ Trái Đất, khí quyển N2/H2O áp suất ~1 bar, định luật truyền nhiệt bức xạ và cơ học chất lưu khí quyển."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ số tự quay và quỹ đạo",
+          "symbol": "P_rot / P_orb",
+          "value": "1 : 1",
+          "unit": "chu kỳ",
+          "basis": "assumed"
+        },
+        {
+          "name": "Thông lượng sao chiếu thẳng điểm hạ nhật",
+          "symbol": "S_0",
+          "value": "1.361",
+          "unit": "W/m^2",
+          "basis": "measured",
+          "sourceId": "src-wi-01"
+        },
+        {
+          "name": "Nhiệt độ cân bằng điểm hạ nhật (không mây, A = 0,30)",
+          "symbol": "T_sub",
+          "value": "360",
+          "unit": "K",
+          "basis": "derived",
+          "uncertainty": "giảm còn ~322 K khi mây đối lưu nâng suất phản chiếu lên A = 0,55",
+          "sourceId": "src-wi-13"
+        },
+        {
+          "name": "Áp suất khí quyển tối thiểu tránh đóng băng sụp đổ mặt tối",
+          "symbol": "P_min",
+          "value": "0,1",
+          "unit": "bar",
+          "basis": "derived",
+          "sourceId": "src-wi-12"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Khóa thủy triều đồng bộ do mô men ma sát thủy triều suy giảm theo lũy thừa bậc 6 của khoảng cách",
+      "Định luật Stefan-Boltzmann về cân bằng bức xạ nhiệt bề mặt (F = sigma T^4)",
+      "Hoàn lưu khí quyển quy mô hành tinh và phản hồi suất phản chiếu mây đối lưu"
+    ],
+    "shortAnswer": "Trên một hành tinh bị khóa thủy triều, mặt trời không bao giờ mọc hay lặn mà treo cố định ở cùng một góc trên bầu trời tùy theo nơi bạn đứng. Nếu thiếu khí quyển, bán cầu sáng sẽ nóng như lò sấy còn bán cầu tối đóng băng gần không độ tuyệt đối; nhưng nhờ khí quyển dày và đại dương vận chuyển nhiệt, một tấm khiên mây trắng dày đặc sẽ tự động hình thành ngay vùng nắng gắt nhất để che mát hành tinh, biến vành đai chạng vạng quanh đường ranh giới ngày đêm thành dải khí hậu dễ chịu nhất.",
+    "quickLayer": "Trạng thái một mặt ngày vĩnh viễn và một mặt đêm vĩnh viễn xảy ra rất phổ biến đối với các ngoại hành tinh đá quay sát sao lùn đỏ, tương tự cách Mặt Trăng luôn hướng một mặt về phía Trái Đất. Bức xạ liên tục tại điểm chính ngọ đốt nóng không khí bốc thẳng lên cao, kéo theo luồng gió lạnh từ mặt tối thổi dồn vào mặt sáng ở tầng sát đất. Quá trình đối lưu mạnh mẽ này lại sinh ra lớp mây nước trắng xóa bao phủ tâm ban ngày, phản xạ bớt hơn nửa năng lượng sao chiếu xuống và ngăn đại dương sôi cạn. Nhờ dòng khí và dòng hải lưu phân phối lại nhiệt lượng, vùng ranh giới ánh sáng chạng vạng duy trì nước lỏng ổn định lâu dài.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đặt một chiếc nồi nước đầy lên bếp đun liên tục ngay chính giữa đáy nồi, nhưng chiếc nồi đặt ngoài trời đông gió buốt. Nếu thành nồi bằng kim loại dẫn nhiệt tốt và có vung đậy giữ hơi, nước đối lưu liên tục giúp mép rìa nồi chỉ ấm vừa phải chứ không hóa đá hoàn toàn, còn hơi nước bốc lên tạo thành đám sương mù dày che ngay phía trên ngọn lửa.",
+      "mechanism": "Khi hành tinh nằm gần sao chủ (đặc biệt trong vùng ở được của sao lùn đỏ chỉ cách sao 0,05 đến 0,25 AU), lực thủy triều của ngôi sao phanh dần tốc độ tự quay của hành tinh cho tới lúc chu kỳ tự quay khớp chính xác với chu kỳ năm. Tại điểm hạ nhật (nơi ánh sao chiếu vuông góc mặt đất), dòng bức xạ duy trì liên tục khiến mặt biển bốc hơi dữ dội và đẩy cột khí ẩm lên tầng cao. Vì hành tinh tự quay chậm (chu kỳ quỹ đạo vài chục ngày), lực Coriolis rất yếu nên thay vì chia thành các đới gió phức tạp như Trái Đất, bầu khí quyển vận hành như một vòng tuần hoàn đối lưu khổng lồ: khí nóng dâng tại tâm mặt ngày, tỏa ra mọi hướng trên tầng bình lưu để tản nhiệt bức xạ sang mặt đêm, rồi chìm xuống và thổi ngược về mặt ngày ở tầng thấp.",
+      "consequences": "Khác với dự đoán đơn giản rằng cả nửa tối sẽ đóng băng sạch bầu khí quyển, các mô hình khí hậu 3D cho thấy khí quyển áp suất từ 0,1 bar trở lên đủ sức mang nhiệt sang ngăn khí nitơ hay oxy hóa lỏng. Toàn bộ mặt sáng trông từ vũ trụ giống như một con mắt khổng lồ với tròng trắng là tán mây bão xoáy cố định trên điểm hạ nhật. Con người sống ở dải chạng vạng sẽ thấy mặt trời mãi đứng sát đường chân trời trong ánh hoàng hôn đỏ cam kéo dài vô tận, hứng những cơn gió đều đặn thổi từ phía bầu trời đầy sao sang phía mặt trời treo cố định.",
+      "surprisingFinding": "Chính đám mây dày mọc lên ngay nơi nắng gắt nhất lại đóng vai trò máy điều hòa tự động, giúp hành tinh khóa thủy triều chịu được mức bức xạ sao mạnh hơn tới gần 1,5 lần so với Trái Đất mà chưa bị hiệu ứng nhà kính mất kiểm soát."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tại điểm hạ nhật không có tầng khí quyển điều tiết, cân bằng bức xạ tức thời tuân theo $S_0(1 - A) = \\sigma T_{\\text{sub}}^4$. Với $S_0 = 1.361\\text{ W/m}^2$, suất phản chiếu $A = 0{,}30$ và hằng số Stefan-Boltzmann $\\sigma = 5{,}670 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$, nhiệt độ cực đại tại tâm mặt ngày đạt $T_{\\text{sub}} = \\left(\\frac{0{,}70 \\times 1.361}{5{,}670 \\times 10^{-8}}\\right)^{1/4} \\approx 360\\text{ K}$ ($87^\\circ\\text{C}$), trong khi giá trị cân bằng trung bình cầu có phân phối nhiệt hoàn hảo là $T_{\\text{eq}} = \\frac{T_{\\text{sub}}}{\\sqrt{2}} \\approx 255\\text{ K}$ ($-18^\\circ\\text{C}$). Khi lớp mây đối lưu tại điểm hạ nhật nâng suất phản chiếu cục bộ lên $A \\approx 0{,}55$, nhiệt độ cân bằng trực tiếp giảm ngay xuống $T_{\\text{sub}} = \\left(\\frac{0{,}45 \\times 1.361}{5{,}670 \\times 10^{-8}}\\right)^{1/4} \\approx 322\\text{ K}$ ($49^\\circ\\text{C}$). Độ chênh áp suất thúc đẩy dòng truyền nhiệt ngang tỷ lệ với mật độ khí quyển và độ sâu đại dương; thời gian khóa thủy triều $\\tau_{\\text{lock}} \\propto \\frac{\\omega_0 a^6 Q}{G M_\\star^2 R_p^3}$ giảm cực nhanh khi $a$ nhỏ, giải thích vì sao các hành tinh quanh sao lùn đỏ dễ bị khóa trong chưa tới vài trăm triệu năm.",
+      "sensitivityAndEdgeCases": "Nếu hành tinh là một thế giới sa mạc khô cằn thiếu nước tạo mây, điểm hạ nhật không được làm mát bằng phản xạ mây sẽ nóng vượt 100 độ C, nhưng tổng lượng hơi ẩm ít lại giúp giảm hiệu ứng nhà kính hơi nước để mặt tối vẫn giữ được khí quyển nếu áp suất trên 0,1 bar. Ngược lại, nếu hành tinh chỉ có lớp băng mỏng mà đại dương quá nông, toàn bộ nước bề mặt có thể bị gió cuốn sang mặt tối đóng thành chỏm băng vĩnh cửu (bẫy lạnh), làm mặt sáng khô hạn dần.",
+      "alternativeScenarios": [
+        "Kịch bản A (Hành tinh đại dương với khí quyển >= 1 bar): Mây trắng che điểm hạ nhật và hải lưu ấm luân chuyển giữ đại dương lỏng mở rộng từ mặt ngày qua tới dải chạng vạng.",
+        "Kịch bản B (Hành tinh khí quyển mỏng < 0,05 bar): Truyền nhiệt yếu khiến hơi nước và thậm chí CO2 ngưng tụ đóng băng cố định ở mặt tối, làm áp suất khí quyển sụp đổ."
+      ],
+      "limitations": "Mô hình một lớp khí quyển giản lược chưa tính đến cộng hưởng 3:2 (như Sao Thủy) khi quỹ đạo hơi dẹt hoặc ảnh hưởng từ bức xạ tia X mạnh của sao lùn đỏ trẻ."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-03-004",
+      "title": "Tính nhiệt độ bức xạ tại điểm hạ nhật và hiệu ứng làm mát của mây đối lưu",
+      "modelType": "thermodynamic",
+      "formulaLatex": "T_{\\text{sub}} = \\left(\\frac{(1 - A)\\,S_0}{\\sigma}\\right)^{1/4}",
+      "steps": [
+        {
+          "label": "Tính nhiệt độ cân bằng điểm hạ nhật nếu không có mây che (A = 0,30)",
+          "expression": "((1 - 0,30) x 1.361 / 5,670 x 10^-8)^(1/4)",
+          "result": "~ 360 K (~ 87 độ C)",
+          "note": "Gần ngưỡng sôi nước ở tâm mặt ngày nếu thiếu hoàn lưu tản nhiệt"
+        },
+        {
+          "label": "Tính nhiệt độ khi mây đối lưu dày tăng suất phản chiếu lên A = 0,55",
+          "expression": "((1 - 0,55) x 1.361 / 5,670 x 10^-8)^(1/4)",
+          "result": "~ 322 K (~ 49 độ C)",
+          "note": "Phản hồi mây giúp hạ nhiệt đỉnh tới ~38 K ngay tại vùng nắng trực tiếp"
+        },
+        {
+          "label": "So sánh với nhiệt độ cân bằng nếu khí quyển phân phối nhiệt đều toàn cầu",
+          "expression": "T_eq = 360 K / sqrt(2)",
+          "result": "~ 255 K (~ -18 độ C trước hiệu ứng nhà kính)",
+          "note": "Cho thấy biên độ làm dịu khi tuần hoàn khí quyển hoạt động hiệu quả"
+        }
+      ],
+      "outputLabel": "Nhiệt độ cân bằng điểm hạ nhật khi có mây đối lưu (A = 0,55)",
+      "outputUnit": "K",
+      "uncertaintyRange": "Nhiệt độ mặt đất thực tế tại tâm mặt ngày dao động 295 đến 335 K tùy tốc độ gió và độ sâu đại dương truyền nhiệt",
+      "independentCheck": "Kiểm chứng thứ nguyên: (W/m^2) chia cho hằng số Stefan-Boltzmann (W/(m^2.K^4)) cho đơn vị K^4, lấy căn bậc bốn trả về K."
+    },
+    "heroAssetId": "diag-wi-006-axial-tilt",
+    "visualAssetIds": [
+      "diag-wi-006-axial-tilt",
+      "diag-wi-020-no-clouds-albedo",
+      "ast-earth-apollo17"
+    ],
+    "videoIds": ["LS-VPyLaJFM", "EUU0-ZpFoK4"],
+    "simulationId": "sim-wi-03",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-01-12",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem lại cơ chế vật lý gây khóa thủy triều 1:1 giữa hai thiên thể."
+      },
+      {
+        "lessonId": "les-01-10",
+        "relation": "applies_principle",
+        "noteVi": "Đánh giá điều kiện tồn tại nước lỏng và sự sống trên hành tinh khóa thủy triều."
+      },
+      {
+        "lessonId": "les-01-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Nền tảng về chuyển động tự quay và quỹ đạo của các hành tinh đá."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ tán xạ ánh sáng bầu trời ở vùng chạng vạng vĩnh viễn."
+      }
+    ],
+    "aliases": [
+      "hanh tinh khoa thuy trieu",
+      "ban ngay vinh vien nua mat",
+      "hanh tinh hai nua nong lanh"
+    ],
+    "tags": ["khóa thủy triều", "ngoại hành tinh", "hoàn lưu khí quyển", "vành đai chạng vạng"],
+    "claimIds": ["clm-wi-03-004-a", "clm-wi-03-004-b"],
+    "sourceIds": ["src-wi-06", "src-wi-12", "src-wi-13", "src-nasa-exoplanets"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-03-005",
+    "slug": "neu-quy-dao-trai-dat-rat-det-do-lech-tam-e-0-5",
+    "question": "Nếu quỹ đạo Trái Đất rất dẹt (độ lệch tâm e = 0,5)?",
+    "groupId": "wig-03",
+    "primaryDomainId": "dom-01",
+    "secondaryDomainIds": ["dom-11", "dom-02"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng tăng độ lệch tâm quỹ đạo Trái Đất từ 0,0167 lên 0,5",
+    "hypothesisSummary": "Giả định giữ nguyên bán trục lớn quỹ đạo Trái Đất a = 1,00 AU và chu kỳ năm 365,25 ngày, nhưng kéo dẹt hình elip lên độ lệch tâm e = 0,5 khiến cận điểm xuống 0,50 AU và viễn điểm vọt ra 1,50 AU.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "simplified_model",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Cường độ nắng Mặt Trời ở cận điểm mạnh gấp 9 lần so với ở viễn điểm?",
+        "verdictVi": "Đúng: khoảng cách tăng gấp 3 lần từ 0,5 AU lên 1,5 AU làm bức xạ giảm 3^2 = 9 lần theo luật nghịch đảo bình phương.",
+        "isPlausible": true
+      },
+      {
+        "label": "Mùa nóng và mùa lạnh trong năm có thời lượng dài bằng nhau 6 tháng như nhau?",
+        "verdictVi": "Sai: theo định luật Kepler II, Trái Đất lao qua cận điểm nhanh gấp nhiều lần nên mùa hè cực nóng ngắn ngủi còn mùa đông xa Mặt Trời kéo dài.",
+        "isPlausible": false
+      },
+      {
+        "label": "Tổng năng lượng Mặt Trời nhận trung bình cả năm giảm đi khi quỹ đạo dẹt hơn ở cùng bán trục lớn a?",
+        "verdictVi": "Sai: tổng bức xạ trung bình năm thực tế tăng thêm ~15,5% theo hệ số 1 / sqrt(1 - e^2).",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Độ lệch tâm quỹ đạo Trái Đất quanh Mặt Trời tăng từ 0,0167 lên e = 0,50 trong khi bán trục lớn a = 1,00 AU giữ nguyên."
+      ],
+      "unchanged": [
+        "Giữ nguyên khối lượng Mặt Trời, độ sáng 1.361 W/m^2 tại 1 AU, độ nghiêng trục 23,4 độ và thời gian tự quay 24 giờ."
+      ],
+      "parameters": [
+        {
+          "name": "Khoảng cách cận điểm (gần Mặt Trời nhất)",
+          "symbol": "r_p",
+          "value": "0,50",
+          "unit": "AU",
+          "basis": "derived",
+          "sourceId": "src-wi-01"
+        },
+        {
+          "name": "Khoảng cách viễn điểm (xa Mặt Trời nhất)",
+          "symbol": "r_a",
+          "value": "1,50",
+          "unit": "AU",
+          "basis": "derived",
+          "sourceId": "src-wi-01"
+        },
+        {
+          "name": "Tỷ số cường độ nắng cận điểm trên viễn điểm",
+          "symbol": "F_p / F_a",
+          "value": "9,0",
+          "unit": "lần",
+          "basis": "derived"
+        },
+        {
+          "name": "Hệ số tăng tổng bức xạ trung bình cả năm",
+          "symbol": "1 / sqrt(1 - e^2)",
+          "value": "1,155",
+          "unit": "lần",
+          "basis": "derived"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật thứ hai Kepler về bảo toàn mô men động lượng (r^2 d(theta)/dt = hằng số)",
+      "Định luật nghịch đảo bình phương của bức xạ Mặt Trời và phương trình bảo toàn năng lượng vis-viva",
+      "Quán tính nhiệt của đại dương cản trở biến động nhiệt độ tức thời"
+    ],
+    "shortAnswer": "Với độ lệch tâm e = 0,5 trên cùng bán trục lớn 1 AU, một năm vẫn dài 365 ngày nhưng Trái Đất sẽ lướt vào sát 0,50 AU (vượt vào trong quỹ đạo Sao Kim) rồi văng ra tận 1,50 AU (gần quỹ đạo Sao Hỏa). Bức xạ Mặt Trời lúc gần nhất mạnh tới 5.444 W/m^2, gấp 9 lần mức 605 W/m^2 ở điểm xa nhất. Nhờ định luật diện tích Kepler, Trái Đất phóng vút qua vùng cận điểm với tốc độ ~51,6 km/s nên mùa nắng cháy chỉ kéo dài chớp nhoáng, còn giai đoạn xa hơn 1 AU lạnh lẽo lại chiếm gần 2/3 năm.",
+    "quickLayer": "Quỹ đạo hiện nay của Trái Đất gần như tròn hoàn hảo nên bốn mùa chủ yếu do trục nghiêng 23,4 độ tạo ra. Nếu kéo dẹt quỹ đạo lên e = 0,5, khoảng cách tới Mặt Trời trở thành yếu tố áp đảo khí hậu toàn cầu. Tại cận điểm 0,5 AU, ánh nắng đổ xuống mặt đất gay gắt gấp 4 lần ngày thường; nhưng Trái Đất chuyển động cực nhanh ở đoạn này rồi chậm rì lại ở viễn điểm 1,5 AU, khiến hành tinh trải qua một mùa hè ngắn dữ dội và một mùa đông dài dằng dặc. Quán tính nhiệt khổng lồ của đại dương sẽ làm dịu bớt đỉnh nóng trong ngắn hạn, song quỹ đạo cắt ngang cả Sao Kim lẫn Sao Hỏa lại đe dọa trực tiếp tới ổn định lâu dài của Hệ Mặt Trời.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn chạy quanh một cột đèn sân khấu theo hình bầu dục rất dài thay vì vòng tròn đều, đồng thời cứ lao xuống dốc sát cột đèn thì chạy bứt tốc rất nhanh còn lúc vòng ra rìa sân tối thì đi bộ chậm rãi. Kết quả là bạn chỉ chịu hơi nóng rực từ ngọn đèn trong chốc lát rồi phải đi lang thang trong bóng tối lạnh lẽo suốt phần lớn vòng chạy.",
+      "mechanism": "Ở quỹ đạo elip độ lệch tâm e = 0,5 và bán trục lớn a = 1 AU, cận điểm cách tâm Mặt Trời r_p = a(1 - e) = 0,50 AU còn viễn điểm nằm tại r_a = a(1 + e) = 1,50 AU. Vì cường độ bức xạ tỷ lệ nghịch với bình phương bán kính, tỷ lệ nắng giữa hai cực đoan lên tới (1,5 / 0,5)^2 = 9 lần. Để bảo toàn mô men động lượng theo định luật Kepler II, tốc độ góc quét của Trái Đất tỷ lệ nghịch với r^2, tức là vận tốc quỹ đạo vọt lên 51,6 km/s tại cận điểm và tụt xuống chỉ còn 17,2 km/s ở viễn điểm. Do chạy chậm ở xa và chạy nhanh ở gần, Trái Đất nằm bên ngoài khoảng cách 1 AU trong khoảng 241 ngày và chỉ ở bên trong 1 AU khoảng 124 ngày mỗi năm.",
+      "consequences": "Khí hậu lục địa rơi vào cực đoan khắc nghiệt: mùa ở cận điểm khiến nội địa châu Á, châu Phi hay Bắc Mỹ hứng nắng >5.400 W/m^2 giữa trưa với nhiệt độ không khí dễ vượt ngưỡng 50 đến 65 độ C kèm bão siêu cấp do đại dương bốc hơi mạnh. Khi trôi ra vùng 1,5 AU nhận lượng nắng chưa tới nửa mức thường, tuyết phủ trắng xóa các lục địa vĩ độ trung bình suốt nhiều tháng liền. Về thiên văn học, việc vung từ 0,5 AU ra 1,5 AU làm quỹ đạo Trái Đất cắt chéo qua quỹ đạo Sao Kim (0,72 AU) và áp sát Sao Hỏa (1,52 AU), làm tăng vọt nguy cơ nhiễu loạn hoặc va chạm hành tinh sau hàng triệu năm.",
+      "surprisingFinding": "Trái với cảm giác thông thường rằng đi ra xa tới 1,5 AU suốt 8 tháng sẽ làm Trái Đất lạnh đi tính trung bình cả năm, tích phân năng lượng theo định luật Kepler II chứng minh tổng lượng nắng cả năm thực chất tăng thêm 15,5%, đẩy Trái Đất tiến gần rủi ro hiệu ứng nhà kính ẩm."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo phương trình elip, $r_p = a(1 - e) = 0{,}50\\text{ AU}$ và $r_a = a(1 + e) = 1{,}50\\text{ AU}$. Thông lượng bức xạ tương ứng đạt $F_p = 1.361 / 0{,}50^2 = 5.444\\text{ W/m}^2$ và $F_a = 1.361 / 1{,}50^2 \\approx 605\\text{ W/m}^2$. Theo phương trình vis-viva $v = \\sqrt{GM_\\odot \\left(\\frac{2}{r} - \\frac{1}{a}\\right)}$, vận tốc tại hai đỉnh là $v_p = 29{,}78\\sqrt{\\frac{1+e}{1-e}} = 29{,}78\\sqrt{3} \\approx 51{,}58\\text{ km/s}$ và $v_a = 29{,}78/\\sqrt{3} \\approx 17{,}19\\text{ km/s}$. Dựa vào phương trình Kepler $M = E - e\\sin E$, khoảng thời gian Trái Đất nằm xa hơn $a = 1\\text{ AU}$ ($E \\in [\\pi/2, 3\\pi/2]$) chiếm tỷ lệ $\\frac{\\pi + 2e}{2\\pi} = \\frac{1}{2} + \\frac{0{,}5}{\\pi} \\approx 65{,}9\\%$ của chu kỳ năm (~240,8 ngày), chỉ dành ~124,5 ngày ở vùng $r < 1\\text{ AU}$. Đặc biệt, cường độ bức xạ trung bình toàn năm là $\\langle F \\rangle = \\frac{1}{T} \\int_0^T \\frac{F_0 a^2}{r(t)^2}\\,dt = \\frac{F_0}{\\sqrt{1 - e^2}} \\approx 1{,}155\\,F_0 \\approx 1.572\\text{ W/m}^2$, nâng nhiệt độ cân bằng bức xạ toàn cầu từ $255\\text{ K}$ lên $264\\text{ K}$ ($+9\\text{ K}$).",
+      "sensitivityAndEdgeCases": "Nếu giữ $e = 0{,}5$ nhưng dời điểm đông chí hay hạ chí trùng với cận điểm, sự chênh lệch giữa hai bán cầu sẽ cực đoan khác hẳn: một bán cầu hưởng mùa hè ôn hòa nhờ độ nghiêng trục triệt tiêu phần nào biến thiên khoảng cách, trong khi bán cầu kia chịu mùa hè trùng cận điểm thiêu đốt và mùa đông trùng viễn điểm băng giá. Nếu tăng thêm $e = 0{,}8$, thông lượng trung bình năm vọt lên $1{,}67\\,F_0$ và cận điểm $0{,}20\\text{ AU}$ làm bề mặt đá ở tâm ngày nóng chảy.",
+      "alternativeScenarios": [
+        "Kịch bản A (Chuyển pha tự nhiên e = 0,5 cô lập không xét Sao Kim và Sao Hỏa): Khí hậu biến thiên mùa cực mạnh, sinh vật phải tiến hóa cơ chế ngủ đông kéo dài 7 đến 8 tháng và chịu nhiệt cao trong 3 tháng.",
+        "Kịch bản B (Đặt vào Hệ Mặt Trời thật có đầy đủ hành tinh): Sao Kim và Sao Hỏa gây nhiễu loạn cắt quỹ đạo khiến Trái Đất sớm bị đổi quỹ đạo hoặc va chạm."
+      ],
+      "limitations": "Phân tích năng lượng cân bằng chưa mô phỏng phản hồi động học của băng tuyết (tăng albedo lúc ở viễn điểm) và mây ẩm (tăng giữ nhiệt lúc qua cận điểm)."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-03-005",
+      "title": "Tính chênh lệch nắng và phân chia thời lượng năm ở quỹ đạo e = 0,5",
+      "modelType": "newtonian",
+      "formulaLatex": "F(r) = \\frac{F_0}{r^2} \\quad ; \\quad \\langle F \\rangle = \\frac{F_0}{\\sqrt{1 - e^2}}",
+      "steps": [
+        {
+          "label": "Tính thông lượng bức xạ Mặt Trời tại cận điểm (0,50 AU) và viễn điểm (1,50 AU)",
+          "expression": "F_p = 1.361 / 0,50^2 ; F_a = 1.361 / 1,50^2",
+          "result": "5.444 W/m^2 và 605 W/m^2 (tỷ số 9:1)",
+          "note": "Chênh lệch gấp 9 lần so với chỉ ~6,9% ở quỹ đạo gần tròn hiện tại"
+        },
+        {
+          "label": "Tính tỷ lệ thời gian hành tinh nằm xa hơn bán trục lớn 1,00 AU",
+          "expression": "Delta_t / T = 0,5 + e / pi = 0,5 + 0,5 / 3,1416",
+          "result": "~ 65,9% năm (~ 241 ngày)",
+          "note": "Chỉ còn ~124 ngày di chuyển ở nửa trong r < 1 AU"
+        },
+        {
+          "label": "Tính thông lượng trung bình cả năm trên quỹ đạo dẹt",
+          "expression": "F_avg = 1.361 / sqrt(1 - 0,5^2)",
+          "result": "~ 1.572 W/m^2 (+15,5% so với hiện nay)",
+          "note": "Tổng năng lượng nhận mỗi năm thực tế tăng chứ không giảm"
+        }
+      ],
+      "outputLabel": "Tỷ số cường độ nắng cận điểm / viễn điểm",
+      "outputUnit": "lần",
+      "uncertaintyRange": "Nhiệt độ không khí mặt đất thay đổi chậm hơn bức xạ từ 4 đến 8 tuần nhờ nhiệt dung riêng lớn của đại dương",
+      "independentCheck": "Kiểm chứng định luật Kepler II: tại e = 0, khi e tiến về 0 thì Delta_t / T -> 0,50 (182,6 ngày) và F_avg -> F_0 = 1.361 W/m^2."
+    },
+    "heroAssetId": "ast-earth-apollo17",
+    "visualAssetIds": [
+      "ast-earth-apollo17",
+      "diag-wi-006-axial-tilt",
+      "diag-wi-020-no-clouds-albedo"
+    ],
+    "videoIds": ["EUU0-ZpFoK4"],
+    "simulationId": "sim-wi-03",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-01-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn tập các định luật Kepler và hình học quỹ đạo elip quanh Mặt Trời."
+      },
+      {
+        "lessonId": "les-11-06",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách cân bằng bức xạ hành tinh phản ứng khi thông lượng trung bình tăng 15,5%."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu bảo toàn mô men động lượng và quy luật nghịch đảo bình phương."
+      }
+    ],
+    "aliases": [
+      "quy dao trai dat det",
+      "do lech tam quy dao 0.5",
+      "can diem vien diem mua he mua dong"
+    ],
+    "tags": ["độ lệch tâm", "định luật Kepler", "quỹ đạo elip", "biến động khí hậu"],
+    "claimIds": ["clm-wi-03-005-a", "clm-wi-03-005-b"],
+    "sourceIds": ["src-wi-01", "src-wi-13", "src-openstax-astronomy-2e"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-03-006",
+    "slug": "neu-mot-hanh-tinh-troi-tu-do-ngoai-khong-gian-giua-cac-vi-sao",
+    "question": "Nếu một hành tinh trôi tự do ngoài không gian giữa các vì sao?",
+    "groupId": "wig-03",
+    "primaryDomainId": "dom-01",
+    "secondaryDomainIds": ["dom-10", "dom-11"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng hành tinh đá bị hất văng thành hành tinh lang thang liên sao",
+    "hypothesisSummary": "Giả định một hành tinh đá cỡ Trái Đất có nước và nguồn nhiệt phóng xạ nội tại bị phóng văng khỏi hệ sao mẹ để trôi tự do trong môi trường liên sao tối lạnh gần 2,7 K.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "simplified_model",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Toàn bộ đại dương của hành tinh lang thang đóng băng cứng tới tận đáy trong vài ngày?",
+        "verdictVi": "Sai: lớp vỏ băng nổi bên trên đóng vai trò áo cách nhiệt cực tốt giữ cho nước lỏng bên dưới nguội đi rất chậm qua hàng triệu năm nếu có nguồn nhiệt nội tại.",
+        "isPlausible": false
+      },
+      {
+        "label": "Với địa nhiệt như Trái Đất ngày nay (~0,087 W/m^2), bề mặt trơ băng tụt xuống khoảng -238 độ C?",
+        "verdictVi": "Đúng: khi không có ánh sao hay khí quyển dày giữ nhiệt, bức xạ hồng ngoại ra vũ trụ làm bề mặt nguội gần 35 K.",
+        "isPlausible": true
+      },
+      {
+        "label": "Một lớp khí quyển hydro dày hoặc nguồn địa nhiệt lớn có thể duy trì đại dương lỏng hàng tỷ năm?",
+        "verdictVi": "Đúng: khí quyển H2 áp suất cao ngăn bức xạ nhiệt thoát ra ngoài hoặc đại dương sâu dưới vỏ băng dày vẫn giữ được vùng nước ấm quanh miệng phun thủy nhiệt.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Hành tinh rời xa mọi ngôi sao tới không gian liên sao, bức xạ sao chiếu tới giảm từ 1.361 W/m^2 xuống gần như bằng 0 (chỉ còn ánh sao nền và bức xạ phông 2,7 K)."
+      ],
+      "unchanged": [
+        "Giữ nguyên khối lượng lõi đá, nguồn nhiệt phân rã phóng xạ nội tại, tính chất dẫn nhiệt của băng nước nổi và định luật Stefan-Boltzmann."
+      ],
+      "parameters": [
+        {
+          "name": "Thông lượng địa nhiệt trung bình Trái Đất",
+          "symbol": "q_geo",
+          "value": "0,087",
+          "unit": "W/m^2",
+          "basis": "measured",
+          "uncertainty": "tăng lên ~0,2 đến 0,5 W/m^2 ở hành tinh trẻ hơn hoặc có vệ tinh gây nóng thủy triều",
+          "sourceId": "src-wi-01"
+        },
+        {
+          "name": "Nhiệt độ cân bằng bề mặt chỉ còn địa nhiệt",
+          "symbol": "T_surf",
+          "value": "35,2",
+          "unit": "K",
+          "basis": "derived",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Độ dẫn nhiệt trung bình lớp băng vỏ",
+          "symbol": "k_ice",
+          "value": "2,5",
+          "unit": "W/(m.K)",
+          "basis": "measured",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Độ dày băng cân bằng dẫn nhiệt ở q_geo = 0,087 W/m^2",
+          "symbol": "d_ice",
+          "value": "6,8",
+          "unit": "km",
+          "basis": "derived",
+          "uncertainty": "lên tới ~13,4 km nếu xét độ dẫn nhiệt băng tăng mạnh ở vùng dưới 100 K"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Cân bằng phát xạ bề mặt Stefan-Boltzmann giữa địa nhiệt nội tại và không gian sâu",
+      "Định luật truyền dẫn nhiệt Fourier qua lớp vỏ băng rắn (q = k Delta_T / d)",
+      "Hiệu ứng nhà kính hấp thụ cảm ứng va chạm của khí quyển hydro dày đặc (trong kịch bản giữ khí nguyên thủy)"
+    ],
+    "shortAnswer": "Bị ném ra khoảng không đen kịt giữa các vì sao, một hành tinh giống Trái Đất sẽ nhanh chóng mất nguồn sưởi ngoài, bầu trời vĩnh viễn tối om chỉ còn ánh sao xa và toàn bộ mặt biển đóng thành lớp vỏ băng lạnh tới âm 238 độ C. Nhưng trái ngược với hình ảnh một cục đá chết cứng từ trong ra ngoài, lớp băng nhẹ nổi lên trên lại hoạt động như tấm chăn cách nhiệt giữ hơi ấm từ lõi phóng xạ bên trong. Nếu hành tinh sở hữu đại dương đủ sâu, địa nhiệt trẻ hơn hoặc lớp khí quyển hydro dày đặc, nước lỏng và các miệng phun thủy nhiệt dưới đáy vẫn có thể nuôi dưỡng vi sinh vật suốt hàng tỷ năm.",
+    "quickLayer": "Khi bị tách khỏi Mặt Trời, bề mặt hành tinh mất đi 1.361 W/m^2 năng lượng sưởi ấm và chỉ còn dựa vào dòng địa nhiệt rỉ ra từ lõi đá nóng (~0,087 W/m^2 trên Trái Đất ngày nay). Nhiệt độ mặt đất giảm dần qua hàng tuần rồi hàng năm cho tới lúc băng phủ kín đại dương, thậm chí không khí nitơ và oxy cũng ngưng tụ thành lớp tuyết mỏng phủ lên đỉnh băng. Tuy nhiên, vì nước đá có khối lượng riêng nhỏ hơn nước lỏng nên lớp băng luôn nổi thành nắp đậy cách nhiệt bên trên. Ở sâu vài kilomet dưới lớp khiên băng dày đó, nhiệt từ lõi hành tinh và lực thủy triều (nếu có mặt trăng đồng hành) vẫn đủ sức duy trì những túi nước ấm hoặc đại dương ngầm tương tự vệ tinh Europa.",
+    "exploreLayer": {
+      "intuition": "Hãy nghĩ đến một hồ nước trên vùng núi tuyết khắc nghiệt vào giữa mùa đông. Dù không khí bên trên lạnh âm hàng chục độ khiến mặt hồ đóng thành lớp băng dày cộp, lớp băng đó lại ngăn gió rét tiếp xúc trực tiếp với phần nước bên dưới. Miễn là dưới đáy hồ vẫn có mạch suối ngầm ấm rỉ lên, cá vẫn bơi lội bình thường trong bóng tối dưới tảng băng.",
+      "mechanism": "Quá trình nguội đi của hành tinh lang thang diễn ra theo hai tầng tách biệt. Phía ngoài bề mặt, khi không còn bức xạ Mặt Trời, nhiệt lượng tích trữ trong khí quyển và lớp nước mặt thoát ra không gian theo lũy thừa bậc 4 của nhiệt độ; trong vài tháng tới vài năm, bề mặt đóng băng toàn cầu và suất thoát nhiệt tụt giảm mạnh nhờ lớp vỏ băng dẫn nhiệt kém. Bên dưới lớp băng, dòng nhiệt địa chất sinh ra từ phân rã đồng vị phóng xạ (urani, thori, kali) trong lớp phủ đá tiếp tục truyền lên trên theo định luật Fourier. Càng đóng băng sâu, đường dẫn nhiệt càng dài khiến tốc độ thất thoát nhiệt chậm lại cho đến khi lượng nhiệt thoát qua băng cân bằng vừa khít với thông lượng địa nhiệt đi lên từ đáy biển.",
+      "consequences": "Đối với một hành tinh có lượng nước và thông lượng địa nhiệt y hệt Trái Đất hiện tại (độ sâu biển trung bình 3,7 km, địa nhiệt 0,087 W/m^2), bề dày băng cân bằng lên tới khoảng 6,8 đến 13 km nên phần lớn đại dương nông sẽ đóng băng chạm đáy, chỉ sót lại nước lỏng ở các rãnh đại dương sâu nhất hoặc dọc sống núi lửa ngầm. Ngược lại, nếu hành tinh lang thang sở hữu đại dương sâu hàng chục kilomet, trẻ hơn với nguồn địa nhiệt gấp đôi, hoặc mang theo lớp vỏ khí hydro dày vài chục bar tạo hiệu ứng nhà kính mạnh, nó trở thành một hầm trú ẩn kín hoàn toàn khỏi bão mặt trời và tia cực tím. Thậm chí bằng kỹ thuật vi thấu kính hấp dẫn và kính hồng ngoại James Webb, các nhà thiên văn đã phát hiện nhiều hành tinh trôi tự do thực sự trong các vườn ươm sao như tinh vân Lạp Hộ.",
+      "surprisingFinding": "Khí nitơ và oxy trong không khí Trái Đất sẽ không giữ mãi ở dạng hơi khi mất Mặt Trời: dưới ngưỡng 63 K, cả bầu khí quyển đóng tuyết rơi xuống phủ trắng trên mặt băng nước, biến bầu trời hành tinh lang thang thành chân không trong suốt nhìn thẳng ra Dải Ngân Hà."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Khi bầu khí quyển đóng băng hết và chỉ còn nguồn địa nhiệt $q_{\\text{geo}} = 0{,}087\\text{ W/m}^2$ phát xạ ra vũ trụ ($T_{\\text{CMB}} = 2{,}73\\text{ K}$), cân bằng bề mặt cho $T_{\\text{surf}} = \\left(\\frac{q_{\\text{geo}}}{\\sigma} + T_{\\text{CMB}}^4\\right)^{1/4} \\approx \\left(\\frac{0{,}087}{5{,}670 \\times 10^{-8}}\\right)^{1/4} \\approx 35{,}2\\text{ K}$ ($-238^\\circ\\text{C}$). Theo định luật dẫn nhiệt một chiều ổn định qua lớp băng dày $d_{\\text{ice}}$ với chênh lệch nhiệt độ $\\Delta T = 273 - 35 = 238\\text{ K}$, sử dụng độ dẫn nhiệt hiệu dụng $k_{\\text{ice}} \\approx 2{,}5\\text{ W/(m}\\cdot\\text{K)}$, độ dày băng cân bằng là $d_{\\text{ice}} = \\frac{k_{\\text{ice}} \\Delta T}{q_{\\text{geo}}} = \\frac{2{,}5 \\times 238}{0{,}087} \\approx 6.839\\text{ m} \\approx 6{,}8\\text{ km}$. Nếu xét độ dẫn nhiệt của băng tinh thể tăng khi xuống nhiệt độ thấp theo $k(T) \\approx 567 / T$, tích phân $\\int_{35}^{273} \\frac{567}{T}\\,dT = 567\\ln(273/35) \\approx 1.165\\text{ W/m}$ cho giá trị dày tới $d_{\\text{ice}} = 1.165 / 0{,}087 \\approx 13{,}4\\text{ km}$. Vì độ sâu trung bình đại dương Trái Đất chỉ $3{,}7\\text{ km}$, để lớp băng dừng ở độ dày dưới $3{,}7\\text{ km}$ mà không chạm đáy trên diện rộng, hành tinh cần thông lượng nhiệt tối thiểu $q_{\\text{min}} \\approx \\frac{2{,}5 \\times 238}{3.700} \\approx 0{,}16\\text{ W/m}^2$ (hoặc đại dương sâu hơn $15\\text{ km}$).",
+      "sensitivityAndEdgeCases": "Theo mô hình Stevenson (1999), nếu hành tinh giữ được lớp khí quyển hydro dày (từ 10 đến 100 bar), cơ chế hấp thụ hồng ngoại cảm ứng va chạm (CIA) giữa các phân tử H2 hoạt động như tấm chăn nhiệt siêu hiệu quả. Khi đó ngay cả thông lượng địa nhiệt 0,09 W/m^2 cũng đủ nâng nhiệt độ mặt đất lên trên 273 K để giữ đại dương lỏng lộ thiên hoàn toàn dù không có bất kỳ ngôi sao nào chiếu sáng.",
+      "alternativeScenarios": [
+        "Kịch bản A (Hành tinh giống Trái Đất mất sao hiện đại): Khí quyển N2/O2 đóng băng ở <63 K, mặt biển kết băng dày 6,8 đến 13 km, chỉ các túi nước quanh miệng phun thủy nhiệt sâu và rãnh biển còn ấm.",
+        "Kịch bản B (Siêu Trái Đất giàu nước hoặc giữ khí H2 dày): Lớp đại dương sâu 50 km dưới nắp băng hoặc khí quyển hydro đặc giữ môi trường nước lỏng ổn định suốt hàng tỷ năm."
+      ],
+      "limitations": "Phép tính dẫn nhiệt tĩnh bỏ qua sự đối lưu rắn bên trong lớp băng dày khi d vượt quá ~10 km và bỏ qua tác dụng giữ ấm của muối hòa tan hạ điểm đóng băng nước biển."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-03-006",
+      "title": "Tính nhiệt độ mặt đất và độ dày nắp băng giữ đại dương trên hành tinh lang thang",
+      "modelType": "thermodynamic",
+      "formulaLatex": "T_{\\text{surf}} = \\left(\\frac{q_{\\text{geo}}}{\\sigma}\\right)^{1/4} \\quad ; \\quad d_{\\text{ice}} = \\frac{k_{\\text{ice}} (T_{\\text{melt}} - T_{\\text{surf}})}{q_{\\text{geo}}}",
+      "steps": [
+        {
+          "label": "Tính nhiệt độ bề mặt cân bằng khi chỉ còn địa nhiệt 0,087 W/m^2",
+          "expression": "(0,087 / 5,670 x 10^-8)^(1/4)",
+          "result": "~ 35,2 K (~ -238 độ C)",
+          "note": "Thấp hơn điểm đóng băng của nitơ (63 K) và oxy (54 K)"
+        },
+        {
+          "label": "Tính bề dày lớp băng nước cân bằng (k = 2,5 W/(m.K), Delta_T = 238 K)",
+          "expression": "d_ice = (2,5 x 238) / 0,087",
+          "result": "~ 6,8 km (lên tới ~ 13,4 km nếu k tăng ở nhiệt độ thấp)",
+          "note": "Lớn hơn độ sâu biển trung bình Trái Đất (3,7 km) nhưng nhỏ hơn độ sâu rãnh Mariana (11 km)"
+        },
+        {
+          "label": "Tính địa nhiệt tối thiểu để giữ nước lỏng bên dưới biển sâu 3,7 km",
+          "expression": "q_min = (2,5 x 238) / 3.700",
+          "result": "~ 0,16 W/m^2 (gấp ~1,8 lần Trái Đất hiện tại)",
+          "note": "Đạt được dễ dàng ở hành tinh trẻ hơn hoặc có vệ tinh gây nóng thủy triều"
+        }
+      ],
+      "outputLabel": "Độ dày nắp băng cân bằng ở địa nhiệt Trái Đất",
+      "outputUnit": "km",
+      "uncertaintyRange": "Từ 6,8 km (dẫn nhiệt trung bình) tới 13,4 km (mô hình k phụ thuộc nhiệt độ), giảm còn <3 km nếu hành tinh trẻ có q_geo > 0,25 W/m^2",
+      "independentCheck": "Kiểm chứng thứ nguyên: k [W/(m.K)] nhân Delta_T [K] chia q_geo [W/m^2] triệt tiêu W và K, còn lại đơn vị mét (m)."
+    },
+    "heroAssetId": "ast-jwst-cluster",
+    "visualAssetIds": [
+      "ast-jwst-cluster",
+      "diag-wi-018-ice-sinks",
+      "ast-earth-apollo17"
+    ],
+    "videoIds": ["7ATtD8x7vV0"],
+    "simulationId": "sim-wi-03",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-01-10",
+        "relation": "applies_principle",
+        "noteVi": "Mở rộng khái niệm môi trường hỗ trợ sự sống ra ngoài vùng ở được quanh sao."
+      },
+      {
+        "lessonId": "les-10-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Xem lại nguồn nhiệt bên trong hành tinh đá và hoạt động kiến tạo, thủy nhiệt."
+      },
+      {
+        "lessonId": "les-01-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Liên hệ quá trình tán xạ hấp dẫn trong đĩa tiền hành tinh hất văng hành tinh lang thang."
+      }
+    ],
+    "aliases": [
+      "hanh tinh troi tu do",
+      "hanh tinh lang thang khong co mat troi",
+      "trai dat bay ra khoi he mat troi"
+    ],
+    "tags": ["hành tinh lang thang", "địa nhiệt", "đại dương ngầm", "cân bằng nhiệt"],
+    "claimIds": ["clm-wi-03-006-a", "clm-wi-03-006-b"],
+    "sourceIds": ["src-wi-01", "src-wi-16", "src-nasa-exoplanets"],
+    "cautionNotice": "Nội dung chỉ đề cập nguồn nhiệt phân rã phóng xạ tự nhiên bên trong lõi đá theo mô hình địa vật lý giả định, không hướng dẫn thực hành hay tiếp xúc vật liệu phóng xạ.",
+    "lastReviewedDate": "2026-12-05"
   }
 ]

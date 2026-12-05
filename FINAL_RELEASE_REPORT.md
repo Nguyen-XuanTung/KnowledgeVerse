@@ -10,13 +10,13 @@
 
 - Hệ thống phân loại tri thức nền: 24 lĩnh vực, 240 nhánh kiến thức, 72 lộ trình học, đồ thị tri thức 648 khái niệm với 1401 liên kết (DAG không vòng lặp).
 - Bài học nền xuất bản: 720 bài (600 khám phá, 120 chuyên sâu Deep Dive), 0 bài nháp.
-- Chuyên mục What If? | Nếu như: 60 bài xuất bản trên 30 nhóm chủ đề (57 bài có khối phép tính, 8 bài tương tác tham số, 0 nháp), 900 câu hỏi dự phòng đã phân loại.
-- Tổng bài viết toàn KnowledgeVerse: 780 bài xuất bản; 0 bộ sưu tập biên tập.
-- Câu hỏi kiểm tra hiểu biết: 1800 câu (nền) + 181 câu (What If?) = 1981 câu; 300 Hiểu lầm và Sự thật, 30 Câu hỏi lớn.
+- Chuyên mục What If? | Nếu như: 80 bài xuất bản trên 30 nhóm chủ đề (77 bài có khối phép tính, 12 bài tương tác tham số, 0 nháp), 900 câu hỏi dự phòng đã phân loại.
+- Tổng bài viết toàn KnowledgeVerse: 800 bài xuất bản; 0 bộ sưu tập biên tập.
+- Câu hỏi kiểm tra hiểu biết: 1800 câu (nền) + 241 câu (What If?) = 2041 câu; 300 Hiểu lầm và Sự thật, 30 Câu hỏi lớn.
 - Khám phá trực quan và tương tác: 40 dòng thời gian, 30 bản đồ chuyên đề, 90 phòng thí nghiệm tương tác (60 nền + 30 mới cho What If?; phân loại: 82 định lượng, 8 minh họa cơ chế).
-- Tài nguyên hình ảnh đã xuất bản: 262 (172 nền + 90 mới cho What If?, tái sử dụng 13 tài nguyên nền; 93 ảnh tư liệu, 8 sơ đồ raster, 161 SVG; kiểm định ngữ nghĩa: 262/262).
+- Tài nguyên hình ảnh đã xuất bản: 262 (172 nền + 90 mới cho What If?, tái sử dụng 23 tài nguyên nền; 93 ảnh tư liệu, 8 sơ đồ raster, 161 SVG; kiểm định ngữ nghĩa: 262/262).
 - Thư viện video: 244 video khả dụng (207 nền + 37 bổ sung What If?; Tiếng Việt: 21, Tiếng Anh: 223; phụ đề Việt thủ công: 83, ASR: 20, chỉ dịch tự động: 140).
-- Nguồn và tuyên bố: 210 nguồn, 1611 tuyên bố đối chiếu (121 cho What If?; 0 `human_reviewed`).
+- Nguồn và tuyên bố: 210 nguồn, 1651 tuyên bố đối chiếu (161 cho What If?; 0 `human_reviewed`).
 
 ## 3. Kết quả kiểm thử và giới hạn minh bạch
 
