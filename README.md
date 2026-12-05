@@ -28,7 +28,7 @@ Nền tảng khám phá tri thức phổ thông bằng tiếng Việt: kết h�
 | Câu hỏi kiểm tra hiểu biết | 1800 câu (1800 nền + 0 What If?) | Giải thích phản hồi 5 phần và phân tích phương án nhiễu |
 | Hiểu lầm vs Sự thật & Câu hỏi lớn | 300 hiểu lầm, 30 câu hỏi lớn | Phân tách rõ kiến thức xác lập, giả thuyết và vấn đề còn tranh luận |
 | Dòng thời gian & Bản đồ chuyên đề | 40 dòng thời gian, 30 bản đồ | Thể hiện rõ Quần đảo Hoàng Sa, Quần đảo Trường Sa và Biển Đông |
-| Phòng thí nghiệm tương tác | 60 mô phỏng (60 nền + 0 What If?) | 56 mô hình định lượng và 4 mô hình minh họa cơ chế |
+| Phòng thí nghiệm tương tác | 90 mô phỏng (60 nền + 30 What If?) | 82 mô hình định lượng và 8 mô hình minh họa cơ chế |
 | Hình ảnh & Video | 172 ảnh/sơ đồ (0 mới What If?), 207 video | 93 ảnh tư liệu, 8 sơ đồ raster, 71 SVG |
 <!-- STATS:END -->
 

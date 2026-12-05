@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { getDefaultParams, runSimulation, SIMULATION_CATALOG } from '../../src/simulations/catalog.ts';
 import { birthdayExactProbability } from '../../src/simulations/engines/mathProb.ts';
 
-describe('60 Interactive Science Labs Verification', () => {
-  it('registers all 60 distinct simulations and runs every lab without NaN or errors', () => {
-    expect(SIMULATION_CATALOG).toHaveLength(60);
+describe('90 Interactive Science Labs Verification (60 core + 30 What If?)', () => {
+  it('registers all 90 distinct simulations and runs every lab without NaN or errors', () => {
+    expect(SIMULATION_CATALOG).toHaveLength(90);
+    expect(SIMULATION_CATALOG.filter((s) => s.originScope !== 'what_if')).toHaveLength(60);
+    expect(SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if')).toHaveLength(30);
     const ids = new Set(SIMULATION_CATALOG.map((s) => s.id));
-    expect(ids.size).toBe(60);
+    expect(ids.size).toBe(90);
 
     for (const spec of SIMULATION_CATALOG) {
       const defaults = getDefaultParams(spec);
@@ -113,5 +115,34 @@ describe('60 Interactive Science Labs Verification', () => {
     // 8. Logic gate XOR (1, 1) => 0; (1, 0) => 1
     expect(runSimulation('sim-52', { gateType: 2, inputA: 1, inputB: 1 }).readouts.find((r) => r.label === 'Đầu ra logic')?.value).toBe('0');
     expect(runSimulation('sim-52', { gateType: 2, inputA: 1, inputB: 0 }).readouts.find((r) => r.label === 'Đầu ra logic')?.value).toBe('1');
+
+    // 9. What If? sim-wi-01: 8B * 60kg concentrated vs global jump recoil
+    const crowd1D = runSimulation('sim-wi-01', { populationB: 8, massKg: 60, jumpHeightM: 0.3, globalDistribution: 0 });
+    const crowdGlobal = runSimulation('sim-wi-01', { populationB: 8, massKg: 60, jumpHeightM: 0.3, globalDistribution: 1 });
+    expect(crowd1D.readouts.find((r) => r.label.includes('Tổng khối lượng'))?.value).toBe('4.8e11');
+    const recoil1D = Number(crowd1D.readouts.find((r) => r.label.includes('Dịch chuyển Trái Đất'))?.value);
+    const recoilGlobal = Number(crowdGlobal.readouts.find((r) => r.label.includes('Dịch chuyển Trái Đất'))?.value);
+    expect(recoil1D).toBeCloseTo(2.4e-14, 15);
+    expect(recoilGlobal).toBeLessThan(recoil1D * 0.05);
+
+    // 10. What If? sim-wi-06: Square-cube scaling 3x => 27x weight, 9x area, 3x bone stress
+    const sqCube = runSimulation('sim-wi-06', { scaleFactor: 3.0 });
+    expect(sqCube.readouts.find((r) => r.label.includes('Trọng lượng'))?.value).toBe('27.0');
+    expect(sqCube.readouts.find((r) => r.label.includes('Tiết diện'))?.value).toBe('9.0');
+    expect(sqCube.readouts.find((r) => r.label.includes('Ứng suất'))?.value).toBe('3.00');
+
+    // 11. What If? sim-wi-17: Xylem cavitation height ~153m at 1.5 MPa, 1g
+    const tree = runSimulation('sim-wi-17', { xylemTensionMpa: 1.5, gravityG: 1.0 });
+    expect(Number(tree.readouts.find((r) => r.label.includes('Chiều cao giới hạn'))?.value)).toBe(153);
+    expect(tree.readouts.find((r) => r.label.includes('100 m'))?.value).toBe('-1.23');
+
+    // 12. What If? sim-wi-20: 1M coin flips => longest expected streak ~18.9
+    const coin = runSimulation('sim-wi-20', { flipsThousands: 1000 });
+    expect(coin.readouts.find((r) => r.label.includes('Chuỗi ngửa'))?.value).toBe('18.9');
+
+    // 13. What If? sim-wi-21: 10km steel tower self-weight compressive taper
+    const tower = runSimulation('sim-wi-21', { heightKm: 10, materialStrengthMpa: 400 });
+    expect(tower.readouts.find((r) => r.label.includes('Tỷ số tiết diện'))?.value).toBe('6.86');
+    expect(tower.readouts.find((r) => r.label.includes('Ứng suất chân đế'))?.value).toBe('770');
   });
 });

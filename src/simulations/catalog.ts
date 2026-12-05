@@ -4,7 +4,9 @@ import { earthEnvEngines } from './engines/earthEnv.ts';
 import { econFinanceEngines } from './engines/econFinance.ts';
 import { mathProbEngines } from './engines/mathProb.ts';
 import { techAiEngines } from './engines/techAi.ts';
+import { whatIfEngines } from './engines/whatIfEngines.ts';
 import type { SimComputeFn, SimFrame, SimSpec } from './types.ts';
+import { WHAT_IF_SIMULATION_CATALOG } from './whatIfCatalog.ts';
 
 export const ALL_SIM_ENGINES: Record<string, SimComputeFn> = {
   ...astronomyPhysicsEngines,
@@ -13,6 +15,7 @@ export const ALL_SIM_ENGINES: Record<string, SimComputeFn> = {
   ...mathProbEngines,
   ...econFinanceEngines,
   ...techAiEngines,
+  ...whatIfEngines,
 };
 
 export const SIMULATION_CATALOG: SimSpec[] = [
@@ -1230,6 +1233,7 @@ export const SIMULATION_CATALOG: SimSpec[] = [
     challengePrompt: 'Tinh chỉnh độ dốc về -1.0 và điểm cắt về 1.0 để đạt độ chính xác 100% trên tập điểm mẫu.',
     relatedLessonIds: ['les-21-02'],
   },
+  ...WHAT_IF_SIMULATION_CATALOG,
 ];
 
 export function getSimulationSpec(id: string): SimSpec | undefined {

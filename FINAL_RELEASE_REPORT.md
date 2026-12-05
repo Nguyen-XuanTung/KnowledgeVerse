@@ -13,7 +13,7 @@
 - Chuyên mục What If? | Nếu như: 0 bài xuất bản trên 30 nhóm chủ đề (0 bài có khối phép tính, 0 bài tương tác tham số, 0 nháp), 0 câu hỏi dự phòng đã phân loại.
 - Tổng bài viết toàn KnowledgeVerse: 720 bài xuất bản; 0 bộ sưu tập biên tập.
 - Câu hỏi kiểm tra hiểu biết: 1800 câu (nền) + 0 câu (What If?) = 1800 câu; 300 Hiểu lầm và Sự thật, 30 Câu hỏi lớn.
-- Khám phá trực quan và tương tác: 40 dòng thời gian, 30 bản đồ chuyên đề, 60 phòng thí nghiệm tương tác (60 nền + 0 mới cho What If?; phân loại: 56 định lượng, 4 minh họa cơ chế).
+- Khám phá trực quan và tương tác: 40 dòng thời gian, 30 bản đồ chuyên đề, 90 phòng thí nghiệm tương tác (60 nền + 30 mới cho What If?; phân loại: 82 định lượng, 8 minh họa cơ chế).
 - Tài nguyên hình ảnh đã xuất bản: 172 (172 nền + 0 mới cho What If?, tái sử dụng 0 tài nguyên nền; 93 ảnh tư liệu, 8 sơ đồ raster, 71 SVG; kiểm định ngữ nghĩa: 172/172).
 - Thư viện video: 207 video khả dụng (207 nền + 0 bổ sung What If?; Tiếng Việt: 20, Tiếng Anh: 187; phụ đề Việt thủ công: 72, ASR: 18, chỉ dịch tự động: 115).
 - Nguồn và tuyên bố: 174 nguồn, 1490 tuyên bố đối chiếu (0 cho What If?; 0 `human_reviewed`).
