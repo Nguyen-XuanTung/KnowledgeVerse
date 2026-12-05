@@ -237,10 +237,10 @@ const PHOTO_SPECS: MediaFetchSpec[] = [
   // Economy, Tech, Engineering & Arts
   {
     assetId: 'eco-cargo-container-ship',
-    commonsSearch: 'Container ship Panama Canal',
+    commonsTitle: 'File:Container ship entering the new Cocoli locks of the Panama Canal.jpg',
     titleVi: 'Tàu container qua tuyến hàng hải huyết mạch toàn cầu',
-    altVi: 'Tàu chở hàng nghìn container tiêu chuẩn di chuyển qua kênh đào hàng hải',
-    captionVi: 'Tiêu chuẩn hóa container và các eo biển huyết mạch giảm mạnh chi phí vận tải, định hình chuỗi cung ứng toàn cầu.',
+    altVi: 'Tàu chở hàng nghìn container tiêu chuẩn tiến vào âu tàu Cocoli tại kênh đào Panama',
+    captionVi: 'Tiêu chuẩn hóa container và các eo biển, kênh đào huyết mạch giảm mạnh chi phí vận tải, định hình chuỗi cung ứng toàn cầu.',
     mediaKind: 'photograph',
     relatedLessonIds: ['les-14-20', 'les-16-20', 'les-18-16'],
   },

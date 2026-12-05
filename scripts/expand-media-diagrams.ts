@@ -126,7 +126,7 @@ const BESPOKE_DIAGRAMS: BespokeDiagram[] = [
     captionVi: 'Chênh lệch nồng độ proton H+ giữa hai phía màng trong ty thể đẩy rotor F0 quay cơ học, cung cấp năng lượng tổng hợp ATP cho mọi hoạt động tế bào.',
     relatedLessonIds: ['les-05-12', 'les-dd-05-03'],
     body: `<rect width="720" height="400" fill="#F8FAFC"/>
-      <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Hóa thẩm thấu màng và động cơ quay ATP synthase (F0 - F1)</text>
+      <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Hóa thẩm thấu màng và động cơ quay ATP synthase (F0 và F1)</text>
       <rect x="60" y="135" width="600" height="46" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
       <text x="150" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">Khoang gian màng (Nồng độ H+ cao)</text>
       <text x="150" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">Chất nền ty thể (Nồng độ H+ thấp)</text>
@@ -349,7 +349,7 @@ const BESPOKE_DIAGRAMS: BespokeDiagram[] = [
     captionVi: 'Self-Attention cho phép mỗi token tính độ tương hợp trực tiếp với mọi token khác trong câu thông qua ma trận Q, K, V, giải quyết bài toán phụ thuộc xa.',
     relatedLessonIds: ['les-21-15', 'les-21-17'],
     body: `<rect width="720" height="400" fill="#F8FAFC"/>
-      <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Cơ chế Self-Attention (Query - Key - Value) trong Transformer</text>
+      <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Cơ chế Self-Attention (Query, Key và Value) trong Transformer</text>
       <rect x="80" y="295" width="560" height="44" rx="8" fill="#E2E8F0" stroke="#475569"/>
       <text x="360" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Chuỗi token nhúng + mã hóa vị trí: [ Con mèo | trèo | lên | mái ]</text>
       <rect x="95" y="195" width="145" height="52" rx="6" fill="#DBEAFE" stroke="#1D4ED8"/><text x="167" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">Query (Q)</text>
@@ -369,11 +369,11 @@ const BESPOKE_DIAGRAMS: BespokeDiagram[] = [
     captionVi: 'Hiệu suất nhiệt lý tưởng của chu trình Otto tăng theo tỷ số nén xi-lanh nhưng bị giới hạn thực tế bởi hiện tượng kích nổ nhiên liệu.',
     relatedLessonIds: ['les-22-13', 'les-dd-22-04'],
     body: `<rect width="720" height="400" fill="#F8FAFC"/>
-      <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Giản đồ áp suất - thể tích (P-V) của chu trình Otto bốn kỳ</text>
+      <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">Giản đồ áp suất và thể tích (P-V) của chu trình Otto bốn kỳ</text>
       <line x1="120" y1="320" x2="580" y2="320" stroke="#334155" stroke-width="2"/>
       <line x1="120" y1="70" x2="120" y2="320" stroke="#334155" stroke-width="2"/>
       <path d="M 500 280 Q 320 265 210 175 L 210 90 Q 325 145 500 230 Z" fill="#DBEAFE" fill-opacity="0.65" stroke="#1D4ED8" stroke-width="3"/>
-      <text x="200" y="135" text-anchor="end" font-size="12" font-weight="700" fill="#DC2626">Đốt cháy đẳng tích (Cung nhiệt)</text>
+      <text x="210" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#DC2626">Đốt cháy đẳng tích (Cung nhiệt)</text>
       <text x="375" y="130" font-size="12" font-weight="700" fill="#1D4ED8">Giãn nở sinh công</text>
       <text x="345" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Công cơ học hữu ích</text>
       <text x="530" y="255" font-size="11" font-weight="700" fill="#0F766E">Thải nhiệt</text>
