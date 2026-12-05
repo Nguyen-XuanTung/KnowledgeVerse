@@ -7,7 +7,7 @@ Số liệu tổng hợp trực tiếp từ `scripts/lib/corpusStats.ts` và ki�
 - Sơ đồ minh họa dạng ảnh raster (`diagram_raster`): 8
 - Sơ đồ vector SVG biên soạn nguyên bản: 71
 - Tài nguyên hình ảnh đã kiểm định ngữ nghĩa khớp bài học (`verified_semantic`): 172 / 172
-- Tổng lượt gắn kết hình ảnh trong các bài học: 993
+- Tổng lượt gắn kết hình ảnh trong các bài học: 1066
 - Tổng số video trong danh mục kiểm định: 207 / mục tiêu 600 (còn hoạt động: 207)
 - Phân bố ngôn ngữ video hoạt động: Tiếng Việt 20, Tiếng Anh 187
 - Hỗ trợ nhúng `youtube-nocookie`: 207 (chỉ mở liên kết ngoài: 0)
