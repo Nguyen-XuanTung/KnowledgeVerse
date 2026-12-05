@@ -1,6 +1,8 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadCorpus, ROOT_DIR } from './lib/contentLoader.ts';
+import { computeCanonicalStats } from './lib/corpusStats.ts';
 
 function removeDiacritics(input: string): string {
   return input
@@ -194,30 +196,39 @@ function main() {
 
   writeJson(path.join(outDir, 'search-index.json'), searchDocs);
 
-  // Auto-generate ASSET_MANIFEST.json and IMAGE_CREDITS.md from single source of truth
-  writeJson(path.join(ROOT_DIR, 'ASSET_MANIFEST.json'), {
-    generatedAt: new Date().toISOString(),
-    totalAssets: publishedAssets.length,
-    assets: publishedAssets,
+  const stats = computeCanonicalStats(corpus);
+  const contentHash = crypto
+    .createHash('sha256')
+    .update(
+      JSON.stringify({
+        lessons: stats.publishedLessons,
+        assets: stats.assetsPublished,
+        videos: stats.videosAvailable,
+        quizzes: stats.quizzes,
+        simulations: stats.simulationsTotal,
+        searchDocs: searchDocs.length,
+      }),
+    )
+    .digest('hex')
+    .slice(0, 12);
+
+  writeJson(path.join(ROOT_DIR, 'public', 'version.json'), {
+    appVersion: '1.1.0',
+    contentVersion: contentHash,
+    builtAt: new Date().toISOString(),
+    stats: {
+      lessons: stats.publishedLessons,
+      discoveryLessons: stats.publishedDiscoveryLessons,
+      deepDives: stats.publishedDeepDives,
+      assets: stats.assetsPublished,
+      videos: stats.videosAvailable,
+      quizzes: stats.quizzes,
+      simulations: stats.simulationsTotal,
+    },
   });
 
-  const creditsLines = [
-    '# Image and Media Credits',
-    '',
-    'Generated directly from `content/registries/assets.json` and `content/registries/licenses.json`.',
-    '',
-    '| Asset ID | Title | Kind | Creator | License | Attribution | Source URL |',
-    '| --- | --- | --- | --- | --- | --- | --- |',
-    ...publishedAssets.map(
-      (a) =>
-        `| \`${a.assetId}\` | ${a.title.replace(/\|/g, '/')} | ${a.mediaKind} | ${a.creator.replace(/\|/g, '/')} | ${a.license} | ${a.attribution.replace(/\|/g, '/')} | ${a.sourceUrl} |`,
-    ),
-    '',
-  ];
-  fs.writeFileSync(path.join(ROOT_DIR, 'IMAGE_CREDITS.md'), creditsLines.join('\n'), 'utf8');
-
   console.log(
-    `Built public/content/: ${publishedLessons.length} published lessons across ${corpus.domains.length} domains, ${searchDocs.length} search documents, ${publishedAssets.length} assets.`,
+    `Built public/content/: ${publishedLessons.length} published lessons across ${corpus.domains.length} domains, ${searchDocs.length} search documents, ${publishedAssets.length} assets (version ${contentHash}).`,
   );
 }
 

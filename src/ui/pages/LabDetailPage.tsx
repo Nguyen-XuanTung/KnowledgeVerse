@@ -17,7 +17,7 @@ export function LabDetailPage() {
   }
 
   return (
-    <div style={{ display: 'grid', gap: '1.25rem' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.25rem' }}>
       <div>
         <Link to="/labs" className="btn btn-sm btn-ghost">
           <ArrowLeft size={15} aria-hidden="true" />

@@ -1,4 +1,4 @@
-const APP_SHELL_CACHE = 'kv-shell-v1';
+const APP_SHELL_CACHE = 'kv-shell-v1.1';
 const OFFLINE_PACK_CACHE = 'kv-offline-packs-v1';
 const SHELL_ASSETS = [
   '/',
@@ -29,6 +29,12 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -36,8 +42,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never cache private or dynamic API endpoints in Service Worker
-  if (url.pathname.startsWith('/api/')) return;
+  // Never cache private API endpoints or fresh version descriptor in Service Worker
+  if (url.pathname.startsWith('/api/') || url.pathname === '/version.json') return;
 
   // For navigation requests, network first with app-shell fallback for offline SPA routing
   if (req.mode === 'navigate') {
@@ -50,12 +56,31 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // For downloaded content packs & local media: cache-first in offline pack cache or shell cache
+  // For /content/* JSON packs: network-first so v1.1 upgrades replace stale v1.0 JSON cleanly while preserving offline fallback
+  if (url.pathname.startsWith('/content/')) {
+    event.respondWith(
+      fetch(req)
+        .then((resp) => {
+          if (resp.ok) {
+            const copy = resp.clone();
+            caches.open(OFFLINE_PACK_CACHE).then((c) => c.put(req, copy));
+          }
+          return resp;
+        })
+        .catch(async () => {
+          const cached = await caches.match(req);
+          return cached || Response.error();
+        }),
+    );
+    return;
+  }
+
+  // For immutable hashed /assets/* and local media: cache-first with shell update
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((resp) => {
-        if (resp.ok && (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/'))) {
+        if (resp.ok && (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/media/'))) {
           const copy = resp.clone();
           caches.open(APP_SHELL_CACHE).then((c) => c.put(req, copy));
         }

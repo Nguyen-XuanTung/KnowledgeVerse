@@ -1,6 +1,7 @@
-import { Compass, FlaskConical, Home, Library, Moon, Search, Settings, Sun } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { Compass, FlaskConical, Home, Library, Moon, RefreshCw, Search, Settings, Sun } from 'lucide-react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { applyPwaUpdate, subscribePwaUpdate } from '../../infrastructure/pwaUpdater.ts';
 
 interface LayoutProps {
   theme: 'light' | 'dark';
@@ -17,6 +18,9 @@ const NAV_ITEMS = [
 
 export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
   const location = useLocation();
+  const [updateVersion, setUpdateVersion] = useState<string | null>(null);
+
+  useEffect(() => subscribePwaUpdate((v) => setUpdateVersion(v)), []);
   const isExploreGroup =
     location.pathname.startsWith('/explore') ||
     location.pathname.startsWith('/domain') ||
@@ -82,6 +86,30 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
       </header>
 
       <main className="app-main" id="main-content">
+        {updateVersion && (
+          <div
+            role="status"
+            aria-live="polite"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem',
+              padding: '0.65rem 0.9rem',
+              marginBottom: '0.9rem',
+              borderRadius: 'var(--radius-sm)',
+              border: '1px solid var(--accent-primary)',
+              background: 'var(--bg-surface)',
+              fontSize: '0.88rem',
+            }}
+          >
+            <span>Phiên bản học liệu mới ({updateVersion}) đã sẵn sàng. Tiến độ cục bộ vẫn được giữ nguyên.</span>
+            <button type="button" className="btn btn-sm btn-primary" onClick={applyPwaUpdate}>
+              <RefreshCw size={14} aria-hidden="true" />
+              <span>Cập nhật ngay</span>
+            </button>
+          </div>
+        )}
         {children}
       </main>
 

@@ -46,7 +46,7 @@ export function SimulationStage({ spec }: { spec: SimSpec }) {
   };
 
   return (
-    <div style={{ display: 'grid', gap: '1rem' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1rem' }}>
       <div className="notice-box">
         <strong>Câu hỏi khám phá:</strong> {spec.explorationQuestion}
       </div>
@@ -56,7 +56,7 @@ export function SimulationStage({ spec }: { spec: SimSpec }) {
           <span className="badge badge-info">
             {spec.modelType === 'quantitative' ? 'Mô hình định lượng có phương trình' : 'Mô hình minh họa cơ chế'}
           </span>
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
             {spec.animated && (
               <>
                 <button type="button" className="btn btn-sm" onClick={() => setRunning((r) => !r)}>
