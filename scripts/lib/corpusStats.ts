@@ -47,6 +47,7 @@ export interface CanonicalStats {
   videosWithManualViCaptions: number;
   videosWithAutoViCaptions: number;
   videosWithAutoTranslateViOnly: number;
+  videosWithNoViCaptions: number;
   simulationsTotal: number;
   simulationsCoreTotal: number;
   simulationsWhatIfTotal: number;
@@ -58,12 +59,15 @@ export interface CanonicalStats {
   whatIfDraft: number;
   whatIfCandidatesTotal: number;
   whatIfCandidatesByStatus: Record<string, number>;
+  whatIfCompletionByGroup: Record<string, { published: number; candidates: number }>;
   whatIfWithCalculation: number;
+  whatIfWithReproducibleCalc: number;
   whatIfWithInteractiveCalculation: number;
   whatIfWithImages: number;
   whatIfWithSvg: number;
   whatIfWithVideos: number;
   whatIfWithSimulations: number;
+  whatIfWithQuiz: number;
   whatIfQuizzes: number;
   whatIfClaims: number;
   editorialCollections: number;
@@ -147,14 +151,18 @@ export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStat
   const videosEnglish = videosAvailable.filter((v) => v.language === 'en').length;
   const videosEmbeddable = videosAvailable.filter((v) => v.embedStatus === 'embeddable').length;
   const videosExternalOnly = videosAvailable.filter((v) => v.embedStatus === 'external_only').length;
-  const videosWithManualViCaptions = videosAvailable.filter(
-    (v) => v.vietnameseSubtitleKind === 'manual_vi' || v.captionAvailability === 'verified_captions',
-  ).length;
-  const videosWithAutoViCaptions = videosAvailable.filter(
-    (v) => v.vietnameseSubtitleKind === 'auto_vi' || v.captionAvailability === 'auto_captions',
-  ).length;
+  // Mutually exclusive Vietnamese subtitle buckets derived strictly from vietnameseSubtitleKind
+  const videosWithManualViCaptions = videosAvailable.filter((v) => v.vietnameseSubtitleKind === 'manual_vi').length;
+  const videosWithAutoViCaptions = videosAvailable.filter((v) => v.vietnameseSubtitleKind === 'auto_vi').length;
   const videosWithAutoTranslateViOnly = videosAvailable.filter(
-    (v) => v.vietnameseSubtitleKind === 'auto_translate_only' || v.captionAvailability === 'auto_translated',
+    (v) => v.vietnameseSubtitleKind === 'auto_translate_only',
+  ).length;
+  const videosWithNoViCaptions = videosAvailable.filter(
+    (v) => (v.vietnameseSubtitleKind ?? 'none') === 'none',
+  ).length;
+  // Original/source caption verification counted separately from Vietnamese manual subtitles
+  const videosWithVerifiedCaptions = videosAvailable.filter(
+    (v) => v.captionAvailability === 'verified_captions',
   ).length;
 
   const simulationsWhatIfTotal = SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if').length;
@@ -163,12 +171,26 @@ export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStat
   const simulationsIllustrative = SIMULATION_CATALOG.filter((s) => s.modelType === 'illustrative_model').length;
 
   const whatIfCandidatesByStatus: Record<string, number> = {};
+  const whatIfCompletionByGroup: Record<string, { published: number; candidates: number }> = {};
+  for (const grp of corpus.whatIfGroups) {
+    whatIfCompletionByGroup[grp.id] = { published: 0, candidates: 0 };
+  }
+  for (const w of publishedWhatIf) {
+    const slot = whatIfCompletionByGroup[w.groupId];
+    if (slot) slot.published += 1;
+  }
   for (const c of corpus.whatIfCandidates) {
     whatIfCandidatesByStatus[c.status] = (whatIfCandidatesByStatus[c.status] ?? 0) + 1;
+    const slot = whatIfCompletionByGroup[c.groupId];
+    if (slot) slot.candidates += 1;
   }
 
   const assetById = new Map(publishedAssets.map((a) => [a.assetId, a]));
+  const quizLessonIds = new Set(corpus.whatIfQuizzes.map((q) => q.lessonId));
   const whatIfWithCalculation = publishedWhatIf.filter((w) => Boolean(w.calculationBlock)).length;
+  const whatIfWithReproducibleCalc = publishedWhatIf.filter(
+    (w) => Boolean(w.calculationBlock && w.calculationBlock.steps.length > 0),
+  ).length;
   const whatIfWithInteractiveCalculation = publishedWhatIf.filter(
     (w) => Boolean(w.calculationBlock?.computePreset && w.calculationBlock.interactiveInputs?.length),
   ).length;
@@ -180,6 +202,7 @@ export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStat
   ).length;
   const whatIfWithVideos = publishedWhatIf.filter((w) => w.videoIds.length > 0).length;
   const whatIfWithSimulations = publishedWhatIf.filter((w) => Boolean(w.simulationId)).length;
+  const whatIfWithQuiz = publishedWhatIf.filter((w) => quizLessonIds.has(w.id)).length;
   const whatIfQuizzes = corpus.whatIfQuizzes.filter((q) => publishedWhatIfIds.has(q.lessonId)).length;
   const whatIfClaims = corpus.claims.filter((c) => c.lessonId.startsWith('wi-')).length;
 
@@ -223,10 +246,11 @@ export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStat
     videosEnglish,
     videosEmbeddable,
     videosExternalOnly,
-    videosWithVerifiedCaptions: videosWithManualViCaptions,
+    videosWithVerifiedCaptions,
     videosWithManualViCaptions,
     videosWithAutoViCaptions,
     videosWithAutoTranslateViOnly,
+    videosWithNoViCaptions,
     simulationsTotal: SIMULATION_CATALOG.length,
     simulationsCoreTotal,
     simulationsWhatIfTotal,
@@ -237,12 +261,15 @@ export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStat
     whatIfDraft: draftWhatIf.length,
     whatIfCandidatesTotal: corpus.whatIfCandidates.length,
     whatIfCandidatesByStatus,
+    whatIfCompletionByGroup,
     whatIfWithCalculation,
+    whatIfWithReproducibleCalc,
     whatIfWithInteractiveCalculation,
     whatIfWithImages,
     whatIfWithSvg,
     whatIfWithVideos,
     whatIfWithSimulations,
+    whatIfWithQuiz,
     whatIfQuizzes,
     whatIfClaims,
     editorialCollections: corpus.editorialCollections.length,

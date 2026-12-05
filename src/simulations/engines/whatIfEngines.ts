@@ -1,3 +1,4 @@
+import { computeCrowdJumpRecoil, computeLorentzGamma } from '../../domain/calculations/whatIfCalculators.ts';
 import { createSeededRng } from '../core/mathCore.ts';
 import type { SimComputeFn, SimFrame, SimShape } from '../types.ts';
 
@@ -42,11 +43,9 @@ export const whatIfEngines: Record<string, SimComputeFn> = {
     const jumpH = p.jumpHeightM ?? 0.3;
     const globalRatio = p.globalDistribution ?? 1; // 0 = concentrated, 1 = spherical distributed
 
-    const crowdMass = popB * 1e9 * massKg;
-    const earthMass = 5.972e24;
-    const recoilIdeal = (crowdMass / (crowdMass + earthMass)) * jumpH;
+    const { crowdMassKg: crowdMass, recoilM: recoilIdeal, protonDiameterRatio, bohrRadiusInvRatio, potentialEnergyJ: potEnergyJ } =
+      computeCrowdJumpRecoil(popB, massKg, jumpH);
     const effectiveRecoil = recoilIdeal * (1 - 0.99 * globalRatio);
-    const potEnergyJ = crowdMass * 9.81 * jumpH;
     const bounce = Math.abs(Math.sin(t * 2.2));
     const personY = 175 - bounce * 42;
     const exRecoil = Math.min(18, (1 - 0.85 * globalRatio) * 14 * bounce);
@@ -56,7 +55,7 @@ export const whatIfEngines: Record<string, SimComputeFn> = {
       { kind: 'circle', x: 300, y: 245 + exRecoil, r: 78, fill: '#DBEAFE', stroke: '#1D4ED8', strokeWidth: 2, label: 'Trái Đất' },
       { kind: 'rect', x: 265, y: personY, w: 70, h: 22, fill: '#FEF3C7', stroke: '#B45309', label: `${popB} tỷ người` },
       { kind: 'line', x1: 300, y1: 162, x2: 300, y2: personY + 12, stroke: '#16A34A', strokeWidth: 2, dashed: true },
-      { kind: 'text', x: 300, y: 344, text: globalRatio > 0.5 ? 'Phân bố hình cầu: xung lượng hướng tâm triệt tiêu gần hoàn toàn' : 'Tập trung 1 điểm: giật lùi ~10^-14 m rồi hồi vị khi tiếp đất', align: 'center', size: 11, color: '#334155' },
+      { kind: 'text', x: 300, y: 344, text: globalRatio > 0.5 ? 'Phân bố hình cầu: xung lượng hướng tâm triệt tiêu gần hoàn toàn' : `Tập trung 1 điểm: giật lùi ~${Math.round(protonDiameterRatio)} lần đường kính proton rồi hồi vị`, align: 'center', size: 11, color: '#334155' },
     ];
     return {
       width: W,
@@ -65,11 +64,12 @@ export const whatIfEngines: Record<string, SimComputeFn> = {
       readouts: [
         { label: 'Tổng khối lượng đám đông', value: sciStr(crowdMass), unit: 'kg' },
         { label: 'Dịch chuyển Trái Đất lý thuyết', value: sciStr(effectiveRecoil), unit: 'm' },
+        { label: 'So với proton / bán kính Bohr', value: globalRatio > 0.5 ? 'Triệt tiêu' : `~${Math.round(protonDiameterRatio)}x / 1:${Math.round(bohrRadiusInvRatio)}`, unit: '' },
         { label: 'Thế năng cơ học toàn đám đông', value: sciStr(potEnergyJ), unit: 'J' },
       ],
       interpretation: globalRatio > 0.5
-        ? 'Khi con người đứng rải khắp bề mặt cầu Trái Đất, tổng động lượng gần như triệt tiêu theo vectơ đối xứng.'
-        : 'Khi tập trung lý tưởng hóa tại một vùng, Trái Đất chỉ dịch chuyển cỡ phần trăm kích thước nguyên tử hiđrô rồi trở lại vị trí cũ.',
+        ? 'Khi con người đứng rải khắp bề mặt cầu Trái Đất, các xung lực hướng tâm đối xứng triệt tiêu gần như hoàn toàn.'
+        : `Khi gom toàn bộ ${popB} tỷ người tại một vùng lý tưởng hóa, độ dịch chuyển ~${sciStr(effectiveRecoil)} m tương đương ~${Math.round(protonDiameterRatio)} lần đường kính proton (~1/${Math.round(bohrRadiusInvRatio)} bán kính Bohr nguyên tử hydro) rồi hồi vị khi tiếp đất.`,
     };
   },
 
@@ -133,15 +133,30 @@ export const whatIfEngines: Record<string, SimComputeFn> = {
 
   // 04. Variable Speed of Light & Relativistic Lorentz Gamma
   'sim-wi-04': (p) => {
-    const speedFrac = Math.min(0.995, p.beta ?? 0.8);
+    const rawBeta = p.beta ?? 0.8;
+    const curGamma = computeLorentzGamma(rawBeta);
     const pts: Array<[number, number]> = [];
     for (let i = 0; i <= 40; i++) {
-      const b = 0.05 + (i / 40) * 0.94;
-      const g = 1 / Math.sqrt(1 - b * b);
+      const b = (i / 40) * 0.99;
+      const g = computeLorentzGamma(b) ?? 1;
       const y = H - 55 - Math.min(230, (g - 1) * 26);
       pts.push([68 + b * 470, y]);
     }
-    const curGamma = 1 / Math.sqrt(1 - speedFrac * speedFrac);
+    if (curGamma === null) {
+      return makeChartFrame(
+        'Độ giãn nở thời gian theo tỷ số vận tốc v/c',
+        pts,
+        '#DC2626',
+        'v / c',
+        'Hệ số gamma',
+        [
+          { label: 'Tham số v/c nhập', value: String(rawBeta), unit: '' },
+          { label: 'Hệ số Lorentz gamma', value: 'Ngoài miền [0, 1)', unit: '' },
+        ],
+        `Tham số v/c = ${rawBeta} vượt ngoài nửa khoảng [0, 1) hợp lệ của thuyết tương đối hẹp.`,
+      );
+    }
+    const gStr = Number(curGamma.toPrecision(6)).toString();
     return makeChartFrame(
       'Độ giãn nở thời gian theo tỷ số vận tốc v/c',
       pts,
@@ -149,11 +164,14 @@ export const whatIfEngines: Record<string, SimComputeFn> = {
       'v / c',
       'Hệ số gamma',
       [
-        { label: 'Hệ số Lorentz gamma', value: curGamma.toFixed(2), unit: 'lần' },
-        { label: '1 giờ trên tàu ứng với Trái Đất', value: curGamma.toFixed(2), unit: 'giờ' },
+        { label: 'Tỷ số vận tốc sử dụng v/c', value: String(rawBeta), unit: '' },
+        { label: 'Hệ số Lorentz gamma', value: gStr, unit: 'lần' },
+        { label: '1 giờ trên tàu ứng với Trái Đất', value: gStr, unit: 'giờ' },
       ],
-      'Khi v tiến sát tốc độ ánh sáng, đồng hồ người chuyển động chạy chậm hơn đáng kể so với hệ quy chiếu đứng yên.',
-      [{ kind: 'circle', x: 68 + speedFrac * 470, y: H - 55 - Math.min(230, (curGamma - 1) * 26), r: 5, fill: '#DC2626' }],
+      rawBeta === 0
+        ? 'Tại v/c = 0, hệ số Lorentz bằng đúng 1 và không có giãn nở thời gian.'
+        : `Tại v/c = ${rawBeta}, hệ số Lorentz đạt ${gStr}, tức đồng hồ đứng yên trôi nhanh gấp ${gStr} lần đồng hồ trên tàu.`,
+      [{ kind: 'circle', x: 68 + rawBeta * 470, y: H - 55 - Math.min(230, (curGamma - 1) * 26), r: 5, fill: '#DC2626' }],
     );
   },
 

@@ -83,6 +83,17 @@ function main() {
 
   const collections: EditorialCollection[] = [];
 
+  const jaccardSets = (a: Set<string>, bIds: string[]): number => {
+    let inter = 0;
+    for (const id of bIds) if (a.has(id)) inter++;
+    return inter / (a.size + bIds.length - inter);
+  };
+
+  const hasHighOverlap = (candidateIds: string[]): boolean => {
+    const s = new Set(candidateIds);
+    return collections.some((existing) => jaccardSets(s, existing.itemIds) >= 0.5);
+  };
+
   const addCollection = (spec: {
     index: number;
     slugSeed: string;
@@ -94,23 +105,39 @@ function main() {
     lessonIds: string[];
   }) => {
     const id = `ecol-${String(spec.index).padStart(3, '0')}`;
-    let validWi = pickUnique(spec.whatIfIds.filter((x) => wiMap.has(x)), 6);
-    if (validWi.length < 3) {
-      const fill = publishedWhatIf
-        .slice((spec.index * 5) % publishedWhatIf.length)
-        .concat(publishedWhatIf)
-        .map((w) => w.id);
-      validWi = pickUnique([...validWi, ...fill], 4);
+    const validWiPool = pickUnique(spec.whatIfIds.filter((x) => wiMap.has(x)), 20);
+    const validLesPool = pickUnique(spec.lessonIds.filter((x) => lesMap.has(x)), 10);
+
+    // Ensure baseline minimum size while keeping distinct combinations across all 100 collections
+    const rotatedWi = publishedWhatIf
+      .slice((spec.index * 7) % publishedWhatIf.length)
+      .concat(publishedWhatIf)
+      .map((w) => w.id);
+    const rotatedLes = publishedLessons
+      .slice((spec.index * 11) % publishedLessons.length)
+      .concat(publishedLessons)
+      .map((l) => l.id);
+
+    const wiPool = pickUnique([...validWiPool, ...rotatedWi], 40);
+    const lesPool = pickUnique([...validLesPool, ...rotatedLes], 20);
+
+    let validWi = wiPool.slice(0, Math.min(5, Math.max(3, validWiPool.length || 4)));
+    let validLes = lesPool.slice(0, 2);
+    let itemIds = pickUnique([...validWi, ...validLes], 8);
+
+    // If pairwise Jaccard >= 0.5 with any existing collection, swap/rotate extra distinctive items until < 0.5
+    let attempt = 0;
+    while (hasHighOverlap(itemIds) && attempt < 30) {
+      attempt++;
+      const wiAnchor = validWiPool.slice(0, Math.max(1, 3 - Math.floor(attempt / 6)));
+      const lesAnchor = validLesPool.slice(0, 1);
+      const wiOffset = (attempt * 3 + spec.index) % wiPool.length;
+      const lesOffset = (attempt * 2 + spec.index) % lesPool.length;
+      validWi = pickUnique([...wiAnchor, ...rotatedWi.slice(wiOffset)], 5);
+      validLes = pickUnique([...lesAnchor, ...rotatedLes.slice(lesOffset)], 2);
+      itemIds = pickUnique([...validWi, ...validLes], 7);
     }
 
-    let validLes = pickUnique(spec.lessonIds.filter((x) => lesMap.has(x)), 2);
-    if (validLes.length === 0) {
-      const firstWi = wiMap.get(validWi[0]!);
-      const linked = firstWi?.knowledgeLinks.map((k) => k.lessonId).filter((x) => lesMap.has(x)) ?? [];
-      validLes = pickUnique([...linked, publishedLessons[spec.index % publishedLessons.length]!.id], 2);
-    }
-
-    const itemIds = pickUnique([...validWi, ...validLes], 8);
     let slug = toAsciiSlug(spec.slugSeed);
     if (usedSlugs.has(slug)) slug = `${slug}-${spec.index}`;
     usedSlugs.add(slug);

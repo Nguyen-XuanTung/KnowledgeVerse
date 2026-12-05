@@ -10,7 +10,7 @@
 
 - Hệ thống phân loại tri thức nền: 24 lĩnh vực, 240 nhánh kiến thức, 72 lộ trình học, đồ thị tri thức 648 khái niệm với 1401 liên kết (DAG không vòng lặp).
 - Bài học nền xuất bản: 720 bài (600 khám phá, 120 chuyên sâu Deep Dive), 0 bài nháp.
-- Chuyên mục What If? | Nếu như: 180 bài xuất bản trên 30 nhóm chủ đề (177 bài có khối phép tính, 13 bài tương tác tham số, 0 nháp), 900 câu hỏi dự phòng đã phân loại.
+- Chuyên mục What If? | Nếu như: 180 bài xuất bản trên 30 nhóm chủ đề (177 bài có phép tính tái lập, 13 bài tương tác tham số, 180 bài có ảnh, 179 bài có SVG, 128 bài có video, 157 bài có mô phỏng, 180 bài có quiz, 0 nháp), 900 câu hỏi dự phòng đã phân loại.
 - Tổng bài viết toàn KnowledgeVerse: 900 bài xuất bản; 100 bộ sưu tập biên tập.
 - Câu hỏi kiểm tra hiểu biết: 1800 câu (nền) + 541 câu (What If?) = 2341 câu; 300 Hiểu lầm và Sự thật, 30 Câu hỏi lớn.
 - Khám phá trực quan và tương tác: 40 dòng thời gian, 30 bản đồ chuyên đề, 90 phòng thí nghiệm tương tác (60 nền + 30 mới cho What If?; phân loại: 82 định lượng, 8 minh họa cơ chế).

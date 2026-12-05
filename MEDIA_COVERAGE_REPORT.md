@@ -10,7 +10,8 @@ Số liệu tổng hợp trực tiếp từ `scripts/lib/corpusStats.ts` và ki�
 - Tổng lượt gắn kết hình ảnh trong các bài học: 1751
 - Tổng số video trong danh mục kiểm định: 244 (hoạt động: 244, gồm 207 nền và 37 bổ sung cho What If?)
 - Phân bố ngôn ngữ video hoạt động: Tiếng Việt 21, Tiếng Anh 223
-- Hỗ trợ nhúng `youtube-nocookie`: 244 (chỉ mở liên kết ngoài: 0)
+- Hỗ trợ nhúng `youtube-nocookie`: 244 (chỉ mở liên kết ngoài: 0; phụ đề gốc đã xác minh: 83)
 - Video có phụ đề tiếng Việt do tác giả cung cấp (`manual_vi`): 83
 - Video có phụ đề tiếng Việt tự động nhận dạng giọng nói (`auto_vi`): 20
 - Video chỉ hỗ trợ dịch máy từ phụ đề gốc (`auto_translate_only`): 140
+- Video chưa có phụ đề tiếng Việt (`none`): 1

@@ -8,6 +8,8 @@ const EMOJI_RE = /\p{Extended_Pictographic}/u;
 
 const BANNED_CLICHES = [
   'hành trình đầy kỳ thú',
+  'hãy cùng khám phá hành trình kỳ thú',
+  'hãy tưởng tượng một thế giới',
   'trong thế giới không ngừng thay đổi',
   'minh chứng cho sức mạnh vô hạn',
   'chìa khóa mở ra cánh cửa',
