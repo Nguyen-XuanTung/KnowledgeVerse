@@ -353,9 +353,7 @@ export function LessonReaderPage() {
             <h2>Cơ chế vận hành</h2>
             {renderParagraphs(lesson.exploreSections.mechanism)}
 
-            {lessonAssets.slice(2).map((asset) => (
-              <FigureLightbox key={asset.assetId} asset={asset} />
-            ))}
+            {lessonAssets[2] && <FigureLightbox asset={lessonAssets[2]} />}
 
             <h2>Hiểu lầm thường gặp</h2>
             <ul>
@@ -363,6 +361,9 @@ export function LessonReaderPage() {
                 <li key={idx}>{m}</li>
               ))}
             </ul>
+
+            {mode === 'explore' &&
+              lessonAssets.slice(3).map((asset) => <FigureLightbox key={asset.assetId} asset={asset} />)}
 
             <h2>Ứng dụng và hiện diện trong đời sống</h2>
             <ul>
@@ -380,6 +381,10 @@ export function LessonReaderPage() {
 
             <h2>Phân tích cơ chế chuyên sâu</h2>
             {renderParagraphs(lesson.deepLayer.detailedMechanism)}
+
+            {lessonAssets.slice(3).map((asset) => (
+              <FigureLightbox key={asset.assetId} asset={asset} />
+            ))}
 
             <h2>Dữ liệu và bằng chứng thực nghiệm</h2>
             {renderParagraphs(lesson.deepLayer.empiricalData)}
