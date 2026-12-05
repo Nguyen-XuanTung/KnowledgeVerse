@@ -56,6 +56,7 @@ function main() {
   let updatedDeep = 0;
   const domainDir = path.join(ROOT_DIR, 'content', 'domains');
   for (const file of listJsonFiles(domainDir)) {
+    if (path.basename(file).startsWith('quizzes')) continue;
     const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (!Array.isArray(raw)) continue;
     let dirty = false;

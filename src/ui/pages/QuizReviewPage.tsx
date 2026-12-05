@@ -1,22 +1,24 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getDueSrsCards, updateSrsCard } from '../../domain/memory/memoryEngine.ts';
-import type { QuizQuestion } from '../../domain/schemas/index.ts';
+import type { AssetRecord, QuizQuestion } from '../../domain/schemas/index.ts';
 import { contentClient } from '../../infrastructure/contentClient.ts';
 import { kvDb } from '../../infrastructure/db.ts';
 import { QuizWidget } from '../components/QuizWidget.tsx';
 
 export function QuizReviewPage() {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
+  const [assetsById, setAssetsById] = useState<Map<string, AssetRecord>>(new Map());
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.all([kvDb.srsCards.toArray(), contentClient.getTaxonomy()])
-      .then(async ([cards, tax]) => {
+    Promise.all([kvDb.srsCards.toArray(), contentClient.getTaxonomy(), contentClient.getRegistries()])
+      .then(async ([cards, tax, reg]) => {
+        setAssetsById(new Map(reg.assets.map((a) => [a.assetId, a])));
         const due = getDueSrsCards(cards, new Date().toISOString(), 15);
         const picked: QuizQuestion[] = [];
         if (due.length > 0) {
-          const domIds = Array.from(new Set(tax.domains.slice(0, 6).map((d) => d.id)));
+          const domIds = Array.from(new Set(tax.domains.map((d) => d.id)));
           const shards = await Promise.all(domIds.map((id) => contentClient.getDomainShard(id).catch(() => null)));
           const allQ = shards.flatMap((s) => s?.quizzes ?? []);
           const qById = new Map(allQ.map((q) => [q.id, q]));
@@ -26,7 +28,6 @@ export function QuizReviewPage() {
           }
         }
         if (picked.length === 0) {
-          // Offer a quick mixed practice set from available domains
           const shards = await Promise.all(
             tax.domains.slice(0, 4).map((d) => contentClient.getDomainShard(d.id).catch(() => null)),
           );
@@ -60,6 +61,8 @@ export function QuizReviewPage() {
           <QuizWidget
             key={q.id}
             question={q}
+            asset={q.assetId ? assetsById.get(q.assetId) : undefined}
+            showLessonLink={true}
             onAnswered={async (question, ok) => {
               const existing = await kvDb.srsCards.get(question.id);
               const updated = updateSrsCard(existing, {

@@ -194,6 +194,17 @@ function main() {
   for (const quiz of corpus.quizzes) {
     if (!lessonIds.has(quiz.lessonId)) errors.push(`[quiz:${quiz.id}] Unknown lessonId ${quiz.lessonId}`);
     if (!sourceIds.has(quiz.sourceId)) errors.push(`[quiz:${quiz.id}] Unknown sourceId ${quiz.sourceId}`);
+    if (quiz.assetId && !assetIds.has(quiz.assetId)) errors.push(`[quiz:${quiz.id}] Unknown assetId ${quiz.assetId}`);
+    if (quiz.options && quiz.options.length > 0) {
+      for (const opt of quiz.options) {
+        if (opt !== quiz.correctAnswer) {
+          const rat = quiz.distractorRationales?.[opt]?.trim() ?? '';
+          if (rat.length < 8) {
+            errors.push(`[quiz:${quiz.id}] Missing or too brief distractorRationale for wrong option "${opt}"`);
+          }
+        }
+      }
+    }
   }
 
   for (const myth of corpus.myths) {

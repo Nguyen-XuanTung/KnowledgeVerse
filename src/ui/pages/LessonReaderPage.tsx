@@ -15,6 +15,7 @@ import type {
   AssetRecord,
   ClaimRecord,
   Lesson,
+  MasteryStage,
   QuizQuestion,
   SourceRecord,
   VideoRecord,
@@ -41,6 +42,37 @@ type DeepenKey =
   | 'simulation'
   | 'evidence'
   | 'further';
+
+const STAGE_RANK: Record<MasteryStage, number> = {
+  unread: 0,
+  read: 1,
+  recognized: 2,
+  understood: 3,
+  retained: 4,
+  applied: 5,
+};
+
+async function persistLessonProgress(
+  lessonId: string,
+  nextMode: ReadingMode,
+  scrollRatio: number,
+): Promise<void> {
+  const prev = await kvDb.progress.get(lessonId);
+  const clampedRatio = Number(Math.min(1, Math.max(0, scrollRatio)).toFixed(2));
+  const nextReadCompleted = Boolean(prev?.readCompleted) || clampedRatio > 0.85;
+  const candidateStage: MasteryStage = nextReadCompleted ? 'read' : 'unread';
+  const nextStage =
+    prev && STAGE_RANK[prev.stage] > STAGE_RANK[candidateStage] ? prev.stage : candidateStage;
+
+  await kvDb.progress.put({
+    lessonId,
+    stage: nextStage,
+    lastLayer: nextMode,
+    scrollRatio: clampedRatio,
+    readCompleted: nextReadCompleted,
+    updatedAt: new Date().toISOString(),
+  });
+}
 
 function renderParagraphs(text: string) {
   const parts = text
@@ -140,7 +172,7 @@ export function LessonReaderPage() {
     };
   }, [lessonId]);
 
-  // Track scroll progress & persist scroll restoration
+  // Track scroll progress & persist scroll restoration monotonically
   useEffect(() => {
     if (!lesson) return;
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -150,14 +182,7 @@ export function LessonReaderPage() {
       setScrollPct(Math.round(ratio * 100));
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => {
-        void kvDb.progress.put({
-          lessonId: lesson.id,
-          stage: ratio > 0.85 ? 'read' : 'unread',
-          lastLayer: mode,
-          scrollRatio: Number(ratio.toFixed(2)),
-          readCompleted: ratio > 0.85,
-          updatedAt: new Date().toISOString(),
-        });
+        void persistLessonProgress(lesson.id, mode, ratio);
       }, 400);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -189,6 +214,14 @@ export function LessonReaderPage() {
     setFontSize(size);
     document.documentElement.setAttribute('data-font-size', size);
     await saveUserPreferences({ fontSize: size });
+  };
+
+  const handleModeChange = (nextMode: ReadingMode) => {
+    setMode(nextMode);
+    if (!lesson) return;
+    const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / docH));
+    void persistLessonProgress(lesson.id, nextMode, ratio);
   };
 
   const handleBookmark = async () => {
@@ -322,13 +355,13 @@ export function LessonReaderPage() {
 
       {/* 3 Reading Modes */}
       <div className="chip-row" role="tablist" aria-label="Chế độ độ sâu bài đọc" style={{ marginBottom: '1.25rem' }}>
-        <button type="button" role="tab" aria-selected={mode === 'quick'} className="chip" aria-pressed={mode === 'quick'} onClick={() => setMode('quick')}>
+        <button type="button" role="tab" aria-selected={mode === 'quick'} className="chip" aria-pressed={mode === 'quick'} onClick={() => handleModeChange('quick')}>
           Đọc nhanh (1 phút)
         </button>
-        <button type="button" role="tab" aria-selected={mode === 'explore'} className="chip" aria-pressed={mode === 'explore'} onClick={() => setMode('explore')}>
+        <button type="button" role="tab" aria-selected={mode === 'explore'} className="chip" aria-pressed={mode === 'explore'} onClick={() => handleModeChange('explore')}>
           Khám phá (5 phút)
         </button>
-        <button type="button" role="tab" aria-selected={mode === 'deep'} className="chip" aria-pressed={mode === 'deep'} onClick={() => setMode('deep')}>
+        <button type="button" role="tab" aria-selected={mode === 'deep'} className="chip" aria-pressed={mode === 'deep'} onClick={() => handleModeChange('deep')}>
           Tìm hiểu chuyên sâu
         </button>
       </div>
@@ -508,6 +541,8 @@ export function LessonReaderPage() {
             <QuizWidget
               key={q.id}
               question={q}
+              asset={q.assetId ? assets.find((a) => a.assetId === q.assetId) : undefined}
+              simulationId={q.simulationId ?? lesson.simulationId}
               onAnswered={async (question, ok) => {
                 await kvDb.quizAttempts.put({
                   id: `${question.id}-${Date.now()}`,

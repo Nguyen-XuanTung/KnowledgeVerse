@@ -30,6 +30,8 @@ export const QuizQuestionSchema = z.object({
   acceptedAnswers: z.array(z.string()).optional(),
   correctAnswer: z.string().min(1),
   explanation: z.string().min(12),
+  keyTakeawayVi: z.string().min(8).optional(),
+  exampleVi: z.string().min(8).optional(),
   distractorRationales: z.record(z.string(), z.string()).default({}),
   sourceId: z.string().min(3),
   assetId: z.string().optional(),

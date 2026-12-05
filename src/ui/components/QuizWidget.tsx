@@ -1,15 +1,26 @@
-import { Check, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, Check, RotateCcw, X } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { gradeQuizAnswer } from '../../domain/memory/memoryEngine.ts';
-import type { QuizQuestion } from '../../domain/schemas/index.ts';
+import type { AssetRecord, QuizQuestion } from '../../domain/schemas/index.ts';
 import { labelVi, QUIZ_FORMAT_VI, QUIZ_SKILL_VI } from '../utils/labelsVi.ts';
+import { FigureLightbox } from './FigureLightbox.tsx';
 
 interface QuizWidgetProps {
   question: QuizQuestion;
+  asset?: AssetRecord;
+  simulationId?: string;
+  showLessonLink?: boolean;
   onAnswered?: (question: QuizQuestion, isCorrect: boolean) => void;
 }
 
-export function QuizWidget({ question, onAnswered }: QuizWidgetProps) {
+export function QuizWidget({
+  question,
+  asset,
+  simulationId,
+  showLessonLink = false,
+  onAnswered,
+}: QuizWidgetProps) {
   const [selected, setSelected] = useState('');
   const [textInput, setTextInput] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -19,6 +30,8 @@ export function QuizWidget({ question, onAnswered }: QuizWidgetProps) {
     question.format === 'true_false'
       ? ['Đúng', 'Sai']
       : question.options ?? [];
+
+  const effectiveSimId = question.simulationId ?? simulationId;
 
   const handleCheck = () => {
     const rawAnswer = question.format === 'fill_blank' ? textInput : selected;
@@ -43,6 +56,12 @@ export function QuizWidget({ question, onAnswered }: QuizWidgetProps) {
         <span className="badge">{labelVi(QUIZ_FORMAT_VI, question.format)}</span>
       </div>
       <p style={{ margin: '0 0 0.75rem 0', fontWeight: 500 }}>{question.prompt}</p>
+
+      {asset && (
+        <div style={{ marginBottom: '0.75rem' }}>
+          <FigureLightbox asset={asset} />
+        </div>
+      )}
 
       {question.format === 'fill_blank' ? (
         <input
@@ -104,22 +123,69 @@ export function QuizWidget({ question, onAnswered }: QuizWidgetProps) {
           role="status"
           style={{
             marginTop: '0.85rem',
-            padding: '0.75rem',
+            padding: '0.85rem',
             borderRadius: 'var(--radius-sm)',
             background: isCorrect ? 'var(--status-success-bg)' : 'var(--status-danger-bg)',
             border: `1px solid ${isCorrect ? 'var(--status-success)' : 'var(--status-danger)'}`,
             fontSize: '0.9rem',
+            display: 'grid',
+            gap: '0.45rem',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600, marginBottom: '4px' }}>
+          {/* 1. Correct answer verdict */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600 }}>
             {isCorrect ? <Check size={16} aria-hidden="true" /> : <X size={16} aria-hidden="true" />}
             <span>{isCorrect ? 'Chính xác' : `Chưa đúng. Đáp án đúng: ${question.correctAnswer}`}</span>
           </div>
-          <p style={{ margin: '0 0 0.4rem 0' }}>{question.explanation}</p>
-          {!isCorrect && question.distractorRationales[selected] && (
-            <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
-              <strong>Vì sao phương án bạn chọn chưa đúng:</strong> {question.distractorRationales[selected]}
-            </p>
+
+          {/* 2. Why selected option was wrong */}
+          {!isCorrect && (
+            <div style={{ fontSize: '0.86rem', color: 'var(--ink-primary)' }}>
+              <strong>Vì sao phương án bạn chọn chưa đúng:</strong>{' '}
+              {question.format === 'fill_blank'
+                ? `Bạn đã nhập "${textInput.trim()}". Hãy đối chiếu lại thuật ngữ hoặc giá trị cốt lõi theo đáp án chuẩn.`
+                : question.distractorRationales[selected] ??
+                  'Phương án này nhầm lẫn một điều kiện áp dụng hoặc chiều nhân quả của cơ chế đang xét.'}
+            </div>
+          )}
+
+          {/* 3. Core mechanism explanation */}
+          <div>
+            <strong>Cơ chế cốt lõi:</strong> {question.explanation}
+          </div>
+
+          {/* 4. Concrete example or key takeaway */}
+          {(question.exampleVi || question.keyTakeawayVi) && (
+            <div style={{ fontSize: '0.85rem', color: 'var(--ink-secondary)' }}>
+              {question.exampleVi && (
+                <div>
+                  <strong>Ví dụ minh họa:</strong> {question.exampleVi}
+                </div>
+              )}
+              {question.keyTakeawayVi && (
+                <div>
+                  <strong>Điểm nhớ nhanh:</strong> {question.keyTakeawayVi}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* 5. Quick review / practice links */}
+          {(showLessonLink || effectiveSimId) && (
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '0.15rem', fontSize: '0.84rem' }}>
+              {showLessonLink && (
+                <Link to={`/lesson/${question.lessonId}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
+                  <span>Xem lại bài học</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              )}
+              {effectiveSimId && (
+                <Link to={`/labs/${effectiveSimId}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
+                  <span>Thử trên mô phỏng</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              )}
+            </div>
           )}
         </div>
       )}
