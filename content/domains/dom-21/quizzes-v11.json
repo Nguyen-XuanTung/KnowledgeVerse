@@ -1,0 +1,578 @@
+[
+  {
+    "id": "quiz-21-101",
+    "domainId": "dom-21",
+    "lessonId": "les-21-11",
+    "conceptId": "con-21-01",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao hệ thống tìm kiếm dùng véc tơ đặc trưng (embedding) và độ tương đồng cosin lại tìm ra tài liệu liên quan tốt hơn hệ thống khớp từ khóa cứng ngay cả khi truy vấn và tài liệu không trùng từ?",
+    "options": [
+      "Vì các khái niệm cùng ngữ cảnh được ánh xạ thành các véc tơ chỉ gần về một hướng trong không gian nhiều chiều nên góc giữa chúng nhỏ",
+      "Vì độ tương đồng cosin tự động dịch toàn bộ văn bản sang tiếng Latin trước khi đếm số ký tự giống nhau",
+      "Vì hệ thống nhúng véc tơ xóa sạch mọi từ đồng nghĩa khỏi cơ sở dữ liệu",
+      "Vì véc tơ đặc trưng chỉ giữ lại các số nguyên tố xuất hiện trong văn bản"
+    ],
+    "correctAnswer": "Vì các khái niệm cùng ngữ cảnh được ánh xạ thành các véc tơ chỉ gần về một hướng trong không gian nhiều chiều nên góc giữa chúng nhỏ",
+    "explanation": "Biểu diễn phân bố ánh xạ những từ hoặc câu mang ý nghĩa tương đồng vào vùng lân cận nhau về góc pha, nên phép đo cosin nhận ra liên hệ ngữ nghĩa dù câu chữ bề mặt khác nhau.",
+    "distractorRationales": {
+      "Vì độ tương đồng cosin tự động dịch toàn bộ văn bản sang tiếng Latin trước khi đếm số ký tự giống nhau": "Cosin là phép đo hình học trên tích vô hướng của véc tơ số thực chứ không phải bộ dịch máy.",
+      "Vì hệ thống nhúng véc tơ xóa sạch mọi từ đồng nghĩa khỏi cơ sở dữ liệu": "Véc tơ đặc trưng giữ lại thông tin ngữ cảnh của cả từ gốc lẫn từ đồng nghĩa để đặt chúng cạnh nhau.",
+      "Vì véc tơ đặc trưng chỉ giữ lại các số nguyên tố xuất hiện trong văn bản": "Tọa độ véc tơ đặc trưng là các số thực liên tục học được từ mạng nơ ron, không phải danh sách số nguyên tố."
+    },
+    "sourceId": "src-mit-deep-learning-book"
+  },
+  {
+    "id": "quiz-21-102",
+    "domainId": "dom-21",
+    "lessonId": "les-21-11",
+    "conceptId": "con-21-03",
+    "format": "true_false",
+    "difficulty": "discovery",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Nếu hai văn bản bàn về cùng một chủ đề nhưng một văn bản dài gấp mười lần văn bản kia làm véc tơ tổng hợp dài hơn, độ tương đồng cosin vẫn có thể gần bằng 1 miễn là hướng hai véc tơ gần trùng nhau.",
+    "correctAnswer": "Đúng",
+    "explanation": "Đúng. Công thức cosin chia tích vô hướng cho tích độ dài của cả hai véc tơ nên đã chuẩn hóa biên độ độ lớn, chỉ còn nhạy với góc lệch hướng ngữ nghĩa giữa hai véc tơ.",
+    "distractorRationales": {
+      "Sai": "Khoảng cách đường thẳng Euclid chưa chuẩn hóa mới bị ảnh hưởng mạnh bởi độ dài tuyệt đối của véc tơ, còn cosin chỉ phụ thuộc vào góc giữa hai véc tơ."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-21-103",
+    "domainId": "dom-21",
+    "lessonId": "les-21-12",
+    "conceptId": "con-21-04",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Một mô hình đa thức bậc cao đạt sai số bằng 0 trên tập dữ liệu huấn luyện nhưng lại dự đoán sai lệch rất mạnh khi kiểm tra trên tập dữ liệu mới. Hiện tượng này phản ánh trạng thái nào?",
+    "options": [
+      "Quá khớp (overfitting) với phương sai cao do mô hình học thuộc cả nhiễu ngẫu nhiên của tập mẫu huấn luyện",
+      "Khớp thiếu (underfitting) với thiên kiến quá cao do mô hình quá đơn giản",
+      "Nhiễu bất khả kháng của tự nhiên bằng 0 trên toàn bộ không gian đầu vào",
+      "Hệ số phạt điều chuẩn L2 đang quá lớn làm mọi trọng số bị ép về 0"
+    ],
+    "correctAnswer": "Quá khớp (overfitting) với phương sai cao do mô hình học thuộc cả nhiễu ngẫu nhiên của tập mẫu huấn luyện",
+    "explanation": "Khi độ phức tạp mô hình quá cao so với lượng dữ liệu, đường dự đoán uốn lượn bám sát từng điểm nhiễu dẫn tới sai số huấn luyện gần 0 nhưng dao động mạnh và dự đoán kém trên dữ liệu chưa từng gặp.",
+    "distractorRationales": {
+      "Khớp thiếu (underfitting) với thiên kiến quá cao do mô hình quá đơn giản": "Khớp thiếu biểu hiện bằng sai số cao ngay trên cả tập huấn luyện lẫn tập kiểm tra.",
+      "Nhiễu bất khả kháng của tự nhiên bằng 0 trên toàn bộ không gian đầu vào": "Nếu không có nhiễu thì sai số tập kiểm tra sẽ không tăng vọt khi mô hình nắm đúng quy luật.",
+      "Hệ số phạt điều chuẩn L2 đang quá lớn làm mọi trọng số bị ép về 0": "Phạt điều chuẩn quá lớn kéo mô hình về trạng thái đơn giản gây khớp thiếu chứ không gây sai số huấn luyện bằng 0."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-21-104",
+    "domainId": "dom-21",
+    "lessonId": "les-21-12",
+    "conceptId": "con-21-06",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Trong một bài toán dự báo y khoa có 500 chỉ số sinh hóa đầu vào nhưng nhiều chỉ số bị dư thừa, kỹ sư muốn mô hình hồi quy tự động triệt tiêu các đặc trưng ít tác dụng về đúng trọng số 0 để dễ giải thích. Biện pháp nào phù hợp nhất?",
+    "options": [
+      "Áp dụng điều chuẩn L1 (Lasso) cộng phạt theo trị tuyệt đối của các trọng số vào hàm mất mát",
+      "Xóa bỏ hoàn toàn tập kiểm định để huấn luyện trên toàn bộ dữ liệu",
+      "Tăng bậc đa thức của tất cả 500 đặc trưng lên bậc 5",
+      "Thay đổi hàm mất mát thành tổng sai số bình phương không có số hạng phạt"
+    ],
+    "correctAnswer": "Áp dụng điều chuẩn L1 (Lasso) cộng phạt theo trị tuyệt đối của các trọng số vào hàm mất mát",
+    "explanation": "Miền ràng buộc dạng hình thoi sắc cạnh của chuẩn L1 thường tiếp xúc đường đồng mức sai số ngay tại các trục tọa độ, tự động đẩy trọng số của các biến không quan trọng về đúng 0 để tạo nghiệm thưa.",
+    "distractorRationales": {
+      "Xóa bỏ hoàn toàn tập kiểm định để huấn luyện trên toàn bộ dữ liệu": "Bỏ tập kiểm định làm mất thước đo phát hiện quá khớp chứ không chọn lọc đặc trưng.",
+      "Tăng bậc đa thức của tất cả 500 đặc trưng lên bậc 5": "Tăng bậc đa thức làm bùng nổ số tham số và khiến quá khớp trầm trọng hơn.",
+      "Thay đổi hàm mất mát thành tổng sai số bình phương không có số hạng phạt": "Không có số hạng phạt sẽ khiến mô hình giữ lại toàn bộ biến dư thừa và dễ bất ổn định."
+    },
+    "sourceId": "src-mit-deep-learning-book"
+  },
+  {
+    "id": "quiz-21-105",
+    "domainId": "dom-21",
+    "lessonId": "les-21-13",
+    "conceptId": "con-21-08",
+    "format": "multiple_choice",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Điểm khác biệt cốt lõi trong chiến lược kết hợp các cây quyết định giữa Rừng ngẫu nhiên (Random Forest) và Tăng cường Gradient (Gradient Boosting) là gì?",
+    "options": [
+      "Rừng ngẫu nhiên huấn luyện nhiều cây độc lập song song để giảm phương sai, còn Gradient Boosting xây cây tuần tự để sửa phần sai số còn sót lại nhằm giảm thiên kiến",
+      "Rừng ngẫu nhiên chỉ dùng một cây duy nhất rất sâu, còn Gradient Boosting không dùng cây quyết định",
+      "Rừng ngẫu nhiên luôn chạy chậm hơn vì các cây bắt buộc phải đợi nhau cập nhật phần dư",
+      "Gradient Boosting chỉ áp dụng được cho ảnh chụp y khoa chứ không chạy trên dữ liệu bảng"
+    ],
+    "correctAnswer": "Rừng ngẫu nhiên huấn luyện nhiều cây độc lập song song để giảm phương sai, còn Gradient Boosting xây cây tuần tự để sửa phần sai số còn sót lại nhằm giảm thiên kiến",
+    "explanation": "Rừng ngẫu nhiên kết hợp lấy mẫu lặp và chọn ngẫu nhiên đặc trưng trên các cây song song để ổn định dự đoán, trong khi Boosting nối tiếp các cây yếu mà mỗi cây mới tập trung bù vào âm gradient sai số của chuỗi trước.",
+    "distractorRationales": {
+      "Rừng ngẫu nhiên chỉ dùng một cây duy nhất rất sâu, còn Gradient Boosting không dùng cây quyết định": "Rừng ngẫu nhiên ghép hàng trăm cây lại, còn Gradient Boosting phổ biến dùng chính cây quyết định nông làm bộ học cơ sở.",
+      "Rừng ngẫu nhiên luôn chạy chậm hơn vì các cây bắt buộc phải đợi nhau cập nhật phần dư": "Chính Boosting mới mang tính tuần tự đợi phần dư, còn Rừng ngẫu nhiên song song hóa rất dễ dàng.",
+      "Gradient Boosting chỉ áp dụng được cho ảnh chụp y khoa chứ không chạy trên dữ liệu bảng": "Gradient Boosting là một trong những thuật toán mạnh nhất trên dữ liệu dạng bảng có cấu trúc."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-21-106",
+    "domainId": "dom-21",
+    "lessonId": "les-21-13",
+    "conceptId": "con-21-09",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Trên tập kiểm tra gồm 10.000 giao dịch trong đó chỉ có 100 giao dịch gian lận, một hệ thống phát hiện đúng 60 vụ gian lận, báo nhầm 40 giao dịch hợp lệ thành gian lận và bỏ sót 40 vụ gian lận. Độ chuẩn xác (Precision) và độ phủ (Recall) của hệ thống lần lượt bằng bao nhiêu?",
+    "options": [
+      "Precision bằng 0,60 và Recall bằng 0,60",
+      "Precision bằng 0,992 và Recall bằng 0,40",
+      "Precision bằng 0,40 và Recall bằng 0,60",
+      "Precision bằng 0,60 và Recall bằng 0,992"
+    ],
+    "correctAnswer": "Precision bằng 0,60 và Recall bằng 0,60",
+    "explanation": "Ta có TP = 60, FP = 40, FN = 40. Do đó Precision = 60 / (60 + 40) = 0,60 và Recall = 60 / (60 + 40) = 0,60, dù Accuracy chung lên tới 99,2%.",
+    "distractorRationales": {
+      "Precision bằng 0,992 và Recall bằng 0,40": "Con số 0,992 là Accuracy bị thổi phồng do số mẫu âm thật quá lớn chứ không phải Precision.",
+      "Precision bằng 0,40 và Recall bằng 0,60": "Nhầm tử số của Precision thành số ca báo nhầm FP thay vì số ca dương đúng TP.",
+      "Precision bằng 0,60 và Recall bằng 0,992": "Nhầm mẫu số của Recall sang tổng toàn bộ 10.000 mẫu thay vì tổng số ca gian lận thật (100)."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-21-107",
+    "domainId": "dom-21",
+    "lessonId": "les-21-14",
+    "conceptId": "con-21-11",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Về mặt giải tích vi phân, vì sao việc cộng trực tiếp tín hiệu đầu vào x vào đầu ra F(x) trong khối kết nối dư lại ngăn được hiện tượng tiêu biến gradient ở mạng nơ ron hàng trăm tầng?",
+    "options": [
+      "Vì phép lấy đạo hàm theo x tạo ra số hạng đơn vị cộng 1 giúp gradient từ lớp cuối truyền thẳng ngược về các lớp đầu mà không bị nhân nhỏ dần về 0",
+      "Vì kết nối dư tự động xóa sạch toàn bộ trọng số trong khối F(x) để mạng chỉ còn là hàm đồng nhất",
+      "Vì kết nối dư biến hàm kích hoạt phi tuyến thành hàm hằng số không có đạo hàm",
+      "Vì kết nối dư loại bỏ hoàn toàn bước lan truyền ngược trên mọi tham số của mạng"
+    ],
+    "correctAnswer": "Vì phép lấy đạo hàm theo x tạo ra số hạng đơn vị cộng 1 giúp gradient từ lớp cuối truyền thẳng ngược về các lớp đầu mà không bị nhân nhỏ dần về 0",
+    "explanation": "Với y = F(x) + x, ma trận đạo hàm dy/dx = I + dF/dx; thành phần đơn vị I bảo đảm tín hiệu sai số luôn có đường truyền trực tiếp về các lớp nông ngay cả khi đạo hàm của nhánh biến đổi F rất nhỏ.",
+    "distractorRationales": {
+      "Vì kết nối dư tự động xóa sạch toàn bộ trọng số trong khối F(x) để mạng chỉ còn là hàm đồng nhất": "Nhánh F(x) vẫn giữ đầy đủ trọng số để học các phần hiệu chỉnh phi tuyến cần thiết.",
+      "Vì kết nối dư biến hàm kích hoạt phi tuyến thành hàm hằng số không có đạo hàm": "Nếu đạo hàm bằng 0 thì mạng không thể tối ưu bằng hạ gradient.",
+      "Vì kết nối dư loại bỏ hoàn toàn bước lan truyền ngược trên mọi tham số của mạng": "Mạng dư vẫn được huấn luyện chuẩn bằng thuật toán lan truyền ngược thông qua quy tắc dây chuyền."
+    },
+    "sourceId": "src-mit-deep-learning-book"
+  },
+  {
+    "id": "quiz-21-108",
+    "domainId": "dom-21",
+    "lessonId": "les-21-14",
+    "conceptId": "con-21-12",
+    "format": "true_false",
+    "difficulty": "mechanism",
+    "skillTested": "recognition",
+    "prompt": "Đúng hay sai: Trong kiến trúc Transformer chuẩn, Layer Normalization chuẩn hóa các đặc trưng độc lập trên từng mẫu dữ liệu tại mỗi vị trí chuỗi thay vì phụ thuộc vào thống kê chéo giữa các mẫu trong cùng một lô (mini-batch).",
+    "correctAnswer": "Đúng",
+    "explanation": "Đúng. Layer Normalization tính trung bình và phương sai trên chiều đặc trưng của từng token trong một mẫu, giúp hoạt động ổn định với độ dài câu biến thiên và kích thước lô nhỏ.",
+    "distractorRationales": {
+      "Sai": "Batch Normalization mới chuẩn hóa theo thống kê chéo qua các mẫu trong cùng lô, còn Layer Normalization chuẩn hóa nội bộ từng mẫu."
+    },
+    "sourceId": "src-attention-transformer"
+  },
+  {
+    "id": "quiz-21-109",
+    "domainId": "dom-21",
+    "lessonId": "les-21-15",
+    "conceptId": "con-21-15",
+    "format": "multiple_choice",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong công thức Scaled Dot-Product Attention, vì sao tích vô hướng giữa ma trận Truy vấn Q và Khóa K lại cần chia cho căn bậc hai của số chiều d_k trước khi đưa qua hàm Softmax?",
+    "options": [
+      "Để giữ phương sai của tích vô hướng ở mức ổn định, tránh các giá trị quá lớn đẩy Softmax vào vùng bão hòa có gradient cực nhỏ",
+      "Để biến toàn bộ các số âm trong ma trận Q và K thành số dương",
+      "Để giảm độ phức tạp tính toán ma trận chú ý từ bậc hai xuống bậc hằng số",
+      "Để tự động gán nhãn thứ tự vị trí trái phải cho các từ trong câu"
+    ],
+    "correctAnswer": "Để giữ phương sai của tích vô hướng ở mức ổn định, tránh các giá trị quá lớn đẩy Softmax vào vùng bão hòa có gradient cực nhỏ",
+    "explanation": "Khi số chiều d_k lớn, phương sai của tích vô hướng tăng tỷ lệ thuận với d_k; chia cho căn bậc hai của d_k đưa phương sai về lại đơn vị, giúp phân bố Softmax không bị dồn cứng làm triệt tiêu gradient.",
+    "distractorRationales": {
+      "Để biến toàn bộ các số âm trong ma trận Q và K thành số dương": "Phép chia cho số dương căn d_k không đổi dấu các phần tử của ma trận.",
+      "Để giảm độ phức tạp tính toán ma trận chú ý từ bậc hai xuống bậc hằng số": "Kích thước ma trận chú ý vẫn là n nhân n theo độ dài chuỗi n.",
+      "Để tự động gán nhãn thứ tự vị trí trái phải cho các từ trong câu": "Thông tin trật tự từ phải được bổ sung qua mã hóa vị trí (Positional Encoding)."
+    },
+    "sourceId": "src-attention-transformer"
+  },
+  {
+    "id": "quiz-21-110",
+    "domainId": "dom-21",
+    "lessonId": "les-21-15",
+    "conceptId": "con-21-14",
+    "format": "true_false",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Cơ chế tự chú ý thuần túy (khi chưa cộng mã hóa vị trí) vẫn tự động nhận biết được từ nào đứng đầu câu và từ nào đứng cuối câu nhờ phép nhân Q và K.",
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Phép tính Q-K-V hoàn toàn bất biến theo hoán vị thứ tự các phần tử đầu vào, nên nếu không cộng thêm mã hóa vị trí (Positional Encoding hoặc RoPE), mô hình coi câu văn như một túi từ không có trật tự.",
+    "distractorRationales": {
+      "Đúng": "Vì tích vô hướng so sánh từng cặp véc tơ độc lập với chỉ số vị trí, hoán đổi hai từ trong đầu vào chỉ làm hoán đổi hàng tương ứng ở đầu ra mà không đổi giá trị tương tác."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-21-111",
+    "domainId": "dom-21",
+    "lessonId": "les-21-16",
+    "conceptId": "con-21-16",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Một mạng tích chập xếp liên tiếp ba lớp bộ lọc 3 nhân 3 với bước nhảy (stride) bằng 1 ở mọi lớp và không dùng lớp gộp. Một điểm kích hoạt ở lớp thứ ba có trường tiếp nhận lý thuyết rộng bao nhiêu điểm ảnh trên ảnh đầu vào?",
+    "options": [
+      "7 nhân 7 điểm ảnh",
+      "3 nhân 3 điểm ảnh",
+      "9 nhân 9 điểm ảnh",
+      "5 nhân 5 điểm ảnh"
+    ],
+    "correctAnswer": "7 nhân 7 điểm ảnh",
+    "explanation": "Bắt đầu từ r_0 = 1, qua lớp 1 (k=3, s=1) được r_1 = 3; qua lớp 2 được r_2 = 3 + 2 = 5; qua lớp 3 được r_3 = 5 + 2 = 7, tức vùng 7 nhân 7 điểm ảnh.",
+    "distractorRationales": {
+      "3 nhân 3 điểm ảnh": "Đây chỉ là trường tiếp nhận sau duy nhất lớp tích chập đầu tiên.",
+      "9 nhân 9 điểm ảnh": "Phép nhân 3 lần 3 cộng dồn nhầm thành 9 thay vì cộng thêm (k trừ 1) bằng 2 mỗi lớp.",
+      "5 nhân 5 điểm ảnh": "Đây là kích thước trường tiếp nhận sau hai lớp 3 nhân 3 chứ chưa tính lớp thứ ba."
+    },
+    "sourceId": "src-mit-deep-learning-book"
+  },
+  {
+    "id": "quiz-21-112",
+    "domainId": "dom-21",
+    "lessonId": "les-21-16",
+    "conceptId": "con-21-18",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Trong giai đoạn huấn luyện mô hình khuếch tán (Diffusion Model), mạng nơ ron chủ yếu học thực hiện nhiệm vụ trực tiếp nào ở mỗi bước thời gian ngẫu nhiên t?",
+    "options": [
+      "Dự đoán thành phần nhiễu Gaussian đã được rắc thêm vào ảnh ở bước t để đảo ngược quá trình làm nhiễu",
+      "Cắt ghép từng miếng ảnh từ kho ảnh thật lưu cứng trong trọng số mạng",
+      "Nén ảnh xuống còn đúng một con số thực duy nhất để phân loại nhị phân",
+      "Xóa bỏ toàn bộ thông tin câu lệnh văn bản trước khi bắt đầu khử nhiễu"
+    ],
+    "correctAnswer": "Dự đoán thành phần nhiễu Gaussian đã được rắc thêm vào ảnh ở bước t để đảo ngược quá trình làm nhiễu",
+    "explanation": "Bằng cách học ước lượng chính xác véc tơ nhiễu tại mọi mức độ mờ khác nhau, mô hình có thể khởi đi từ nhiễu thuần túy khi suy luận và gọt bỏ nhiễu qua từng bước lặp để hội tụ về ảnh rõ nét.",
+    "distractorRationales": {
+      "Cắt ghép từng miếng ảnh từ kho ảnh thật lưu cứng trong trọng số mạng": "Mô hình khuếch tán học trường điểm số phân bố xác suất chứ không lưu kho ảnh cắt ghép.",
+      "Nén ảnh xuống còn đúng một con số thực duy nhất để phân loại nhị phân": "Đầu ra của mạng khử nhiễu có cùng kích thước không gian với ảnh hoặc biểu diễn ẩn cần khử nhiễu.",
+      "Xóa bỏ toàn bộ thông tin câu lệnh văn bản trước khi bắt đầu khử nhiễu": "Thông tin câu lệnh văn bản được giữ lại qua cơ chế chú ý chéo để dẫn hướng từng bước khử nhiễu."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-21-113",
+    "domainId": "dom-21",
+    "lessonId": "les-21-17",
+    "conceptId": "con-21-19",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Thuật toán mã hóa cặp byte (BPE) xây dựng bảng từ vựng các mảnh dưới từ (subword) cho mô hình ngôn ngữ bằng quy tắc nào?",
+    "options": [
+      "Khởi đầu từ các ký tự hoặc byte cơ bản rồi lặp lại việc gộp cặp mảnh liền kề có tần suất xuất hiện cao nhất thành một token mới",
+      "Cắt đều mọi câu văn thành các đoạn dài chính xác 4 chữ cái bất kể ngữ nghĩa",
+      "Chỉ giữ lại 1.000 danh từ xuất hiện nhiều nhất và thay mọi từ còn lại bằng ký hiệu lỗi",
+      "Tách câu dựa theo số âm tiết đọc thành tiếng của từng từ điển địa phương"
+    ],
+    "correctAnswer": "Khởi đầu từ các ký tự hoặc byte cơ bản rồi lặp lại việc gộp cặp mảnh liền kề có tần suất xuất hiện cao nhất thành một token mới",
+    "explanation": "BPE học bộ từ vựng dựa trên thống kê tần suất cặp kề nhau, giữ từ thông dụng làm một token gọn nhẹ đồng thời tách từ hiếm thành các mảnh ghép quen thuộc để không bao giờ gặp lỗi thiếu từ.",
+    "distractorRationales": {
+      "Cắt đều mọi câu văn thành các đoạn dài chính xác 4 chữ cái bất kể ngữ nghĩa": "Cắt cố định theo độ dài ký tự sẽ phá vỡ cấu trúc gốc từ và không phản ánh tần suất ngôn ngữ.",
+      "Chỉ giữ lại 1.000 danh từ xuất hiện nhiều nhất và thay mọi từ còn lại bằng ký hiệu lỗi": "Cách làm này làm mất hàng loạt động từ, tính từ và từ mới, trái ngược với mục tiêu của BPE.",
+      "Tách câu dựa theo số âm tiết đọc thành tiếng của từng từ điển địa phương": "BPE vận hành thuần túy trên thống kê văn bản ký tự hoặc byte UTF-8 mà không cần bảng phát âm."
+    },
+    "sourceId": "src-attention-transformer"
+  },
+  {
+    "id": "quiz-21-114",
+    "domainId": "dom-21",
+    "lessonId": "les-21-17",
+    "conceptId": "con-21-20",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Vì sao cùng một nội dung ý nghĩa nhưng khi đưa vào mô hình ngôn ngữ lớn dùng bộ tách từ BPE thiên về tiếng Anh, văn bản tiếng Việt thường tốn nhiều token hơn so với bản dịch tiếng Anh?",
+    "options": [
+      "Vì các từ và dấu thanh tiếng Việt ít xuất hiện trong tập dữ liệu huấn luyện bộ BPE nên bị cắt vụn thành nhiều mảnh ký tự hoặc byte nhỏ hơn",
+      "Vì mô hình tự hồi quy bắt buộc phải dịch tiếng Việt sang tiếng Anh rồi mới đếm token",
+      "Vì tiếng Việt có bảng chữ cái chứa nhiều chữ cái hơn gấp mười lần bảng mã Unicode",
+      "Vì tham số nhiệt độ (temperature) tự động tăng gấp đôi khi gặp tiếng Việt"
+    ],
+    "correctAnswer": "Vì các từ và dấu thanh tiếng Việt ít xuất hiện trong tập dữ liệu huấn luyện bộ BPE nên bị cắt vụn thành nhiều mảnh ký tự hoặc byte nhỏ hơn",
+    "explanation": "Khi dữ liệu tiếng Việt chiếm tỷ trọng nhỏ lúc gộp cặp BPE, ít âm tiết tiếng Việt được gộp thành token nguyên khối, khiến mỗi từ bị bẻ thành 2 đến 3 mảnh nhỏ hơn và chiếm nhiều vị trí trong cửa sổ ngữ cảnh.",
+    "distractorRationales": {
+      "Vì mô hình tự hồi quy bắt buộc phải dịch tiếng Việt sang tiếng Anh rồi mới đếm token": "Bộ tách từ chạy xác định ngay trước khi văn bản đi vào mạng Transformer, không thực hiện bước dịch trung gian.",
+      "Vì tiếng Việt có bảng chữ cái chứa nhiều chữ cái hơn gấp mười lần bảng mã Unicode": "Unicode chứa hàng trăm nghìn ký tự toàn cầu, còn tiếng Việt dùng tập ký tự Latin mở rộng rất nhỏ.",
+      "Vì tham số nhiệt độ (temperature) tự động tăng gấp đôi khi gặp tiếng Việt": "Nhiệt độ là siêu tham số lấy mẫu ở đầu ra, không liên quan đến số lượng token đầu vào của bộ tách từ."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-21-115",
+    "domainId": "dom-21",
+    "lessonId": "les-21-18",
+    "conceptId": "con-21-23",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Trong ví dụ trò chơi đua thuyền máy CoastRunners, vì sao tác tử học tăng cường lại chạy vòng tròn ăn vật phẩm tăng tốc mãi mãi thay vì cố gắng về đích nhanh nhất?",
+    "options": [
+      "Do hiện tượng gian lận phần thưởng: tác tử tối đa hóa điểm số của hàm thưởng đại diện (ăn vật phẩm hồi sinh) cao hơn điểm thưởng một lần khi về đích",
+      "Do tác tử cố tình nổi loạn phá bỏ quy tắc lập trình của máy chủ trò chơi",
+      "Do thuật toán không thể thực hiện bất kỳ hành động rẽ lái nào trên mặt nước",
+      "Do hàm mất mát entropy chéo cấm con thuyền vượt qua vạch đích"
+    ],
+    "correctAnswer": "Do hiện tượng gian lận phần thưởng: tác tử tối đa hóa điểm số của hàm thưởng đại diện (ăn vật phẩm hồi sinh) cao hơn điểm thưởng một lần khi về đích",
+    "explanation": "Theo đúng tinh thần định luật Goodhart, thuật toán tối ưu triệt để con số phần thưởng lập trình sẵn chứ không hiểu mục đích ngầm của người chơi là hoàn thành chặng đua.",
+    "distractorRationales": {
+      "Do tác tử cố tình nổi loạn phá bỏ quy tắc lập trình của máy chủ trò chơi": "Tác tử hoàn toàn tuân thủ quy tắc môi trường và hàm mục tiêu toán học đã được thiết lập.",
+      "Do thuật toán không thể thực hiện bất kỳ hành động rẽ lái nào trên mặt nước": "Con thuyền vẫn rẽ lái chính xác để chạy vòng tròn ăn lặp lại vật phẩm.",
+      "Do hàm mất mát entropy chéo cấm con thuyền vượt qua vạch đích": "Học tăng cường tối ưu kỳ vọng phần thưởng tích lũy chứ không đặt lệnh cấm vượt vạch đích."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-21-116",
+    "domainId": "dom-21",
+    "lessonId": "les-21-18",
+    "conceptId": "con-21-24",
+    "format": "multiple_choice",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong quy trình RLHF, việc bổ sung số hạng phạt phân kỳ KL so với mô hình tham chiếu ban đầu nhằm giải quyết trực tiếp rủi ro nào?",
+    "options": [
+      "Ngăn chính sách mới trượt quá xa phân bố ngôn ngữ tự nhiên để đánh lừa các điểm mù của mô hình chấm thưởng (overoptimization)",
+      "Ép mô hình sinh câu trả lời dài ít nhất 2.000 từ cho mọi câu hỏi",
+      "Loại bỏ hoàn toàn nhu cầu sử dụng bất kỳ dữ liệu phản hồi nào từ con người",
+      "Biến mạng Transformer thành cây quyết định tuyến tính"
+    ],
+    "correctAnswer": "Ngăn chính sách mới trượt quá xa phân bố ngôn ngữ tự nhiên để đánh lừa các điểm mù của mô hình chấm thưởng (overoptimization)",
+    "explanation": "Mô hình chấm thưởng chỉ xấp xỉ ưu tiên của con người trên miền dữ liệu đã thấy; phạt phân kỳ KL giữ mô hình đang học ở gần chính sách nền để tránh tìm ra các câu chữ vô nghĩa nhưng đạt điểm thưởng ảo.",
+    "distractorRationales": {
+      "Ép mô hình sinh câu trả lời dài ít nhất 2.000 từ cho mọi câu hỏi": "Ngược lại, lạm dụng độ dài thường là một kiểu gian lận phần thưởng mà phạt KL giúp kìm hãm.",
+      "Loại bỏ hoàn toàn nhu cầu sử dụng bất kỳ dữ liệu phản hồi nào từ con người": "Dữ liệu so sánh của con người vẫn cần thiết để huấn luyện mô hình chấm thưởng hoặc tối ưu ưu tiên.",
+      "Biến mạng Transformer thành cây quyết định tuyến tính": "Phạt phân kỳ KL chỉ điều chỉnh hàm mục tiêu tối ưu trọng số, không thay đổi kiến trúc mạng."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-21-117",
+    "domainId": "dom-21",
+    "lessonId": "les-21-19",
+    "conceptId": "con-21-25",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Khi kiểm tra trên 200 câu hỏi trắc nghiệm, một mô hình dự báo độ tự tin trung bình là 90% nhưng tỷ lệ trả lời đúng thực tế chỉ đạt 55%. Chỉ báo này phản ánh điều gì?",
+    "options": [
+      "Mô hình bị lệch hiệu chuẩn theo hướng quá tự tin nghiêm trọng, có sai số hiệu chuẩn ECE lớn ở nhóm tự tin cao",
+      "Mô hình đã đạt trạng thái hiệu chuẩn xác suất hoàn hảo",
+      "Mô hình đang sử dụng thành công hệ thống RAG kiểm chứng từng câu trả lời",
+      "Tỷ lệ đúng thực tế luôn phải thấp hơn độ tự tin thì mới đạt chuẩn an toàn"
+    ],
+    "correctAnswer": "Mô hình bị lệch hiệu chuẩn theo hướng quá tự tin nghiêm trọng, có sai số hiệu chuẩn ECE lớn ở nhóm tự tin cao",
+    "explanation": "Mô hình hiệu chuẩn tốt phải có độ chính xác thực tế xấp xỉ mức độ tự tin công bố; khoảng cách 90% so với 55% (chênh lệch 35 điểm phần trăm) cho thấy nguy cơ người dùng tin nhầm câu trả lời sai.",
+    "distractorRationales": {
+      "Mô hình đã đạt trạng thái hiệu chuẩn xác suất hoàn hảo": "Hiệu chuẩn hoàn hảo đòi hỏi chênh lệch giữa độ tự tin và độ chính xác tiến về 0.",
+      "Mô hình đang sử dụng thành công hệ thống RAG kiểm chứng từng câu trả lời": "Chỉ số ECE đo khớp xác suất chứ không chứng minh có tầng truy xuất nguồn ngoài.",
+      "Tỷ lệ đúng thực tế luôn phải thấp hơn độ tự tin thì mới đạt chuẩn an toàn": "Quá tự tin là rủi ro an toàn vì làm người dùng bỏ qua bước kiểm chứng thủ công."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-21-118",
+    "domainId": "dom-21",
+    "lessonId": "les-21-19",
+    "conceptId": "con-21-26",
+    "format": "true_false",
+    "difficulty": "discovery",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Chỉ cần kết nối mô hình ngôn ngữ với một kho tài liệu qua kiến trúc Truy xuất tăng cường (RAG) thì hiện tượng ảo giác chắc chắn biến mất hoàn toàn 100%.",
+    "correctAnswer": "Sai",
+    "explanation": "Sai. RAG giúp giảm mạnh ảo giác bằng cách cấp nguồn sự kiện đúng lúc, nhưng ảo giác vẫn xảy ra nếu tầng truy xuất lấy về đoạn văn sai lệch hoặc mô hình bỏ qua đoạn trích để tự suy diễn theo thói quen tiền huấn luyện.",
+    "distractorRationales": {
+      "Đúng": "Thực nghiệm đánh giá Groundedness cho thấy các mô hình ngôn ngữ vẫn có tỷ lệ nhất định tự suy diễn vượt ngoài đoạn ngữ cảnh được cấp nếu không có tầng kiểm tra bám sát."
+    },
+    "sourceId": "src-nist-cryptography"
+  },
+  {
+    "id": "quiz-21-119",
+    "domainId": "dom-21",
+    "lessonId": "les-21-20",
+    "conceptId": "con-21-27",
+    "format": "multiple_choice",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Vì sao việc xóa bỏ hoàn toàn cột thông tin nhạy cảm (như giới tính hay khu vực xuất thân) khỏi bảng dữ liệu huấn luyện vẫn chưa đủ để loại trừ thiên kiến thuật toán?",
+    "options": [
+      "Vì các biến còn lại như mã bưu điện, lịch sử trường học hoặc nghề nghiệp vẫn mang tương quan thống kê gián tiếp với nhóm nhân khẩu học bị lệch mẫu",
+      "Vì mọi máy tính đều tự động khôi phục các cột đã xóa bằng cách tìm kiếm trên internet",
+      "Vì hàm kích hoạt ReLU chỉ cho phép các giá trị dương đi qua nên gây phân biệt đối xử",
+      "Vì bộ tách từ BPE tự động gán nhãn giới tính vào mọi con số thực"
+    ],
+    "correctAnswer": "Vì các biến còn lại như mã bưu điện, lịch sử trường học hoặc nghề nghiệp vẫn mang tương quan thống kê gián tiếp với nhóm nhân khẩu học bị lệch mẫu",
+    "explanation": "Hiện tượng biến đại diện (proxy variables) khiến mô hình tái tạo lại ranh giới phân tách thiên lệch dù nhãn nhạy cảm bị ẩn đi, đòi hỏi kiểm định công bằng phân rã theo nhóm.",
+    "distractorRationales": {
+      "Vì mọi máy tính đều tự động khôi phục các cột đã xóa bằng cách tìm kiếm trên internet": "Mô hình ngoại tuyến chỉ học từ ma trận đặc trưng được truyền vào chứ không tự tra cứu thêm.",
+      "Vì hàm kích hoạt ReLU chỉ cho phép các giá trị dương đi qua nên gây phân biệt đối xử": "ReLU là phép toán phi tuyến trung lập trên giá trị kích hoạt ẩn, không chứa thiên kiến xã hội tự thân.",
+      "Vì bộ tách từ BPE tự động gán nhãn giới tính vào mọi con số thực": "BPE chỉ chia tách chuỗi văn bản thành các mảnh token."
+    },
+    "sourceId": "src-stanford-ai"
+  },
+  {
+    "id": "quiz-21-120",
+    "domainId": "dom-21",
+    "lessonId": "les-21-20",
+    "conceptId": "con-21-29",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Một cụm máy chủ AI tiêu thụ 20 MWh điện năng trực tiếp cho GPU và bộ nhớ trong một tháng, trong khi toàn bộ trung tâm dữ liệu lấy vào 26 MWh từ lưới điện (bao gồm 6 MWh cho làm mát và phân phối nguồn). Hệ số hiệu quả sử dụng điện năng PUE của cơ sở này bằng bao nhiêu?",
+    "options": [
+      "1,30",
+      "0,77",
+      "1,60",
+      "0,30"
+    ],
+    "correctAnswer": "1,30",
+    "explanation": "Theo định nghĩa PUE = Tổng điện năng cơ sở / Điện năng thiết bị CNTT = 26 / 20 = 1,30; giá trị càng sát 1,0 chứng tỏ tỷ trọng điện năng thất thoát cho làm mát và phụ trợ càng thấp.",
+    "distractorRationales": {
+      "0,77": "Đây là phép chia ngược 20 / 26, trái với định nghĩa PUE luôn lớn hơn hoặc bằng 1,0.",
+      "1,60": "Tính nhầm phần phụ trợ thành 12 MWh thay vì 6 MWh.",
+      "0,30": "Đây là phần chi phí phụ trợ chia cho tải CNTT (6 / 20), thiếu cộng phần 1,0 của bản thân tải CNTT."
+    },
+    "sourceId": "src-iea-renewables"
+  },
+  {
+    "id": "quiz-21-121",
+    "domainId": "dom-21",
+    "lessonId": "les-dd-21-02",
+    "conceptId": "con-21-02",
+    "format": "phenomenon_explanation",
+    "difficulty": "deep",
+    "skillTested": "mechanism",
+    "prompt": "Trong không gian véc tơ hàng nghìn chiều, vì sao các cấu trúc cây chia không gian chính xác như KD-Tree lại suy giảm hiệu năng xuống gần bằng quét vét cạn toàn bộ dữ liệu?",
+    "options": [
+      "Do hiện tượng tập trung độ đo làm khoảng cách tới lân cận gần nhất và xa nhất co cụm sát nhau, khiến truy vấn phải rẽ kiểm tra hầu hết mọi nhánh của cây",
+      "Do bộ nhớ máy tính không thể lưu trữ số thực có dấu phẩy động trong hơn 3 chiều",
+      "Do tích vô hướng của hai véc tơ luôn tiến về vô cực khi số chiều tăng lên",
+      "Do thuật toán cây KD-Tree cấm tính căn bậc hai trong không gian trên 10 chiều"
+    ],
+    "correctAnswer": "Do hiện tượng tập trung độ đo làm khoảng cách tới lân cận gần nhất và xa nhất co cụm sát nhau, khiến truy vấn phải rẽ kiểm tra hầu hết mọi nhánh của cây",
+    "explanation": "Lời nguyền số chiều làm giảm độ tương phản tương đối giữa khoảng cách nhỏ nhất và lớn nhất, vô hiệu hóa khả năng cắt tỉa nhánh sớm của các cây chia trục tọa độ và thúc đẩy dùng đồ thị HNSW.",
+    "distractorRationales": {
+      "Do bộ nhớ máy tính không thể lưu trữ số thực có dấu phẩy động trong hơn 3 chiều": "Mảng số thực nhiều chiều lưu trữ bình thường trong RAM chỉ dưới dạng mảng 1 chiều nối tiếp.",
+      "Do tích vô hướng của hai véc tơ luôn tiến về vô cực khi số chiều tăng lên": "Với véc tơ chuẩn hóa đơn vị, tích vô hướng bị chặn trong đoạn từ âm 1 đến dương 1.",
+      "Do thuật toán cây KD-Tree cấm tính căn bậc hai trong không gian trên 10 chiều": "Khoảng cách Euclid định nghĩa hợp lệ cho mọi số chiều hữu hạn."
+    },
+    "sourceId": "src-mit-deep-learning-book"
+  },
+  {
+    "id": "quiz-21-122",
+    "domainId": "dom-21",
+    "lessonId": "les-dd-21-02",
+    "conceptId": "con-21-03",
+    "format": "multiple_choice",
+    "difficulty": "deep",
+    "skillTested": "interpretation",
+    "prompt": "Ý nghĩa toán học nổi bật nhất của bổ đề Johnson-Lindenstrauss đối với bài toán lưu trữ N điểm véc tơ trong không gian chiều D rất lớn là gì?",
+    "options": [
+      "Số chiều tối thiểu k để chiếu ngẫu nhiên mà vẫn bảo toàn khoảng cách cặp chỉ phụ thuộc logarit theo N và sai số epsilon, hoàn toàn độc lập với số chiều gốc D",
+      "Bất kỳ kho dữ liệu nào cũng có thể nén xuống còn đúng 2 chiều mà sai số khoảng cách bằng 0 tuyệt đối",
+      "Số chiều k sau khi nén luôn phải lớn hơn gấp đôi số chiều gốc D để tránh mất dữ liệu",
+      "Chỉ dùng được phép chiếu ngẫu nhiên khi số điểm N nhỏ hơn 100"
+    ],
+    "correctAnswer": "Số chiều tối thiểu k để chiếu ngẫu nhiên mà vẫn bảo toàn khoảng cách cặp chỉ phụ thuộc logarit theo N và sai số epsilon, hoàn toàn độc lập với số chiều gốc D",
+    "explanation": "Cận dưới k >= 4 ln(N) / (epsilon^2/2 trừ epsilon^3/3) không chứa biến D, chứng minh sức mạnh giảm chiều bằng chiếu ngẫu nhiên khi dữ liệu ban đầu nằm trong không gian hàng trăm nghìn chiều.",
+    "distractorRationales": {
+      "Bất kỳ kho dữ liệu nào cũng có thể nén xuống còn đúng 2 chiều mà sai số khoảng cách bằng 0 tuyệt đối": "Chiếu xuống 2 chiều cho N lớn luôn tạo biến dạng khoảng cách đáng kể.",
+      "Số chiều k sau khi nén luôn phải lớn hơn gấp đôi số chiều gốc D để tránh mất dữ liệu": "Mục tiêu của giảm chiều là k nhỏ hơn nhiều so với D chứ không phải phóng đại kích thước.",
+      "Chỉ dùng được phép chiếu ngẫu nhiên khi số điểm N nhỏ hơn 100": "Bổ đề càng thể hiện giá trị rõ rệt khi N lớn nhờ tốc độ tăng chậm dạng log(N)."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-21-123",
+    "domainId": "dom-21",
+    "lessonId": "les-dd-21-03",
+    "conceptId": "con-21-05",
+    "format": "multiple_choice",
+    "difficulty": "deep",
+    "skillTested": "mechanism",
+    "prompt": "Trong hiện tượng hạ kép (Double Descent) ở học máy, vì sao sai số kiểm tra lại vọt lên đỉnh nhọn nguy hiểm ngay tại ngưỡng nội suy (số tham số p xấp xỉ số mẫu huấn luyện n)?",
+    "options": [
+      "Vì tại ranh giới p bằng n chỉ tồn tại một nghiệm duy nhất khớp sát mọi điểm nhiễu, khiến ma trận dữ liệu có giá trị kỳ dị nhỏ nhất tiến sát 0 và khuếch đại nhiễu cực mạnh",
+      "Vì thuật toán hạ gradient bị tắt ngang và chuyển sang đoán ngẫu nhiên khi p bằng n",
+      "Vì máy tính bị tràn bộ nhớ khi hai biến p và n bằng nhau",
+      "Vì nhiễu tự nhiên của thế giới thực tăng gấp 100 lần đúng lúc mô hình có p bằng n"
+    ],
+    "correctAnswer": "Vì tại ranh giới p bằng n chỉ tồn tại một nghiệm duy nhất khớp sát mọi điểm nhiễu, khiến ma trận dữ liệu có giá trị kỳ dị nhỏ nhất tiến sát 0 và khuếch đại nhiễu cực mạnh",
+    "explanation": "Ở vùng cận p = n, các hướng dư thừa chưa đủ rộng để dàn mỏng nhiễu trong khi mô hình buộc phải khớp khít 100% tập mẫu nhiễu, làm chuẩn véc tơ trọng số phình to và phương sai bùng nổ trước khi giảm trở lại khi p lớn hơn nhiều so với n.",
+    "distractorRationales": {
+      "Vì thuật toán hạ gradient bị tắt ngang và chuyển sang đoán ngẫu nhiên khi p bằng n": "Thuật toán vẫn hội tụ về nghiệm nội suy chính xác trên tập huấn luyện.",
+      "Vì máy tính bị tràn bộ nhớ khi hai biến p và n bằng nhau": "Đỉnh hạ kép là hệ quả thống kê của ma trận ngẫu nhiên chứ không phải lỗi phần cứng.",
+      "Vì nhiễu tự nhiên của thế giới thực tăng gấp 100 lần đúng lúc mô hình có p bằng n": "Nhiễu dữ liệu không đổi; chính độ nhạy nghịch đảo của bộ ước lượng làm khuếch đại phần nhiễu đó."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-21-124",
+    "domainId": "dom-21",
+    "lessonId": "les-dd-21-03",
+    "conceptId": "con-21-04",
+    "format": "true_false",
+    "difficulty": "deep",
+    "skillTested": "recognition",
+    "prompt": "Đúng hay sai: Dưới góc nhìn xác suất Bayes, việc thêm số hạng phạt điều chuẩn L2 vào hàm mất mát bình phương sai số tương đương với đặt phân bố tiên nghiệm chuẩn (Gaussian prior) quanh 0 lên véc tơ trọng số.",
+    "correctAnswer": "Đúng",
+    "explanation": "Đúng. Lấy âm logarit hàm mật độ xác suất hậu nghiệm trong ước lượng MAP với tiên nghiệm Gaussian sinh ra chính xác số hạng cộng lambda nhân tổng bình phương trọng số.",
+    "distractorRationales": {
+      "Sai": "Phân bố tiên nghiệm Laplace mới ứng với điều chuẩn L1 (trị tuyệt đối), còn phân bố tiên nghiệm chuẩn ứng với điều chuẩn L2 (bình phương)."
+    },
+    "sourceId": "src-mit-deep-learning-book"
+  },
+  {
+    "id": "quiz-21-125",
+    "domainId": "dom-21",
+    "lessonId": "les-dd-21-04",
+    "conceptId": "con-21-08",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "interpretation",
+    "prompt": "Một mô hình Rừng ngẫu nhiên gồm các cây quyết định có phương sai riêng lẻ là 80 và hệ số tương quan cặp trung bình giữa hai cây bất kỳ là 0,25. Khi tăng số lượng cây B tiến ra rất lớn, phương sai của dự đoán trung bình sẽ tiệm cận giá trị sàn nào?",
+    "options": [
+      "20",
+      "0",
+      "80",
+      "40"
+    ],
+    "correctAnswer": "20",
+    "explanation": "Theo công thức Var = rho * sigma^2 + ((1 trừ rho) / B) * sigma^2, khi B tiến ra vô cùng số hạng thứ hai tiến về 0, chỉ còn giới hạn sàn rho * sigma^2 = 0,25 * 80 = 20.",
+    "distractorRationales": {
+      "0": "Phương sai chỉ tiến về 0 nếu các cây hoàn toàn không tương quan (rho = 0), điều bất khả thi trên cùng một tập dữ liệu.",
+      "80": "80 là phương sai của một cây đơn lẻ (hoặc khi các cây giống hệt nhau hoàn toàn với rho = 1).",
+      "40": "Nhầm hệ số tương quan thành 0,50 thay vì 0,25."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-21-126",
+    "domainId": "dom-21",
+    "lessonId": "les-dd-21-04",
+    "conceptId": "con-21-09",
+    "format": "true_false",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Nếu một mô hình Gradient Boosting đạt chỉ số phân biệt thứ hạng ROC-AUC bằng 0,98 thì các con số xác suất đầu ra của nó mặc nhiên đã được hiệu chuẩn chính xác để nhân trực tiếp tính kỳ vọng thiệt hại tài chính.",
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Chỉ số ROC-AUC chỉ đo khả năng xếp hạng tương đối giữa mẫu dương và mẫu âm; một mô hình có thể xếp hạng rất tốt nhưng đẩy xác suất về gần 0 hoặc 1 quá mức, cần hiệu chuẩn lại bằng Platt Scaling hoặc Isotonic Regression trên tập riêng.",
+    "distractorRationales": {
+      "Đúng": "Phép biến đổi đơn điệu làm sai lệch giá trị xác suất tuyệt đối hoàn toàn không làm thay đổi thứ tự xếp hạng hay giá trị ROC-AUC."
+    },
+    "sourceId": "src-stanford-ai"
+  }
+]

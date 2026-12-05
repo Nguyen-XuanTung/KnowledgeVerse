@@ -1,0 +1,594 @@
+[
+  {
+    "id": "quiz-20-101",
+    "domainId": "dom-20",
+    "lessonId": "les-20-11",
+    "conceptId": "con-20-01",
+    "format": "phenomenon_explanation",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao phép tính 0,1 + 0,2 theo chuẩn số thực dấu phẩy động IEEE 754 binary64 lại cho kết quả 0,30000000000000004 thay vì đúng 0,3?",
+    "options": [
+      "Vì 0,1 và 0,2 trở thành chuỗi tuần hoàn vô hạn trong hệ nhị phân nên bị làm tròn ở bit thứ 53 trước khi cộng",
+      "Vì CPU 64 bit chỉ dùng 8 bit cho phần thập phân nên làm tròn số rất thô",
+      "Vì phép cộng trong JavaScript và Python cố tình cộng thêm một sai số ngẫu nhiên",
+      "Vì chuẩn IEEE 754 chỉ hỗ trợ số nguyên và không biểu diễn được phân số nhỏ hơn 1"
+    ],
+    "correctAnswer": "Vì 0,1 và 0,2 trở thành chuỗi tuần hoàn vô hạn trong hệ nhị phân nên bị làm tròn ở bit thứ 53 trước khi cộng",
+    "explanation": "Mẫu số của 1/10 và 1/5 chứa thừa số nguyên tố 5 không chia hết lũy thừa của 2, khiến 0,1 và 0,2 lặp vô tận ở hệ nhị phân. Phần cứng cắt gọn phần định trị về 53 bit làm giá trị lưu thực tế hơi nhỉnh hơn một chút và lộ sai số khi cộng.",
+    "distractorRationales": {
+      "Vì CPU 64 bit chỉ dùng 8 bit cho phần thập phân nên làm tròn số rất thô": "Định dạng binary64 dành tới 52 bit tường minh cộng 1 bit ẩn (53 bit) cho phần định trị, không phải 8 bit.",
+      "Vì phép cộng trong JavaScript và Python cố tình cộng thêm một sai số ngẫu nhiên": "Mọi ngôn ngữ dùng chuẩn phần cứng IEEE 754 đều cho cùng một kết quả tất định chứ không ngẫu nhiên.",
+      "Vì chuẩn IEEE 754 chỉ hỗ trợ số nguyên và không biểu diễn được phân số nhỏ hơn 1": "IEEE 754 biểu diễn được phân số nhỏ tới hàng 10 mũ trừ 308 nhờ phần số mũ âm."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-102",
+    "domainId": "dom-20",
+    "lessonId": "les-20-11",
+    "conceptId": "con-20-02",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Khi xây dựng hệ thống kế toán thanh toán cần cộng trừ hàng triệu giao dịch tiền tệ chính xác đến từng xu mà không bị lệch sai số nhị phân, cách thiết kế nào phù hợp nhất?",
+    "options": [
+      "Lưu số tiền theo đơn vị nhỏ nhất dưới dạng số nguyên (ví dụ đồng hoặc xu) hoặc dùng kiểu Decimal cơ số 10",
+      "Chuyển toàn bộ số tiền sang chuẩn binary32 để giảm bớt số bit lẻ",
+      "Ép kết quả sau mỗi phép cộng bằng cách bỏ hết phần thập phân bằng hàm floor",
+      "Tăng xung nhịp CPU lên cao hơn để phần cứng tự chia hết cho 10 trong hệ nhị phân"
+    ],
+    "correctAnswer": "Lưu số tiền theo đơn vị nhỏ nhất dưới dạng số nguyên (ví dụ đồng hoặc xu) hoặc dùng kiểu Decimal cơ số 10",
+    "explanation": "Số nguyên trong phạm vi 64 bit hoặc kiểu số học thập phân (Decimal/Numeric) biểu diễn chính xác tuyệt đối mọi bội số của 0,01 mà không gặp hiện tượng tuần hoàn vô hạn ở cơ số 2.",
+    "distractorRationales": {
+      "Chuyển toàn bộ số tiền sang chuẩn binary32 để giảm bớt số bit lẻ": "binary32 ít bit hơn (24 bit định trị) nên sai số làm tròn còn lớn hơn nhiều so với binary64.",
+      "Ép kết quả sau mỗi phép cộng bằng cách bỏ hết phần thập phân bằng hàm floor": "Cắt cụt bằng hàm floor tích lũy sai số thiên lệch âm rất nhanh qua hàng triệu giao dịch.",
+      "Tăng xung nhịp CPU lên cao hơn để phần cứng tự chia hết cho 10 trong hệ nhị phân": "Tính chất chia hết trong cơ số 2 là quy luật toán học bất biến, không phụ thuộc tần số xung nhịp."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-103",
+    "domainId": "dom-20",
+    "lessonId": "les-20-12",
+    "conceptId": "con-20-04",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao việc duyệt tuần tự một mảng liên tiếp trong bộ nhớ thường nhanh hơn nhiều lần so với duyệt cùng số lượng phần tử nằm rải rác qua con trỏ danh sách liên kết?",
+    "options": [
+      "Vì mỗi lần trượt đệm CPU nạp cả dòng đệm 64 byte liền kề, giúp nhiều phần tử kế tiếp đã nằm sẵn trong L1",
+      "Vì danh sách liên kết luôn phải lưu trữ trên ổ cứng SSD thay vì nằm trong RAM",
+      "Vì mảng liên tiếp bỏ qua hoàn toàn tầng bộ nhớ đệm L1 và L2",
+      "Vì CPU không thể cộng số nguyên nếu các số nằm trong danh sách liên kết"
+    ],
+    "correctAnswer": "Vì mỗi lần trượt đệm CPU nạp cả dòng đệm 64 byte liền kề, giúp nhiều phần tử kế tiếp đã nằm sẵn trong L1",
+    "explanation": "Cấu trúc mảng liền kề khai thác tối đa tính cục bộ không gian qua dòng đệm 64 byte và giúp bộ nạp trước phần cứng (hardware prefetcher) kéo dữ liệu sẵn trước khi CPU kịp yêu cầu.",
+    "distractorRationales": {
+      "Vì danh sách liên kết luôn phải lưu trữ trên ổ cứng SSD thay vì nằm trong RAM": "Cả mảng và danh sách liên kết đều nằm trong RAM trong quá trình thực thi thông thường.",
+      "Vì mảng liên tiếp bỏ qua hoàn toàn tầng bộ nhớ đệm L1 và L2": "Chính L1 và L2 giúp mảng liên tiếp đạt tốc độ cao nhờ tỷ lệ trúng đệm gần 100%.",
+      "Vì CPU không thể cộng số nguyên nếu các số nằm trong danh sách liên kết": "ALU thực hiện phép cộng như nhau sau khi dữ liệu đã được nạp vào thanh ghi."
+    },
+    "sourceId": "src-computer-history-transistor"
+  },
+  {
+    "id": "quiz-20-104",
+    "domainId": "dom-20",
+    "lessonId": "les-20-12",
+    "conceptId": "con-20-05",
+    "format": "true_false",
+    "difficulty": "discovery",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Nếu dữ liệu làm việc của thuật toán chỉ rộng vài kilobyte và nằm gọn trong bộ nhớ đệm L1, nâng cấp thanh RAM ngoài từ 16 GB lên 64 GB sẽ giảm độ trễ mỗi phép đọc từ 1 nanô giây xuống 0,1 nanô giây.",
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Khi dữ liệu nằm gọn trong L1 (trúng đệm hoàn toàn), CPU không cần truy cập thanh RAM ngoài nên dung lượng RAM lớn hơn không làm giảm độ trễ truy cập của tầng SRAM L1 trên đế chip.",
+    "distractorRationales": {
+      "Đúng": "Tăng dung lượng RAM chỉ giảm nguy cơ phải tráo trang ra ổ đĩa khi thiếu bộ nhớ, chứ không tăng tốc độ mạch SRAM của bộ nhớ đệm L1."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-105",
+    "domainId": "dom-20",
+    "lessonId": "les-20-13",
+    "conceptId": "con-20-07",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Điểm yếu lớn nhất của kiến trúc tạo một luồng hệ điều hành riêng cho mỗi kết nối mạng khi số lượng kết nối đồng thời tăng lên hàng chục nghìn là gì?",
+    "options": [
+      "Mỗi luồng tiêu tốn bộ nhớ ngăn xếp lớn và việc chuyển ngữ cảnh liên tục làm xáo trộn bộ nhớ đệm CPU",
+      "Hệ điều hành hiện đại chỉ cho phép mở tối đa 16 socket TCP trên một card mạng",
+      "Các luồng hệ điều hành không thể đọc dữ liệu từ giao thức HTTP",
+      "Bộ xử lý đa nhân bị tắt toàn bộ bộ nhớ đệm L3 khi có hơn 100 luồng"
+    ],
+    "correctAnswer": "Mỗi luồng tiêu tốn bộ nhớ ngăn xếp lớn và việc chuyển ngữ cảnh liên tục làm xáo trộn bộ nhớ đệm CPU",
+    "explanation": "Trong bài toán C10K, phần lớn kết nối thường rỗi chờ gói tin mạng; duy trì hàng vạn luồng nhân tốn hàng chục gigabyte ngăn xếp và làm CPU tốn nhiều chu kỳ lưu/khôi phục thanh ghi cùng làm nguội L1/TLB khi chuyển ngữ cảnh.",
+    "distractorRationales": {
+      "Hệ điều hành hiện đại chỉ cho phép mở tối đa 16 socket TCP trên một card mạng": "Một máy chủ có thể mở hàng chục nghìn đến hàng triệu socket đồng thời nếu đủ bộ nhớ và cấu hình giới hạn bộ mô tả tệp.",
+      "Các luồng hệ điều hành không thể đọc dữ liệu từ giao thức HTTP": "Luồng hệ điều hành xử lý mọi giao thức mạng bình thường, vấn đề chỉ nằm ở chi phí mở rộng.",
+      "Bộ xử lý đa nhân bị tắt toàn bộ bộ nhớ đệm L3 khi có hơn 100 luồng": "Bộ nhớ đệm L3 không bị tắt, nhưng việc nhảy qua lại giữa nhiều luồng làm dữ liệu cần dùng bị đẩy khỏi đệm nhanh hơn."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-106",
+    "domainId": "dom-20",
+    "lessonId": "les-20-13",
+    "conceptId": "con-20-08",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Trong một máy chủ Node.js chạy vòng lặp sự kiện đơn luồng đang phục vụ 5.000 kết nối trò chuyện đồng thời, điều gì xảy ra nếu một yêu cầu chạy hàm tính toán CPU nặng đồng bộ mất 2 giây ngay trên luồng chính?",
+    "options": [
+      "Toàn bộ 4.999 kết nối còn lại bị đóng băng không nhận được phản hồi trong suốt 2 giây đó",
+      "Vòng lặp sự kiện tự động nhân bản thành 5.000 nhân CPU để xử lý song song",
+      "Hệ điều hành tự động chuyển hàm tính toán đó sang card đồ họa GPU",
+      "Chỉ duy nhất kết nối vừa gửi yêu cầu bị chờ 2 giây, các kết nối khác vẫn bình thường"
+    ],
+    "correctAnswer": "Toàn bộ 4.999 kết nối còn lại bị đóng băng không nhận được phản hồi trong suốt 2 giây đó",
+    "explanation": "Vòng lặp sự kiện đơn luồng dựa vào nguyên tắc mỗi hàm xử lý phải trả quyền điều khiển thật nhanh. Một tác vụ đồng bộ chiếm CPU 2 giây làm vòng lặp không thể quay lại lấy sự kiện tiếp theo, khiến các kết nối khác nghẽn theo.",
+    "distractorRationales": {
+      "Vòng lặp sự kiện tự động nhân bản thành 5.000 nhân CPU để xử lý song song": "Vòng lặp đơn luồng không tự nhân bản; kỹ sư phải chủ động đẩy việc nặng sang bể luồng công nhân (worker threads).",
+      "Hệ điều hành tự động chuyển hàm tính toán đó sang card đồ họa GPU": "Nhân hệ điều hành không tự dịch mã JavaScript thông thường sang GPU.",
+      "Chỉ duy nhất kết nối vừa gửi yêu cầu bị chờ 2 giây, các kết nối khác vẫn bình thường": "Vì mọi kết nối chia sẻ cùng một luồng thực thi, chặn luồng chính đồng nghĩa chặn toàn bộ sự kiện đang chờ."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-107",
+    "domainId": "dom-20",
+    "lessonId": "les-20-14",
+    "conceptId": "con-20-10",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Trong mô hình dữ liệu định địa chỉ theo nội dung của Git, ba loại đối tượng cốt lõi tạo nên cây Merkle và đồ thị lịch sử DAG là gì?",
+    "options": [
+      "Blob (nội dung tệp), Tree (cấu trúc thư mục) và Commit (ảnh chụp lịch sử kèm con trỏ cha)",
+      "Table (bảng), Row (hàng) và Foreign Key (khóa ngoại)",
+      "Packet (gói tin), Frame (khung) và Socket (ổ cắm)",
+      "Thread (luồng), Stack (ngăn xếp) và Heap (vùng nhớ động)"
+    ],
+    "correctAnswer": "Blob (nội dung tệp), Tree (cấu trúc thư mục) và Commit (ảnh chụp lịch sử kèm con trỏ cha)",
+    "explanation": "Git lưu nội dung tệp thô trong blob, gom các blob và thư mục con thành đối tượng tree dạng cây Merkle, và ghi lại ảnh chụp lịch sử nối ngược các cha thành đồ thị DAG bằng đối tượng commit.",
+    "distractorRationales": {
+      "Table (bảng), Row (hàng) và Foreign Key (khóa ngoại)": "Đây là các khái niệm của cơ sở dữ liệu quan hệ SQL.",
+      "Packet (gói tin), Frame (khung) và Socket (ổ cắm)": "Đây là các đơn vị và giao diện thuộc tầng mạng máy tính.",
+      "Thread (luồng), Stack (ngăn xếp) và Heap (vùng nhớ động)": "Đây là các khái niệm quản lý thực thi và bộ nhớ của hệ điều hành."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-108",
+    "domainId": "dom-20",
+    "lessonId": "les-20-14",
+    "conceptId": "con-20-12",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao nếu một kẻ tấn công sửa lén đúng 1 bit trong một tệp mã nguồn thuộc một commit cũ của Git, hệ thống sẽ lập tức phát hiện bất thường thông qua mã băm commit?",
+    "options": [
+      "Vì mã băm của blob thay đổi kéo theo mã băm của mọi đối tượng tree phía trên và mã băm commit gốc thay đổi theo",
+      "Vì Git tự động gửi email báo cáo cho tác giả mỗi khi bất kỳ tệp nào trên ổ cứng bị mở ra",
+      "Vì Git lưu dự phòng 10 bản sao văn bản thuần của mọi tệp trên máy chủ gốc",
+      "Vì mã băm chỉ phụ thuộc vào tên tệp chứ không phụ thuộc vào nội dung từng bit"
+    ],
+    "correctAnswer": "Vì mã băm của blob thay đổi kéo theo mã băm của mọi đối tượng tree phía trên và mã băm commit gốc thay đổi theo",
+    "explanation": "Nhờ cấu trúc cây băm Merkle, mọi nút cha băm trực tiếp mã băm của các nút con. Một biến đổi nhỏ nhất ở lá làm thay đổi dây chuyền toàn bộ mã băm dẫn lên gốc commit.",
+    "distractorRationales": {
+      "Vì Git tự động gửi email báo cáo cho tác giả mỗi khi bất kỳ tệp nào trên ổ cứng bị mở ra": "Git hoạt động hoàn toàn cục bộ trên kho đối tượng và không gửi cảnh báo email tự động khi sửa tệp đĩa.",
+      "Vì Git lưu dự phòng 10 bản sao văn bản thuần của mọi tệp trên máy chủ gốc": "Cơ chế kiểm chứng toàn vẹn đến từ tính chất toán học của hàm băm mật mã chứ không cần lưu nhiều bản sao thừa.",
+      "Vì mã băm chỉ phụ thuộc vào tên tệp chứ không phụ thuộc vào nội dung từng bit": "Blob băm trực tiếp nội dung byte của tệp nên chỉ đổi 1 bit là mã băm đã khác hoàn toàn."
+    },
+    "sourceId": "src-nist-cryptography"
+  },
+  {
+    "id": "quiz-20-109",
+    "domainId": "dom-20",
+    "lessonId": "les-20-15",
+    "conceptId": "con-20-14",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Trình biên dịch tức thời (JIT) trong các máy ảo như V8 hoặc JVM đạt tốc độ cao hơn thông dịch thuần túy bằng cách nào?",
+    "options": [
+      "Theo dõi chương trình lúc chạy để dịch các đoạn mã nóng được lặp nhiều lần thành mã máy tối ưu hóa theo dữ liệu thực tế",
+      "Biên dịch toàn bộ mã nguồn của tất cả trang web trên Internet trước khi người dùng bật máy tính",
+      "Loại bỏ hoàn toàn bộ nhớ RAM và chạy trực tiếp mã nguồn trên ổ cứng",
+      "Chuyển toàn bộ câu lệnh sang định dạng văn bản HTML để CPU đọc dễ hơn"
+    ],
+    "correctAnswer": "Theo dõi chương trình lúc chạy để dịch các đoạn mã nóng được lặp nhiều lần thành mã máy tối ưu hóa theo dữ liệu thực tế",
+    "explanation": "JIT khởi chạy nhanh bằng thông dịch mã byte, đồng thời thu thập hồ sơ lúc chạy (profiling) để phát hiện hot spot và biên dịch riêng những đoạn đó thành mã máy gốc kèm tối ưu inline caching.",
+    "distractorRationales": {
+      "Biên dịch toàn bộ mã nguồn của tất cả trang web trên Internet trước khi người dùng bật máy tính": "JIT biên dịch ngay trong thời gian chạy (Just-In-Time) trên máy người dùng chứ không thể dịch trước mọi trang web.",
+      "Loại bỏ hoàn toàn bộ nhớ RAM và chạy trực tiếp mã nguồn trên ổ cứng": "Mã máy sinh ra bởi JIT vẫn được lưu và thực thi trong bộ nhớ RAM.",
+      "Chuyển toàn bộ câu lệnh sang định dạng văn bản HTML để CPU đọc dễ hơn": "CPU chỉ thực thi mã máy nhị phân chứ không đọc trực tiếp thẻ HTML."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-110",
+    "domainId": "dom-20",
+    "lessonId": "les-20-15",
+    "conceptId": "con-20-15",
+    "format": "true_false",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Nhờ có bộ thu gom rác tự động (Garbage Collector), một ứng dụng viết bằng Java hoặc JavaScript không bao giờ có thể bị rò rỉ bộ nhớ (memory leak).",
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Bộ thu gom rác chỉ giải phóng những đối tượng không còn đường tham chiếu khả đạt từ các gốc (GC roots). Nếu mã nguồn giữ quên tham chiếu trong một mảng toàn cục hoặc bộ đệm tăng mãi không xóa, bộ nhớ vẫn bị rò rỉ cho tới khi tràn RAM.",
+    "distractorRationales": {
+      "Đúng": "Thu gom rác loại bỏ lỗi quên giải phóng thủ công hoặc con trỏ treo, nhưng vẫn không thể tự động xóa những đối tượng còn bị chương trình vô tình giữ tham chiếu sống."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-111",
+    "domainId": "dom-20",
+    "lessonId": "les-20-16",
+    "conceptId": "con-20-17",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Theo thuật toán kiểm soát tắc nghẽn TCP AIMD (RFC 5681), cửa sổ tắc nghẽn thay đổi như thế nào khi đường truyền ổn định và khi phát hiện mất gói qua 3 ACK trùng lặp?",
+    "options": [
+      "Tăng tuyến tính từng chút một mỗi vòng truyền khi ổn định, nhưng giảm ngay một nửa khi phát hiện mất gói",
+      "Giữ cố định mãi ở mức 1 gói tin và ngắt kết nối ngay lập tức khi có mất gói",
+      "Tăng gấp đôi liên tục mãi mãi và chỉ giảm khi người dùng bấm nút tạm dừng",
+      "Giảm tuyến tính từng gói một khi mạng thông và tăng gấp đôi khi thấy mất gói"
+    ],
+    "correctAnswer": "Tăng tuyến tính từng chút một mỗi vòng truyền khi ổn định, nhưng giảm ngay một nửa khi phát hiện mất gói",
+    "explanation": "AIMD viết tắt của Additive Increase Multiplicative Decrease: thăm dò tăng cộng tính (khoảng 1 MSS mỗi RTT) để tránh làm tràn bộ định tuyến, nhưng phản ứng nhanh bằng cách cắt đôi cửa sổ (giảm nhân tính) ngay khi có dấu hiệu nghẽn.",
+    "distractorRationales": {
+      "Giữ cố định mãi ở mức 1 gói tin và ngắt kết nối ngay lập tức khi có mất gói": "Nếu giữ ở 1 gói mỗi RTT, băng thông Internet sẽ cực kỳ thấp và mọi kết nối bị đứt liên tục.",
+      "Tăng gấp đôi liên tục mãi mãi và chỉ giảm khi người dùng bấm nút tạm dừng": "Tăng theo hàm mũ mãi sẽ gây sụp đổ tắc nghẽn toàn mạng.",
+      "Giảm tuyến tính từng gói một khi mạng thông và tăng gấp đôi khi thấy mất gói": "Hành vi này ngược hoàn toàn với nguyên lý bảo vệ mạng khỏi tắc nghẽn."
+    },
+    "sourceId": "src-rfc-ietf"
+  },
+  {
+    "id": "quiz-20-112",
+    "domainId": "dom-20",
+    "lessonId": "les-20-16",
+    "conceptId": "con-20-18",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Vì sao các ứng dụng gọi video trực tiếp (như WebRTC) thường chọn giao thức UDP làm nền vận chuyển thay vì dùng TCP truyền thống?",
+    "options": [
+      "Vì TCP bắt buộc chờ truyền lại gói mất mới giao các gói sau (head-of-line blocking), làm khung hình mới bị trễ dây chuyền dù khung hình cũ đã lỗi thời",
+      "Vì giao thức UDP có khả năng mã hóa video độ phân giải 4K sẵn trong phần tiêu đề gói tin",
+      "Vì hệ điều hành không cho phép truyền dữ liệu hình ảnh qua cổng TCP",
+      "Vì gói tin UDP đi với tốc độ nhanh hơn tốc độ ánh sáng trong cáp quang"
+    ],
+    "correctAnswer": "Vì TCP bắt buộc chờ truyền lại gói mất mới giao các gói sau (head-of-line blocking), làm khung hình mới bị trễ dây chuyền dù khung hình cũ đã lỗi thời",
+    "explanation": "Trong giao tiếp thời gian thực, độ trễ thấp quan trọng hơn việc giữ lại 100% khung hình quá khứ. UDP cho phép ứng dụng bỏ qua khung hình rơi và hiển thị ngay khung hình mới nhất.",
+    "distractorRationales": {
+      "Vì giao thức UDP có khả năng mã hóa video độ phân giải 4K sẵn trong phần tiêu đề gói tin": "UDP chỉ có phần đầu 8 byte tối giản và không tự nén hay mã hóa video.",
+      "Vì hệ điều hành không cho phép truyền dữ liệu hình ảnh qua cổng TCP": "Video theo yêu cầu (như xem phim lưu sẵn) vẫn chạy phổ biến qua TCP/HTTP hoặc QUIC.",
+      "Vì gói tin UDP đi với tốc độ nhanh hơn tốc độ ánh sáng trong cáp quang": "Mọi gói tin đều truyền trên cùng tốc độ vật lý của môi trường truyền dẫn; UDP giảm độ trễ nhờ bỏ cơ chế chặn đợi."
+    },
+    "sourceId": "src-rfc-9110-http"
+  },
+  {
+    "id": "quiz-20-113",
+    "domainId": "dom-20",
+    "lessonId": "les-20-17",
+    "conceptId": "con-20-19",
+    "format": "application",
+    "difficulty": "discovery",
+    "skillTested": "application",
+    "prompt": "Một bảng SQL chứa 16.000.000 bản ghi được đánh chỉ mục B+Tree có hệ số phân nhánh trung bình B = 400 nhánh mỗi trang nút. Cần xấp xỉ bao nhiêu lần đọc tầng chỉ mục từ gốc xuống nút lá để tìm một khóa duy nhất?",
+    "options": [
+      "Khoảng 3 lần đọc tầng chỉ mục",
+      "Khoảng 40.000 lần đọc tầng chỉ mục",
+      "Đúng 16.000.000 lần đọc giống quét toàn bảng",
+      "Khoảng 1.000 lần đọc ngẫu nhiên"
+    ],
+    "correctAnswer": "Khoảng 3 lần đọc tầng chỉ mục",
+    "explanation": "Chiều cao cây B+Tree xấp xỉ log_400(16.000.000). Vì 400^2 = 160.000 và 400^3 = 64.000.000, cây cao đúng 3 tầng đã phủ trọn 16 triệu khóa.",
+    "distractorRationales": {
+      "Khoảng 40.000 lần đọc tầng chỉ mục": "Số 40.000 tương ứng phép chia tuyến tính hoặc căn bậc hai chứ không phải độ phức tạp logarit bậc B.",
+      "Đúng 16.000.000 lần đọc giống quét toàn bảng": "Đó là chi phí O(N) khi không có chỉ mục.",
+      "Khoảng 1.000 lần đọc ngẫu nhiên": "Độ phân nhánh 400 nén chiều cao cây xuống rất nông nên chỉ cần vài bước nhảy."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-114",
+    "domainId": "dom-20",
+    "lessonId": "les-20-17",
+    "conceptId": "con-20-21",
+    "format": "true_false",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Tạo chỉ mục B+Tree trên tất cả mọi cột của một bảng có tần suất chèn và cập nhật dữ liệu rất cao luôn là giải pháp tối ưu hiệu năng toàn diện cho cơ sở dữ liệu.",
+    "correctAnswer": "Sai",
+    "explanation": "Sai. Mỗi chỉ mục là một cây B+Tree bổ sung phải cập nhật đồng bộ khi thêm, sửa hoặc xóa dòng dữ liệu, gây khuếch đại thao tác ghi (write amplification), tăng áp lực khóa và tiêu tốn dung lượng đệm RAM.",
+    "distractorRationales": {
+      "Đúng": "Chỉ mục giúp tăng tốc truy vấn đọc chọn lọc nhưng đi kèm cái giá rõ rệt về hiệu năng ghi và dung lượng lưu trữ."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-115",
+    "domainId": "dom-20",
+    "lessonId": "les-20-18",
+    "conceptId": "con-20-23",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Mục đích chính của việc gắn thêm một chuỗi muối (salt) ngẫu nhiên duy nhất cho từng tài khoản trước khi băm mật khẩu là gì?",
+    "options": [
+      "Vô hiệu hóa bảng cầu vồng tính sẵn và khiến hai tài khoản dùng cùng mật khẩu cho ra mã băm hoàn toàn khác nhau",
+      "Biến hàm băm một chiều thành thuật toán mã hóa hai chiều để nhân viên hỗ trợ khôi phục lại mật khẩu gốc",
+      "Rút ngắn thời gian tính toán của GPU để người dùng đăng nhập nhanh hơn trong 1 micro giây",
+      "Thay thế hoàn toàn giao thức HTTPS trên mạng Internet"
+    ],
+    "correctAnswer": "Vô hiệu hóa bảng cầu vồng tính sẵn và khiến hai tài khoản dùng cùng mật khẩu cho ra mã băm hoàn toàn khác nhau",
+    "explanation": "Muối ngẫu nhiên buộc kẻ tấn công sau khi đánh cắp cơ sở dữ liệu phải dò vét lại riêng lẻ cho từng tài khoản một thay vì tra bảng băm tính sẵn hàng loạt.",
+    "distractorRationales": {
+      "Biến hàm băm một chiều thành thuật toán mã hóa hai chiều để nhân viên hỗ trợ khôi phục lại mật khẩu gốc": "Hàm băm mật khẩu vẫn giữ tính chất một chiều không thể đảo ngược kể cả khi có chuỗi muối.",
+      "Rút ngắn thời gian tính toán của GPU để người dùng đăng nhập nhanh hơn trong 1 micro giây": "Hệ thống bảo vệ mật khẩu chủ đích làm chậm quá trình dò vét chứ không làm tăng tốc GPU.",
+      "Thay thế hoàn toàn giao thức HTTPS trên mạng Internet": "Muối bảo vệ mật khẩu lưu trong cơ sở dữ liệu, còn HTTPS bảo vệ đường truyền trên mạng."
+    },
+    "sourceId": "src-nist-cryptography"
+  },
+  {
+    "id": "quiz-20-116",
+    "domainId": "dom-20",
+    "lessonId": "les-20-18",
+    "conceptId": "con-20-24",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Vì sao OWASP khuyến nghị ưu tiên dùng Argon2id thay cho hàm băm thông thường như SHA-256 hoặc thậm chí ưu tiên hơn PBKDF2 để lưu trữ mật khẩu?",
+    "options": [
+      "Vì Argon2id vừa lặp nhiều vòng vừa đòi hỏi cấp phát lượng lớn RAM cho mỗi lần thử, bẻ gãy ưu thế song song hàng loạt của GPU và ASIC",
+      "Vì mã đầu ra của Argon2id dài gấp một triệu lần nên không thể lưu vừa vào cơ sở dữ liệu",
+      "Vì Argon2id không cần dùng muối ngẫu nhiên vẫn chống được bảng cầu vồng",
+      "Vì SHA-256 không thể chạy được trên bộ xử lý máy chủ 64 bit"
+    ],
+    "correctAnswer": "Vì Argon2id vừa lặp nhiều vòng vừa đòi hỏi cấp phát lượng lớn RAM cho mỗi lần thử, bẻ gãy ưu thế song song hàng loạt của GPU và ASIC",
+    "explanation": "GPU và ASIC dễ dàng nhồi hàng nghìn nhân tính SHA-256 hoặc PBKDF2 trên một chip nhỏ, nhưng việc ép mỗi phép thử tốn hàng chục megabyte RAM băng thông cao làm chi phí phần cứng tấn công tăng vọt.",
+    "distractorRationales": {
+      "Vì mã đầu ra của Argon2id dài gấp một triệu lần nên không thể lưu vừa vào cơ sở dữ liệu": "Chuỗi băm Argon2id lưu ra vẫn rất gọn (thường 32 byte kèm tham số cấu hình).",
+      "Vì Argon2id không cần dùng muối ngẫu nhiên vẫn chống được bảng cầu vồng": "Argon2id luôn bắt buộc sử dụng muối ngẫu nhiên cùng với cấu hình bộ nhớ và số vòng.",
+      "Vì SHA-256 không thể chạy được trên bộ xử lý máy chủ 64 bit": "SHA-256 chạy cực nhanh trên CPU 64 bit, và chính tốc độ quá nhanh đó làm nó không phù hợp để băm trực tiếp mật khẩu."
+    },
+    "sourceId": "src-owasp-top10"
+  },
+  {
+    "id": "quiz-20-117",
+    "domainId": "dom-20",
+    "lessonId": "les-20-19",
+    "conceptId": "con-20-25",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Khi bộ phân giải DNS đệ quy chưa lưu sẵn địa chỉ IP của một tên miền trong bộ nhớ đệm, thứ tự truy vấn phân cấp chuẩn mực theo RFC 1035 diễn ra như thế nào?",
+    "options": [
+      "Hỏi máy chủ gốc (Root) -> máy chủ tên miền cấp cao (TLD) -> máy chủ thẩm quyền (Authoritative)",
+      "Hỏi máy chủ thẩm quyền -> trình duyệt khách hàng -> máy chủ gốc (Root)",
+      "Gửi gói tin phát quảng bá (broadcast) tới toàn bộ các thiết bị trên Trái Đất",
+      "Hỏi trực tiếp ổ cứng máy chủ web trước khi có địa chỉ IP"
+    ],
+    "correctAnswer": "Hỏi máy chủ gốc (Root) -> máy chủ tên miền cấp cao (TLD) -> máy chủ thẩm quyền (Authoritative)",
+    "explanation": "Phân giải lặp bắt đầu từ tầng cao nhất của cây tên miền (Root), lần theo chỉ dẫn NS xuống tầng TLD (như .org, .vn) và kết thúc tại máy chủ thẩm quyền giữ bản ghi IP chính thức kèm giá trị TTL.",
+    "distractorRationales": {
+      "Hỏi máy chủ thẩm quyền -> trình duyệt khách hàng -> máy chủ gốc (Root)": "Trước khi tra xong, bộ phân giải chưa biết địa chỉ của máy chủ thẩm quyền.",
+      "Gửi gói tin phát quảng bá (broadcast) tới toàn bộ các thiết bị trên Trái Đất": "Phát quảng bá toàn Internet không thể mở rộng và bị bộ định tuyến chặn tại ranh giới mạng cục bộ.",
+      "Hỏi trực tiếp ổ cứng máy chủ web trước khi có địa chỉ IP": "Không có địa chỉ IP thì gói tin không thể định tuyến tới máy chủ web."
+    },
+    "sourceId": "src-rfc-1035-dns"
+  },
+  {
+    "id": "quiz-20-118",
+    "domainId": "dom-20",
+    "lessonId": "les-20-19",
+    "conceptId": "con-20-26",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Định tuyến Anycast giúp các dịch vụ DNS công cộng và mạng phân phối nội dung CDN giảm độ trễ toàn cầu bằng cơ chế nào?",
+    "options": [
+      "Nhiều cụm máy chủ ở các khu vực địa lý khác nhau cùng quảng bá một địa chỉ IP qua BGP để bộ định tuyến dẫn người dùng tới điểm hiện diện gần nhất",
+      "Mỗi người dùng được cấp riêng một dây cáp quang kéo thẳng tới trung tâm dữ liệu chính",
+      "Tất cả gói tin trên toàn thế giới được dồn về một máy chủ vật lý duy nhất đặt tại châu Âu",
+      "Trình duyệt tự đoán nội dung trang web mà không cần kết nối tới máy chủ nào"
+    ],
+    "correctAnswer": "Nhiều cụm máy chủ ở các khu vực địa lý khác nhau cùng quảng bá một địa chỉ IP qua BGP để bộ định tuyến dẫn người dùng tới điểm hiện diện gần nhất",
+    "explanation": "Với Anycast, giao thức định tuyến liên miền BGP tự chọn đường đi ngắn nhất theo bảng định tuyến mạng tới cụm máy chủ biên gần người dùng nhất, đồng thời tự chuyển hướng sang cụm kế tiếp nếu một điểm bị sự cố.",
+    "distractorRationales": {
+      "Mỗi người dùng được cấp riêng một dây cáp quang kéo thẳng tới trung tâm dữ liệu chính": "Hạ tầng Internet dùng chung mạng chuyển mạch gói chứ không kéo cáp riêng cho từng người.",
+      "Tất cả gói tin trên toàn thế giới được dồn về một máy chủ vật lý duy nhất đặt tại châu Âu": "Đó là mô hình tập trung đơn điểm (Unicast đơn lẻ), dễ nghẽn và có độ trễ cao ở các châu lục khác.",
+      "Trình duyệt tự đoán nội dung trang web mà không cần kết nối tới máy chủ nào": "Khi bộ nhớ đệm trình duyệt chưa có hoặc hết hạn, dữ liệu vẫn phải tải từ máy chủ biên CDN hoặc máy chủ gốc."
+    },
+    "sourceId": "src-rfc-9110-http"
+  },
+  {
+    "id": "quiz-20-119",
+    "domainId": "dom-20",
+    "lessonId": "les-20-20",
+    "conceptId": "con-20-28",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Theo Chính sách cùng nguồn gốc (Same-Origin Policy) của trình duyệt, cặp địa chỉ nào dưới đây được coi là CÓ cùng nguồn gốc với https://app.example.org:443?",
+    "options": [
+      "https://app.example.org/dashboard",
+      "http://app.example.org/dashboard",
+      "https://api.example.org/dashboard",
+      "https://app.example.org:8443/dashboard"
+    ],
+    "correctAnswer": "https://app.example.org/dashboard",
+    "explanation": "Nguồn gốc (Origin) được xác định bởi bộ ba giao thức (https), tên miền chính xác (app.example.org) và cổng (mặc định 443 cho https). Đường dẫn /dashboard không làm thay đổi nguồn gốc.",
+    "distractorRationales": {
+      "http://app.example.org/dashboard": "Khác giao thức (http thay vì https) và khác cổng mặc định nên khác nguồn gốc.",
+      "https://api.example.org/dashboard": "Khác tên miền phụ (api thay vì app) nên bị trình duyệt xem là khác nguồn gốc.",
+      "https://app.example.org:8443/dashboard": "Khác cổng TCP (8443 thay vì 443) nên khác nguồn gốc."
+    },
+    "sourceId": "src-w3c-web"
+  },
+  {
+    "id": "quiz-20-120",
+    "domainId": "dom-20",
+    "lessonId": "les-20-20",
+    "conceptId": "con-20-29",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Cặp biện pháp phòng thủ nào nhắm trúng vào bản chất kỹ thuật của lỗ hổng CSRF và chiêu lừa đảo Phishing?",
+    "options": [
+      "Cookie SameSite kèm mã thông báo chống CSRF để chặn yêu cầu giả mạo liên trang, và xác thực FIDO2/WebAuthn gắn chặt chữ ký vào tên miền thật để chống Phishing",
+      "Tắt hoàn toàn JavaScript trên máy chủ cơ sở dữ liệu và dùng giao thức FTP truyền mật khẩu",
+      "Chỉ đổi màu nút đăng nhập trên giao diện và xóa toàn bộ lịch sử trình duyệt mỗi ngày",
+      "Dùng hàm băm nhanh MD5 cho mật khẩu và mở mọi cổng mạng trên tường lửa"
+    ],
+    "correctAnswer": "Cookie SameSite kèm mã thông báo chống CSRF để chặn yêu cầu giả mạo liên trang, và xác thực FIDO2/WebAuthn gắn chặt chữ ký vào tên miền thật để chống Phishing",
+    "explanation": "SameSite và anti-CSRF token ngăn trang ngoài lợi dụng cookie tự động gửi kèm của trình duyệt, trong khi FIDO2/WebAuthn ràng buộc chữ ký mật mã vào đúng Origin thật nên khóa bảo mật từ chối ký trên tên miền giả mạo.",
+    "distractorRationales": {
+      "Tắt hoàn toàn JavaScript trên máy chủ cơ sở dữ liệu và dùng giao thức FTP truyền mật khẩu": "FTP không mã hóa làm lộ thông tin trên mạng và không liên quan đến phòng chống CSRF hay Phishing.",
+      "Chỉ đổi màu nút đăng nhập trên giao diện và xóa toàn bộ lịch sử trình duyệt mỗi ngày": "Kẻ lừa đảo dễ dàng sao chép giao diện nút bấm và xóa lịch sử không bảo vệ người dùng khỏi trang giả.",
+      "Dùng hàm băm nhanh MD5 cho mật khẩu và mở mọi cổng mạng trên tường lửa": "MD5 đã lỗi thời không an toàn và mở mọi cổng làm tăng bề mặt tấn công."
+    },
+    "sourceId": "src-owasp-top10"
+  },
+  {
+    "id": "quiz-20-121",
+    "domainId": "dom-20",
+    "lessonId": "les-dd-20-02",
+    "conceptId": "con-20-01",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Theo quy tắc tính khoảng cách hai số IEEE 754 binary64 liên tiếp ULP(x) = 2^(floor(log2|x|) trừ 52), điều gì xảy ra khi giá trị số thực x vượt qua ngưỡng 2^53?",
+    "options": [
+      "Khoảng cách ULP đạt 2 nên các số nguyên lẻ không thể biểu diễn chính xác và bị làm tròn về số chẵn kề bên",
+      "Độ phân giải trở nên mịn hơn để biểu diễn số thập phân tới 100 chữ số sau dấu phẩy",
+      "Tất cả các số lớn hơn 2^53 tự động chuyển thành giá trị NaN",
+      "Bit ẩn trong phần định trị chuyển từ 1 sang 2 để mở rộng bộ nhớ"
+    ],
+    "correctAnswer": "Khoảng cách ULP đạt 2 nên các số nguyên lẻ không thể biểu diễn chính xác và bị làm tròn về số chẵn kề bên",
+    "explanation": "Trong đoạn [2^53, 2^54), bậc số mũ là 53 nên ULP(x) = 2^(53 trừ 52) = 2. Do đó hai giá trị binary64 liên tiếp cách nhau đúng 2 đơn vị, tức biểu thức (2^53 + 1) cho kết quả bằng chính 2^53 theo quy tắc làm tròn tới số chẵn gần nhất.",
+    "distractorRationales": {
+      "Độ phân giải trở nên mịn hơn để biểu diễn số thập phân tới 100 chữ số sau dấu phẩy": "Khi số lớn lên, khoảng cách ULP tăng theo cấp số nhân chứ không mịn hơn.",
+      "Tất cả các số lớn hơn 2^53 tự động chuyển thành giá trị NaN": "binary64 biểu diễn được giá trị hữu hạn tới gần 1,8 nhân 10^308 trước khi tràn thành Infinity.",
+      "Bit ẩn trong phần định trị chuyển từ 1 sang 2 để mở rộng bộ nhớ": "Trong hệ nhị phân chỉ có bit 0 và 1, không tồn tại bit giá trị 2."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-122",
+    "domainId": "dom-20",
+    "lessonId": "les-dd-20-02",
+    "conceptId": "con-20-02",
+    "format": "phenomenon_explanation",
+    "difficulty": "deep",
+    "skillTested": "mechanism",
+    "prompt": "Hiện tượng triệt tiêu thảm họa (catastrophic cancellation) trong tính toán dấu phẩy động xảy ra khi nào và thuật toán cộng bù Kahan giải quyết vấn đề nào?",
+    "options": [
+      "Triệt tiêu thảm họa xảy ra khi trừ hai số gần bằng nhau làm phần nhiễu làm tròn nổi lên chiếm chỗ chữ số đúng; cộng bù Kahan giữ lại phần lẻ rơi rớt khi cộng dồn nhiều số nhỏ vào tổng lớn",
+      "Triệt tiêu thảm họa xảy ra khi nhân hai số nguyên nhỏ; cộng bù Kahan tự động đổi CPU sang tính toán ở hệ cơ số 16",
+      "Triệt tiêu thảm họa xảy ra khi bộ nhớ RAM hết dung lượng; cộng bù Kahan nén dữ liệu xuống còn 16 bit",
+      "Triệt tiêu thảm họa chỉ xảy ra với số âm; cộng bù Kahan đổi mọi số âm thành số dương trước khi cộng"
+    ],
+    "correctAnswer": "Triệt tiêu thảm họa xảy ra khi trừ hai số gần bằng nhau làm phần nhiễu làm tròn nổi lên chiếm chỗ chữ số đúng; cộng bù Kahan giữ lại phần lẻ rơi rớt khi cộng dồn nhiều số nhỏ vào tổng lớn",
+    "explanation": "Khi trừ hai số có nhiều bit đầu trùng nhau, các bit chính xác triệt tiêu để lại sai số tương đối phóng đại. Trong phép cộng dãy dài, biến bù c trong thuật toán Kahan thu hồi các bit thấp bị nuốt ở mỗi bước để cộng bù ở bước sau.",
+    "distractorRationales": {
+      "Triệt tiêu thảm họa xảy ra khi nhân hai số nguyên nhỏ; cộng bù Kahan tự động đổi CPU sang tính toán ở hệ cơ số 16": "Phép nhân không gây triệt tiêu các chữ số có nghĩa ở đầu như phép trừ hai số gần nhau, và Kahan vẫn chạy trên binary64.",
+      "Triệt tiêu thảm họa xảy ra khi bộ nhớ RAM hết dung lượng; cộng bù Kahan nén dữ liệu xuống còn 16 bit": "Đây là hiện tượng số học trong định dạng dấu phẩy động, không phải lỗi đầy RAM.",
+      "Triệt tiêu thảm họa chỉ xảy ra với số âm; cộng bù Kahan đổi mọi số âm thành số dương trước khi cộng": "Triệt tiêu xảy ra với bất kỳ cặp số gần nhau cùng dấu khi thực hiện phép trừ (hoặc khác dấu khi cộng)."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-123",
+    "domainId": "dom-20",
+    "lessonId": "les-dd-20-03",
+    "conceptId": "con-20-04",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Một bộ nhớ đệm L1 dung lượng 32 KB (32.768 byte), dòng đệm 64 byte, kết hợp 8 đường (8-way set-associative) dùng địa chỉ vật lý 48 bit. Số bit dành cho từng trường Tag, Set Index và Byte Offset lần lượt là bao nhiêu?",
+    "options": [
+      "Tag 36 bit, Set Index 6 bit, Byte Offset 6 bit",
+      "Tag 32 bit, Set Index 8 bit, Byte Offset 8 bit",
+      "Tag 40 bit, Set Index 4 bit, Byte Offset 4 bit",
+      "Tag 24 bit, Set Index 12 bit, Byte Offset 12 bit"
+    ],
+    "correctAnswer": "Tag 36 bit, Set Index 6 bit, Byte Offset 6 bit",
+    "explanation": "Dòng đệm 64 byte cần log2(64) = 6 bit Offset. Tổng số tập hợp là 32.768 / (64 nhân 8) = 64 tập nên cần log2(64) = 6 bit Index. Phần còn lại 48 trừ 6 trừ 6 = 36 bit là Tag.",
+    "distractorRationales": {
+      "Tag 32 bit, Set Index 8 bit, Byte Offset 8 bit": "8 bit Offset tương ứng dòng đệm 256 byte chứ không phải 64 byte.",
+      "Tag 40 bit, Set Index 4 bit, Byte Offset 4 bit": "4 bit Offset chỉ đánh địa chỉ được 16 byte trong mỗi dòng đệm.",
+      "Tag 24 bit, Set Index 12 bit, Byte Offset 12 bit": "12 bit Offset ứng với trang 4 KB chứ không phải dòng đệm 64 byte."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-124",
+    "domainId": "dom-20",
+    "lessonId": "les-dd-20-03",
+    "conceptId": "con-20-06",
+    "format": "phenomenon_explanation",
+    "difficulty": "deep",
+    "skillTested": "mechanism",
+    "prompt": "Trong giao thức nhất quán bộ nhớ đệm MESI trên CPU đa nhân, vì sao hiện tượng chia sẻ giả (false sharing) lại làm giảm mạnh tốc độ của hai luồng ghi vào hai biến độc lập?",
+    "options": [
+      "Vì hai biến nằm chung một dòng đệm 64 byte nên mỗi lần một nhân ghi sẽ gửi thông điệp vô hiệu hóa (Invalidate) bản sao ở nhân kia, buộc dòng đệm bị kéo qua lại liên tục",
+      "Vì bộ xử lý đa nhân tự động tắt chế độ song song và dồn cả hai luồng lên cùng một nhân vật lý",
+      "Vì hai luồng dùng chung một biến khóa mutex do trình biên dịch chèn ẩn vào mọi phép cộng",
+      "Vì giao thức MESI xóa sạch toàn bộ dung lượng L3 mỗi khi có một lệnh ghi vào biến nguyên"
+    ],
+    "correctAnswer": "Vì hai biến nằm chung một dòng đệm 64 byte nên mỗi lần một nhân ghi sẽ gửi thông điệp vô hiệu hóa (Invalidate) bản sao ở nhân kia, buộc dòng đệm bị kéo qua lại liên tục",
+    "explanation": "Đơn vị nhất quán của MESI là cả dòng đệm 64 byte chứ không phải từng biến 4 hay 8 byte. Khi hai biến khác nhau nằm chung dòng đệm, nhân A ghi chuyển dòng về Modified và đánh dấu Invalid ở nhân B, tạo cuộc tranh chấp sở hữu lặp đi lặp lại.",
+    "distractorRationales": {
+      "Vì bộ xử lý đa nhân tự động tắt chế độ song song và dồn cả hai luồng lên cùng một nhân vật lý": "Hai luồng vẫn chạy song song trên hai nhân riêng, nhưng liên tục bị đình trệ chờ giao thức nhất quán bộ đệm.",
+      "Vì hai luồng dùng chung một biến khóa mutex do trình biên dịch chèn ẩn vào mọi phép cộng": "False sharing xảy ra ngay cả khi mã nguồn không dùng bất kỳ khóa mutex hay phép toán nguyên tử nào.",
+      "Vì giao thức MESI xóa sạch toàn bộ dung lượng L3 mỗi khi có một lệnh ghi vào biến nguyên": "MESI chỉ chuyển trạng thái của đúng dòng đệm 64 byte liên quan chứ không xóa toàn bộ L3."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-125",
+    "domainId": "dom-20",
+    "lessonId": "les-dd-20-04",
+    "conceptId": "con-20-07",
+    "format": "multiple_choice",
+    "difficulty": "deep",
+    "skillTested": "mechanism",
+    "prompt": "Cơ chế epoll trên Linux đạt hiệu quả vượt trội hơn select và poll khi theo dõi hàng chục nghìn kết nối rỗi nhờ cấu trúc dữ liệu nào trong nhân hệ điều hành?",
+    "options": [
+      "Lưu tập bộ mô tả theo dõi lâu dài trong cây đỏ đen và đẩy các kết nối kích hoạt qua callback vào danh sách sẵn sàng O(K)",
+      "Quét tuần tự lại toàn bộ mảng bộ mô tả O(N) mỗi khi có một ngắt chuột hoặc bàn phím",
+      "Cấp phát một tiến trình riêng biệt có bộ nhớ ảo 4 GB cho từng socket đang mở",
+      "Ghi toàn bộ dữ liệu gói tin ra ổ cứng rồi mới báo cho ứng dụng đọc lại"
+    ],
+    "correctAnswer": "Lưu tập bộ mô tả theo dõi lâu dài trong cây đỏ đen và đẩy các kết nối kích hoạt qua callback vào danh sách sẵn sàng O(K)",
+    "explanation": "epoll chỉ đăng ký socket vào nhân một lần qua cây đỏ đen (O(log N)) và để ngăn xếp mạng tự nối các socket có sự kiện vào rdllist, giúp epoll_wait chỉ trả về đúng K socket đang hoạt động mà không duyệt qua N socket rỗi.",
+    "distractorRationales": {
+      "Quét tuần tự lại toàn bộ mảng bộ mô tả O(N) mỗi khi có một ngắt chuột hoặc bàn phím": "Quét tuần tự O(N) là nhược điểm của select và poll thế hệ cũ.",
+      "Cấp phát một tiến trình riêng biệt có bộ nhớ ảo 4 GB cho từng socket đang mở": "Đó là mô hình đa tiến trình cổ điển tốn nhiều bộ nhớ, trái ngược với ghép kênh sự kiện.",
+      "Ghi toàn bộ dữ liệu gói tin ra ổ cứng rồi mới báo cho ứng dụng đọc lại": "Dữ liệu socket nằm trong bộ đệm nhân RAM (sk_buff) chứ không ghi qua ổ cứng."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-20-126",
+    "domainId": "dom-20",
+    "lessonId": "les-dd-20-04",
+    "conceptId": "con-20-08",
+    "format": "true_false",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Đúng hay sai: Giao diện io_uring trên Linux dùng cặp hàng đợi vòng chia sẻ trực tiếp giữa không gian người dùng và nhân để gửi gộp yêu cầu theo lô giảm syscall, đồng thời hỗ trợ bất đồng bộ thực sự cho cả tệp đĩa lẫn socket mạng.",
+    "correctAnswer": "Đúng",
+    "explanation": "Đúng. Khác với epoll vốn chỉ theo dõi trạng thái sẵn sàng (Reactor) trên socket/pipe và bị chặn khi đọc tệp thường chưa có trong page cache, io_uring vận hành theo mô hình Proactor dùng bộ đệm vòng Submission/Completion chia sẻ qua mmap để thực thi bất đồng bộ cả mạng lẫn đĩa với số syscall tối thiểu.",
+    "distractorRationales": {
+      "Sai": "Thực tế io_uring được thiết kế chính xác nhằm giải quyết cả hai giới hạn đó của epoll là chi phí syscall từng lệnh và thiếu hỗ trợ bất đồng bộ thực sự cho tệp lưu trữ."
+    },
+    "sourceId": "src-rfc-8446-tls"
+  }
+]

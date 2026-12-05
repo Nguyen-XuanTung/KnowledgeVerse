@@ -1,0 +1,1194 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-20-11",
+    "slug": "so-thuc-dau-phay-dong-ieee-754-va-sai-so-nhi-phan",
+    "title": "Số thực dấu phẩy động IEEE 754 và lý do 0,1 cộng 0,2 khác 0,3",
+    "domainId": "dom-20",
+    "branchId": "br-20-01",
+    "conceptIds": [
+      "con-20-01",
+      "con-20-02"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "linkedDeepDiveId": "les-dd-20-02",
+    "aliases": [
+      "chuan ieee 754",
+      "dau phay dong",
+      "sai so 0.1 cong 0.2",
+      "so hoc nhi phan",
+      "binary64"
+    ],
+    "tags": [
+      "IEEE 754",
+      "dấu phẩy động",
+      "nhị phân",
+      "sai số làm tròn",
+      "tài chính"
+    ],
+    "heroAssetId": "diag-20-internet-packets",
+    "visualAssetIds": [
+      "diag-20-internet-packets"
+    ],
+    "videoIds": [
+      "IAkj32VPcUE"
+    ],
+    "prerequisiteLessonIds": [
+      "les-20-01"
+    ],
+    "relatedLessonIds": [
+      "les-20-01",
+      "les-dd-20-02",
+      "les-20-15"
+    ],
+    "quickSummary": "Khi bạn thử cộng 0,1 và 0,2 trong hầu hết ngôn ngữ lập trình, kết quả hiện ra là 0,30000000000000004. Hiện tượng kỳ lạ này bắt nguồn từ việc máy tính lưu số lẻ theo hệ nhị phân cơ số 2 với bộ nhớ hữu hạn, giống như việc ta không thể viết gọn phân số 1/3 thành số thập phân hữu hạn trên giấy.",
+    "exploreSections": {
+      "context": "Nhiều lập trình viên mới ngạc nhiên khi một phép tính đơn giản trên hóa đơn điện tử bị lệch vài phần triệu tỷ đồng rồi trượt kiểm tra bằng nhau tuyệt đối. Nguồn cơn nằm ở cách phần cứng máy tính biểu diễn dải số thực khổng lồ chỉ trong 64 ô bit cố định.",
+      "explanation": "Ở hệ thập phân cơ số 10, phân số 1/3 phải viết kéo dài vô tận là 0,3333... vì mẫu số 3 không chia hết bất kỳ lũy thừa nào của 10. Chuyển sang hệ nhị phân cơ số 2 mà CPU sử dụng, mọi phân số có mẫu chứa thừa số nguyên tố khác 2 cũng rơi vào cảnh tuần hoàn bất tận.\n\nCon số quen thuộc 0,1 thực chất là 1/10, trong đó mẫu 10 chứa thừa số 5. Khi đổi sang hệ nhị phân, 0,1 biến thành chuỗi 0,0001100110011... lặp mãi mãi không dứt.\n\nChuẩn IEEE 754 cắt bớt chuỗi vô hạn ấy vào một khuôn có độ dài cố định và làm tròn ở bit cuối cùng, làm cả 0,1 lẫn 0,2 đều mang sẵn sai số nhỏ xíu ngay trước khi dấu cộng kịp chạy.",
+      "everydayExample": "Nếu bạn chia chiếc bánh thành 3 phần bằng nhau rồi ghi mỗi phần vào sổ tay chỉ chừa đúng 2 chữ số sau dấu phẩy là 0,33, khi cộng cả 3 phần lại bạn chỉ thu được 0,99 thay vì 1,00. Phần 0,01 biến mất chính là cái giá của việc cắt ngắn chuỗi vô hạn.",
+      "mechanism": "Chuẩn IEEE 754 lưu một số thực dưới dạng ký hiệu khoa học nhị phân gồm ba mảnh ghép: 1 bit dấu quy định âm hay dương, một nhóm bit số mũ dịch chuyển vị trí dấu phẩy để phủ được từ số nguyên tử siêu nhỏ đến khoảng cách thiên văn, và nhóm bit định trị giữ các chữ số có nghĩa.\n\nỞ định dạng phổ biến 64 bit (binary64), phần định trị nắm giữ 53 bit độ chính xác tương đương khoảng 15 đến 17 chữ số thập phân. Khi cộng hai số khác bậc mũ, bộ xử lý phải dịch dấu phẩy để khớp số mũ rồi cộng và làm tròn kết quả về 53 bit gần nhất.",
+      "commonMisconceptions": [
+        "Ngôn ngữ lập trình bị lỗi hoặc tính toán cẩu thả với số thập phân: thực chất mọi CPU hiện đại từ JavaScript, Python đến C++ đều tuân theo cùng chuẩn phần cứng IEEE 754.",
+        "Số thực 64 bit có độ chính xác như nhau trên toàn trục số: khoảng cách giữa hai số biểu diễn được ngày càng giãn rộng khi giá trị tuyệt đối của số tăng lên."
+      ],
+      "realWorldApplications": [
+        "Hệ thống ngân hàng và thanh toán lưu tiền tệ theo đơn vị nhỏ nhất dạng số nguyên (ví dụ đồng hoặc xu) hoặc kiểu thập phân chính xác thay vì dùng trực tiếp binary64.",
+        "Đồ họa 3D và mô phỏng vật lý đặt ngưỡng sai số chấp nhận (epsilon) khi so sánh tọa độ va chạm thay vì dùng phép bằng tuyệt đối."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Chuẩn IEEE 754 hợp nhất cách biểu diễn số thực trên toàn ngành công nghiệp bán dẫn từ năm 1985, thay thế hàng loạt định dạng không tương thích giữa các hãng máy tính lớn trước đó bằng mô hình dấu phẩy động chuẩn hóa kèm các giá trị đặc biệt như vô cùng và NaN.",
+      "detailedMechanism": "Trong 64 bit của định dạng binary64, bit 63 là dấu S, 11 bit tiếp theo từ 62 xuống 52 mã hóa số mũ có độ lệch (bias) 1023, còn 52 bit thấp nhất lưu phần lẻ định trị M. Đối với số chuẩn hóa, giá trị thực được khôi phục theo tích của (-1)^S với (1 + M) và 2^(E trừ 1023).\n\nViệc ngầm hiểu chữ số đứng trước dấu phẩy nhị phân luôn bằng 1 giúp phần cứng tiết kiệm trọn vẹn 1 bit nhớ, nâng tổng độ rộng định trị lên 53 bit hiệu dụng. Nhờ có cơ chế làm tròn tới số chẵn gần nhất (round to nearest, ties to even), sai số tích lũy trên chuỗi tính toán dài không bị thiên lệch về một phía.",
+      "empiricalData": "Ở quanh mốc giá trị 1,0, độ phân giải nhỏ nhất (epsilon máy) của binary64 là 2 lũy thừa trừ 52, xấp xỉ 2,22 nhân 10 mũ trừ 16. Với 0,1 và 0,2, giá trị binary64 lưu thực tế lớn hơn một chút so với giá trị thập phân thuần túy nên tổng cộng lại nhích lên thành 0,30000000000000004.",
+      "keyExperimentsOrMethods": "Kỹ sư kiểm chứng sai số số học bằng cách xuất biểu diễn nhị phân 64 bit thô của từng biến qua hàm chuyển đổi bit và đối chiếu kết quả phép cộng bù trừ trong các bài toán kiểm thử biên.",
+      "scholarlyPerspectives": "Trong tính toán khoa học và trí tuệ nhân tạo, các định dạng dấu phẩy động rút gọn như binary16 hoặc bfloat16 đang được ưu tiên trên GPU để đổi độ chính xác dư thừa lấy tốc độ nhân ma trận gấp nhiều lần.",
+      "limitsAndOpenQuestions": "Khi phần mềm tài chính, hàng không hoặc điều khiển công nghiệp cần độ chính xác thập phân tuyệt đối, câu hỏi đặt ra luôn là đánh đổi giữa tốc độ mạch binary64 có sẵn trong CPU với chi phí hiệu năng của thư viện thập phân phần mềm hoặc phần cứng decimal64."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Máy tính chỉ quen đếm theo các nửa, một phần tư, một phần tám. Khi gặp những con số đẹp mắt với con người như 0,1 hay 0,2, nó phải ghép hàng chục mảnh một phần mười sáu, một phần ba mươi hai lại gần đúng nhất có thể, nên kết quả đôi lúc dư ra một hạt bụi li ti.",
+      "everydayAnalogy": "Dùng thước chia vạch theo hệ inch (1/2, 1/4, 1/8, 1/16) để đo đúng 10 xăng-ti-mét luôn để lại phần lẻ xấp xỉ phải làm tròn ở vạch chia nhỏ nhất trên thước.",
+      "whyTrueEvidence": "Bất kỳ trình duyệt web hay trình thông dịch Python nào chạy trên máy tính tuân chuẩn IEEE 754 đều xuất đúng cùng chuỗi 0,30000000000000004 khi cộng 0,1 và 0,2 bằng kiểu float 64 bit.",
+      "furtherReadingNotes": [
+        "MIT OpenCourseWare 6.004: Tài liệu biểu diễn dữ liệu dấu phẩy động và số nguyên bù 2.",
+        "Đọc tiếp bài chuyên sâu Cấu trúc bit chuẩn IEEE 754, sai số làm tròn máy tính và số học thập phân chính xác để hiểu cách tính ULP và thuật toán cộng bù Kahan."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-20-11-01",
+        "title": "Giá trị giải mã của số thực chuẩn hóa IEEE 754 binary64",
+        "latex": "x = (-1)^S \\times \\left(1 + \\sum_{i=1}^{52} b_{52-i} 2^{-i}\\right) \\times 2^{E - 1023}",
+        "meaning": "Khôi phục giá trị số thực từ 1 bit dấu S, số mũ không dấu E (trong khoảng 1 đến 2046) và 52 bit phần lẻ định trị.",
+        "variables": [
+          {
+            "symbol": "S",
+            "name": "Bit dấu (0 cho dương, 1 cho âm)",
+            "unit": "Bit nhị phân"
+          },
+          {
+            "symbol": "E",
+            "name": "Giá trị nguyên 11 bit của trường số mũ",
+            "unit": "Số nguyên (1 đến 2046)"
+          },
+          {
+            "symbol": "b_{52-i}",
+            "name": "Bit thứ i sau dấu phẩy trong phần định trị",
+            "unit": "0 hoặc 1"
+          }
+        ],
+        "conditions": "Áp dụng cho số chuẩn hóa khi E nằm giữa 1 và 2046; E = 0 dành cho số 0 và vùng dưới chuẩn, E = 2047 dành cho vô cùng và NaN.",
+        "workedExample": "Với số 1,0: S = 0, E = 1023 (nên 2^0 = 1) và toàn bộ 52 bit b đều bằng 0, cho ra (-1)^0 nhân (1 + 0) nhân 2^0 = 1,0.",
+        "limits": "Những số nguyên vượt quá 2^53 (9.007.199.254.740.992) bắt đầu có khoảng cách tối thiểu giữa hai giá trị liên tiếp lớn hơn 1."
+      }
+    ],
+    "claimIds": [
+      "clm-20-11-01",
+      "clm-20-11-02"
+    ],
+    "sourceIds": [
+      "src-mit-ocw"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-20-12",
+    "slug": "phan-cap-bo-nho-dem-l1-l2-l3-va-do-tre-ram",
+    "title": "Phân cấp bộ nhớ đệm L1, L2, L3 và khoảng cách độ trễ với RAM",
+    "domainId": "dom-20",
+    "branchId": "br-20-02",
+    "conceptIds": [
+      "con-20-04",
+      "con-20-05",
+      "con-20-06"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "linkedDeepDiveId": "les-dd-20-03",
+    "aliases": [
+      "bo nho dem cpu",
+      "cache l1 l2 l3",
+      "memory wall",
+      "tinh cuc bo du lieu",
+      "cache line"
+    ],
+    "tags": [
+      "CPU cache",
+      "L1 L2 L3",
+      "RAM",
+      "độ trễ",
+      "hiệu năng"
+    ],
+    "heroAssetId": "diag-20-internet-packets",
+    "visualAssetIds": [
+      "diag-20-internet-packets"
+    ],
+    "videoIds": [
+      "IAkj32VPcUE"
+    ],
+    "prerequisiteLessonIds": [
+      "les-20-01"
+    ],
+    "relatedLessonIds": [
+      "les-20-01",
+      "les-dd-20-03",
+      "les-20-03"
+    ],
+    "quickSummary": "Bộ xử lý hiện đại tính toán nhanh hơn tốc độ lấy dữ liệu từ RAM gấp hàng trăm lần, tạo ra bức tường bộ nhớ khiến nhân CPU thường xuyên phải ngồi chờ. Để lấp khoảng trống đó, kiến trúc sư máy tính đặt nhiều tầng bộ nhớ đệm nhỏ nhưng siêu nhanh mang tên L1, L2 và L3 ngay trên đế chip.",
+    "exploreSections": {
+      "context": "Suốt nhiều thập kỷ, tốc độ xung nhịp CPU tăng vọt nhanh hơn nhiều so với tốc độ phản hồi của thanh RAM ngoài bo mạch chủ. Nếu mỗi phép cộng đều phải chạy ra RAM lấy số về, con chip hàng tỷ transistor sẽ lãng phí phần lớn thời gian ở trạng thái nhàn rỗi.",
+      "explanation": "Giải pháp phần cứng là xây dựng kim tự tháp bộ nhớ gồm ba tầng đệm bằng công nghệ SRAM đắt tiền đặt sát lõi xử lý trước khi phải đi ra DRAM chính.\n\nTầng L1 nằm ngay trong từng nhân, dung lượng rất nhỏ cỡ vài chục kilobyte nhưng phản hồi gần như tức thì trong vài chu kỳ xung nhịp. Tầng L2 lớn hơn khoảng vài trăm kilobyte đến vài megabyte với độ trễ nhỉnh hơn một chút, còn tầng L3 rộng hàng chục megabyte thường được nhiều nhân dùng chung.\n\nHệ thống này hoạt động hiệu quả nhờ tính cục bộ: dữ liệu vừa dùng nhiều khả năng sắp được gọi lại (cục bộ thời gian), và những ô nhớ nằm kề bên cũng sắp được đọc tới (cục bộ không gian).",
+      "everydayExample": "Làm việc trên một chiếc bàn học nhỏ giống hệt hệ thống đệm của CPU: cây bút đang cầm trên tay là thanh ghi, quyển sổ mở sẵn trước mặt là L1, ngăn kéo bàn là L2, giá sách cạnh bàn là L3, còn tủ hồ sơ cuối hành lang là RAM.",
+      "mechanism": "Mỗi khi chương trình yêu cầu một địa chỉ nhớ, bộ điều khiển kiểm tra tuần tự từ L1 xuống L2 rồi L3; nếu trúng đệm (cache hit), dữ liệu tới khối tính toán chỉ trong vài nanô giây.\n\nNếu cả ba tầng đều trượt (cache miss), CPU buộc phải gửi tín hiệu qua bus xuống RAM và chờ hàng trăm chu kỳ xung nhịp. Khi đó phần cứng không chỉ tải về đúng 4 hay 8 byte vừa hỏi mà kéo luôn cả một băng chuyền 64 byte liền kề gọi là dòng đệm (cache line), giúp các vòng lặp duyệt mảng liên tiếp chạy nhanh vượt trội so với việc nhảy qua lại theo con trỏ rời rạc.",
+      "commonMisconceptions": [
+        "Tăng dung lượng RAM lên thật lớn sẽ tự động giúp mọi tác vụ chạy nhanh hơn: RAM chỉ giúp tránh phải tráo dữ liệu xuống ổ cứng khi thiếu chỗ, chứ không rút ngắn thời gian chờ một lần truy cập RAM đơn lẻ.",
+        "Hai đoạn mã có cùng số phép tính O(n) luôn chạy nhanh bằng nhau: duyệt mảng theo hàng liên tiếp tận dụng trọn vẹn dòng đệm 64 byte có thể nhanh gấp hàng chục lần duyệt danh sách liên kết phân tán."
+      ],
+      "realWorldApplications": [
+        "Thiết kế cấu trúc dữ liệu hướng bộ nhớ đệm (Data-Oriented Design) trong động cơ trò chơi điện tử để xử lý hàng trăm nghìn vật thể ở 60 khung hình mỗi giây.",
+        "Tối ưu chia khối ma trận (cache blocking) trong thư viện đại số tuyến tính và huấn luyện mạng nơ-ron."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Bức tường bộ nhớ (memory wall) phát sinh từ sự phân kỳ vật lý giữa mạch logic SRAM tích hợp trên cùng đế bán dẫn CMOS với tụ điện DRAM mật độ cao cần chu kỳ nạp lại điện tích và truyền tín hiệu qua đường mạch in bên ngoài.",
+      "detailedMechanism": "Một ô nhớ SRAM trong L1 cần khoảng 6 transistor ghép thành mạch chốt giữ trạng thái ổn định mà không cần làm tươi định kỳ, nên chiếm diện tích silicon lớn và tiêu tốn chi phí nhưng đạt băng thông cực cao.\n\nNgược lại, mỗi bit DRAM chỉ cần 1 transistor và 1 tụ điện siêu nhỏ, cho phép nén hàng chục gigabyte trên thanh RAM giá rẻ nhưng phải trả giá bằng độ trễ mở hàng cột (row activation) và truyền qua bộ điều khiển nhớ. Phần cứng dự đoán nạp trước (hardware prefetcher) theo dõi các bước nhảy địa chỉ đều đặn để chủ động kéo trước các dòng đệm kế tiếp vào L2/L1 trước khi lệnh đọc thật sự tới nơi.",
+      "empiricalData": "Trên các bộ xử lý máy tính cá nhân và máy chủ phổ biến, thời gian truy cập L1 khoảng 1 nanô giây (3 đến 5 chu kỳ), L2 khoảng 3 đến 5 nanô giây (10 đến 15 chu kỳ), L3 khoảng 12 đến 20 nanô giây (40 đến 60 chu kỳ), trong khi truy cập DRAM chính mất khoảng 60 đến 100 nanô giây (hơn 200 chu kỳ CPU).",
+      "keyExperimentsOrMethods": "Đo lường hiệu năng bằng bộ đếm phần cứng (như Linux perf stat) để theo dõi tỷ lệ L1-dcache-load-misses và LLC-load-misses khi thay đổi thứ tự duyệt mảng hai chiều theo hàng so với theo cột.",
+      "scholarlyPerspectives": "Nhiều công trình kỹ thuật hiệu năng nhấn mạnh rằng trên phần cứng hiện đại, chi phí di chuyển dữ liệu từ RAM vào nhân CPU tốn năng lượng và thời gian gấp nhiều lần bản thân phép tính số học trên dữ liệu đó.",
+      "limitsAndOpenQuestions": "Khi số nhân trên một chip máy chủ tăng lên hàng trăm nhân, làm sao mở rộng dung lượng L3 chung và giữ đồng bộ dữ liệu giữa các nhân mà không làm tắc nghẽn mạng liên kết nội chip vẫn là bài toán kiến trúc trung tâm."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "CPU có một cái đầu suy nghĩ siêu tốc nhưng bộ nhớ chính lại nằm hơi xa, nên nó đặt sẵn ba chiếc giỏ nhỏ ngay tầm tay là L1, L2 và L3 để cất những thứ hay dùng nhất. Mỗi lần thò tay ra tủ RAM phía xa là nó bê nguyên cả khay 64 byte về cất sẵn để lát dùng tiếp cho tiện.",
+      "everydayAnalogy": "Khi bạn nấu ăn và cần một tép tỏi trong tủ lạnh, bạn sẽ lấy cả củ tỏi ra đặt trên bàn bếp chứ không mở tủ lạnh hàng chục lần chỉ để lấy từng tép một.",
+      "whyTrueEvidence": "Thực nghiệm nhân hai ma trận lớn bằng cùng số phép nhân cộng nhưng đảo thứ tự vòng lặp cho thấy phiên bản duyệt tuần tự theo dòng đệm chạy nhanh hơn phiên bản nhảy cột hàng chục lần trên cùng một máy tính.",
+      "furtherReadingNotes": [
+        "MIT OpenCourseWare 6.172: Performance Engineering of Software Systems (Bài giảng về Cache và Data Locality).",
+        "Đọc tiếp bài chuyên sâu Bộ nhớ đệm kết hợp tập hợp, giao thức nhất quán MESI và chia sẻ giả trên đa nhân để nắm cơ chế Tag/Index/Offset."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-20-12-01",
+        "title": "Thời gian truy cập bộ nhớ trung bình (AMAT) hai tầng đơn giản",
+        "latex": "\\text{AMAT} = T_{\\text{hit},1} + MR_1 \\times \\left(T_{\\text{hit},2} + MR_2 \\times T_{\\text{RAM}}\\right)",
+        "meaning": "Ước tính độ trễ trung bình mỗi lần đọc dữ liệu dựa trên thời gian trúng đệm và tỷ lệ trượt đệm ở từng tầng L1 và L2/RAM.",
+        "variables": [
+          {
+            "symbol": "T_{\\text{hit},1}",
+            "name": "Độ trễ trúng đệm L1",
+            "unit": "nanô giây hoặc chu kỳ"
+          },
+          {
+            "symbol": "MR_1",
+            "name": "Tỷ lệ trượt đệm L1 (từ 0 đến 1)",
+            "unit": "Không đơn vị"
+          },
+          {
+            "symbol": "T_{\\text{hit},2}",
+            "name": "Độ trễ tầng đệm kế tiếp L2",
+            "unit": "nanô giây hoặc chu kỳ"
+          },
+          {
+            "symbol": "MR_2",
+            "name": "Tỷ lệ trượt tiếp ở L2 xuống RAM",
+            "unit": "Không đơn vị"
+          },
+          {
+            "symbol": "T_{\\text{RAM}}",
+            "name": "Hình phạt độ trễ khi phải đọc từ RAM",
+            "unit": "nanô giây hoặc chu kỳ"
+          }
+        ],
+        "conditions": "Áp dụng cho phân cấp đệm tìm kiếm tuần tự với tỷ lệ trượt độc lập trung bình.",
+        "workedExample": "Nếu L1 mất 1 ns với tỷ lệ trượt 5%, L2 mất 4 ns với tỷ lệ trượt cục bộ 20%, và RAM mất 80 ns, thì AMAT = 1 + 0,05 nhân (4 + 0,2 nhân 80) = 1 + 0,05 nhân 20 = 2,0 ns.",
+        "limits": "Thực tế CPU hiện đại thực thi ngoài thứ tự có thể che giấu một phần độ trễ khi nhiều lần trượt đệm xảy ra song song (Memory-Level Parallelism)."
+      }
+    ],
+    "claimIds": [
+      "clm-20-12-01",
+      "clm-20-12-02"
+    ],
+    "sourceIds": [
+      "src-mit-ocw",
+      "src-computer-history-transistor"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-20-13",
+    "slug": "xu-ly-dong-thoi-huong-su-kien-va-vao-ra-khong-chan",
+    "title": "Xử lý đồng thời hướng sự kiện và vào ra bất đồng bộ không chặn",
+    "domainId": "dom-20",
+    "branchId": "br-20-03",
+    "conceptIds": [
+      "con-20-07",
+      "con-20-08"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "linkedDeepDiveId": "les-dd-20-04",
+    "aliases": [
+      "event loop",
+      "non-blocking io",
+      "bat dong bo",
+      "c10k problem",
+      "vong lap su kien"
+    ],
+    "tags": [
+      "vòng lặp sự kiện",
+      "bất đồng bộ",
+      "hệ điều hành",
+      "đồng thời",
+      "I/O không chặn"
+    ],
+    "heroAssetId": "diag-20-internet-packets",
+    "visualAssetIds": [
+      "diag-20-internet-packets"
+    ],
+    "videoIds": [
+      "IADOV8UZO34"
+    ],
+    "prerequisiteLessonIds": [
+      "les-20-03"
+    ],
+    "relatedLessonIds": [
+      "les-20-03",
+      "les-dd-20-04",
+      "les-20-16"
+    ],
+    "quickSummary": "Một máy chủ trò chuyện trực tuyến có thể giữ hàng chục nghìn kết nối mở cùng lúc chỉ bằng một luồng xử lý duy nhất mà không cần thuê hàng chục nghìn luồng hệ điều hành. Bí quyết nằm ở vào ra không chặn và vòng lặp sự kiện: thay vì đứng đợi từng vị khách nói xong, máy chủ chỉ phản ứng ngay khoảnh khắc có dữ liệu gửi tới.",
+    "exploreSections": {
+      "context": "Vào cuối thập niên 1990, kỹ sư mạng đối mặt bài toán C10K: làm sao một máy chủ đơn lẻ phục vụ đồng thời 10.000 người dùng kết nối mạng khi mỗi luồng hệ điều hành truyền thống ngốn hàng megabyte bộ nhớ ngăn xếp và chi phí chuyển ngữ cảnh nặng nề.",
+      "explanation": "Trong mô hình vào ra chặn truyền thống (blocking I/O), mỗi khi một luồng gọi lệnh đọc từ socket mạng chưa có dữ liệu, hệ điều hành đưa luồng đó vào trạng thái ngủ và chuyển sang luồng khác.\n\nKhi có hàng vạn kết nối mở nhưng phần lớn thời gian chỉ ngồi chờ mạng, việc nuôi hàng vạn luồng làm phình RAM và buộc nhân CPU tốn phần lớn thời gian chỉ để tráo đổi trạng thái giữa các luồng.\n\nNgược lại, mô hình hướng sự kiện đánh dấu socket ở chế độ không chặn (non-blocking) rồi đăng ký toàn bộ chúng vào bộ ghép kênh sự kiện của hệ điều hành để một vòng lặp duy nhất lần lượt xử lý đúng những kết nối vừa có dữ liệu sẵn sàng.",
+      "everydayExample": "Một nhân viên phục vụ quán cà phê thông minh không đứng chết chân bên bàn khách số 1 để chờ khách xem xong thực đơn rồi mới qua bàn số 2. Thay vào đó, người phục vụ đi nhận đơn của tất cả các bàn đã giơ tay gọi món và chỉ quay lại khi bếp hoặc khách báo hiệu sẵn sàng.",
+      "mechanism": "Ở tầng lập trình như Node.js hay máy chủ Nginx, vòng lặp sự kiện vận hành theo chu kỳ lặp liên tục: hỏi nhân hệ điều hành xem danh sách socket nào vừa có gói tin tới hoặc sẵn sàng ghi đi, gọi hàm xử lý ngắn (callback hoặc tiếp nối tác vụ async/await) cho từng sự kiện, rồi quay lại chờ đợt sự kiện kế tiếp.\n\nNhờ mọi thao tác mạng không khóa cứng luồng chính, hàng chục nghìn phiên chờ phản hồi từ cơ sở dữ liệu hay mạng Internet có thể nằm gối đầu lên nhau mượt mà trên bộ nhớ rất nhỏ.",
+      "commonMisconceptions": [
+        "Xử lý bất đồng bộ (asynchronous) đồng nghĩa với chạy song song trên nhiều nhân CPU: một vòng lặp sự kiện đơn luồng xử lý xen kẽ rất khéo các tác vụ chờ mạng (concurrency), nhưng tại một tích tắc chỉ chạy một lệnh CPU.",
+        "Vào ra không chặn phù hợp cho mọi loại công việc: nếu một hàm nén video hoặc băm mật khẩu chạy liên tục vài trăm mili giây trên vòng lặp chính, toàn bộ hàng nghìn kết nối khác sẽ bị đóng băng."
+      ],
+      "realWorldApplications": [
+        "Máy chủ web hiệu năng cao như Nginx, Envoy và HAProxy xử lý hàng trăm nghìn kết nối đồng thời làm cổng cân bằng tải.",
+        "Giao diện trình duyệt và ứng dụng di động giữ màn hình cuộn mượt 60 khung hình mỗi giây trong lúc tải dữ liệu mạng ở nền."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Phân biệt rõ tính đồng thời (concurrency, quản lý nhiều tác vụ chồng chéo thời gian) với tính song song (parallelism, thực thi vật lý cùng lúc trên nhiều lõi xử lý) là nền tảng thiết kế máy chủ hiện đại.",
+      "detailedMechanism": "Khi tiến trình gọi lệnh đọc thông thường trên socket chặn, bộ lập lịch nhân đặt luồng vào hàng đợi chờ và buộc kích hoạt chuyển ngữ cảnh (context switch) gồm lưu toàn bộ thanh ghi, đổi bảng trang bộ nhớ ảo nếu khác tiến trình và làm nguội dữ liệu trong bộ nhớ đệm L1 cùng bộ đệm dịch địa chỉ TLB.\n\nVới cơ chế ghép kênh sự kiện cấp nhân như epoll (Linux) hay kqueue (BSD/macOS), tiến trình chỉ dùng một lời gọi hệ thống duy nhất để nhận mảng các bộ mô tả tệp đã kích hoạt. Các tác vụ thuần tính toán CPU nặng trong môi trường hướng sự kiện buộc phải đẩy sang bể luồng công nhân (worker pool) riêng biệt nhằm tránh làm nghẽn vòng lặp sự kiện chính.",
+      "empiricalData": "Nếu mỗi luồng hệ điều hành cấp phát ngăn xếp mặc định 1 đến 8 megabyte bộ nhớ ảo, 10.000 luồng riêng lẻ tiêu tốn hàng chục gigabyte địa chỉ ngăn xếp cùng hàng triệu lần chuyển ngữ cảnh mỗi giây; trong khi một cấu trúc đăng ký socket trong epoll chỉ tốn khoảng vài trăm byte bộ nhớ nhân cho mỗi kết nối.",
+      "keyExperimentsOrMethods": "So sánh thông lượng và độ trễ phân vị p99 giữa mô hình một luồng một kết nối và mô hình vòng lặp sự kiện dưới công cụ tải giả lập mở hàng chục nghìn kết nối giữ lâu (long-lived connections).",
+      "scholarlyPerspectives": "Cuộc tranh luận cổ điển giữa mô hình luồng và mô hình sự kiện dần hội tụ về kiến trúc kết hợp (thread-per-core hoặc green threads/coroutines như Go runtime và Rust Tokio), nơi mã nguồn viết tuần tự dễ đọc nhưng bên dưới được trình biên dịch và runtime ghép kênh lên vòng lặp không chặn.",
+      "limitsAndOpenQuestions": "Quản lý áp suất ngược (backpressure) khi tốc độ nhận gói tin vượt quá khả năng xử lý hạ nguồn và giảm thiểu số lời gọi hệ thống (syscall) ở tốc độ mạng 100 Gbps vẫn đòi hỏi các giao diện mới như io_uring."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Thay vì thuê 10.000 nhân viên chỉ để đứng chờ 10.000 cuộc điện thoại, bạn chỉ cần một tổng đài viên nhanh nhẹn nhấc máy đúng những đường dây đang có người nói, xử lý gọn câu hỏi rồi chuyển sang đường dây kế tiếp đang nhấp nháy đèn.",
+      "everydayAnalogy": "Kỳ thủ cờ vua đánh cờ đồng loạt (simultaneous exhibition) đi một nước ở bàn số 1 rồi bước ngay sang bàn số 2 trong lúc đối thủ bàn 1 đang suy nghĩ, nhờ vậy một người có thể đấu cùng lúc với hàng chục đối thủ.",
+      "whyTrueEvidence": "Kiến trúc máy chủ sự kiện của Nginx giải quyết trực tiếp bài toán C10K trên phần cứng phổ thông đầu thập niên 2000 và đến nay vẫn giữ thị phần lớn nhất trong các cổng ngược hiệu năng cao trên Internet.",
+      "furtherReadingNotes": [
+        "MIT OpenCourseWare 6.828: Tài liệu kỹ thuật hệ điều hành về quản lý tiến trình và bộ mô tả tệp.",
+        "Đọc tiếp bài chuyên sâu Cơ chế epoll, io_uring trong nhân hệ điều hành và vòng lặp sự kiện đồng thời cao để xem kiến trúc bộ đệm vòng không cần sao chép."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-20-13-01",
+        "title": "Định luật Little trong hệ thống hàng đợi đồng thời",
+        "latex": "L = \\lambda \\cdot W",
+        "meaning": "Liên hệ số kết nối đồng thời trung bình đang có mặt trong hệ thống L với tốc độ yêu cầu đến trung bình lambda và thời gian chờ trung bình W.",
+        "variables": [
+          {
+            "symbol": "L",
+            "name": "Số lượng kết nối hoặc tác vụ đồng thời trung bình",
+            "unit": "Kết nối"
+          },
+          {
+            "symbol": "\\lambda",
+            "name": "Thông lượng yêu cầu đến mỗi giây",
+            "unit": "Yêu cầu / giây"
+          },
+          {
+            "symbol": "W",
+            "name": "Thời gian lưu trú hoặc phản hồi trung bình",
+            "unit": "Giây"
+          }
+        ],
+        "conditions": "Đúng với mọi hệ thống hàng đợi ổn định dài hạn không phụ thuộc phân phối xác suất cụ thể.",
+        "workedExample": "Một máy chủ nhận 5.000 yêu cầu mỗi giây và mỗi yêu cầu mất trung bình 0,4 giây chờ cơ sở dữ liệu sẽ giữ trung bình L = 5.000 nhân 0,4 = 2.000 tác vụ đồng thời đang mở.",
+        "limits": "Không phản ánh biến động đột biến tức thời ở phân vị đuôi p99 khi hàng đợi vượt ngưỡng bão hòa."
+      }
+    ],
+    "claimIds": [
+      "clm-20-13-01",
+      "clm-20-13-02"
+    ],
+    "sourceIds": [
+      "src-mit-ocw"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-20-14",
+    "slug": "do-thi-co-huong-khong-chu-trinh-dag-va-cay-merkle-trong-git",
+    "title": "Đồ thị có hướng không chu trình (DAG) và cây Merkle trong hệ thống Git",
+    "domainId": "dom-20",
+    "branchId": "br-20-04",
+    "conceptIds": [
+      "con-20-10",
+      "con-20-11",
+      "con-20-12"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "aliases": [
+      "cay merkle git",
+      "do thi dag",
+      "content-addressed storage",
+      "sha1 git",
+      "cau truc du lieu git"
+    ],
+    "tags": [
+      "Git",
+      "cây Merkle",
+      "DAG",
+      "cấu trúc dữ liệu",
+      "hàm băm"
+    ],
+    "heroAssetId": "diag-20-internet-packets",
+    "visualAssetIds": [
+      "diag-20-internet-packets"
+    ],
+    "videoIds": [
+      "IAkj32VPcUE"
+    ],
+    "prerequisiteLessonIds": [
+      "les-20-04"
+    ],
+    "relatedLessonIds": [
+      "les-20-04",
+      "les-20-08",
+      "les-20-18"
+    ],
+    "quickSummary": "Đằng sau những câu lệnh quen thuộc như commit hay tạo nhánh trong Git là một cơ sở dữ liệu đối tượng cực kỳ tinh gọn dựa trên hàm băm và cấu trúc đồ thị. Mỗi phiên bản dự án được khóa chặt bằng cây băm Merkle sao cho chỉ một dấu phẩy bị sửa lén cũng lập tức làm thay đổi mã định danh toàn bộ lịch sử phía sau.",
+    "exploreSections": {
+      "context": "Nhiều người nghĩ Git chỉ lưu danh sách các phần chênh lệch (diff) giữa từng lần sửa tệp theo thứ tự thời gian. Nếu chỉ lưu chuỗi chênh lệch đơn thuần, việc kiểm tra tính toàn vẹn hay gộp hai nhánh phát triển song song của hàng trăm lập trình viên sẽ rất chậm và dễ hỏng dữ liệu.",
+      "explanation": "Thực chất, lõi của Git là một kho lưu trữ định địa chỉ theo nội dung (content-addressed storage): mọi mẩu dữ liệu đều đi qua hàm băm mật mã để sinh ra một chuỗi mã duy nhất làm chính tên gọi và địa chỉ lưu trữ của nó.\n\nHệ thống chỉ cần ba khối dựng chính: đối tượng blob chứa nội dung thô của từng tệp, đối tượng tree mô tả một thư mục gồm danh sách mã băm của các blob và thư mục con, và đối tượng commit ghi lại mã băm của thư mục gốc cùng con trỏ về các commit cha trước đó.\n\nKhi các thư mục con và tệp xếp lồng vào nhau thành cây tree, chúng tạo nên cây Merkle; còn chuỗi các commit nối ngược về quá khứ tạo nên một đồ thị có hướng không chu trình (DAG).",
+      "everydayExample": "Tạo một nhánh mới (branch) trong Git nhanh gần như tức thì vì hệ thống không sao chép lại toàn bộ thư mục dự án, mà chỉ ghi ra một tệp văn bản nhỏ xíu dài đúng 40 ký tự chứa mã băm của commit hiện tại giống như dán một mẩu giấy đánh dấu trang sách.",
+      "mechanism": "Tính chất nổi bật của cây Merkle là bất biến và lan truyền sai khác: nếu nội dung một tệp thay đổi dù chỉ một bit, mã băm của blob thay đổi, kéo theo mã băm của thư mục chứa nó đổi theo, lan lên tận thư mục gốc và mã băm của commit.\n\nNhờ mô hình đồ thị DAG có thể nối nhiều cha, phép gộp nhánh ba chiều (three-way merge) chỉ cần tìm tổ tiên chung gần nhất (Lowest Common Ancestor) giữa hai nhánh trên đồ thị rồi đối chiếu hai ảnh chụp đầu nhánh với tổ tiên chung đó. Những tệp không đổi giữa các commit thì dùng chung hoàn toàn một đối tượng blob cũ trên ổ đĩa.",
+      "commonMisconceptions": [
+        "Mỗi commit mới trong Git lưu lại toàn bộ bản sao trùng lặp của mọi tệp hoặc chỉ lưu danh sách chênh lệch: về mặt logic mỗi commit trỏ tới ảnh chụp đầy đủ của dự án, nhưng phần cứng chia sẻ lại blob không đổi và chỉ nén chênh lệch định kỳ trong packfile.",
+        "Git có thể sửa nội dung một commit cũ mà giữ nguyên mã băm cũ: mọi chỉnh sửa thông điệp hay nội dung tệp đều sinh ra một commit có mã băm hoàn toàn mới, kéo theo phải viết lại toàn bộ chuỗi con cháu phía sau."
+      ],
+      "realWorldApplications": [
+        "Phát triển phần mềm phân tán cho phép hàng nghìn kỹ sư làm việc ngoại tuyến rồi đồng bộ lịch sử qua mạng mà chỉ cần truyền các nút đồ thị còn thiếu.",
+        "Kiểm chứng toàn vẹn mã nguồn và chữ ký số trên các kho lưu trữ lớn chống can thiệp lén lút từ bên ngoài."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Cây băm Merkle (đặt theo tên Ralph Merkle, 1979) kết hợp hàm băm mật mã với cấu trúc cây phân cấp để xác minh hiệu quả tính nguyên vẹn của tập dữ liệu lớn, còn DAG đảm bảo dòng lịch sử nhân quả không bao giờ tự quay vòng tạo thành chu trình.",
+      "detailedMechanism": "Trong thư mục nội bộ .git/objects, hai ký tự thập lục phân đầu của mã băm dùng làm tên thư mục con và 38 ký tự còn lại làm tên tệp nén bằng zlib. Trước khi tính mã băm, Git gắn phần đầu mô tả loại đối tượng và kích thước byte nhằm ngăn tấn công nhầm lẫn loại.\n\nKhi đẩy dữ liệu lên máy chủ từ xa (git push), hai bên trao đổi mã băm đầu nhánh để xác định ngay tập con đối tượng chưa có phía bên kia bằng phép duyệt đồ thị, tránh phải truyền lại hàng gigabyte lịch sử cũ. Khi kho lưu trữ phình to, lệnh đóng gói packfile dùng thuật toán nén delta theo đối tượng để lưu trữ gọn nhẹ trên đĩa mà vẫn giữ nguyên mô hình DAG bất biến ở tầng logic.",
+      "empiricalData": "Mã băm SHA-1 truyền thống của Git dài 160 bit (40 ký tự hệ 16). Theo ước tính mật mã học và công bố SHAttered năm 2017, việc tạo ra một cặp tệp va chạm SHA-1 tốn khoảng 2 lũy thừa 63 phép tính, thúc đẩy cộng đồng Git phát triển hỗ trợ chuẩn SHA-256 (256 bit, 64 ký tự hệ 16).",
+      "keyExperimentsOrMethods": "Dùng lệnh kiểm tra cấp thấp git cat-file -p để bóc tách trực tiếp cấu trúc liên kết từ mã băm commit xuống cây thư mục gốc và từng blob tệp văn bản bên dưới.",
+      "scholarlyPerspectives": "Thiết kế định địa chỉ theo nội dung của Git truyền cảm hứng trực tiếp cho nhiều hệ thống lưu trữ phân tán hiện đại như kho ảnh container OCI/Docker, hệ thống tệp phân tán IPFS và sổ cái mật mã.",
+      "limitsAndOpenQuestions": "Đối với các kho lưu trữ khổng lồ chứa hàng triệu tệp nhị phân lớn hoặc lịch sử dài hàng chục năm (monorepo), việc phải tải toàn bộ lịch sử đồ thị DAG khiến thời gian nhân bản ban đầu kéo dài, đòi hỏi kỹ thuật nhân bản nông (shallow clone) và tải từng phần (partial clone)."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Git lưu từng phiên bản dự án giống như chụp lại bức ảnh toàn cảnh và gắn cho bức ảnh một dấu vân tay toán học duy nhất. Nhờ vậy, chỉ cần trao đổi dấu vân tay ngắn gọn là máy tính biết ngay hai thư mục có giống nhau tuyệt đối hay lệch nhau ở đúng tệp nào.",
+      "everydayAnalogy": "Một biên bản bàn giao niêm phong trong đó mỗi trang đều ghi mã kiểm tra của trang trước: ai lén sửa một chữ ở trang cũ sẽ làm sai lệch toàn bộ mã kiểm tra của các trang sau đó.",
+      "whyTrueEvidence": "Khi chạy lệnh sửa một ký tự duy nhất trong thông điệp commit cuối cùng (git commit --amend), bạn sẽ thấy chuỗi mã băm 40 ký tự của commit đó thay đổi hoàn toàn so với trước.",
+      "furtherReadingNotes": [
+        "MIT Missing Semester of Your CS Education: Bài giảng Version Control (Git) phân tích mô hình dữ liệu đồ thị DAG.",
+        "NIST FIPS 180-4: Đặc tả chuẩn hàm băm an toàn SHA-1 và họ SHA-2."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-20-14-01",
+        "title": "Định danh cây Merkle cho nút thư mục Git",
+        "latex": "H_{\\text{tree}} = \\text{SHA}\\big(\\text{\"tree \"} \\parallel \\text{size} \\parallel \\text{\"\\textbackslash 0\"} \\parallel \\bigparallel_{k=1}^{m} (\\text{mode}_k \\parallel \\text{name}_k \\parallel H_k)\\big)",
+        "meaning": "Mã băm của một thư mục là hàm băm của chính kích thước nội dung kèm danh sách tên, quyền truy cập và mã băm của mọi tệp hoặc thư mục con trực thuộc.",
+        "variables": [
+          {
+            "symbol": "H_{\\text{tree}}",
+            "name": "Mã băm định danh đối tượng thư mục",
+            "unit": "Chuỗi bit 160 hoặc 256 bit"
+          },
+          {
+            "symbol": "H_k",
+            "name": "Mã băm của phần tử con thứ k",
+            "unit": "Chuỗi bit"
+          },
+          {
+            "symbol": "\\parallel",
+            "name": "Phép nối chuỗi byte liên tiếp",
+            "unit": "Toán tử chuỗi"
+          }
+        ],
+        "conditions": "Danh sách phần tử con phải được sắp xếp theo chuẩn tên tệp xác định để mọi máy tính tạo ra cùng một mã băm duy nhất.",
+        "workedExample": "Nếu tệp A thay đổi làm mã băm H_1 đổi từ 3a7f... sang 9c12..., thì chuỗi đầu vào của H_tree thay đổi và tạo ra mã băm thư mục hoàn toàn mới.",
+        "limits": "Chuẩn SHA-1 cũ không còn miễn nhiễm trước tấn công va chạm có chủ đích nên dự án bảo mật cao chuyển sang SHA-256."
+      }
+    ],
+    "claimIds": [
+      "clm-20-14-01",
+      "clm-20-14-02"
+    ],
+    "sourceIds": [
+      "src-mit-ocw",
+      "src-nist-cryptography"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-20-15",
+    "slug": "bien-dich-tuc-thoi-jit-va-thu-gom-rac-tu-dong",
+    "title": "Biên dịch tức thời (JIT) và thu gom rác tự động trong máy ảo hiện đại",
+    "domainId": "dom-20",
+    "branchId": "br-20-05",
+    "conceptIds": [
+      "con-20-13",
+      "con-20-14",
+      "con-20-15"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "aliases": [
+      "trinh bien dich jit",
+      "thu gom rac",
+      "garbage collection",
+      "may ao jvm v8",
+      "inline caching"
+    ],
+    "tags": [
+      "JIT",
+      "thu gom rác",
+      "trình biên dịch",
+      "máy ảo",
+      "ngôn ngữ lập trình"
+    ],
+    "heroAssetId": "diag-20-internet-packets",
+    "visualAssetIds": [
+      "diag-20-internet-packets"
+    ],
+    "videoIds": [
+      "IAkj32VPcUE"
+    ],
+    "prerequisiteLessonIds": [
+      "les-20-05"
+    ],
+    "relatedLessonIds": [
+      "les-20-05",
+      "les-20-11",
+      "les-20-12"
+    ],
+    "quickSummary": "Những ngôn ngữ linh hoạt như JavaScript, Java hay C# có thể đạt tốc độ gần ngang ngửa mã máy biên dịch trước nhờ một bộ phận thông minh theo dõi chương trình ngay lúc đang chạy. Trong khi biên dịch tức thời biến các vòng lặp nóng thành mã CPU siêu tốc, bộ thu gom rác lặng lẽ dọn dẹp các vùng nhớ không còn người dùng.",
+    "exploreSections": {
+      "context": "Trước đây lập trình viên phải chọn một trong hai thái cực: ngôn ngữ biên dịch trước (AOT) như C chạy rất nhanh nhưng khó kiểm soát lỗi bộ nhớ, hoặc ngôn ngữ thông dịch đọc từng dòng chậm hơn nhiều lần. Các máy ảo hiện đại xóa nhòa ranh giới đó bằng kỹ thuật tối ưu hóa động.",
+      "explanation": "Thay vì biên dịch toàn bộ chương trình thành mã máy ngay từ đầu hoặc thông dịch chậm chạp mãi mãi, máy ảo (như V8 hay JVM) khởi động nhanh bằng cách dịch mã nguồn thành mã byte gọn nhẹ rồi chạy qua trình thông dịch.\n\nTrong lúc chạy, bộ hồ sơ (profiler) âm thầm đếm số lần từng hàm được gọi. Khi một hàm trở nên nóng (hot spot) do lặp đi lặp lại hàng nghìn lần, trình biên dịch tức thời (JIT) mới vào cuộc dịch riêng hàm đó sang mã máy gốc của CPU.\n\nSong song với tốc độ, bộ thu gom rác (Garbage Collector) tự động truy vết từ các biến gốc đang sống để thu hồi vùng nhớ của những đối tượng không còn đường nào chạm tới.",
+      "everydayExample": "Một đầu bếp nhận thực đơn mới sẽ vừa đọc công thức vừa làm những món hiếm khách gọi, nhưng với món phở có hàng trăm người gọi mỗi sáng, đầu bếp thuộc lòng và chuẩn bị sẵn quy trình làm cực nhanh không cần liếc lại giấy hướng dẫn.",
+      "mechanism": "Sức mạnh đặc biệt của JIT là biết chính xác dữ liệu thực tế lúc chạy: kỹ thuật lưu đệm nội tuyến (inline caching) ghi nhớ hình dạng đối tượng hay gặp để nhảy thẳng tới địa chỉ thuộc tính thay vì tra bảng băm lặp đi lặp lại.\n\nỞ khía cạnh bộ nhớ, bộ thu gom rác thế hệ chia vùng heap thành khu trẻ và khu già. Vì phần lớn biến tạm chỉ sống qua vài dòng lệnh rồi chết ngay, máy ảo chỉ cần quét nhanh khu trẻ thường xuyên với chi phí rất thấp, thỉnh thoảng mới dọn khu già.",
+      "commonMisconceptions": [
+        "Ngôn ngữ thông dịch có JIT luôn chậm hơn ngôn ngữ biên dịch trước AOT: nhờ thông tin hồ sơ thực tế lúc chạy, JIT đôi khi nội tuyến hóa (inline) các hàm đa hình tốt hơn trình biên dịch tĩnh.",
+        "Có bộ thu gom rác nghĩa là không bao giờ bị rò rỉ bộ nhớ (memory leak): nếu chương trình vẫn vô tình giữ một tham chiếu trong mảng toàn cục hay bộ nhớ đệm vô hạn, bộ thu gom rác không thể giải phóng vùng nhớ đó."
+      ],
+      "realWorldApplications": [
+        "Trình duyệt web hiện đại chạy ứng dụng đồ họa, bảng tính và xử lý âm thanh mượt mà bằng JavaScript qua động cơ JIT V8 hoặc SpiderMonkey.",
+        "Dịch vụ doanh nghiệp viết bằng Java, Go và .NET vận hành ổn định dài ngày nhờ tránh được lỗi giải phóng nhầm vùng nhớ gây sập tiến trình."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Biên dịch JIT kết hợp tính di động của mã byte trung gian với tối ưu hóa suy đoán (speculative optimization) dựa trên giả thuyết tính bất biến của kiểu dữ liệu lúc chạy, còn thu gom rác tự động thực thi an toàn bộ nhớ theo đồ thị khả đạt (reachability graph).",
+      "detailedMechanism": "Khi JIT tối ưu hóa một hàm dựa trên giả định biến đầu vào luôn là số nguyên 32 bit hoặc có cùng lớp ẩn (hidden class), nó chèn một chốt kiểm tra bảo vệ (type guard) cực rẻ ở đầu hàm. Nếu về sau có lời gọi truyền vào chuỗi ký tự phá vỡ giả định, máy ảo kích hoạt khử tối ưu hóa (deoptimization) để khôi phục khung ngăn xếp và rơi lại về trình thông dịch an toàn.\n\nĐối với bộ thu gom rác đánh dấu và quét (mark-and-sweep) hoặc sao chép nén (copying collector), pha quét tìm các gốc GC (biến trên ngăn xếp, thanh ghi, biến tĩnh) rồi duyệt đồ thị con trỏ đánh dấu mọi nút khả đạt; các bộ thu gom đồng thời hiện đại (như ZGC hoặc G1) thực hiện phần lớn công việc đánh dấu song song với luồng ứng dụng để giữ độ trễ tạm dừng dưới vài mili giây.",
+      "empiricalData": "Giả thuyết thế hệ yếu (weak generational hypothesis) được quan sát rộng rãi trong thực nghiệm cho thấy thường có trên 80% đến 90% đối tượng cấp phát mới trong ngôn ngữ hướng đối tượng trở nên không khả đạt ngay sau chu kỳ thu gom trẻ đầu tiên.",
+      "keyExperimentsOrMethods": "Phân tích biểu đồ cấp phát bộ nhớ và thời gian tạm dừng GC (GC pause time) dưới tải cao, đồng thời quan sát thời gian khởi động ấm (warm-up time) trước và sau khi hàm nóng được JIT biên dịch.",
+      "scholarlyPerspectives": "Sự xuất hiện của các ngôn ngữ như Rust dùng mô hình quyền sở hữu (ownership) kiểm tra ngay lúc biên dịch mở ra hướng đi thứ ba: đảm bảo an toàn bộ nhớ mà không cần bộ thu gom rác chạy nền.",
+      "limitsAndOpenQuestions": "Hệ thống điều khiển thời gian thực khắt khe hoặc thiết bị nhúng thiếu RAM vẫn khó chấp nhận chi phí bộ nhớ dự phòng gấp 2 đến 3 lần tập dữ liệu sống mà bộ thu gom rác cần để đạt thông lượng cao."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Máy ảo giống như một xưởng sản xuất thông minh vừa làm việc vừa quan sát: đoạn việc nào lặp đi lặp lại quá nhiều thì nó chế luôn máy dập tự động cho đoạn đó (JIT), còn đội dọn vệ sinh tự động đi gom các mảnh vụn không ai nhắc tên nữa để lấy chỗ trống (thu gom rác).",
+      "everydayAnalogy": "Trên bàn làm việc, giấy nháp dùng xong trong 5 phút được dọn vào thùng rác ngay cuối giờ trưa, còn những tập hồ sơ giữ qua nhiều tuần mới được chuyển sang tủ lưu trữ dài hạn và ít phải kiểm tra lại hơn.",
+      "whyTrueEvidence": "Khi chạy một vòng lặp tính toán lớn lần đầu trong Java hoặc JavaScript, vài lần đầu tiên thường chậm hơn rõ rệt rồi bất ngờ tăng tốc mạnh ở các lượt sau ngay khi trình biên dịch JIT hoàn tất biên dịch mã máy.",
+      "furtherReadingNotes": [
+        "MIT OpenCourseWare 6.035 Computer Language Engineering: Tài liệu thiết kế trình biên dịch và quản lý bộ nhớ runtime.",
+        "MIT OpenCourseWare 6.172: Đo lường chi phí cấp phát động và tối ưu hóa cục bộ bộ nhớ."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-20-15-01",
+        "title": "Thời gian chạy tổng hợp có khởi động ấm JIT",
+        "latex": "T_{\\text{total}} = T_{\\text{interp}} + T_{\\text{compile}} + T_{\\text{native}} + T_{\\text{GC}}",
+        "meaning": "Tổng thời gian thực thi của một tác vụ trên máy ảo gồm thời gian chạy thông dịch ban đầu, chi phí biên dịch JIT, thời gian chạy mã máy tối ưu và thời gian tạm dừng thu gom rác.",
+        "variables": [
+          {
+            "symbol": "T_{\\text{interp}}",
+            "name": "Thời gian thông dịch trước ngưỡng nóng",
+            "unit": "mili giây"
+          },
+          {
+            "symbol": "T_{\\text{compile}}",
+            "name": "Chi phí CPU biên dịch JIT sang mã máy",
+            "unit": "mili giây"
+          },
+          {
+            "symbol": "T_{\\text{native}}",
+            "name": "Thời gian chạy trên mã máy đã tối ưu",
+            "unit": "mili giây"
+          },
+          {
+            "symbol": "T_{\\text{GC}}",
+            "name": "Tổng thời gian ứng dụng bị tạm dừng bởi GC",
+            "unit": "mili giây"
+          }
+        ],
+        "conditions": "Dùng phân tích đánh đổi giữa biên dịch tức thời và biên dịch trước cho các tác vụ ngắn so với dịch vụ chạy dài.",
+        "workedExample": "Một công cụ dòng lệnh chạy xong trong 15 ms có thể không kịp bù lại chi phí JIT 30 ms, nhưng một máy chủ chạy nhiều ngày sẽ thu hồi chi phí biên dịch chỉ sau vài giây nhờ mã máy tối ưu.",
+        "limits": "Trên phần cứng nhiều nhân, nhiều máy ảo chạy biên dịch JIT và pha đánh dấu GC trên luồng nền nên thời gian tường đồng hồ có thể nhỏ hơn tổng thời gian CPU."
+      }
+    ],
+    "claimIds": [
+      "clm-20-15-01",
+      "clm-20-15-02"
+    ],
+    "sourceIds": [
+      "src-mit-ocw"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-20-16",
+    "slug": "kiem-soat-tac-nghen-tcp-aimd-va-truyen-video-udp",
+    "title": "Kiểm soát tắc nghẽn TCP AIMD và truyền phát video thời gian thực qua UDP",
+    "domainId": "dom-20",
+    "branchId": "br-20-06",
+    "conceptIds": [
+      "con-20-16",
+      "con-20-17",
+      "con-20-18"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "simulationId": "sim-56",
+    "aliases": [
+      "tcp congestion control",
+      "aimd",
+      "udp video streaming",
+      "head of line blocking",
+      "slow start"
+    ],
+    "tags": [
+      "TCP",
+      "AIMD",
+      "UDP",
+      "tắc nghẽn mạng",
+      "video thời gian thực"
+    ],
+    "heroAssetId": "diag-20-internet-packets",
+    "visualAssetIds": [
+      "diag-20-internet-packets"
+    ],
+    "videoIds": [
+      "IADOV8UZO34"
+    ],
+    "prerequisiteLessonIds": [
+      "les-20-02",
+      "les-20-06"
+    ],
+    "relatedLessonIds": [
+      "les-20-02",
+      "les-20-06",
+      "les-20-13"
+    ],
+    "quickSummary": "Nếu mọi máy tính trên Internet đều gửi dữ liệu hết công suất cùng lúc, các bộ định tuyến sẽ tràn hàng đợi và mạng lưới tê liệt hoàn toàn. Giao thức TCP tự động dò sức chứa đường truyền và biết nhường đường khi thấy nghẽn, trong khi các cuộc gọi video trực tiếp lại ưu tiên UDP để không bị khựng hình chờ một gói tin đi lạc.",
+    "exploreSections": {
+      "context": "Đường truyền Internet là tài nguyên chia sẻ giữa hàng tỷ thiết bị mà không có cảnh sát giao thông trung tâm đứng ra cấp phép băng thông cho từng gói tin. Làm sao hai máy tính ở hai đầu Trái Đất tự biết nên tăng tốc hay phanh lại để vừa tận dụng hết đường dây vừa không làm nghẽn mạng?",
+      "explanation": "Giao thức TCP sử dụng thuật toán kiểm soát tắc nghẽn dựa trên một biến gọi là cửa sổ tắc nghẽn (cwnd) quy định số gói tin tối đa được phép gửi đi trước khi nhận biên nhận xác nhận ACK.\n\nLúc mới kết nối, pha Khởi đầu chậm (Slow Start) tăng gấp đôi lượng gói tin sau mỗi vòng truyền để nhanh chóng dò tìm băng thông khả dụng. Khi vượt ngưỡng an toàn, TCP chuyển sang nguyên tắc Tăng cộng tính, Giảm nhân tính (AIMD): đường thông thì nhích thêm từ từ, nhưng hễ thấy mất gói liền giảm tốc độ xuống còn một nửa.\n\nNgược lại, gọi video trực tiếp dùng UDP vì một khung hình bị rớt cách đây nửa giây không còn giá trị để dừng cả cuộc trò chuyện lại chờ gửi bù.",
+      "everydayExample": "Cuộc gọi video bị rớt một khung hình giống như một câu nói bị rè thoáng qua 0,1 giây rồi người nghe hiểu tiếp ý phía sau; nếu dùng TCP, cuộc gọi sẽ im bặt chờ tua lại đúng chữ bị rè đó rồi mới phát dồn các câu tiếp theo gây trễ liên hoàn.",
+      "mechanism": "Nguyên lý AIMD tạo ra đồ thị tốc độ hình răng cưa đặc trưng: phần tăng tuyến tính (cộng thêm 1 phân đoạn mỗi chu kỳ khứ hồi RTT) đảm bảo thăm dò thận trọng, còn phần cắt một nửa tức thì giải phóng nhanh hàng đợi đang ứ tại bộ định tuyến trung gian.\n\nSự cắt giảm theo tỷ lệ phần trăm còn tạo công bằng tự nhiên: luồng nào đang chiếm nhiều băng thông sẽ phải nhường đi phần tuyệt đối lớn hơn luồng nhỏ. Trong khi đó, TCP buộc giao đúng thứ tự từng byte nên mất một gói tạo hiệu ứng nghẽn đầu hàng (head-of-line blocking), buộc WebRTC hoặc game trực tuyến chọn UDP kết hợp cơ chế tự thích nghi tốc độ.",
+      "commonMisconceptions": [
+        "Kiểm soát luồng (flow control) và kiểm soát tắc nghẽn (congestion control) của TCP là một: kiểm soát luồng chỉ bảo vệ máy nhận khỏi tràn bộ đệm, còn kiểm soát tắc nghẽn bảo vệ toàn bộ các bộ định tuyến dọc đường mạng.",
+        "Giao thức UDP nhanh hơn TCP vì UDP nén dữ liệu tốt hơn: UDP không nén dữ liệu, nó chỉ bỏ qua bước bắt tay thiết lập trạng thái và không ép xếp hàng chờ truyền lại gói mất."
+      ],
+      "realWorldApplications": [
+        "Giao thức HTTP/3 xây dựng trên nền QUIC chạy qua UDP để giữ khả năng kiểm soát tắc nghẽn nhưng loại bỏ nghẽn đầu hàng giữa nhiều luồng tải ảnh cùng lúc.",
+        "Hội nghị truyền hình WebRTC và truyền phát thể thao trực tiếp chọn UDP/RTP kèm phát lại chọn lọc và điều chỉnh độ phân giải tự động."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Vụ sụp đổ tắc nghẽn trên ARPANET năm 1986 xảy ra khi hàng đợi tràn ngập khiến các máy gửi lại gói liên tục mà thông lượng hữu ích rơi gần về 0, dẫn tới công trình kinh điển của Van Jacobson đưa AIMD vào TCP.",
+      "detailedMechanism": "Trong mô hình AIMD kinh điển (RFC 5681), ở trạng thái tránh tắc nghẽn, mỗi ACK nhận được làm tăng cwnd theo công thức cộng tuyến tính khoảng 1 MSS mỗi RTT. Khi ba gói ACK trùng lặp báo hiệu mất một phân đoạn (fast retransmit), TCP giảm một nửa cwnd và đặt lại ngưỡng ssthresh; nếu hết thời gian chờ (timeout) nghiêm trọng hơn, cwnd tụt hẳn về 1 MSS để bắt đầu lại từ Slow Start.\n\nHạn chế của kiểm soát dựa trên mất gói là hiện tượng phình bộ đệm (bufferbloat): các bộ định tuyến có bộ đệm quá lớn giữ gói tin quá lâu trước khi chịu đánh rơi, làm độ trễ tăng vọt hàng trăm mili giây trước khi TCP kịp giảm tốc.",
+      "empiricalData": "Khi hai luồng TCP AIMD chia sẻ cùng một đường nghẽn cổ chai, hành vi tăng cộng tuyến tính và giảm nhân đôi chứng minh được về mặt toán học là hội tụ dần về trạng thái chia đều công bằng 50/50 băng thông khả dụng.",
+      "keyExperimentsOrMethods": "Quan sát biểu đồ răng cưa của cwnd theo thời gian trong mô phỏng mạng ns-3 hoặc dùng công cụ bắt gói tin Wireshark phân tích biến động RTT và chuỗi sự kiện ACK trùng lặp.",
+      "scholarlyPerspectives": "Thay cho AIMD truyền thống chỉ phản ứng khi gói đã rơi, các thuật toán hiện đại như BBR của Google chủ động đo băng thông cổ chai tối đa và RTT tối thiểu để giữ đường ống vừa đầy mà không làm phình hàng đợi bộ định tuyến.",
+      "limitsAndOpenQuestions": "Phối hợp công bằng giữa các luồng chạy thuật toán điều khiển tắc nghẽn khác nhau (như BBR cùng tồn tại với CUBIC/Reno) trên mạng không dây biến thiên nhanh 5G và vệ tinh quỹ đạo thấp vẫn là chủ đề nghiên cứu sôi nổi tại IETF."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "TCP giống như đoàn xe tải chở hàng quý giá: đi từ tốn tăng dần tốc độ, hễ thấy phía trước tắc đường là đạp phanh giảm một nửa tốc độ ngay và quay đầu lấy lại kiện hàng rơi. Còn UDP giống như phát thanh trực tiếp: ai nghe sót một từ thì bỏ qua để kịp nghe câu tiếp theo đúng thời gian thực.",
+      "everydayAnalogy": "Trong một căn phòng ồn ào nhiều người nói chuyện, nếu mọi người cùng tăng giọng từ từ nhưng đồng loạt hạ nhỏ âm lượng ngay khi nghe tiếng nhiễu vang, căn phòng sẽ tự cân bằng trở lại mà không cần người chỉ huy.",
+      "whyTrueEvidence": "Tiêu chuẩn IETF RFC 5681 chuẩn hóa cơ chế Slow Start và AIMD đã giúp mạng Internet mở rộng quy mô từ vài chục nghìn máy chủ thập niên 1980 lên hàng tỷ thiết bị ngày nay mà không tái diễn sụp đổ tắc nghẽn toàn mạng.",
+      "furtherReadingNotes": [
+        "IETF RFC 5681: TCP Congestion Control.",
+        "Trải nghiệm mô phỏng sim-56 để quan sát hành trình gói tin và độ trễ qua mạng."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-20-16-01",
+        "title": "Quy tắc cập nhật cửa sổ tắc nghẽn TCP AIMD",
+        "latex": "W(t + \\text{RTT}) = \\begin{cases} W(t) + 1 & \\text{nếu không mất gói} \\\\ \\lfloor W(t)/2 \\rfloor & \\text{nếu phát hiện mất gói} \\end{cases}",
+        "meaning": "Mô tả quy luật tăng tuyến tính 1 phân đoạn mỗi vòng truyền khi mạng thông và giảm ngay một nửa khi phát hiện dấu hiệu tắc nghẽn.",
+        "variables": [
+          {
+            "symbol": "W(t)",
+            "name": "Kích thước cửa sổ tắc nghẽn (số phân đoạn MSS)",
+            "unit": "Phân đoạn"
+          },
+          {
+            "symbol": "\\text{RTT}",
+            "name": "Thời gian khứ hồi một vòng gửi và nhận ACK",
+            "unit": "mili giây"
+          }
+        ],
+        "conditions": "Áp dụng trong pha tránh tắc nghẽn (Congestion Avoidance) đối với sự kiện mất gói báo qua 3 ACK trùng lặp.",
+        "workedExample": "Nếu cửa sổ đang ở mức 40 phân đoạn và mạng báo rớt một gói qua 3 ACK trùng, TCP giảm ngay W xuống 20 phân đoạn rồi tăng dần 21, 22 ở các RTT kế tiếp.",
+        "limits": "Không phản ánh đường cong bậc ba của CUBIC hay mô hình định nhịp theo băng thông BBR trên các mạng tốc độ rất cao."
+      }
+    ],
+    "claimIds": [
+      "clm-20-16-01",
+      "clm-20-16-02"
+    ],
+    "sourceIds": [
+      "src-rfc-ietf",
+      "src-rfc-9110-http"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-20-17",
+    "slug": "chi-muc-btree-trong-sql-va-quet-toan-bang",
+    "title": "Chỉ mục B+Tree trong SQL và cái giá của quét toàn bảng",
+    "domainId": "dom-20",
+    "branchId": "br-20-07",
+    "conceptIds": [
+      "con-20-19",
+      "con-20-20",
+      "con-20-21"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "aliases": [
+      "chi muc sql",
+      "b+tree index",
+      "full table scan",
+      "toi uu hoa truy van",
+      "bo nho trang dia"
+    ],
+    "tags": [
+      "SQL",
+      "B+Tree",
+      "chỉ mục",
+      "cơ sở dữ liệu",
+      "hiệu năng truy vấn"
+    ],
+    "heroAssetId": "diag-20-internet-packets",
+    "visualAssetIds": [
+      "diag-20-internet-packets"
+    ],
+    "videoIds": [
+      "IAkj32VPcUE"
+    ],
+    "prerequisiteLessonIds": [
+      "les-20-04",
+      "les-20-07"
+    ],
+    "relatedLessonIds": [
+      "les-20-07",
+      "les-20-04",
+      "les-20-12"
+    ],
+    "quickSummary": "Tìm một đơn hàng trong bảng 50 triệu dòng không có chỉ mục giống như lật từng trang một cuốn danh bạ điện thoại dày hàng nghìn trang để dò đúng một cái tên. Chỉ mục B+Tree sắp xếp sẵn khóa tìm kiếm thành một cây nông nhiều nhánh, giúp cơ sở dữ liệu nhảy thẳng tới bản ghi cần tìm chỉ qua 3 hoặc 4 lần đọc trang.",
+    "exploreSections": {
+      "context": "Một truy vấn SQL chạy chưa tới 1 mili giây trên máy lập trình với vài trăm dòng thử nghiệm có thể đột ngột ngốn hàng chục giây và làm treo hệ thống khi bảng dữ liệu phình lên hàng chục triệu bản ghi trong thực tế.",
+      "explanation": "Khi bảng không có chỉ mục phù hợp trên cột lọc, hệ quản trị cơ sở dữ liệu buộc phải thực hiện quét toàn bảng (full table scan): đọc tuần tự từng trang dữ liệu từ đầu đến cuối bảng với chi phí tỷ lệ thuận O(N) theo số dòng.\n\nĐể tránh đọc thừa hàng triệu bản ghi, hệ thống dùng cấu trúc chỉ mục B+Tree. Khác với cây nhị phân mỗi nút chỉ tách hai nhánh nên cao hàng chục tầng, mỗi nút của B+Tree vừa khít một trang bộ nhớ 4 KB đến 16 KB và chứa hàng trăm khóa dẫn đường.\n\nNhờ độ phân nhánh cực rộng đó, ngay cả bảng chứa hàng trăm triệu dòng cũng chỉ tạo nên cây B+Tree cao 3 hoặc 4 tầng; toàn bộ bản ghi thật hoặc con trỏ bản ghi nằm gọn ở hàng lá nối tiếp nhau giúp truy vấn khoảng giá trị rất nhanh.",
+      "everydayExample": "Phần mục lục chữ cái A, B, C ở mép cuốn từ điển dày 2.000 trang cho phép bạn mở thẳng vào đúng nhóm 10 trang chứa từ cần tra chỉ sau ba bước lật, thay vì đọc lướt từ trang 1 đến trang 1.500.",
+      "mechanism": "Ở các nút trong của B+Tree chỉ lưu khóa ranh giới và con trỏ xuống tầng dưới, nhờ vậy một trang 8 KB có thể chứa tới 400 hoặc 500 nhánh rẽ. Ba tầng cây đã phủ được hàng chục triệu khóa duy nhất.\n\nThêm vào đó, mọi nút lá liên kết thành danh sách liên kết hai chiều: khi tìm các đơn hàng trong một khoảng ngày, động cơ chỉ cần dò từ gốc xuống nút lá đầu tiên rồi đi ngang qua các lá kế tiếp. Tuy nhiên, mỗi chỉ mục là một cấu trúc riêng cần cập nhật theo mỗi lệnh chèn, sửa hoặc xóa bản ghi.",
+      "commonMisconceptions": [
+        "Đánh chỉ mục lên tất cả mọi cột trong bảng sẽ làm cơ sở dữ liệu nhanh nhất: quá nhiều chỉ mục gây khuếch đại thao tác ghi (write amplification), làm chậm lệnh INSERT/UPDATE và tốn nhiều bộ nhớ đệm.",
+        "Có chỉ mục thì trình tối ưu hóa truy vấn lúc nào cũng dùng nó: nếu điều kiện WHERE khớp tới 30% hoặc 50% tổng số dòng, quét tuần tự toàn bảng thường nhanh hơn việc nhảy ngẫu nhiên qua chỉ mục hàng triệu lần."
+      ],
+      "realWorldApplications": [
+        "Hệ thống thương mại điện tử và ngân hàng dùng chỉ mục kép (composite index) trên mã khách hàng và thời gian giao dịch để trả về lịch sử sao kê tức thì.",
+        "Phân tích kế hoạch thực thi EXPLAIN ANALYZE trước khi phát hành tính năng mới nhằm phát hiện sớm các truy vấn quét toàn bảng."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Rudolf Bayer và Edward McCreight phát minh cây B-Tree năm 1972 để tối ưu thao tác đọc ghi theo khối trang (page block) trên thiết bị lưu trữ từ tính, sau đó biến thể B+Tree trở thành tiêu chuẩn mặc định trong PostgreSQL, MySQL InnoDB và SQLite.",
+      "detailedMechanism": "Trong mô hình lưu trữ bảng dựa trên trang, đơn vị đọc ghi từ ổ đĩa NVMe/SSD vào vùng đệm RAM (buffer pool) là từng trang cố định (ví dụ 8 KB ở PostgreSQL hoặc 16 KB ở InnoDB). Nếu cây B+Tree có bậc phân nhánh B = 500, chiều cao cây xấp xỉ log cơ số 500 của N.\n\nKhi có chỉ mục phụ (secondary index) như ở PostgreSQL hoặc bảng không gom cụm, nút lá chứa mã định danh vật lý (TID) trỏ về trang heap chứa dòng dữ liệu đầy đủ, làm phát sinh bước nhảy kép nếu truy vấn lấy thêm các cột ngoài chỉ mục. Ngược lại, chỉ mục gom cụm (clustered index) như khóa chính trong InnoDB lưu toàn bộ dòng dữ liệu trực tiếp trong chính nút lá của cây khóa chính, còn chỉ mục phụ lưu giá trị khóa chính để tra ngược.",
+      "empiricalData": "Với kích thước trang 16 KB và hệ số phân nhánh hiệu dụng khoảng 400 khóa mỗi nút, một cây B+Tree cao 3 tầng phủ được tới 64 triệu khóa ở tầng lá, và cao 4 tầng phủ hơn 25 tỷ khóa mà nút gốc cùng tầng hai thường nằm sẵn vĩnh viễn trong RAM.",
+      "keyExperimentsOrMethods": "Chạy lệnh EXPLAIN (ANALYZE, BUFFERS) trên bảng 10 triệu dòng để đối chiếu số trang bộ đệm phải đọc (shared hit/read) giữa Seq Scan và Index Only Scan.",
+      "scholarlyPerspectives": "Trong các hệ thống ghi dữ liệu cường độ rất cao (như lưu trữ nhật ký hoặc chuỗi thời gian), cấu trúc LSM-Tree (Log-Structured Merge-Tree) được ưa chuộng hơn B+Tree vì biến thao tác cập nhật ngẫu nhiên tại chỗ thành ghi nối tiếp tuần tự.",
+      "limitsAndOpenQuestions": "Chỉ mục B+Tree tỏa sáng với tìm kiếm chính xác và theo khoảng một chiều, nhưng gặp hạn chế với tìm kiếm văn bản tự do hoặc véc-tơ nhiều chiều trong AI, nơi cần các cấu trúc chuyên biệt như chỉ mục đảo ngược hoặc đồ thị HNSW."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Thay vì kiểm tra từng người một trong sân vận động 100.000 khán giả, chỉ mục chia sân thành 100 khu, mỗi khu chia thành 100 hàng, mỗi hàng 10 ghế. Chỉ qua ba câu hỏi là bạn bước thẳng tới đúng chiếc ghế cần tìm.",
+      "everydayAnalogy": "Hệ thống mã bưu chính gồm mã tỉnh, mã huyện và mã phường giúp bưu tá phân loại hàng triệu lá thư chỉ qua vài bước rẽ nhánh mà không phải đọc địa chỉ chi tiết ngay từ kho trung tâm.",
+      "whyTrueEvidence": "Kiểm tra thực tế bằng EXPLAIN ANALYZE trên mọi hệ quản trị SQL phổ biến đều cho thấy thời gian tìm theo khóa chính B+Tree trên bảng vài chục triệu dòng chỉ mất dưới 1 mili giây trong khi quét tuần tự mất nhiều giây.",
+      "furtherReadingNotes": [
+        "MIT OpenCourseWare 6.830 Database Systems: Bài giảng B+Tree Indexing and Query Optimization.",
+        "Đối chiếu với bài Cơ sở dữ liệu quan hệ và tính chất ACID để thấy vai trò khóa trang khi nhiều giao dịch cùng cập nhật B+Tree."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-20-17-01",
+        "title": "Số lần đọc trang đĩa tối đa của cây B+Tree",
+        "latex": "h \\approx \\lceil \\log_B (N) \\rceil",
+        "meaning": "Ước lượng chiều cao cây h tương ứng số trang phải đọc từ nút gốc xuống nút lá để tìm một khóa trong bảng có N bản ghi với hệ số phân nhánh B.",
+        "variables": [
+          {
+            "symbol": "h",
+            "name": "Chiều cao cây B+Tree (số tầng phải duyệt)",
+            "unit": "Tầng trang"
+          },
+          {
+            "symbol": "B",
+            "name": "Số khóa hoặc nhánh trung bình trên mỗi trang nút",
+            "unit": "Nhánh / trang"
+          },
+          {
+            "symbol": "N",
+            "name": "Tổng số bản ghi trong bảng dữ liệu",
+            "unit": "Bản ghi"
+          }
+        ],
+        "conditions": "Giả định cây cân bằng với mật độ lấp đầy trang trung bình ổn định.",
+        "workedExample": "Với bảng N = 16.000.000 dòng và mỗi trang nút trỏ được B = 400 nhánh con: log_400(16.000.000) xấp xỉ 2,77, làm tròn lên chỉ cần 3 lần đọc tầng chỉ mục.",
+        "limits": "Nếu dữ liệu tìm thấy cần lấy thêm cột không nằm trong chỉ mục (Index Scan thay vì Index Only Scan), hệ thống tốn thêm 1 lần đọc trang heap cho mỗi dòng khớp."
+      }
+    ],
+    "claimIds": [
+      "clm-20-17-01",
+      "clm-20-17-02"
+    ],
+    "sourceIds": [
+      "src-mit-ocw"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-20-18",
+    "slug": "bam-mat-khau-voi-muoi-ngau-nhien-pbkdf2-va-argon2",
+    "title": "Băm mật khẩu với muối ngẫu nhiên, PBKDF2 và Argon2 chống dò vét",
+    "domainId": "dom-20",
+    "branchId": "br-20-08",
+    "conceptIds": [
+      "con-20-22",
+      "con-20-23",
+      "con-20-24"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "aliases": [
+      "bam mat khau",
+      "salt mat khau",
+      "pbkdf2",
+      "argon2",
+      "bang cau vong"
+    ],
+    "tags": [
+      "mật khẩu",
+      "Argon2",
+      "PBKDF2",
+      "muối ngẫu nhiên",
+      "bảo mật"
+    ],
+    "heroAssetId": "diag-20-internet-packets",
+    "visualAssetIds": [
+      "diag-20-internet-packets"
+    ],
+    "videoIds": [
+      "-ShwJqAalOk"
+    ],
+    "prerequisiteLessonIds": [
+      "les-20-08"
+    ],
+    "relatedLessonIds": [
+      "les-20-08",
+      "les-dd-20",
+      "les-20-20"
+    ],
+    "quickSummary": "Lưu trực tiếp mật khẩu trong cơ sở dữ liệu là rủi ro thảm họa, nhưng dùng hàm băm nhanh như SHA-256 cũng chưa đủ an toàn vì card đồ họa hiện đại có thể thử hàng tỷ mật khẩu mỗi giây. Để chặn đứng kẻ tấn công khi dữ liệu bị rò rỉ, hệ thống hiện đại phải trộn thêm muối ngẫu nhiên và cố tình làm chậm phép tính bằng PBKDF2 hoặc Argon2.",
+    "exploreSections": {
+      "context": "Sau mỗi vụ rò rỉ cơ sở dữ liệu lớn, tin tặc không cần giải mã ngược hàm băm một chiều mà chỉ việc chạy danh sách mật khẩu phổ biến qua cùng hàm băm rồi so khớp kết quả. Làm sao bảo vệ tài khoản người dùng ngay cả khi kẻ xấu đã cầm toàn bộ bảng mã băm trong tay?",
+      "explanation": "Lỗ hổng đầu tiên của băm thông thường là hai người dùng cùng đặt mật khẩu giống nhau sẽ cho ra hai chuỗi băm y hệt nhau, đồng thời kẻ tấn công có thể dùng bảng cầu vồng (rainbow table) tính sẵn từ trước.\n\nGiải pháp bắt buộc là thêm muối (salt): sinh một chuỗi ngẫu nhiên riêng cho từng tài khoản và ghép vào mật khẩu trước khi băm, khiến cùng một mật khẩu cũng biến thành các mã băm hoàn toàn khác biệt.\n\nThứ hai, thay vì dùng hàm băm nhanh vốn thiết kế để kiểm tra tệp hàng gigabyte trong nháy mắt, kỹ sư sử dụng hàm dẫn xuất khóa cố tình chạy chậm như PBKDF2 (lặp lại hàng trăm nghìn vòng) hoặc Argon2 (chiếm nhiều RAM) để làm cạn kiệt sức mạnh dò vét của tin tặc.",
+      "everydayExample": "Khóa cửa thông thường chỉ tốn 1 giây mở bằng chìa đúng, nhưng giống như một chiếc két sắt cơ học đòi hỏi xoay đủ 10.000 vòng chậm rãi cho mỗi lần thử mã số: người chủ chỉ mở một lần buổi sáng thấy bình thường, còn kẻ trộm muốn thử một triệu tổ hợp sẽ mất hàng tháng trời.",
+      "mechanism": "Với người dùng hợp lệ đăng nhập một lần, máy chủ tốn khoảng 100 đến 250 mili giây chạy Argon2id là hoàn toàn chấp nhận được. Nhưng với kẻ tấn công muốn dò 1 tỷ biến thể mật khẩu ngoại tuyến, thời gian chi phí bị nhân lên hàng trăm triệu lần.\n\nĐặc biệt hơn, PBKDF2 chỉ nặng về phép tính CPU nên vẫn có thể bị GPU hoặc mạch chuyên dụng ASIC chạy song song hàng nghìn luồng cùng lúc; còn Argon2id là hàm cứng hóa bộ nhớ (memory-hard), ép mỗi phép thử phải cấp phát hàng chục megabyte RAM tốc độ cao nên chặt đứt ưu thế song song hàng loạt của GPU.",
+      "commonMisconceptions": [
+        "Muối (salt) phải được giấu thật kỹ như một khóa bí mật: muối không cần giữ bí mật và thường lưu thẳng chung một trường với mã băm; vai trò của muối là triệt tiêu tính toán trước dùng chung cho nhiều tài khoản.",
+        "Mã hóa hai chiều bằng AES an toàn hơn băm mật khẩu vì dùng khóa bí mật: nếu kẻ tấn công chiếm được cả khóa AES trên máy chủ ứng dụng, toàn bộ mật khẩu gốc bị giải mã lộ sạch, trong khi hàm băm mật khẩu không thể đảo ngược."
+      ],
+      "realWorldApplications": [
+        "Hệ thống đăng nhập web chuẩn mực theo khuyến nghị OWASP dùng Argon2id (hoặc PBKDF2-HMAC-SHA256 khi yêu cầu tuân thủ chuẩn cũ) kèm muối ngẫu nhiên 128 bit.",
+        "Ví tiền điện tử và trình quản lý mật khẩu dùng KDF để biến mật khẩu ngắn dễ nhớ của con người thành khóa mã hóa 256 bit đủ mạnh."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Hàm dẫn xuất khóa dựa trên mật khẩu (KDF) chuyển đổi thông tin đầu vào có độ entropy thấp thành chuỗi khóa có sức kháng dò vét cao bằng ba trục chi phí: thời gian lặp (iterations), dung lượng bộ nhớ (memory) và độ song song (parallelism).",
+      "detailedMechanism": "PBKDF2 (chuẩn hóa trong NIST SP 800-132) áp dụng hàm giả ngẫu nhiên như HMAC-SHA256 lặp đi lặp lại c lần (khuyến nghị hàng trăm nghìn vòng) lên mật khẩu và chuỗi muối. Vì mạch chuyên dụng ASIC chỉ cần diện tích silicon rất nhỏ cho một nhân SHA-256 mà hầu như không cần RAM, chi phí dò vét PBKDF2 trên phần cứng chuyên dụng thấp hơn nhiều so với trên CPU đa năng.\n\nArgon2 (thắng giải Password Hashing Competition năm 2015, đặc biệt chế độ lai Argon2id) lấp đầy một mảng bộ nhớ lớn hàng chục megabyte và truy cập các khối nhớ theo chỉ số phụ thuộc dữ liệu ở giai đoạn sau, buộc kẻ tấn công phải gắn đủ RAM băng thông cao cạnh mỗi nhân tính toán.",
+      "empiricalData": "Theo OWASP Password Storage Cheat Sheet, cấu hình tối thiểu khuyến nghị cho Argon2id hiện dùng khoảng 19 MiB đến 46 MiB RAM với 1 đến 2 vòng lặp, trong khi PBKDF2-HMAC-SHA256 cần khoảng 600.000 vòng lặp để tạo mức độ làm chậm tương đương trên CPU thông thường.",
+      "keyExperimentsOrMethods": "Đo tốc độ thử mật khẩu mỗi giây (hashes/second) của công cụ kiểm thử phục hồi như Hashcat trên GPU hiện đại khi so sánh giữa SHA-256 thô, PBKDF2 và Argon2id.",
+      "scholarlyPerspectives": "Ngay cả với KDF mạnh nhất, bảo mật mật khẩu vẫn bị giới hạn bởi thói quen đặt mật khẩu ngắn dễ đoán của con người, thúc đẩy xu hướng kết hợp khóa xác thực mật mã không cần mật khẩu (Passkeys / FIDO2).",
+      "limitsAndOpenQuestions": "Quản trị viên phải tinh chỉnh thông số bộ nhớ của Argon2id cẩn thận: đặt RAM quá cao cho mỗi lần đăng nhập có thể trở thành điểm yếu khiến kẻ xấu gửi hàng loạt yêu cầu đăng nhập giả làm cạn kiệt RAM máy chủ (tấn công từ chối dịch vụ)."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Muối ngẫu nhiên làm mỗi tài khoản có một ổ khóa riêng không thể dùng chung chìa tính sẵn, còn PBKDF2 và Argon2 biến việc thử mỗi mật khẩu thành một bài tập thể lực nặng nhọc cả về thời gian lẫn bộ nhớ khiến máy siêu tính toán của tin tặc bị hụt hơi.",
+      "everydayAnalogy": "Trộn một nắm cát màu riêng vào từng hộp sơn trước khi pha khiến không ai đoán được công thức gốc từ màu chuẩn bán sẵn, đồng thời bắt người thử phải tự khuấy từng thùng sơn nặng hàng chục ký.",
+      "whyTrueEvidence": "Báo cáo thực nghiệm từ OWASP và NIST chứng minh cùng một card đồ họa có thể thử hàng tỷ mã SHA-256 mỗi giây nhưng tốc độ tụt xuống chỉ còn vài nghìn đến vài chục nghìn lần mỗi giây trước các hàm cứng hóa bộ nhớ như Argon2.",
+      "furtherReadingNotes": [
+        "NIST SP 800-132: Recommendation for Password-Based Key Derivation.",
+        "OWASP Password Storage Cheat Sheet: Hướng dẫn cấu hình Argon2id, scrypt và PBKDF2."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-20-18-01",
+        "title": "Chuỗi lặp kéo dài khóa trong PBKDF2",
+        "latex": "U_1 = \\text{PRF}(P, S \\parallel \\text{INT}(i)), \\quad U_j = \\text{PRF}(P, U_{j-1}), \\quad T_i = U_1 \\oplus U_2 \\oplus \\dots \\oplus U_c",
+        "meaning": "Tính từng khối khóa dẫn xuất bằng cách xor c kết quả liên tiếp của hàm giả ngẫu nhiên PRF (thường là HMAC-SHA256) chạy trên mật khẩu P và muối S.",
+        "variables": [
+          {
+            "symbol": "P",
+            "name": "Mật khẩu đầu vào của người dùng",
+            "unit": "Chuỗi byte"
+          },
+          {
+            "symbol": "S",
+            "name": "Chuỗi muối ngẫu nhiên riêng cho tài khoản",
+            "unit": "Chuỗi byte (thường 16 byte)"
+          },
+          {
+            "symbol": "c",
+            "name": "Số vòng lặp tăng chi phí tính toán",
+            "unit": "Vòng lặp"
+          }
+        ],
+        "conditions": "Số vòng c phải được nâng dần theo thời gian khi phần cứng máy tính mạnh lên.",
+        "workedExample": "Với c = 600.000, máy chủ phải chạy hàm HMAC-SHA256 nối tiếp đúng 600.000 lần cho mỗi lần đăng nhập hoặc mỗi lần tin tặc thử đoán một mật khẩu.",
+        "limits": "Không đòi hỏi nhiều RAM nên PBKDF2 chống GPU và ASIC kém hơn các hàm cứng hóa bộ nhớ như Argon2id."
+      }
+    ],
+    "claimIds": [
+      "clm-20-18-01",
+      "clm-20-18-02"
+    ],
+    "sourceIds": [
+      "src-nist-cryptography",
+      "src-owasp-top10"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-20-19",
+    "slug": "phan-giai-dns-de-quy-dinh-tuyen-anycast-va-cdn",
+    "title": "Phân giải DNS đệ quy, định tuyến Anycast và mạng phân phối nội dung CDN",
+    "domainId": "dom-20",
+    "branchId": "br-20-09",
+    "conceptIds": [
+      "con-20-25",
+      "con-20-26",
+      "con-20-27"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "simulationId": "sim-56",
+    "aliases": [
+      "dns de quy",
+      "dinh tuyen anycast",
+      "mang phan phoi noi dung cdn",
+      "ttl dns",
+      "bgp anycast"
+    ],
+    "tags": [
+      "DNS",
+      "Anycast",
+      "CDN",
+      "hệ thống phân tán",
+      "độ trễ"
+    ],
+    "heroAssetId": "diag-20-internet-packets",
+    "visualAssetIds": [
+      "diag-20-internet-packets"
+    ],
+    "videoIds": [
+      "IADOV8UZO34"
+    ],
+    "prerequisiteLessonIds": [
+      "les-20-06",
+      "les-20-09"
+    ],
+    "relatedLessonIds": [
+      "les-20-06",
+      "les-20-09",
+      "les-20-16"
+    ],
+    "quickSummary": "Khi bạn gõ một tên miền, làm sao cả tỷ thiết bị toàn cầu cùng tra được đúng địa chỉ IP mà không làm sập một máy danh bạ trung tâm nào, và làm sao trang web mở ra trong chớp mắt dù máy chủ gốc ở tận nửa vòng Trái Đất? Câu trả lời nằm ở bộ ba phân giải DNS phân cấp theo lớp đệm, định tuyến Anycast và mạng lưới máy chủ biên CDN.",
+    "exploreSections": {
+      "context": "Nếu mọi điện thoại trên thế giới đều phải gọi thẳng sang Mỹ mỗi lần muốn biết địa chỉ IP của một trang báo hay tải một bức ảnh, cáp quang xuyên đại dương sẽ tắc nghẽn và độ trễ mỗi cú nhấp chuột kéo dài cả giây.",
+      "explanation": "Trước hết, DNS tránh quá tải bằng cấu trúc cây phân tán và bộ nhớ đệm nhiều tầng. Khi trình duyệt hỏi bộ phân giải đệ quy (thường của nhà mạng hoặc dịch vụ 1.1.1.1, 8.8.8.8) và không thấy kết quả lưu sẵn, bộ phân giải tự đi hỏi nối tiếp: máy chủ gốc (Root) chỉ sang máy chủ đuôi tên miền (TLD như .org hay .vn), rồi TLD chỉ tới máy chủ thẩm quyền giữ bản ghi IP thật kèm thời hạn sống TTL.\n\nTiếp theo, để người dùng ở Hà Nội không phải đi vòng sang châu Âu mới chạm được bộ phân giải DNS hoặc máy chủ CDN, hàng trăm điểm hiện diện (PoP) ở khắp các châu lục cùng quảng bá chung một địa chỉ IP nhờ kỹ thuật định tuyến Anycast.\n\nNhờ giao thức định tuyến BGP chọn đường ngắn nhất trên mạng Internet, gói tin tự động rơi vào máy chủ biên CDN gần bạn nhất để nhận ngay bản sao ảnh và mã nguồn đã lưu đệm sẵn.",
+      "everydayExample": "Thay vì bắt mọi khách hàng trên cả nước bay vào một tổng kho duy nhất ở thành phố lớn để hỏi giá và mua chai nước, chuỗi cửa hàng tiện lợi đặt hàng nghìn chi nhánh dùng chung một tổng đài thống nhất; khách gọi số đó tự động nối vào cửa hàng ngay đầu ngõ.",
+      "mechanism": "Giá trị TTL (Time To Live) tính bằng giây gắn trên mỗi bản ghi DNS quy định bộ phân giải được giữ lại địa chỉ IP trong bao lâu trước khi phải hỏi lại máy chủ thẩm quyền. Khi một điểm CDN bị mất điện hoặc đứt cáp, các bộ định tuyến hàng xóm ngừng quảng bá tuyến BGP của nút lỗi và tự động bẻ lưu lượng Anycast sang điểm hiện diện gần kế tiếp trong vài giây đến vài chục giây.\n\nNếu tệp tin yêu cầu chưa có trong bộ nhớ đệm tại điểm biên (cache miss), máy chủ biên mới đóng vai trò đại diện đi xin từ máy chủ gốc (origin) một lần rồi giữ lại phục vụ cho hàng nghìn người dùng cùng khu vực sau đó.",
+      "commonMisconceptions": [
+        "Định tuyến Anycast gộp hàng trăm máy chủ vật lý thành một máy siêu mạnh để chia tải từng gói tin ngẫu nhiên: trong Anycast, các bộ định tuyến BGP luôn dẫn kết nối của bạn tới một điểm hiện diện gần nhất theo cấu trúc mạng cho đến khi lộ trình thay đổi.",
+        "Đổi bản ghi IP trong DNS sẽ có hiệu lực tức thì trên toàn thế giới: mọi bộ phân giải trung gian vẫn giữ bản ghi cũ cho tới khi bộ đếm TTL của lần tra trước hết hạn."
+      ],
+      "realWorldApplications": [
+        "Hệ thống máy chủ tên miền gốc toàn cầu (13 cụm địa chỉ logic từ A đến M) thực chất nhân bản thành hơn một nghìn nút vật lý dùng Anycast để chống tấn công DDoS.",
+        "Mạng phân phối nội dung CDN phục vụ video, cập nhật hệ điều hành và trang tin tức với độ trễ vài chục mili giây tại địa phương."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "DNS RFC 1035 tách biệt hoàn toàn không gian tên phân cấp khỏi định tuyến vật lý, còn Anycast tận dụng tính hội tụ đường ngắn nhất theo số chặng Hệ tự trị (AS path) của giao thức định tuyến liên miền BGP.",
+      "detailedMechanism": "Trong quá trình phân giải đầy đủ không có đệm (cold lookup), bộ phân giải đệ quy thực hiện truy vấn lặp (iterative queries) tới từng tầng: gói hỏi đầu gửi tới một trong các Root server để nhận bản ghi NS trỏ về TLD (như .com hoặc .vn), tiếp tục nhận bản ghi NS trỏ về máy chủ thẩm quyền, và cuối cùng nhận bản ghi A (IPv4) hoặc AAAA (IPv6) kèm TTL.\n\nTại tầng mạng, nhiều trung tâm dữ liệu CDN đặt tại các điểm trung chuyển Internet IXP địa phương cùng phát thông báo BGP cho cùng một dải tiền tố IP /24 (IPv4) hoặc /48 (IPv6). Vì giao thức TCP cần giữ trạng thái liên tục giữa các gói tin, tuyến đường BGP ổn định đảm bảo mọi gói trong một phiên TLS/HTTP đi tới cùng một cụm biên, trừ khi xảy ra dao động định tuyến hiếm gặp.",
+      "empiricalData": "Một lần tra cứu DNS chạm bộ nhớ đệm tại bộ phân giải gần nhất hoặc điểm Anycast địa phương thường chỉ mất 5 đến 25 mili giây, so với hàng trăm mili giây nếu phải thực hiện đầy đủ 3 vòng hỏi lặp xuyên lục địa tới máy chủ thẩm quyền ở xa.",
+      "keyExperimentsOrMethods": "Sử dụng công cụ dòng lệnh dig +trace để theo dõi từng bước phân giải từ Root xuống Authoritative, và kiểm tra nút Anycast đang phục vụ mình qua các bản ghi chẩn đoán (như CHAOS TXT id.server).",
+      "scholarlyPerspectives": "Mặc dù DNS truyền thống chạy qua bản rõ UDP cổng 53 dễ bị nghe lén hoặc giả mạo, việc chuyển dần sang DNS over HTTPS (DoH) và DNS over TLS (DoT) nâng cao quyền riêng tư nhưng đặt ra câu hỏi về tập trung hóa dữ liệu truy vấn vào tay vài nhà cung cấp bộ phân giải lớn.",
+      "limitsAndOpenQuestions": "Khoảng cách định tuyến BGP đo theo số chặng AS đôi khi không khớp với độ trễ vật lý thực tế, khiến một số mạng phải kết hợp thêm điều hướng DNS thông minh (EDNS Client Subnet) hoặc chuyển đổi cấu hình BGP chủ động."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "DNS giống như hệ thống hỏi đường nhiều cấp có ghi nhớ tạm, còn Anycast kết hợp CDN đặt sẵn bản sao kho hàng ở ngay mỗi thành phố và gắn chung một biển số chỉ đường sao cho bạn luôn được dẫn tới kho gần nhà nhất.",
+      "everydayAnalogy": "Gọi số điện thoại cấp cứu 115 ở bất kỳ tỉnh thành nào trên cả nước đều dùng đúng ba con số đó nhưng hệ thống viễn thông tự nối thẳng tới trung tâm gần vị trí bạn đang đứng nhất.",
+      "whyTrueEvidence": "Chạy lệnh ping hoặc traceroute tới địa chỉ DNS công cộng 1.1.1.1 từ Việt Nam và từ châu Âu đều ghi nhận độ trễ cực thấp khoảng vài đến vài chục mili giây do gói tin dừng ngay tại trung tâm dữ liệu trong khu vực thay vì bay xuyên đại dương.",
+      "furtherReadingNotes": [
+        "IETF RFC 1035: Domain Names, Implementation and Specification.",
+        "IETF RFC 9110: HTTP Semantics (mục kiến trúc bộ nhớ đệm trung gian và proxy CDN)."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-20-19-01",
+        "title": "Thời gian phân giải DNS kỳ vọng theo tỷ lệ trúng đệm",
+        "latex": "\\mathbb{E}[T_{\\text{DNS}}] = h \\cdot T_{\\text{cache}} + (1 - h) \\cdot \\left(T_{\\text{cache}} + T_{\\text{root}} + T_{\\text{TLD}} + T_{\\text{auth}}\\right)",
+        "meaning": "Ước tính độ trễ trung bình khi tra tên miền phụ thuộc vào xác suất trúng đệm h tại bộ phân giải đệ quy và tổng độ trễ các chặng hỏi lặp khi trượt đệm.",
+        "variables": [
+          {
+            "symbol": "h",
+            "name": "Tỷ lệ trúng đệm tại bộ phân giải đệ quy",
+            "unit": "Xác suất (0 đến 1)"
+          },
+          {
+            "symbol": "T_{\\text{cache}}",
+            "name": "Độ trễ khứ hồi từ thiết bị tới bộ phân giải Anycast",
+            "unit": "mili giây"
+          },
+          {
+            "symbol": "T_{\\text{root}} + T_{\\text{TLD}} + T_{\\text{auth}}",
+            "name": "Tổng thời gian hỏi tuần tự 3 tầng khi trượt đệm",
+            "unit": "mili giây"
+          }
+        ],
+        "conditions": "Áp dụng khi các lớp đệm trung gian chưa lưu sẵn địa chỉ máy chủ TLD hoặc thẩm quyền.",
+        "workedExample": "Với T_cache = 10 ms, tổng 3 chặng hỏi lặp là 180 ms và tỷ lệ trúng đệm đạt h = 0,95, độ trễ kỳ vọng chỉ là 0,95 nhân 10 + 0,05 nhân 190 = 19 ms.",
+        "limits": "Trong thực tế bản ghi NS của TLD thường có TTL rất dài nên bộ phân giải hiếm khi phải hỏi lại máy chủ Root."
+      }
+    ],
+    "claimIds": [
+      "clm-20-19-01",
+      "clm-20-19-02"
+    ],
+    "sourceIds": [
+      "src-rfc-1035-dns",
+      "src-rfc-9110-http"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "les-20-20",
+    "slug": "cach-ly-nguon-goc-trinh-duyet-chong-xss-csrf-va-phishing",
+    "title": "Cách ly nguồn gốc trình duyệt, phòng chống tấn công XSS, CSRF và lừa đảo Phishing",
+    "domainId": "dom-20",
+    "branchId": "br-20-10",
+    "conceptIds": [
+      "con-20-28",
+      "con-20-29"
+    ],
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "isDeepDive": false,
+    "aliases": [
+      "same origin policy",
+      "chong xss",
+      "chong csrf",
+      "chong phishing",
+      "sandbox trinh duyet"
+    ],
+    "tags": [
+      "bảo mật Web",
+      "XSS",
+      "CSRF",
+      "Phishing",
+      "Same-Origin Policy"
+    ],
+    "heroAssetId": "diag-20-internet-packets",
+    "visualAssetIds": [
+      "diag-20-internet-packets"
+    ],
+    "videoIds": [
+      "-ShwJqAalOk"
+    ],
+    "prerequisiteLessonIds": [
+      "les-20-08",
+      "les-20-10"
+    ],
+    "relatedLessonIds": [
+      "les-20-10",
+      "les-20-18",
+      "les-dd-20"
+    ],
+    "quickSummary": "Mỗi thẻ trình duyệt giống như một hộp cát ảo (sandbox) chạy mã từ các máy chủ hoàn toàn xa lạ cùng lúc, từ ngân hàng đến một blog ngẫu nhiên. Trình duyệt bảo vệ bạn bằng ranh giới Chính sách cùng nguồn gốc, nhưng các lỗ hổng như XSS, CSRF và chiêu lừa Phishing luôn tìm cách qua mặt ranh giới đó nếu người lập trình và người dùng sơ hở.",
+    "exploreSections": {
+      "context": "Khi bạn vừa mở trang ngân hàng ở thẻ số 1 vừa bấm vào một liên kết tin tức ở thẻ số 2, đoạn mã JavaScript trên trang tin tức hoàn toàn không được phép đọc số dư tài khoản của bạn. Hàng rào vô hình nào ngăn cách chúng và những kẽ hở nào thường bị tin tặc khai thác?",
+      "explanation": "Hàng rào cốt lõi của kiến trúc web là Chính sách cùng nguồn gốc (Same-Origin Policy): hai trang chỉ được coi là chung nguồn gốc khi khớp tuyệt đối cả ba thành phần gồm giao thức (như https), tên miền và cổng kết nối. Trình duyệt đa tiến trình hiện đại thậm chí tách hẳn các nguồn gốc khác nhau ra các tiến trình hệ điều hành riêng biệt (Site Isolation) như các hộp cát nhỏ.\n\nTuy nhiên, lỗ hổng XSS (Cross-Site Scripting) xảy ra khi trang web hợp lệ tin nhầm dữ liệu người dùng nhập vào và render thành mã kịch bản thực thi, khiến mã độc chạy ngay bên trong nguồn gốc hợp lệ và vượt qua rào chắn.\n\nNgược lại, tấn công CSRF (Cross-Site Request Forgery) lợi dụng việc trình duyệt tự động đính kèm cookie đăng nhập mỗi khi gửi yêu cầu sang tên miền đích, còn Phishing dụ người dùng tự tay gõ mật khẩu vào tên miền giả mạo trông giống hệt trang thật.",
+      "everydayExample": "Same-Origin Policy giống như thẻ từ khách sạn: thẻ phòng 501 không thể mở cửa phòng 502. Nhưng XSS giống như kẻ gian giấu sẵn một con robot mini trong hành lý gửi vào phòng 501, còn Phishing là dựng nguyên một quầy lễ tân giả ngay ngoài cửa khách sạn để lừa khách đưa chìa khóa thật.",
+      "mechanism": "Phòng chống XSS đòi hỏi mã hóa đầu ra đúng ngữ cảnh (HTML, thuộc tính hoặc JavaScript) để trình duyệt coi dữ liệu người dùng là văn bản vô hại chứ không phải thẻ script, kết hợp chính sách bảo mật nội dung CSP (Content Security Policy) khóa chặt nguồn kịch bản được phép chạy.\n\nĐể chặn CSRF, hệ thống dùng thuộc tính cookie SameSite=Lax hoặc Strict cùng mã thông báo bí mật ngẫu nhiên (anti-CSRF token) mà trang ngoài không thể đọc được. Để chặn Phishing tinh vi, xác thực phần cứng FIDO2/WebAuthn ký mật mã gắn chặt với đúng tên miền thật nên không bao giờ ký nhầm cho trang giả.",
+      "commonMisconceptions": [
+        "Giao thức HTTPS chống được tấn công XSS và CSRF: HTTPS chỉ mã hóa đường truyền giữa máy bạn và máy chủ, không ngăn mã độc chèn vào dữ liệu ứng dụng hay ngăn trình duyệt gửi yêu cầu trái phép.",
+        "Chỉ cần lọc bỏ từ khóa <script> là đã miễn nhiễm trước XSS: kẻ tấn công có thể kích hoạt JavaScript qua hàng chục thuộc tính sự kiện HTML như onerror trên thẻ ảnh hoặc đường dẫn javascript:."
+      ],
+      "realWorldApplications": [
+        "Trình duyệt Chrome, Firefox và Safari áp dụng mô hình cách ly tiến trình theo trang (Site Isolation) kết hợp cơ chế CORS kiểm soát chặt chia sẻ dữ liệu liên nguồn gốc.",
+        "Các nền tảng ngân hàng và dịch vụ đám mây triển khai khóa bảo mật Passkeys/FIDO2 để loại bỏ rủi ro lộ mật khẩu qua trang Phishing."
+      ]
+    },
+    "deepLayer": {
+      "foundationalConcepts": "Mô hình bảo mật trình duyệt dựa trên nguyên lý cô lập theo nguồn gốc (Origin tuple: scheme, host, port) kết hợp phân tách đặc quyền tiến trình hệ điều hành để phòng thủ ngay cả trước lỗ hổng đọc bộ nhớ ngoài ý muốn.",
+      "detailedMechanism": "Trong cuộc tấn công Stored hoặc Reflected XSS, do đoạn mã độc thực thi dưới đúng Origin của ứng dụng đích, nó thừa hưởng quyền đọc DOM, gọi API với cookie phiên (nếu cookie thiếu cờ HttpOnly) và thực hiện thao tác thay mặt nạn nhân. Biện pháp phòng thủ gốc rễ dựa vào phân tích cú pháp an toàn theo ngữ cảnh (như cơ chế tự động thoát ký tự của React JSX hoặc thư viện làm sạch DOMPurify) và tiêu đề HTTP Content-Security-Policy dùng nonce ngẫu nhiên.\n\nVới CSRF, Same-Origin Policy chặn trang độc hại đọc phản hồi từ máy chủ ngân hàng nhưng mặc định vẫn cho phép gửi biểu mẫu POST kèm cookie phiên; cờ SameSite=Strict hoặc Lax chặn gửi cookie trong yêu cầu bên thứ ba, còn Synchronizer Token Pattern yêu cầu khớp một giá trị bí mật gửi qua header hoặc trường ẩn mà Origin ngoài không truy cập được nhờ chính Same-Origin Policy.",
+      "empiricalData": "Trong bảng xếp hạng OWASP Top 10 (phiên bản 2021), nhóm lỗ hổng chèn mã (Injection, bao gồm XSS) và Kiểm soát truy cập lỗi luôn nằm trong nhóm ba rủi ro phổ biến nhất trên ứng dụng web; đồng thời các nghiên cứu triển khai FIDO2 quy mô lớn cho thấy xác thực gắn nguồn gốc giảm tỷ lệ thành công của tấn công Phishing xuống gần như bằng không.",
+      "keyExperimentsOrMethods": "Kiểm thử ứng dụng bằng cách kiểm tra tiêu đề phản hồi HTTP (Set-Cookie có HttpOnly, Secure, SameSite; có Content-Security-Policy) và xác minh cơ chế thoát ký tự trên biểu mẫu đầu vào trong môi trường thử nghiệm cách ly.",
+      "scholarlyPerspectives": "Giới kỹ sư bảo mật ngày càng ưu tiên các khuôn khổ mặc định an toàn (secure-by-default frameworks) tự động thoát đầu ra và gắn token chống CSRF thay vì kỳ vọng từng lập trình viên nhớ kiểm tra thủ công ở mọi trang.",
+      "limitsAndOpenQuestions": "Việc sử dụng hàng chục thư viện mã nguồn bên thứ ba tải trực tiếp từ mạng bên ngoài mở rộng bề mặt tấn công chuỗi cung ứng (supply-chain XSS), đòi hỏi tính năng kiểm tra toàn vẹn tài nguyên phụ (Subresource Integrity)."
+    },
+    "deepeningTools": {
+      "simplerExplanation": "Trình duyệt nhốt mỗi trang web vào một căn phòng cách ly để chúng không nhìn trộm đồ của nhau. Nhưng XSS là lén giấu mã chạy vào ngay trong phòng bạn, CSRF là lừa bạn bấm nút gửi thư sang phòng ngân hàng, còn Phishing là dựng căn phòng giả giống hệt để bạn tự khai mật khẩu.",
+      "everydayAnalogy": "Ngân hàng đặt kính chống đạn giữa các quầy (Same-Origin Policy), nhưng vẫn phải kiểm tra kỹ phong bì thư khách gửi vào (chống XSS), yêu cầu chữ ký xác nhận riêng cho từng lệnh chuyển tiền (chống CSRF) và hướng dẫn khách nhận đúng biển hiệu chính chủ trước khi giao dịch (chống Phishing).",
+      "whyTrueEvidence": "Tiêu chuẩn kiến trúc bảo mật W3C và hướng dẫn phòng thủ OWASP đều xác nhận mô hình cô lập nguồn gốc kết hợp mã hóa đầu ra, SameSite cookie, CSP và WebAuthn là trụ cột giảm thiểu cả ba lớp tấn công web phổ biến này.",
+      "furtherReadingNotes": [
+        "W3C Web Security Architecture: Đặc tả Same-Origin Policy, CORS và Content Security Policy.",
+        "OWASP Top 10: Hướng dẫn nhận diện và phòng tránh Injection (XSS) và CSRF."
+      ]
+    },
+    "formulas": [
+      {
+        "id": "frm-20-20-01",
+        "title": "Hàm xác định cùng nguồn gốc (Origin) trên trình duyệt",
+        "latex": "\\text{Origin}(U) = (\\text{scheme}(U),\\; \\text{host}(U),\\; \\text{port}(U))",
+        "meaning": "Hai tài nguyên web chỉ chia sẻ cùng nguồn gốc bảo mật khi cả ba thành phần giao thức, tên miền chính xác và cổng mạng đều trùng khớp hoàn toàn.",
+        "variables": [
+          {
+            "symbol": "\\text{scheme}",
+            "name": "Giao thức truyền tải (http hoặc https)",
+            "unit": "Chuỗi ký tự"
+          },
+          {
+            "symbol": "\\text{host}",
+            "name": "Tên miền đầy đủ gồm cả tên miền phụ",
+            "unit": "Chuỗi tên miền"
+          },
+          {
+            "symbol": "\\text{port}",
+            "name": "Cổng TCP (mặc định 443 cho https, 80 cho http)",
+            "unit": "Số nguyên"
+          }
+        ],
+        "conditions": "Áp dụng cho kiểm soát đọc DOM và phản hồi XMLHttpRequest/Fetch theo tiêu chuẩn W3C/WHATWG.",
+        "workedExample": "Hai đường dẫn https://app.example.org/a và https://app.example.org/b có cùng Origin, nhưng https://api.example.org hoặc http://app.example.org đều khác Origin.",
+        "limits": "Cookie truyền thống tuân theo quy tắc phạm vi tên miền và thuộc tính Path lỏng hơn đôi chút so với bộ ba Origin chặt chẽ của DOM."
+      }
+    ],
+    "claimIds": [
+      "clm-20-20-01",
+      "clm-20-20-02"
+    ],
+    "sourceIds": [
+      "src-w3c-web",
+      "src-owasp-top10"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  }
+]
