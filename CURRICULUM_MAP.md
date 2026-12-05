@@ -1,6 +1,6 @@
 # Bản đồ chương trình học KnowledgeVerse
 
-Tổng quan: 24 lĩnh vực, 240 nhánh kiến thức, 612 bài học xuất bản (510 khám phá, 102 chuyên sâu), 72 lộ trình học.
+Tổng quan: 24 lĩnh vực, 240 nhánh kiến thức, 648 bài học xuất bản (540 khám phá, 108 chuyên sâu), 72 lộ trình học.
 
 | STT | Lĩnh vực | Số nhánh | Bài khám phá | Bài chuyên sâu | Lộ trình |
 | --- | --- | --- | --- | --- | --- |
@@ -10,12 +10,12 @@ Tổng quan: 24 lĩnh vực, 240 nhánh kiến thức, 612 bài học xuất b�
 | 4 | Toán học và logic | 10 | 25 | 5 | 3 |
 | 5 | Sinh học và di truyền học | 10 | 25 | 5 | 3 |
 | 6 | Cơ thể người và y học | 10 | 25 | 5 | 3 |
-| 7 | Não bộ và khoa học nhận thức | 10 | 20 | 4 | 3 |
-| 8 | Tâm lý học và hành vi | 10 | 20 | 4 | 3 |
-| 9 | Động vật và thế giới tự nhiên | 10 | 20 | 4 | 3 |
-| 10 | Trái Đất và địa chất | 10 | 20 | 4 | 3 |
-| 11 | Khí hậu và môi trường | 10 | 20 | 4 | 3 |
-| 12 | Lịch sử thế giới | 10 | 20 | 4 | 3 |
+| 7 | Não bộ và khoa học nhận thức | 10 | 25 | 5 | 3 |
+| 8 | Tâm lý học và hành vi | 10 | 25 | 5 | 3 |
+| 9 | Động vật và thế giới tự nhiên | 10 | 25 | 5 | 3 |
+| 10 | Trái Đất và địa chất | 10 | 25 | 5 | 3 |
+| 11 | Khí hậu và môi trường | 10 | 25 | 5 | 3 |
+| 12 | Lịch sử thế giới | 10 | 25 | 5 | 3 |
 | 13 | Lịch sử và văn hóa Việt Nam | 10 | 20 | 4 | 3 |
 | 14 | Địa lý thế giới | 10 | 20 | 4 | 3 |
 | 15 | Văn hóa, ngôn ngữ và nhân học | 10 | 20 | 4 | 3 |
