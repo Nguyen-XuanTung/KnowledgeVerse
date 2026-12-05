@@ -317,5 +317,656 @@
     "claimIds": ["clm-wi-11-002-a", "clm-wi-11-002-b"],
     "sourceIds": ["src-wi-16", "src-wi-11"],
     "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-003",
+    "slug": "neu-moi-kim-loai-deu-dan-nhiet-kem-nhu-go-kho",
+    "question": "Nếu mọi kim loại đều dẫn nhiệt kém như gỗ khô (~0,15 W/mK thay vì 400 W/mK)?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-03", "dom-22"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng tách rời độ dẫn nhiệt của kim loại khỏi mạng tinh thể",
+    "hypothesisSummary": "Giả định mọi kim loại từ đồng, nhôm tới thép đều có hệ số dẫn nhiệt giảm xuống còn 0,15 W/(m·K) tương đương gỗ khô, trong khi vẫn giữ nguyên độ bền cơ học, khối lượng riêng và khả năng dẫn điện ở cấp độ mạch.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "simplified_model",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Cầm tay vào muôi inox ngâm trong nồi canh đang sôi sẽ không còn bị bỏng tay?",
+        "verdictVi": "Đúng theo định luật Fourier: độ dẫn nhiệt giảm hàng trăm lần khiến nhiệt từ đầu muôi truyền lên tay cầm chậm như cán gỗ.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chảo nhôm hay chảo đồng sẽ truyền nhiệt đều và chiên rán chín nhanh hơn?",
+        "verdictVi": "Sai hoàn toàn: đáy chảo dày 2 mm dẫn nhiệt kém hơn 2.600 lần khiến mặt dưới tiếp xúc bếp cháy khét trong khi mặt trên vẫn nguội lạnh.",
+        "isPlausible": false
+      },
+      {
+        "label": "Bộ tản nhiệt nhôm hoặc đồng trên CPU máy tính không còn giải nhiệt được nữa?",
+        "verdictVi": "Chính xác: khối tản nhiệt biến thành lớp vỏ ủ nhiệt, đẩy chênh lệch nhiệt độ qua tấm đế lên mức khiến vi xử lý tự ngắt hoặc cháy hỏng.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Hạ hệ số dẫn nhiệt của tất cả các kim loại và hợp kim xuống mức cố định k = 0,15 W/(m·K) tương đương gỗ thông khô."
+      ],
+      "unchanged": [
+        "Giữ nguyên định luật dẫn nhiệt Fourier, nhiệt dung riêng kim loại, độ bền kéo nén kết cấu và các cơ chế đối lưu, bức xạ bên ngoài."
+      ],
+      "parameters": [
+        {
+          "name": "Độ dẫn nhiệt của đồng nguyên chất thực tế",
+          "symbol": "k_Cu",
+          "value": "400",
+          "unit": "W/(m·K)",
+          "basis": "measured",
+          "uncertainty": "385 đến 401 W/(m·K) ở nhiệt độ phòng",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Độ dẫn nhiệt giả định của kim loại (bằng gỗ khô)",
+          "symbol": "k_wood",
+          "value": "0,15",
+          "unit": "W/(m·K)",
+          "basis": "assumed",
+          "uncertainty": "0,12 đến 0,17 W/(m·K) tùy loại gỗ và hướng thớ",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Công suất tỏa nhiệt của bộ vi xử lý (CPU)",
+          "symbol": "P_cpu",
+          "value": "100",
+          "unit": "W",
+          "basis": "assumed",
+          "uncertainty": "65 đến 150 W ở máy tính để bàn"
+        },
+        {
+          "name": "Độ dày đế tản nhiệt kim loại trên chip",
+          "symbol": "d",
+          "value": "0,005",
+          "unit": "m",
+          "basis": "assumed",
+          "uncertainty": "3 đến 8 mm tùy thiết kế bộ tản nhiệt"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật dẫn nhiệt Fourier về dòng nhiệt tỷ lệ thuận với gradient nhiệt độ",
+      "Định luật Wiedemann Franz liên hệ độ dẫn nhiệt electron với độ dẫn điện kim loại",
+      "Sự truyền dao động mạng tinh thể (phonon) so với khí electron tự do"
+    ],
+    "shortAnswer": "Nếu kim loại dẫn nhiệt kém như gỗ khô ở mức 0,15 W/(m·K), bạn có thể cầm thoải mái vào chiếc thìa thép ngâm trong bát súp nóng mà không thấy ấm tay, còn tay nắm cửa kim loại mùa đông cũng hết buốt giá. Tuy vậy, cái giá phải trả là sự tê liệt của nền văn minh nhiệt và điện tử: đáy chảo rán cháy sém bên dưới mà bên trên chưa nóng, nồi hơi nhà máy điện vỡ vì ứng suất nhiệt và mọi chip máy tính quá nhiệt tức thì.",
+    "quickLayer": "Lý do đồng và nhôm dẫn nhiệt vượt trội so với gỗ không nằm ở trọng lượng mà ở biển electron tự do di chuyển cực nhanh xuyên qua mạng tinh thể. Nếu triệt tiêu khả năng tải nhiệt đó để kim loại chỉ dẫn nhiệt ngang bằng gỗ khô, mọi đồ dùng nhà bếp bằng kim loại sẽ hành xử như vật liệu cách nhiệt. Thìa khuấy cà phê không làm nóng ngón tay, nhưng bộ tản nhiệt máy tính, két nước ô tô và giàn trao đổi nhiệt điều hòa đều mất sạch tác dụng.",
+    "exploreLayer": {
+      "intuition": "Hãy chạm một tay vào chiếc thìa inox và tay kia vào chiếc đũa gỗ nằm cùng trong phòng máy lạnh 22 độ C: chiếc thìa mang lại cảm giác lạnh buốt dù cả hai cùng một nhiệt độ. Kim loại giống như đường cao tốc tám làn xe rút nhiệt từ da bạn đi trong chớp mắt, còn gỗ giống con hẻm nhỏ hẹp chỉ cho từng chút nhiệt nhích qua.",
+      "mechanism": "Trong chất rắn cách điện như gỗ hay thủy tinh, nhiệt năng chỉ truyền qua va chạm dao động cơ học giữa các nguyên tử lân cận gọi là phonon, vốn dễ bị tán xạ tại biên thớ và khuyết tật nên tốc độ rất thấp. Trái lại, kim loại sở hữu mật độ electron hóa trị tự do khổng lồ: chúng vừa mang điện tích tạo thành dòng điện, vừa mang động năng nhiệt lao xuyên qua mạng ion dương, đóng góp hơn 90% tổng độ dẫn nhiệt của đồng và bạc theo tỷ lệ Wiedemann Franz. Khi ép hệ số dẫn nhiệt xuống 0,15 W/(m·K), dòng nhiệt truyền qua một tấm kim loại giảm khoảng 2.667 lần so với đồng, biến chính vỏ kim loại thành rào cản chặn nhiệt ngay tại nguồn phát.",
+      "consequences": "Trong gian bếp, xoong nồi kim loại dày vài milimet trở nên vô dụng vì ngọn lửa bếp gas chỉ nung nóng cục bộ mặt ngoài đáy nồi lên hàng trăm độ gây cong vênh và oxy hóa, trong khi nước bên trong gần như không nhận đủ nhiệt để sôi. Trong công nghiệp điện tử, một bộ tản nhiệt bằng đồng hay ống dẫn nhiệt heatpipe dày 5 mm vốn chỉ cần chênh vài độ C để rút 100 W khỏi nhân CPU giờ đòi hỏi độ chênh nhiệt hàng chục nghìn độ, làm silicon nóng chảy chỉ sau vài giây bật máy. Tương tự, động cơ đốt trong, pin xe điện, tủ lạnh và tua bin điện không còn vật liệu rắn nào vừa bền cơ học vừa tản nhiệt nhanh để thoát lượng nhiệt khổng lồ ra ngoài.",
+      "surprisingFinding": "Nếu bắt buộc tuân theo định luật Wiedemann Franz của vật lý chất rắn, việc hạ độ dẫn nhiệt của kim loại xuống 0,15 W/(m·K) cũng đồng nghĩa với việc bóp nghẹt mật độ electron tự do khiến đồng, nhôm và sắt biến luôn thành chất cách điện, chấm dứt luôn toàn bộ lưới truyền tải điện."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo định luật Fourier một chiều ở trạng thái dừng, công suất nhiệt truyền qua bản phẳng diện tích $A$ và bề dày $d$ là $\\dot{Q} = \\kappa A \\frac{\\Delta T}{d}$, suy ra độ chênh lệch nhiệt độ bắt buộc giữa hai mặt là $\\Delta T = \\frac{\\dot{Q} \\, d}{\\kappa A}$. Xét nhân chip máy tính tỏa nhiệt $\\dot{Q} = 100\\text{ W}$ qua bề mặt tiếp xúc $A = 2\\text{ cm}^2 = 2 \\times 10^{-4}\\text{ m}^2$ và tấm đế tản nhiệt dày $d = 5\\text{ mm} = 5 \\times 10^{-3}\\text{ m}$. Với đồng thực tế ($\\kappa = 400\\text{ W/(m}\\cdot\\text{K)}$), độ giáng nhiệt qua đế chỉ là $\\Delta T_{\\text{Cu}} = \\frac{100 \\times 5 \\times 10^{-3}}{400 \\times 2 \\times 10^{-4}} = \\frac{0,5}{0,08} = 6,25\\text{ K}$. Khi $\\kappa$ giảm xuống $0,15\\text{ W/(m}\\cdot\\text{K)}$, độ giáng nhiệt ngoại suy tuyến tính tăng vọt lên $\\Delta T_{\\text{wood}} = \\frac{0,5}{0,15 \\times 2 \\times 10^{-4}} = \\frac{0,5}{3 \\times 10^{-5}} \\approx 16.667\\text{ K}$. Chỉ cần vài giây không thoát được 100 W, nhiệt độ tinh thể bán dẫn silicon vượt xa ngưỡng giới hạn $105^\\circ\\text{C}$ và điểm nóng chảy $1.414^\\circ\\text{C}$.",
+      "sensitivityAndEdgeCases": "Ngay cả trong tự nhiên thực, sự khác biệt độ dẫn nhiệt giữa các kim loại cũng đã tạo ra hệ quả kỹ thuật rõ rệt: thép không gỉ chỉ đạt ~15 W/(m·K) nên chảo inox thuần thường bị cháy cục bộ tại điểm tiếp xúc ngọn lửa, buộc nhà sản xuất phải ép thêm lớp lõi đồng hoặc nhôm ở đáy. Nếu toàn bộ kim loại tụt xuống 0,15 W/(m·K), ngay cả việc hàn thiếc hay gia công nhiệt luyện phôi thép lớn cũng tạo nứt vỡ bề mặt do chênh lệch giãn nở nhiệt cực đoan.",
+      "alternativeScenarios": [
+        "Kịch bản thay thế bằng phi kim dẫn nhiệt cao: Trong thế giới mất dẫn nhiệt kim loại, nhân loại buộc phải chế tạo bộ tản nhiệt CPU và đáy chảo bằng kim cương nhân tạo (độ dẫn nhiệt thực tế tới ~2.000 W/(m·K) nhờ dao động phonon cực mạnh của mạng carbon liên kết cộng hóa trị bền), gốm nitrit nhôm (AlN ~180 W/(m·K)) hoặc tấm graphene.",
+        "Kịch bản làm mát chất lỏng trực tiếp không qua vách kim loại: Kỹ sư phải dẫn chất lỏng điện môi (như dầu khoáng hoặc chất lỏng flo hóa) chảy tràn trực tiếp lên bề mặt trần của vi mạch silicon và các linh kiện để đối lưu cuốn nhiệt đi mà không đi qua khối đồng."
+      ],
+      "limitations": "Mô hình giả định tách rời độ dẫn nhiệt khỏi độ dẫn điện và bỏ qua biến thiên độ dẫn nhiệt theo nhiệt độ; trên thực tế các thông số vận chuyển electron và phonon liên kết chặt chẽ trong cơ học lượng tử chất rắn."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-003",
+      "title": "So sánh độ chênh nhiệt độ qua đế tản nhiệt 5 mm của CPU công suất 100 W",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\Delta T = \\frac{\\dot{Q} \\cdot d}{\\kappa \\cdot A}",
+      "steps": [
+        {
+          "label": "Tính tích nhiệt trở hình học cho chip 100 W diện tích 2 cm2 dày 5 mm",
+          "expression": "Q_dot x d / A = (100 W x 0,005 m) / 0,0002 m^2",
+          "result": "2.500 W/m",
+          "note": "Đây là thông lượng nhiệt tuyến tính mà lớp đế kim loại phải tải qua"
+        },
+        {
+          "label": "Tính độ giáng nhiệt qua đế đồng nguyên chất (400 W/(m·K))",
+          "expression": "Delta_T_Cu = 2.500 / 400",
+          "result": "6,25 K",
+          "note": "Chênh lệch nhiệt độ nhỏ giúp toàn bộ khối tản nhiệt dễ dàng đưa nhiệt ra cánh gió"
+        },
+        {
+          "label": "Tính độ giáng nhiệt khi kim loại chỉ dẫn nhiệt bằng gỗ khô (0,15 W/(m·K))",
+          "expression": "Delta_T_wood = 2.500 / 0,15",
+          "result": "~16.667 K (quá nhiệt phá hủy chip ngay lập tức)",
+          "note": "Chênh lệch tăng gấp 2.667 lần khiến chip vượt ngưỡng chịu nhiệt chỉ trong tích tắc"
+        }
+      ],
+      "outputLabel": "Độ chênh nhiệt độ qua đế tản nhiệt",
+      "outputUnit": "K",
+      "uncertaintyRange": "Từ 4 đến 9 K đối với đế đồng/nhôm thực tế tùy keo tản nhiệt và phân bố điểm nóng trên đế chip (+/- 35%)",
+      "independentCheck": "Kiểm chứng thứ nguyên: (W · m) / ((W/(m·K)) · m^2) = K. Tỷ số 16.667 / 6,25 = 2.667 khớp chính xác tỷ số độ dẫn nhiệt 400 / 0,15."
+    },
+    "heroAssetId": "diag-wi-025-insulated-body",
+    "visualAssetIds": ["diag-wi-025-insulated-body", "comic-wi-11"],
+    "videoIds": [],
+    "simulationId": "sim-wi-11",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại tương tác bức xạ và truyền năng lượng cơ bản trong vật lý đại cương."
+      },
+      {
+        "lessonId": "les-03-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu liên kết kim loại và vai trò của đám mây electron tự do trong mạng tinh thể."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách vật liệu dẫn nhiệt cao quyết định thiết kế nồi hơi và bộ trao đổi nhiệt."
+      }
+    ],
+    "aliases": [
+      "neu kim loai dan nhiet kem nhu go kho",
+      "vi sao kim loai dan nhiet tot hon go",
+      "bo tan nhiet cpu se ra sao neu kim loai cach nhiet"
+    ],
+    "tags": ["dẫn nhiệt", "định luật Fourier", "electron tự do", "Wiedemann Franz", "tản nhiệt"],
+    "claimIds": ["clm-wi-11-003-a", "clm-wi-11-003-b"],
+    "sourceIds": ["src-wi-16", "src-wi-17"],
+    "cautionNotice": "Nội dung phân tích truyền nhiệt theo định luật Fourier ở cấp độ giáo dục khoa học; ngoài thực tế kim loại vẫn dẫn nhiệt rất nhanh nên không chạm tay trần vào dụng cụ kim loại đang đun nóng.",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-004",
+    "slug": "neu-moi-dong-co-va-may-moc-dat-hieu-suat-100-phan-tram",
+    "question": "Nếu mọi động cơ và máy móc đạt hiệu suất chuyển hóa 100% lý tưởng?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-22", "dom-03"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng xóa bỏ giới hạn Carnot và Định luật II Nhiệt động lực học",
+    "hypothesisSummary": "Giả định mọi động cơ nhiệt và thiết bị chuyển đổi năng lượng đều biến 100% nhiệt lượng đầu vào thành công cơ học hoặc điện năng mà không cần thải nhiệt thừa ra nguồn lạnh và không phát sinh tổn thất entropy.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "simplified_model",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Xe ô tô và nhà máy điện không còn cần két nước làm mát hay tháp giải nhiệt nữa?",
+        "verdictVi": "Đúng theo giả định: nếu 100% nhiệt năng hóa thành công cơ học thì lượng nhiệt thải ra nguồn lạnh bằng không.",
+        "isPlausible": true
+      },
+      {
+        "label": "Con tàu có thể hút nhiệt từ nước biển ấm xung quanh để chạy băng băng mà không tốn nhiên liệu đốt?",
+        "verdictVi": "Đúng nếu vi phạm định luật II: động cơ vĩnh cửu loại hai khai thác nguồn nhiệt đơn lẻ từ đại dương hoặc khí quyển để sinh công liên tục.",
+        "isPlausible": true
+      },
+      {
+        "label": "Điều này vi phạm định luật bảo toàn năng lượng (định luật I)?",
+        "verdictVi": "Không hẳn: động cơ vĩnh cửu loại hai vẫn bảo toàn tổng năng lượng (làm lạnh nước biển đúng bằng công sinh ra), nó chỉ vi phạm định luật II về chiều tăng entropy.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Bãi bỏ ràng buộc nhiệt thải bắt buộc của định luật II nhiệt động lực học và giới hạn hiệu suất Carnot, cho phép chuyển hóa toàn phần nhiệt lượng từ một nguồn đơn lẻ thành công."
+      ],
+      "unchanged": [
+        "Giữ nguyên định luật I bảo toàn năng lượng (công sinh ra không vượt quá nhiệt lượng hấp thụ), nhiệt dung của đại dương, khí quyển và quy mô tiêu thụ điện toàn cầu."
+      ],
+      "parameters": [
+        {
+          "name": "Nhiệt độ nguồn nóng điển hình của tua bin nhiệt",
+          "symbol": "T_hot",
+          "value": "800",
+          "unit": "K",
+          "basis": "assumed",
+          "uncertainty": "600 đến 1.500 K tùy chu trình hơi hay khí"
+        },
+        {
+          "name": "Nhiệt độ nguồn lạnh môi trường",
+          "symbol": "T_cold",
+          "value": "300",
+          "unit": "K",
+          "basis": "assumed",
+          "uncertainty": "285 đến 310 K tùy vùng khí hậu"
+        },
+        {
+          "name": "Hiệu suất nhiệt thực tế của động cơ xăng ô tô",
+          "symbol": "eta_ice",
+          "value": "30",
+          "unit": "%",
+          "basis": "measured",
+          "uncertainty": "25 đến 38% tùy tải và tốc độ vòng tua",
+          "sourceId": "src-wi-33"
+        },
+        {
+          "name": "Nhiệt dung riêng nước biển trung bình",
+          "symbol": "c_sea",
+          "value": "3.993",
+          "unit": "J/(kg·K)",
+          "basis": "measured",
+          "sourceId": "src-wi-16"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật II Nhiệt động lực học (phát biểu Kelvin Planck về nguồn nhiệt đơn lẻ)",
+      "Định lý Carnot xác định trần hiệu suất động cơ thuận nghịch",
+      "Định luật I Nhiệt động lực học (bảo toàn năng lượng tổng thể)"
+    ],
+    "shortAnswer": "Nếu mọi động cơ đạt hiệu suất chuyển hóa 100%, ô tô không cần két làm mát, nhà máy điện không cần tháp giải nhiệt khổng lồ và mức tiêu thụ nhiên liệu hóa thạch giảm từ 2 đến 3 lần ngay lập tức. Hệ quả sâu xa hơn là động cơ vĩnh cửu loại hai trở thành hiện thực: tàu thủy có thể hút nhiệt từ nước đại dương để quay chân vịt mà không cần chở nhiên liệu, vì vũ trụ đã đánh mất rào cản một chiều của entropy.",
+    "quickLayer": "Trong thực tế, một động cơ xăng thông thường biến khoảng 70% năng lượng nhiên liệu thành nhiệt thải tỏa qua ống xả và két nước, chỉ khoảng 30% thực sự đẩy bánh xe chạy. Đây không đơn thuần là lỗi kỹ thuật hay ma sát cơ khí có thể mài giũa cho hết, mà là thuế bắt buộc của tự nhiên theo định lý Carnot. Nếu thuế suất đó bị xóa về 0% để mọi máy móc đạt hiệu suất 100%, loài người không chỉ tiết kiệm nhiên liệu mà còn khai thác trực tiếp kho nhiệt khổng lồ trong không khí và biển cả.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung nhiệt năng giống như dòng nước chảy từ hồ trên núi cao xuống thung lũng để làm quay guồng nước. Bạn không thể bắt guồng nước quay khi nước nằm im phẳng lặng ở một mặt hồ duy nhất. Động cơ nhiệt cũng cần một vùng nóng và một vùng lạnh để dòng nhiệt chảy qua; đòi hiệu suất 100% giống như muốn tháo cạn năng lượng của cả mặt hồ phẳng mà không cần chỗ thấp hơn cho nước chảy xuống.",
+      "mechanism": "Ở cấp độ vi mô, nhiệt năng là chuyển động hỗn loạn ngẫu nhiên về mọi hướng của hàng tỷ tỷ phân tử, còn công cơ học đẩy pít tông là chuyển động đồng hướng có trật tự. Theo phát biểu Kelvin Planck của định luật II nhiệt động lực học, muốn ép chuyển động hỗn loạn sang chuyển động có trật tự theo chu trình khép kín, máy móc bắt buộc phải xả một phần entropy dư thừa sang nguồn lạnh có nhiệt độ thấp hơn. Nhiệt độ nguồn nóng càng cao so với nguồn lạnh thì phần năng lượng biến thành công càng lớn theo tỷ lệ Carnot, nhưng phần nhiệt thải chỉ biến mất hoàn toàn nếu nguồn lạnh chạm 0 K tuyệt đối hoặc định luật II bị vô hiệu hóa.",
+      "consequences": "Khi hiệu suất nhảy lên 100%, toàn bộ hạ tầng nhiệt và giao thông biến đổi tận gốc: lưới điện đốt ít hơn một nửa lượng nhiên liệu cho cùng sản lượng điện, thành phố bớt hẳn hiệu ứng đảo nhiệt từ ống xả xe và dàn nóng điều hòa. Nghiêm trọng hơn ở góc độ vật lý, vì không còn cần chênh lệch nhiệt độ giữa hai nguồn, một chiếc máy bay có thể hút nhiệt từ bầu khí quyển 25 độ C để quay cánh quạt và nhả ra luồng khí lạnh băng phía sau, tự tạo vòng tuần hoàn năng lượng miễn phí bằng chính nhiệt môi trường mà không vi phạm bảo toàn năng lượng.",
+      "surprisingFinding": "Khác với động cơ vĩnh cửu loại một tự sinh ra năng lượng từ hư vô, cỗ máy 100% hút nhiệt từ biển cả vẫn bảo toàn chính xác tổng năng lượng; thứ nó phá vỡ là mũi tên thời gian và quy luật tăng entropy thống kê của vũ trụ."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo công thức giới hạn Carnot trong mô hình sim-wi-11, hiệu suất tối đa giữa nguồn nóng $T_{\\text{hot}}$ và nguồn lạnh $T_{\\text{cold}}$ là $\\eta_{\\max} = 1 - \\frac{T_{\\text{cold}}}{T_{\\text{hot}}}$. Xét một tổ máy nhiệt điện vận hành giữa $T_{\\text{hot}} = 800\\text{ K}$ và $T_{\\text{cold}} = 300\\text{ K}$: trần Carnot đạt $\\eta_{\\max} = 1 - \\frac{300}{800} = 62,5\\%$. Để tạo ra $W = 1.000\\text{ MJ}$ điện năng lý tưởng, lò hơi bắt buộc phải nạp tối thiểu $Q_{\\text{in}} = \\frac{1.000}{0,625} = 1.600\\text{ MJ}$ và thải ít nhất $Q_{\\text{out}} = 600\\text{ MJ}$ ra sông hoặc khí quyển nhằm đảm bảo $\\Delta S_{\\text{total}} = -\\frac{Q_{\\text{in}}}{T_{\\text{hot}}} + \\frac{Q_{\\text{out}}}{T_{\\text{cold}}} = -2 + 2 = 0\\text{ MJ/K}$. Với một động cơ vĩnh cửu loại hai đạt $\\eta = 100\\%$ ở một nguồn nhiệt duy nhất $300\\text{ K}$, biến thiên entropy sẽ âm ($\\Delta S = -Q/T < 0$), cho phép làm nguội $1\\text{ km}^3$ nước biển khối lượng $1,025 \\times 10^{12}\\text{ kg}$ xuống chỉ $1\\text{ K}$ để thu trọn $Q = m c \\Delta T \\approx 4,09 \\times 10^{15}\\text{ J}$ công cơ học.",
+      "sensitivityAndEdgeCases": "Cần phân biệt rạch ròi giữa động cơ nhiệt và động cơ điện hay pin nhiên liệu: một động cơ điện chuyển điện năng có sẵn thành cơ năng dễ dàng đạt hiệu suất 90 đến 95% vì cả hai dạng năng lượng đều có trật tự cao (entropy thấp), không chịu giới hạn Carnot. Tuy nhiên, nếu nguồn điện ban đầu được sản xuất từ nhà máy nhiệt điện than hay khí, khâu chuyển nhiệt thành điện vẫn bị trần Carnot chặn lại.",
+      "alternativeScenarios": [
+        "Kịch bản đồng phát nhiệt điện (CHP) tiến sát giới hạn sử dụng thực tế: Thay vì vứt bỏ 600 MJ nhiệt thải ở nhà máy điện, kỹ sư dẫn dòng nước ấm đó vào hệ thống sưởi ấm khu dân cư hoặc khử mặn nước biển, nâng hiệu suất sử dụng năng lượng sơ cấp lên trên 85% mà vẫn tuân thủ chặt chẽ định luật II.",
+        "Kịch bản giữ nguyên định luật II nhưng hạ nguồn lạnh xuống cực thấp: Nếu đặt lò phản ứng nhiệt điện trên hành tinh băng giá hoặc trong bóng râm không gian có nguồn lạnh 50 K thay vì 300 K, hiệu suất Carnot tại nguồn nóng 800 K tự động vọt từ 62,5% lên 93,75%."
+      ],
+      "limitations": "Xóa bỏ định luật II nhiệt động lực học trên quy mô vĩ mô sẽ mâu thuẫn với xác suất thống kê của hàng tỷ phân tử khí chuyển động hỗn loạn; trong cơ học thống kê, một bộ chuyển đổi 100% chỉ có thể xuất hiện thoáng qua ở cấp độ vài hạt trong tích tắc rồi lập tức đảo chiều."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-004",
+      "title": "Đối chiếu nhiệt đầu vào và nhiệt thải bắt buộc để tạo 1.000 MJ công cơ học (T_hot = 800 K, T_cold = 300 K)",
+      "modelType": "thermodynamic",
+      "formulaLatex": "Q_{\\text{in}} = \\frac{W}{\\eta} \\quad ; \\quad Q_{\\text{out}} = Q_{\\text{in}} - W",
+      "steps": [
+        {
+          "label": "Tính giới hạn hiệu suất Carnot ở cặp nhiệt độ 800 K và 300 K",
+          "expression": "eta_Carnot = 1 - (300 K / 800 K)",
+          "result": "62,5%",
+          "note": "Khớp trực tiếp với giá trị khi đặt tham số trên mô phỏng sim-wi-11"
+        },
+        {
+          "label": "Tính nhiệt đầu vào và nhiệt thải tối thiểu ở giới hạn Carnot cho 1.000 MJ công",
+          "expression": "Q_in = 1.000 / 0,625 ; Q_out = 1.600 - 1.000",
+          "result": "Q_in = 1.600 MJ, thải bắt buộc Q_out = 600 MJ",
+          "note": "Ngay cả khi không có ma sát, vẫn bắt buộc phải thải 600 MJ ra nguồn lạnh"
+        },
+        {
+          "label": "So sánh với động cơ thực tế (~40%) và máy lý tưởng 100% giả định",
+          "expression": "Q_in_40 = 1.000 / 0,40 ; Q_in_100 = 1.000 / 1,00",
+          "result": "2.500 MJ (thải 1.500 MJ) so với 1.000 MJ (thải 0 MJ)",
+          "note": "Máy 100% cắt hoàn toàn tháp giải nhiệt và không cần chênh lệch nhiệt độ"
+        }
+      ],
+      "outputLabel": "Nhiệt lượng đầu vào tối thiểu cho 1.000 MJ công",
+      "outputUnit": "MJ",
+      "uncertaintyRange": "Hiệu suất thực tế các nhà máy điện dao động từ 33% (nhiệt điện cũ) đến 62% (tua bin khí chu trình hỗn hợp) (+/- 15%)",
+      "independentCheck": "Kiểm chứng bảo toàn năng lượng: ở mọi mức hiệu suất đều thỏa mãn W + Q_out = Q_in, đồng thời với 1.600 MJ ở 800 K và 600 MJ ở 300 K thì biến thiên entropy tổng đúng bằng 0."
+    },
+    "heroAssetId": "diag-wi-026-clausius-boiling",
+    "visualAssetIds": ["diag-wi-026-clausius-boiling", "comic-wi-11"],
+    "videoIds": ["IPe6QR0OhDE"],
+    "simulationId": "sim-wi-11",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Củng cố nền tảng bảo toàn năng lượng và các dạng bức xạ vật lý."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem nguyên lý động cơ nhiệt, giới hạn Carnot và vai trò nguồn lạnh trong phát điện."
+      },
+      {
+        "lessonId": "les-03-01",
+        "relation": "contrasts_case",
+        "noteVi": "Liên hệ chuyển động nhiệt phân tử ngẫu nhiên với sự biến đổi năng lượng hóa học."
+      }
+    ],
+    "aliases": [
+      "neu dong co dat hieu suat 100 phan tram",
+      "dong co vinh cuu loai 2 va gioi han carnot",
+      "vi sao khong the bien 100 phan tram nhiet thanh cong"
+    ],
+    "tags": ["Carnot", "hiệu suất", "định luật II nhiệt động lực học", "entropy", "động cơ nhiệt"],
+    "claimIds": ["clm-wi-11-004-a", "clm-wi-11-004-b"],
+    "sourceIds": ["src-wi-16", "src-wi-33"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-005",
+    "slug": "neu-co-the-nguoi-tich-tru-dien-nang-nhu-pin-lithium-thay-mo",
+    "question": "Nếu cơ thể người có thể tích trữ điện năng trực tiếp như pin lithium thay cho mỡ?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-06",
+    "secondaryDomainIds": ["dom-03", "dom-02"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng hoán đổi kho dự trữ năng lượng sinh học sang pin điện hóa",
+    "hypothesisSummary": "Giả định cơ thể người trưởng thành 70 kg thay thế toàn bộ lớp mỡ dự trữ năng lượng bằng các tế bào tích trữ điện hóa có mật độ năng lượng ngang pin lithium-ion hiện đại (~0,9 MJ/kg) mà vẫn phải đáp ứng mức tiêu thụ chuyển hóa ~8,4 MJ mỗi ngày.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "simplified_model",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Pin lithium-ion gọn nhẹ hơn mỡ nên người tích điện thay mỡ sẽ mảnh mai hơn?",
+        "verdictVi": "Sai ngược hoàn toàn: mỡ chứa ~38 MJ/kg còn pin lithium-ion chỉ đạt ~0,9 MJ/kg, tức pin nặng hơn mỡ hơn 40 lần cho cùng mức năng lượng.",
+        "isPlausible": false
+      },
+      {
+        "label": "Để dự trữ đủ năng lượng sống sót qua 1 tháng không ăn, cơ thể phải mang khối pin nặng gấp nhiều lần trọng lượng người?",
+        "verdictVi": "Đúng theo phép chia năng lượng: 252 MJ cho 30 ngày cần tới 280 kg pin lithium-ion trong khi chỉ cần khoảng 6,6 kg mỡ.",
+        "isPlausible": true
+      },
+      {
+        "label": "Sạc nhanh hoặc phóng điện cường độ cao có thể gây quá nhiệt nguy hiểm cho mô sinh học?",
+        "verdictVi": "Đúng theo hiệu ứng Joule: nội trở pin sinh nhiệt tỷ lệ bình phương dòng điện, dễ đẩy thân nhiệt vượt ngưỡng biến tính protein 41,5 độ C.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thay thế cơ chế dự trữ năng lượng bằng lipid trong mô mỡ (~38 MJ/kg) bằng hệ tích trữ điện năng có mật độ năng lượng riêng ~0,9 MJ/kg tương đương pin lithium-ion."
+      ],
+      "unchanged": [
+        "Giữ nguyên nhu cầu năng lượng sinh lý của người trưởng thành (~8,4 MJ/ngày tức ~2.000 kcal/ngày), cấu trúc protein nhạy nhiệt trên 41,5 độ C và định luật Joule tỏa nhiệt.",
+        "Giữ nguyên thực tế rằng mô mỡ dùng oxy hít từ không khí làm chất oxy hóa bên ngoài còn pin lithium phải đóng gói cả hai điện cực bên trong."
+      ],
+      "parameters": [
+        {
+          "name": "Mật độ năng lượng của mỡ sinh học (lipid)",
+          "symbol": "u_fat",
+          "value": "38",
+          "unit": "MJ/kg",
+          "basis": "measured",
+          "uncertainty": "32 đến 38 MJ/kg tùy tỷ lệ nước trong mô mỡ",
+          "sourceId": "src-wi-24"
+        },
+        {
+          "name": "Mật độ năng lượng của pin lithium-ion thương mại",
+          "symbol": "u_bat",
+          "value": "0,9",
+          "unit": "MJ/kg",
+          "basis": "measured",
+          "uncertainty": "0,72 đến 1,08 MJ/kg (200 đến 300 Wh/kg)",
+          "sourceId": "src-wi-17"
+        },
+        {
+          "name": "Nhu cầu năng lượng trung bình mỗi ngày",
+          "symbol": "E_day",
+          "value": "8,4",
+          "unit": "MJ/ngày",
+          "basis": "statistical",
+          "uncertainty": "7 đến 11 MJ/ngày tùy vận động",
+          "sourceId": "src-wi-24"
+        },
+        {
+          "name": "Ngưỡng nhiệt gây biến tính protein và sốc nhiệt",
+          "symbol": "T_crit",
+          "value": "41,5",
+          "unit": "độ C",
+          "basis": "measured",
+          "sourceId": "src-wi-18"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Mật độ năng lượng hóa học của liên kết hydrocarbon so với thế điện hóa xen kẽ ion",
+      "Định luật bảo toàn năng lượng và định luật tỏa nhiệt Joule P = I^2 · R",
+      "Giới hạn ổn định nhiệt của protein sinh học và hiện tượng thoát nhiệt pin (thermal runaway)"
+    ],
+    "shortAnswer": "Nếu thay mỡ cơ thể bằng pin lithium-ion, chúng ta sẽ rơi vào nghịch lý nặng nề vì mỗi kilogam pin chỉ chứa khoảng 0,9 MJ, thua xa mức ~38 MJ/kg của mỡ tới hơn 42 lần. Muốn dự trữ đủ năng lượng sống sót qua một tháng (252 MJ), thay vì mang nhẹ nhàng ~6,6 kg mỡ dưới da, một người trưởng thành phải vác trên người khối pin nặng tới 280 kg, đồng thời đối mặt nguy cơ sốc nhiệt nghiêm trọng mỗi khi sạc nhanh hay vận động mạnh.",
+    "quickLayer": "Trong tiến hóa sinh học, mô mỡ thực chất là một loại siêu pin hữu cơ được tối ưu suốt hàng trăm triệu năm. Không phải ngẫu nhiên mà động vật di cư và con người dùng mỡ thay vì tích điện như điện thoại: một chiếc điện thoại nặng 200 g chỉ mang lượng năng lượng tương đương vài gam bơ đậu phộng. Nếu bắt cơ thể tích trữ điện trực tiếp theo công nghệ pin lithium, trọng lượng dự trữ sẽ phình to gấp 42 lần và việc cắm sạc nhanh 2.000 W có thể nung nóng mô thịt giống như một ấm siêu tốc.",
+    "exploreLayer": {
+      "intuition": "Hãy đặt một cục pin sạc dự phòng nặng 400 g cạnh một miếng bơ nhỏ chỉ nặng 10 g trên bàn cân. Hai món đó chứa lượng năng lượng xấp xỉ ngang nhau, nhưng cục pin nặng gấp 40 lần bởi nó phải gánh toàn bộ vỏ bọc, điện cực kim loại nặng và dung môi bên trong, còn miếng bơ chỉ chứa nhiên liệu tinh khiết và mượn miễn phí oxy ngoài không khí khi đốt cháy.",
+      "mechanism": "Sự chênh lệch khổng lồ giữa 38 MJ/kg và 0,9 MJ/kg xuất phát từ hóa học oxy hóa khử. Phân tử triglyceride trong mỡ là chuỗi dài nguyên tử carbon và hydro giàu năng lượng; khi tế bào đốt mỡ bằng chu trình oxy hóa beta, nó chỉ lưu trữ phần nhiên liệu khử còn chất oxy hóa nặng nề là khí O2 được phổi hít trực tiếp từ bầu khí quyển mỗi giây. Ngược lại, pin lithium-ion là hệ kín: toàn bộ khối lượng cực âm than chì, cực dương oxit coban hoặc sắt photphat, bộ tách màng và chất điện ly hữu cơ đều phải nằm sẵn trong khối pin, khiến phần năng lượng tính trên mỗi kilogam bị pha loãng hơn 40 lần.",
+      "consequences": "Nếu đổi sang dự trữ bằng pin lithium, một cơ thể người bình thường vốn mang 12 kg mỡ dự trữ (tương đương ~456 MJ đủ duy trì sự sống hơn 50 ngày) sẽ phải gánh hơn 500 kg pin, khiến khung xương và tim mạch hoàn toàn không thể di chuyển. Ngay cả khi chỉ tích đủ năng lượng cho 2 ngày (~16,8 MJ), lượng pin đã nặng gần 18,7 kg và dễ biến động áp lực điện hóa. Hơn nữa, khi nạp lại lượng năng lượng 8,4 MJ chỉ trong 1 giờ cắm sạc (công suất ~2,3 kW), dù hiệu suất sạc đạt 95% thì vẫn có hơn 115 W nhiệt nội trở tỏa thẳng vào mô sâu cùng lúc với 100 W nhiệt chuyển hóa cơ bản, đẩy thân nhiệt lên ngưỡng nguy kịch rất nhanh nếu hệ tản nhiệt không theo kịp.",
+      "surprisingFinding": "Xét trên cùng một khối lượng, mô mỡ tự nhiên của cơ thể người đang có mật độ năng lượng cao tương đương xăng dầu và vượt xa mọi thế hệ pin thương mại đầu thế kỷ 21 tới hơn 40 lần."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi nhu cầu năng lượng mỗi ngày là $E_{\\text{day}} = 8,4\\text{ MJ}$ (tương ứng $\\approx 2.000\\text{ kcal}$ hay công suất trung bình gần $97\\text{ W}$). Tổng năng lượng dự trữ cho $N = 30\\text{ ngày}$ là $E_{30} = 30 \\times 8,4 = 252\\text{ MJ}$. Với mật độ năng lượng mỡ tinh khiết $u_{\\text{fat}} = 38\\text{ MJ/kg}$, khối lượng cần thiết chỉ là $m_{\\text{fat}} = \\frac{252}{38} \\approx 6,63\\text{ kg}$. Với pin lithium-ion có $u_{\\text{bat}} = 0,9\\text{ MJ/kg}$ ($250\\text{ Wh/kg}$), khối lượng pin bắt buộc vọt lên $m_{\\text{bat}} = \\frac{252}{0,9} = 280\\text{ kg}$, tức tỷ số khối lượng là $\\frac{u_{\\text{fat}}}{u_{\\text{bat}}} = \\frac{38}{0,9} \\approx 42,2\\text{ lần}$. Về mặt nhiệt khi nạp năng lượng, nếu nạp $8,4\\text{ MJ}$ trong $t = 3.600\\text{ s}$ (1 giờ), công suất nạp trung bình là $P_{\\text{chg}} = 2.333\\text{ W}$; với tổn hao nội trở $5\\%$, công suất nhiệt $P_{\\text{loss}} \\approx 117\\text{ W}$ cộng với BMR $100\\text{ W}$ làm tổng nhiệt cần thải tăng hơn gấp đôi so với lúc nghỉ.",
+      "sensitivityAndEdgeCases": "Nếu hạ mức dự trữ xuống chỉ đủ dùng đúng 24 giờ ($8,4\\text{ MJ}$) để tránh cồng kềnh, khối pin vẫn nặng tới $9,33\\text{ kg}$ so với chỉ $221\\text{ g}$ mỡ, đồng thời đẩy cơ thể vào trạng thái phụ thuộc hoàn toàn nguồn điện mỗi ngày như xe điện tầm ngắn. Ở chiều ngược lại, nếu giả định dùng pin kim loại không khí (như kẽm không khí hay lithium không khí lý tưởng dùng oxy khí quyển giống phổi), mật độ năng lượng lý thuyết có thể tăng mạnh nhưng vẫn gặp rào cản tốc độ phản ứng và nguy cơ đoản mạch chất điện ly trong môi trường nước sinh học.",
+      "alternativeScenarios": [
+        "Kịch bản động vật di cư như chim nhạn Bắc Cực hay cá voi: Nếu tích trữ bằng pin lithium, chim di cư nặng chưa tới 100 g hoàn toàn không thể mang đủ năng lượng bay xuyên đại dương hàng nghìn kilomet không nghỉ, vì chỉ vài chục gam mỡ đã tương đương cả một khối pin nặng hàng kilogam.",
+        "Kịch bản cấy ghép mô điện sinh học cục bộ (mô phỏng cá chình điện): Trong tự nhiên, cá chình điện Electrophorus electricus không dùng điện để tích trữ calo dài hạn mà chỉ dùng các tế bào xếp chồng tích tụ xung điện ngắn hạn từ năng lượng ATP lấy từ thức ăn thông thường."
+      ],
+      "limitations": "Phép tính dùng giá trị mật độ năng lượng danh định ở cấp tế bào pin hiện đại và coi mỡ cơ thể như lipid nguyên chất 38 MJ/kg; mô mỡ sống chứa thêm khoảng 15% nước và mao mạch nên mật độ năng lượng thực tế khoảng 32 đến 35 MJ/kg, nhưng tỷ lệ chênh lệch với pin vẫn ở ngưỡng 35 đến 42 lần."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-005",
+      "title": "Tính khối lượng dự trữ năng lượng 30 ngày (252 MJ) giữa mỡ và pin lithium-ion",
+      "modelType": "fermi",
+      "formulaLatex": "m = \\frac{E_{\\text{total}}}{u} \\quad ; \\quad \\text{Tỷ lệ} = \\frac{u_{\\text{fat}}}{u_{\\text{bat}}}",
+      "steps": [
+        {
+          "label": "Tính tổng năng lượng dự trữ cho 30 ngày ở mức 8,4 MJ/ngày",
+          "expression": "E_30 = 30 ngày x 8,4 MJ/ngày",
+          "result": "252 MJ",
+          "note": "Tương đương khoảng 60.000 kcal cho một người trưởng thành hoạt động nhẹ"
+        },
+        {
+          "label": "Tính khối lượng mỡ sinh học cần thiết (38 MJ/kg)",
+          "expression": "m_fat = 252 MJ / 38 MJ/kg",
+          "result": "6,63 kg",
+          "note": "Dễ dàng mang gọn trong cơ thể 70 kg mà không cản trở chạy nhảy"
+        },
+        {
+          "label": "Tính khối lượng pin lithium-ion tương đương (0,9 MJ/kg)",
+          "expression": "m_bat = 252 MJ / 0,9 MJ/kg",
+          "result": "280 kg (nặng gấp 4 lần cơ thể 70 kg)",
+          "note": "Pin nặng hơn mỡ khoảng 42,2 lần cho cùng trữ lượng năng lượng"
+        }
+      ],
+      "outputLabel": "Khối lượng vật liệu dự trữ 30 ngày",
+      "outputUnit": "kg",
+      "uncertaintyRange": "Khối lượng pin thay đổi từ 233 đến 350 kg tùy công nghệ pin (200 đến 300 Wh/kg), vẫn nặng gấp 32 đến 48 lần mô mỡ (+/- 25%)",
+      "independentCheck": "Kiểm chứng thứ nguyên: MJ / (MJ/kg) = kg. Quy đổi 252 MJ sang kWh là 70 kWh, xấp xỉ dung lượng bộ pin nặng 300 đến 400 kg trên ô tô điện phổ thông, hoàn toàn khớp thực tế kỹ thuật."
+    },
+    "heroAssetId": "diag-wi-025-insulated-body",
+    "visualAssetIds": ["diag-wi-025-insulated-body", "comic-wi-11"],
+    "videoIds": [],
+    "simulationId": "sim-wi-11",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-06-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Xem cách hệ tuần hoàn vận chuyển oxy và dưỡng chất nuôi chuyển hóa năng lượng tế bào."
+      },
+      {
+        "lessonId": "les-03-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại bản chất liên kết hóa học giải phóng năng lượng trong phản ứng oxy hóa khử."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ định luật bảo toàn năng lượng và chuyển hóa công suất nhiệt sinh lý."
+      }
+    ],
+    "aliases": [
+      "neu co the nguoi tich dien nhu pin lithium thay cho mo",
+      "so sanh mat do nang luong giua mo va pin",
+      "vi sao con nguoi tich mo ma khong tich dien"
+    ],
+    "tags": ["mật độ năng lượng", "pin lithium", "mô mỡ", "chuyển hóa", "sốc nhiệt"],
+    "claimIds": ["clm-wi-11-005-a", "clm-wi-11-005-b"],
+    "sourceIds": ["src-wi-17", "src-wi-18", "src-wi-24"],
+    "cautionNotice": "Bài viết so sánh mật độ năng lượng giữa mô mỡ sinh học và pin lithium ở góc độ giáo dục khoa học, không thay thế tư vấn y tế; pin lithium-ion có nguy cơ cháy nổ và sốc nhiệt nếu đoản mạch hoặc chọc thủng.",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-006",
+    "slug": "neu-mo-toang-canh-cua-tu-lanh-suot-mua-he-de-lam-mat-phong",
+    "question": "Nếu mở toang cánh cửa tủ lạnh suốt mùa hè với hy vọng làm mát căn phòng kín?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-22", "dom-03"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Thí nghiệm thực tế dễ kiểm chứng về cân bằng năng lượng bơm nhiệt trong phòng kín",
+    "hypothesisSummary": "Giả định đặt một chiếc tủ lạnh gia đình công suất máy nén trung bình 150 W đang cắm điện bình thường trong một căn phòng đóng kín cửa có thể tích không khí 40 m3 và mở toang toàn bộ cánh cửa tủ suốt nhiều giờ.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Căn phòng sẽ mát dần xuống vài độ giống như bật một chiếc điều hòa công suất nhỏ?",
+        "verdictVi": "Không xảy ra: khác với điều hòa đặt cục nóng ngoài trời, tủ lạnh xả toàn bộ nhiệt hút được cộng thêm điện năng máy nén vào chính căn phòng.",
+        "isPlausible": false
+      },
+      {
+        "label": "Ngay giây phút đầu mở cửa vẫn thấy mát nhẹ ở sát tủ rồi sau đó cả phòng nóng lên?",
+        "verdictVi": "Đúng hoàn toàn: luồng khí lạnh tích sẵn trong ngăn mát và ngăn đá ùa ra tạo cảm giác mát thoáng qua, nhưng về sau máy nén chạy liên tục bơm thêm ~150 W nhiệt ròng vào phòng.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu khoét tường quay phần lưng dàn nóng tủ lạnh thò hẳn ra ngoài trời thì phòng có mát được không?",
+        "verdictVi": "Có thể làm mát: khi tách dàn nóng ra ngoài tường, tủ lạnh biến thành một máy điều hòa không khí đúng nghĩa dù công suất nhỏ.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Mở rộng cánh cửa tủ lạnh liên tục trong trạng thái cắm điện khiến cảm biến nhiệt kích hoạt máy nén chạy không ngừng trong phòng đóng kín."
+      ],
+      "unchanged": [
+        "Giữ nguyên định luật I và II nhiệt động lực học cho chu trình bơm nhiệt nén hơi (Q_H = Q_C + W), công suất điện ~150 W và ranh giới phòng kín 40 m3."
+      ],
+      "parameters": [
+        {
+          "name": "Công suất điện tiêu thụ của máy nén tủ lạnh",
+          "symbol": "P_elec",
+          "value": "150",
+          "unit": "W",
+          "basis": "measured",
+          "uncertainty": "100 đến 220 W tùy dung tích tủ lạnh gia đình",
+          "sourceId": "src-wi-33"
+        },
+        {
+          "name": "Thể tích không khí phòng kín tham chiếu",
+          "symbol": "V_room",
+          "value": "40",
+          "unit": "m3",
+          "basis": "assumed",
+          "uncertainty": "25 đến 60 m3 cho phòng ngủ điển hình"
+        },
+        {
+          "name": "Nhiệt dung riêng đẳng áp của không khí khô",
+          "symbol": "c_p",
+          "value": "1.005",
+          "unit": "J/(kg·K)",
+          "basis": "measured",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Khối lượng riêng không khí ở 25 đến 30 độ C",
+          "symbol": "rho_air",
+          "value": "1,2",
+          "unit": "kg/m3",
+          "basis": "measured",
+          "sourceId": "src-wi-16"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật I Nhiệt động lực học áp dụng cho hệ kín bao quanh cả tủ lạnh và căn phòng",
+      "Chu trình bơm nhiệt nén hơi: nhiệt thải dàn nóng Q_H luôn lớn hơn nhiệt thu dàn lạnh Q_C đúng bằng công điện W",
+      "Định luật II Nhiệt động lực học ngăn cản việc tự làm lạnh phòng mà không xả nhiệt sang vùng khác"
+    ],
+    "shortAnswer": "Mở toang cửa tủ lạnh trong căn phòng kín không bao giờ làm phòng mát lên mà trái lại còn biến phòng nóng thêm. Trong vài phút đầu, luồng khí lạnh có sẵn trong ngăn đá mang lại cảm giác mát cục bộ trước cửa tủ, nhưng ngay sau đó dàn nóng phía sau lưng tủ sẽ xả ra đúng lượng nhiệt vừa hút vào cộng thêm ~150 W nhiệt sinh ra từ điện năng máy nén, giống hệt việc bạn đặt một máy sưởi mini chạy suốt ngày.",
+    "quickLayer": "Tủ lạnh không phải cỗ máy tiêu diệt nhiệt năng mà chỉ là chiếc máy bơm dời nhiệt từ bên trong ngăn tủ ra phần lưới tản nhiệt nóng ở lưng và hai bên sườn tủ. Khi đóng cửa tủ, lớp xốp cách nhiệt giữ cái lạnh ở lại bên trong. Khi bạn mở toang cánh cửa ra giữa phòng kín, chiếc máy bơm nhiệt đó hút nhiệt từ không khí trước mặt rồi lại phun toàn bộ lượng nhiệt ấy cộng thêm phần điện năng tiêu thụ quay ngược trở lại vào chính căn phòng.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đứng giữa một chiếc thuyền đang rò nước và dùng xô múc nước từ mũi thuyền đổ thẳng ra đuôi thuyền thay vì hất xuống sông. Nước trong thuyền chẳng những không vơi đi giọt nào mà mồ hôi công sức bạn bỏ ra còn làm thuyền nặng nề thêm. Tủ lạnh mở cửa trong phòng kín cũng chỉ xúc nhiệt từ góc này ném sang góc kia của cùng một căn phòng.",
+      "mechanism": "Bên trong tủ lạnh là một chu trình nén hơi môi chất lạnh gồm dàn bay hơi (nằm trong ngăn đá) và dàn ngưng tụ (nằm áp sát mặt lưng hoặc vỏ ngoài tủ). Khi máy nén dùng công suất điện W khoảng 150 W để nén gas lạnh, dàn bay hơi hấp thụ nhiệt lượng Q_C từ không khí quanh ngăn tủ, nhưng khi đi qua máy nén và tới dàn ngưng, toàn bộ năng lượng đó cộng với công điện đầu vào phải thải ra ngoài không khí phòng với giá trị Q_H = Q_C + W. Nếu hệ số làm lạnh COP bằng 3, tủ hút 450 W ở cửa trước nhưng đồng thời thổi tới 600 W hơi nóng ở mặt sau; hiệu số ròng luôn dương bằng đúng 150 W điện năng đi qua ổ cắm tường.",
+      "consequences": "Xét toàn bộ căn phòng kín như một hệ nhiệt động học khép kín có sợi dây điện chạy xuyên tường cấp 150 W liên tục: điện năng chạy vào phòng không sinh công cơ học nâng vật nào ra khỏi phòng nên 100% biến thành nội năng nhiệt. Thực phẩm trong tủ nhanh chóng tan đá và hư hỏng vì nhiệt độ ngăn tủ cân bằng với nhiệt độ phòng, trong khi máy nén chạy quá tải liên tục làm tăng hóa đơn tiền điện và có nguy cơ giảm tuổi thọ hoặc quá nhiệt cuộn dây động cơ. Để làm mát phòng thực sự, máy điều hòa bắt buộc phải tách dàn ngưng ra hẳn ngoài trời.",
+      "surprisingFinding": "Nếu bạn đứng sát trước cửa tủ lạnh mở toang ở thời điểm mới mở, bạn vẫn thấy mát trong ít phút nhờ khí lạnh dự trữ từ trước; nhưng tổng năng lượng của căn phòng đang tăng lên từng giây ngay từ lúc máy nén khởi động."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Vẽ ranh giới hệ thống bao trùm toàn bộ căn phòng kín thể tích $V = 40\\text{ m}^3$ chứa khối lượng không khí $m_{\\text{air}} = \\rho V = 1,2 \\times 40 = 48\\text{ kg}$. Theo định luật I nhiệt động lực học cho toàn phòng ($\\Delta U = Q_{\\text{wall}} + W_{\\text{in}}$), công điện đưa vào máy nén là $\\dot{W}_{\\text{in}} = +150\\text{ W}$ (150 J/s), hoàn toàn độc lập với lượng nhiệt tuần hoàn nội bộ $\\dot{Q}_C$ giữa cửa tủ và dàn nóng. Trong giới hạn lý tưởng tường phòng cách nhiệt hoàn toàn và bỏ qua nhiệt dung của tường gạch, đồ nội thất, nhiệt dung riêng của khối không khí là $C_{\\text{air}} = m_{\\text{air}} \\cdot c_p = 48 \\times 1.005 = 48.240\\text{ J/K}$. Tốc độ tăng nhiệt độ không khí trần tối đa lên tới $\\frac{dT}{dt} = \\frac{150}{48.240} \\approx 0,00311\\text{ K/s} \\approx 11,2^\\circ\\text{C/giờ}$. Trong căn phòng thực tế có tường bê tông và nội thất hấp thụ nhiệt (tổng nhiệt dung hiệu dụng gấp ~5 đến 10 lần không khí), nhiệt độ phòng vẫn tăng thực khoảng 1 đến 3 độ C sau vài giờ.",
+      "sensitivityAndEdgeCases": "Trường hợp duy nhất mở tủ lạnh làm phòng giảm nhiệt tạm thời là khi rút phích cắm điện hoàn toàn rồi mở cửa tủ đầy nước đá: lúc đó máy nén không chạy ($\\dot{W}_{\\text{in}} = 0$) và khối băng trong ngăn đá hấp thụ ẩn nhiệt nóng chảy $334\\text{ kJ/kg}$ từ không khí phòng. Tuy nhiên trước đó chính tủ lạnh đã phải xả ra nhiều hơn thế lượng nhiệt vào phòng trong suốt thời gian làm đông số đá ấy.",
+      "alternativeScenarios": [
+        "Kịch bản khoét vách tường gắn mặt sau tủ lạnh ra ngoài trời: Nếu dàn nóng được đặt ngoài không gian mở và làm kín khe hở quanh thân tủ, toàn bộ lượng nhiệt Q_H = Q_C + 150 W được đẩy ra môi trường ngoài, khiến phòng kín giảm nhiệt thực sự giống một máy điều hòa công suất làm lạnh ~300 đến 450 W.",
+        "Kịch bản so sánh với quạt điện 50 W trong phòng kín: Cả quạt điện 50 W lẫn tủ lạnh mở cửa 150 W đều làm tăng nhiệt độ trung bình của phòng kín, nhưng quạt điện giúp người ngồi trước gió mát hơn nhờ tăng tốc đối lưu và bay hơi mồ hôi trên da với mức tỏa nhiệt ít hơn 3 lần."
+      ],
+      "limitations": "Phép tính 11,2 độ C/giờ là giới hạn trên cho khối không khí cô lập; phòng ở thực tế có thất thoát nhiệt qua tường, khe cửa và khối lượng nhiệt lớn của đồ đạc nên nhiệt độ ổn định ở mức tăng nhẹ hơn đáng kể."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-006",
+      "title": "Tính tốc độ gia nhiệt ròng của tủ lạnh 150 W mở cửa trong phòng kín 40 m3",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\dot{Q}_{\\text{net}} = \\dot{Q}_H - \\dot{Q}_C = \\dot{W}_{\\text{elec}} \\quad ; \\quad \\frac{\\Delta T}{\\Delta t} = \\frac{\\dot{W}_{\\text{elec}}}{m_{\\text{air}} \\cdot c_p}",
+      "steps": [
+        {
+          "label": "Tính khối lượng và nhiệt dung của khối không khí phòng 40 m3",
+          "expression": "m_air = 40 m^3 x 1,2 kg/m^3 = 48 kg ; C_air = 48 kg x 1.005 J/(kg·K)",
+          "result": "48.240 J/K",
+          "note": "Đây là lượng nhiệt cần thiết để làm nóng toàn bộ không khí phòng thêm 1 độ C"
+        },
+        {
+          "label": "Xác định nhiệt lượng ròng tỏa vào phòng mỗi giây ở công suất điện 150 W",
+          "expression": "Q_net_dot = (Q_C + 150 W) - Q_C",
+          "result": "+150 W (tương đương +540.000 J mỗi giờ)",
+          "note": "Nhiệt hút ở ngăn lạnh và nhiệt tỏa dàn nóng tự triệt tiêu nhau, chỉ còn điện năng biến thành nhiệt"
+        },
+        {
+          "label": "Tính trần tốc độ tăng nhiệt độ không khí thuần túy nếu tường cách nhiệt lý tưởng",
+          "expression": "dT/dt = 540.000 J/giờ / 48.240 J/K",
+          "result": "~11,2 độ C/giờ (hoặc ~1 đến 3 độ C sau vài giờ khi tính thêm tường hấp thụ nhiệt)",
+          "note": "Khẳng định căn phòng chắc chắn nóng lên chứ không thể mát đi"
+        }
+      ],
+      "outputLabel": "Công suất sưởi ròng vào phòng kín",
+      "outputUnit": "W",
+      "uncertaintyRange": "Công suất tủ lạnh gia đình phổ biến từ 100 đến 220 W và tường phòng hấp thụ 70 đến 90% nhiệt lượng tỏa ra (+/- 30%)",
+      "independentCheck": "Kiểm chứng thứ nguyên: (J/giờ) / (J/K) = K/giờ. Kết quả phù hợp trực tiếp với nguyên lý bảo toàn năng lượng khi hệ thống chỉ nhận dòng điện 150 W đi qua biên phòng kín."
+    },
+    "heroAssetId": "diag-wi-025-insulated-body",
+    "visualAssetIds": ["diag-wi-025-insulated-body", "comic-wi-11"],
+    "videoIds": [],
+    "simulationId": "sim-wi-11",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại khái niệm năng lượng và cân bằng nhiệt trong hệ vật lý."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu máy nhiệt, bơm nhiệt và lý do điều hòa phải đặt dàn nóng ngoài trời."
+      },
+      {
+        "lessonId": "les-03-01",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ chuyển pha bay hơi ngưng tụ của môi chất lạnh với lực liên kết phân tử."
+      }
+    ],
+    "aliases": [
+      "mo cua tu lanh co lam mat phong khong",
+      "tu lanh mo cua trong phong kin nong hay mat",
+      "vi sao dieu hoa co cuc nong ngoai troi con tu lanh thi khong"
+    ],
+    "tags": ["tủ lạnh", "bơm nhiệt", "định luật I nhiệt động lực học", "phòng kín", "dàn nóng"],
+    "claimIds": ["clm-wi-11-006-a", "clm-wi-11-006-b"],
+    "sourceIds": ["src-wi-16", "src-wi-33"],
+    "cautionNotice": "Thí nghiệm tư tưởng minh họa nguyên lý nhiệt động lực học; ngoài thực tế không nên mở cửa tủ lạnh kéo dài vì làm hỏng thực phẩm, tốn điện và có thể gây quá tải nhiệt máy nén.",
+    "lastReviewedDate": "2026-12-05"
   }
 ]

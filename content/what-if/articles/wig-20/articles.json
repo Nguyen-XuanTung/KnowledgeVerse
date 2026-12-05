@@ -314,5 +314,619 @@
     "claimIds": ["clm-wi-20-002-a", "clm-wi-20-002-b"],
     "sourceIds": ["src-wi-26", "src-wi-09"],
     "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-003",
+    "slug": "neu-moi-ban-do-hanh-chinh-chi-duoc-to-toi-da-3-mau",
+    "question": "Nếu mọi bản đồ hành chính phức tạp buộc chỉ được tô tối đa bằng 3 màu không trùng cạnh chung?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-20", "dom-16"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Lý thuyết đồ thị phẳng và Định lý Bốn màu",
+    "hypothesisSummary": "Phân tích ranh giới topo khiến quy tắc chỉ dùng tối đa 3 màu sụp đổ trên bản đồ phẳng, đối chiếu chứng minh Định lý Bốn màu và độ phức tạp NP-đầy đủ của bài toán tô 3 màu.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Một vùng trung tâm được bao quanh bởi vòng tròn lẻ 3 hoặc 5 nước láng giềng sẽ làm quy tắc 3 màu thất bại?",
+        "verdictVi": "Đúng tuyệt đối: vòng ngoài 3 hoặc 5 nước kề nhau đã khóa hết 3 màu, buộc vùng trung tâm phải nhận màu thứ tư.",
+        "isPlausible": true
+      },
+      {
+        "label": "Mọi bản đồ phẳng liên thông trên Trái Đất chỉ cần sắp xếp thứ tự tô khéo léo là luôn đủ với 3 màu?",
+        "verdictVi": "Sai về topo học: một số cấu hình kề biên giới đòi hỏi tối thiểu 4 màu bất kể bạn bắt đầu tô từ nước nào.",
+        "isPlausible": false
+      },
+      {
+        "label": "Việc kiểm tra một bản đồ phẳng cụ thể có tô được bằng 3 màu hay không lại khó về mặt thuật toán hơn cả việc tô 4 màu?",
+        "verdictVi": "Chính xác trong khoa học máy tính: mọi bản đồ phẳng luôn tô được 4 màu trong thời gian đa thức, còn quyết định tô 3 màu thuộc lớp NP-đầy đủ.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Ban hành quy ước hành chính bắt buộc mọi bản đồ lãnh thổ phẳng chỉ được phép sử dụng tối đa 3 màu sắc phân biệt cho các vùng có chung đoạn biên giới."
+      ],
+      "unchanged": [
+        "Mỗi đơn vị hành chính là một miền liên thông trên mặt phẳng hoặc mặt cầu (không có lãnh thổ hải ngoại tách rời buộc chung màu), và hai vùng chạm nhau tại duy nhất một điểm góc vẫn được phép trùng màu."
+      ],
+      "parameters": [
+        {
+          "name": "Giới hạn số màu tối đa giả định",
+          "symbol": "k",
+          "value": "3",
+          "unit": "màu",
+          "basis": "assumed"
+        },
+        {
+          "name": "Sắc số tối đa của mọi đồ thị phẳng (Định lý Bốn màu)",
+          "symbol": "chi_max",
+          "value": "4",
+          "unit": "màu",
+          "basis": "derived",
+          "sourceId": "src-mit-ocw"
+        },
+        {
+          "name": "Số vùng tối thiểu tạo thành cấu hình bế tắc 3 màu (K4)",
+          "symbol": "n_min",
+          "value": "4",
+          "unit": "quốc gia",
+          "basis": "derived",
+          "sourceId": "src-mit-ocw"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định lý Bốn màu (Four Color Theorem) cho mọi đồ thị phẳng đơn",
+      "Công thức đặc trưng Euler (V trừ E cộng F bằng 2) kéo theo luôn tồn tại đỉnh bậc không quá 5",
+      "Độ phức tạp tính toán NP-đầy đủ của bài toán quyết định khả năng tô 3 màu trên đồ thị phẳng"
+    ],
+    "shortAnswer": "Quy tắc tối đa 3 màu sẽ thất bại ngay khi bản đồ xuất hiện một vùng lãnh thổ nằm lọt giữa vòng tròn lẻ gồm 3 hoặc 5 nước láng giềng tiếp giáp khép kín nhau. Ba màu chỉ đủ để tô vòng bao bên ngoài, nên vùng nằm giữa chung biên giới với tất cả các nước trong vòng buộc phải dùng màu thứ tư. Theo Định lý Bốn màu, 4 chính là ngưỡng vừa đủ cho mọi bản đồ phẳng liên thông trên mặt giấy hay quả địa cầu, dù việc kiểm tra riêng xem một bản đồ lớn có may mắn tô vừa 3 màu hay không lại là bài toán thuật toán cực khó.",
+    "quickLayer": "Thoạt nghe có vẻ nếu chịu khó thử đi thử lại nhiều lần, ta sẽ tìm được cách tô mọi bản đồ chỉ bằng 3 màu bút chì. Thực tế hình học lại dựng lên những nút thắt bất khả kháng: chỉ cần 4 tỉnh thành mà mỗi tỉnh đều có đường biên giới chạm với cả 3 tỉnh còn lại, bạn chắc chắn cạn sạch bảng 3 màu ở tỉnh thứ tư. Nhiều khu vực ngoài đời thực như vùng ngã tư quanh Luxembourg ở châu Âu hay một số cụm bang nội địa ở Bắc Mỹ chứa chính xác các vòng tròn lẻ bao quanh một vùng lõi như vậy. Trong khi 4 màu luôn đủ cho mọi bản đồ liên thông trên mặt phẳng, ép xuống 3 màu khiến hàng loạt bản đồ địa lý quen thuộc trở nên bất khả thi.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung một chiếc nhẫn gồm đúng 3 viên ngọc đặt sát nhau tạo thành vòng tam giác khép kín, và một viên ngọc thứ tư nằm lọt thỏm ngay tâm chiếc nhẫn chạm cạnh vào cả ba viên kia. Vì ba viên vòng ngoài chạm đôi một với nhau nên bắt buộc phải mang 3 màu khác biệt như Đỏ, Vàng, Lam; viên ngọc ở giữa chạm cả ba màu ấy nên đành bó tay nếu trong hộp chỉ còn 3 cây bút.",
+      "mechanism": "Để phân tích chặt chẽ, các nhà toán học biến bản đồ thành đồ thị đối ngẫu: mỗi quốc gia thu gọn thành một chấm đỉnh, và hai đỉnh nối với nhau bằng một cạnh nếu hai nước chung đoạn biên giới có chiều dài dương. Cấu hình 4 nước đôi một kề nhau tương ứng với đồ thị đầy đủ K4, còn một nước trung tâm nối với vòng tròn 5 nước bao quanh tạo thành bánh xe vòng lẻ 6 đỉnh. Vì mọi chu trình có số đỉnh lẻ (như 3 hoặc 5) tự thân đã cần 3 màu luân phiên dọc theo vành ngoài, đỉnh tâm kề với tất cả các đỉnh vành ngoài lập tức bị khóa hết cả 3 màu và đòi hỏi màu thứ tư. Ngược lại, công thức Euler cho đồ thị phẳng chứng minh không bao giờ có 5 nước nào cùng đôi một chung cạnh trên mặt phẳng, nên giới hạn tối đa dừng lại ở con số 4.",
+      "consequences": "Nếu luật hành chính ép chỉ tô 3 màu, các nhà làm bản đồ buộc phải hợp nhất các vùng kề nhau, chuyển sang dùng hoa văn gạch chéo để phân biệt hoặc chấp nhận những vùng giáp ranh cùng màu gây nhầm lẫn biên giới. Ở góc độ khoa học máy tính, bài toán tô màu đồ thị này ánh xạ trực tiếp sang xếp lịch thi đại học (hai môn có chung sinh viên không thể cùng ca thi) và phân bổ kênh tần số cho các trạm phát sóng di động gần nhau: nếu giới hạn xuống chỉ còn 3 ca thi hoặc 3 dải tần số, hệ thống sẽ bế tắc mỗi khi xuất hiện cụm xung đột vòng lẻ có tâm.",
+      "surprisingFinding": "Khó khăn tính toán không tỉ lệ thuận với số lượng màu: kiểm tra 2 màu mất chưa tới một nháy mắt, tô 4 màu cho bản đồ phẳng luôn chắc chắn làm được, nhưng trả lời câu hỏi 'bản đồ phẳng này có tô vừa 3 màu hay không' lại là bài toán NP-đầy đủ khiến máy tính phải đối mặt bùng nổ tổ hợp trên bản đồ lớn."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét đồ thị phẳng đơn liên thông $G$ gồm $V$ đỉnh, $E$ cạnh và $F$ miền mặt phẳng thỏa mãn công thức Euler $V - E + F = 2$. Vì mỗi mặt giới hạn bởi ít nhất 3 cạnh nên $3F \\le 2E$, suy ra $E \\le 3V - 6$ và tổng bậc các đỉnh $2E \\le 6V - 12$. Do đó mọi đồ thị phẳng đơn luôn chứa ít nhất một đỉnh có bậc nhỏ hơn hoặc bằng 5. Nhờ tính chất này, Percy Heawood (1890) chứng minh nhanh bằng quy nạp rằng 5 màu luôn đủ (bằng chuỗi hoán đổi màu Kempe). Để hạ từ 5 màu xuống còn 4 màu, Kenneth Appel và Wolfgang Haken (1976) xây dựng tập hợp gồm 1.482 cấu hình bất khả tránh và dùng máy tính kiểm chứng từng cấu hình đều có thể rút gọn quy nạp, trước khi Georges Gonthier hoàn tất chứng minh hình thức trên phần mềm Coq năm 2005.",
+      "sensitivityAndEdgeCases": "Kết quả 4 màu phụ thuộc chặt chẽ vào hai điều kiện topo. Thứ nhất, nếu bỏ quy ước liên thông (ví dụ một quốc gia có phần lãnh thổ tách rời như Kaliningrad hoặc Alaska buộc tô cùng màu với đất mẹ), hai vùng rời nhau hành xử như một đỉnh hợp nhất có thể cắt ngang đồ thị thành dạng phi phẳng, đẩy nhu cầu màu lên tùy ý. Thứ hai, nếu vẽ bản đồ hành chính lên bề mặt hình xuyến (như một chiếc bánh vòng có lỗ xuyên qua thay vì mặt cầu), công thức Euler đổi sang $V - E + F = 0$, cho phép tới 7 vùng đôi một tiếp giáp nhau và cần tới 7 màu phân biệt.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Bản đồ chỉ gồm các lưới ô vuông hoặc ranh giới chia đôi liên tiếp): Nếu toàn bộ biên giới chỉ tạo thành các chu trình độ dài chẵn (đồ thị hai phía), bản đồ thậm chí tô đẹp chỉ bằng đúng 2 màu mà không cần đến màu thứ ba.",
+        "Kịch bản 2 (Ứng dụng cấp phát thanh ghi CPU): Khi trình biên dịch ánh xạ các biến sống đồng thời lên thanh ghi vật lý, đồ thị xung đột thường không còn phẳng như bản đồ địa lý nên 3 hoặc 4 thanh ghi thường xuyên thiếu hụt, buộc trình biên dịch phải đẩy bớt biến ra bộ nhớ RAM."
+      ],
+      "limitations": "Mô hình đồ thị phẳng chuẩn giả định mọi vùng lãnh thổ là miền đơn liên thông và bỏ qua các vùng biển hay đại dương chung đường bao khi quy ước nền nước được tô màu riêng biệt."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-003",
+      "title": "Kiểm tra cấu hình tối giản khiến bản đồ 3 màu thất bại và cận Euler phẳng",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "E \\le 3V - 6 \\quad ; \\quad \\chi(K_4) = 4 \\quad ; \\quad \\chi(G_{\\text{phẳng}}) \\le 4",
+      "steps": [
+        {
+          "label": "Bước 1: Xét cấu hình 4 nước đôi một chung biên giới (K4)",
+          "expression": "Số cạnh xung đột E = 4 x 3 / 2 = 6 ; kiểm tra cận phẳng 3(4) - 6 = 6",
+          "result": "K4 vẽ phẳng hợp lệ, sắc số = 4 màu",
+          "note": "Cụm 4 nước này hoàn toàn khả thi trên mặt phẳng nhưng làm cạn kiệt bảng 3 màu"
+        },
+        {
+          "label": "Bước 2: Xét cấu hình 1 nước tâm bao bởi vòng tròn lẻ 5 nước",
+          "expression": "Sắc số vòng 5 nước = 3 ; cộng đỉnh tâm kề cả 5 nước = 3 + 1",
+          "result": "Cần tối thiểu 4 màu",
+          "note": "Vòng chẵn 4 nước chỉ cần 2 màu nên tâm dùng màu 3, nhưng vòng lẻ 5 nước đẩy tâm lên màu 4"
+        },
+        {
+          "label": "Bước 3: Kiểm tra K5 (5 nước đôi một chạm nhau) theo bất đẳng thức Euler",
+          "expression": "E(K5) = 10 > 3(5) - 6 = 9",
+          "result": "K5 không thể vẽ phẳng",
+          "note": "Chứng minh không thể tồn tại 5 quốc gia liên thông nào đôi một chung biên giới trên bản đồ phẳng"
+        }
+      ],
+      "uncertaintyRange": "Không có sai số đo đạc vì đây là bất đẳng thức tổ hợp chính xác trong lý thuyết đồ thị phẳng.",
+      "independentCheck": "Kiểm chứng bằng mô hình đối ngẫu: bậc trung bình của mọi đồ thị phẳng đơn luôn nhỏ hơn 6, đảm bảo không thể nhồi đồ thị K5 hay đồ thị đầy đủ bậc cao hơn lên mặt phẳng hoặc mặt cầu."
+    },
+    "heroAssetId": "diag-04-birthday-pairs",
+    "visualAssetIds": [
+      "diag-04-birthday-pairs",
+      "comic-wi-20"
+    ],
+    "videoIds": [],
+    "simulationId": "sim-wi-20",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-16",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem chi tiết cách quy đổi bản đồ và lịch thi thành bài toán tô màu đồ thị."
+      },
+      {
+        "lessonId": "les-04-14",
+        "relation": "applies_principle",
+        "noteVi": "Áp dụng nguyên lý chuồng bồ câu giải thích vì sao vòng lẻ buộc phải nảy sinh va chạm màu."
+      },
+      {
+        "lessonId": "les-20-01",
+        "relation": "contrasts_case",
+        "noteVi": "Liên hệ cách máy tính mã hóa đồ thị và giới hạn độ phức tạp thuật toán trên phần cứng."
+      }
+    ],
+    "aliases": [
+      "ban do 3 mau that bai",
+      "dinh ly bon mau do thi phang",
+      "to mau ban do khong trung canh"
+    ],
+    "tags": ["định lý bốn màu", "đồ thị phẳng", "tô màu đồ thị", "NP-đầy đủ"],
+    "claimIds": ["clm-wi-20-003-a", "clm-wi-20-003-b"],
+    "sourceIds": ["src-mit-ocw"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-004",
+    "slug": "neu-thuat-toan-tim-kiem-tren-1-trieu-phan-tu-chi-so-sanh-20-lan",
+    "question": "Nếu một thuật toán tìm kiếm trên 1 triệu phần tử chỉ được phép so sánh tối đa 20 lần?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-04", "dom-16"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Giới hạn thông tin và tìm kiếm nhị phân O(log N)",
+    "hypothesisSummary": "Đánh giá điều kiện để tìm kiếm chính xác trong tập 1.000.000 mục chỉ với 20 phép so sánh qua tìm kiếm nhị phân, cận dưới cây quyết định log2(N) và chiến lược truy cập trực tiếp bằng hàm băm O(1).",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Nếu dữ liệu nằm lộn xộn chưa sắp xếp, giới hạn 20 lần so sánh chỉ đạt xác suất tìm thấy mục tiêu là 0,002%?",
+        "verdictVi": "Chính xác toán học: kiểm tra từng ô ngẫu nhiên tối đa 20 lần trong 1.000.000 ô cho tỷ lệ trúng đúng 20/1.000.000.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu mảng đã sắp xếp theo thứ tự, tìm kiếm nhị phân luôn tìm ra kết quả trong tối đa 20 lần so sánh?",
+        "verdictVi": "Đúng với cận lũy thừa hai: vì 2^20 = 1.048.576 lớn hơn 1.000.000 nên 20 bước chia đôi chắc chắn khoanh vùng về đúng 1 phần tử.",
+        "isPlausible": true
+      },
+      {
+        "label": "Muốn tìm nhanh hơn 20 lần bằng phép so sánh lớn nhỏ trên mảng sắp xếp 1 triệu mục, ta chỉ cần tối ưu lại vòng lặp code?",
+        "verdictVi": "Bất khả thi về lý thuyết thông tin: mọi thuật toán dựa trên phép so sánh nhị phân đều bị chặn dưới bởi log2(N) ~ 19,93 bước ở trường hợp xấu nhất.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Áp đặt ngân sách cứng cho thuật toán tìm kiếm một giá trị cụ thể trong tập hợp 1.000.000 phần tử phân biệt: tổng số phép so sánh không được vượt quá 20 lần."
+      ],
+      "unchanged": [
+        "Giữ nguyên kiến trúc bộ nhớ truy cập ngẫu nhiên (RAM) đọc một ô dữ liệu trong thời gian hằng số và các định luật giới hạn entropy thông tin của Claude Shannon."
+      ],
+      "parameters": [
+        {
+          "name": "Kích thước tập dữ liệu tìm kiếm",
+          "symbol": "N",
+          "value": "1.000.000",
+          "unit": "phần tử",
+          "basis": "assumed"
+        },
+        {
+          "name": "Số phần tử tối đa phân biệt sau 20 nhánh so sánh",
+          "symbol": "2^20",
+          "value": "1.048.576",
+          "unit": "lá quyết định",
+          "basis": "derived",
+          "sourceId": "src-mit-ocw"
+        },
+        {
+          "name": "Số bước tối đa của tìm kiếm nhị phân trên 1 triệu mục",
+          "symbol": "ceil(log2 N)",
+          "value": "20",
+          "unit": "lần so sánh",
+          "basis": "derived",
+          "sourceId": "src-mit-ocw"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Độ phức tạp tìm kiếm nhị phân O(log2 N) trên cấu trúc dữ liệu sắp xếp",
+      "Cận dưới cây quyết định dựa trên hàm lượng thông tin tối thiểu log2(N) bit",
+      "Truy cập địa chỉ trực tiếp bằng bảng băm (Hash Table) kỳ vọng O(1)"
+    ],
+    "shortAnswer": "Chỉ với 20 lần so sánh trên 1 triệu phần tử, thuật toán sẽ thất bại thảm hại ở mức 99,998% nếu dữ liệu đang nằm lộn xộn. Nhưng chỉ cần sắp xếp dữ liệu theo thứ tự từ trước, tìm kiếm nhị phân chia đôi liên tiếp sẽ tìm ra chính xác bất kỳ mục tiêu nào trong tối đa đúng 20 bước nhờ 2^20 = 1.048.576 vượt quá 1 triệu. Thậm chí nếu bỏ qua hoàn toàn phép so sánh thứ tự để tính địa chỉ trực tiếp qua bảng băm, máy tính chỉ cần khoảng 1 đến 2 lần chạm bộ nhớ.",
+    "quickLayer": "Trong một kệ sách có 1 triệu cuốn xếp bừa bãi không theo quy tắc, nếu bạn chỉ được phép liếc xem tối đa 20 cuốn thì cơ hội tìm đúng cuốn sách cần thiết gần như bằng không. Nhưng khi toàn bộ 1 triệu cuốn sách được đánh số thứ tự tăng dần trên kệ, mỗi lần mở cuốn chính giữa giúp bạn vứt bỏ ngay lập tức một nửa thư viện. Chỉ sau 19 lần loại một nửa và 1 lần kiểm tra chốt cuối, không gian 1 triệu cuốn sách co gọn về đúng 1 vị trí duy nhất. Con số 20 chính là ngưỡng kỳ diệu mà sức mạnh nhân đôi lũy thừa 2 biến quy mô triệu phần tử thành bài toán vừa vặn trong hai chục câu hỏi Có hoặc Không.",
+    "exploreLayer": {
+      "intuition": "Hãy chơi trò đoán một số bí mật từ 1 đến 1.000.000 mà đối phương chỉ trả lời 'lớn hơn' hoặc 'nhỏ hơn'. Nếu đoán mò từng số từ 1, bạn có thể mất tới một triệu lượt. Nếu luôn chọn đúng số ở chính giữa khoảng còn lại (500.000, rồi 250.000 hoặc 750.000), cứ mỗi câu trả lời bạn thu hoạch trọn vẹn 1 bit thông tin và dồn số bí mật vào góc cụt chỉ sau đúng 20 câu hỏi.",
+      "mechanism": "Ở tìm kiếm nhị phân (Binary Search), ta kiểm tra phần tử ở chỉ số giữa của đoạn đang xét. Nếu giá trị mục tiêu nhỏ hơn phần tử giữa, toàn bộ nửa bên phải bị loại bỏ không cần đọc; ngược lại nửa bên trái bị gạt đi. Chuỗi kích thước đoạn tìm kiếm rút ngắn theo cấp số nhân: 1.000.000 thu về 500.000, 250.000, 125.000, cứ thế đi qua 15.625, 488, 15 và chạm mức 1 phần tử ở bước thứ 19, cộng thêm một phép kiểm tra bằng nhau ở bước 20. Quan trọng hơn, mô hình cây quyết định nhị phân chứng minh rằng đây là giới hạn cứng của mọi thuật toán chỉ dùng phép so sánh: cây nhị phân sâu k tầng chỉ có tối đa 2^k nhánh lá, nên muốn phân biệt đủ 1.000.000 đáp án khả dĩ bắt buộc phải có độ sâu ít nhất log2(1.000.000) xấp xỉ 19,93 bước.",
+      "consequences": "Quy luật logarit này là xương sống giúp mọi cơ sở dữ liệu, công cụ tìm kiếm và hệ điều hành hiện đại vận hành tức thời trên quy mô khổng lồ. Khi dữ liệu phình to gấp 1.000 lần từ 1 triệu lên 1 tỷ dòng, tìm kiếm tuần tự chậm đi 1.000 lần, nhưng tìm kiếm nhị phân hoặc chỉ mục cây cân bằng B+Tree chỉ tốn thêm đúng 10 lần so sánh (vì 2^10 = 1.024). Tuy nhiên, để giữ được tốc độ O(log N) này, phần mềm phải trả giá bằng chi phí sắp xếp ban đầu O(N log N) hoặc duy trì cấu trúc cây mỗi khi chèn thêm dữ liệu mới.",
+      "surprisingFinding": "Nếu bạn không chỉ dừng ở phép so sánh lớn nhỏ mà dùng phép tính số học trực tiếp trên chính giá trị khóa để tính ra vị trí ô nhớ (như bảng băm Hash Table), thuật toán thậm chí phá vỡ luôn rào cản 20 bước để tìm ra phần tử trong 1 đến 2 lần truy cập O(1), đổi lại việc mất hoàn toàn khả năng tìm kiếm theo khoảng giá trị liên tiếp."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi T(N) là số phép so sánh tối đa trong trường hợp xấu nhất của một thuật toán tìm kiếm thuần so sánh trên tập N phần tử phân biệt. Mỗi lần so sánh 2 nhánh chia tập các chỉ số ứng viên khả dĩ thành tối đa 2 tập con. Nếu sau k phép so sánh, ít nhất một nhánh vẫn còn nhiều hơn 1 phần tử thì thuật toán chưa thể kết luận chắc chắn trong mọi trường hợp. Theo nguyên lý cây quyết định, số lá tối đa của cây độ cao k là 2^k, dẫn tới điều kiện cần 2^k >= N hay k >= ceil(log2 N). Với N = 1.000.000, ta có 2^19 = 524.288 < N < 2^20 = 1.048.576, suy ra k_min = 20. Ở góc nhìn thông tin học của Shannon, việc định danh một vị trí trong N khả năng đồng xác suất chứa lượng entropy H = log2(N) = 19,93 bit, và mỗi phép so sánh nhị phân cung cấp tối đa 1 bit thông tin.",
+      "sensitivityAndEdgeCases": "Nếu thay cấu trúc mảng liền kề bằng danh sách liên kết đơn (Linked List) vốn không thể nhảy thẳng tới phần tử ở giữa trong O(1), tìm kiếm nhị phân sụp đổ vì riêng bước đi bộ tới điểm giữa đã tốn N/2 thao tác. Ngược lại, nếu khóa tìm kiếm phân bố đều đặn (như danh bạ số theo thứ tự đều), tìm kiếm nội suy (Interpolation Search) ước lượng vị trí nhảy gần đích thay vì chia đôi cứng, hạ độ phức tạp trung bình xuống O(log log N) chỉ mất khoảng 4 đến 5 bước cho 1 triệu mục, dù trường hợp xấu nhất khi dữ liệu lệch cụm vẫn rơi lại về O(N).",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Tổ chức thành bảng băm với hệ số tải 0,7): Bằng cách băm khóa thành chỉ số mảng, số lần đọc bộ nhớ trung bình giảm còn ~1,5 lần bất chấp N tăng lên 100 triệu, miễn là cấp phát đủ RAM trống để giảm đụng độ băm.",
+        "Kịch bản 2 (Tác động của bộ nhớ đệm CPU): Ở các bước chia đôi đầu tiên trên mảng 1 triệu số nguyên, các điểm nhảy cách nhau hàng trăm nghìn ô nhớ đều gây trượt Cache (Cache Miss) xuống RAM chậm; từ ~5 bước cuối cùng khi đoạn tìm kiếm thu hẹp vừa vào một dòng Cache Line 64 byte, tốc độ thực thi tăng vọt."
+      ],
+      "limitations": "Phân tích giả định chi phí mỗi lần truy cập bộ nhớ là đồng nhất và bỏ qua thời gian chuẩn bị sắp xếp trước mảng dữ liệu hoặc chi phí duy trì cân bằng cây khi cập nhật liên tục."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-004",
+      "title": "Tính số bước tìm kiếm nhị phân và so sánh với tìm kiếm tuần tự trên 1 triệu mục",
+      "modelType": "probabilistic",
+      "formulaLatex": "k_{\\min} = \\lceil \\log_2(N) \\rceil \\quad ; \\quad P_{\\text{ngẫu nhiên}} = \\frac{20}{N}",
+      "steps": [
+        {
+          "label": "Bước 1: Xác suất thành công nếu mảng 1 triệu mục chưa sắp xếp",
+          "expression": "P = 20 / 1.000.000",
+          "result": "0,00002 (0,002%)",
+          "note": "Thất bại ở 99,998% trường hợp khi không có cấu trúc thứ tự hay bảng băm"
+        },
+        {
+          "label": "Bước 2: Tính số bước chia đôi tối đa trên mảng đã sắp xếp",
+          "expression": "2^19 = 524.288 < 1.000.000 < 2^20 = 1.048.576",
+          "result": "20 lần so sánh",
+          "note": "Giảm tới 50.000 lần số thao tác xấu nhất so với quét tuần tự 1.000.000 bước"
+        },
+        {
+          "label": "Bước 3: Dự phóng khi mở rộng lên 1 tỷ phần tử (tăng 1.000 lần)",
+          "expression": "log2(10^9) = 19,93 + 9,97",
+          "result": "30 lần so sánh",
+          "note": "Dữ liệu phình 1.000 lần nhưng thuật toán chỉ tốn thêm đúng 10 bước kiểm tra"
+        }
+      ],
+      "uncertaintyRange": "Thời gian chạy thực tế trên phần cứng biến thiên theo tỷ lệ Cache Miss ở các bước nhảy đầu tiên và chi phí so sánh chuỗi ký tự dài.",
+      "independentCheck": "Kiểm chứng trực tiếp qua cây quyết định: ở độ sâu 20, số lá đạt 1.048.576 > 1.000.000; đối chiếu với sim-wi-20 cùng quy luật log2(N) ~ 19,93 khi N = 10^6."
+    },
+    "heroAssetId": "diag-wi-043-coin-streak-law",
+    "visualAssetIds": [
+      "diag-wi-043-coin-streak-law",
+      "diag-wi-050-cpu-no-cache",
+      "comic-wi-20"
+    ],
+    "videoIds": [],
+    "simulationId": "sim-wi-20",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cách CPU truy cập bộ nhớ và khái niệm độ phức tạp thuật toán."
+      },
+      {
+        "lessonId": "les-20-17",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách chỉ mục B+Tree áp dụng tìm kiếm chia nhánh thay cho quét toàn bảng."
+      },
+      {
+        "lessonId": "les-04-02",
+        "relation": "analogous_hypothesis",
+        "noteVi": "Đối chiếu quy mô hàm logarit log2(N) trong cả chuỗi ngẫu nhiên và cây quyết định."
+      }
+    ],
+    "aliases": [
+      "tim kiem 1 trieu phan tu trong 20 buoc",
+      "tim kiem nhi phan binary search",
+      "can duoi log2n thuat toan"
+    ],
+    "tags": ["tìm kiếm nhị phân", "độ phức tạp logarit", "cấu trúc dữ liệu", "bảng băm"],
+    "claimIds": ["clm-wi-20-004-a", "clm-wi-20-004-b"],
+    "sourceIds": ["src-mit-ocw", "src-wi-29"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-005",
+    "slug": "neu-1-trieu-nguoi-chon-ngau-nhien-mot-so-tu-1-den-100",
+    "question": "Nếu 1 triệu người được yêu cầu \"hãy chọn ngẫu nhiên một số từ 1 đến 100\"?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-08",
+    "secondaryDomainIds": ["dom-04", "dom-20"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Tâm lý học nhận thức và sai lệch ngẫu nhiên chủ quan",
+    "hypothesisSummary": "Đối chiếu phân bố đều lý tưởng (10.000 lượt mỗi số) với dữ liệu hành vi khi 1 triệu người tự chọn một số từ 1 đến 100, giải thích sự tập trung áp đảo vào các số như 37 và 73.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Mỗi số từ 1 đến 100 đều được chọn gần đúng 10.000 lần với sai lệch chỉ khoảng vài trăm lượt?",
+        "verdictVi": "Chỉ đúng với máy tính ngẫu nhiên chuẩn; với người thật, phân bố bị méo cực mạnh và lệch hàng chục độ lệch chuẩn.",
+        "isPlausible": false
+      },
+      {
+        "label": "Các số lẻ hai chữ số không lặp như 37 và 73 được chọn nhiều hơn hẳn các số tròn chục hay hai đầu biên 1 và 100?",
+        "verdictVi": "Đúng với tâm lý học thực nghiệm: con người tránh những con số có vẻ quen thuộc hoặc có quy luật nên dồn cụm về 37 và 73.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khi cỡ mẫu đạt 1 triệu người, ngay cả thiên kiến nhận thức nhỏ nhất cũng bị định luật số lớn phơi bày rõ rệt?",
+        "verdictVi": "Chính xác thống kê: sai lệch ngẫu nhiên chuẩn chỉ cỡ 99,5 người (1%) nên mọi chênh lệch tâm lý vài nghìn người đều vượt xa ngưỡng ngẫu nhiên.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Mời 1.000.000 người tham gia độc lập trả lời câu hỏi ngắn chọn một số nguyên tự cho là ngẫu nhiên trong khoảng từ 1 đến 100 mà không dùng thiết bị hỗ trợ."
+      ],
+      "unchanged": [
+        "Giữ nguyên các cơ chế lối tắt nhận thức System 1 (lối tắt đại diện, né tránh đối xứng), thói quen văn hóa chữ số và quy luật phân bố nhị thức dùng làm chuẩn đối chứng."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng số người tham gia khảo sát",
+          "symbol": "N",
+          "value": "1.000.000",
+          "unit": "người",
+          "basis": "assumed"
+        },
+        {
+          "name": "Số lượt kỳ vọng mỗi số nếu phân bố đều",
+          "symbol": "E[X_i]",
+          "value": "10.000",
+          "unit": "lượt",
+          "basis": "derived",
+          "sourceId": "src-wi-26"
+        },
+        {
+          "name": "Độ lệch chuẩn mỗi số theo phân bố đều",
+          "symbol": "sigma_i",
+          "value": "99,5",
+          "unit": "lượt",
+          "basis": "derived",
+          "sourceId": "src-wi-26"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Lối tắt đại diện (Representativeness Heuristic) trong tâm lý học nhận thức",
+      "Chuẩn phân bố đều rời rạc U{1, 100} và kiểm định độ lệch Chi-bình phương",
+      "Suy giảm entropy thông tin trong bộ sinh số chủ quan của con người"
+    ],
+    "shortAnswer": "Nếu 1 triệu người thật tự chọn một số 'ngẫu nhiên' từ 1 đến 100, biểu đồ kết quả sẽ không phẳng đều ở mức 10.000 lượt mỗi số như xổ số, mà trồi sụt thành những đỉnh núi và thung lũng rõ rệt. Phần lớn mọi người vô thức né số 1, số 100, các số chia hết cho 5 hay 10 và các cặp chữ số lặp như 22, 55, đồng thời dồn dập chọn các số lẻ hai chữ số có cảm giác 'góc cạnh' như 37 và 73. Cỡ mẫu 1 triệu đủ lớn để biên độ nhiễu chuẩn co nhỏ còn +-1%, phơi bày trần trụi cách bộ não đánh đồng 'ngẫu nhiên' với 'trông có vẻ lộn xộn'.",
+    "quickLayer": "Khi được yêu cầu nói bừa một con số từ 1 đến 100, gần như không ai chọn 100 hay 50 vì chúng quá tròn trĩnh, cũng ít ai chọn 33 hay 77 vì hai chữ số giống nhau trông quá có chủ ý. Sau khi loại bỏ một loạt số như vậy trong tích tắc, tâm trí thường trôi dạt vào những góc lẻ ở giữa như 37 hoặc 73. Điều trớ trêu là chính vì hàng trăm nghìn người khác cũng áp dụng bộ lọc ngầm y hệt trong đầu, hai con số tưởng như kín đáo nhất lại trở thành lựa chọn đông đúc nhất. Con người không phải máy tạo ngẫu nhiên kém ở chỗ thiếu cố gắng, mà ở chỗ ta quá nhạy với các quy luật đến mức không thể thôi lọc bỏ chúng.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn cần đặt một món đồ ở chỗ khó đoán nhất trong căn phòng vuông 100 ô gạch. Bản năng mách bảo bạn không đặt ở bốn góc phòng hay ngay chính giữa trung tâm vì sợ quá lộ liễu, nên bạn bước lệch sang một ô hơi chéo lệch tâm. Nếu một triệu người cùng làm theo trực giác 'né lộ liễu' đó, tất cả bọn họ lại dẫm lên chân nhau ở đúng cùng một khu vực lệch tâm ấy.",
+      "mechanism": "Hiện tượng này bắt nguồn từ lối tắt đại diện (representativeness heuristic) do Daniel Kahneman và Amos Tversky mô tả: bộ não phán đoán một kết quả có ngẫu nhiên hay không dựa trên việc nó có giống hình mẫu tinh thần của 'sự hỗn độn' hay không. Trong tâm lý, một số từ 1 đến 100 được xem là 'đại diện tốt cho tính ngẫu nhiên' khi thỏa mãn đồng thời nhiều tiêu chí ngầm: nằm xa hai biên 1 và 100, không phải số chẵn tròn chục, không chia hết cho 5, hai chữ số hàng chục và hàng đơn vị khác nhau, và ưu tiên số lẻ (đặc biệt tận cùng bằng 3 hoặc 7). Tập hợp các số qua được toàn bộ bộ lọc khắt khe này thu hẹp lại rất mạnh, biến 37 và 73 thành điểm hội tụ tự nhiên.",
+      "consequences": "Sự sai lệch khỏi phân bố đều này có hệ quả trực tiếp trong bảo mật máy tính, kinh tế học hành vi và thống kê. Các mã PIN ngân hàng 4 chữ số hay dãy số vé số tự chọn bị thu hẹp không gian tìm kiếm rất nhanh nếu kẻ tấn công ưu tiên thử theo mật độ tâm lý người dùng. Trong thiết kế trò chơi, khảo sát xã hội học hoặc chia nhóm thử nghiệm ngẫu nhiên, bất kỳ bước lấy mẫu nào phó mặc cho nhân viên 'chọn đại bằng đầu óc' đều đưa vào thiên kiến chọn mẫu nghiêm trọng.",
+      "surprisingFinding": "Nếu bạn yêu cầu người ta chọn số ngẫu nhiên từ 1 đến 10 thì số 7 thường áp đảo, nhưng khi mở rộng lên 1 đến 100 thì số 37 và 73 (đều chứa chữ số 7 và chữ số 3) lại bật lên dẫn đầu, cho thấy thiện cảm vô thức với các chữ số lẻ góc cạnh vẫn bảo toàn qua nhiều thang đo."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Trong mô hình lý tưởng phân bố đều rời rạc trên 100 giá trị, mỗi con số k có xác suất chọn p = 0,01. Với N = 1.000.000 người tham gia độc lập, số lượt xuất hiện X_k tuân theo phân bố nhị thức B(10^6, 0,01) với kỳ vọng E[X_k] = 10.000 và độ lệch chuẩn sigma = sqrt(N p (1-p)) = sqrt(9.900) xấp xỉ 99,5 lượt. Do đó, trong một phép thử máy tính chuẩn xác, xác suất để bất kỳ con số nào vượt mốc 10.500 lượt (lệch hơn 5 sigma) là nhỏ hơn 1 phần triệu. Ngược lại, trong các khảo sát cộng đồng quy mô hàng trăm nghìn người trên thực tế, tần suất số 37 thường vượt mốc 3% đến 6% (tương đương 30.000 đến 60.000 lượt trên 1 triệu người), tạo giá trị kiểm định Chi-bình phương lớn hơn ngưỡng bác bỏ hàng trăm nghìn lần.",
+      "sensitivityAndEdgeCases": "Mức độ tập trung vào số 37 hay 73 thay đổi đáng kể theo ngôn ngữ, văn hóa và bối cảnh câu hỏi. Chẳng hạn ở một số nền văn hóa Đông Á, số 8 hoặc số 6 gắn với quan niệm may mắn khi hỏi 'chọn số yêu thích', nhưng khi nhấn mạnh cụm từ 'chọn số ngẫu nhiên' thì người trả lời lại né các số may mắn quen thuộc hơn để giữ vẻ khách quan. Ngoài ra, nếu yêu cầu một người đọc liên tiếp 100 số ngẫu nhiên thay vì chỉ chọn 1 số, họ còn mắc thêm hiệu ứng né lặp số vừa đọc khiến chuỗi thiếu hẳn các cặp trùng liên tiếp.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Đặt giải thưởng phạt ngược cho số đông nhất): Khi người chơi biết rằng ai chọn trùng số phổ biến nhất sẽ mất tiền (trò chơi đoán số thiểu số trong lý thuyết trò chơi), người chơi bậc cao bắt đầu cố tình chọn lại số 1, 100 hoặc 50 để đánh vào điểm mù của số đông.",
+        "Kịch bản 2 (Ứng dụng kiểm toán phát hiện dữ liệu giả): Tương tự quy luật thiếu chuỗi dài ở bài tung xu wi-20-001, các bảng số liệu thí nghiệm hoặc hóa đơn bị nhân viên tự gõ bằng tay thường thiếu hụt bất thường các số tận cùng bằng 0, 5 và số chữ số lặp."
+      ],
+      "limitations": "Khảo sát chọn 1 số duy nhất phản ánh độ nổi bật (salience) của từng con số hơn là năng lực tạo chuỗi ngẫu nhiên theo thời gian; ngoài ra môi trường hỏi trực tuyến hay trực tiếp có thể tạo hiệu ứng mỏ neo từ các con số xuất hiện ngay trên trang khảo sát."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-005",
+      "title": "Tính chuẩn đối chứng phân bố đều 1 triệu lượt và độ lệch tâm lý",
+      "modelType": "probabilistic",
+      "formulaLatex": "\\mu_k = \\frac{N}{100} \\quad ; \\quad \\sigma_k = \\sqrt{N \\cdot 0,01 \\cdot 0,99} \\quad ; \\quad z_k = \\frac{X_k - \\mu_k}{\\sigma_k}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính kỳ vọng cho mỗi con số trong phân bố đều lý tưởng",
+          "expression": "mu_k = 1.000.000 / 100",
+          "result": "10.000 lượt mỗi số",
+          "note": "Áp dụng đồng đều cho cả số 1, 37, 50, 73 và 100"
+        },
+        {
+          "label": "Bước 2: Tính biên độ dao động ngẫu nhiên chuẩn quanh mức 10.000",
+          "expression": "sigma_k = sqrt(1.000.000 x 0,01 x 0,99)",
+          "result": "99,5 lượt (99,7% nằm từ 9.700 đến 10.300)",
+          "note": "Với N = 1 triệu, tỷ lệ ngẫu nhiên không thể tự lệch quá +-0,03 điểm phần trăm"
+        },
+        {
+          "label": "Bước 3: Đánh giá điểm Z nếu một số như 37 đạt mức 4% (40.000 lượt)",
+          "expression": "z = (40.000 - 10.000) / 99,5",
+          "result": "z ~ +301 độ lệch chuẩn",
+          "note": "Bác bỏ hoàn toàn giả thuyết phân bố đều với độ tin cậy tuyệt đối"
+        }
+      ],
+      "uncertaintyRange": "Tỷ lệ thực tế của số 37 và 73 thay đổi theo nhóm tuổi và văn hóa khảo sát nhưng luôn vượt ngưỡng 3 sigma ở cỡ mẫu trên vài nghìn người.",
+      "independentCheck": "Kiểm chứng qua entropy Shannon: phân bố đều có entropy log2(100) = 6,64 bit mỗi lựa chọn; bất kỳ thiên kiến tập trung nào vào một nhóm số lẻ đều kéo entropy thực nghiệm xuống dưới mức tối đa này."
+    },
+    "heroAssetId": "diag-08-cognitive-bias",
+    "visualAssetIds": [
+      "diag-08-cognitive-bias",
+      "comic-wi-20"
+    ],
+    "videoIds": ["AYnJv68T3MM"],
+    "simulationId": "sim-wi-20",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-08-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu cơ chế tự động hóa hành vi và phản ứng nhanh ít tốn nỗ lực nhận thức."
+      },
+      {
+        "lessonId": "les-08-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Phân tích lối tắt tư duy System 1 và các thiên kiến nhận thức phổ biến."
+      },
+      {
+        "lessonId": "les-04-02",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu phân bố ngẫu nhiên chuẩn của định luật số lớn với phán đoán trực giác."
+      }
+    ],
+    "aliases": [
+      "chon so ngau nhien tu 1 den 100",
+      "tai sao nhieu nguoi chon so 37 va 73",
+      "thien kien tam ly khi chon so ngau nhien"
+    ],
+    "tags": ["thiên kiến nhận thức", "ngẫu nhiên chủ quan", "lối tắt đại diện", "tâm lý học"],
+    "claimIds": ["clm-wi-20-005-a", "clm-wi-20-005-b"],
+    "sourceIds": ["src-apa-memory-cognition", "src-wi-26"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-006",
+    "slug": "neu-mot-can-phong-co-23-nguoi-bat-ky-nghich-ly-ngay-sinh",
+    "question": "Nếu một căn phòng có 23 người bất kỳ đứng tụ họp cùng nhau (Nghịch lý Ngày sinh)?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-20", "dom-08"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Tổ hợp cặp đôi và xác suất phần bù (Nghịch lý Ngày sinh)",
+    "hypothesisSummary": "Giải mã vì sao chỉ cần 23 người tụ họp thì xác suất có ít nhất hai người trùng ngày tháng sinh vượt qua mốc 50% (chính xác ~50,73%), kèm hệ quả trong thiết kế hàm băm mật mã.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Xác suất xuất hiện ít nhất một cặp cùng ngày tháng sinh trong phòng 23 người đạt 50,73%?",
+        "verdictVi": "Chính xác tuyệt đối theo công thức phần bù trên 365 ngày đồng đều: 253 cặp ghép đôi đẩy tỷ lệ trùng vượt nửa.",
+        "isPlausible": true
+      },
+      {
+        "label": "Để đạt xác suất 50% trùng sinh nhật, căn phòng tối thiểu phải có 183 người (nửa số ngày trong năm)?",
+        "verdictVi": "Sai lầm trực giác tuyến tính: 183 chỉ là phép chia đôi 365, bỏ qua sự tăng trưởng bậc hai của số cặp so sánh.",
+        "isPlausible": false
+      },
+      {
+        "label": "Với 70 người trong một hội trường, xác suất có ít nhất hai người trùng sinh nhật vượt qua 99,9%?",
+        "verdictVi": "Đúng theo quy luật nhân xác suất: 2.415 cặp so sánh nén xác suất không trùng xuống dưới 0,08%.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Tập hợp 23 người xa lạ ngẫu nhiên bước vào cùng một căn phòng và đối chiếu ngày cùng tháng sinh của tất cả mọi cặp đôi với nhau."
+      ],
+      "unchanged": [
+        "Giả định một năm tiêu chuẩn có đúng 365 ngày với xác suất sinh đồng đều 1/365 cho mỗi ngày, các cá nhân độc lập nhau (không chứa cặp sinh đôi cùng phòng) và bỏ qua ngày nhuận 29/2."
+      ],
+      "parameters": [
+        {
+          "name": "Số người trong căn phòng",
+          "symbol": "n",
+          "value": "23",
+          "unit": "người",
+          "basis": "assumed"
+        },
+        {
+          "name": "Tổng số cặp đôi so sánh trong phòng",
+          "symbol": "C(23, 2)",
+          "value": "253",
+          "unit": "cặp",
+          "basis": "derived",
+          "sourceId": "src-openstax-intro-stats"
+        },
+        {
+          "name": "Xác suất có ít nhất hai người trùng sinh nhật",
+          "symbol": "P(trùng)",
+          "value": "50,73%",
+          "unit": "tỷ lệ",
+          "basis": "derived",
+          "sourceId": "src-openstax-intro-stats"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tăng trưởng tổ hợp bậc hai C(n, 2) = n(n-1)/2 của số cặp bắt tay",
+      "Quy tắc tính xác suất biến cố phần bù P(A) = 1 trừ P(không A)",
+      "Hiệu ứng căn bậc hai (Birthday Bound) trong va chạm hàm băm mật mã học"
+    ],
+    "shortAnswer": "Ngay khi căn phòng có đủ 23 người bất kỳ, xác suất có ít nhất hai người trùng ngày tháng sinh đã nhỉnh hơn trò tung đồng xu ở mức 50,73%. Trực giác thường đoán sai tới mức nghĩ cần 183 người vì bộ não âm thầm tính xem có ai trùng sinh nhật với riêng mình (chỉ có 22 cặp so sánh), trong khi bài toán xét mọi cặp hai người bất kỳ ghép đôi với nhau, tạo ra tới 253 cặp so sánh độc lập.",
+    "quickLayer": "Bước vào một lớp học hay một đội bóng 23 người, hầu hết chúng ta đều tin chắc khả năng có hai người sinh cùng ngày tháng phải rất nhỏ, cỡ vài phần trăm. Nhưng thực tế toán học lại khẳng định hơn một nửa số lớp học 23 người đều có ít nhất một cặp trùng sinh nhật. Bí mật không nằm ở phép màu nào mà ở phép đếm cái bắt tay: nếu bạn chỉ đi hỏi từng người xem có trùng với ngày sinh của riêng bạn không, bạn chỉ thực hiện 22 lần kiểm tra nên rất khó gặp. Nhưng nếu cả 23 người tự kiểm tra lẫn nhau, tổng số cặp đối chiếu nhảy vọt lên 253 cặp, đủ sức biến chuyện hiếm thành chuyện xảy ra thường xuyên.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn tung một viên xúc xắc 365 mặt để thử vận may. Nếu chỉ tung 22 lần riêng lẻ, cơ hội trúng một số định sẵn khá mong manh. Nhưng nếu bạn được phép tung một mẻ gồm 253 lần và chỉ cần hai kết quả bất kỳ trong nhóm khớp với nhau, cơ hội va chạm bỗng trở nên cực kỳ lớn ngay cả khi chiếc xúc xắc có tới 365 mặt.",
+      "mechanism": "Thay vì liệt kê rối rắm các trường hợp có 2, 3 hay 4 người trùng nhau, cách giải gọn nhất là tính xác suất biến cố đối lập: tất cả 23 người đều mang 23 ngày sinh hoàn toàn khác biệt. Người thứ nhất tự do chọn cả 365/365 ngày; người thứ hai buộc né ngày đầu nên còn 364/365 lựa chọn; người thứ ba còn 363/365; cứ thế nhân liên tiếp 23 phân số cho tới người cuối cùng còn 343/365. Tích của 23 phân số này bằng 0,492703 (tức 49,27% khả năng không ai trùng ai). Lấy 1 trừ đi phần bù đó, ta thu được ngay 50,73% khả năng tồn tại ít nhất một cặp trùng ngày sinh.",
+      "consequences": "Hiệu ứng đụng độ theo căn bậc hai không chỉ là câu đố vui trong phòng họp mà là hòn đá tảng của an toàn thông tin hiện đại. Nếu một hàm băm mật mã có không gian N giá trị đầu ra, kẻ tấn công không cần thử đủ N/2 lần để gây xung đột hai văn bản khác nhau có cùng mã ký số (tấn công ngày sinh), mà chỉ cần thử khoảng 1,177 nhân căn bậc hai của N mẫu. Đó là lý do mọi hàm băm chuẩn bảo mật 128 bit bắt buộc phải thiết kế chuỗi đầu ra dài tối thiểu 256 bit như SHA-256.",
+      "surprisingFinding": "Nếu bạn thu hẹp câu hỏi thành 'có ai trong phòng trùng đúng ngày sinh nhật của RIÊNG BẠN hay không', bạn cần tới 253 người khác đứng chung phòng (tổng cộng 254 người) thì xác suất mới vượt qua ngưỡng 50%, tức đông gấp 11 lần con số 23 của nghịch lý gốc."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tổng quát hóa với $N$ ngày ($N = 365$) và $n$ người, xác suất mọi người khác ngày sinh là $P_{\\text{khác}}(n) = \\prod_{k=0}^{n-1} (1 - k/N)$. Sử dụng khai triển Taylor bậc nhất $e^{-x} \\approx 1 - x$ với $k/N$ nhỏ, ta thu được $P_{\\text{khác}}(n) \\approx \\exp(-\\sum_{k=0}^{n-1} k/N) = \\exp(-n(n-1)/(2N))$. Đặt $P_{\\text{khác}}(n) = 0,5$ suy ra $n(n-1)/(2N) \\approx \\ln(2) = 0,6931$, hay $n \\approx \\sqrt{2N \\ln 2} \\approx 1,1774\\sqrt{N}$. Thay $N = 365$ cho $n \\approx 22,49$, khớp hoàn toàn ngưỡng nhảy vượt 50% tại số nguyên $n = 23$. Tương tự, đặt $N = 2^m$ trong không gian mã băm $m$-bit cho số phép thử cần thiết cỡ $2^{m/2}$.",
+      "sensitivityAndEdgeCases": "Khi n tiếp tục tăng, đường cong xác suất trùng leo dốc cực gắt: tại n = 30 người xác suất đã chạm 70,63%, tại n = 50 người vọt lên 97,04% và ở hội trường n = 70 người đạt tới 99,92%. Nếu n chạm đúng 366 người (hoặc 367 tính cả ngày 29/2), Nguyên lý chuồng bồ câu Dirichlet đảm bảo xác suất trùng đạt 100% tuyệt đối. Trong dân số thực tế có tính mùa vụ sinh nở nhẹ và ngày nhuận 29/2, sự không đồng đều phân bố ngày sinh làm xác suất trùng thực tế hơi cao hơn một chút so với lý thuyết 50,73%.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Kiểm chứng bằng mô phỏng Monte Carlo trong sim-wi-20): Nếu lặp lại thí nghiệm bốc ngẫu nhiên 23 số từ 1 đến 365 qua 10.000 phòng giả lập, tần suất thực nghiệm hội tụ ngay sát 50,73% với sai lệch chuẩn chỉ ~0,5% theo đúng định luật số lớn.",
+        "Kịch bản 2 (Mở rộng sang trùng trong phạm vi cộng trừ 1 ngày): Nếu chỉ yêu cầu hai người sinh cách nhau không quá 1 ngày (chấp nhận sát ngày), số người cần thiết để vượt ngưỡng 50% tụt xuống chỉ còn 14 người."
+      ],
+      "limitations": "Phép tính chuẩn hóa giả định phân bố ngày sinh đồng đều tuyệt đối trong 365 ngày và các thành viên trong phòng không có quan hệ sinh đôi cùng trứng hay chọn lọc theo đợt tuyển sinh cùng khóa."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-006",
+      "title": "Tính xác suất phần bù và số cặp tổ hợp cho phòng 23 người",
+      "modelType": "probabilistic",
+      "formulaLatex": "P(\\text{trùng}) = 1 - \\prod_{k=0}^{n-1} \\frac{365 - k}{365} \\approx 1 - \\exp\\left(-\\frac{n(n-1)}{730}\\right)",
+      "steps": [
+        {
+          "label": "Bước 1: Đếm số cặp hai người bất kỳ có thể ghép đôi trong 23 người",
+          "expression": "C(23, 2) = 23 x 22 / 2",
+          "result": "253 cặp so sánh",
+          "note": "Số cặp tăng theo bình phương chứ không tăng tuyến tính với 23"
+        },
+        {
+          "label": "Bước 2: Tính xác suất không có bất kỳ cặp nào trùng ngày sinh",
+          "expression": "(365/365) x (364/365) x ... x (343/365)",
+          "result": "0,492703 (49,27%)",
+          "note": "Xấp xỉ exp(-253 / 365) = exp(-0,69315) = 0,5000 cực kỳ sát"
+        },
+        {
+          "label": "Bước 3: Lấy phần bù để tìm xác suất có ít nhất một cặp trùng",
+          "expression": "P(trùng) = 1 - 0,492703",
+          "result": "0,507297 (50,73%)",
+          "note": "Tại n = 22 kết quả chỉ đạt 47,57%; mốc 23 vừa vặn vượt 50%"
+        }
+      ],
+      "uncertaintyRange": "Trong mẫu người thật có tính mùa vụ sinh nở theo tháng, xác suất trùng thực tế tại n = 23 thường nhỉnh hơn 50,73% khoảng 0,1 đến 0,4 điểm phần trăm.",
+      "independentCheck": "Kiểm chứng bằng hai phép tính độc lập: tích chính xác 23 phân số cho 50,73% và xấp xỉ giải tích 1 trừ exp(-253/365) cho 50,00%, khớp nhau tới sai số bậc hai của Taylor."
+    },
+    "heroAssetId": "diag-04-birthday-pairs",
+    "visualAssetIds": [
+      "diag-04-birthday-pairs",
+      "comic-wi-20"
+    ],
+    "videoIds": ["OUQVhnuTMVU", "AYnJv68T3MM"],
+    "simulationId": "sim-wi-20",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem bài học chi tiết về nghịch lý ngày sinh, công thức phần bù và mô phỏng Monte Carlo."
+      },
+      {
+        "lessonId": "les-04-02",
+        "relation": "analogous_hypothesis",
+        "noteVi": "So sánh hiện tượng trực giác sai lệch giữa định luật số lớn và xác suất tổ hợp."
+      },
+      {
+        "lessonId": "les-20-23",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu ứng dụng xác suất va chạm trong bộ lọc Bloom và hàm băm mật mã."
+      },
+      {
+        "lessonId": "les-04-14",
+        "relation": "contrasts_case",
+        "noteVi": "Phân biệt xác suất trùng 50,73% ở 23 người với đảm bảo tất định 100% ở 366 người theo Dirichlet."
+      }
+    ],
+    "aliases": [
+      "nghich ly ngay sinh 23 nguoi",
+      "tai sao 23 nguoi trung sinh nhat 50 phan tram",
+      "tan cong ngay sinh ham bam"
+    ],
+    "tags": ["nghịch lý ngày sinh", "xác suất phần bù", "tổ hợp", "tấn công ngày sinh"],
+    "claimIds": ["clm-wi-20-006-a", "clm-wi-20-006-b"],
+    "sourceIds": ["src-openstax-intro-stats", "src-royal-society"],
+    "lastReviewedDate": "2026-12-05"
   }
 ]
