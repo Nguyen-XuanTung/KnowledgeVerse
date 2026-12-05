@@ -41,3 +41,11 @@ Tổng **3/3 tệp, 16/16 ca kiểm thử đạt**:
   - Nâng cấp PWA an toàn (`/version.json` trả `appVersion: "1.1.0"` cùng thống kê 720 bài học, bảo toàn tầng đọc `deep`, tỷ lệ cuộn `scrollRatio > 0,3`, dấu trang và ghi chú ngoại tuyến qua chu kỳ tải lại và mở lại từ LifeHub).
   - Không tràn ngang tại mọi kích thước di động (`320px`, `375px`, `430px`) trên trang chủ, bài học có công thức KaTeX, phòng thí nghiệm tương tác và trang video; đổi Dark Mode; xuất/nhập JSON backup; kiểm tra trợ năng `@axe-core/playwright` (0 vi phạm).
 - **Giới hạn đã biết**: Cấu hình `webkit-mobile` là trình duyệt WebKit mô phỏng trên Windows, không thay thế kiểm thử trên phần cứng iPhone vật lý.
+
+## 6. Kiểm thử xác minh trên Production trực tuyến (`https://knowledgeverse.hanpath.workers.dev`)
+
+- `GET /version.json` trả 200 cùng thống kê `720` bài học, `1.800` câu hỏi, `172` tài nguyên hình ảnh và `207` video; `GET /api/v1/health` trả `ok: true` và `cloudAuthConfigured: true`.
+- `GET /api/v1/sync/items` khi chưa đăng nhập trả `401`; chế độ khách trên trình duyệt hoạt động đầy đủ và không gửi yêu cầu `/api/*` thừa nhờ cờ `kv_cloud_active`.
+- Kiểm chứng xác thực hai phiên, hợp nhất ghi chú chỉnh sửa đồng thời bảo toàn nội dung từ cả hai thiết bị, duy trì dữ liệu qua lần `npx wrangler deploy` trực tiếp, vô hiệu hóa `401` sau `/api/v1/auth/logout`, xóa sạch tài khoản thử nghiệm qua `DELETE /api/v1/account` và xác nhận D1 `knowledgeverse-db` có `user_count = 0`.
+- Chạy `tests/e2e/pwa-upgrade.spec.ts` trực tiếp trên `https://knowledgeverse.hanpath.workers.dev` (`chromium-desktop` và `webkit-mobile`): **10/10 đạt** trong 12,9 giây với 0 lỗi tràn ngang từ `320px` đến `430px`.
+
