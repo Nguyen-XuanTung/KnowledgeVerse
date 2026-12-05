@@ -1,0 +1,907 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-007",
+    "slug": "neu-gia-tri-so-pi-bi-lam-tron-vinh-vien-thanh-3-14",
+    "question": "Nếu giá trị của số Pi bị làm tròn vĩnh viễn thành đúng bằng 3,14 trong toàn bộ kỹ thuật?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-01", "dom-20"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Phân tích sai số làm tròn hằng số và dẫn đường quỹ đạo vũ trụ",
+    "hypothesisSummary": "Đánh giá sai số tương đối 0,0507% khi thay số Pi bằng 3,14 trên quy mô chu vi Trái Đất, quỹ đạo Sao Hải Vương và khoảng cách tàu Voyager 1, đối chiếu chuẩn 15 chữ số thập phân của NASA JPL.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Chu vi xích đạo Trái Đất tính theo Pi = 3,14 bị lệch khoảng 20,3 km so với giá trị chuẩn?",
+        "verdictVi": "Chính xác toán học: sai số tương đối (pi - 3,14) / pi bằng ~0,0507%, nhân với chu vi 40.075 km cho độ lệch ~20,3 km.",
+        "isPlausible": true
+      },
+      {
+        "label": "NASA cần hàng nghìn chữ số thập phân của số Pi mới điều khiển được tàu Voyager 1 ở rìa Hệ Mặt Trời?",
+        "verdictVi": "Không cần thiết: kỹ sư NASA JPL chỉ dùng 15 chữ số thập phân của Pi là đủ giữ sai số chu vi trên quỹ đạo Voyager 1 xuống cỡ vài centimet.",
+        "isPlausible": false
+      },
+      {
+        "label": "Ở quy mô quỹ đạo Sao Hải Vương (bán kính 4,5 tỷ km), làm tròn Pi = 3,14 gây sai số chu vi hơn 14 triệu km?",
+        "verdictVi": "Đúng theo công thức delta C = 2 x |pi - 3,14| x R: sai số lên tới ~14,33 triệu km, tương đương gần 10% khoảng cách Trái Đất đến Mặt Trời.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử mọi máy tính, phần mềm CAD, bộ điều khiển vệ tinh và phép tính kỹ thuật đều buộc phải dùng giá trị xấp xỉ cố định 3,14 thay cho hằng số pi chuẩn xác."
+      ],
+      "unchanged": [
+        "Giữ nguyên hình học Euclid, công thức chu vi hình tròn C = 2 pi R, quy luật quỹ đạo Kepler và khoảng cách vật lý thực của Trái Đất cùng các hành tinh."
+      ],
+      "parameters": [
+        {
+          "name": "Sai số tuyệt đối khi làm tròn pi thành 3,14",
+          "symbol": "|delta pi|",
+          "value": "0,00159265",
+          "unit": "không thứ nguyên",
+          "basis": "derived",
+          "sourceId": "src-wi-49"
+        },
+        {
+          "name": "Sai số chu vi xích đạo Trái Đất (R = 6.378,1 km)",
+          "symbol": "delta C_Earth",
+          "value": "20,32",
+          "unit": "km",
+          "basis": "derived",
+          "sourceId": "src-wi-09"
+        },
+        {
+          "name": "Sai số chu vi quỹ đạo Sao Hải Vương khi dùng 15 chữ số Pi",
+          "symbol": "delta C_JPL",
+          "value": "2,15",
+          "unit": "mm",
+          "basis": "derived",
+          "uncertainty": "tính theo chuẩn IEEE-754 với |delta pi| ~ 2,385e-16",
+          "sourceId": "src-wi-49"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Truyền sai số tuyến tính theo bán kính trong phép đo chu vi delta C = 2 |pi_approx - pi| R",
+      "Tính hội tụ siêu nhanh của sai số thập phân khi tăng mỗi chữ số có nghĩa lên 10 lần độ chính xác",
+      "Chuẩn số thực dấu phẩy động 64 bit IEEE 754 lưu tối đa 15 đến 17 chữ số thập phân có nghĩa"
+    ],
+    "shortAnswer": "Nếu toàn bộ kỹ thuật buộc phải làm tròn số Pi về đúng 3,14, mọi đường tròn sẽ hụt đi khoảng 0,0507% chu vi, tức cứ 1 km chiều dài lại lệch khoảng nửa mét. Với bánh xe đạp thì sai số này gần như vô hình, nhưng trên chu vi xích đạo Trái Đất 40.075 km, phép tính sẽ sai lệch tới 20,3 km.\n\nTrên quy mô liên hành tinh như quỹ đạo Sao Hải Vương hay tàu Voyager 1, sai số từ con số 3,14 phình to thành hàng chục triệu kilomet và làm trượt mục tiêu hoàn toàn. Ngược lại, NASA JPL chỉ cần đúng 15 chữ số thập phân của Pi là đủ dẫn đường chính xác tới từng centimet.",
+    "quickLayer": "Trong bài tập phổ thông, 3,14 là con số quen thuộc vì khoảng sai lệch 0,0507% hiếm khi làm hỏng một chiếc bàn tròn hay ống nước gia đình. Tuy nhiên, sai số làm tròn của Pi không đứng yên mà nhân tỷ lệ thuận với bán kính công trình hay quỹ đạo.\n\nKhi bán kính mở rộng lên hàng nghìn kilomet như Trái Đất hoặc hàng tỷ kilomet ngoài Hệ Mặt Trời, phần đuôi thập phân nhỏ xíu bị cắt bỏ biến thành khoảng cách hàng chục km đến hàng chục triệu km. Dù vậy, khoa học vũ trụ cũng không cần tới hàng tỷ chữ số Pi như nhiều người lầm tưởng: chỉ 15 chữ số thập phân đã vượt xa giới hạn đo đạc của mọi con tàu.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng hai người bạn cùng vẽ một vòng tròn đồng tâm nhưng người thứ hai dùng thước đo bị ngắn hụt mất đúng 0,5 milimet trên mỗi mét. Nếu chỉ vẽ chiếc đĩa ăn đường kính 20 cm, mắt thường không tài nào nhận ra độ hụt 0,1 mm.\n\nNhưng nếu hai người vẽ một vòng tròn ôm trọn xích đạo Trái Đất hay quỹ đạo hành tinh, sai số 0,05% đó cộng dồn suốt quãng đường hàng nghìn đến hàng tỷ kilomet và biến thành khoảng lệch lớn hơn cả một thành phố hay đường kính một hành tinh.",
+      "mechanism": "Giá trị chính xác của $\\pi$ là $3,141592653589793...$, nên làm tròn thành $3,14$ tạo ra độ lệch tuyệt đối $|\\Delta \\pi| \\approx 0,00159265$, ứng với sai số tương đối $\\approx 0,0507\\%$. Với hình tròn bán kính $R$, sai số chu vi bằng $\\Delta C = 2 |\\Delta \\pi| R$ và sai số diện tích bằng $\\Delta S = |\\Delta \\pi| R^2$.\n\nÁp dụng lên xích đạo Trái Đất ($R_E \\approx 6.378,1\\text{ km}$, $C_E \\approx 40.075\\text{ km}$), độ lệch $\\Delta C$ đạt đúng $20,32\\text{ km}$. Khi thay vào phương trình vi phân điều hướng tàu vũ trụ hoặc chuyển đổi tọa độ góc radar GPS, mức sai lệch góc $\\sim 0,05\\%$ sẽ làm hệ thống định vị trượt hàng chục km sau mỗi vòng quay.",
+      "consequences": "Trong xây dựng cầu vòm lớn, tua bin hàng không hay tiện trục cơ khí chính xác, bỏ quên phần thập phân sau 3,14 làm chi tiết lắp ghép sai lệch nửa milimet mỗi mét đường kính, đủ khiến ổ bi kẹt cứng ngay lập tức.\n\nỞ hàng không vũ trụ, dùng 3,14 trên quỹ đạo Sao Hải Vương ($R = 4,5\\text{ tỷ km}$) làm chu vi sai tới $14,33\\text{ triệu km}$, còn ở khoảng cách tàu Voyager 1 ($24,5\\text{ tỷ km}$) sai số vọt lên $78\\text{ triệu km}$. Ngược lại, dùng 15 chữ số thập phân như chuẩn máy tính 64 bit giúp sai số chu vi ở Voyager 1 thu hẹp còn cỡ $1,2\\text{ cm}$.",
+      "surprisingFinding": "Kỹ sư trưởng Marc Rayman tại NASA JPL chỉ ra rằng ngay cả khi lấy chu vi của toàn bộ vũ trụ quan sát được với bán kính khoảng 46,5 tỷ năm ánh sáng, bạn chỉ cần khoảng 39 đến 40 chữ số thập phân của Pi để tính chu vi với sai số nhỏ hơn đường kính của một nguyên tử hydro duy nhất."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi $\\pi_k$ là xấp xỉ $\\pi$ giữ đến $k$ chữ số thập phân sau dấu phẩy. Độ lớn sai số cắt cụt thỏa mãn $|\\Delta \\pi_k| = |\\pi - \\pi_k| < 10^{-k}$. Khi tính chu vi $C = 2 \\pi R$, sai số tuyệt đối trên quỹ đạo bán kính $R$ là:\n\n$$\\Delta C_k = 2 |\\pi - \\pi_k| R$$\n\nVới $k = 2$ ($\\pi_2 = 3,14$), $\\Delta \\pi_2 \\approx 1,59265 \\times 10^{-3}$. Trên bán kính xích đạo Trái Đất $R_E = 6.378.137\\text{ m}$, $\\Delta C_2 = 2 \\times 1,59265 \\times 10^{-3} \\times 6.378.137 \\approx 20.316\\text{ m} \\approx 20,3\\text{ km}$.\n\nVới tàu Voyager 1 ở $R = 2,45 \\times 10^{13}\\text{ m}$ và chuẩn 15 chữ số thập phân ($\\pi_{15} = 3,141592653589793$, có $|\\Delta \\pi_{15}| \\approx 2,385 \\times 10^{-16}$), ta thu được $\\Delta C_{15} \\approx 2 \\times 2,385 \\times 10^{-16} \\times 2,45 \\times 10^{13} \\approx 0,0117\\text{ m} \\approx 1,2\\text{ cm}$.",
+      "sensitivityAndEdgeCases": "Sai số không chỉ xuất hiện ở chu vi mà còn nặng nề hơn trong tính toán tích lũy góc quay nhiều chu kỳ. Nếu một động cơ quay 10.000 vòng hoặc một vệ tinh quay quanh Trái Đất hàng nghìn vòng mà hệ thống điều khiển dùng góc radian dựa trên $\\pi = 3,14$ ($180^\\circ$), độ lệch pha tích lũy đạt $10.000 \\times 0,0507\\% \\approx 5$ vòng quay hoàn chỉnh.\n\nMặt khác, theo chuẩn số học dấu phẩy động IEEE 754 độ chính xác kép 64 bit phổ biến trên mọi vi xử lý hiện nay, phần định trị 53 bit chỉ biểu diễn được khoảng 15 đến 17 chữ số thập phân có nghĩa, nên việc đưa thêm hàng triệu chữ số Pi vào bộ nhớ CPU không tạo ra thêm bất kỳ độ chính xác vật lý nào.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Dùng 5 chữ số lẻ 3,14159): Sai số tương đối rơi xuống chỉ còn 0,000084%, thu hẹp độ lệch chu vi Trái Đất từ 20,3 km xuống còn khoảng 33,8 mét, nhưng ở quỹ đạo Sao Hải Vương vẫn lệch gần 3,8 km.",
+        "Kịch bản 2 (Dùng chuẩn 15 chữ số thập phân IEEE 754 của NASA JPL): Trên chu vi Trái Đất chỉ lệch khoảng 3 nanomet (cỡ vài phân tử nhỏ), ở Sao Hải Vương lệch 2,15 mm và ở Voyager 1 chỉ lệch 1,17 cm."
+      ],
+      "limitations": "Mô hình tính sai số hình học giả định quỹ đạo tròn hoàn hảo và tách biệt riêng sai số của hằng số Pi khỏi các sai số vật lý khác như nhiễu áp suất bức xạ Mặt Trời, lực hấp dẫn hành tinh nhiễu loạn hay dung sai cảm biến đo khoảng cách."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-007",
+      "title": "Tính sai số chu vi theo bán kính khi làm tròn Pi thành 3,14 và 15 chữ số JPL",
+      "modelType": "scaling",
+      "formulaLatex": "\\Delta C = 2 |\\pi_{\\text{approx}} - \\pi| R",
+      "steps": [
+        {
+          "label": "Bước 1: Tính sai số tuyệt đối và tương đối của giá trị làm tròn 3,14",
+          "expression": "|3,14 - pi| = 0,00159265 ; (0,00159265 / pi) x 100%",
+          "result": "0,0507% (khoảng 1 phần 1.973)",
+          "note": "Tương đương sai số khoảng 0,507 mét trên mỗi kilomet chu vi"
+        },
+        {
+          "label": "Bước 2: Áp dụng lên chu vi xích đạo Trái Đất (R_E = 6.378,137 km)",
+          "expression": "delta C_Earth = 2 x 0,00159265 x 6.378,137 km",
+          "result": "20,32 km",
+          "note": "Trên chu vi chuẩn 40.075 km, làm tròn 3,14 gây lệch hơn 20 km"
+        },
+        {
+          "label": "Bước 3: Đối chiếu 3,14 với chuẩn 15 chữ số JPL trên quỹ đạo Voyager 1 (R = 24,5 tỷ km)",
+          "expression": "delta C(3,14) = 2 x 0,00159265 x 2,45e10 km ; delta C(JPL) = 2 x 2,385e-16 x 2,45e13 m",
+          "result": "78,04 triệu km (khi dùng 3,14) vs 1,17 cm (khi dùng 15 chữ số)",
+          "note": "Khớp trực tiếp với mô phỏng sim-wi-46 theo hai thang đo bán kính"
+        }
+      ],
+      "uncertaintyRange": "Trong thực tế dẫn đường không gian, sai số do bất định trường hấp dẫn và lực đẩy phản lực nhỏ lớn hơn nhiều lần sai số làm tròn 15 chữ số của Pi.",
+      "independentCheck": "Kiểm chứng tỷ số trên chu vi Trái Đất: 40.075,02 km x 0,00050696 = 20,316 km; trùng khớp hoàn toàn với phép nhân 2 x 0,00159265 x 6.378,137 km."
+    },
+    "heroAssetId": "diag-wi-087-positional-zero-system",
+    "visualAssetIds": ["diag-wi-087-positional-zero-system", "comic-wi-20"],
+    "videoIds": [],
+    "simulationId": "sim-wi-46",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-11",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem cách chuẩn dấu phẩy động IEEE 754 lưu trữ hằng số với độ chính xác 15 đến 17 chữ số thập phân."
+      },
+      {
+        "lessonId": "les-04-05",
+        "relation": "applies_principle",
+        "noteVi": "Ôn lại cách phân biệt sai số tuyệt đối, sai số tương đối và sự lan truyền sai số khi nhân với đại lượng lớn."
+      },
+      {
+        "lessonId": "les-01-17",
+        "relation": "contrasts_case",
+        "noteVi": "Tìm hiểu quy mô khoảng cách hàng tỷ kilomet ngoài rìa Hệ Mặt Trời nơi tàu Voyager 1 đang bay."
+      }
+    ],
+    "aliases": [
+      "neu pi bang 3 14",
+      "nasa dung bao nhieu chu so thap phan cua pi",
+      "sai so lam tron pi tren chu vi trai dat"
+    ],
+    "tags": ["số Pi", "sai số làm tròn", "NASA JPL", "dẫn đường vũ trụ"],
+    "claimIds": ["clm-wi-20-007-a", "clm-wi-20-007-b"],
+    "sourceIds": ["src-wi-49", "src-wi-09"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-008",
+    "slug": "neu-doi-cua-trong-bai-toan-monty-hall-3-canh-cua",
+    "question": "Nếu bạn gặp bài toán Monty Hall 3 cánh cửa và luôn luôn đổi cửa sau khi người dẫn mở cửa dê?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-08", "dom-20"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Xác suất có điều kiện Bayes và cập nhật thông tin từ người dẫn",
+    "hypothesisSummary": "Chứng minh vì sao chiến lược luôn đổi cửa trong bài toán Monty Hall nâng xác suất trúng ô tô từ 1/3 lên 2/3, phân tích bẫy trực giác chia đôi 50/50 và trường hợp tổng quát với N cánh cửa.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Nếu bạn luôn đổi sang cánh cửa còn lại chưa mở, tỷ lệ thắng ô tô dài hạn là 2/3 (66,67%)?",
+        "verdictVi": "Đúng tuyệt đối: 2/3 trường hợp bạn chọn nhầm dê ban đầu, buộc người dẫn chỉ ra cửa còn lại chính là ô tô.",
+        "isPlausible": true
+      },
+      {
+        "label": "Vì cuối cùng chỉ còn 2 cánh cửa đóng kín nên giữ hay đổi đều có cơ hội thắng đúng 50%?",
+        "verdictVi": "Ngụy biện phổ biến: 2 cánh cửa còn lại không đối xứng nhau vì người dẫn đã lọc bỏ cửa dê có chủ đích.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu mở rộng trò chơi thành 20 cửa và người dẫn mở 18 cửa dê, đổi cửa sẽ thắng tới 95%?",
+        "verdictVi": "Chính xác theo công thức (N - 1) / N: giữ nguyên chỉ thắng 1/20 (5%), còn đổi cửa gom trọn 19/20 (95%).",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Người chơi áp dụng chiến lược cố định: luôn chọn ngẫu nhiên 1 trong 3 cửa, chờ người dẫn mở 1 cửa chứa dê trong 2 cửa còn lại rồi luôn đổi sang cửa chưa mở."
+      ],
+      "unchanged": [
+        "Giữ nguyên luật chơi Monty Hall chuẩn: chỉ có đúng 1 ô tô và 2 con dê xếp ngẫu nhiên đều (1/3 mỗi cửa); người dẫn biết chính xác vị trí ô tô và bắt buộc phải mở một cửa có dê không trùng cửa người chơi đã chọn."
+      ],
+      "parameters": [
+        {
+          "name": "Xác suất thắng nếu giữ nguyên cửa ban đầu (N = 3)",
+          "symbol": "P(stay)",
+          "value": "33,33%",
+          "unit": "xác suất (1/3)",
+          "basis": "derived",
+          "sourceId": "src-openstax-intro-stats"
+        },
+        {
+          "name": "Xác suất thắng nếu luôn đổi cửa (N = 3)",
+          "symbol": "P(switch)",
+          "value": "66,67%",
+          "unit": "xác suất (2/3)",
+          "basis": "derived",
+          "sourceId": "src-openstax-intro-stats"
+        },
+        {
+          "name": "Xác suất thắng khi đổi cửa với bài toán mở rộng N = 20 cửa",
+          "symbol": "P(switch_20)",
+          "value": "95,00%",
+          "unit": "xác suất (19/20)",
+          "basis": "derived",
+          "sourceId": "src-mit-ocw"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định lý Bayes về cập nhật xác suất có điều kiện khi xuất hiện thông tin mới",
+      "Bảo toàn tổng xác suất trên không gian mẫu rời rạc (1/3 + 2/3 = 1)",
+      "Luật đối xứng thông tin: hành động có chủ đích của người dẫn phá vỡ tính đồng khả năng"
+    ],
+    "shortAnswer": "Nếu bạn luôn đổi cửa trong bài toán Monty Hall chuẩn 3 cánh cửa, xác suất trúng ô tô của bạn tăng gấp đôi từ 1/3 (33,3%) lên 2/3 (66,7%). Lý do không phải phép màu mà là thông tin mới từ người dẫn chương trình.\n\nNgay từ khoảnh khắc chọn cửa đầu tiên, có tới 2/3 khả năng ô tô nằm trong nhóm 2 cửa bạn bỏ lại. Người dẫn biết trước vị trí xe và buộc phải mở một cửa dê, nên toàn bộ xác suất 2/3 của cả nhóm đó bị nén dồn trọn vẹn vào cánh cửa duy nhất còn đóng kín.",
+    "quickLayer": "Hầu hết mọi người, kể cả nhiều nhà toán học khi mới nghe lần đầu, đều cho rằng khi còn 2 cánh cửa đóng kín thì xác suất trúng xe chia đều 50/50. Sai lầm nằm ở chỗ ta quên mất người dẫn không mở cửa một cách mù quáng.\n\nNếu bạn chọn trúng một trong hai con dê ngay từ đầu (xác suất 2/3), người dẫn chỉ có duy nhất một lựa chọn hợp lệ để mở là con dê còn lại, đồng nghĩa cánh cửa chưa mở kia chắc chắn giấu chiếc xe. Bạn chỉ bị thua khi đổi cửa đúng lúc ban đầu bạn đã may mắn chọn trúng xe (chỉ xảy ra 1/3 số lần).",
+    "exploreLayer": {
+      "intuition": "Hãy phóng đại bài toán lên 100 cánh cửa để trực giác nhìn thấy ngay sự thật. Bạn chọn ngẫu nhiên cửa số 1 (cơ hội trúng xe chỉ là 1%). Sau đó người dẫn biết hết đáp án đi dọc hành lang, lần lượt mở 98 cánh cửa chứa toàn dê và chỉ chừa lại duy nhất cửa số 73 đóng kín.\n\nLúc này liệu bạn có tin rằng cửa số 1 và cửa số 73 ngang cơ 50/50 không? Rõ ràng người dẫn đã phải né cửa có xe suốt 98 lần mở cửa, nên 99% khả năng chiếc xe nằm gọn sau cửa số 73.",
+      "mechanism": "Ở lượt chọn đầu tiên với 3 cửa, không gian mẫu chia làm hai nhóm: cửa bạn chọn giữ xác suất $P(\\text{xe ở cửa chọn}) = 1/3$, còn nhóm hai cửa bạn không chọn nắm giữ $P(\\text{xe ở nhóm kia}) = 2/3$. Vì người dẫn luôn biết xe ở đâu và bị ràng buộc không bao giờ mở cửa có xe hay cửa của bạn, hành động mở một cửa dê không hề làm thay đổi xác suất $1/3$ ban đầu của cửa bạn đang đứng.\n\nDo tổng xác suất luôn bằng $1$, cánh cửa còn lại chưa mở kế thừa trọn vẹn phần xác suất $2/3$ của nhóm hai cửa kia. Theo công thức Bayes, xác suất có điều kiện thắng khi đổi cửa là $P(\\text{xe ở cửa kia} \\mid \\text{MC mở dê}) = 2/3$.",
+      "consequences": "Bài toán Monty Hall minh họa một nguyên lý sống còn trong phân tích dữ liệu, chẩn đoán y khoa và trí tuệ nhân tạo: xác suất không chỉ phụ thuộc vào số lượng lựa chọn còn lại trước mắt, mà phụ thuộc vào quy trình sinh ra dữ liệu đó.\n\nNếu một bộ lọc đã loại bỏ có chủ đích các trường hợp sai trước khi đưa kết quả cho bạn, dữ liệu sống sót không còn phân bố đều 50/50 nữa. Hiểu đúng xác suất có điều kiện giúp tránh thiên kiến sống sót và đưa ra quyết định tối ưu trong đánh giá rủi ro.",
+      "surprisingFinding": "Xác suất 2/3 chỉ đúng khi người dẫn BIẾT vị trí xe và BẮT BUỘC mở cửa dê. Nếu người dẫn không biết gì, chọn đại một cửa trong hai cửa còn lại để mở và tình cờ lộ ra con dê, thì xác suất thắng của hai cửa đóng lúc này thực sự trở về đúng 1/2 (50/50)."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi $C \\in \\{1, 2, 3\\}$ là vị trí thực của ô tô và giả sử bạn chọn cửa $1$ ($P(C=i) = 1/3$). Người dẫn mở cửa $H \\in \\{2, 3\\}$ theo quy tắc chuẩn: nếu $C=2$ thì $H=3$ với xác suất $1$; nếu $C=3$ thì $H=2$ với xác suất $1$; nếu $C=1$ thì $H=2$ hoặc $H=3$ với xác suất $1/2$. Giả sử người dẫn mở cửa $3$. Áp dụng định lý Bayes:\n\n$$P(C=2 \\mid H=3) = \\frac{P(H=3 \\mid C=2) P(C=2)}{P(H=3)} = \\frac{1 \\cdot (1/3)}{1 \\cdot (1/3) + (1/2) \\cdot (1/3) + 0 \\cdot (1/3)} = \\frac{2}{3}$$\n\nTổng quát hóa cho $N$ cánh cửa với người dẫn mở $N-2$ cửa dê (như trong mô phỏng), xác suất giữ cửa là $1/N$, còn xác suất đổi cửa là $(N-1)/N$, đạt tỷ số lợi thế gấp $N-1$ lần.",
+      "sensitivityAndEdgeCases": "Kết quả $2/3$ rất nhạy với quy tắc hành vi của người dẫn. Trong biến thể 'Monty Fall' (người dẫn vô tình trượt ngã đẩy mở ngẫu nhiên cửa $3$ và may mắn thấy dê chứ không cố tình tránh xe), ta có $P(H=3 \\mid C=2) = 1/2$ ngang bằng $P(H=3 \\mid C=1) = 1/2$. Khi thay vào công thức Bayes, $P(C=2 \\mid H=3)$ tụt từ $2/3$ xuống còn đúng $1/2$.\n\nMột biến thể khác là người dẫn chỉ đề nghị đổi cửa khi bạn đã chọn trúng xe: nếu bạn biết người dẫn ác ý, việc đổi cửa lại khiến bạn thua $100\\%$. Do đó dữ kiện về động cơ và tri thức của người tiết lộ thông tin quyết định hoàn toàn đáp án Bayes.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Mở rộng N = 10 cửa và người dẫn mở 8 cửa dê): Giữ nguyên cửa chỉ cho xác suất thắng 10%, trong khi đổi sang cửa cuối cùng nâng tỷ lệ thắng lên 90% (gấp 9 lần).",
+        "Kịch bản 2 (Người dẫn thiên vị mở cửa số 3 bất cứ khi nào có thể, ngay cả khi C = 1): Nếu MC mở cửa 3 trong trường hợp ưu tiên, xác suất đổi sang cửa 2 thay đổi nhẹ xuống 1/2, nhưng nếu MC buộc phải mở cửa 2 thì cửa 3 chắc chắn 100% có xe."
+      ],
+      "limitations": "Mô hình chuẩn giả định phân phối vị trí ô tô đồng đều 1/N, người dẫn hoàn toàn trung lập khi được quyền chọn giữa nhiều cửa dê và trò chơi chỉ có một vòng chọn duy nhất."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-008",
+      "title": "Tính xác suất Bayes khi đổi cửa với 3 cửa và trường hợp mở rộng N cửa",
+      "modelType": "probabilistic",
+      "formulaLatex": "P(C=2 \\mid H=3) = \\frac{P(H=3 \\mid C=2) P(C=2)}{\\sum_{i=1}^{3} P(H=3 \\mid C=i) P(C=i)}",
+      "steps": [
+        {
+          "label": "Bước 1: Xác định xác suất tiên nghiệm trước khi mở cửa",
+          "expression": "P(C = 1) = P(C = 2) = P(C = 3)",
+          "result": "1/3 mỗi cửa (33,33%)",
+          "note": "Cửa số 1 bạn chọn nắm 1/3; nhóm hai cửa còn lại nắm 2/3"
+        },
+        {
+          "label": "Bước 2: Cập nhật xác suất sau khi người dẫn mở cửa 3 có dê",
+          "expression": "P(H = 3) = 1/3 x 1/2 + 1/3 x 1 + 1/3 x 0 = 1/2",
+          "result": "P(C=2 | H=3) = (1/3) / (1/2) = 2/3 (66,67%)",
+          "note": "Giữ nguyên cửa 1 chỉ giữ xác suất thắng 1/3 (33,33%)"
+        },
+        {
+          "label": "Bước 3: Mở rộng cho N = 20 cửa (MC mở 18 cửa dê) như trong sim-wi-47",
+          "expression": "P(switch) = (20 - 1) / 20 ; Hệ số lợi thế = N - 1",
+          "result": "95,00% (gấp 19 lần giữ cửa 5,00%)",
+          "note": "Mô phỏng Monte Carlo 1.000 lượt hội tụ sát quanh mức 95%"
+        }
+      ],
+      "uncertaintyRange": "Trong mô phỏng Monte Carlo 1.000 lượt thử với N = 3, tỷ lệ thắng thực nghiệm dao động quanh 66,7% với sai lệch chuẩn ~1,5%.",
+      "independentCheck": "Kiểm chứng bằng liệt kê cả 3 trường hợp đồng xác suất (Xe ở 1, 2, 3) khi chọn cửa 1: đổi cửa thua ở (1) nhưng thắng trọn ở (2) và (3), đạt đúng 2/3."
+    },
+    "heroAssetId": "diag-wi-080-monty-hall-bayes",
+    "visualAssetIds": ["diag-wi-080-monty-hall-bayes", "diag-v11-20-bayes-base-rate"],
+    "videoIds": [],
+    "simulationId": "sim-wi-47",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại bài học nền tảng về nghịch lý Monty Hall, trực giác xác suất và phân phối."
+      },
+      {
+        "lessonId": "les-04-04",
+        "relation": "applies_principle",
+        "noteVi": "Xem chi tiết công thức xác suất có điều kiện Bayes và cách cập nhật thông tin mới."
+      },
+      {
+        "lessonId": "les-08-02",
+        "relation": "contrasts_case",
+        "noteVi": "Phân tích vì sao trực giác con người thường mắc bẫy chia đều 50/50 khi bỏ qua quy trình lọc."
+      }
+    ],
+    "aliases": [
+      "bai toan monty hall 3 canh cua",
+      "tai sao doi cua thang 2 phan 3",
+      "nghich ly ba canh cua xac suat bayes"
+    ],
+    "tags": ["Monty Hall", "xác suất Bayes", "xác suất có điều kiện", "nghịch lý xác suất"],
+    "claimIds": ["clm-wi-20-008-a", "clm-wi-20-008-b"],
+    "sourceIds": ["src-openstax-intro-stats", "src-mit-ocw"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-009",
+    "slug": "neu-gap-doi-to-giay-day-0-1-mm-42-lan-lien-tiep",
+    "question": "Nếu bạn gập đôi một tờ giấy dày 0,1 mm liên tiếp 42 lần không giới hạn lực gập?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-02", "dom-22"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng tăng trưởng hàm mũ và giới hạn uốn đứt cơ học của giấy",
+    "hypothesisSummary": "Tính toán độ dày cấp số nhân d0 x 2^42 = 439.804,65 km vượt khoảng cách tới Mặt Trăng (384.400 km), đồng thời giải thích rào cản vật lý thực tế chặn giấy A4 ở 7 đến 8 lần và kỷ lục 12 lần của Britney Gallivan.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Sau 42 lần gập đôi lý tưởng, chồng giấy dày hơn 439.800 km và vượt xa khoảng cách tới Mặt Trăng?",
+        "verdictVi": "Chính xác toán học: 0,1 mm x 2^42 bằng 439.804,65 km, bằng ~1,14 lần khoảng cách trung bình Trái Đất đến Mặt Trăng (384.400 km).",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu dùng máy ép thủy lực cực mạnh trên tờ giấy A4 bình thường, ta có thể gập đủ 42 lần mà giấy không rách?",
+        "verdictVi": "Bất khả thi vật lý: chiều dài giấy tiêu hao ở các nếp uốn tăng theo 4^n, nên tờ A4 vỡ nát cấu trúc sợi cellulose quanh 7 đến 8 lần gập.",
+        "isPlausible": false
+      },
+      {
+        "label": "Trên thực tế, kỷ lục gập đôi một dải giấy dài 1.200 m của Britney Gallivan mới chạm tới mốc 12 lần?",
+        "verdictVi": "Đúng sự thật lịch sử (năm 2002): nhờ công thức chiều dài tối thiểu L tỷ lệ 4^n, phải dùng cuộn giấy dài hàng kilomet mới gập nổi 12 lần.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định một tờ giấy có diện tích và độ bền kéo nén vô hạn, cho phép ép phẳng tuyệt đối mỗi lần gập đôi từ độ dày ban đầu 0,1 mm mà không bị rách đứt sợi hay hết chiều dài."
+      ],
+      "unchanged": [
+        "Giữ nguyên phép nhân cấp số nhân lý tưởng d_n = d_0 x 2^n, khoảng cách thiên văn Trái Đất đến Mặt Trăng (384.400 km) và công thức hình học bán kính uốn nếp gấp của Britney Gallivan."
+      ],
+      "parameters": [
+        {
+          "name": "Độ dày ban đầu của một tờ giấy chuẩn",
+          "symbol": "d_0",
+          "value": "0,1",
+          "unit": "mm",
+          "basis": "measured",
+          "sourceId": "src-wi-27"
+        },
+        {
+          "name": "Độ dày chồng giấy sau 42 lần gập đôi",
+          "symbol": "d_42",
+          "value": "439.804,65",
+          "unit": "km",
+          "basis": "derived",
+          "sourceId": "src-wi-26"
+        },
+        {
+          "name": "Chiều dài giấy tối thiểu để gập một chiều 42 lần (Gallivan)",
+          "symbol": "L_min(42)",
+          "value": "1,01 x 10^21",
+          "unit": "m (~107.000 năm ánh sáng)",
+          "basis": "derived",
+          "sourceId": "src-mit-ocw"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tăng trưởng cấp số nhân lũy thừa bậc hai d_n = d_0 x 2^n",
+      "Công thức hình học tiêu hao chiều dài uốn nếp gấp của Britney Gallivan tỷ lệ với 4^n",
+      "Giới hạn ứng suất kéo ở mặt ngoài và ứng suất nén ở mặt trong nếp gấp vật liệu cellulose"
+    ],
+    "shortAnswer": "Về mặt toán học thuần túy, gập đôi một tờ giấy dày 0,1 mm liên tiếp 42 lần sẽ tạo ra cột giấy dày 439.804,65 km, vượt xa khoảng cách trung bình 384.400 km từ Trái Đất tới Mặt Trăng. Trong khi lần gập thứ 41 mới đi được hơn nửa quãng đường, chỉ một lần gập cuối cùng đã phóng độ dày qua đích.\n\nNgoài đời thực, điều này bất khả thi vì nếp gấp tiêu tốn chiều dài giấy nhanh gấp bội theo hàm 4 mũ n. Một tờ A4 bị chặn đứng quanh 7 đến 8 lần gập, và kỷ lục thế giới do Britney Gallivan lập năm 2002 với cuộn giấy dài 1,2 km cũng chỉ đạt 12 lần.",
+    "quickLayer": "Bộ não con người rất dễ đánh giá thấp sức mạnh của hàm mũ vì những bước đầu tiên trông vô cùng khiêm tốn: sau 10 lần gập, chồng giấy dày 0,1 mm mới nhỉnh hơn 10 cm, bằng một cuốn từ điển. Nhưng từ mốc 20 lần (105 m) rồi 30 lần (107 km), tốc độ tăng vọt vượt mọi tưởng tượng tuyến tính.\n\nSở dĩ không ai ngoài đời chạm nổi mốc 42 lần là do hình học nếp gấp: mỗi lần gập, giấy phải vòng qua một lớp dày gấp đôi trước đó nên chiều dài bị ăn mất ở khúc cua tăng nhanh hơn độ dày rất nhiều. Khi dùng máy ép thủy lực ép tờ A4 ở lần thứ 8, lực nén lớn đến mức nghiền vỡ sợi giấy thành mảnh vụn cứng.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung bạn đặt một cuốn sổ dày 10 cm lên mặt bàn và cố uốn cong một trang giấy bọc ôm trọn lấy gáy cuốn sổ đó. Độ dài giấy cần thiết chỉ để đi vòng qua khúc cua gáy sách đã tốn hơn 15 cm.\n\nMỗi lần gập đôi, chiều dày tăng gấp đôi còn chiều dài tờ giấy lại giảm đi một nửa. Chẳng mấy chốc độ dày của xấp giấy vượt xa chiều rộng còn lại của nó, biến tờ giấy thành một khối vuông đặc không còn gì để uốn cong tiếp.",
+      "mechanism": "Ở khía cạnh thuần số học, $n$ lần gập tạo ra $2^n$ lớp giấy xếp chồng, cho độ dày $d_n = d_0 \\cdot 2^n$. Với $d_0 = 0,1\\text{ mm} = 10^{-4}\\text{ m}$ và $n = 42$, $2^{42} = 4.398.046.511.104$ lớp, nhân lên đúng $439.804,65\\text{ km}$. Tuy nhiên, năm 2002 Britney Gallivan chứng minh rằng để uốn giấy quanh chồng lớp ngày càng dày theo một chiều duy nhất, chiều dài tối thiểu của dải giấy phải tuân theo công thức $L_{\\min} = \\frac{\\pi d_0}{6}(2^n + 4)(2^n - 1)$.\n\nKhi $n$ lớn, $L_{\\min}$ tăng tỷ lệ thuận với $2^n \\times 2^n = 4^n$, tức nhanh gấp $2^n$ lần so với độ dày.",
+      "consequences": "Rào cản tăng trưởng $4^n$ giải thích câu ngạn ngữ kỹ thuật rằng bạn không thể gập đôi một tờ giấy quá 7 đến 8 lần bằng tay. Trên tờ A4 dài $297\\text{ mm}$ và dày $0,1\\text{ mm}$, tới lần gập thứ 7 có 128 lớp dày $1,28\\text{ cm}$ trong khi chiều dài đoạn phẳng chỉ còn $\\sim 2,3\\text{ mm}$, khiến bán kính cong nhỏ hơn độ dày lớp giấy.\n\nNếu cố ép bằng máy nén thủy lực ở lần gập thứ 8, mặt ngoài nếp gấp chịu ứng suất kéo vượt giới hạn bền của sợi cellulose và phát nổ vỡ nát. Để thực sự gập được 42 lần theo lý thuyết Gallivan, bạn cần dải giấy ban đầu dài hơn $107.000$ năm ánh sáng, lớn hơn đường kính Dải Ngân Hà.",
+      "surprisingFinding": "Với tờ giấy 0,1 mm, lần gập thứ 41 mới dày 219.902 km (chưa tới Mặt Trăng), lần gập thứ 42 vọt qua Mặt Trăng lên 439.805 km, và nếu gập được tới lần thứ 103 thì độ dày lý thuyết đã chạm tới kích thước 93 tỷ năm ánh sáng của toàn bộ vũ trụ quan sát được."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Để suy ra công thức giới hạn gập đơn hướng của Britney Gallivan, giả sử mỗi lần gập thứ $k$ ($k = 1, 2, \\dots, n$) bao gồm $2^{k-1}$ lớp giấy cũ có tổng độ dày $2^{k-1} d_0$ phải uốn cong thành một nửa hình tròn. Xấp xỉ bán kính cong từ lớp trong cùng $r=0$ đến lớp ngoài cùng bằng tích phân tổng chiều dài cung tròn $\\pi r$ qua các lớp cho phần chiều dài tiêu hao tích lũy:\n\n$$L_{\\min}(n) = \\frac{\\pi d_0}{6}(2^n + 4)(2^n - 1)$$\n\nThay $d_0 = 10^{-4}\\text{ m}$ và $n = 12$, ta cần tối thiểu $L_{\\min}(12) \\approx \\frac{\\pi \\times 10^{-4}}{6}(4096)^2 \\approx 878\\text{ m}$ (chưa tính sai số chồng chéo ngoài đời). Với $n = 42$, $L_{\\min}(42) \\approx 1,013 \\times 10^{21}\\text{ m} \\approx 107.044\\text{ năm ánh sáng}$, trong khi diện tích mặt cắt ngang chồng giấy thu nhỏ lại về cỡ phân tử.",
+      "sensitivityAndEdgeCases": "Nếu chuyển sang gập luân phiên hai chiều vuông góc (dọc rồi ngang như gấp tờ báo) thay vì một chiều duy nhất, giới hạn hình học của Gallivan nới lỏng đáng kể nhưng vẫn không thoát khỏi tăng trưởng hàm mũ: công thức hai chiều đòi hỏi chiều rộng ban đầu tỷ lệ theo $2^{3n/2}$.\n\nNếu bắt đầu với lá vàng siêu mỏng dày chỉ $0,0001\\text{ mm}$ ($100\\text{ nm}$) hay màng graphene dày $0,34\\text{ nm}$, số lần gập tăng thêm được khoảng 10 lần trước khi chạm giới hạn ứng suất uốn, nhưng mốc 42 lần vẫn đòi hỏi kích thước dải vật liệu tầm thiên văn.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Gập ở mốc 23 lần với giấy 0,1 mm): Chồng giấy dày 838,86 mét, xấp xỉ chiều cao tòa nhà Burj Khalifa (828 m) nhưng đòi hỏi dải giấy dài ít nhất ~3,68 triệu kilomet, gần gấp 10 lần đường tới Mặt Trăng.",
+        "Kịch bản 2 (Ứng dụng thực tế trong sinh học và công nghệ): Quá trình nhân đôi tế bào vi khuẩn hoặc phân tách DNA mỗi chu kỳ 20 phút tuân theo đúng quy luật 2^n này, nhưng luôn bị chặn đứng nhanh chóng bởi giới hạn dinh dưỡng và không gian môi trường."
+      ],
+      "limitations": "Công thức Gallivan giả định vật liệu uốn dẻo liên tục không nén xẹp độ dày ở nếp gấp và bỏ qua ma sát trượt giữa các lớp giấy khi uốn vòng qua nhau."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-009",
+      "title": "Tính độ dày 2^42 và chiều dài giấy tối thiểu theo công thức Gallivan",
+      "modelType": "scaling",
+      "formulaLatex": "d_n = d_0 \\cdot 2^n \\quad ; \\quad L_{\\min} = \\frac{\\pi d_0}{6}(2^n + 4)(2^n - 1)",
+      "steps": [
+        {
+          "label": "Bước 1: Tính độ dày chồng giấy sau 42 lần gập với d0 = 0,1 mm",
+          "expression": "d_42 = 0,1 mm x 2^42 = 0,1 mm x 4.398.046.511.104",
+          "result": "439.804,65 km (vượt 384.400 km tới Mặt Trăng)",
+          "note": "Tương đương 1,144 lần khoảng cách trung bình Trái Đất đến Mặt Trăng"
+        },
+        {
+          "label": "Bước 2: Kiểm tra mốc giới hạn thực tế 7 đến 12 lần gập",
+          "expression": "L_min(7) = (pi x 0,0001 / 6) x 132 x 127 ; L_min(12) = ... x 4100 x 4095",
+          "result": "L_min(7) ~ 0,88 m ; L_min(12) ~ 878 m",
+          "note": "Britney Gallivan năm 2002 dùng cuộn giấy dài 1.200 m để đạt kỷ lục gập đôi 12 lần"
+        },
+        {
+          "label": "Bước 3: Tính chiều dài giấy tối thiểu để gập một chiều 42 lần",
+          "expression": "L_min(42) = (pi x 10^-4 / 6) x (4,398 x 10^12)^2",
+          "result": "1,013 x 10^21 m (~107.044 năm ánh sáng)",
+          "note": "Khớp trực tiếp với tính toán trong mô phỏng sim-wi-48"
+        }
+      ],
+      "uncertaintyRange": "Độ dày giấy in văn phòng thực tế dao động quanh 0,08 đến 0,11 mm nên mốc vượt Mặt Trăng luôn rơi đúng vào lần gập thứ 42 hoặc 43.",
+      "independentCheck": "Kiểm chứng qua logarit cơ số 2: log2(384.400 km / 0,1 mm) = log2(3,844 x 10^12) = 41,806, khẳng định chính xác mốc 41 chưa tới và mốc 42 vừa vượt qua."
+    },
+    "heroAssetId": "diag-v12-17-compound-interest",
+    "visualAssetIds": ["diag-v12-17-compound-interest", "comic-wi-20"],
+    "videoIds": ["XTeJ64KD5cg"],
+    "simulationId": "sim-wi-48",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-08",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại tính chất bùng nổ của dãy cấp số nhân và sự hội tụ hay phân kỳ chuỗi."
+      },
+      {
+        "lessonId": "les-22-02",
+        "relation": "contrasts_case",
+        "noteVi": "Xem cách giới hạn ứng suất kéo nén của vật liệu thật chặn đứng các bài toán lý tưởng."
+      },
+      {
+        "lessonId": "les-04-06",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ mô hình tăng trưởng hàm mũ với bài toán đặt hạt gạo trên bàn cờ vua."
+      }
+    ],
+    "aliases": [
+      "gap doi to giay 42 lan toi mat trang",
+      "tai sao khong gap giay qua 7 lan",
+      "cong thuc britney gallivan gap giay"
+    ],
+    "tags": ["cấp số nhân", "gấp đôi tờ giấy", "Britney Gallivan", "giới hạn vật liệu"],
+    "claimIds": ["clm-wi-20-009-a", "clm-wi-20-009-b"],
+    "sourceIds": ["src-wi-26", "src-wi-27"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-010",
+    "slug": "neu-dat-hat-gao-nhan-doi-lien-tiep-tren-64-o-ban-co-vua",
+    "question": "Nếu một hạt gạo đặt ô đầu tiên bàn cờ vua rồi nhân đôi ở 63 ô tiếp theo?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-17", "dom-20"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng cấp số nhân trên bàn cờ 64 ô và quy mô vật chất Trái Đất",
+    "hypothesisSummary": "Tính tổng chính xác 2^64 trừ 1 bằng 18.446.744.073.709.551.615 hạt thóc, quy đổi thành khoảng 461 tỷ tấn ở mức 25 mg mỗi hạt và đối chiếu với nửa đầu bàn cờ cũng như sản lượng nông nghiệp toàn cầu.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Tổng số hạt trên cả 64 ô bàn cờ đạt đúng 18.446.744.073.709.551.615 hạt (~461 tỷ tấn thóc)?",
+        "verdictVi": "Chính xác số học: tổng 1 + 2 + 4 + ... + 2^63 bằng 2^64 - 1, với mỗi hạt nặng 25 mg cho khối lượng ~461,2 tỷ tấn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khi đi hết nửa đầu bàn cờ (32 ô đầu tiên), ta đã tích lũy được một nửa tổng khối lượng thóc?",
+        "verdictVi": "Sai lầm tuyến tính: 32 ô đầu mới có 4,29 tỷ hạt (~107 tấn), chỉ bằng 1 phần 4,3 tỷ của tổng cả bàn cờ.",
+        "isPlausible": false
+      },
+      {
+        "label": "Riêng ô cuối cùng thứ 64 chứa nhiều hạt hơn tổng số hạt của cả 63 ô phía trước cộng lại?",
+        "verdictVi": "Đúng với nhị phân: 2^63 bằng đúng (2^63 - 1) + 1, tức ô thứ 64 nhiều hơn toàn bộ 63 ô trước đúng 1 hạt.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử tồn tại một kho thóc vô hạn để đặt 1 hạt lên ô thứ nhất và nhân đôi số lượng ở mỗi ô kế tiếp cho đến hết đủ 64 ô của bàn cờ vua 8 x 8."
+      ],
+      "unchanged": [
+        "Giữ nguyên phép tính tổng cấp số nhân công bội 2, khối lượng trung bình 25 mg mỗi hạt thóc khô (~40.000 hạt mỗi kg) và kích thước diện tích bề mặt Trái Đất."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng số hạt trên cả 64 ô bàn cờ",
+          "symbol": "S_64",
+          "value": "18.446.744.073.709.551.615",
+          "unit": "hạt",
+          "basis": "derived",
+          "sourceId": "src-wi-26"
+        },
+        {
+          "name": "Khối lượng trung bình giả định mỗi hạt thóc",
+          "symbol": "m_hạt",
+          "value": "25",
+          "unit": "mg",
+          "basis": "statistical",
+          "uncertainty": "dao động 20 đến 30 mg tùy giống lúa",
+          "sourceId": "src-wi-26"
+        },
+        {
+          "name": "Tổng khối lượng thóc của cả 64 ô",
+          "symbol": "M_64",
+          "value": "461,17",
+          "unit": "tỷ tấn",
+          "basis": "derived",
+          "sourceId": "src-wi-26"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Công thức tổng cấp số nhân công bội 2: sum(2^k, k=0..n-1) = 2^n - 1",
+      "Cấu trúc tích lũy nhị phân nơi phần tử thứ n vượt tổng tất cả các phần tử đứng trước",
+      "Giới hạn tài nguyên vật chất khi tăng trưởng hàm mũ chạm quy mô sinh quyển hành tinh"
+    ],
+    "shortAnswer": "Tổng số hạt thóc trên cả 64 ô bàn cờ đạt đúng 2 mũ 64 trừ 1, tức 18.446.744.073.709.551.615 hạt (khoảng 18,45 tỷ tỷ hạt). Với trọng lượng trung bình 25 mg mỗi hạt, đống thóc này nặng khoảng 461 tỷ tấn, lớn gấp hơn 600 lần tổng sản lượng lúa gạo toàn thế giới thu hoạch trong cả một năm.\n\nĐiều đánh lừa trực giác nhất là ở 32 ô đầu tiên, tổng số thóc mới nặng hơn 107 tấn (chỉ vừa vài chiếc xe tải), nhưng nửa bàn cờ thứ hai lại phình to nhanh hơn 4 tỷ lần, khiến riêng ô thứ 64 nặng hơn cả 63 ô trước cộng lại.",
+    "quickLayer": "Truyền thuyết cổ kể về vị hiền triết xin nhà vua phần thưởng chỉ bằng những hạt thóc xếp nhân đôi trên 64 ô bàn cờ là ví dụ kinh điển nhất về ảo giác tăng trưởng tuyến tính. Ở hàng đầu tiên (8 ô), phần thưởng mới dừng ở 255 hạt, chưa đủ một nắm tay.\n\nNgay cả khi đi hết một nửa bàn cờ (32 ô đầu), tổng số hạt cũng chỉ mới khoảng 4,29 tỷ hạt hay 107 tấn thóc, khiến nhà vua chủ quan tưởng món quà quá rẻ mạt. Nhưng kể từ hàng thứ năm trở đi, mỗi ô mới đều có số lượng lớn hơn toàn bộ số thóc từng đặt trước đó cộng lại, đẩy tổng khối lượng lên mức hàng trăm tỷ tấn không một quốc gia nào đáp ứng nổi.",
+    "exploreLayer": {
+      "intuition": "Hãy nghĩ tới một ao bèo tây tăng diện tích gấp đôi mỗi ngày và phủ kín mặt ao vào ngày thứ 64. Nếu bạn hỏi người quan sát vào ngày thứ 63 xem ao đã đầy chưa, họ sẽ thấy một nửa mặt ao vẫn còn trống trơn và tin rằng vẫn còn rất nhiều thời gian.\n\nTrên bàn cờ vua cũng vậy: toàn bộ công sức tích lũy suốt 63 ô đầu tiên cộng lại vẫn ít hơn 1 hạt so với khối lượng đổ xuống trong duy nhất một ô cuối cùng.",
+      "mechanism": "Số hạt ở ô thứ $k$ ($k$ từ $1$ đến $64$) là $2^{k-1}$. Theo đồng nhất thức đại số nhị phân, tổng từ ô $1$ đến ô $n$ luôn bằng:\n\n$$S_n = \\sum_{k=0}^{n-1} 2^k = 2^n - 1$$\n\nĐiều này lý giải tính chất đặc biệt của cấp số nhân công bội $2$: mỗi ô kế tiếp $2^n$ luôn bằng đúng tổng các ô trước $S_n$ cộng thêm $1$. Khi $n = 64$, $S_{64} = 2^{64} - 1 = 18.446.744.073.709.551.615$ hạt. Nếu 40.000 hạt nặng 1 kg (tức 25 mg mỗi hạt), tổng khối lượng bằng $4,6117 \\times 10^{14}\\text{ kg} = 461,17\\text{ tỷ tấn}$.",
+      "consequences": "Đống thóc 461 tỷ tấn tương đương sản lượng lúa toàn nhân loại gom liên tục suốt hơn 600 năm ở mức ~750 triệu tấn mỗi năm (số liệu giai đoạn thập niên 2020). Nếu đổ toàn bộ lượng thóc này với mật độ đóng bao khoảng $600\\text{ kg/m}^3$, thể tích chiếm chỗ lên tới $768\\text{ km}^3$, đủ tạo một ngọn núi gạo cao hơn đỉnh Everest.\n\nTrong khoa học máy tính, con số $2^{64} - 1$ chính là giá trị nguyên dương lớn nhất có thể biểu diễn bằng một thanh ghi 64 bit không dấu (`uint64_max`) trên mọi CPU hiện đại.",
+      "surprisingFinding": "Nếu bạn đếm nhanh với tốc độ 10 hạt mỗi giây không ăn không ngủ suốt ngày đêm, bạn chỉ mất hơn 13 năm để đếm hết 32 ô đầu tiên, nhưng sẽ cần tới hơn 58 tỷ năm (lâu gấp hơn 4 lần tuổi hiện tại của vũ trụ) mới đếm xong cả 64 ô."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tổng cấp số nhân $S_n = \\sum_{k=0}^{n-1} r^k$ với công bội $r = 2$ được chứng minh trực tiếp bằng phép dịch bit $2S_n - S_n = 2^n - 1$. Ở ô giữa bàn cờ ($n = 32$), ta có $S_{32} = 2^{32} - 1 = 4.294.967.295$ hạt; tỷ lệ so với toàn bộ bàn cờ là:\n\n$$\\frac{S_{32}}{S_{64}} = \\frac{2^{32} - 1}{2^{64} - 1} = \\frac{1}{2^{32} + 1} \\approx 2,328 \\times 10^{-10}$$\n\nNghĩa là nửa đầu bàn cờ chỉ đóng góp khoảng $0,000000023\\%$ tổng số hạt, trong khi 10 ô cuối (từ ô 55 đến ô 64) chiếm tới $1 - 2^{-10} = 99,902\\%$ toàn bộ kho thóc.",
+      "sensitivityAndEdgeCases": "Trọng lượng 1 hạt thóc hoặc hạt gạo trắng dao động từ 20 mg (gạo hạt nhỏ) đến 28 mg (thóc hạt dài), làm tổng khối lượng cả 64 ô dao động tương ứng từ ~369 tỷ tấn đến ~517 tỷ tấn; mốc chuẩn 25 mg mỗi hạt cho 461,17 tỷ tấn.\n\nNếu thay công bội từ nhân đôi ($r = 2$) sang nhân ba ($r = 3$), tổng hạt nhảy vọt lên $(3^{64}-1)/2 \\approx 1,717 \\times 10^{30}$ hạt, nặng tới $\\sim 4,3 \\times 10^{22}\\text{ kg}$, tương đương gần 60% khối lượng của cả Mặt Trăng.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Rút gọn xuống bàn cờ 6 x 6 gồm 36 ô): Tổng số hạt chỉ còn 2^36 - 1 = 68,72 tỷ hạt, tương đương ~1.718 tấn thóc, hoàn toàn nằm gọn trong một nhà kho nông sản cấp huyện.",
+        "Kịch bản 2 (Chuyển sang lãi kép tài chính): Hiện tượng 'nửa sau bàn cờ' giải thích vì sao lãi kép 7% mỗi năm trông chậm chạp trong 10 năm đầu nhưng tạo phần lớn tài sản ở 20 năm cuối."
+      ],
+      "limitations": "Phép quy đổi khối lượng giả định các hạt thóc khô đồng nhất không bị nghiền nát dưới áp lực tự thân của khối lượng khổng lồ hàng trăm tỷ tấn."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-010",
+      "title": "Tính tổng số hạt 2^64 - 1, khối lượng 461 tỷ tấn và đối chiếu 32 ô đầu",
+      "modelType": "scaling",
+      "formulaLatex": "S_{64} = \\sum_{k=0}^{63} 2^k = 2^{64} - 1 \\quad ; \\quad M_{64} = S_{64} \\cdot m_{\\text{hạt}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính tổng số hạt trên 32 ô nửa bàn cờ đầu tiên",
+          "expression": "S_32 = 2^32 - 1 = 4.294.967.295 ; M_32 = S_32 x 25 mg",
+          "result": "4,29 tỷ hạt (~107,37 tấn thóc)",
+          "note": "Chỉ chiếm 0,000000023% tổng số hạt toàn bàn cờ"
+        },
+        {
+          "label": "Bước 2: Tính tổng số hạt trên toàn bộ 64 ô bàn cờ",
+          "expression": "S_64 = 2^64 - 1",
+          "result": "18.446.744.073.709.551.615 hạt",
+          "note": "Riêng ô 64 chứa 9.223.372.036.854.775.808 hạt, nhiều hơn cả 63 ô trước cộng lại"
+        },
+        {
+          "label": "Bước 3: Quy đổi sang khối lượng ở mức 25 mg/hạt (40.000 hạt/kg)",
+          "expression": "M_64 = 1,8446744 x 10^19 x 2,5 x 10^-8 tấn",
+          "result": "461,17 tỷ tấn thóc",
+          "note": "Lớn hơn ~600 lần sản lượng lúa toàn cầu mỗi năm"
+        }
+      ],
+      "uncertaintyRange": "Tùy giống lúa nặng từ 20 đến 30 mg mỗi hạt, tổng khối lượng thực tế dao động khoảng 369 đến 553 tỷ tấn.",
+      "independentCheck": "Kiểm chứng qua log10(2^64): 64 x 0,30103 = 19,2659, suy ra 2^64 ~ 1,845 x 10^19; nhân với 25 x 10^-9 tấn cho đúng ~461 tỷ tấn."
+    },
+    "heroAssetId": "diag-v12-17-compound-interest",
+    "visualAssetIds": ["diag-v12-17-compound-interest", "comic-wi-20"],
+    "videoIds": ["XTeJ64KD5cg"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-08",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem lý thuyết chuỗi cấp số nhân phân kỳ và tốc độ tăng trưởng lũy thừa."
+      },
+      {
+        "lessonId": "les-17-02",
+        "relation": "analogous_hypothesis",
+        "noteVi": "So sánh hiện tượng nửa sau bàn cờ với sự bứt phá dài hạn của lãi suất kép."
+      },
+      {
+        "lessonId": "les-20-01",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu vì sao 2^64 - 1 là giới hạn số nguyên không dấu chuẩn trên CPU 64 bit."
+      }
+    ],
+    "aliases": [
+      "bai toan hat gao ban co vua 64 o",
+      "2 mu 64 tru 1 la bao nhieu tan thoc",
+      "nua sau ban co vua cap so nhan"
+    ],
+    "tags": ["bàn cờ vua", "cấp số nhân", "lũy thừa 64", "tăng trưởng hàm mũ"],
+    "claimIds": ["clm-wi-20-010-a", "clm-wi-20-010-b"],
+    "sourceIds": ["src-wi-26", "src-mit-ocw"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-011",
+    "slug": "neu-tat-ca-so-nguyen-to-lon-hon-100-bien-mat-khoi-mat-ma",
+    "question": "Nếu tất cả các số nguyên tố lớn hơn 100 biến mất, hệ thống mật mã ngân hàng hiện đại có sao không?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-04", "dom-17"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng phản thực giới hạn không gian số nguyên tố trong mật mã bất đối xứng",
+    "hypothesisSummary": "Phân tích sự sụp đổ tức thì của mã hóa RSA và giao dịch ngân hàng trực tuyến nếu chỉ còn 25 số nguyên tố nhỏ hơn 100 thay cho các cặp số nguyên tố 1024 bit, đối chiếu chuẩn NIST và giải pháp hậu lượng tử.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Nếu mật mã khóa công khai chỉ dùng 25 số nguyên tố dưới 100, mọi khóa RSA bị bẻ trong vài phần triệu giây?",
+        "verdictVi": "Đúng hoàn toàn: chỉ có tối đa 300 cặp thừa số phân biệt (p != q) với N lớn nhất bằng 8.633, bất kỳ điện thoại nào cũng dò ra ngay lập tức.",
+        "isPlausible": true
+      },
+      {
+        "label": "Toàn bộ thẻ ngân hàng, chữ ký số và kết nối HTTPS đều vẫn an toàn vì có thể bù bằng mật khẩu dài hơn?",
+        "verdictVi": "Sai lầm nghiêm trọng: không có khóa công khai dùng số nguyên tố lớn, hai bên xa lạ không thể trao đổi khóa bí mật an toàn qua mạng mở.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu chuyển sang mật mã đối xứng thuần túy (như AES) hoặc mật mã mạng tinh thể hậu lượng tử, một phần truyền thông vẫn chạy được?",
+        "verdictVi": "Đúng có điều kiện: AES và hàm băm không cần số nguyên tố lớn, còn mã hóa khóa công khai dựa trên mạng tinh thể (lattice) là giải pháp thay thế chuẩn của NIST.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định phản thực rằng mọi thuật toán bảo mật và hệ thống số học chỉ được phép sử dụng tập hợp 25 số nguyên tố nhỏ hơn hoặc bằng 100 (từ 2 đến 97), toàn bộ số nguyên tố lớn hơn 100 không còn khả dụng."
+      ],
+      "unchanged": [
+        "Giữ nguyên các phép toán số học đồng dư (Euler, Fermat nhỏ), thuật toán nhân và phân tích thừa số nguyên tố, giao thức mạng Internet mở và nhu cầu xác thực giao dịch tài chính số."
+      ],
+      "parameters": [
+        {
+          "name": "Số lượng số nguyên tố nhỏ hơn 100",
+          "symbol": "pi(100)",
+          "value": "25",
+          "unit": "số nguyên tố",
+          "basis": "derived",
+          "sourceId": "src-mit-ocw"
+        },
+        {
+          "name": "Số cặp (p, q) tối đa tạo khóa RSA từ tập nguyên tố <= 100",
+          "symbol": "N_pairs",
+          "value": "300",
+          "unit": "cặp p != q (N_max = 8.633)",
+          "basis": "derived",
+          "sourceId": "src-wi-50"
+        },
+        {
+          "name": "Độ dài chuẩn khóa công khai RSA hiện đại (NIST)",
+          "symbol": "b_RSA",
+          "value": "2.048",
+          "unit": "bit (~617 chữ số thập phân)",
+          "basis": "measured",
+          "sourceId": "src-wi-50"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tính bất đối xứng tính toán của phép nhân hai số nguyên tố lớn (dễ) và phân tích ngược N = p x q (rất khó)",
+      "Định lý số học cơ bản về tính duy nhất khi phân tích thừa số nguyên tố",
+      "Chuẩn mật mã hóa khóa công khai RSA, trao đổi khóa Diffie-Hellman và giải pháp hậu lượng tử (PQC)"
+    ],
+    "shortAnswer": "Nếu toàn bộ số nguyên tố lớn hơn 100 biến mất, hệ thống mật mã khóa công khai bảo vệ ngân hàng trực tuyến, thương mại điện tử và chứng chỉ HTTPS hiện đại sẽ sụp đổ chỉ trong vài giây. Chỉ còn đúng 25 số nguyên tố từ 2 đến 97, tạo ra tối đa 300 cặp khóa RSA hợp lệ với p khác q và giá trị lớn nhất chỉ là 89 x 97 = 8.633.\n\nMọi giao dịch chuyển khoản, chữ ký số và phiên đăng nhập dùng RSA hoặc Diffie-Hellman đều bị giải mã tức thì bằng phép thử chia đơn giản. Để Internet tiếp tục hoạt động, thế giới buộc phải chuyển sang trao đổi khóa trực tiếp hoặc dùng mật mã mạng tinh thể.",
+    "quickLayer": "Đằng sau biểu tượng ổ khóa xanh trên trình duyệt hay ứng dụng ngân hàng là một bài toán số học cực kỳ tao nhã: nhân hai số nguyên tố dài hàng trăm chữ số với nhau chỉ mất chưa tới một mili giây, nhưng cầm tích khổng lồ đó đi tìm ngược lại hai thừa số ban đầu sẽ khiến các siêu máy tính chạy ròng rã hàng triệu năm.\n\nSự chênh lệch độ khó một chiều đó gọi là cửa sập toán học, và nó chỉ tồn tại khi nguồn cung số nguyên tố lớn là vô tận. Nếu giới hạn lại dưới 100, chỉ có đúng 25 số nguyên tố để chọn, biến chiếc két sắt 617 chữ số thành ổ khóa 4 chữ số bị phá chỉ trong nháy mắt.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn trộn hai lọ sơn màu bí mật cực kỳ hiếm để tạo ra một thùng sơn màu xám chuẩn rồi công khai thùng sơn đó cho cả thế giới xem. Đem hai màu gốc trộn vào nhau thì dễ như trở bàn tay, nhưng nhìn thùng sơn đã trộn mà tách ngược ra đúng công thức hai màu gốc lại khó không tưởng.\n\nNếu bảng màu toàn thế giới chỉ còn vỏn vẹn 25 lọ sơn cơ bản dưới 100, bất kỳ kẻ trộm nào cũng chỉ mất vài giây pha thử 300 cặp p != q là tìm ra chính xác công thức bí mật của bạn.",
+      "mechanism": "Trong mật mã RSA theo chuẩn NIST, ngân hàng chọn hai số nguyên tố ngẫu nhiên $p$ và $q$ mỗi số dài $1.024\\text{ bit}$ (khoảng $308$ chữ số thập phân) rồi công khai tích $N = p \\times q$ ($2.048\\text{ bit}$). Chỉ ai biết hai thừa số gốc $p, q$ mới tính được hàm Euler $\\phi(N) = (p-1)(q-1)$ và khóa giải mã bí mật $d = e^{-1} \\bmod \\phi(N)$.\n\nNếu không có số nguyên tố lớn hơn $100$, tập nguyên tố chỉ còn $\\{2, 3, ..., 97\\}$ gồm $25$ số, cho tối đa $C(25, 2) = 300$ cặp $p \\neq q$ phân biệt (vì RSA không dùng $p = q$ do dễ lấy căn $\\sqrt{N}$) và $N \\le 89 \\times 97 = 8.633$. Kẻ tấn công chỉ cần chạy vòng lặp chia $N$ cho tối đa 25 số là lấy trọn khóa bí mật.",
+      "consequences": "Hầu như toàn bộ hạ tầng tin cậy số của Internet lập tức tê liệt: giao dịch thanh toán trực tuyến, chữ ký số xác thực cập nhật phần mềm, hộ chiếu điện tử và kết nối bảo mật TLS/HTTPS sử dụng RSA hoặc đường cong elliptic trên trường hữu hạn bậc nguyên tố lớn đều mất khả năng chống giả mạo.\n\nĐiểm sáng duy nhất là mật mã đối xứng như AES-256 hay hàm băm SHA-256 không dựa vào số nguyên tố lớn vẫn bảo toàn độ khó dò vét, nhưng không có cách nào để hai bên chưa từng gặp mặt gửi khóa AES an toàn qua mạng công cộng mà không chuyển sang mật mã hậu lượng tử.",
+      "surprisingFinding": "Trong thực tế, định lý Euclid đã chứng minh số lượng số nguyên tố là vô hạn nên chúng không bao giờ biến mất; nhưng một mối đe dọa tương đương đang hiện hữu là thuật toán lượng tử Shor, có khả năng phân tích ngược tích hai số nguyên tố lớn theo thời gian đa thức, buộc NIST phải chuẩn hóa mật mã hậu lượng tử dựa trên mạng tinh thể."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét độ phức tạp tấn công phân tích thừa số nguyên lớn $N = p \\times q$ dài $b = \\log_2(N)$ bit trên máy tính cổ điển. Thuật toán mạnh nhất hiện nay là Sàng trường số tổng quát (GNFS) có độ phức tạp thời gian dưới hàm mũ:\n\n$$L_N\\left[\\frac{1}{3}, \\sqrt[3]{\\frac{64}{9}}\\right] = \\exp\\left((c + o(1))(\\ln N)^{1/3}(\\ln \\ln N)^{2/3}\\right)$$\n\nvới $c \\approx 1,923$. Ở chuẩn $b = 2.048\\text{ bit}$ (khuyến nghị NIST năm 2024), khối lượng phép toán vượt mức $2^{112}$ thao tác, bất khả thi về năng lượng. Ngược lại, khi $p \\neq q \\le 97$, giá trị tối đa $N = 89 \\times 97 = 8.633$ ($14\\text{ bit}$), thuật toán chia thử chỉ duyệt tối đa $\\pi(\\sqrt{N}) \\le 25$ ước nguyên tố trong thời gian hằng số micro giây.",
+      "sensitivityAndEdgeCases": "Ngay cả khi vẫn giữ số nguyên tố lớn nhưng chỉ nới trần lên 1.000.000 (có 78.498 số nguyên tố), giá trị $N$ tối đa vẫn chỉ cỡ $10^{12}$ ($40\\text{ bit}$), một máy tính cá nhân thông thường vẫn phân tích thừa số bằng chia thử hoặc thuật toán Pollard's rho trong chưa đầy một mili giây.\n\nMật mã RSA chỉ đạt ngưỡng an toàn thực dụng trước siêu máy tính cổ điển khi $N$ vượt mốc $2.048\\text{ bit}$, đòi hỏi nguồn số nguyên tố lớn tới cỡ $10^{308}$. Ngoài ra, các giao thức dùng đường cong elliptic (ECC) cũng yêu cầu cấp của nhóm điểm là một số nguyên tố lớn cỡ $256\\text{ bit}$ ($\\sim 10^{77}$).",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Chuyển toàn cầu sang mật mã mạng tinh thể Lattice-based Cryptography): Các thuật toán chuẩn hóa bởi NIST như ML-KEM (Kyber) và ML-DSA (Dilithium) dựa vào độ khó bài toán tìm vector ngắn nhất trong không gian nhiều chiều thay vì phân tích thừa số nguyên tố, nên vẫn hoạt động dù bỏ RSA.",
+        "Kịch bản 2 (Dùng khóa chia sẻ trước qua kênh vật lý): Ngân hàng quay lại mô hình phát sổ mã khóa đối xứng AES dùng một lần hoặc thẻ chip vật lý tại quầy cho từng khách hàng thay vì thiết lập kết nối tin cậy tức thì trên mạng."
+      ],
+      "limitations": "Thí nghiệm tư tưởng giả định sự biến mất mang tính quy ước đối với các số nguyên tố > 100 để cô lập vai trò của chúng trong mật mã học, vì trong số học Peano tập số nguyên tố luôn vô hạn theo chứng minh phản chứng của Euclid."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-011",
+      "title": "So sánh không gian khóa RSA khi giới hạn nguyên tố <= 100 với chuẩn 2048 bit",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "N = p \\cdot q \\quad ; \\quad \\phi(N) = (p - 1)(q - 1) \\quad ; \\quad e \\cdot d \\equiv 1 \\pmod{\\phi(N)}",
+      "steps": [
+        {
+          "label": "Bước 1: Đếm số nguyên tố và cặp khóa khả dĩ khi p, q <= 100",
+          "expression": "pi(100) = 25 ; số cặp không phân biệt thứ tự = 25 x 26 / 2",
+          "result": "300 cặp p != q (N tối đa = 89 x 97 = 8.633)",
+          "note": "Toàn bộ không gian khóa nhỏ hơn 14 bit và dò vét tức thì"
+        },
+        {
+          "label": "Bước 2: So sánh với mật độ số nguyên tố ở ngưỡng chuẩn NIST 1024 bit",
+          "expression": "Theo định lý số nguyên tố: pi(x) ~ x / ln(x) tại x = 2^1024",
+          "result": "Khoảng 2,5 x 10^305 số nguyên tố quanh ngưỡng 1024 bit",
+          "note": "Nguồn cung số nguyên tố khổng lồ giúp hai người dùng không bao giờ chọn trùng khóa"
+        },
+        {
+          "label": "Bước 3: Đối chiếu độ phức tạp phá khóa cổ điển",
+          "expression": "25 phép chia thử (p <= 97) vs ~2^112 phép tính GNFS (RSA-2048)",
+          "result": "Chênh lệch độ khó hơn 10^32 lần",
+          "note": "Làm sụp đổ tức thời giao thức trao đổi khóa và chữ ký số RSA nếu thiếu số nguyên tố lớn"
+        }
+      ],
+      "uncertaintyRange": "Thời gian chạy thuật toán GNFS thực tế trên khóa 2048 bit chỉ có thể ước lượng ngoại suy từ kỷ lục phân tích khóa 829 bit (RSA-250 năm 2020 mất ~2.700 năm lõi CPU).",
+      "independentCheck": "Kiểm chứng bằng đếm trực tiếp tập số nguyên tố <= 100: {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97} gồm đúng 25 số."
+    },
+    "heroAssetId": "diag-v11-16-tls-handshake",
+    "visualAssetIds": ["diag-v11-16-tls-handshake", "diag-20-internet-packets"],
+    "videoIds": ["1rQEGKjcVEM"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-11",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại số học đồng dư, hàm Euler phi(N) và trực giác tạo khóa công khai RSA."
+      },
+      {
+        "lessonId": "les-dd-04-02",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu thuật toán Euclid mở rộng và đệm an toàn OAEP trong triển khai RSA thực tế."
+      },
+      {
+        "lessonId": "les-dd-20",
+        "relation": "contrasts_case",
+        "noteVi": "Xem cách RSA và Diffie-Hellman bảo vệ bắt tay TLS 1.3 cùng giải pháp mật mã hậu lượng tử."
+      }
+    ],
+    "aliases": [
+      "neu so nguyen to lon bien mat",
+      "mat ma ngan hang rsa va so nguyen to",
+      "tai sao rsa can so nguyen to lon"
+    ],
+    "tags": ["số nguyên tố", "mã hóa RSA", "an toàn ngân hàng", "mật mã khóa công khai"],
+    "claimIds": ["clm-wi-20-011-a", "clm-wi-20-011-b"],
+    "sourceIds": ["src-wi-50", "src-mit-ocw"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-012",
+    "slug": "neu-dong-xu-da-ra-9-lan-ngua-lien-tiep-thi-lan-thu-10-co-de-ra-sap-hon",
+    "question": "Nếu bạn đặt cược vào đồng xu đã ra 9 lần mặt ngửa liên tiếp thì lần thứ 10 dễ ra mặt sấp hơn?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-08", "dom-20"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Tính độc lập thống kê không trí nhớ và bác bỏ ngụy biện con bạc",
+    "hypothesisSummary": "Phân biệt xác suất tiên nghiệm của một chuỗi 10 lần tung (1/1.024) với xác suất có điều kiện ở lần tung thứ 10 (đúng 50%), giải thích cơ chế pha loãng của định luật số lớn và bẫy ngụy biện con bạc.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Sau 9 lần mặt ngửa liên tiếp, xác suất lần tung thứ 10 của đồng xu công bằng ra mặt sấp vẫn đúng 50%?",
+        "verdictVi": "Đúng tuyệt đối: đồng xu vật lý không có bộ nhớ nên kết quả quá khứ không thể làm thay đổi phân bố của lần tung hiện tại.",
+        "isPlausible": true
+      },
+      {
+        "label": "Vì chuỗi 10 lần ngửa có xác suất chỉ 1/1.024 nên lần thứ 10 bắt buộc có hơn 99% cơ hội ra sấp để bù lại?",
+        "verdictVi": "Ngụy biện con bạc: con số 1/1.024 là xác suất của cả chuỗi ngay từ khi chưa tung lần nào, không phải xác suất của riêng bước thứ 10.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu bạn không chắc đồng xu có công bằng hay không, thấy 9 lần ngửa liên tiếp lại gợi ý đồng xu thiên về ngửa?",
+        "verdictVi": "Chính xác theo suy luận Bayes: khi nghi ngờ đồng xu bị gian lận, dữ liệu 9 lần ngửa làm tăng niềm tin rằng lần 10 dễ ra ngửa tiếp chứ không phải ra sấp.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử một chuỗi tung đồng xu đã ghi nhận 9 kết quả liên tiếp đều là mặt ngửa và người chơi chuẩn bị đặt cược cho lần tung thứ 10."
+      ],
+      "unchanged": [
+        "Giữ nguyên tính đối xứng vật lý của đồng xu công bằng (xác suất p = 0,5 cho mỗi mặt) và tính độc lập thống kê giữa các lần tung tách biệt."
+      ],
+      "parameters": [
+        {
+          "name": "Xác suất tiên nghiệm thấy 10 mặt ngửa trước khi tung",
+          "symbol": "P(10N)",
+          "value": "0,0977%",
+          "unit": "tỷ lệ (1/1.024)",
+          "basis": "derived",
+          "sourceId": "src-wi-26"
+        },
+        {
+          "name": "Xác suất lần 10 ra mặt sấp sau khi đã có 9 lần ngửa",
+          "symbol": "P(S_10 | 9N)",
+          "value": "50,0%",
+          "unit": "tỷ lệ (1/2)",
+          "basis": "derived",
+          "sourceId": "src-wi-26"
+        },
+        {
+          "name": "Sai lệch tỷ lệ còn lại nếu tung thêm 10.000 lần nữa",
+          "symbol": "delta p",
+          "value": "0,09%",
+          "unit": "điểm phần trăm",
+          "basis": "derived",
+          "sourceId": "src-wi-26"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tính chất không trí nhớ (Memorylessness) của các biến cố Bernoulli độc lập",
+      "Sự khác biệt giữa xác suất đồng thời P(A và B) và xác suất có điều kiện P(B | A)",
+      "Cơ chế pha loãng của định luật số lớn (dilution) thay vì bù trừ chủ động (compensation)"
+    ],
+    "shortAnswer": "Không hề dễ ra mặt sấp hơn: ở lần tung thứ 10, xác suất ra mặt sấp của đồng xu công bằng vẫn đứng yên tại đúng 50%. Việc xuất hiện 9 mặt ngửa trước đó không tạo ra bất kỳ lực kéo hay món nợ xác suất nào ép đồng xu phải đảo chiều.\n\nCon số hiếm hoi 1/1.024 là xác suất đoán trúng cả chuỗi 10 lần ngửa từ vạch xuất phát. Một khi 9 lần đầu đã an bài trong quá khứ, nhánh lịch sử đã thu hẹp lại còn duy nhất 2 khả năng ngang nhau ở bước thứ 10: Sấp hoặc Ngửa.",
+    "quickLayer": "Niềm tin rằng 'sau một chuỗi dài ra Ngửa thì lần tới chắc chắn đến lượt Sấp' nổi tiếng với tên gọi ngụy biện con bạc (gambler's fallacy). Người mắc bẫy này thường trích dẫn nhầm định luật số lớn, nghĩ rằng vũ trụ phải cân bằng tỷ lệ sấp ngửa ngay lập tức ở những lượt tiếp theo.\n\nThực tế, định luật số lớn không hề trả nợ bằng cách bẻ cong xác suất ván sau. Nó chỉ đơn giản làm loãng chênh lệch 9 lượt ban đầu khi cộng thêm hàng chục nghìn lượt tung mới hoàn toàn cân bằng 50/50.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn bước vào một con đường có đúng hai ngã rẽ cuối cùng, sau khi đã đi qua 9 ngã tư liên tiếp toàn rẽ trái. Chín ngã tư phía sau lưng bạn đã là chuyện quá khứ đóng băng thành một con đường duy nhất.\n\nĐứng trước ngã rẽ thứ 10, cánh cổng bên trái và bên phải vẫn rộng mở y hệt nhau. Tấm biển chỉ đường ở ngã tư thứ 10 không hề có chiếc camera nào đếm xem trước đó bạn đã rẽ trái bao nhiêu lần.",
+      "mechanism": "Ngụy biện con bạc nảy sinh do đánh tráo hai khái niệm xác suất khác nhau. Trước khi tung bất kỳ lần nào, xác suất xảy ra toàn bộ chuỗi 10 mặt ngửa là $P(9N \\cap N_{10}) = (1/2)^{10} = 1/1.024$. Nhưng một khi biến cố $9N$ (9 lần đầu đều Ngửa, xác suất $1/512$) đã thực sự diễn ra, công thức xác suất có điều kiện tính cho bước thứ 10 là:\n\n$$P(N_{10} \\mid 9N) = \\frac{P(9N \\cap N_{10})}{P(9N)} = \\frac{1/1.024}{1/512} = \\frac{1}{2}$$\n\nChín lần tung cũ triệt tiêu sạch ở cả tử số lẫn mẫu số.",
+      "consequences": "Trong thực tế tài chính, sòng bạc và dự báo rủi ro, ngụy biện con bạc gây ra những quyết định sai lầm đắt giá. Sự kiện lịch sử nổi tiếng xảy ra tại sòng bạc Monte Carlo ngày 18/8/1913 khi bàn roulette quay ra ô đen liên tiếp 26 lần: hàng loạt người chơi đổ dồn tiền đặt cửa đỏ từ lần thứ 15 trở đi với niềm tin 'chắc chắn sắp đảo chiều' và thua trắng hàng triệu franc.\n\nTrên thị trường chứng khoán hay trong đánh giá phong độ thể thao, tin rằng cổ phiếu vừa giảm 5 phiên liên tiếp tự động phải tăng phiên thứ 6 cũng là cùng một cái bẫy tâm lý nếu bỏ qua các yếu tố cơ bản.",
+      "surprisingFinding": "Nếu đồng xu không được kiểm định chắc chắn là công bằng (như đồng xu lạ ngoài đời), quan sát thấy 9 lần ngửa liên tiếp là bằng chứng cực mạnh (tỷ lệ khả năng 512 chọi 1) cho thấy đồng xu có thể bị lệch hoặc có hai mặt ngửa. Khi đó, đặt cược lần thứ 10 ra NGỬA TIẾP mới là lựa chọn Bayes hợp lý hơn, hoàn toàn trái ngược với ngụy biện con bạc."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét dãy biến cố độc lập cùng phân bố $X_i \\in \\{0, 1\\}$ với $P(X_i = 1) = 0,5$. Giả sử $9$ lần đầu đạt $S_9 = 9$ (tức $100\\%$ Ngửa, chênh lệch tuyệt đối $\\Delta_9 = +9$). Nếu tung thêm $M$ lần nữa với kỳ vọng $\\mathbb{E}[X_i] = 0,5$, chênh lệch tuyệt đối kỳ vọng sau $9 + M$ lần vẫn giữ nguyên là $\\mathbb{E}[S_{9+M} - (9+M)/2] = +4,5$. Tuy nhiên, tỷ lệ mặt ngửa kỳ vọng hội tụ về $0,5$ nhờ phép chia cho tổng số lần thử:\n\n$$\\mathbb{E}\\left[\\frac{S_{9+M}}{9+M}\\right] = 0,5 + \\frac{4,5}{9+M}$$\n\nVới $M = 10.000$, số dư $4,5 / 10.009 \\approx 0,045\\%$ tự động mờ dần về $0$ mà không cần bất kỳ lực bù trừ âm nào ở từng bước $X_i$ riêng lẻ.",
+      "sensitivityAndEdgeCases": "Khác với phép thử có hoàn lại (tung đồng xu, quay roulette), ngụy biện con bạc KHÔNG còn là ngụy biện nếu chuyển sang quá trình lấy mẫu KHÔNG hoàn lại có bộ nhớ vật lý. Ví dụ trong bộ bài Tây 52 lá (26 đỏ, 26 đen), nếu đã rút ra liên tiếp 9 lá bài đều màu đỏ mà không nhét lại vào bộ bài, số lá đen còn lại là 26 trên tổng số 43 lá còn lại.\n\nLúc này xác suất lá thứ 10 có màu đen thực sự tăng lên thành $26/43 \\approx 60,47\\%$. Vì vậy, kiểm tra xem hệ thống có 'bộ nhớ hữu hạn không hoàn lại' hay 'độc lập hoàn toàn' là bước tiên quyết trước khi kết luận.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (So sánh với đồng xu gian lận trong mô hình Bayes): Giả sử trong túi có 99 đồng xu công bằng (p = 0,5) và 1 đồng xu hai mặt ngửa (p = 1,0). Sau 9 lần ngửa liên tiếp, xác suất bạn đang cầm đồng xu hai mặt ngửa nhảy vọt từ 1% lên 1 / (1 + 99 x 2^-9) ~ 83,8%, đẩy xác suất lần 10 ra ngửa lên ~91,9%.",
+        "Kịch bản 2 (Hiệu ứng bàn tay nóng trong thể thao): Người xem bóng rổ thường tin cầu thủ vừa ném trúng 5 quả liên tiếp sẽ trúng tiếp (ngược chiều ngụy biện con bạc), dù phân tích thống kê của Gilovich, Vallone và Tversky cho thấy nhiều chuỗi ghi điểm thực chất nằm sát phân bố ngẫu nhiên độc lập."
+      ],
+      "limitations": "Khẳng định xác suất giữ nguyên 50% chỉ đúng tuyệt đối khi đồng xu công bằng hoàn toàn, lực tung đủ ngẫu nhiên và không có sự can thiệp vật lý làm biến dạng đồng xu qua các lần rơi."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-012",
+      "title": "Tính xác suất có điều kiện ở bước thứ 10 và sự pha loãng của định luật số lớn",
+      "modelType": "probabilistic",
+      "formulaLatex": "P(S_{10} \\mid 9N) = \\frac{P(9N \\cap S_{10})}{P(9N)} = \\frac{1/1024}{1/512} = 0,5",
+      "steps": [
+        {
+          "label": "Bước 1: Xác suất cả chuỗi 10 lần ngửa tính từ đầu (chưa tung lần nào)",
+          "expression": "P(10N) = (1/2)^10 = 1 / 1.024",
+          "result": "0,0977% (~1 phần nghìn)",
+          "note": "Đây là xác suất của toàn chuỗi 10 bước, không phải xác suất riêng bước cuối"
+        },
+        {
+          "label": "Bước 2: Xác suất có điều kiện tại bước thứ 10 khi 9 lần đầu đã ra ngửa",
+          "expression": "P(S_10 | 9N) = 1 - (1/1.024) / (1/512)",
+          "result": "50,0% (1/2)",
+          "note": "Mỗi bước trong chuỗi độc lập luôn giữ nguyên xác suất 0,5"
+        },
+        {
+          "label": "Bước 3: Kiểm tra tỷ lệ mặt ngửa sau khi tung thêm 10.000 lần bình thường",
+          "expression": "(9 + 5.000) / (9 + 10.000)",
+          "result": "50,045% (chỉ lệch +0,045 điểm phần trăm)",
+          "note": "Định luật số lớn pha loãng sai lệch cũ qua mẫu mới chứ không bù trừ bằng mặt sấp"
+        }
+      ],
+      "uncertaintyRange": "Trong thực nghiệm mô phỏng 1.000 chuỗi bắt đầu sau 9 lần ngửa trên sim-wi-20, tỷ lệ lần thứ 10 ra sấp dao động ngẫu nhiên quanh 50% với sai số chuẩn ~1,58%.",
+      "independentCheck": "Kiểm chứng bằng cây nhị phân: tổng xác suất nhánh (9N + S10) bằng nhánh (9N + N10), mỗi nhánh đều bằng 1/1.024, nên xác suất điều kiện chia đôi hoàn hảo 50/50."
+    },
+    "heroAssetId": "diag-wi-043-coin-streak-law",
+    "visualAssetIds": ["diag-wi-043-coin-streak-law", "comic-wi-20"],
+    "videoIds": ["AYnJv68T3MM"],
+    "simulationId": "sim-wi-20",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại định luật số lớn và sự độc lập giữa các phép thử trong mô hình xác suất chuẩn."
+      },
+      {
+        "lessonId": "les-04-04",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách tính xác suất có điều kiện và suy luận Bayes khi nghi ngờ đồng xu thiên lệch."
+      },
+      {
+        "lessonId": "les-08-02",
+        "relation": "contrasts_case",
+        "noteVi": "Phân tích thiên kiến nhận thức khiến bộ não đánh đồng ngẫu nhiên ngắn hạn với cân bằng 50/50."
+      },
+      {
+        "lessonId": "les-04-22",
+        "relation": "analogous_hypothesis",
+        "noteVi": "Phân biệt ngụy biện con bạc với hiện tượng hồi quy về giá trị trung bình trong thống kê."
+      }
+    ],
+    "aliases": [
+      "nguy bien con bac gambler fallacy",
+      "tung dong xu 9 lan ngua lan 10 ra sap",
+      "su kien monte carlo 1913 roulette"
+    ],
+    "tags": ["ngụy biện con bạc", "xác suất độc lập", "định luật số lớn", "Bayes"],
+    "claimIds": ["clm-wi-20-012-a", "clm-wi-20-012-b"],
+    "sourceIds": ["src-wi-26", "src-apa-memory-cognition"],
+    "lastReviewedDate": "2026-12-05"
+  }
+]

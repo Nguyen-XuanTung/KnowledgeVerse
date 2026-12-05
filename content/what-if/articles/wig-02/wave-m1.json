@@ -1,0 +1,935 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-02-007",
+    "slug": "neu-mat-troi-bong-nhien-tat-anh-sang-hoan-toan-trong-1-tuan",
+    "question": "Nếu Mặt Trời bỗng nhiên tắt ánh sáng hoàn toàn trong 1 tuần?",
+    "groupId": "wig-02",
+    "primaryDomainId": "dom-01",
+    "secondaryDomainIds": ["dom-02", "dom-11"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng giả định ngắt tạm thời bức xạ Mặt Trời trong 7 ngày",
+    "hypothesisSummary": "Giả định công suất phát sáng và bức xạ nhiệt của Mặt Trời giảm về 0 trong đúng 7 ngày liên tiếp rồi khôi phục bình thường, trong khi khối lượng Mặt Trời, quỹ đạo hành tinh và cấu trúc khí quyển, đại dương giữ nguyên.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "simplified_model",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Ngay khoảnh khắc Mặt Trời tắt sáng, bầu trời trên Trái Đất tối đen tức thì?",
+        "verdictVi": "Sai: ánh sáng mất 499 giây (8 phút 19 giây) để vượt qua quãng đường 1 AU, nên chúng ta vẫn thấy nắng thêm hơn 8 phút.",
+        "isPlausible": false
+      },
+      {
+        "label": "Toàn bộ đại dương đóng băng thành khối đá đặc cứng chỉ sau 7 ngày tối?",
+        "verdictVi": "Sai: lớp nước mặt đại dương có nhiệt dung diện tích lớn gấp hơn 20 lần đất liền nên sau 1 tuần chỉ nguội đi chưa tới 1 độ C.",
+        "isPlausible": false
+      },
+      {
+        "label": "Bề mặt đất liền tụt xuống quanh hoặc dưới 0 độ C vào cuối tuần tối, còn quang hợp tạm ngừng hoàn toàn?",
+        "verdictVi": "Đúng: đất đá có quán tính nhiệt thấp nên mất nhiệt nhanh theo bức xạ Stefan-Boltzmann, kéo nhiều vùng lục địa xuống dưới điểm đóng băng.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Hằng số Mặt Trời tại 1 AU (1.361 W/m^2) giảm đột ngột về 0 W/m^2 trong đúng 7 ngày (168 giờ) rồi bật sáng trở lại."
+      ],
+      "unchanged": [
+        "Giữ nguyên khối lượng Mặt Trời (1,989 x 10^30 kg), quỹ đạo Trái Đất và Mặt Trăng, thành phần khí quyển, địa nhiệt (0,09 W/m^2) và nhiệt dung đại dương."
+      ],
+      "parameters": [
+        {
+          "name": "Thời gian ánh sáng truyền qua 1 AU",
+          "symbol": "t_light",
+          "value": "499",
+          "unit": "giây (~8 phút 19 giây)",
+          "basis": "derived",
+          "sourceId": "src-wi-01"
+        },
+        {
+          "name": "Nhiệt dung diện tích lục địa hiệu dụng",
+          "symbol": "C_land",
+          "value": "1,2 x 10^7",
+          "unit": "J/(m^2.K)",
+          "basis": "assumed",
+          "uncertainty": "tương ứng tầng đất mặt tham gia trao đổi nhiệt tuần đầu trong sim-wi-32"
+        },
+        {
+          "name": "Nhiệt dung lớp xáo trộn đại dương",
+          "symbol": "C_ocean",
+          "value": "2,5 x 10^8",
+          "unit": "J/(m^2.K)",
+          "basis": "measured",
+          "sourceId": "src-wi-16"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Giới hạn tốc độ truyền tương tác điện từ trong chân không (c = 299.792 km/s)",
+      "Định luật bức xạ nhiệt Stefan-Boltzmann (F = epsilon sigma T^4)",
+      "Quán tính nhiệt và chênh lệch nhiệt dung riêng giữa nước biển và đất đá"
+    ],
+    "shortAnswer": "Trong 8 phút 19 giây đầu tiên sau khi Mặt Trời tắt, Trái Đất vẫn đón ánh nắng bình thường vì photon cuối cùng còn đang trên đường tới. Khi bóng tối ập xuống, bầu trời mất màu xanh tán xạ, Mặt Trăng biến mất 1,3 giây sau đó và quá trình quang hợp ngừng hẳn.\n\nSau 7 ngày, bề mặt đất liền nguội nhanh xuống quanh hoặc dưới 0 độ C, nhưng đại dương chỉ giảm chưa tới 1 độ C nhờ nhiệt dung khổng lồ nên sự sống chưa bị hủy diệt khi nắng trở lại.",
+    "quickLayer": "Mỗi giây không có nắng, Trái Đất vẫn phát tán khoảng 240 đến 350 W nhiệt bức xạ hồng ngoại trên mỗi mét vuông ra khoảng không vũ trụ lạnh 2,7 K. Lớp đất đá khô ráo trên lục địa giữ nhiệt rất kém nên nhiệt độ tụt thẳng xuống dưới điểm đóng băng chỉ trong vài ngày đến một tuần.\n\nNgược lại, lớp nước xáo trộn sâu hàng chục mét ở đại dương tích trữ lượng nhiệt lớn gấp hơn 20 lần đất liền, đóng vai trò bình giữ nhiệt khổng lồ giúp biển chỉ hơi se lạnh và sưởi ấm vùng ven bờ suốt tuần tối.",
+    "exploreLayer": {
+      "intuition": "Hãy chạm tay vào hai chiếc nồi vừa nhấc khỏi bếp: chiếc nồi gang mỏng nguội ngắt chỉ sau ít phút, còn nồi nước sôi đặt bên cạnh vẫn bốc hơi nóng hàng giờ sau đó. Lục địa và đại dương trên Trái Đất phản ứng y hệt như vậy khi bếp sưởi Mặt Trời đột ngột tắt ngúm.",
+      "mechanism": "Ở khoảng cách 149,6 triệu km, tín hiệu ánh sáng mất 499 giây mới chạm tầng khí quyển trên. Một khi bóng tối bao trùm, lớp khí quyển không còn tán xạ ánh sáng xanh ban ngày nữa nên các ngôi sao hiện rõ cả giữa trưa, còn nhiệt lượng bề mặt chỉ còn thoát ra ngoài qua bức xạ hồng ngoại theo lũy thừa bậc bốn của nhiệt độ tuyệt đối.\n\nTrong mô hình cân bằng năng lượng như sim-wi-32, mật độ công suất thoát nhiệt ban đầu vào khoảng 352 W/m^2 ở mặt đất 15 độ C (hoặc ~240 W/m^2 nếu tính cả lớp đệm hiệu ứng nhà kính). Vì nhiệt dung diện tích đất liền chỉ cỡ 1,2 x 10^7 J/(m^2.K), đất liền tụt khoảng 2 độ C mỗi ngày đầu và chạm ngưỡng đóng băng sau khoảng 6 đến 7 ngày, còn dòng địa nhiệt 0,09 W/m^2 từ lòng đất nhỏ hơn bức xạ Mặt Trời gần 3.800 lần nên gần như vô lực.",
+      "consequences": "Trong 7 ngày tối, thảm thực vật và thực vật phù du đại dương tạm ngừng quang hợp; lưới điện mặt trời mất sạch nguồn phát trong khi nhu cầu sưởi ấm tăng vọt gây áp lực nặng lên hệ thống năng lượng hóa thạch và hạt nhân. Bão nhiệt đới tắt nhanh vì mất hơi ấm bốc hơi thúc đẩy đối lưu, còn sương giá và băng mỏng xuất hiện rộng khắp vùng nội địa ôn đới.\n\nKhi Mặt Trời bật sáng trở lại vào ngày thứ tám, khối nhiệt còn giữ nguyên trong đại dương và lớp vỏ đất nông giúp khí hậu phục hồi chỉ trong vài tuần mà không đẩy Trái Đất vào kỷ băng hà vĩnh viễn.",
+      "surprisingFinding": "Khối lượng Mặt Trời không đổi nên lực hấp dẫn giữ Trái Đất quay quanh Mặt Trời hoàn toàn nguyên vẹn; mặt trăng ban đêm biến mất hoàn toàn vì nó chỉ phản chiếu ánh nắng chứ không tự phát sáng."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Phương trình hạ nhiệt bức xạ cho bề mặt có nhiệt dung diện tích $C$ và độ phát xạ $\\varepsilon$ là $C \\frac{dT}{dt} = -\\varepsilon \\sigma (T^4 - T_{\\text{space}}^4)$, với $\\sigma = 5{,}6704 \\times 10^{-8}\\text{ W}\\cdot\\text{m}^{-2}\\cdot\\text{K}^{-4}$ và $T_{\\text{space}} \\approx 2{,}7\\text{ K}$.\n\nTại $T_0 = 288{,}15\\text{ K}$ ($15\\,^\\circ\\text{C}$) với $\\varepsilon = 0{,}9$, thông lượng thoát nhiệt đầu đạt $F_0 \\approx 351{,}8\\text{ W/m}^2$. Với đất liền $C_{\\text{land}} = 1{,}2 \\times 10^7\\text{ J}/(\\text{m}^2\\cdot\\text{K})$, sau $7\\text{ ngày}$ ($604.800\\text{ s}$) nhiệt độ hạ xuống khoảng $-0{,}88\\,^\\circ\\text{C}$, còn đại dương $C_{\\text{ocean}} = 2{,}5 \\times 10^8\\text{ J}/(\\text{m}^2\\cdot\\text{K})$ chỉ giảm khoảng $0{,}85\\,^\\circ\\text{C}$ xuống $14{,}15\\,^\\circ\\text{C}$.",
+      "sensitivityAndEdgeCases": "Nếu tính thêm vai trò giữ nhiệt của hơi nước và CO2 trong khí quyển thực (hiệu ứng nhà kính làm độ phát xạ hiệu dụng nhìn từ đỉnh khí quyển giảm về $\\varepsilon_{\\text{eff}} \\approx 0{,}61$, ứng với $F_{\\text{OLR}} \\approx 240\\text{ W/m}^2$), thời gian trung bình để nhiệt độ bề mặt toàn cầu giảm xuống $0\\,^\\circ\\text{C}$ kéo dài thêm vài ngày, nhưng nội địa lục địa khô hanh vào mùa đông vẫn rớt xuống dưới âm $10\\,^\\circ\\text{C}$ trước hết tuần.",
+      "alternativeScenarios": [
+        "Kịch bản A (Tắt sáng đúng 7 ngày): Đất liền đóng băng lớp mặt, cây cối rụng lá hoặc chịu rét, đại dương giữ ấm và toàn hệ sinh thái phục hồi nhanh khi nắng trở lại.",
+        "Kịch bản B (Tắt sáng kéo dài 1 năm trở lên): Nhiệt độ trung bình toàn cầu rơi xuống dưới âm 70 độ C, mặt biển đóng băng dày hàng chục mét nhưng nước sâu vẫn lỏng nhờ địa nhiệt."
+      ],
+      "limitations": "Mô hình một lớp đồng nhất bỏ qua nhiệt ẩn ngưng tụ hơi nước, sự thay đổi độ che phủ mây theo thời gian và đối lưu gió ấm từ đại dương thổi vào các dải đất ven biển."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-02-007",
+      "title": "Tính thời gian truyền tối và mức sụt nhiệt lục địa so với đại dương sau 7 ngày",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\frac{dT}{dt} = -\\frac{\\varepsilon \\sigma (T^4 - T_{\\text{space}}^4)}{C}",
+      "steps": [
+        {
+          "label": "Tính thời gian photon cuối cùng đi từ Mặt Trời tới Trái Đất",
+          "expression": "t = 1,496 x 10^11 m / 2,9979 x 10^8 m/s",
+          "result": "499 giây (8 phút 19 giây)",
+          "note": "Trái Đất chỉ tối đi sau hơn 8 phút kể từ lúc Mặt Trời tắt"
+        },
+        {
+          "label": "Tính mức sụt nhiệt bề mặt đất liền sau 7 ngày (C = 1,2 x 10^7 J/m^2.K)",
+          "expression": "T(7 ngày) từ 288,15 K với F_0 ~ 351,8 W/m^2",
+          "result": "-0,88 độ C (giảm 15,88 K)",
+          "note": "Đất liền chạm ngưỡng đóng băng sau khoảng 6 đến 7 ngày"
+        },
+        {
+          "label": "Tính mức sụt nhiệt lớp mặt đại dương sau 7 ngày (C = 2,5 x 10^8 J/m^2.K)",
+          "expression": "T_ocean(7 ngày) với nhiệt dung gấp 20,8 lần đất liền",
+          "result": "14,15 độ C (chỉ giảm ~0,85 K)",
+          "note": "Đại dương hoàn toàn chưa đóng băng trong tuần đầu tiên"
+        }
+      ],
+      "outputLabel": "Nhiệt độ lục địa sau 7 ngày tối nắng",
+      "outputUnit": "độ C",
+      "uncertaintyRange": "Từ -5 độ C đến +4 độ C tùy độ che phủ mây, gió ven biển và hiệu ứng nhà kính địa phương",
+      "independentCheck": "Kiểm chứng thứ nguyên: W/m^2 chia J/(m^2.K) cho K/s; kết quả khớp chính xác mô phỏng số sim-wi-32."
+    },
+    "heroAssetId": "diag-11-greenhouse",
+    "visualAssetIds": [
+      "diag-11-greenhouse",
+      "diag-wi-020-no-clouds-albedo",
+      "ast-earth-apollo17"
+    ],
+    "videoIds": ["gLZJlf5rHVs"],
+    "simulationId": "sim-wi-32",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại cân bằng bức xạ Trái Đất và vai trò giữ nhiệt của khí quyển."
+      },
+      {
+        "lessonId": "les-02-13",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách truyền nhiệt bức xạ một chiều và phân bố năng lượng nhiệt."
+      },
+      {
+        "lessonId": "les-11-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Tìm hiểu nhiệt dung khổng lồ của đại dương trong điều hòa khí hậu."
+      }
+    ],
+    "aliases": [
+      "mat troi tat sang 1 tuan",
+      "mat troi bien mat anh sang 7 ngay",
+      "trai dat lanh di bao nhieu khi tat nang"
+    ],
+    "tags": ["bức xạ Stefan-Boltzmann", "nhiệt dung đại dương", "Mặt Trời", "tốc độ ánh sáng"],
+    "claimIds": ["clm-wi-02-007-a", "clm-wi-02-007-b"],
+    "sourceIds": ["src-wi-13", "src-wi-01", "src-wi-16"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-02-008",
+    "slug": "neu-mat-troi-bien-thanh-ho-den-cung-khoi-luong-1-m-sun",
+    "question": "Nếu Mặt Trời biến thành hố đen cùng khối lượng 1 M_sun?",
+    "groupId": "wig-02",
+    "primaryDomainId": "dom-01",
+    "secondaryDomainIds": ["dom-02", "dom-11"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng thay Mặt Trời bằng hố đen tĩnh có khối lượng không đổi 1 M_sun",
+    "hypothesisSummary": "Giả định toàn bộ khối lượng Mặt Trời (1,989 x 10^30 kg) bị nén vào bên trong bán kính Schwarzschild (~2,95 km) thành một hố đen không quay và không phát sáng, trong khi quỹ đạo các hành tinh ở xa hoàn toàn giữ nguyên.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Trái Đất và các hành tinh sẽ bị hố đen Mặt Trời hút tụt vào trong vài ngày?",
+        "verdictVi": "Sai: theo định lý Birkhoff, trường hấp dẫn ngoài của vật cầu 1 M_sun tại 1 AU hoàn toàn không đổi nên quỹ đạo Trái Đất giữ nguyên.",
+        "isPlausible": false
+      },
+      {
+        "label": "Bán kính chân trời sự kiện của hố đen nặng bằng Mặt Trời chỉ rộng khoảng 2,95 km?",
+        "verdictVi": "Đúng: thay 1 M_sun vào công thức R_s = 2GM/c^2 cho chân trời sự kiện có bán kính xấp xỉ 2,95 km (đường kính gần 6 km).",
+        "isPlausible": true
+      },
+      {
+        "label": "Mặt đất đóng băng sâu sau vài tháng, nhưng nước lỏng vẫn tồn tại lâu dài dưới đáy biển sâu?",
+        "verdictVi": "Đúng: lớp băng dày trên mặt biển đóng vai trò áo cách nhiệt giúp địa nhiệt đáy đại dương duy trì nước lỏng quanh miệng phun thủy nhiệt.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Mặt Trời bị nén thành hố đen Schwarzschild khối lượng 1 M_sun (bán kính chân trời 2,95 km), cắt đứt hoàn toàn bức xạ 1.361 W/m^2."
+      ],
+      "unchanged": [
+        "Giữ nguyên tổng khối lượng trung tâm (1,989 x 10^30 kg), vận tốc quỹ đạo Trái Đất (29,78 km/s tại 1 AU) và các định luật thuyết tương đối rộng."
+      ],
+      "parameters": [
+        {
+          "name": "Bán kính Schwarzschild cho 1 M_sun",
+          "symbol": "R_s",
+          "value": "2,95",
+          "unit": "km",
+          "basis": "derived",
+          "sourceId": "src-wi-38"
+        },
+        {
+          "name": "Gia tốc hấp dẫn Mặt Trời tại quỹ đạo 1 AU",
+          "symbol": "g_orbit",
+          "value": "5,93 x 10^-3",
+          "unit": "m/s^2",
+          "basis": "derived",
+          "sourceId": "src-wi-01"
+        },
+        {
+          "name": "Nhiệt độ bức xạ Hawking của hố đen 1 M_sun",
+          "symbol": "T_H",
+          "value": "6,17 x 10^-8",
+          "unit": "K",
+          "basis": "derived",
+          "uncertainty": "quá nhỏ so với nền vi sóng vũ trụ 2,7 K nên không phát nhiệt hữu ích"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định lý Birkhoff trong thuyết tương đối rộng về nghiệm chân không đối xứng cầu",
+      "Công thức bán kính Schwarzschild (R_s = 2GM / c^2)",
+      "Định luật Kepler và cân bằng bức xạ nhiệt Stefan-Boltzmann"
+    ],
+    "shortAnswer": "Trái Đất hoàn toàn KHÔNG bị hút vào hố đen nếu Mặt Trời biến thành hố đen cùng khối lượng 1 M_sun. Chân trời sự kiện mới chỉ có bán kính 2,95 km, nhưng theo định lý Birkhoff trong thuyết tương đối rộng, trường hấp dẫn bên ngoài ở khoảng cách 1 AU hoàn toàn không thay đổi nên Trái Đất vẫn quay đúng 365,25 ngày mỗi năm.\n\nThảm họa thực sự là mất vĩnh viễn nguồn sáng nhiệt 1.361 W/m^2, khiến đất liền đóng băng trong một tuần và đại dương phủ băng dày sau nhiều tháng.",
+    "quickLayer": "Nhiều bộ phim khoa học viễn tưởng miêu tả hố đen như chiếc máy hút bụi vũ trụ nuốt sạch mọi thứ quanh nó, nhưng thực chất lực hút ở khoảng cách xa chỉ phụ thuộc vào tổng khối lượng chứ không phụ thuộc kích thước vật thể. Dù Mặt Trời co từ bán kính 696.340 km xuống một chấm tối rộng chưa tới 6 km, lực kéo lên Trái Đất tại 150 triệu km vẫn giữ nguyên từng newton.\n\nMối nguy chết người đến từ bóng tối và giá lạnh vĩnh viễn: không còn nhiệt hạch, Trái Đất nguội nhanh xuống dưới âm 70 độ C trong năm đầu tiên.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung một quả cân sắt 10 kg đặt ở đầu sợi dây dài 10 mét và được quay tròn quanh tay bạn. Nếu quả cân đó bỗng thu nhỏ lại thành một viên bi vonfram nặng đúng 10 kg, lực căng trên sợi dây và đường bay tròn của nó chẳng hề thay đổi.",
+      "mechanism": "Trong thuyết tương đối rộng, định lý Birkhoff khẳng định mọi vật thể đối xứng cầu đứng yên đều tạo ra cùng một độ cong không thời gian Schwarzschild ở vùng chân không bên ngoài nó. Bán kính Mặt Trời hiện tại là 696.340 km, còn bán kính chân trời sự kiện cho 1 M_sun là 2,95 km; nghĩa là không gian từ khoảng cách 696.340 km trở ra tới tận 1 AU (149,6 triệu km) vẫn giữ nguyên gia tốc hấp dẫn 0,00593 m/s^2.\n\nLực hút tương đối tính chỉ khác biệt rõ rệt ở vùng sát bán kính vài chục kilomet quanh tâm hố đen, nơi quỹ đạo tiến động mạnh hoặc rơi xoắn vào chân trời. Về mặt nhiệt học, Mặt Trời không đủ khối lượng để tự sụp đổ thành hố đen ngoài tự nhiên (ngôi sao ban đầu cần nặng hơn Mặt Trời cỡ 20 lần), nên đây thuần túy là phép thử làm rõ bản chất trường hấp dẫn.",
+      "consequences": "Sau 8 phút 20 giây ánh nắng tắt hẳn, Trái Đất rơi vào mùa đông vĩnh cửu. Theo mô hình làm lạnh bức xạ Stefan-Boltzmann, bề mặt lục địa rớt xuống dưới 0 độ C ngay trong tuần đầu, khí quyển nguội sâu dưới âm 70 độ C sau một năm và tiến dần về ngưỡng cân bằng ~30 đến 40 K sau hàng triệu năm khi địa nhiệt 0,09 W/m^2 đối trọng với bức xạ thoát.\n\nNhờ nước biển có nhiệt dung lớn và lớp băng mặt dày hàng kilomet cách nhiệt tốt, hệ sinh thái vi khuẩn và giun ống quanh các miệng phun thủy nhiệt dưới đáy đại dương vẫn có thể tồn tại hàng tỷ năm.",
+      "surprisingFinding": "Ngay cả bức xạ Hawking nổi tiếng cũng không cứu nổi Trái Đất: một hố đen nặng bằng Mặt Trời lạnh tới 6 phần trăm triệu độ trên độ 0 tuyệt đối, nghĩa là nó còn lạnh hơn cả không gian vũ trụ xung quanh."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Thay $G = 6{,}6743 \\times 10^{-11}\\text{ m}^3\\cdot\\text{kg}^{-1}\\cdot\\text{s}^{-2}$, $M_\\odot = 1{,}9885 \\times 10^{30}\\text{ kg}$ và $c = 2{,}99792 \\times 10^8\\text{ m/s}$ vào công thức bán kính Schwarzschild: $R_s = \\frac{2 G M_\\odot}{c^2} \\approx 2.953\\text{ m} \\approx 2{,}95\\text{ km}$. So với bán kính Mặt Trời thật $R_\\odot = 6{,}9634 \\times 10^5\\text{ km}$, hố đen nhỏ hơn khoảng $2{,}36 \\times 10^5$ lần.\n\nTại $r = 1\\text{ AU} = 1{,}496 \\times 10^{11}\\text{ m}$, tỷ số tương đối tính $\\frac{R_s}{r} \\approx 1{,}97 \\times 10^{-8} \\ll 1$, nên hiệu chỉnh phi Newton ở quỹ đạo Trái Đất hoàn toàn không đáng kể và vận tốc quỹ đạo $v = \\sqrt{G M_\\odot / r} \\approx 29{,}78\\text{ km/s}$ bảo toàn nguyên vẹn. Bức xạ Hawking có nhiệt độ $T_H = \\frac{\\hbar c^3}{8\\pi G M_\\odot k_B} \\approx 6{,}17 \\times 10^{-8}\\text{ K}$.",
+      "sensitivityAndEdgeCases": "Nếu giả định hố đen Mặt Trời vẫn giữ đĩa bồi tụ từ các tiểu hành tinh hoặc gió sao rơi vào, vật chất ma sát quanh chân trời sẽ phát ra tia X và cực tím mạnh nhưng không ổn định. Ngược lại, trong trường hợp hố đen cô lập hoàn toàn không bồi tụ, cả hệ hành tinh quay bình thản trong bóng tối tuyệt đối.",
+      "alternativeScenarios": [
+        "Kịch bản A (Hố đen 1 M_sun cô lập không đĩa bồi tụ): Quỹ đạo 8 hành tinh bảo toàn hoàn hảo, Trái Đất trở thành thế giới băng giá với đại dương ngầm sâu dưới lớp vỏ băng.",
+        "Kịch bản B (Tiến hóa tự nhiên của Mặt Trời ngoài đời thật): Sau khoảng 5 tỷ năm nữa, Mặt Trời phồng thành sao khổng lồ đỏ rồi rụng lớp vỏ tạo sao lùn trắng nặng ~0,54 M_sun chứ không thể hóa hố đen."
+      ],
+      "limitations": "Mô hình bỏ qua sự phát sáng tạm thời của khí quyển và nhật hoa Mặt Trời nếu bị cuốn vào hố đen trong quá trình nén tức thời; xét trạng thái hố đen sạch sau khi ổn định."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-02-008",
+      "title": "Tính bán kính Schwarzschild và độ bất biến hấp dẫn tại quỹ đạo 1 AU",
+      "modelType": "newtonian",
+      "formulaLatex": "R_s = \\frac{2 G M_\\odot}{c^2} \\quad ; \\quad g(1\\text{ AU}) = \\frac{G M_\\odot}{r^2}",
+      "steps": [
+        {
+          "label": "Tính bán kính chân trời sự kiện Schwarzschild cho 1 M_sun",
+          "expression": "R_s = 2 x 6,6743e-11 x 1,9885e30 / (2,9979e8)^2",
+          "result": "2,95 km",
+          "note": "Đường kính hố đen chưa tới 6 km, nhỏ hơn Mặt Trời 236.000 lần"
+        },
+        {
+          "label": "Kiểm tra gia tốc hấp dẫn Mặt Trời tại quỹ đạo Trái Đất 1 AU",
+          "expression": "g = 6,6743e-11 x 1,9885e30 / (1,496e11)^2",
+          "result": "5,93 x 10^-3 m/s^2",
+          "note": "Giá trị hoàn toàn không đổi theo định lý Birkhoff nên quỹ đạo giữ nguyên"
+        },
+        {
+          "label": "Tính mức giảm thông lượng bức xạ tại đỉnh khí quyển Trái Đất",
+          "expression": "S_0: 1.361 W/m^2 -> 0 W/m^2 (bức xạ Hawking ~0)",
+          "result": "Mất 100% nguồn nhiệt nắng",
+          "note": "Đất liền đóng băng sau ~1 tuần, đại dương phủ băng sau nhiều tháng"
+        }
+      ],
+      "outputLabel": "Bán kính Schwarzschild của hố đen 1 M_sun",
+      "outputUnit": "km",
+      "uncertaintyRange": "Từ 2,953 km (không quay) xuống tối thiểu 1,477 km ở cực đại mô men quay Kerr cực hạn",
+      "independentCheck": "Kiểm chứng thứ nguyên: (m^3/kg.s^2) x kg / (m/s)^2 = m; kết quả 2,95 km khớp giá trị chuẩn LIGO Caltech."
+    },
+    "heroAssetId": "diag-wi-062-sun-schwarzschild-orbit",
+    "visualAssetIds": [
+      "diag-wi-062-sun-schwarzschild-orbit",
+      "diag-01-black-hole",
+      "ast-m87-blackhole"
+    ],
+    "videoIds": ["zUyH3XhpLTo", "gLZJlf5rHVs"],
+    "simulationId": "sim-wi-32",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-01-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu bản chất chân trời sự kiện và điều kiện hình thành hố đen."
+      },
+      {
+        "lessonId": "les-01-03",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh số phận thực sự của ngôi sao 1 M_sun (thành sao lùn trắng) với sao nặng hóa hố đen."
+      },
+      {
+        "lessonId": "les-01-05",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại giới hạn suy sụp hấp dẫn của các thiên thể đặc."
+      }
+    ],
+    "aliases": [
+      "mat troi bien thanh ho den",
+      "ban kinh schwarzschild mat troi",
+      "ho den co hut trai dat khong"
+    ],
+    "tags": ["hố đen", "bán kính Schwarzschild", "định lý Birkhoff", "quỹ đạo Trái Đất"],
+    "claimIds": ["clm-wi-02-008-a", "clm-wi-02-008-b"],
+    "sourceIds": ["src-wi-38", "src-wi-37", "src-wi-01"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-02-009",
+    "slug": "neu-nhat-thuc-toan-phan-xay-ra-vao-moi-ngay-trang-moi",
+    "question": "Nếu nhật thực toàn phần xảy ra vào mỗi ngày trăng mới?",
+    "groupId": "wig-02",
+    "primaryDomainId": "dom-01",
+    "secondaryDomainIds": ["dom-02", "dom-11"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng đưa mặt phẳng quỹ đạo Mặt Trăng về đồng phẳng với hoàng đạo",
+    "hypothesisSummary": "Giả định độ nghiêng mặt phẳng quỹ đạo Mặt Trăng so với mặt phẳng hoàng đạo giảm từ 5,145 độ xuống đúng 0 độ (và giả định ở cận điểm hoặc đủ gần để hình nón umbra chạm mặt đất), trong khi kích thước và chu kỳ giao hội 29,53 ngày giữ nguyên.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Toàn bộ Trái Đất sẽ chìm vào bóng tối suốt nhiều giờ vào mỗi ngày trăng mới hàng tháng?",
+        "verdictVi": "Sai: hình nón bóng tối umbra trên mặt đất chỉ rộng tối đa khoảng 270 km (chưa tới 0,5% bề mặt Trái Đất) và quét qua mỗi điểm trong vài phút.",
+        "isPlausible": false
+      },
+      {
+        "label": "Khi quỹ đạo Mặt Trăng đồng phẳng hoàng đạo, nguyệt thực toàn phần cũng xảy ra đều đặn vào mỗi ngày trăng tròn?",
+        "verdictVi": "Đúng: mặt phẳng trùng khớp khiến Trái Đất chắn sáng Mặt Trăng vào mỗi kỳ trăng tròn sau nhật thực đúng nửa chu kỳ giao hội (~14,77 ngày).",
+        "isPlausible": true
+      },
+      {
+        "label": "Nhật thực hàng tháng chủ yếu quét qua vùng xích đạo và nhiệt đới, còn khí hậu toàn cầu hầu như không đổi?",
+        "verdictVi": "Đúng: bóng Mặt Trăng di chuyển trên mặt phẳng hoàng đạo nên cắt qua bề mặt Trái Đất trong dải vĩ độ từ 23,4 độ Bắc đến 23,4 độ Nam.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Góc nghiêng mặt phẳng quỹ đạo Mặt Trăng so với mặt phẳng hoàng đạo giảm từ 5,145 độ xuống còn 0 độ."
+      ],
+      "unchanged": [
+        "Giữ nguyên bán trục lớn quỹ đạo Mặt Trăng (384.400 km), kích thước Mặt Trời và Mặt Trăng, độ nghiêng trục Trái Đất (23,44 độ) và chu kỳ giao hội 29,53 ngày."
+      ],
+      "parameters": [
+        {
+          "name": "Góc nghiêng quỹ đạo Mặt Trăng gốc",
+          "symbol": "i_M",
+          "value": "5,145",
+          "unit": "độ",
+          "basis": "measured",
+          "sourceId": "src-wi-06"
+        },
+        {
+          "name": "Bề rộng cực đại dải bóng tối umbra",
+          "symbol": "W_umbra",
+          "value": "~270",
+          "unit": "km",
+          "basis": "derived",
+          "uncertainty": "thực tế chỉ đạt toàn phần khi cự ly Mặt Trăng nhỏ hơn ~378.000 km; xa hơn tạo nhật thực hình khuyên"
+        },
+        {
+          "name": "Chu kỳ giao hội giữa hai kỳ trăng mới",
+          "symbol": "P_syn",
+          "value": "29,53",
+          "unit": "ngày",
+          "basis": "measured",
+          "sourceId": "src-wi-06"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hình học đồng phẳng giữa mặt phẳng hoàng đạo và mặt phẳng quỹ đạo vệ tinh",
+      "Sự tạo thành hình nón bóng tối (umbra) và bóng nửa tối (penumbra) theo quang hình học",
+      "Biến thiên đường kính góc theo độ lệch tâm quỹ đạo elip (e = 0,0549)"
+    ],
+    "shortAnswer": "Để có nhật thực mỗi tháng, mặt phẳng quỹ đạo Mặt Trăng phải trùng khít mặt phẳng hoàng đạo (xóa bỏ góc nghiêng 5,145 độ hiện tại), và hiện tượng này chỉ xảy ra vào ngày trăng mới chứ không phải ngày trăng tròn (vốn tạo nguyệt thực).\n\nKhi đó Trái Đất đón 12 đến 13 lần nhật thực mỗi năm, nhưng dải tối toàn phần rộng chưa tới 270 km và chủ yếu quét dọc vùng nhiệt đới nên một thành phố bất kỳ vẫn rất ít khi thấy nhật thực, còn khí hậu toàn cầu hầu như không bị lạnh đi.",
+    "quickLayer": "Sở dĩ ngày nay chúng ta phải chờ trung bình 18 tháng mới có một lần nhật thực toàn phần ở đâu đó trên Trái Đất là vì quỹ đạo Mặt Trăng nghiêng 5,145 độ so với quỹ đạo Trái Đất quanh Mặt Trời. Nếu san phẳng độ nghiêng này về 0 độ, Mặt Trăng sẽ đi thẳng vào giữa Trái Đất và Mặt Trời đúng mỗi kỳ trăng mới sau 29,53 ngày.\n\nTuy nhiên, bóng tối Mặt Trăng thuôn nhọn thành hình nón chỉ rộng vài chục đến tối đa 270 km khi chạm mặt đất, nên đa số cư dân địa cầu chỉ thấy bầu trời tối nhẹ một phần.",
+    "exploreLayer": {
+      "intuition": "Hãy thử giơ một đồng xu nhỏ trước ngọn đèn bàn trong phòng tối để tạo bóng tròn in lên quả bưởi cách đó một cánh tay. Nếu bạn xoay đồng xu lệch lên trên hoặc xuống dưới chỉ vài độ, chiếc bóng nhỏ xíu lập tức trượt hụt khỏi quả bưởi; chỉ khi giữ đồng xu thẳng hàng đúng mặt phẳng ngang, bóng đen mới vẽ một vệt hẹp băng qua quả bưởi mỗi vòng.",
+      "mechanism": "Nhật thực chỉ xảy ra vào pha trăng mới (khi Mặt Trăng nằm giữa Mặt Trời và Trái Đất), còn pha trăng tròn hai tuần sau đó đưa Mặt Trăng vào bóng Trái Đất để tạo nguyệt thực. Vì tỷ số đường kính thực của Mặt Trời (1.392.700 km) và Mặt Trăng (3.474,8 km) xấp xỉ 400 lần, gần trùng với tỷ số khoảng cách 389 lần, Mặt Trăng tạo ra hình nón bóng tối umbra dài khoảng 373.000 đến 379.000 km.\n\nVì quỹ đạo Mặt Trăng có độ lệch tâm e = 0,0549 nên khoảng cách thay đổi từ 363.300 km đến 405.500 km. Do đó, ngay cả khi đồng phẳng 0 độ, những tháng Mặt Trăng ở gần viễn điểm sẽ có hình nón umbra hụt trước khi chạm mặt đất, tạo nhật thực hình khuyên chứ không toàn phần; chỉ gần cận điểm (hoặc nếu giả định quỹ đạo tròn đủ gần) mới tạo nhật thực toàn phần hàng tháng.",
+      "consequences": "Hệ quả rõ rệt nhất về mặt thiên văn và lịch sử là nhật thực và nguyệt thực mất đi vẻ hiếm hoi bí ẩn để trở thành lịch trình đều đặn 2 tuần một lần, giúp các nền văn minh cổ đại giải mã hình cầu của Trái Đất và cơ chế nhật tâm sớm hơn hàng thế kỷ. Về địa lý, bóng tối di chuyển quanh mặt phẳng hoàng đạo nên đường đi toàn phần luôn dao động trong dải vĩ độ nhiệt đới từ chí tuyến Bắc tới chí tuyến Nam (giữa 23,4 độ Bắc và 23,4 độ Nam), tạo điểm hẹn du lịch thiên văn cố định.\n\nVề khí hậu, một vệt tối rộng 200 km quét qua đại dương trong 3 đến 5 phút chỉ làm giảm bức xạ tức thời cỡ phần nghìn tổng diện tích nhận nắng, hoàn toàn không đủ gây lạnh hóa hành tinh.",
+      "surprisingFinding": "Khí quyển Trái Đất nhận ít năng lượng hơn vào lúc Trái Đất ở viễn điểm tháng 7 (giảm gần 7% so với tháng 1) nhiều gấp hàng trăm lần so với mức che sáng thoáng qua của một kỳ nhật thực hàng tháng."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Chiều dài hình nón bóng tối umbra từ tâm Mặt Trăng được xác định theo hình học đồng dạng: $L_{\\text{umbra}} = r_{\\text{sun}} \\frac{R_M}{R_S - R_M}$. Với $R_S = 6{,}9634 \\times 10^5\\text{ km}$, $R_M = 1{,}7374 \\times 10^3\\text{ km}$ và $r_{\\text{sun}} \\approx 1{,}496 \\times 10^8\\text{ km}$, ta thu được $L_{\\text{umbra}} \\approx 3{,}742 \\times 10^5\\text{ km}$ (từ tâm Mặt Trăng).\n\nTính từ bề mặt gần của Trái Đất cách tâm $R_E = 6.371\\text{ km}$, ngưỡng khoảng cách tâm tối đa để có nhật thực toàn phần là $r_{\\max} \\approx 374.200 + 6.371 \\approx 380.600\\text{ km}$ (dao động theo cận điểm, viễn điểm Trái Đất quanh Mặt Trời). Vì bán trục lớn Mặt Trăng là $384.400\\text{ km}$, những tháng Mặt Trăng ở gần cận điểm ($363.300\\text{ km}$) cho độ rộng dải tối $W \\approx 2 R_M \\frac{r_{\\max} - r}{L_{\\text{umbra}}}$ lên tới $\\sim 250\\text{ km}$ tại xích đạo.",
+      "sensitivityAndEdgeCases": "Nếu không chỉ giảm góc nghiêng về $0^\\circ$ mà còn đưa độ lệch tâm quỹ đạo Mặt Trăng về $0$ tại cự ly $384.400\\text{ km}$ như hiện tại, chóp bóng tối sẽ luôn hụt khỏi mặt đất vài nghìn kilomet và Trái Đất mãi mãi chỉ thấy nhật thực hình khuyên chứ không có nhật thực toàn phần nào nữa. Ngược lại, đặt Mặt Trăng ở khoảng cách tròn $363.000\\text{ km}$ sẽ đảm bảo đúng một kỳ toàn phần mỗi tháng.",
+      "alternativeScenarios": [
+        "Kịch bản A (Chỉ xóa góc nghiêng 5,145 độ, giữ độ lệch tâm e = 0,0549): Xảy ra ~12 đến 13 nhật thực mỗi năm, xen kẽ giữa nhật thực toàn phần (gần cận điểm) và nhật thực hình khuyên (gần viễn điểm).",
+        "Kịch bản B (Đồng phẳng và giữ quỹ đạo tròn dưới 375.000 km): Mỗi ngày trăng mới đều tạo nhật thực toàn phần rộng ~150 đến 270 km quét ngang vùng nhiệt đới."
+      ],
+      "limitations": "Tính toán bỏ qua địa hình núi non ven rìa Mặt Trăng (thung lũng tạo hạt chuỗi Baily) và độ dẹt nhẹ của Trái Đất theo vĩ độ."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-02-009",
+      "title": "Tính chiều dài hình nón bóng tối umbra và điều kiện nhật thực toàn phần",
+      "modelType": "scaling",
+      "formulaLatex": "L_{\\text{umbra}} = r_{\\text{sun}} \\frac{R_M}{R_S - R_M}",
+      "steps": [
+        {
+          "label": "Tính chiều dài hình nón bóng tối Mặt Trăng ở khoảng cách 1 AU",
+          "expression": "L_umbra = 1,496e8 x 1.737,4 / (696.340 - 1.737,4)",
+          "result": "~374.200 km",
+          "note": "Cộng bán kính Trái Đất 6.371 km cho ngưỡng chạm mặt đất ~380.600 km"
+        },
+        {
+          "label": "So sánh với bán kính quỹ đạo Mặt Trăng thực tế",
+          "expression": "Cự ly Mặt Trăng: 363.300 km (cận điểm) đến 405.500 km (viễn điểm)",
+          "result": "Toàn phần tại cận điểm, hình khuyên tại viễn điểm",
+          "note": "Trung bình 384.400 km hơi vượt chiều dài hình nón nên cần ở nửa gần quỹ đạo"
+        },
+        {
+          "label": "Tính tỷ lệ diện tích dải tối toàn phần so với diện tích Trái Đất",
+          "expression": "Vết tròn đường kính ~250 km trên mặt cầu 510 triệu km^2",
+          "result": "< 0,01% diện tích tại một thời điểm",
+          "note": "Quét hết 1 vệt dài vẫn chỉ phủ dưới 0,5% địa cầu, không làm lạnh khí hậu"
+        }
+      ],
+      "outputLabel": "Chiều dài hình nón bóng tối umbra của Mặt Trăng",
+      "outputUnit": "km",
+      "uncertaintyRange": "Từ 368.000 km (tháng 1 khi Trái Đất gần Mặt Trời) đến 380.500 km (tháng 7 khi Trái Đất xa Mặt Trời)",
+      "independentCheck": "Kiểm chứng thứ nguyên: km x (km / km) = km; tỷ số khoảng cách và kích thước khớp dữ liệu nhật thực NASA."
+    },
+    "heroAssetId": "ast-solar-eclipse-2017",
+    "visualAssetIds": [
+      "ast-solar-eclipse-2017",
+      "diag-wi-007-lunar-loss",
+      "ast-earth-apollo17"
+    ],
+    "videoIds": ["6MP920xMC0Q"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-01-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại chuyển động quỹ đạo trong Hệ Mặt Trời và mặt phẳng hoàng đạo."
+      },
+      {
+        "lessonId": "les-01-12",
+        "relation": "analogous_hypothesis",
+        "noteVi": "Xem cách động lực học quỹ đạo chi phối hình học quan sát Mặt Trăng từ Trái Đất."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ sự truyền thẳng của ánh sáng và hiện tượng tán xạ khi bầu trời tối đi."
+      }
+    ],
+    "aliases": [
+      "nhat thuc toan phan moi thang",
+      "mat phang quy dao mat trang trung hoang dao",
+      "nhat thuc vao ngay trang moi"
+    ],
+    "tags": ["nhật thực toàn phần", "mặt phẳng hoàng đạo", "bóng tối umbra", "chu kỳ trăng"],
+    "claimIds": ["clm-wi-02-009-a", "clm-wi-02-009-b"],
+    "sourceIds": ["src-wi-06", "src-wi-01", "src-wi-14"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-02-010",
+    "slug": "neu-mat-trang-lon-bang-trai-dat-tao-thanh-he-hanh-tinh-doi",
+    "question": "Nếu Mặt Trăng lớn bằng Trái Đất tạo thành hệ hành tinh đôi?",
+    "groupId": "wig-02",
+    "primaryDomainId": "dom-01",
+    "secondaryDomainIds": ["dom-02", "dom-11"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng nâng kích thước và khối lượng Mặt Trăng lên bằng 1 M_E",
+    "hypothesisSummary": "Giả định Mặt Trăng có bán kính 6.371 km và khối lượng 5,972 x 10^24 kg ngang bằng Trái Đất tại khoảng cách trung tâm hiện tại 384.400 km, trong khi các định luật hấp dẫn Newton và cơ học thủy triều giữ nguyên.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "simplified_model",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Điểm cân bằng khối tâm của hệ dịch ra chính giữa khoảng không cách mỗi hành tinh 192.200 km?",
+        "verdictVi": "Đúng: hai thiên thể có khối lượng bằng nhau luôn quay quanh trung điểm đoạn nối hai tâm, tức 192.200 km tính từ tâm mỗi hành tinh.",
+        "isPlausible": true
+      },
+      {
+        "label": "Hai hành tinh hút mạnh đến mức tự động lao sầm vào nhau ngay sau vài ngày?",
+        "verdictVi": "Sai: miễn có vận tốc quỹ đạo tương ứng (~1,44 km/s cho chu kỳ ~19,44 ngày), hai hành tinh quay ổn định quanh khối tâm chung.",
+        "isPlausible": false
+      },
+      {
+        "label": "Thủy triều tăng gấp hàng chục lần và lực hãm nhanh chóng khóa cả hai hành tinh luôn hướng một mặt về nhau?",
+        "verdictVi": "Đúng: tổng lực triều cực đại tăng gấp 56 lần, thúc đẩy trạng thái khóa thủy triều kép giống hệ Sao Diêm Vương và Charon.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Mặt Trăng có khối lượng tăng gấp 81,34 lần lên bằng 1 M_E (5,972 x 10^24 kg) và bán kính tăng lên 6.371 km ở cùng cự ly 384.400 km."
+      ],
+      "unchanged": [
+        "Giữ nguyên khối lượng Trái Đất (5,972 x 10^24 kg), cự ly tâm đến tâm 384.400 km, định luật hấp dẫn Newton và bảo toàn mô men động lượng."
+      ],
+      "parameters": [
+        {
+          "name": "Khoảng cách khối tâm tính từ tâm mỗi hành tinh",
+          "symbol": "d_cm",
+          "value": "192.200",
+          "unit": "km",
+          "basis": "derived",
+          "sourceId": "src-wi-01"
+        },
+        {
+          "name": "Chu kỳ quỹ đạo sao tại cự ly 384.400 km",
+          "symbol": "T_binary",
+          "value": "19,44",
+          "unit": "ngày",
+          "basis": "derived",
+          "uncertainty": "tính cho cự ly tức thời 384.400 km trước khi giãn quỹ đạo do ma sát thủy triều"
+        },
+        {
+          "name": "Hệ số khuếch đại tổng lực thủy triều cực đại",
+          "symbol": "k_tide",
+          "value": "56,0",
+          "unit": "lần",
+          "basis": "derived",
+          "sourceId": "src-wi-05"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật Kepler thứ ba dạng Newton cho hệ hai vật thể khối lượng tương đương",
+      "Chuyển động quanh khối tâm chung (barycenter) của hệ hành tinh đôi",
+      "Mô men hãm thủy triều và trạng thái khóa thủy triều kép (mutual tidal locking)"
+    ],
+    "shortAnswer": "Nếu Mặt Trăng nặng bằng Trái Đất ở khoảng cách 384.400 km, khối tâm chung sẽ văng ra chính giữa khoảng không cách mỗi hành tinh 192.200 km, biến chúng thành một hệ hành tinh đôi thực thụ quay quanh nhau mỗi 19,44 ngày.\n\nBan đầu lực thủy triều cực đại tăng vọt gấp 56 lần gây ngập lụt dữ dội, nhưng chính ma sát thủy triều cực mạnh đó sẽ nhanh chóng hãm vòng quay của cả Trái Đất lẫn hành tinh bạn cho tới khi chúng khóa chặt mặt hướng về nhau mãi mãi.",
+    "quickLayer": "Trong hệ Trái Đất và Mặt Trăng hiện nay, tâm xoay chung nằm sâu bên trong lớp phủ Trái Đất nên nhìn như Mặt Trăng quay quanh ta. Khi nâng Mặt Trăng lên bằng đúng khối lượng Trái Đất, cả hai hành tinh cùng nhảy vũ điệu song đôi quanh điểm trống chính giữa khoảng cách hai tâm.\n\nLực kéo thủy triều tăng hơn 81 lần từ phía vệ tinh sẽ tạo sóng triều khổng lồ quét sạch bờ biển giai đoạn đầu, trước khi khóa thủy triều kép làm cả hai ngừng quay tương đối và chỉ một bán cầu được ngắm Trái Đất anh em treo cố định trên trời.",
+    "exploreLayer": {
+      "intuition": "Hãy quan sát hai vận động viên trượt băng có cân nặng bằng hệt nhau nắm tay xoay vòng: không ai đứng yên làm trục cho người kia xoay quanh cả, mà cả hai ngả người ra sau và chạy vòng tròn đối xứng quanh khoảng không chính giữa đôi tay.",
+      "mechanism": "Vì hai hành tinh có khối lượng bằng nhau (M_1 = M_2 = 5,972 x 10^24 kg), vị trí khối tâm nằm tại r / 2 = 192.200 km. Tổng khối lượng hệ tăng từ 1,0123 M_E lên 2,000 M_E (gấp 1,976 lần), nên theo định luật Kepler III dạng Newton, chu kỳ quay quanh nhau rút từ 27,32 ngày xuống 19,44 ngày để cân bằng lực hướng tâm.\n\nTại cùng cự ly 384.400 km, gia tốc thủy triều tỷ lệ thuận với khối lượng nguồn hút nên riêng hành tinh bạn tạo lực triều gấp 81,34 lần Mặt Trăng hiện nay; tính cả phần Mặt Trời không đổi, tổng triều cực đại tăng 56,0 lần. Mô men hãm thủy triều tỷ lệ bình phương với lực triều nên thời gian để Trái Đất bị hãm cứng rút ngắn hàng nghìn lần, dẫn thẳng tới khóa thủy triều kép.",
+      "consequences": "Khi khóa thủy triều kép hoàn tất, cả hai hành tinh luôn quay một mặt cố định nhìn nhau như hệ Sao Diêm Vương và Charon. Trên nửa bán cầu hướng về hành tinh bạn, đĩa Trái Đất thứ hai treo lơ lửng bất động một chỗ trên bầu trời với đường kính góc 1,9 độ (lớn gấp 3,67 lần Mặt Trăng cũ và diện tích bề mặt lớn gấp 13,5 lần), còn nửa bán cầu bên kia vĩnh viễn không bao giờ nhìn thấy nó.\n\nTrong trạng thái khóa cứng, sóng thủy triều do hành tinh bạn biến thành bướu nước tĩnh vĩnh viễn không còn lên xuống hàng ngày nữa, chỉ còn thủy triều yếu ớt từ Mặt Trời; nhưng một ngày tự quay lại kéo dài hàng tuần lễ khiến biên độ nóng lạnh ngày đêm trên lục địa trở nên cực đoan hơn hẳn.",
+      "surprisingFinding": "Nếu Mặt Trăng bằng Trái Đất cũng có đại dương và mây trắng (suất phản chiếu 0,30 thay vì 0,12 của đá Mặt Trăng tối màu), bầu trời đêm khi hành tinh anh em tròn vành vạnh sẽ sáng rực gấp khoảng 34 lần đêm trăng rằm hiện nay."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi $M_1 = M_2 = M_E = 5{,}972 \\times 10^{24}\\text{ kg}$ ở khoảng cách tâm $r = 3{,}844 \\times 10^8\\text{ m}$. Khối tâm nằm tại $d_{\\text{cm}} = r \\frac{M_2}{M_1 + M_2} = 192.200\\text{ km}$. Chu kỳ quỹ đạo sao tuân theo $T = 2\\pi \\sqrt{\\frac{r^3}{G(M_1 + M_2)}}$; so với hệ gốc có tổng khối lượng $1{,}0123 M_E$, chu kỳ mới là $T' = 27{,}322 \\sqrt{\\frac{1{,}0123}{2{,}000}} \\approx 19{,}44\\text{ ngày}$.\n\nTỷ lệ lực thủy triều vệ tinh mới so với Mặt Trăng gốc đạt $\\frac{M_2}{M_M} = \\frac{5{,}972 \\times 10^{24}}{7{,}342 \\times 10^{22}} \\approx 81{,}34$. Cộng phần Mặt Trời $0{,}4595$, hệ số tăng tổng lực triều cực đại là $\\frac{81{,}34 + 0{,}4595}{1 + 0{,}4595} \\approx 56{,}05\\text{ lần}$. Đường kính góc của thiên thể mới đạt $\\theta = 2 \\arcsin(6.371 / 384.400) \\approx 1{,}90^\\circ$.",
+      "sensitivityAndEdgeCases": "Trong quá trình hãm chậm tự quay của Trái Đất từ 24 giờ để tiến tới khóa thủy triều kép, mô men động lượng tự quay bị mất đi sẽ truyền sang quỹ đạo, đẩy khoảng cách giữa hai hành tinh từ 384.400 km giãn rộng ra thêm hàng trăm nghìn kilomet và kéo dài chu kỳ quay chung lên cỡ 40 đến 50 ngày trước khi đạt cân bằng cuối cùng.",
+      "alternativeScenarios": [
+        "Kịch bản A (Giai đoạn trước khóa thủy triều): Sóng triều đại dương tăng gấp 56 lần nhấn chìm đồng bằng và gây động đất thủy triều liên miên trên cả hai vỏ hành tinh.",
+        "Kịch bản B (Sau khi đạt khóa thủy triều kép): Ngày dài hàng chục ngày Trái Đất, thủy triều vệ tinh đóng băng tại chỗ thành hai bướu tĩnh và chỉ còn một bán cầu nhìn thấy hành tinh song sinh."
+      ],
+      "limitations": "Phép tính chu kỳ 19,44 ngày và hệ số 56 lần xét tại bán kính quỹ đạo tức thời 384.400 km trước khi bảo toàn mô men góc đẩy hai thiên thể ra xa hơn."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-02-010",
+      "title": "Tính khối tâm, chu kỳ Kepler và lực thủy triều của hệ hành tinh đôi",
+      "modelType": "newtonian",
+      "formulaLatex": "T' = T_0 \\sqrt{\\frac{M_E + M_M}{2 M_E}} \\quad ; \\quad k_{\\text{tide}} = \\frac{81{,}34 + 0{,}4595}{1 + 0{,}4595}",
+      "steps": [
+        {
+          "label": "Xác định vị trí khối tâm của hai thiên thể có khối lượng bằng nhau",
+          "expression": "d_cm = 384.400 x (1 / (1 + 1))",
+          "result": "192.200 km",
+          "note": "Điểm trống nằm chính giữa khoảng không cách mỗi tâm hơn 30 lần bán kính Trái Đất"
+        },
+        {
+          "label": "Tính chu kỳ quỹ đạo sao mới theo định luật Kepler III",
+          "expression": "T' = 27,322 x sqrt(1,0123 / 2,000)",
+          "result": "19,44 ngày",
+          "note": "Hai hành tinh quay quanh nhau nhanh hơn gần 29% ở cự ly 384.400 km"
+        },
+        {
+          "label": "Tính hệ số khuếch đại tổng lực thủy triều cực đại",
+          "expression": "(81,34 + 0,4595) / 1,4595",
+          "result": "56,0 lần",
+          "note": "Thúc đẩy ma sát thủy triều cực mạnh đưa nhanh tới khóa thủy triều kép"
+        }
+      ],
+      "outputLabel": "Hệ số khuếch đại tổng lực thủy triều cực đại",
+      "outputUnit": "lần hiện nay",
+      "uncertaintyRange": "Chu kỳ cuối sau khi khóa thủy triều kép giãn ra 40 đến 55 ngày do bảo toàn mô men động lượng",
+      "independentCheck": "Kiểm chứng thứ nguyên: km x (kg/kg) = km; tỷ số khối lượng không thứ nguyên. Khớp mô hình hai vật thể NASA NSSDCA."
+    },
+    "heroAssetId": "diag-wi-008-two-moons-tide",
+    "visualAssetIds": [
+      "diag-wi-008-two-moons-tide",
+      "comic-wi-02",
+      "ast-earth-apollo17"
+    ],
+    "videoIds": ["lheapd7bgLA", "6MP920xMC0Q"],
+    "simulationId": "sim-wi-02",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-01-12",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem cơ chế khóa thủy triều làm thiên thể luôn quay một mặt cố định."
+      },
+      {
+        "lessonId": "les-01-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại định luật Kepler và chuyển động hệ hai vật thể trong Hệ Mặt Trời."
+      },
+      {
+        "lessonId": "les-10-25",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ biên độ thủy triều với tác động lên thềm lục địa và bờ biển."
+      }
+    ],
+    "aliases": [
+      "mat trang lon bang trai dat",
+      "he hanh tinh doi trai dat mat trang",
+      "khoa thuy trieu kep"
+    ],
+    "tags": ["hệ hành tinh đôi", "khối tâm chung", "khóa thủy triều kép", "lực thủy triều"],
+    "claimIds": ["clm-wi-02-010-a", "clm-wi-02-010-b"],
+    "sourceIds": ["src-wi-06", "src-wi-01", "src-wi-05"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-02-011",
+    "slug": "neu-mat-troi-co-mau-xanh-lam-nong-gap-doi-hien-nay",
+    "question": "Nếu Mặt Trời có màu xanh lam nóng gấp đôi hiện nay?",
+    "groupId": "wig-02",
+    "primaryDomainId": "dom-01",
+    "secondaryDomainIds": ["dom-02", "dom-11"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng tăng gấp đôi nhiệt độ hiệu dụng bề mặt Mặt Trời lên 11.556 K",
+    "hypothesisSummary": "Giả định nhiệt độ bề mặt Mặt Trời tăng từ 5.778 K lên 11.556 K (màu trắng xanh lam như sao loại B muộn), đồng thời đối chiếu hai trường hợp: giữ nguyên bán kính 1 R_sun và sao dãy chính thực tế nặng ~2,8 M_sun.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Bầu trời vẫn an toàn vì nhiệt độ chỉ tăng gấp đôi nên ánh nắng chỉ ấm gấp đôi?",
+        "verdictVi": "Sai: theo định luật Stefan-Boltzmann, độ trưng tăng theo lũy thừa bậc bốn nhiệt độ (2^4 = 16 lần), làm đại dương Trái Đất sôi bốc hơi.",
+        "isPlausible": false
+      },
+      {
+        "label": "Đỉnh phổ bức xạ của Mặt Trời dịch chuyển từ vùng xanh lục (502 nm) về vùng tia cực tím UV-C (~251 nm)?",
+        "verdictVi": "Đúng: theo định luật dịch chuyển Wien, bước sóng cực đại tỷ lệ nghịch với nhiệt độ nên giảm một nửa xuống ~250,8 nm.",
+        "isPlausible": true
+      },
+      {
+        "label": "Một ngôi sao dãy chính nóng 11.556 K có tuổi thọ ngắn hơn Mặt Trời nhiều lần, chỉ vài trăm triệu năm?",
+        "verdictVi": "Đúng: sao nóng đốt cháy nhiên liệu hydro nhanh gấp hàng chục lần trong khi khối lượng chỉ lớn hơn vài lần.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Nhiệt độ hiệu dụng bề mặt Mặt Trời tăng gấp đôi từ 5.778 K lên 11.556 K (chuyển sang ánh sáng trắng xanh lam)."
+      ],
+      "unchanged": [
+        "Giữ nguyên khoảng cách quỹ đạo Trái Đất tại 1 AU (1,496 x 10^11 m), định luật dịch chuyển Wien và định luật bức xạ Stefan-Boltzmann."
+      ],
+      "parameters": [
+        {
+          "name": "Nhiệt độ hiệu dụng sao giả định",
+          "symbol": "T_blue",
+          "value": "11.556",
+          "unit": "K",
+          "basis": "assumed",
+          "uncertainty": "gấp đúng 2 lần nhiệt độ quang cầu 5.778 K của Mặt Trời"
+        },
+        {
+          "name": "Bước sóng đỉnh phổ theo định luật Wien",
+          "symbol": "lambda_max",
+          "value": "250,8",
+          "unit": "nm",
+          "basis": "derived",
+          "sourceId": "src-wi-14"
+        },
+        {
+          "name": "Hệ số tăng độ trưng thuần nhiệt độ (R không đổi)",
+          "symbol": "L / L_sun",
+          "value": "16",
+          "unit": "lần",
+          "basis": "derived",
+          "uncertainty": "nếu xét sao dãy chính thực thụ 11.556 K (~2,8 M_sun), độ trưng lên tới 80 đến 100 L_sun"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật dịch chuyển Wien cho vật đen tuyệt đối (lambda_max x T = 2,898 x 10^6 nm.K)",
+      "Định luật bức xạ Stefan-Boltzmann (L = 4 pi R^2 sigma T^4)",
+      "Quan hệ khối lượng, độ trưng và tuổi thọ sao trên dãy chính"
+    ],
+    "shortAnswer": "Tăng gấp đôi nhiệt độ Mặt Trời lên 11.556 K biến ngôi sao của chúng ta thành ngọn đèn tử ngoại khổng lồ: theo định luật Wien, đỉnh bức xạ trượt từ ánh sáng khả kiến 502 nm sang 250,8 nm thuộc vùng tia cực tím UV-C có khả năng phá hủy DNA và tầng ozone.\n\nĐồng thời, định luật Stefan-Boltzmann đẩy công suất phát sáng tăng gấp 2^4 = 16 lần ngay cả khi giữ nguyên kích thước, làm hằng số Mặt Trời tại 1 AU vọt lên 21.776 W/m^2 và thổi bay toàn bộ đại dương Trái Đất.",
+    "quickLayer": "Trong vật lý nhiệt bức xạ, tăng gấp đôi nhiệt độ không làm ánh sáng mạnh gấp đôi mà mạnh gấp 16 lần vì năng lượng phát xạ tỷ lệ với lũy thừa bậc bốn của nhiệt độ. Nếu Mặt Trời nóng 11.556 K giữ nguyên bán kính, Trái Đất phải lùi xa tới tận vành đai tiểu hành tinh (4 AU) mới không bị luộc sôi.\n\nNgoài ra, phần lớn photon phát ra lúc này mang năng lượng cao vùng tử ngoại, còn một ngôi sao xanh thực sự nóng cỡ đó sẽ đốt sạch nhiên liệu hydro chỉ sau vài trăm triệu năm, chưa kịp để sự sống phức tạp kịp tiến hóa.",
+    "exploreLayer": {
+      "intuition": "Hãy nhìn thanh sắt nung trong lò rèn: khi nhiệt độ mới nhích từ đỏ thẫm lên trắng sáng, lượng nhiệt hắt vào mặt bạn tăng vọt gấp nhiều lần chứ không chỉ tăng đều đặn. Thế giới photon của các ngôi sao cũng nhạy cảm cực độ theo lũy thừa bậc bốn như vậy.",
+      "mechanism": "Mặt Trời hiện tại có nhiệt độ bề mặt 5.778 K, phát đỉnh phổ quanh bước sóng 501,6 nm nằm gọn giữa dải mắt người nhìn thấy. Theo định luật dịch chuyển Wien, khi T tăng gấp đôi lên 11.556 K, bước sóng cực đại giảm đúng một nửa còn 250,8 nm, rơi thẳng vào vùng UV-C (100 đến 280 nm) vốn bị tầng ozone bình lưu chặn hoàn toàn ngày nay.\n\nVề năng lượng tổng, định luật Stefan-Boltzmann quy định thông lượng bức xạ tỷ lệ với T^4: với R giữ nguyên, hằng số Mặt Trời tại 1 AU nhảy từ 1.361 lên 21.776 W/m^2, đẩy nhiệt độ cân bằng bức xạ Trái Đất từ 255 K lên 509 K (+236 độ C). Còn trong vật lý sao thực tế, sao dãy chính 11.556 K (loại quang phổ B8/B9) có bán kính ~2,3 lần Mặt Trời nên độ trưng đạt khoảng 85 đến 100 L_sun.",
+      "consequences": "Tại quỹ đạo 1 AU, đại dương Trái Đất nhanh chóng bước vào hiệu ứng nhà kính mất kiểm soát, bốc hơi toàn bộ nước lỏng rồi bị tia cực tím dữ dội phân tách phân tử nước và thổi mất hydro vào vũ trụ giống kịch bản Sao Kim cổ đại. Ngay cả khi dời Trái Đất ra vùng ở được mới quanh 4 AU (hoặc gần 9 đến 10 AU với sao B8 thực thụ), lượng tia UV-B và UV-C áp đảo vẫn liên tục quang phân hủy oxy và tàn phá tế bào bề mặt.\n\nNghiêm trọng hơn, tuổi thọ dãy chính của sao 2,8 M_sun chỉ vào khoảng 300 đến 400 triệu năm (và sao loại B nóng hơn nữa chỉ vài chục triệu năm), quá ngắn ngủi so với 3,5 tỷ năm cần thiết để sinh vật đa bào xuất hiện trên Trái Đất.",
+      "surprisingFinding": "Ở mức 11.556 K, mắt người không nhìn thấy ngôi sao có màu xanh dương đậm như mực mà thấy chói lòa sắc trắng pha xanh lam, vì nó vẫn phát rất mạnh đồng thời cả ánh sáng đỏ, lục lẫn lam cùng lượng lớn tia cực tím vô hình."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo định luật Wien, $\\lambda_{\\max} = \\frac{b}{T}$ với $b = 2{,}8978 \\times 10^6\\text{ nm}\\cdot\\text{K}$. Tại $T_0 = 5.778\\text{ K}$, $\\lambda_{\\max,0} \\approx 501{,}5\\text{ nm}$; khi $T_1 = 2 T_0 = 11.556\\text{ K}$, $\\lambda_{\\max,1} \\approx 250{,}8\\text{ nm}$. Theo định luật Stefan-Boltzmann $L = 4\\pi R^2 \\sigma T^4$, giữ nguyên $R = R_\\odot$ cho tỷ số độ trưng $\\frac{L_1}{L_0} = 2^4 = 16$, tương ứng hằng số Mặt Trời tại 1 AU là $16 \\times 1.361 = 21.776\\text{ W/m}^2$.\n\nNhiệt độ cân bằng bức xạ hành tinh (với albedo $A = 0{,}30$) tuân theo $T_{\\text{eq}} = T_{\\text{star}} (1-A)^{1/4} \\sqrt{\\frac{R_\\odot}{2 r}} \\propto L^{1/4}$, nên $T_{\\text{eq}}$ tăng gấp đôi từ $254{,}6\\text{ K}$ lên $509{,}2\\text{ K}$ ($+236\\,^\\circ\\text{C}$) tại $1\\text{ AU}$. Với sao dãy chính thực tế $M \\approx 2{,}8\\,M_\\odot$, độ trưng $L$ đạt khoảng $80$ đến $100\\,L_\\odot$ và tuổi thọ dãy chính $t_{\\text{MS}} \\propto M / L$ rút xuống chỉ còn vài trăm triệu năm.",
+      "sensitivityAndEdgeCases": "Lưu ý mối liên hệ tuyến tính giữa nhiệt độ sao và nhiệt độ cân bằng hành tinh khi giữ bán kính sao cố định: $T_{\\text{eq}} \\propto T_{\\text{star}}$, tức tăng nhiệt độ Mặt Trời gấp đôi làm nhiệt độ cân bằng Trái Đất tính theo Kelvin cũng tăng đúng gấp đôi (từ 255 K lên 509 K, nóng hơn điểm sôi của nước ngay cả khi chưa tính khí nhà kính). Vùng ở được phải dịch chuyển theo $\\sqrt{L/L_\\odot} = 4\\text{ AU}$.",
+      "alternativeScenarios": [
+        "Kịch bản A (Giữ nguyên bán kính Mặt Trời 1 R_sun ở 11.556 K): Độ trưng đạt 16 L_sun, nhiệt độ cân bằng tại 1 AU nhảy lên ~509 K (+236 độ C), vùng ở được dịch ra 4 AU.",
+        "Kịch bản B (Sao xanh dãy chính thực thụ loại B8/B9, ~2,8 M_sun): Độ trưng đạt ~80 đến 100 L_sun, vùng ở được lùi tới ~9 đến 10 AU (cỡ quỹ đạo Sao Thổ) và sao tắt sau vài trăm triệu năm."
+      ],
+      "limitations": "Nhiệt độ cân bằng 509 K dùng suất phản chiếu 0,30 cố định; thực tế hơi nước bốc hơi dày đặc sẽ thay đổi cả albedo lẫn áp suất khí quyển."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-02-011",
+      "title": "Tính đỉnh phổ Wien, độ trưng Stefan-Boltzmann và nhiệt độ cân bằng Trái Đất",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\lambda_{\\max} = \\frac{b}{T} \\quad ; \\quad \\frac{L}{L_\\odot} = \\left(\\frac{R}{R_\\odot}\\right)^2 \\left(\\frac{T}{T_\\odot}\\right)^4",
+      "steps": [
+        {
+          "label": "Tính bước sóng cực đại mới theo định luật dịch chuyển Wien",
+          "expression": "lambda_max = 2,8978 x 10^6 nm.K / 11.556 K",
+          "result": "250,8 nm (vùng UV-C)",
+          "note": "Dịch chuyển từ vùng xanh lục 501,5 nm sang tia cực tím năng lượng cao"
+        },
+        {
+          "label": "Tính tỷ số độ trưng khi tăng gấp đôi nhiệt độ ở cùng bán kính",
+          "expression": "L / L_sun = (1)^2 x (11.556 / 5.778)^4 = 2^4",
+          "result": "16 lần (21.776 W/m^2 tại 1 AU)",
+          "note": "Vùng ở được phải lùi ra khoảng cách sqrt(16) = 4 AU"
+        },
+        {
+          "label": "Tính nhiệt độ cân bằng bức xạ Trái Đất tại 1 AU",
+          "expression": "T_eq = 254,6 K x (16)^(1/4) = 254,6 x 2",
+          "result": "509 K (+236 độ C)",
+          "note": "Vượt xa điểm sôi của nước, khiến đại dương bốc hơi hoàn toàn"
+        }
+      ],
+      "outputLabel": "Độ trưng tương đối khi giữ nguyên bán kính Mặt Trời",
+      "outputUnit": "L_sun",
+      "uncertaintyRange": "Từ 16 L_sun (bán kính cố định) đến 80 đến 100 L_sun nếu tính theo cấu trúc sao dãy chính 2,8 M_sun",
+      "independentCheck": "Kiểm chứng thứ nguyên: (nm.K)/K = nm; (K/K)^4 không thứ nguyên. Khớp định luật Planck và Stefan-Boltzmann."
+    },
+    "heroAssetId": "ast-solar-flare-sdo",
+    "visualAssetIds": [
+      "ast-solar-flare-sdo",
+      "diag-v12-02-stellar-lifecycle",
+      "diag-wi-068-ozone-uv-shield"
+    ],
+    "videoIds": ["v3y8AIEX_dU"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-01-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem mối liên hệ giữa khối lượng, nhiệt độ bề mặt và tuổi thọ trong chu kỳ sống của sao."
+      },
+      {
+        "lessonId": "les-11-19",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu vai trò bảo vệ sự sống của tầng ozone trước bức xạ UV năng lượng cao."
+      },
+      {
+        "lessonId": "les-01-10",
+        "relation": "contrasts_case",
+        "noteVi": "Đánh giá giới hạn vùng ở được xung quanh các loại sao nóng và sao nguội."
+      }
+    ],
+    "aliases": [
+      "mat troi mau xanh lam nong gap doi",
+      "sao xanh nong 11500 K",
+      "dinh luat wien va stefan boltzmann mat troi"
+    ],
+    "tags": ["định luật Wien", "Stefan-Boltzmann", "sao xanh lam", "bức xạ tử ngoại"],
+    "claimIds": ["clm-wi-02-011-a", "clm-wi-02-011-b"],
+    "sourceIds": ["src-wi-37", "src-wi-14", "src-wi-41"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-02-012",
+    "slug": "neu-mat-trang-co-bau-khi-quyen-day-giong-trai-dat",
+    "question": "Nếu Mặt Trăng có bầu khí quyển dày giống Trái Đất?",
+    "groupId": "wig-02",
+    "primaryDomainId": "dom-01",
+    "secondaryDomainIds": ["dom-02", "dom-11"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng bao bọc Mặt Trăng trong lớp khí quyển Nitơ và Oxy áp suất 1 atm",
+    "hypothesisSummary": "Giả định bổ sung lên Mặt Trăng một bầu khí quyển thành phần Nitơ và Oxy (khối lượng mol 28,97 g/mol) có áp suất bề mặt 101,325 kPa (1 atm), trong khi giữ nguyên bán kính 1.737,4 km, trọng lực 1,62 m/s^2 và không có từ trường lưỡng cực toàn cầu.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "simplified_model",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Bầu khí quyển mới sẽ tồn tại vĩnh viễn hàng tỷ năm như trên Trái Đất?",
+        "verdictVi": "Sai: vận tốc thoát Mặt Trăng chỉ là 2,38 km/s kết hợp thiếu từ trường nên khí quyển sẽ thoát dần vào vũ trụ qua thang hàng trăm nghìn đến vài triệu năm.",
+        "isPlausible": false
+      },
+      {
+        "label": "Để đạt cùng áp suất 1 atm, lớp khí trên Mặt Trăng phải cao gấp 6 lần và nặng trên mỗi mét vuông gấp 6 lần Trái Đất?",
+        "verdictVi": "Đúng: vì áp suất P = m_col x g mà trọng lực chỉ bằng 1/6, cột khí cần nặng ~62.500 kg/m^2 với chiều cao thang khí quyển phình tới ~51 km.",
+        "isPlausible": true
+      },
+      {
+        "label": "Trong thời gian khí quyển còn tồn tại, con người có thể đeo cánh nhỏ tự bay bằng sức cơ bắp trên Mặt Trăng?",
+        "verdictVi": "Đúng: mật độ không khí ở mặt đất bằng Trái Đất trong khi trọng lượng cơ thể giảm 6 lần giúp lực nâng cần thiết nhỏ đi 6 lần.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đặt lên bề mặt Mặt Trăng lớp khí quyển N2 (78%) và O2 (21%) có áp suất mặt đất 1 atm (101,325 kPa)."
+      ],
+      "unchanged": [
+        "Giữ nguyên khối lượng Mặt Trăng (7,342 x 10^22 kg), bán kính (1.737,4 km), gia tốc trọng trường (1,62 m/s^2), cự ly 1 AU và tình trạng không có từ trường toàn cầu."
+      ],
+      "parameters": [
+        {
+          "name": "Vận tốc thoát vũ trụ bề mặt Mặt Trăng",
+          "symbol": "v_esc",
+          "value": "2,38",
+          "unit": "km/s",
+          "basis": "measured",
+          "sourceId": "src-wi-06"
+        },
+        {
+          "name": "Chiều cao thang khí quyển trên Mặt Trăng",
+          "symbol": "H_M",
+          "value": "~51",
+          "unit": "km",
+          "basis": "derived",
+          "uncertainty": "tính ở nhiệt độ trung bình 280 K (gấp 6 lần mức 8,5 km của Trái Đất)"
+        },
+        {
+          "name": "Khối lượng cột khí quyển để đạt 1 atm",
+          "symbol": "sigma_col",
+          "value": "62.500",
+          "unit": "kg/m^2",
+          "basis": "derived",
+          "sourceId": "src-wi-06"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Vận tốc thoát vũ trụ (v_esc = sqrt(2GM / R)) và cơ chế thoát khí nhiệt Jeans",
+      "Cân bằng thủy tĩnh khí quyển (P = m_col x g) và chiều cao thang khí quyển (H = RT / Mg)",
+      "Bào mòn khí quyển do gió Mặt Trời khi thiếu lá chắn từ quyển"
+    ],
+    "shortAnswer": "Với áp suất 1 atm đặt lên trọng lực chỉ bằng 1/6 Trái Đất, Mặt Trăng cần một cột khí nặng gấp 6 lần trên mỗi mét vuông và chiều cao thang khí quyển phồng rộng tới 51 km, biến bầu trời Mặt Trăng thành sắc xanh thẳm, truyền được âm thanh và cho phép con người vỗ cánh bay lượn nhẹ nhàng.\n\nTuy nhiên, vận tốc thoát chỉ 2,38 km/s cùng sự thiếu vắng từ trường khiến lớp khí phồng xốp này bị thất thoát nhiệt và bị gió Mặt Trời thổi bay dần trong vài trăm nghìn đến vài triệu năm.",
+    "quickLayer": "Trên Mặt Trăng, trọng lực 1,62 m/s^2 quá yếu để giữ chặt các phân tử khí chuyển động nhiệt hỗn loạn trong dài hạn. Theo quy tắc giữ khí, vận tốc thoát phải vượt vận tốc trung bình phân tử ít nhất 6 lần mới bền vững hàng tỷ năm, nhưng trên Mặt Trăng tỷ lệ này với khí Nitơ chỉ đạt khoảng 4,0 đến 4,6.\n\nDù xét theo đời người bầu khí quyển 1 atm vẫn tạm ổn định hàng nghìn năm để duy trì bầu trời xanh và điều hòa nhiệt ngày đêm, ở quy mô địa chất nó sẽ rò rỉ hết về lại trạng thái chân không.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn cố giữ một đàn bóng bay căng khí trong một chiếc rổ cạn đáy giữa trời gió lộng. Trong vài phút đầu đàn bóng vẫn lấp đầy chiếc rổ, nhưng vì thành rổ quá thấp và gió thổi liên tục từ bên ngoài, từng quả bóng nhanh nhẹn nhất ở rìa trên sẽ lần lượt bay mất cho tới khi chiếc rổ trống trơn.",
+      "mechanism": "Chiều cao thang khí quyển H = RT / (Mg) tỷ lệ nghịch với gia tốc trọng trường g. Khi g giảm 6,05 lần từ 9,81 xuống 1,62 m/s^2, khí quyển trên Mặt Trăng không nằm gọn sát mặt đất như Trái Đất mà phồng rộng gấp 6 lần, đạt chiều cao thang khoảng 51 km. Để tạo áp suất 101.325 Pa dưới mặt đất, tổng khối lượng khí quyển bao quanh Mặt Trăng phải đạt tới 2,37 x 10^18 kg, tương đương gần 46% toàn bộ khí quyển Trái Đất dù diện tích bề mặt Mặt Trăng chỉ bằng 7,4%!\n\nChính lớp khí phồng cao mở rộng tiết diện đón gió Mặt Trời: không có từ trường lưỡng cực che chắn, các hạt ion hóa từ Mặt Trời liên tục va đập thổi bay tầng khí cao, cộng hưởng với sự thoát khí nhiệt Jeans khi đuôi phân phối vận tốc Maxwell-Boltzmann của các phân tử nhanh vượt ngưỡng 2,38 km/s.",
+      "consequences": "Trong hàng nghìn năm đầu khi khí quyển còn dày đặc, bộ mặt Mặt Trăng thay đổi ngoạn mục: tán xạ Rayleigh nhuộm bầu trời trưa thành màu xanh dịu, khí quyển 1 atm giúp giảm sốc nhiệt ngày đêm 29,5 ngày xuống mức dễ chịu hơn nhiều và chặn đứng vô số vi thiên thạch bốc cháy thành sao băng. Từ Trái Đất, chúng ta thậm chí nhìn thấy Mặt Trăng hiện lên mờ ảo với quầng khí xanh và các xoáy mây trắng.\n\nĐặc biệt, nhờ mật độ không khí ngang Trái Đất (~1,2 kg/m^3) nhưng trọng lượng người giảm còn 1/6, các phi hành gia chỉ cần đeo đôi cánh nhỏ và đạp nhẹ như bơi lội là có thể cất cánh lơ lửng trong nhà vòm hoặc ngoài trời.",
+      "surprisingFinding": "Khí quyển Mặt Trăng 1 atm nặng gần một nửa khí quyển Trái Đất dù Mặt Trăng nhỏ hơn Trái Đất 13,5 lần về diện tích bề mặt, bởi trọng lực yếu buộc ta phải chất lượng khí cao gấp 6 lần trên mỗi mét vuông mới nén đủ 1 atm."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Vận tốc thoát tại bề mặt Mặt Trăng là $v_{\\text{esc}} = \\sqrt{\\frac{2 G M_M}{R_M}} \\approx 2.376\\text{ m/s}$ ($2{,}38\\text{ km/s}$). Đối với phân tử $N_2$ ($M = 0{,}028\\text{ kg/mol}$), vận tốc căn quân phương $v_{\\text{rms}} = \\sqrt{\\frac{3 R T}{M}}$ đạt khoảng $517\\text{ m/s}$ ở $T = 300\\text{ K}$ và tăng lên $\\approx 844\\text{ m/s}$ ở tầng nhiệt $T \\approx 800\\text{ K}$.\n\nTỷ số $v_{\\text{esc}} / v_{\\text{rms}}$ chỉ còn $\\approx 2{,}8$ đến $4{,}6$, nhỏ hơn ngưỡng giữ khí Jeans $\\ge 6$ cho thang tỷ năm. Về thủy tĩnh, khối lượng cột khí đạt $m_{\\text{col}} = \\frac{P}{g_M} = \\frac{101.325}{1{,}62} \\approx 62.546\\text{ kg/m}^2$, nhân diện tích $4\\pi R_M^2 \\approx 3{,}793 \\times 10^{13}\\text{ m}^2$ cho tổng khối lượng $M_{\\text{atm}} \\approx 2{,}37 \\times 10^{18}\\text{ kg}$, với chiều cao thang $H = \\frac{RT}{Mg_M} \\approx 51{,}1\\text{ km}$ tại $280\\text{ K}$.",
+      "sensitivityAndEdgeCases": "Nếu thay khí $N_2/O_2$ bằng một loại khí nặng hơn nhiều như $CO_2$ ($44\\text{ g/mol}$) hoặc khí trơ nặng $Xe$ ($131\\text{ g/mol}$), vận tốc nhiệt $v_{\\text{rms}}$ giảm đáng kể giúp kéo dài tuổi thọ khí quyển thêm nhiều triệu năm. Ở chiều ngược lại, các khí nhẹ như $H_2$ ($v_{\\text{rms}} \\approx 1.930\\text{ m/s}$) hay $He$ thoát sạch chỉ trong vòng vài năm đến vài thế kỷ.",
+      "alternativeScenarios": [
+        "Kịch bản A (Khí quyển nhân tạo N2/O2 1 atm): Tồn tại đủ lâu trên thang lịch sử loài người (hàng trăm nghìn năm), hỗ trợ bay bằng sức người và tạo bầu trời xanh, nhưng dần rò rỉ hết về mặt địa chất.",
+        "Kịch bản B (So sánh với vệ tinh Titan của Sao Thổ): Titan cũng nhỏ gần bằng Mặt Trăng (bán kính 2.575 km, g = 1,35 m/s^2) nhưng giữ được khí quyển N2 1,45 atm vì nằm xa Mặt Trời (nhiệt độ cực lạnh 94 K làm phân tử chuyển động rất chậm)."
+      ],
+      "limitations": "Thời gian thất thoát chính xác từ vài trăm nghìn đến vài triệu năm phụ thuộc mạnh vào nhiệt độ tầng ngoại quyển Mặt Trăng dưới tác động tia cực tím cực ngắn (EUV) của Mặt Trời."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-02-012",
+      "title": "Tính vận tốc thoát, khối lượng cột khí và chiều cao thang khí quyển Mặt Trăng",
+      "modelType": "scaling",
+      "formulaLatex": "H_M = \\frac{R T}{M_{\\text{air}} g_M} \\quad ; \\quad m_{\\text{col}} = \\frac{P}{g_M}",
+      "steps": [
+        {
+          "label": "Tính khối lượng cột khí để tạo áp suất 1 atm ở trọng lực 1,62 m/s^2",
+          "expression": "m_col = 101.325 Pa / 1,62 m/s^2",
+          "result": "~62.546 kg/m^2",
+          "note": "Nặng gấp 6,05 lần cột khí trên Trái Đất (10.330 kg/m^2)"
+        },
+        {
+          "label": "Tính chiều cao thang khí quyển ở nhiệt độ trung bình 280 K",
+          "expression": "H_M = (8,314 x 280) / (0,02897 x 1,62)",
+          "result": "~49,6 đến 51 km",
+          "note": "Khí quyển phồng cao gấp 6 lần Trái Đất (8,5 km), tăng diện tích đón gió Mặt Trời"
+        },
+        {
+          "label": "So sánh vận tốc thoát Mặt Trăng với tốc độ phân tử Nitơ ở tầng cao",
+          "expression": "v_esc = 2.376 m/s so với v_rms(N2, 300 K) = 517 m/s",
+          "result": "Tỷ số 4,6 (tầng cao 800 K chỉ còn 2,8)",
+          "note": "Thấp hơn ngưỡng bền vững ~6 nên khí quyển thất thoát dần theo thang địa chất"
+        }
+      ],
+      "outputLabel": "Chiều cao thang khí quyển Mặt Trăng ở 280 K",
+      "outputUnit": "km",
+      "uncertaintyRange": "46 đến 55 km tùy biến thiên nhiệt độ trung bình theo ngày đêm 29,5 ngày",
+      "independentCheck": "Kiểm chứng thứ nguyên: Pa / (m/s^2) = (kg/m.s^2) / (m/s^2) = kg/m^2; (J/mol.K x K)/(kg/mol x m/s^2) = m. Khớp tham số NASA Moon Fact Sheet."
+    },
+    "heroAssetId": "ast-apollo12-craters",
+    "visualAssetIds": [
+      "ast-apollo12-craters",
+      "diag-wi-063-lunar-farside-radio",
+      "diag-wi-019-dense-air-flight"
+    ],
+    "videoIds": ["6MP920xMC0Q", "qEfPBt9dU60"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-01-20",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem cách gió Mặt Trời và từ quyển bảo vệ hay bào mòn khí quyển hành tinh."
+      },
+      {
+        "lessonId": "les-01-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại các thông số khối lượng, kích thước và lực hấp dẫn của Mặt Trăng."
+      },
+      {
+        "lessonId": "les-11-24",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh cấu trúc phân tầng khí quyển Trái Đất với bầu khí quyển phồng cao trên Mặt Trăng."
+      }
+    ],
+    "aliases": [
+      "mat trang co bau khi quyen giong trai dat",
+      "chieu cao thang khi quyen mat trang",
+      "tai sao mat trang khong giu duoc khi quyen"
+    ],
+    "tags": ["khí quyển Mặt Trăng", "vận tốc thoát", "chiều cao thang", "gió Mặt Trời"],
+    "claimIds": ["clm-wi-02-012-a", "clm-wi-02-012-b"],
+    "sourceIds": ["src-wi-06", "src-wi-01", "src-wi-16"],
+    "lastReviewedDate": "2026-12-05"
+  }
+]

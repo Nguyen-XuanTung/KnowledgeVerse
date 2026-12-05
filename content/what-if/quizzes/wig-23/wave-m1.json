@@ -1,0 +1,488 @@
+[
+  {
+    "id": "quiz-wi-23-007-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-007",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Nếu trình duyệt Web gửi dữ liệu HTML và tệp tải về trực tiếp qua UDP thô mà không có lớp kiểm soát của TCP hay cơ chế bổ sung nào, hiện tượng gì sẽ xảy ra khi đường truyền Wi-Fi mất 1% gói tin?",
+    "options": [
+      "Tài liệu và tệp tin thường xuyên bị thiếu mảnh hoặc ghép sai thứ tự khiến trang web hiển thị lỗi và tệp tải về hỏng hoàn toàn",
+      "Trình duyệt tự động tăng tốc tải gấp đôi và luôn khôi phục đủ từng byte bị rớt",
+      "Bộ định tuyến sẽ giữ lại mọi gói tin của người dùng khác để nhường toàn bộ đường truyền",
+      "Các gói tin UDP tự động biến thành mã nguồn trang web hoàn chỉnh không cần ghép lại"
+    ],
+    "correctAnswer": "Tài liệu và tệp tin thường xuyên bị thiếu mảnh hoặc ghép sai thứ tự khiến trang web hiển thị lỗi và tệp tải về hỏng hoàn toàn",
+    "explanation": "UDP thô chỉ chuyển phát từng datagram độc lập theo nỗ lực tối đa mà không đánh số thứ tự luồng byte và không tự phát lại khi thất lạc. Với trang web gồm hàng trăm gói tin, chỉ 1% tỷ lệ rớt gói cũng làm xác suất nhận đủ toàn bộ rơi xuống mức rất thấp.",
+    "keyTakeawayVi": "UDP thô không bảo đảm thứ tự hay phát lại gói mất nên không phù hợp trực tiếp cho tệp tin cần toàn vẹn.",
+    "exampleVi": "Với tệp 1,46 MB chia thành 1.000 gói tin ở mức mất gói 1%, xác suất cả 1.000 gói đến nơi nguyên vẹn chỉ khoảng 0,0043%.",
+    "distractorRationales": {
+      "Trình duyệt tự động tăng tốc tải gấp đôi và luôn khôi phục đủ từng byte bị rớt": "UDP nguyên thủy không có cơ chế xác nhận ACK hay bộ đệm phát lại để khôi phục byte thất lạc.",
+      "Bộ định tuyến sẽ giữ lại mọi gói tin của người dùng khác để nhường toàn bộ đường truyền": "Bộ định tuyến chuyển mạch gói xử lý công bằng hoặc theo hàng đợi và sẵn sàng loại bỏ gói tin khi bộ đệm đầy.",
+      "Các gói tin UDP tự động biến thành mã nguồn trang web hoàn chỉnh không cần ghép lại": "Mỗi gói tin chỉ chứa một đoạn dữ liệu tối đa khoảng 1.460 byte nên bắt buộc phải ghép đúng thứ tự."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-wi-083-tcp-vs-udp-packets"
+  },
+  {
+    "id": "quiz-wi-23-007-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-007",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao các cuộc gọi video trực tuyến và trò chơi hành động thời gian thực lại thường ưu tiên dùng giao thức nền UDP thay vì TCP?",
+    "options": [
+      "Vì thà bỏ qua một khung hình cũ bị mất để giữ nhịp âm thanh hình ảnh tức thời còn hơn dừng cả luồng chờ TCP phát lại gói cũ",
+      "Vì giao thức TCP chỉ cho phép truyền văn bản chứ không truyền được dữ liệu nhị phân âm thanh",
+      "Vì gói tin UDP chạy với tốc độ nhanh hơn vận tốc ánh sáng trong sợi cáp quang",
+      "Vì UDP tự động mã hóa toàn bộ video mà không tiêu tốn bất kỳ phép tính CPU nào"
+    ],
+    "correctAnswer": "Vì thà bỏ qua một khung hình cũ bị mất để giữ nhịp âm thanh hình ảnh tức thời còn hơn dừng cả luồng chờ TCP phát lại gói cũ",
+    "explanation": "TCP ép dữ liệu phải giao đúng thứ tự từng byte nên một gói tin bị trễ hay rớt sẽ chặn đứng toàn bộ các gói mới phía sau (nghẽn đầu hàng). Trong cuộc gọi trực tiếp, khung hình từ nửa giây trước đã hết giá trị nếu phát lại muộn, nên UDP giúp giảm tối đa độ trễ giật cục.",
+    "keyTakeawayVi": "Ứng dụng thời gian thực chọn UDP để tránh độ trễ dừng chờ phát lại của luồng tuần tự TCP.",
+    "exampleVi": "Trong cuộc gọi video, khi mạng chập chờn nhẹ, hình ảnh chỉ nhòe thoáng qua nửa giây rồi bắt kịp nhịp nói ngay lập tức.",
+    "distractorRationales": {
+      "Vì giao thức TCP chỉ cho phép truyền văn bản chứ không truyền được dữ liệu nhị phân âm thanh": "TCP truyền mọi chuỗi byte nhị phân bất kể là văn bản, âm thanh hay video.",
+      "Vì gói tin UDP chạy với tốc độ nhanh hơn vận tốc ánh sáng trong sợi cáp quang": "Mọi gói tin trên cáp quang đều bị giới hạn bởi tốc độ ánh sáng trong sợi thủy tinh khoảng 204.000 km/s.",
+      "Vì UDP tự động mã hóa toàn bộ video mà không tiêu tốn bất kỳ phép tính CPU nào": "UDP thuần túy không có tính năng mã hóa tích hợp sẵn mà phải nhờ lớp bảo mật phía trên như DTLS hoặc QUIC."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-v12-20-tcp-packets"
+  },
+  {
+    "id": "quiz-wi-23-007-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-007",
+    "conceptId": "con-20-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Giao thức QUIC (chuẩn IETF RFC 9000, nền tảng của HTTP/3) giải quyết bài toán vừa muốn nhanh như UDP vừa cần tin cậy và bảo mật như TCP bằng thiết kế nào?",
+    "options": [
+      "Chạy trên nền UDP nhưng tự cài đặt cơ chế phát lại, kiểm soát tắc nghẽn, mã hóa TLS 1.3 và chia nhiều luồng con độc lập để tránh nghẽn đầu hàng",
+      "Xóa bỏ hoàn toàn mã hóa TLS và gửi dữ liệu dạng thô không kiểm tra lỗi",
+      "Gộp mọi tệp ảnh và chữ của trang web vào đúng một gói tin khổng lồ duy nhất",
+      "Yêu cầu người dùng cắm thêm một dây cáp mạng thứ hai riêng cho gói tin xác nhận"
+    ],
+    "correctAnswer": "Chạy trên nền UDP nhưng tự cài đặt cơ chế phát lại, kiểm soát tắc nghẽn, mã hóa TLS 1.3 và chia nhiều luồng con độc lập để tránh nghẽn đầu hàng",
+    "explanation": "QUIC giữ phần vỏ UDP để đi xuyên qua các bộ định tuyến hiện hữu và giảm bắt tay xuống 1 RTT (hoặc 0 RTT), đồng thời quản lý từng luồng con độc lập. Khi một gói tin của luồng ảnh bị mất, chỉ luồng ảnh đó chờ phát lại còn các luồng khác vẫn giải mã tiếp.",
+    "keyTakeawayVi": "QUIC kết hợp tính linh hoạt của UDP với cơ chế tin cậy đa luồng độc lập và bảo mật TLS 1.3.",
+    "exampleVi": "Hầu hết trình duyệt và dịch vụ web lớn hiện nay tự động đàm phán nâng cấp lên HTTP/3 trên nền QUIC ngay khi kết nối hỗ trợ UDP.",
+    "distractorRationales": {
+      "Xóa bỏ hoàn toàn mã hóa TLS và gửi dữ liệu dạng thô không kiểm tra lỗi": "QUIC bắt buộc tích hợp mã hóa TLS 1.3 ngay từ phần tiêu đề giao vận thay vì bỏ bảo mật.",
+      "Gộp mọi tệp ảnh và chữ của trang web vào đúng một gói tin khổng lồ duy nhất": "Kích thước gói tin IP bị giới hạn bởi MTU mạng (thường 1.500 byte) nên không thể nhồi cả trang web vào một gói.",
+      "Yêu cầu người dùng cắm thêm một dây cáp mạng thứ hai riêng cho gói tin xác nhận": "QUIC hoạt động hoàn toàn trên hạ tầng mạng đơn lẻ hiện có qua cổng UDP 443."
+    },
+    "sourceId": "src-wi-52",
+    "assetId": "diag-wi-083-tcp-vs-udp-packets"
+  },
+  {
+    "id": "quiz-wi-23-008-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-008",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Nếu toàn bộ 13 cụm máy chủ DNS vùng gốc (Root Zone) ngừng phản hồi trong 2 giờ, vì sao đa số người dùng vẫn mở được các trang web phổ biến như công cụ tìm kiếm hoặc cổng tin tức?",
+    "options": [
+      "Vì các máy chủ phân giải đệ quy của nhà mạng đã lưu sẵn địa chỉ máy chủ tên miền cấp cao (như .com, .vn) trong bộ nhớ đệm với thời hạn TTL dài từ 24 đến 48 giờ",
+      "Vì các trang web phổ biến không sử dụng địa chỉ IP khi truyền gói tin trên Internet",
+      "Vì trình duyệt tự đoán ngẫu nhiên dãy số IP của máy chủ đích mà không cần tra cứu",
+      "Vì bộ nhớ đệm DNS chỉ lưu giữ địa chỉ của các trang web không có tên miền"
+    ],
+    "correctAnswer": "Vì các máy chủ phân giải đệ quy của nhà mạng đã lưu sẵn địa chỉ máy chủ tên miền cấp cao (như .com, .vn) trong bộ nhớ đệm với thời hạn TTL dài từ 24 đến 48 giờ",
+    "explanation": "Nhờ cơ chế lưu đệm phân cấp, trình phân giải đệ quy chỉ cần hỏi máy chủ gốc khi thông tin ủy quyền tới đuôi tên miền (.com, .vn) chưa có trong bộ nhớ đệm hoặc đã hết hạn TTL. Trong vòng vài giờ đầu, các bản ghi ủy quyền TLD phổ biến vẫn còn hiệu lực.",
+    "keyTakeawayVi": "Bộ nhớ đệm TTL nhiều tầng giúp hạ tầng DNS chịu được sự cố gián đoạn ngắn ở tầng gốc.",
+    "exampleVi": "Nếu nhà mạng đã lưu bản ghi ủy quyền đuôi .vn với TTL 172.800 giây, họ có thể hỏi thẳng máy chủ quản lý .vn suốt hai ngày mà không cần chạm tới tầng gốc.",
+    "distractorRationales": {
+      "Vì các trang web phổ biến không sử dụng địa chỉ IP khi truyền gói tin trên Internet": "Mọi gói tin Internet bắt buộc phải mang địa chỉ IP nguồn và đích để các bộ định tuyến chuyển tiếp.",
+      "Vì trình duyệt tự đoán ngẫu nhiên dãy số IP của máy chủ đích mà không cần tra cứu": "Không gian IPv4 và IPv6 quá lớn nên đoán ngẫu nhiên không bao giờ tìm đúng máy chủ đích.",
+      "Vì bộ nhớ đệm DNS chỉ lưu giữ địa chỉ của các trang web không có tên miền": "Mục đích duy nhất của bộ nhớ đệm DNS là ánh xạ tên miền sang bản ghi địa chỉ hoặc ủy quyền tương ứng."
+    },
+    "sourceId": "src-rfc-1035-dns",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-008-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-008",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Trong hệ thống DNS toàn cầu do ICANN điều phối, cụm từ 13 máy chủ gốc DNS (từ a.root-servers.net đến m.root-servers.net) thực chất phản ánh điều gì?",
+    "options": [
+      "13 định danh logic được nhân bản thành hàng trăm cụm máy chủ vật lý phân bố toàn cầu qua kỹ thuật định tuyến Anycast",
+      "Đúng 13 chiếc máy tính để bàn đặt chung trong một căn phòng duy nhất",
+      "13 sợi cáp quang biển chạy thẳng từ trình duyệt người dùng tới trang web đích",
+      "13 mật khẩu bí mật dùng để mở khóa toàn bộ máy chủ trên Internet"
+    ],
+    "correctAnswer": "13 định danh logic được nhân bản thành hàng trăm cụm máy chủ vật lý phân bố toàn cầu qua kỹ thuật định tuyến Anycast",
+    "explanation": "Giới hạn 13 tên định danh xuất phát từ kích thước gói tin phản hồi UDP 512 byte trong đặc tả DNS cổ điển. Thực tế, mỗi định danh gốc lại được triển khai tại hàng chục đến hàng trăm điểm Anycast trên khắp các châu lục để tăng khả năng chống chịu và giảm độ trễ.",
+    "keyTakeawayVi": "13 định danh vùng gốc DNS vận hành trên hàng trăm cụm máy chủ Anycast phân tán khắp thế giới.",
+    "exampleVi": "Khi bạn truy vấn một máy chủ gốc từ Đông Nam Á, định tuyến BGP Anycast tự động dẫn gói tin tới nút bản sao gần nhất trong khu vực.",
+    "distractorRationales": {
+      "Đúng 13 chiếc máy tính để bàn đặt chung trong một căn phòng duy nhất": "Mỗi định danh được vận hành bởi 12 tổ chức độc lập với hàng trăm cụm máy chủ trải khắp các châu lục.",
+      "13 sợi cáp quang biển chạy thẳng từ trình duyệt người dùng tới trang web đích": "Hệ thống định danh DNS là dịch vụ phân giải tên miền, không phải số lượng tuyến cáp quang vật lý.",
+      "13 mật khẩu bí mật dùng để mở khóa toàn bộ máy chủ trên Internet": "Dữ liệu vùng gốc DNS là danh bạ ủy quyền công khai, không phải mật khẩu bí mật."
+    },
+    "sourceId": "src-wi-53",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-008-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-008",
+    "conceptId": "con-20-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Trong trường hợp tầng DNS cấp trên gặp sự cố kéo dài vượt quá thời hạn TTL của bộ nhớ đệm, cơ chế dự phòng nào giúp trình phân giải đệ quy của nhà mạng tiếp tục giữ kết nối cho người dùng thay vì trả về lỗi ngay?",
+    "options": [
+      "Kích hoạt chế độ phục vụ bản ghi cũ khi khẩn cấp (Serve-Stale theo RFC 8767) trong lúc vẫn cố gắng thử làm mới ở nền",
+      "Tự động khởi động lại để xóa sạch toàn bộ RAM bộ nhớ đệm mỗi 5 phút",
+      "Chuyển toàn bộ tên miền sang địa chỉ mặc định 127.0.0.1",
+      "Ngắt toàn bộ định tuyến BGP để buộc gói tin đi tìm đường ngẫu nhiên"
+    ],
+    "correctAnswer": "Kích hoạt chế độ phục vụ bản ghi cũ khi khẩn cấp (Serve-Stale theo RFC 8767) trong lúc vẫn cố gắng thử làm mới ở nền",
+    "explanation": "Khởi động lại xóa sạch RAM chính là điều làm sự cố bùng phát ngay lập tức. Ngược lại, cơ chế Serve-Stale cho phép trình phân giải tạm thời dùng lại bản ghi vừa hết TTL khi máy chủ có thẩm quyền không phản hồi, giảm mạnh tỷ lệ đứt dịch vụ.",
+    "keyTakeawayVi": "Cơ chế Serve-Stale giúp kéo dài khả năng chịu lỗi của bộ nhớ đệm DNS khi mất kết nối cấp trên.",
+    "exampleVi": "Nhiều máy chủ phân giải hiện đại cấu hình cửa sổ Serve-Stale từ vài giờ đến vài ngày nhằm bảo vệ lưu lượng truy cập trước sự cố DNS thượng nguồn.",
+    "distractorRationales": {
+      "Tự động khởi động lại để xóa sạch toàn bộ RAM bộ nhớ đệm mỗi 5 phút": "Xóa sạch bộ nhớ đệm khi tầng gốc đang mất kết nối sẽ khiến trình phân giải lập tức thất bại mọi truy vấn.",
+      "Chuyển toàn bộ tên miền sang địa chỉ mặc định 127.0.0.1": "Địa chỉ 127.0.0.1 luôn trỏ về chính máy tính đang chạy trình duyệt chứ không phải trang web trên mạng.",
+      "Ngắt toàn bộ định tuyến BGP để buộc gói tin đi tìm đường ngẫu nhiên": "Ngắt BGP làm sụp đổ tầng định tuyến IP toàn mạng chứ không giải quyết được phân giải tên miền."
+    },
+    "sourceId": "src-rfc-1035-dns",
+    "assetId": "comic-wi-23"
+  },
+  {
+    "id": "quiz-wi-23-009-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-009",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi toàn bộ các nhánh cáp quang biển đi qua một eo biển chiến lược bị đứt cùng lúc, vì sao các trang tin tức, ngân hàng và kho video nội địa thường vẫn chạy mượt trong khi truy cập máy chủ nước ngoài chậm hẳn?",
+    "options": [
+      "Vì lưu lượng nội địa trao đổi qua điểm trung chuyển trong nước (IXP) và kho đệm CDN đặt gần người dùng nên không cần đi qua tuyến cáp biển bị đứt",
+      "Vì dữ liệu trong nước được truyền hoàn toàn bằng sóng âm dưới nước thay cho cáp quang",
+      "Vì máy chủ trong nước tự động tắt kiểm tra bảo mật nên chạy nhanh hơn",
+      "Vì các trang báo trong nước chỉ hiển thị văn bản cũ lưu trên điện thoại từ năm trước"
+    ],
+    "correctAnswer": "Vì lưu lượng nội địa trao đổi qua điểm trung chuyển trong nước (IXP) và kho đệm CDN đặt gần người dùng nên không cần đi qua tuyến cáp biển bị đứt",
+    "explanation": "Mạng phân phối nội dung CDN đặt sẵn bản sao video, ảnh và nội dung tĩnh tại các trung tâm dữ liệu trong nước, kết nối trực tiếp với nhà mạng qua IXP nội địa. Chỉ lưu lượng đi ra máy chủ đặt ở châu lục khác mới phải đi vòng qua các tuyến cáp biển dự phòng.",
+    "keyTakeawayVi": "Kho đệm CDN và điểm trung chuyển IXP nội địa bảo vệ trải nghiệm mạng trong nước khi cáp biển gặp sự cố.",
+    "exampleVi": "Trong các đợt đứt cáp quang biển, việc xem video phổ biến trên máy chủ đệm trong nước vẫn đạt độ phân giải cao dù gọi video xuyên đại dương bị giật.",
+    "distractorRationales": {
+      "Vì dữ liệu trong nước được truyền hoàn toàn bằng sóng âm dưới nước thay cho cáp quang": "Mạng viễn thông nội địa truyền dữ liệu bằng cáp quang đất liền và sóng vô tuyến 4G/5G chứ không dùng sóng âm.",
+      "Vì máy chủ trong nước tự động tắt kiểm tra bảo mật nên chạy nhanh hơn": "Kết nối nội địa vẫn dùng đầy đủ mã hóa TLS và tường lửa bình thường.",
+      "Vì các trang báo trong nước chỉ hiển thị văn bản cũ lưu trên điện thoại từ năm trước": "Báo điện tử và ngân hàng nội địa vẫn cập nhật dữ liệu thời gian thực qua mạng trục cáp quang trong nước."
+    },
+    "sourceId": "src-v12-59",
+    "assetId": "com-fiber-optic"
+  },
+  {
+    "id": "quiz-wi-23-009-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-009",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Nếu tuyến cáp quang biển trực tiếp dài 10.000 km bị đứt khiến giao thức định tuyến BGP phải chuyển lưu lượng sang tuyến vòng dài 22.000 km (vận tốc ánh sáng trong sợi quang khoảng 204.000 km/s), ngưỡng độ trễ khứ hồi RTT tối thiểu thay đổi thế nào?",
+    "options": [
+      "Tăng từ khoảng 98 ms lên khoảng 216 ms (tăng thêm 118 ms chỉ riêng do quãng đường ánh sáng dài hơn)",
+      "Giữ nguyên ở mức 98 ms vì định tuyến BGP nén thời gian truyền ánh sáng",
+      "Giảm xuống còn 45 ms nhờ tránh được eo biển đông đúc",
+      "Tăng lên đúng 10 giây ngay cả khi đường truyền chưa bị tắc nghẽn"
+    ],
+    "correctAnswer": "Tăng từ khoảng 98 ms lên khoảng 216 ms (tăng thêm 118 ms chỉ riêng do quãng đường ánh sáng dài hơn)",
+    "explanation": "Áp dụng công thức RTT = 2 x d / 204.000: tuyến thẳng 10.000 km mất khoảng 98 ms, còn tuyến vòng 22.000 km mất khoảng 216 ms. Đó mới là cận dưới vật lý thuần túy chưa tính thêm độ trễ xếp hàng khi tuyến vòng bị nghẽn.",
+    "keyTakeawayVi": "Đi đường vòng qua châu lục khác làm tăng trực tiếp sàn độ trễ vật lý tỷ lệ thuận với chiều dài tuyến cáp mới.",
+    "exampleVi": "Trong các sự cố đứt cáp khu vực Biển Đỏ, đường truyền châu Á sang châu Âu phải vòng qua mũi Hảo Vọng khiến ping tăng thêm hơn 100 ms.",
+    "distractorRationales": {
+      "Giữ nguyên ở mức 98 ms vì định tuyến BGP nén thời gian truyền ánh sáng": "BGP chỉ chọn đường đi khả dụng giữa các mạng tự trị chứ không thể làm ánh sáng chạy nhanh hơn giới hạn chiết suất sợi thủy tinh.",
+      "Giảm xuống còn 45 ms nhờ tránh được eo biển đông đúc": "Quãng đường dài hơn gấp đôi buộc xung ánh sáng phải mất thời gian truyền gấp đôi.",
+      "Tăng lên đúng 10 giây ngay cả khi đường truyền chưa bị tắc nghẽn": "Ánh sáng chạy 22.000 km khứ hồi chỉ mất 0,216 giây chứ không tới 10 giây nếu chưa tắc nghẽn cực đoan."
+    },
+    "sourceId": "src-wi-29",
+    "assetId": "diag-wi-049-light-latency"
+  },
+  {
+    "id": "quiz-wi-23-009-3",
+    "domainId": "dom-22",
+    "lessonId": "wi-23-009",
+    "conceptId": "con-20-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Để giảm rủi ro đứt đồng loạt lưu lượng quốc tế tại một eo biển hẹp, tổ hợp giải pháp hạ tầng nào mang lại hiệu quả bền vững nhất cho một quốc gia?",
+    "options": [
+      "Đa dạng hóa tuyến cáp biển theo nhiều hướng đại dương khác nhau kết hợp cáp quang đất liền xuyên biên giới và mở rộng kho đệm CDN tại IXP nội địa",
+      "Gom toàn bộ cáp quang biển mới vào chung một đường ống duy nhất ở giữa eo biển hẹp nhất",
+      "Chuyển toàn bộ lưu lượng Internet quốc tế sang gửi qua vệ tinh địa tĩnh ở độ cao 36.000 km",
+      "Cấm toàn bộ ứng dụng sử dụng bộ nhớ đệm CDN để tiết kiệm RAM máy chủ"
+    ],
+    "correctAnswer": "Đa dạng hóa tuyến cáp biển theo nhiều hướng đại dương khác nhau kết hợp cáp quang đất liền xuyên biên giới và mở rộng kho đệm CDN tại IXP nội địa",
+    "explanation": "Đặt cáp theo nhiều hành lang địa lý tách biệt giúp loại bỏ điểm lỗi đơn tại một eo biển, trong khi cáp đất liền và CDN nội địa bảo đảm dung lượng dự phòng tức thì khi một nhánh biển gặp sự cố.",
+    "keyTakeawayVi": "Đa dạng hóa hành lang vật lý kết hợp nội địa hóa bộ đệm CDN là chìa khóa chống chịu sự cố cáp biển.",
+    "exampleVi": "Nhiều quốc gia kết nối đồng thời cả tuyến cáp biển hướng Thái Bình Dương, hướng Ấn Độ Dương và tuyến cáp bộ xuyên biên giới để BGP tự động cân tải.",
+    "distractorRationales": {
+      "Gom toàn bộ cáp quang biển mới vào chung một đường ống duy nhất ở giữa eo biển hẹp nhất": "Gom chung một hành lang tạo ra điểm lỗi đơn dễ bị đứt đồng loạt bởi một mỏ neo hoặc trận lở đất đáy biển.",
+      "Chuyển toàn bộ lưu lượng Internet quốc tế sang gửi qua vệ tinh địa tĩnh ở độ cao 36.000 km": "Vệ tinh địa tĩnh có độ trễ khứ hồi trên 500 ms và tổng băng thông rất nhỏ so với hàng chục terabit của cáp quang biển.",
+      "Cấm toàn bộ ứng dụng sử dụng bộ nhớ đệm CDN để tiết kiệm RAM máy chủ": "Bỏ CDN sẽ ép toàn bộ lưu lượng nội địa phải chạy qua đường truyền quốc tế, làm trầm trọng thêm nghẽn cổ chai."
+    },
+    "sourceId": "src-v12-58",
+    "assetId": "com-fiber-optic"
+  },
+  {
+    "id": "quiz-wi-23-010-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-010",
+    "conceptId": "con-20-07",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Vì sao một ổ đĩa SSD phổ thông chứa dữ liệu quan trọng nếu tắt điện cất trong tủ nóng suốt 10 năm lại có nguy cơ mất dữ liệu thay vì bền vĩnh viễn như đá khắc?",
+    "options": [
+      "Vì SSD lưu bit bằng lượng điện tích bẫy sau lớp oxit siêu mỏng và điện tích này bị rò rỉ dần theo thời gian không cấp nguồn, nhanh hơn ở nhiệt độ cao",
+      "Vì các bit dữ liệu trên SSD tự động bay hơi thành khí khi không có Wi-Fi",
+      "Vì động cơ quay đĩa cơ học bên trong SSD bị khô dầu sau 10 năm",
+      "Vì hệ điều hành tự đặt lịch hẹn giờ xóa sạch SSD sau đúng 365 ngày"
+    ],
+    "correctAnswer": "Vì SSD lưu bit bằng lượng điện tích bẫy sau lớp oxit siêu mỏng và điện tích này bị rò rỉ dần theo thời gian không cấp nguồn, nhanh hơn ở nhiệt độ cao",
+    "explanation": "Ô nhớ NAND Flash lưu thông tin dưới dạng số lượng electron nhốt trong vùng bẫy điện tích. Do hiệu ứng xuyên hầm lượng tử qua lớp oxit dày vài nanômet, electron rò rỉ dần khi ngừng cấp điện lâu năm, nhất là với ổ đã ghi xóa nhiều lần và bảo quản nóng.",
+    "keyTakeawayVi": "SSD tối ưu cho tốc độ và ghi xóa linh hoạt, không phù hợp cất tủ không cấp điện nhiều thập kỷ.",
+    "exampleVi": "Tiêu chuẩn JEDEC lưu ý thời gian giữ dữ liệu không nguồn của SSD tiêu dùng đã mòn có thể giảm xuống chỉ còn một đến vài năm ở nhiệt độ cao.",
+    "distractorRationales": {
+      "Vì các bit dữ liệu trên SSD tự động bay hơi thành khí khi không có Wi-Fi": "SSD lưu dữ liệu ở trạng thái rắn bằng điện tích trong bán dẫn chứ không phụ thuộc Wi-Fi hay bay hơi vật chất.",
+      "Vì động cơ quay đĩa cơ học bên trong SSD bị khô dầu sau 10 năm": "Ổ thể rắn SSD hoàn toàn không có đĩa quay hay động cơ cơ học như ổ cứng từ HDD.",
+      "Vì hệ điều hành tự đặt lịch hẹn giờ xóa sạch SSD sau đúng 365 ngày": "Khi tắt điện, hệ điều hành không chạy; sự mất dữ liệu đến từ rò rỉ vật lý điện tích trong chip nhớ."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "tech-silicon-wafer"
+  },
+  {
+    "id": "quiz-wi-23-010-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-010",
+    "conceptId": "con-20-08",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Nếu ổ đĩa bên trong máy tính cá nhân thực sự biến thành vật liệu chỉ ghi một lần không thể xóa hay ghi đè như đá khắc cổ đại, hệ quả nào xảy ra ngay với hoạt động hàng ngày?",
+    "options": [
+      "Hệ điều hành không thể dọn tệp tạm, cập nhật phần mềm hay hoán đổi RAM tại chỗ nên ổ đĩa nhanh chóng đầy cứng chỉ sau vài tuần sử dụng",
+      "Tốc độ CPU tự động tăng gấp 100 lần vì không cần kiểm tra tệp tin",
+      "Dung lượng ổ đĩa tự động nở rộng vô hạn mỗi khi ghi thêm tệp mới",
+      "Máy tính không còn cần dùng tới điện năng để chạy màn hình"
+    ],
+    "correctAnswer": "Hệ điều hành không thể dọn tệp tạm, cập nhật phần mềm hay hoán đổi RAM tại chỗ nên ổ đĩa nhanh chóng đầy cứng chỉ sau vài tuần sử dụng",
+    "explanation": "Máy tính hàng ngày thực hiện hàng triệu thao tác ghi đè bộ nhớ đệm trình duyệt, nhật ký hệ thống và tệp hoán đổi. Nếu không thể thu hồi và ghi đè lại các khối nhớ cũ, mọi thao tác chỉnh sửa đều tốn thêm không gian mới cho đến khi hết sạch dung lượng.",
+    "keyTakeawayVi": "Tính năng ghi xóa tái sử dụng của SSD là điều kiện bắt buộc cho phần mềm đa nhiệm dù phải đánh đổi độ bền trăm năm.",
+    "exampleVi": "Trong một ngày lướt web và làm việc, hệ điều hành có thể ghi hàng chục gigabyte dữ liệu tạm thời rồi giải phóng ngay sau khi đóng ứng dụng.",
+    "distractorRationales": {
+      "Tốc độ CPU tự động tăng gấp 100 lần vì không cần kiểm tra tệp tin": "Việc đọc tìm phiên bản mới nhất trên ổ chỉ ghi nối thêm không làm tăng xung nhịp hay tốc độ CPU.",
+      "Dung lượng ổ đĩa tự động nở rộng vô hạn mỗi khi ghi thêm tệp mới": "Số lượng ô nhớ vật lý trên chip bán dẫn cố định ngay từ khi xuất xưởng.",
+      "Máy tính không còn cần dùng tới điện năng để chạy màn hình": "Độ bền của ổ lưu trữ không liên quan tới điện năng tiêu thụ của màn hình và bộ xử lý."
+    },
+    "sourceId": "src-computer-history-transistor",
+    "assetId": "com-silicon-die-microscope"
+  },
+  {
+    "id": "quiz-wi-23-010-3",
+    "domainId": "dom-22",
+    "lessonId": "wi-23-010",
+    "conceptId": "con-20-09",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Để lưu trữ an toàn kho tư liệu di sản nhân loại trong 100 đến 1.000 năm mà không phụ thuộc vào việc cắm điện làm mới điện tích liên tục, hướng kỹ thuật nào thực tế nhất hiện nay?",
+    "options": [
+      "Dùng băng từ LTO sao lưu định kỳ sang thế hệ mới hoặc vật liệu khắc cấu trúc nano bền vững như đĩa thủy tinh thạch anh (Project Silica) kèm tài liệu chuẩn giải mã",
+      "Chép dữ liệu vào một chiếc SSD giá rẻ rồi bỏ vào két sắt ở nhiệt độ 45 độ C suốt một thế kỷ",
+      "Lưu toàn bộ dữ liệu trên thanh RAM DDR5 và tháo ra khỏi bo mạch chủ",
+      "Chụp ảnh màn hình từng dòng mã nhị phân rồi gửi vào hộp thư nháp miễn phí"
+    ],
+    "correctAnswer": "Dùng băng từ LTO sao lưu định kỳ sang thế hệ mới hoặc vật liệu khắc cấu trúc nano bền vững như đĩa thủy tinh thạch anh (Project Silica) kèm tài liệu chuẩn giải mã",
+    "explanation": "Băng từ LTO bảo quản chuẩn giữ dữ liệu hàng chục năm với chi phí thấp và di trú định kỳ, còn thủy tinh thạch anh khắc laser 5D biến đổi vật lý bền vững hàng nghìn năm chịu nhiệt cao. Đồng thời, lưu trữ dài hạn luôn phải kèm hướng dẫn chuẩn định dạng để thế hệ sau đọc hiểu.",
+    "keyTakeawayVi": "Lưu trữ di sản hàng thế kỷ đòi hỏi vật liệu ổn định vật lý như thủy tinh thạch anh hoặc chu trình di trú băng từ LTO.",
+    "exampleVi": "Nhiều thư viện và kho lưu trữ phim quốc gia chọn băng từ LTO kèm sao chép định kỳ hoặc thử nghiệm khắc laser lên thạch anh cho bản gốc vĩnh cửu.",
+    "distractorRationales": {
+      "Chép dữ liệu vào một chiếc SSD giá rẻ rồi bỏ vào két sắt ở nhiệt độ 45 độ C suốt một thế kỷ": "Nhiệt độ cao 45 độ C đẩy nhanh tốc độ rò rỉ điện tích NAND Flash khiến SSD có thể mất dữ liệu chỉ sau vài năm.",
+      "Lưu toàn bộ dữ liệu trên thanh RAM DDR5 và tháo ra khỏi bo mạch chủ": "DRAM là bộ nhớ khả biến, toàn bộ dữ liệu sẽ biến mất chỉ sau vài mili giây đến vài giây ngay khi tháo khỏi nguồn điện.",
+      "Chụp ảnh màn hình từng dòng mã nhị phân rồi gửi vào hộp thư nháp miễn phí": "Dịch vụ đám mây miễn phí có thể đóng cửa hoặc thu hồi tài khoản bất hoạt chỉ sau vài năm chứ không bảo đảm 1.000 năm."
+    },
+    "sourceId": "src-computer-history-transistor",
+    "assetId": "com-cleanroom-wafer"
+  },
+  {
+    "id": "quiz-wi-23-011-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-011",
+    "conceptId": "con-20-25",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Nếu hai máy chủ cơ sở dữ liệu phân tán có đồng hồ hệ thống lệch nhau 2 giây và dùng quy tắc ghi sau cùng thắng (Last-Write-Wins) dựa theo giờ hệ thống, lỗi nghiêm trọng nào dễ xảy ra?",
+    "options": [
+      "Một thao tác ghi mới hơn về mặt thực tế nhưng mang nhãn giờ nhỏ hơn từ máy chủ chạy chậm sẽ bị bản ghi cũ từ máy chủ chạy nhanh xóa đè mất",
+      "Cả hai máy chủ sẽ tự động ngừng chạy bộ xử lý CPU để chờ đủ 24 giờ",
+      "Dung lượng ổ cứng của máy chủ chạy nhanh sẽ tự động tăng gấp đôi",
+      "Giao thức mạng sẽ chuyển toàn bộ số liệu tài chính sang hệ thập lục phân"
+    ],
+    "correctAnswer": "Một thao tác ghi mới hơn về mặt thực tế nhưng mang nhãn giờ nhỏ hơn từ máy chủ chạy chậm sẽ bị bản ghi cũ từ máy chủ chạy nhanh xóa đè mất",
+    "explanation": "Trong 2 giây lệch pha, hàng nghìn giao dịch có thể xảy ra. Khi máy chủ B chạy chậm 2 giây ghi cập nhật mới sau máy chủ A 1 giây thực tế, nhãn thời gian của B vẫn nhỏ hơn A 1 giây, khiến thuật toán so sánh giờ hệ thống nhầm tưởng bản ghi của A mới hơn và vứt bỏ cập nhật của B.",
+    "keyTakeawayVi": "Không thể dùng đồng hồ vật lý chưa bảo đảm độ chính xác tuyệt đối để quyết định thứ tự ghi đè trong hệ phân tán.",
+    "exampleVi": "Chỉ vì lệch vài trăm mili giây giữa hai máy chủ thanh toán, một lệnh hủy đơn hàng bấm sau vẫn có thể bị lệnh xác nhận trước đó ghi đè lại.",
+    "distractorRationales": {
+      "Cả hai máy chủ sẽ tự động ngừng chạy bộ xử lý CPU để chờ đủ 24 giờ": "Phần cứng CPU vẫn thực thi lệnh bình thường, chỉ có trật tự logic của dữ liệu bị sai lệch.",
+      "Dung lượng ổ cứng của máy chủ chạy nhanh sẽ tự động tăng gấp đôi": "Sai số đồng hồ hệ thống không làm thay đổi dung lượng lưu trữ vật lý.",
+      "Giao thức mạng sẽ chuyển toàn bộ số liệu tài chính sang hệ thập lục phân": "Định dạng lưu trữ số liệu không bị ảnh hưởng bởi độ lệch đồng bộ giờ NTP."
+    },
+    "sourceId": "src-v12-60",
+    "assetId": "diag-wi-090-atomic-clock-leap-second"
+  },
+  {
+    "id": "quiz-wi-23-011-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-011",
+    "conceptId": "con-20-26",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Đồng hồ logic Lamport giải quyết bài toán thứ tự sự kiện giữa các máy chủ bị lệch đồng hồ vật lý như thế nào?",
+    "options": [
+      "Mỗi tiến trình duy trì bộ đếm số nguyên tăng dần và đính kèm vào mọi thông điệp trao đổi, bảo đảm nếu sự kiện A gây ra sự kiện B thì nhãn Lamport của A luôn nhỏ hơn B",
+      "Gắn một chiếc đồng hồ cơ học chạy bằng dây cót lên vỏ mỗi máy chủ",
+      "Ngắt kết nối mạng giữa hai máy chủ để không bao giờ trao đổi thông điệp",
+      "Yêu cầu mọi người dùng tự gõ tay giờ địa phương vào đầu mỗi gói tin"
+    ],
+    "correctAnswer": "Mỗi tiến trình duy trì bộ đếm số nguyên tăng dần và đính kèm vào mọi thông điệp trao đổi, bảo đảm nếu sự kiện A gây ra sự kiện B thì nhãn Lamport của A luôn nhỏ hơn B",
+    "explanation": "Khi nhận thông điệp mang nhãn thời gian logic T_msg, nút nhận cập nhật bộ đếm của mình thành max(T_local, T_msg) + 1. Cơ chế toán học đơn giản này bảo toàn hoàn hảo quan hệ nhân quả xảy ra trước (happens-before) bất chấp đồng hồ thạch anh lệch nhau.",
+    "keyTakeawayVi": "Đồng hồ logic Lamport dùng bộ đếm nhân quả qua thông điệp thay vì phụ thuộc vào giờ vật lý trên từng máy.",
+    "exampleVi": "Trong cơ sở dữ liệu phân tán, đồng hồ logic kết hợp giờ hệ thống (HLC) giúp sắp xếp chuỗi nhân quả giao dịch mà không cần đồng hồ nguyên tử.",
+    "distractorRationales": {
+      "Gắn một chiếc đồng hồ cơ học chạy bằng dây cót lên vỏ mỗi máy chủ": "Đồng hồ cơ học thậm chí sai số hàng giây mỗi ngày và không đọc được trực tiếp trong luồng xử lý nanô giây của CPU.",
+      "Ngắt kết nối mạng giữa hai máy chủ để không bao giờ trao đổi thông điệp": "Ngắt mạng biến hệ phân tán thành hai ốc đảo tách biệt không thể đồng bộ dữ liệu chung.",
+      "Yêu cầu mọi người dùng tự gõ tay giờ địa phương vào đầu mỗi gói tin": "Giờ trên máy người dùng càng dễ lệch múi giờ hoặc bị chỉnh sai thủ công."
+    },
+    "sourceId": "src-v12-60",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-011-3",
+    "domainId": "dom-17",
+    "lessonId": "wi-23-011",
+    "conceptId": "con-20-27",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Trong kiến trúc cơ sở dữ liệu toàn cầu TrueTime (như Google Spanner), nếu độ bất định đồng hồ giữa các trung tâm dữ liệu tăng từ mức chuẩn 7 ms lên tới 1.000 ms (chênh tối đa 2 giây), cơ chế commit-wait sẽ tác động thế nào đến giao dịch?",
+    "options": [
+      "Mọi giao dịch ghi phải chờ thêm 2 x epsilon = 2.000 ms (2 giây) trước khi hoàn tất, làm thông lượng ghi tuần tự trên cùng bản ghi tụt giảm hơn 140 lần",
+      "Giao dịch ghi trở nên nhanh tức thời với độ trễ 0 ms vì không cần chờ đồng bộ",
+      "Hệ thống tự động xóa bỏ hoàn toàn tính nhất quán ACID để chạy nhanh hơn",
+      "Đồng hồ nguyên tử Rubidium tự động tăng tốc gấp 1.000 lần tốc độ ánh sáng"
+    ],
+    "correctAnswer": "Mọi giao dịch ghi phải chờ thêm 2 x epsilon = 2.000 ms (2 giây) trước khi hoàn tất, làm thông lượng ghi tuần tự trên cùng bản ghi tụt giảm hơn 140 lần",
+    "explanation": "Để bảo đảm giao dịch bắt đầu sau ở thời gian thực luôn nhận nhãn thời gian lớn hơn giao dịch đã hoàn tất trước đó, TrueTime bắt buộc chờ hết khoảng bất định 2 x epsilon trước khi trả kết quả. Khi epsilon = 7 ms, chờ chỉ mất 14 ms (~71 giao dịch/s); khi epsilon = 1.000 ms, chờ tới 2.000 ms (tối đa 0,5 giao dịch/s).",
+    "keyTakeawayVi": "Độ chính xác của đồng hồ nguyên tử và GPS trong TrueTime quyết định trực tiếp tốc độ tối đa của giao dịch nhất quán ngoài.",
+    "exampleVi": "Đó là lý do các trung tâm dữ liệu chạy Spanner đầu tư hệ thống GPS kép kết hợp đồng hồ nguyên tử Rubidium thay vì chỉ dùng NTP qua mạng thường.",
+    "distractorRationales": {
+      "Giao dịch ghi trở nên nhanh tức thời với độ trễ 0 ms vì không cần chờ đồng bộ": "Sai số đồng hồ càng lớn thì khoảng thời gian phải chờ để khép kín bất định nhân quả càng dài.",
+      "Hệ thống tự động xóa bỏ hoàn toàn tính nhất quán ACID để chạy nhanh hơn": "Spanner giữ nguyên tính nhất quán ngoài nghiêm ngặt; nếu sai số vượt ngưỡng an toàn, nút sẽ tạm dừng ghi chứ không đánh đổi dữ liệu sai.",
+      "Đồng hồ nguyên tử Rubidium tự động tăng tốc gấp 1.000 lần tốc độ ánh sáng": "Đồng hồ nguyên tử chỉ đo tần số dao động chính xác hơn chứ không làm tín hiệu mạng truyền nhanh hơn ánh sáng."
+    },
+    "sourceId": "src-v12-11",
+    "assetId": "diag-25-time-dilation-gps"
+  },
+  {
+    "id": "quiz-wi-23-012-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-012",
+    "conceptId": "con-20-13",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Nếu chưa từng phát minh trình biên dịch (Compiler) và mọi phần mềm đều phải viết thủ công bằng chuỗi bit 0 và 1 thuần túy, chuyện gì xảy ra khi bạn muốn chèn thêm một dòng lệnh mới vào đầu chương trình?",
+    "options": [
+      "Hầu hết các địa chỉ ô nhớ và lệnh nhảy phía sau bị dịch chuyển sai lệch, buộc lập trình viên phải tính lại thủ công từng dãy bit địa chỉ",
+      "Trình duyệt tự động dịch ngược chuỗi nhị phân sang tiếng Việt để sửa giùm",
+      "CPU tự động bỏ qua các địa chỉ sai và tự đoán ý định của lập trình viên",
+      "Chương trình tự động thu gọn kích thước lại còn một nửa để chừa chỗ"
+    ],
+    "correctAnswer": "Hầu hết các địa chỉ ô nhớ và lệnh nhảy phía sau bị dịch chuyển sai lệch, buộc lập trình viên phải tính lại thủ công từng dãy bit địa chỉ",
+    "explanation": "Ở mức mã máy trần, các lệnh rẽ nhánh và nạp biến thường tham chiếu tới vị trí địa chỉ bộ nhớ cụ thể. Chèn thêm dù chỉ một chỉ thị ở phía trên làm toàn bộ phần mã phía dưới dời chỗ, kéo theo hàng loạt địa chỉ nhảy bị trỏ nhầm nếu không có trình biên dịch hay trình liên kết tính lại.",
+    "keyTakeawayVi": "Trình biên dịch giải phóng lập trình viên khỏi việc tính tay địa chỉ bộ nhớ và mã lệnh nhị phân.",
+    "exampleVi": "Trên máy tính thế hệ đầu như ENIAC năm 1946, chỉ riêng việc sửa lỗi một nhánh logic nhỏ cũng đòi hỏi kiểm tra lại toàn bộ sơ đồ dây cắm hoặc bảng mã lệnh tay.",
+    "distractorRationales": {
+      "Trình duyệt tự động dịch ngược chuỗi nhị phân sang tiếng Việt để sửa giùm": "Trong kịch bản không có trình biên dịch hay ngôn ngữ bậc cao, thậm chí chưa thể xây dựng được trình duyệt web hoàn chỉnh.",
+      "CPU tự động bỏ qua các địa chỉ sai và tự đoán ý định của lập trình viên": "CPU thực thi máy móc đúng từng bit lệnh được nạp từ thanh ghi đếm chương trình, nhảy sai địa chỉ sẽ làm treo hoặc sập máy.",
+      "Chương trình tự động thu gọn kích thước lại còn một nửa để chừa chỗ": "Chuỗi nhị phân tĩnh trong bộ nhớ không có cơ chế tự nén lại khi chèn thêm lệnh mới."
+    },
+    "sourceId": "src-computer-history-transistor",
+    "assetId": "com-eniac-programmers"
+  },
+  {
+    "id": "quiz-wi-23-012-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-012",
+    "conceptId": "con-20-14",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Ngoài việc giúp con người viết mã dễ đọc hơn, vai trò sống còn nào của trình biên dịch giúp phần mềm ngày nay có thể chạy mượt trên cả máy tính x86 lẫn điện thoại dùng chip ARM?",
+    "options": [
+      "Tính khả chuyển: cùng một mã nguồn ngôn ngữ bậc cao có thể được trình biên dịch chuyển xuống nhiều tập lệnh mã máy khác nhau tùy kiến trúc CPU đích",
+      "Ép các hãng chip ARM và x86 phải có kích thước vỏ nhựa giống hệt nhau",
+      "Chuyển toàn bộ ứng dụng thành tệp ảnh JPEG để CPU nào cũng mở được",
+      "Tự động thay thế toàn bộ chip ARM bên trong điện thoại bằng chip máy chủ"
+    ],
+    "correctAnswer": "Tính khả chuyển: cùng một mã nguồn ngôn ngữ bậc cao có thể được trình biên dịch chuyển xuống nhiều tập lệnh mã máy khác nhau tùy kiến trúc CPU đích",
+    "explanation": "Mỗi họ vi xử lý như x86-64, ARM64 hay RISC-V có bảng mã lệnh nhị phân hoàn toàn khác nhau. Nhờ lớp trừu tượng ngôn ngữ bậc cao và các bộ sinh mã đích (backend) trong trình biên dịch như LLVM hay GCC, hàng chục triệu dòng code không cần viết lại từ đầu mỗi khi đổi kiến trúc phần cứng.",
+    "keyTakeawayVi": "Trình biên dịch tách rời logic phần mềm khỏi tập lệnh phần cứng cụ thể, tạo ra tính khả chuyển đa nền tảng.",
+    "exampleVi": "Khi ngành công nghiệp chuyển dịch máy tính cá nhân từ chip x86 sang kiến trúc ARM tiết kiệm điện, đa số phần mềm có mã nguồn bậc cao chỉ cần biên dịch lại.",
+    "distractorRationales": {
+      "Ép các hãng chip ARM và x86 phải có kích thước vỏ nhựa giống hệt nhau": "Kích thước đóng gói vỏ chip không quyết định định dạng tập lệnh nhị phân bên trong nhân xử lý.",
+      "Chuyển toàn bộ ứng dụng thành tệp ảnh JPEG để CPU nào cũng mở được": "Ảnh JPEG chỉ lưu điểm ảnh tĩnh chứ không chứa logic chương trình thực thi được.",
+      "Tự động thay thế toàn bộ chip ARM bên trong điện thoại bằng chip máy chủ": "Trình biên dịch là công cụ phần mềm chuyển đổi mã nguồn chứ không thay đổi phần cứng vật lý."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "com-cpu-evolution"
+  },
+  {
+    "id": "quiz-wi-23-012-3",
+    "domainId": "dom-22",
+    "lessonId": "wi-23-012",
+    "conceptId": "con-20-15",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Quan điểm cho rằng tự gõ tay mã máy 0 và 1 cho một phần mềm hàng triệu dòng luôn chạy nhanh và an toàn hơn mã sinh ra từ trình biên dịch hiện đại thường sai ở hai điểm cốt lõi nào?",
+    "options": [
+      "Con người không thể tự tối ưu cấp phát thanh ghi trên hàng triệu dòng lệnh tốt bằng thuật toán tô màu đồ thị của trình biên dịch, và dễ mắc hàng loạt lỗi tràn bộ đệm do thiếu kiểm tra kiểu tĩnh",
+      "Vì mã máy 0 và 1 không dùng điện để chạy còn mã từ trình biên dịch dùng điện xoay chiều",
+      "Vì trình biên dịch hiện đại chỉ hỗ trợ các phép cộng số nhỏ hơn 100",
+      "Vì bộ nhớ đệm Cache CPU tự động tắt nguồn khi thấy mã viết bằng tay"
+    ],
+    "correctAnswer": "Con người không thể tự tối ưu cấp phát thanh ghi trên hàng triệu dòng lệnh tốt bằng thuật toán tô màu đồ thị của trình biên dịch, và dễ mắc hàng loạt lỗi tràn bộ đệm do thiếu kiểm tra kiểu tĩnh",
+    "explanation": "CPU hiện đại có đường ống lệnh sâu, thực thi ngoài thứ tự và hàng chục thanh ghi. Trình biên dịch phân tích toàn bộ đồ thị luồng điều khiển để xếp lịch lệnh tối ưu và phát hiện lỗi kiểu dữ liệu hoặc ranh giới bộ nhớ ngay trước khi chạy, điều mà trí nhớ làm việc hữu hạn của con người không thể tự đảm bảo ở quy mô lớn.",
+    "keyTakeawayVi": "Ở quy mô phần mềm lớn, trình biên dịch vượt trội con người cả về tối ưu hóa phần cứng lẫn kiểm chứng an toàn tĩnh.",
+    "exampleVi": "Trình biên dịch Rust kết hợp bộ kiểm tra mượn (borrow checker) và tầng tối ưu LLVM vừa chặn lỗi rò rỉ bộ nhớ ngay lúc biên dịch vừa tạo ra mã máy tốc độ cao.",
+    "distractorRationales": {
+      "Vì mã máy 0 và 1 không dùng điện để chạy còn mã từ trình biên dịch dùng điện xoay chiều": "Kết quả cuối cùng của trình biên dịch vẫn là mã máy nhị phân chạy bằng xung điện một chiều trên bán dẫn CPU.",
+      "Vì trình biên dịch hiện đại chỉ hỗ trợ các phép cộng số nhỏ hơn 100": "Trình biên dịch hỗ trợ đầy đủ số nguyên 64-bit, số thực dấu phẩy động chuẩn IEEE 754 và vector SIMD.",
+      "Vì bộ nhớ đệm Cache CPU tự động tắt nguồn khi thấy mã viết bằng tay": "Cache phần cứng hoạt động hoàn toàn minh bạch với mọi luồng lệnh bất kể do người hay trình biên dịch tạo ra."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  }
+]

@@ -1,0 +1,1081 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-007",
+    "slug": "neu-nhiet-do-ngoai-troi-45-do-c-am-10-phan-tram-so-voi-35-do-c-am-95-phan-tram",
+    "question": "Nếu nhiệt độ ngoài trời lên tới 45 độ C nhưng không khí rất khô (độ ẩm 10%) so với 35 độ C ẩm 95%?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-06",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-11"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện tượng khí tượng và sinh lý điều nhiệt có thể đo kiểm trực tiếp",
+    "hypothesisSummary": "So sánh gánh nặng nhiệt lên cơ thể người nặng 70 kg mặc đồ mỏng trong bóng râm tại hai môi trường có áp suất chuẩn 1 atm: nắng nóng khô sa mạc 45 độ C với độ ẩm tương đối 10%, và oi bức bão hòa ẩm 35 độ C với độ ẩm 95%.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Trời 45 độ C chắc chắn gây sốc nhiệt nhanh hơn nhiều so với 35 độ C vì nhiệt kế đo cao hơn 10 độ?",
+        "verdictVi": "Sai lầm nguy hiểm: ở 45 độ C độ ẩm 10%, nhiệt độ bầu ướt chỉ là 21,4 độ C nên mồ hôi bay hơi cực nhanh giúp làm mát da, còn ở 35 độ C ẩm 95% bầu ướt lên tới 34,3 độ C khiến cơ thể mất khả năng tự giải nhiệt.",
+        "isPlausible": false
+      },
+      {
+        "label": "Ở 35 độ C ẩm 95%, ngồi yên trong bóng râm vẫn có thể tích nhiệt dẫn tới sốc nhiệt sau vài giờ?",
+        "verdictVi": "Đúng theo sinh lý học: khi nhiệt độ bầu ướt tiến sát ngưỡng da người ~35 độ C, độ dốc áp suất hơi nước gần như bằng 0 nên mồ hôi chảy ướt áo mà không thể hóa hơi.",
+        "isPlausible": true
+      },
+      {
+        "label": "Ở 45 độ C khô hanh, cơ thể có thể giữ ổn định thân nhiệt miễn là được bù đủ nước và điện giải?",
+        "verdictVi": "Đúng trong giới hạn nghỉ ngơi: mồ hôi bốc hơi lấy đi ~2.410 kJ/kg nhiệt ẩn giúp bù lại nhiệt đối lưu truyền từ không khí nóng vào da, nhưng nếu thiếu nước sẽ nhanh mất nước nặng.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thay đổi cặp nhiệt độ khô T và độ ẩm tương đối RH giữa hai kịch bản đối lập (45 độ C / 10% so với 35 độ C / 95%) ở cùng điều kiện bóng râm có gió nhẹ."
+      ],
+      "unchanged": [
+        "Giữ nguyên áp suất khí quyển mực nước biển 101,3 kPa, thân nhiệt lõi người 37 độ C, nhiệt độ bề mặt da ~35 độ C, công suất chuyển hóa nghỉ ~100 W và công thức bầu ướt Stull (2011)."
+      ],
+      "parameters": [
+        {
+          "name": "Nhiệt độ bầu ướt ở kịch bản khô (45 độ C, RH 10%)",
+          "symbol": "T_w_dry",
+          "value": "21,4",
+          "unit": "độ C",
+          "basis": "derived",
+          "uncertainty": "20,8 đến 22,0 độ C tùy tốc độ gió bề mặt",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Nhiệt độ bầu ướt ở kịch bản ẩm (35 độ C, RH 95%)",
+          "symbol": "T_w_wet",
+          "value": "34,3",
+          "unit": "độ C",
+          "basis": "derived",
+          "uncertainty": "33,8 đến 34,7 độ C sát ngưỡng bão hòa hơi nước",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Ẩn nhiệt hóa hơi của nước mồ hôi ở 35 đến 37 độ C",
+          "symbol": "L_v",
+          "value": "2.410",
+          "unit": "kJ/kg",
+          "basis": "measured",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Ngưỡng nhiệt độ bầu ướt giới hạn tản nhiệt lý thuyết",
+          "symbol": "T_w_crit",
+          "value": "35",
+          "unit": "độ C",
+          "basis": "derived",
+          "uncertainty": "30,5 đến 35 độ C tùy cường độ chuyển hóa và lứa tuổi",
+          "sourceId": "src-wi-18"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Động lực học bay hơi phụ thuộc độ chênh áp suất hơi bão hòa trên da và áp suất hơi riêng phần của không khí",
+      "Công thức thực nghiệm Stull (2011) tính nhiệt độ bầu ướt từ nhiệt độ khô và độ ẩm tương đối",
+      "Cân bằng nhiệt sinh lý: tỏa nhiệt bay hơi phải thắng tổng sinh nhiệt chuyển hóa cộng nhiệt dẫn vào từ không khí"
+    ],
+    "shortAnswer": "Trời 35 độ C kèm độ ẩm 95% thực chất nguy hiểm cho tính mạng hơn hẳn trời 45 độ C khô hanh 10%. Tại 45 độ C khô, nhiệt độ bầu ướt theo mô hình Stull chỉ ở mức 21,4 độ C nên mồ hôi bay hơi rất nhanh để hạ nhiệt cơ thể.\n\nNgược lại, tại 35 độ C ẩm 95%, nhiệt độ bầu ướt vọt lên 34,3 độ C, áp sát ngưỡng da người 35 độ C. Không khí gần như bão hòa hơi nước làm mồ hôi chảy ròng ròng mà không hóa hơi nổi, đẩy cơ thể vào trạng thái tích nhiệt và sốc nhiệt rất nhanh.",
+    "quickLayer": "Nhiệt kế thông thường chỉ đo nhiệt độ khô của không khí chứ không phản ánh khả năng làm mát của cơ thể. Vũ khí chống nóng mạnh nhất của con người là tuyến mồ hôi: mỗi gam mồ hôi bay hơi lấy đi tới 2.410 J nhiệt lượng từ bề mặt da.\n\nỞ vùng sa mạc 45 độ C nhưng độ ẩm 10%, không khí rất khát hơi nước nên mồ hôi khô ngay lập tức, giữ bề mặt da mát như chiếc bình gốm thấm nước. Trong khi đó ở 35 độ C độ ẩm 95%, không khí đã chật kín phân tử nước khiến mồ hôi không thoát hơi được, biến cơ thể thành hệ gần như bị bọc cách nhiệt.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung một chiếc khăn ướt vắt trên dây phơi. Vào ngày nắng gắt 45 độ C nhưng gió khô hanh, chiếc khăn khô cong chỉ sau vài chục phút và sờ vào thấy mát lạnh.\n\nNhưng trong phòng tắm hơi 35 độ C mù mịt hơi nước (độ ẩm 95%), chiếc khăn treo cả buổi chiều vẫn ướt sũng và nóng hầm hập. Làn da ướt mồ hôi của bạn vận hành theo đúng quy luật bay hơi đó.",
+      "mechanism": "Thân nhiệt lõi người luôn giữ quanh 37 độ C và nhiệt độ bề mặt da vào khoảng 35 độ C. Khi không khí bên ngoài nóng bằng hoặc cao hơn 35 độ C, hai kênh dẫn nhiệt và đối lưu không còn đưa nhiệt ra ngoài được nữa mà quay ngược chiều truyền nhiệt từ môi trường vào da.\n\nLúc này, cơ thể chỉ còn duy nhất kênh bay hơi mồ hôi để thải tổng cộng ~100 W nhiệt chuyển hóa nghỉ cộng với phần nhiệt hấp thụ từ không khí. Tốc độ bay hơi tỷ lệ với độ chênh áp suất hơi giữa lớp da ướt (~5,6 kPa ở 35 độ C) và không khí xung quanh. Ở 45 độ C và RH 10%, áp suất hơi môi trường chỉ ~0,96 kPa nên độ chênh rất lớn; còn ở 35 độ C và RH 95%, áp suất hơi ngoài trời đã đạt ~5,34 kPa khiến quá trình bay hơi gần như tê liệt.",
+      "consequences": "Nhiệt độ bầu ướt (Wet-Bulb Temperature, ký hiệu Tw) là nhiệt độ thấp nhất một bề mặt ẩm có thể tự làm lạnh xuống nhờ bay hơi. Khi Tw vượt 35 độ C, ngay cả người khỏe mạnh ngồi yên hoàn toàn trong bóng râm có quạt gió cũng không thể giữ thân nhiệt ổn định và có thể tử vong vì sốc nhiệt chỉ sau vài giờ.\n\nTrên thực tế, các thí nghiệm buồng khí hậu trên người khỏe mạnh cho thấy trạng thái tích nhiệt không bù trừ được xuất hiện sớm hơn ngay quanh mức Tw 30,5 đến 31,5 độ C. Ở 45 độ C khô 10%, rủi ro chính chuyển sang mất nước và thiếu muối điện giải do cơ thể phải tiết hơn 1 đến 1,5 lít mồ hôi mỗi giờ.",
+      "surprisingFinding": "Chỉ cần giảm 10 độ C nhiệt kế từ 45 xuống 35 độ C nhưng đẩy độ ẩm từ 10% lên 95%, nhiệt độ bầu ướt lại tăng vọt thêm gần 13 độ C (từ 21,4 lên 34,3 độ C), vượt qua ngưỡng nguy hiểm sinh lý."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo công thức thực nghiệm Stull (2011) tại áp suất chuẩn 101,3 kPa (với góc tính bằng radian): $T_w = T \\arctan(0,151977\\sqrt{RH + 8,313659}) + \\arctan(T + RH) - \\arctan(RH - 1,676331) + 0,00391838\\,RH^{3/2}\\arctan(0,023101\\,RH) - 4,686035$.\n\nThay $T = 45^\\circ\\text{C}$ và $RH = 10\\%$ thu được $T_w = 21,39^\\circ\\text{C}$. Thay $T = 35^\\circ\\text{C}$ và $RH = 95\\%$ thu được $T_w = 34,33^\\circ\\text{C}$, sát giới hạn sinh tồn $35^\\circ\\text{C}$. Trong kịch bản khô $45^\\circ\\text{C}$, nếu đối lưu truyền ngược vào da khoảng $180\\text{ W}$ cộng $100\\text{ W}$ chuyển hóa nghỉ (tổng $280\\text{ W}$), lượng mồ hôi cần bay hơi là $\\dot{m} = \\frac{280}{2,41 \\times 10^6} \\approx 1,16 \\times 10^{-4}\\text{ kg/s} \\approx 0,42\\text{ lít/giờ}$.",
+      "sensitivityAndEdgeCases": "Nếu vận động thể lực vừa với công suất sinh nhiệt $300\\text{ W}$ trong môi trường $35^\\circ\\text{C}$ ẩm $95\\%$, nhiệt lượng không thoát được khiến thân nhiệt tăng khoảng $3\text{ đến }4^\\circ\\text{C}$ mỗi giờ. Thử kiểm tra trên mô phỏng `sim-wi-39`: ở $40^\\circ\\text{C}$ ẩm $20\\%$ cho $T_w = 22,7^\\circ\\text{C}$, nhưng chỉ cần đẩy độ ẩm lên $85\\%$ tại $38^\\circ\\text{C}$ là $T_w$ nhảy qua vạch $35,66^\\circ\\text{C}$.",
+      "alternativeScenarios": [
+        "Kịch bản có gió nóng thổi mạnh ở 45 độ C khô: Gió tăng cường bay hơi mồ hôi nhưng nếu nhiệt độ không khí cao hơn 35 độ C, gió thổi quá mạnh cũng làm tăng đối lưu nhiệt nóng vào da nếu cơ thể hết mồ hôi.",
+        "Kịch bản dùng quạt điện ở 35 độ C ẩm 95%: Khi độ ẩm quá gần bão hòa, quạt chỉ thổi thêm khí nóng vào da mà không tăng được bay hơi đáng kể; giải pháp hiệu quả lúc này là làm lạnh không khí hoặc ngâm chườm nước mát."
+      ],
+      "limitations": "Công thức Stull (2011) chính xác trong khoảng độ ẩm 5 đến 99% và nhiệt độ từ âm 20 đến 50 độ C ở áp suất mực nước biển; tác động thực tế lên từng cá nhân còn phụ thuộc bức xạ mặt trời trực tiếp, trang phục và bệnh lý tim mạch."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-007",
+      "title": "Tính nhiệt độ bầu ướt Stull (2011) và tốc độ bay hơi mồ hôi cần thiết",
+      "modelType": "thermodynamic",
+      "formulaLatex": "T_w = f_{\\text{Stull}}(T, RH) \\quad ; \\quad \\dot{m}_{\\text{sweat}} = \\frac{P_{\\text{met}} + P_{\\text{gain}}}{L_v}",
+      "steps": [
+        {
+          "label": "Tính nhiệt độ bầu ướt ở kịch bản nóng khô 45 độ C, độ ẩm 10%",
+          "expression": "Tw_dry = Stull(T = 45, RH = 10)",
+          "result": "21,39 độ C",
+          "note": "Thấp hơn ngưỡng da 35 độ C tới 13,6 độ C, tạo động lực bay hơi mồ hôi mạnh mẽ"
+        },
+        {
+          "label": "Tính nhiệt độ bầu ướt ở kịch bản nóng ẩm 35 độ C, độ ẩm 95%",
+          "expression": "Tw_wet = Stull(T = 35, RH = 95)",
+          "result": "34,33 độ C",
+          "note": "Áp sát giới hạn sinh lý 35 độ C khiến bay hơi mồ hôi gần như tê liệt"
+        },
+        {
+          "label": "Ước tính lượng mồ hôi cần bay hơi khi ngồi nghỉ ở 45 độ C khô (tổng tải nhiệt ~280 W)",
+          "expression": "m_dot = (280 J/s x 3.600 s/giờ) / 2.410.000 J/kg",
+          "result": "~0,42 lít/giờ (hoặc ~1,0 đến 1,5 lít/giờ nếu đi lại ngoài nắng)",
+          "note": "Cơ thể vẫn mát nếu bù đủ nước và muối khoáng kịp thời"
+        }
+      ],
+      "outputLabel": "Nhiệt độ bầu ướt đối chứng",
+      "outputUnit": "độ C",
+      "uncertaintyRange": "Kịch bản độ nhạy minh họa: sai số của công thức Stull dưới 0,3 độ C so với phương trình nhiệt động chuẩn; ngưỡng mất bù trừ thực tế của người từ 30,5 đến 35 độ C Tw",
+      "independentCheck": "Kiểm chứng trực tiếp bằng mô phỏng sim-wi-39: nhập T = 40 độ C, RH = 20% cho Tw = 22,7 độ C, còn T = 38 độ C, RH = 85% cho Tw = 35,7 độ C vượt ngưỡng 35 độ C."
+    },
+    "heroAssetId": "diag-wi-025-insulated-body",
+    "visualAssetIds": [
+      "diag-wi-025-insulated-body",
+      "diag-06-heart-circulation"
+    ],
+    "videoIds": [],
+    "simulationId": "sim-wi-39",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-06-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem cơ chế cân bằng nội môi, tuyến mồ hôi và điều hòa thân nhiệt của cơ thể người."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại ẩn nhiệt hóa hơi và sự truyền nhiệt đối lưu trong chất khí."
+      },
+      {
+        "lessonId": "les-11-21",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu tác động của sóng nhiệt kết hợp độ ẩm cao tại các đô thị nhiệt đới."
+      }
+    ],
+    "aliases": [
+      "45 do c am 10 phan tram so voi 35 do c am 95 phan tram",
+      "nhiet do bau uot la gi",
+      "tai sao troi nom am lai de soc nhiet hon troi kho"
+    ],
+    "tags": [
+      "nhiệt độ bầu ướt",
+      "độ ẩm",
+      "bay hơi mồ hôi",
+      "sốc nhiệt",
+      "điều nhiệt"
+    ],
+    "claimIds": [
+      "clm-wi-11-007-a",
+      "clm-wi-11-007-b"
+    ],
+    "sourceIds": [
+      "src-wi-16",
+      "src-wi-18",
+      "src-wi-35"
+    ],
+    "cautionNotice": "Nội dung chỉ nhằm giải thích vật lý điều nhiệt và không thay thế hướng dẫn y khoa; nhiệt độ bầu ướt cao có nguy cơ gây sốc nhiệt đe dọa tính mạng ngay cả khi ngồi nghỉ, cần tìm nơi có điều hòa, giảm vận động và bù nước điện giải kịp thời.",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-008",
+    "slug": "neu-tha-bang-kho-co2-vao-be-boi-am",
+    "question": "Nếu thả một lượng lớn băng khô CO2 (nhiệt độ âm 78,5 độ C) trực tiếp vào bể bơi ấm?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-03",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-06"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện tượng thăng hoa và phân tầng khí CO2 thực nghiệm nhưng có rủi ro an toàn cao",
+    "hypothesisSummary": "Giả sử thả 50 kg băng khô (CO2 rắn ở âm 78,5 độ C) vào một bể bơi gia đình thể tích 50 m3 đang có nước ấm 28 độ C ở áp suất khí quyển 1 atm.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Bể bơi sẽ lập tức đóng băng thành sân trượt băng và hạ nhiệt độ nước xuống 0 độ C?",
+        "verdictVi": "Không xảy ra: 50 kg băng khô chỉ hút khoảng 33 MJ nhiệt lượng, tương đương làm nguội 50 tấn nước bể đi vỏn vẹn ~0,16 độ C.",
+        "isPlausible": false
+      },
+      {
+        "label": "Màn khói trắng dày đặc bao phủ mặt bể chính là khí CO2 màu trắng?",
+        "verdictVi": "Sai bản chất: khí CO2 tinh khiết hoàn toàn vô hình; làn sương trắng là các giọt nước li ti trong không khí ẩm bị khí CO2 lạnh làm ngưng tụ.",
+        "isPlausible": false
+      },
+      {
+        "label": "Khí CO2 nặng tích tụ sát mặt nước có thể gây ngạt thở cực kỳ nguy hiểm cho người đang bơi?",
+        "verdictVi": "Đúng và rất nguy hiểm: CO2 nặng hơn không khí ~1,52 lần ở cùng nhiệt độ và càng nặng hơn khi còn lạnh, tạo thành lớp khí thiếu oxy ngay vùng hô hấp sát mặt nước.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đưa 50 kg CO2 rắn (băng khô âm 78,5 độ C) chìm xuống đáy bể bơi nước ấm 28 độ C thay vì giữ trong thùng cách nhiệt."
+      ],
+      "unchanged": [
+        "Giữ nguyên áp suất khí quyển 1 atm (101,3 kPa), điểm ba trạng thái của CO2 (5,11 atm; âm 56,6 độ C), nhiệt dung riêng của nước 4.184 J/(kg·K) và định luật khí lý tưởng."
+      ],
+      "parameters": [
+        {
+          "name": "Nhiệt độ thăng hoa của băng khô CO2 ở 1 atm",
+          "symbol": "T_sub",
+          "value": "-78,5",
+          "unit": "độ C",
+          "basis": "measured",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Ẩn nhiệt thăng hoa của CO2 rắn",
+          "symbol": "Delta_H_sub",
+          "value": "571",
+          "unit": "kJ/kg",
+          "basis": "measured",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Tỷ trọng phân tử khí CO2 so với không khí khô",
+          "symbol": "M_ratio",
+          "value": "1,52",
+          "unit": "lần",
+          "basis": "derived",
+          "uncertainty": "44,01 g/mol chia cho 28,97 g/mol (lên tới ~1,7 lần khi khí CO2 còn lạnh gần 0 độ C)",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Thể tích khí CO2 sinh ra từ 50 kg băng khô ở 28 độ C",
+          "symbol": "V_CO2",
+          "value": "28,1",
+          "unit": "m3",
+          "basis": "derived",
+          "sourceId": "src-wi-39"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Giản đồ pha của CO2: ở áp suất dưới 5,11 atm, CO2 thăng hoa trực tiếp từ rắn sang khí không qua pha lỏng",
+      "Cân bằng nhiệt lượng và độ giãn nở thể tích khi chuyển pha (~870 lần từ rắn sang khí ở 28 độ C)",
+      "Lực đẩy Archimedes và sự phân tầng mật độ khí nặng CO2 sát mặt thoáng",
+      "Cân bằng axit cacbonic khi CO2 hòa tan vào nước tạo ion H+ làm giảm nhẹ độ pH"
+    ],
+    "shortAnswer": "Thả 50 kg băng khô CO2 vào bể bơi 50 m3 không hề làm cả bể đóng băng mà chỉ hạ nhiệt nước đi khoảng 0,16 độ C. Thay vào đó, băng khô chìm xuống đáy (nặng gấp ~1,56 lần nước) rồi thăng hoa dữ dội thành hơn 28 m3 khí CO2 lạnh, khuấy đục mặt nước và tạo màn sương mù trắng xóa dày đặc từ hơi nước ngưng tụ.\n\nNguy hiểm lớn nhất là lớp khí CO2 nặng hơn không khí tràn ngập ngay sát mặt nước, đẩy khí oxy lên cao và dễ gây ngạt thở đột ngột cho người ở trong bể.",
+    "quickLayer": "Băng khô không phải nước đá thông thường mà là khí cacbonic (CO2) được nén và làm lạnh thành khối rắn ở âm 78,5 độ C. Vì áp suất khí quyển thường thấp hơn điểm ba trạng thái 5,11 atm của CO2, băng khô không bao giờ tan chảy thành vũng lỏng mà bốc thẳng thành khí qua quá trình thăng hoa.\n\nKhi gặp nước bể bơi ấm 28 độ C, sự chênh lệch hơn 106 độ C khiến bề mặt băng khô sôi sùng sục thành hàng triệu bọt khí CO2. Khí lạnh thoát lên mặt bể làm hơi ẩm xung quanh ngưng tụ thành sương trắng, đồng thời trải một tấm thảm khí nặng thiếu oxy phủ kín vùng hít thở của người bơi.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn bỏ một viên sủi khổng lồ vào bồn nước ấm nhưng viên sủi đó lạnh âm 78,5 độ C. Bọt khí phun trào cuồn cuộn kéo theo hơi lạnh bao trùm mặt nước giống như cảnh sân khấu ca nhạc.\n\nTuy nhiên, sân khấu chỉ dùng vài kilogam băng khô trong không gian thoáng gió và không có người nằm sát mặt sàn. Nếu nhảy xuống lớp khói trắng trên bể bơi, đầu bạn sẽ ngập đúng vào túi khí CO2 đậm đặc không màu không mùi.",
+      "mechanism": "Khối lượng riêng của băng khô rắn là khoảng 1.560 kg/m3 nên nó chìm ngay xuống đáy bể bơi thay vì nổi như nước đá (917 kg/m3). Nước ấm truyền nhiệt cho băng khô qua lớp màng khí mỏng (hiệu ứng Leidenfrost ngược), thúc đẩy thăng hoa với ẩn nhiệt 571 kJ/kg và làm 1 kg băng khô nở ra hơn 550 lít khí ở điều kiện thường.\n\nBong bóng CO2 khi trồi lên mặt thoáng mang theo nhiệt độ rất thấp làm lạnh không khí bão hòa ẩm ngay phía trên mặt bể xuống dưới điểm sương, kết tụ hàng tỷ hạt nước siêu mịn tạo màn sương trắng. Phần khí CO2 thoát ra có khối lượng mol 44,01 g/mol (nặng hơn không khí 28,97 g/mol) nên không bay vọt lên cao mà tràn bò sát mặt hồ, đặc biệt nguy hiểm nếu thành bể cao hoặc bể nằm trong nhà kín gió.",
+      "consequences": "Về mặt hóa học, một phần nhỏ CO2 tiếp xúc với nước hòa tan tạo thành axit cacbonic yếu (H2CO3), làm độ pH của bể bơi giảm nhẹ nếu không có hệ đệm cacbonat bù lại. Ngoài ra, cục băng khô âm 78,5 độ C dưới đáy bể dễ đóng băng lớp nước bao quanh thành vỏ băng cứng tạm thời và làm nứt vỡ gạch men hoặc ống nhựa nếu tiếp xúc trực tiếp.\n\nVề mặt sinh lý hô hấp, nồng độ CO2 trong không khí vượt 4% đến 8% lập tức kích thích phản xạ thở dốc hoảng loạn, chóng mặt và mất ý thức chỉ sau vài nhịp thở, dẫn tới nguy cơ đuối nước thứ phát ngay cả ở người biết bơi giỏi.",
+      "surprisingFinding": "Làn sương trắng dày đặc bốc lên từ băng khô hoàn toàn không phải khí CO2 mà chỉ là các hạt sương nước ngưng tụ; thứ khí gây ngạt thực sự lại hoàn toàn trong suốt và nằm im lìm sát mặt nước ngay cả khi sương tan."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét thả $m_{\\text{dry}} = 50\\text{ kg}$ băng khô vào bể bơi $V = 50\\text{ m}^3$ ($m_{\\text{w}} = 50.000\\text{ kg}$ nước ở $28^\\circ\\text{C}$). Tổng nhiệt lượng thu vào để thăng hoa toàn bộ từ $-78,5^\\circ\\text{C}$ ($\\Delta H_{\\text{sub}} = 571\\text{ kJ/kg}$) và làm nóng khí $CO_2$ lên $28^\\circ\\text{C}$ ($\\Delta T = 106,5\\text{ K}$, $c_p \\approx 0,844\\text{ kJ/(kg}\\cdot\\text{K)}$) là $Q = 50 \\times (571 + 0,844 \\times 106,5) \\approx 33.044\\text{ kJ}$.\n\nChia cho tổng nhiệt dung bể nước $C_{\\text{w}} = 50.000 \\times 4,184 = 209.200\\text{ kJ/K}$, độ giảm nhiệt độ nước bể chỉ đạt $\\Delta T_{\\text{pool}} = \\frac{33.044}{209.200} \\approx 0,158^\\circ\\text{C}$. Trong khi đó, số mol khí sinh ra là $n = \\frac{50.000}{44,01} \\approx 1.136\\text{ mol}$, chiếm thể tích $V_{\\text{gas}} = \\frac{nRT}{P} \\approx 28,08\\text{ m}^3$ ở $28^\\circ\\text{C}$, $1\\text{ atm}$.",
+      "sensitivityAndEdgeCases": "Nếu bể có diện tích $25\\text{ m}^2$ ($5 \\times 5\\text{ m}$) nằm trong phòng kín không thông gió, $28,1\\text{ m}^3$ khí $CO_2$ tinh khiết đủ phủ một lớp dày trung bình $1,12\\text{ m}$ ngay trên mặt bể nếu chưa khuếch tán lên trên. Trong thực tế có hòa trộn rối từ bọt khí sủi lên, nồng độ $CO_2$ ở vùng cao $0,3\\text{ m}$ sát mặt nước vẫn dễ vọt qua ngưỡng nguy kịch $4\\text{ đến }10\\%$.",
+      "alternativeScenarios": [
+        "Kịch bản thả băng khô vào cốc nhỏ hay bình kín nắp: Nếu đậy kín chai nhựa chứa nước và băng khô, áp suất bên trong vượt nhanh ngưỡng bền của vỏ chai gây nổ mảnh vỡ cực kỳ nguy hiểm.",
+        "Kịch bản bể bơi ngoài trời gió lớn: Gió thổi mạnh nhanh chóng pha loãng và cuốn lớp khí CO2 đi xa, giảm rủi ro ngạt nhưng vẫn giữ nguyên nguy cơ bỏng lạnh nếu cơ thể chạm vào cục băng khô chìm dưới đáy."
+      ],
+      "limitations": "Phép tính coi toàn bộ khí CO2 thăng hoa thoát lên mặt thoáng mà bỏ qua phần nhỏ CO2 hòa tan vào nước bể (khoảng vài phần trăm tùy độ khuấy trộn và độ kiềm pH ban đầu của nước)."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-008",
+      "title": "Tính độ hạ nhiệt của bể bơi 50 m3 và thể tích khí CO2 từ 50 kg băng khô",
+      "modelType": "thermodynamic",
+      "formulaLatex": "Q = m_{\\text{dry}}(\\Delta H_{\\text{sub}} + c_p \\Delta T) \\quad ; \\quad \\Delta T_{\\text{pool}} = \\frac{Q}{m_{\\text{w}} c_{\\text{w}}}",
+      "steps": [
+        {
+          "label": "Tính tổng nhiệt lượng 50 kg băng khô hấp thụ từ bể nước 28 độ C",
+          "expression": "Q = 50 kg x [571 kJ/kg + 0,844 kJ/(kg·K) x 106,5 K]",
+          "result": "33.044 kJ (~33,0 MJ)",
+          "note": "Bao gồm ẩn nhiệt thăng hoa và nhiệt làm ấm khí CO2 tới 28 độ C"
+        },
+        {
+          "label": "Tính mức hạ nhiệt độ trung bình của 50 tấn nước bể",
+          "expression": "dT_pool = 33.044 kJ / (50.000 kg x 4,184 kJ/(kg·K))",
+          "result": "0,158 độ C",
+          "note": "Bể nước hầu như không lạnh đi đáng kể do nhiệt dung riêng của nước rất lớn"
+        },
+        {
+          "label": "Tính thể tích khí CO2 nguyên chất giải phóng ở 28 độ C, 1 atm",
+          "expression": "V_gas = (50.000 / 44,01) x 8,3145 x 301,15 / 101.325",
+          "result": "28,08 m3 khí CO2",
+          "note": "Đủ tạo lớp khí nặng thiếu oxy dày trên mặt thoáng bể bơi kín gió"
+        }
+      ],
+      "outputLabel": "Thể tích khí CO2 sinh ra",
+      "outputUnit": "m3",
+      "uncertaintyRange": "Kịch bản độ nhạy minh họa: tùy mức độ hòa tan CO2 vào nước (thường 2 đến 8%) và tốc độ gió, lượng khí tích tụ sát mặt bể dao động mạnh theo độ thông thoáng không gian",
+      "independentCheck": "Kiểm chứng thứ nguyên: kJ / (kg · kJ/(kg·K)) = K. Tỷ lệ giãn nở thể tích khí trên rắn là 28,08 m3 / (50/1.560 m3) ~ 876 lần, khớp chuẩn vật lý của băng khô."
+    },
+    "heroAssetId": "diag-wi-026-clausius-boiling",
+    "visualAssetIds": [
+      "diag-wi-026-clausius-boiling",
+      "comic-wi-11"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-03-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cấu trúc phân tử CO2, lực liên kết giữa các phân tử và chuyển pha."
+      },
+      {
+        "lessonId": "les-03-05",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu phản ứng tạo axit cacbonic yếu và sự thay đổi độ pH khi CO2 tan trong nước."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem quy luật nhiệt lượng, ẩn nhiệt chuyển pha và cân bằng năng lượng."
+      }
+    ],
+    "aliases": [
+      "tha bang kho vao be boi",
+      "bang kho co2 am 78 5 do c gap nuoc am",
+      "nguy hiem khi dung bang kho trong ho boi"
+    ],
+    "tags": [
+      "băng khô",
+      "thăng hoa",
+      "CO2",
+      "ngạt khí",
+      "bỏng lạnh"
+    ],
+    "claimIds": [
+      "clm-wi-11-008-a",
+      "clm-wi-11-008-b"
+    ],
+    "sourceIds": [
+      "src-wi-16",
+      "src-wi-39"
+    ],
+    "cautionNotice": "Cảnh báo an toàn nghiêm trọng: tuyệt đối không thả băng khô vào bể bơi có người sử dụng vì khí CO2 nặng tích tụ nồng độ cao sát mặt nước gây ngạt thở và mất ý thức nhanh, đồng thời chạm trực tiếp băng khô âm 78,5 độ C gây bỏng lạnh hoại tử da.",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-009",
+    "slug": "neu-nang-luong-mat-troi-chieu-xuong-mai-nha-giu-duoc-100-phan-tram-qua-mua-dong",
+    "question": "Nếu năng lượng mặt trời chiếu xuống mái nhà mùa hè có thể giữ 100% ở dạng nhiệt suốt mùa đông?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-03"
+    ],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Bài toán kỹ thuật trữ nhiệt liên mùa và giới hạn thất thoát nhiệt",
+    "hypothesisSummary": "Xét một mái nhà rộng 50 m2 nhận bức xạ mặt trời mùa hè trung bình 5 kWh/(m2·ngày) trong 120 ngày, đặt mục tiêu tích trữ 30 GJ nhiệt lượng để sưởi ấm ngôi nhà qua 150 ngày mùa thu và mùa đông mà không cần dùng thêm điện lưới.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Ánh nắng mùa hè chiếu lên mái nhà 50 m2 thực tế dư sức cung cấp nhiệt cho cả mùa đông nếu giữ được?",
+        "verdictVi": "Đúng về tổng năng lượng thu vào: 50 m2 mái nhà nhận tới 30.000 kWh (108 GJ) trong 4 tháng hè, gấp hơn 3 lần nhu cầu sưởi ấm 30 GJ của một căn nhà cách nhiệt tốt.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chỉ cần một bồn nước nóng cỡ bồn tắm gia đình bọc xốp dày là giữ nguyên nhiệt lượng từ tháng 7 đến tháng 12?",
+        "verdictVi": "Không khả thi: trữ 30 GJ trong nước nóng 80 độ C cần tới 143 tấn nước, và bồn nhỏ vài mét khối sẽ nguội mất hơn 80% nhiệt chênh lệch chỉ sau 5 tháng.",
+        "isPlausible": false
+      },
+      {
+        "label": "Các vật liệu chuyển pha (PCM) cho phép thu gọn thể tích kho trữ nhiệt nhưng vẫn không chặn được rò rỉ nhiệt 100%?",
+        "verdictVi": "Chính xác: PCM lưu trữ ẩn nhiệt nóng chảy ở mật độ cao hơn nước trong dải nhiệt hẹp, nhưng định luật II và dẫn nhiệt qua vỏ vẫn làm thất thoát nhiệt theo thời gian.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định giữ lại 100% nhiệt lượng thu được từ mái nhà suốt 5 tháng (150 ngày) so với kịch bản kỹ thuật thực tế dùng bồn nước cách nhiệt hoặc vật liệu chuyển pha."
+      ],
+      "unchanged": [
+        "Giữ nguyên nhiệt dung riêng của nước 4.184 J/(kg·K), định luật dẫn nhiệt Fourier qua lớp cách nhiệt polyurethane (k ~ 0,025 W/(m·K)) và định luật làm nguội Newton."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng bức xạ mặt trời chiếu lên mái 50 m2 trong 120 ngày hè",
+          "symbol": "E_sun",
+          "value": "108",
+          "unit": "GJ",
+          "basis": "derived",
+          "uncertainty": "85 đến 130 GJ tùy vĩ độ và số giờ nắng",
+          "sourceId": "src-wi-33"
+        },
+        {
+          "name": "Khối lượng nước cần để tích trữ 30 GJ với độ chênh 50 K",
+          "symbol": "M_water",
+          "value": "143,4",
+          "unit": "tấn",
+          "basis": "derived",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Ẩn nhiệt nóng chảy của vật liệu chuyển pha PCM (muối ngậm nước)",
+          "symbol": "L_pcm",
+          "value": "264",
+          "unit": "kJ/kg",
+          "basis": "measured",
+          "uncertainty": "180 đến 270 kJ/kg tùy hợp chất paraffin hay muối natri axetat",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Tỷ lệ nhiệt chênh lệch còn lại sau 150 ngày của bồn 50 m3 bọc xốp 20 cm",
+          "symbol": "f_rem",
+          "value": "55,9",
+          "unit": "%",
+          "basis": "derived",
+          "sourceId": "src-wi-16"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phương trình nhiệt cảm Q = m · c · Delta T và ẩn nhiệt chuyển pha Q = m · L_f",
+      "Định luật dẫn nhiệt Fourier q = -k · grad(T) và suy giảm nhiệt độ theo hàm mũ",
+      "Tỷ số hình học diện tích trên thể tích (A/V ~ 1/R) giải thích lợi thế của kho trữ nhiệt quy mô cộng đồng"
+    ],
+    "shortAnswer": "Tổng năng lượng nắng chiếu xuống mái nhà 50 m2 trong một mùa hè đạt khoảng 108 GJ, thực sự thừa khả năng sưởi ấm cả mùa đông. Tuy nhiên, việc giữ 100% nguồn nhiệt đó đến tận mùa đông trong hộ gia đình là không thể vì hai rào cản vật lý: thể tích bồn chứa khổng lồ (khoảng 143 m3 nước cho 30 GJ) và quy luật rò rỉ nhiệt qua lớp cách nhiệt.\n\nNgay cả bồn nước 50 m3 bọc xốp dày 20 cm vẫn thất thoát khoảng 44% độ chênh nhiệt sau 5 tháng.",
+    "quickLayer": "Ánh nắng mùa hè rất dồi dào nhưng bài toán khó nhất của kỹ thuật năng lượng lại nằm ở lưu trữ theo mùa. Để giữ nhiệt bằng nước nóng thông thường từ 30 lên 80 độ C, mỗi tấn nước chỉ chứa được 0,21 GJ nhiệt lượng, nghĩa là một gia đình cần hầm chứa hơn 140 tấn nước dưới sân nhà.\n\nDù dùng vật liệu chuyển pha (PCM) hấp thụ nhiệt khi nóng chảy hay chân không cách nhiệt, dòng nhiệt vẫn rò rỉ qua thành bình và đường ống theo hàm mũ thời gian. Muốn giảm thất thoát, kỹ sư phải xây các hố trữ nhiệt ngầm cực lớn cho cả khu phố thay vì từng ngôi nhà riêng lẻ.",
+    "exploreLayer": {
+      "intuition": "Hãy thử rót đầy nước sôi vào một chiếc phích giữ nhiệt tốt nhất và để trên bàn suốt 5 tháng từ tháng 7 đến tháng 12. Dù không mở nắp lần nào, nước bên trong chắc chắn sẽ nguội về bằng nhiệt độ phòng.\n\nNhiệt năng giống như nước đổ vào một chiếc xô có hàng tỷ lỗ rò siêu nhỏ ở cấp độ dao động phân tử. Bạn có thể làm thành xô thật dày để nước chảy chậm lại, nhưng không thể bịt kín tuyệt đối 100% suốt nửa năm.",
+      "mechanism": "Có ba cơ chế lưu trữ nhiệt chính: nhiệt cảm (làm nóng nước, đá hoặc đất), nhiệt ẩn qua vật liệu chuyển pha PCM (như sáp paraffin hoặc muối natri axetat ngậm nước nóng chảy quanh 58 độ C) và nhiệt hóa học thuận nghịch (như tách hơi nước khỏi muối silicagel).\n\nTrong kho trữ nhiệt cảm hay PCM, nhiệt độ bên trong luôn cao hơn môi trường xung quanh nên xuất hiện hiệu nhiệt (T_in - T_env) thúc đẩy dòng nhiệt truyền ra ngoài theo định luật Fourier. Tốc độ nguội tỷ lệ thuận với diện tích vỏ bọc A và tỷ lệ nghịch với nhiệt dung toàn phần M·c; vì thể tích tăng theo lập phương bán kính R^3 còn diện tích chỉ tăng theo bình phương R^2, kho trữ nhiệt càng lớn thì mất nhiệt càng chậm.",
+      "consequences": "Nếu đột phá vật liệu cho phép giữ 100% nhiệt mùa hè đến mùa đông trong một thiết bị nhỏ gọn như bình nóng lạnh (ví dụ pin nhiệt hóa học kín không mất nhiệt ở nhiệt độ phòng), nhu cầu tiêu thụ khí đốt và điện sưởi mùa đông tại vùng ôn đới có thể giảm hơn 70%. Điều này cũng san phẳng đỉnh phụ tải lưới điện vào những tuần rét đậm.\n\nTrong kỹ thuật hiện đại, thay vì cố giữ nhiệt tuyệt đối cho từng mái nhà, các nước Bắc Âu và Canada (như hệ thống Drake Landing) gom nhiệt mặt trời từ hàng chục mái nhà bơm xuống mạng giếng khoan sâu trong lòng đất đá, chấp nhận mất khoảng 30 đến 40% nhiệt nhưng vẫn đủ cung cấp trên 90% nhu cầu sưởi mùa đông.",
+      "surprisingFinding": "Khó khăn của việc giữ nhiệt 5 tháng không phải thiếu nắng mùa hè (vốn dư gấp 3 lần nhu cầu) mà là quy luật hình học diện tích trên thể tích: bồn nhỏ 2 m3 mất nhiệt nhanh gấp 3 lần bồn 50 m3 và nhanh gấp 20 lần hồ ngầm cộng đồng."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Mái nhà $A_{\\text{roof}} = 50\\text{ m}^2$ nhận bức xạ $5\\text{ kWh/(m}^2\\cdot\\text{ngày)}$ trong $120\\text{ ngày}$ thu tổng năng lượng $E_{\\text{sun}} = 50 \\times 5 \\times 120 = 30.000\\text{ kWh} = 108\\text{ GJ}$. Với hiệu suất bộ thu nhiệt mặt trời $50\\%$, nhiệt thu hữu ích đạt $54\\text{ GJ}$.\n\nNếu trữ $Q = 30\\text{ GJ}$ bằng nước với $\\Delta T = 50\\text{ K}$ ($30^\\circ\\text{C} \\to 80^\\circ\\text{C}$), khối lượng nước bắt buộc là $M = \\frac{30 \\times 10^9}{4.184 \\times 50} \\approx 143.403\\text{ kg} \\approx 143,4\\text{ tấn}$.\n\nVề rò rỉ nhiệt của một bồn $V = 50\\text{ m}^3$ ($C = 2,092 \\times 10^8\\text{ J/K}$, $A \\approx 75\\text{ m}^2$) bọc xốp $d = 0,2\\text{ m}$ ($k = 0,025\\text{ W/(m}\\cdot\\text{K)}$, $U = 0,125\\text{ W/(m}^2\\cdot\\text{K)}$), hằng số thời gian tắt dần là $\\tau = \\frac{C}{U A} \\approx 258,3\\text{ ngày}$.\n\nSau $t = 150\\text{ ngày}$, tỷ lệ độ chênh nhiệt còn lại chỉ là $e^{-150/258,3} \\approx 0,559$ ($55,9\\%$).",
+      "sensitivityAndEdgeCases": "Nếu thu nhỏ xuống bồn gia đình $2\\text{ m}^3$ (bán kính giảm $\\sqrt[3]{25} \\approx 2,92$ lần), hằng số thời gian $\\tau$ giảm tương ứng xuống còn $\\approx 88,3\\text{ ngày}$. Khi đó $e^{-150/88,3} \\approx 0,183$, tức mất tới $81,7\\%$ nhiệt lượng trước khi vào chính đông.\n\nDùng vật liệu chuyển pha muối ngậm nước ($\\Delta H_f = 264\\text{ kJ/kg}$, $\\rho \\approx 1.450\\text{ kg/m}^3$) nâng mật độ trữ lên $\\sim 383\\text{ MJ/m}^3$ so với $209\\text{ MJ/m}^3$ của nước, nhưng vẫn cần gần $78\\text{ m}^3$ cho $30\\text{ GJ}$.",
+      "alternativeScenarios": [
+        "Kịch bản trữ nhiệt hóa học thuận nghịch (Thermochemical Storage): Tách nước khỏi tinh thể muối (như MgCl2 hay Zeolite) vào mùa hè; khi muối khô nguội bằng nhiệt độ phòng, rò rỉ nhiệt bằng 0 vì năng lượng khóa trong liên kết hóa học tới tận khi cho hơi ẩm vào mùa đông.",
+        "Kịch bản hồ trữ nhiệt cộng đồng PTES (Pit Thermal Energy Storage) dung tích 50.000 m3: Đường kính lớn hàng chục mét giúp hằng số thời gian kéo dài nhiều năm, giữ được trên 70 đến 80% nhiệt qua mùa đông với chi phí mỗi mét khối rất rẻ."
+      ],
+      "limitations": "Mô hình giả định hệ số truyền nhiệt tổng U đồng nhất trên toàn vỏ bồn, bỏ qua thất thoát tại các khớp nối đường ống tuần hoàn và tổn thất trao đổi nhiệt khi trích xuất nước ấm."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-009",
+      "title": "Tính khối lượng nước trữ 30 GJ nhiệt và độ suy giảm nhiệt sau 150 ngày",
+      "modelType": "thermodynamic",
+      "formulaLatex": "M = \\frac{Q}{c \\cdot \\Delta T} \\quad ; \\quad \\tau = \\frac{M \\cdot c}{U \\cdot A} \\quad ; \\quad f(t) = e^{-t/\\tau}",
+      "steps": [
+        {
+          "label": "Tính khối lượng nước cần thiết để trữ 30 GJ trong dải 30 đến 80 độ C",
+          "expression": "M_water = 30.000.000.000 J / (4.184 J/(kg·K) x 50 K)",
+          "result": "143.403 kg (~143,4 m3 nước)",
+          "note": "Lớn hơn thể tích nhiều bể bơi gia đình cộng lại"
+        },
+        {
+          "label": "Tính hằng số thời gian nguội của bồn 50 m3 bọc xốp dày 20 cm (U = 0,125 W/m2K, A = 75 m2)",
+          "expression": "tau = (50.000 x 4.184) / (0,125 x 75) / 86.400",
+          "result": "~258,3 ngày",
+          "note": "Quy mô càng nhỏ thì tỷ số diện tích trên thể tích càng lớn và nguội càng nhanh"
+        },
+        {
+          "label": "Tính phần trăm độ chênh nhiệt còn giữ được sau 150 ngày (5 tháng)",
+          "expression": "f = exp(-150 / 258,3)",
+          "result": "55,9% (thất thoát 44,1% qua vỏ cách nhiệt)",
+          "note": "Với bồn nhỏ 2 m3, tỷ lệ thất thoát sau 5 tháng lên tới ~82%"
+        }
+      ],
+      "outputLabel": "Nhiệt lượng giữ lại sau 150 ngày (bồn 50 m3)",
+      "outputUnit": "%",
+      "uncertaintyRange": "Kịch bản độ nhạy minh họa: tùy độ dày cách nhiệt, cầu nhiệt đường ống và hình dạng bồn chứa, tỷ lệ giữ nhiệt của bồn 50 m3 dao động quanh 45 đến 65%",
+      "independentCheck": "Kiểm chứng thứ nguyên: J/K chia cho (W/(m2·K) · m2) = J / W = giây. Kết quả tỷ lệ thất thoát 30 đến 45% khớp với dữ liệu đo thực tế tại các bể trữ nhiệt khu dân cư châu Âu."
+    },
+    "heroAssetId": "diag-wi-025-insulated-body",
+    "visualAssetIds": [
+      "diag-wi-025-insulated-body",
+      "diag-wi-056-green-roof-cooling"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại truyền nhiệt dẫn, ẩn nhiệt chuyển pha và bảo toàn năng lượng."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu ứng dụng chuyển hóa và lưu trữ nhiệt năng trong kỹ thuật năng lượng."
+      },
+      {
+        "lessonId": "les-22-11",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh trữ nhiệt trực tiếp với giải pháp dùng bơm nhiệt mùa đông."
+      }
+    ],
+    "aliases": [
+      "giu 100 phan tram nhiet mat troi tu mua he sang mua dong",
+      "tru nhiet lien mua vat lieu chuyen pha pcm",
+      "tai sao khong tich nhiet mua he de suoi mua dong"
+    ],
+    "tags": [
+      "trữ nhiệt",
+      "năng lượng mặt trời",
+      "vật liệu chuyển pha",
+      "cách nhiệt",
+      "định luật Fourier"
+    ],
+    "claimIds": [
+      "clm-wi-11-009-a",
+      "clm-wi-11-009-b"
+    ],
+    "sourceIds": [
+      "src-wi-16",
+      "src-wi-33"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-010",
+    "slug": "neu-khai-thac-nhiet-nang-bien-dong-ha-1-do-c-thanh-dien-nang",
+    "question": "Nếu toàn bộ nhiệt năng trong tầng nước ấm Biển Đông biến đổi thành điện năng chỉ hạ nhiệt đi 1 độ C?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-11",
+      "dom-22"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Phép tính nhiệt lượng đại dương và giới hạn công nghệ OTEC thực tế",
+    "hypothesisSummary": "Tính tổng nhiệt lượng giải phóng khi hạ nhiệt độ đi đúng 1 độ C đối với lớp nước mặt ấm dày 100 m trên diện tích Biển Đông (~3,5 triệu km2), và đối chiếu với hiệu suất chuyển hóa thành điện thực tế của công nghệ OTEC giữa tầng mặt 28 độ C và tầng sâu 5 độ C.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Hạ nhiệt 1 độ C lớp nước mặt Biển Đông giải phóng nhiệt lượng tương đương hàng trăm nghìn TWh, gấp hàng chục lần điện năng cả thế giới dùng mỗi năm?",
+        "verdictVi": "Đúng hoàn toàn về mặt trữ lượng nhiệt: Q = m · c · Delta T cho ra ~1,43 x 10^21 J (~398.000 TWh), lớn gấp ~13,7 lần tổng tiêu thụ điện toàn cầu một năm.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nhà máy điện nhiệt đại dương OTEC có thể biến 80 đến 90% lượng nhiệt biển đó thành điện năng sạch?",
+        "verdictVi": "Bất khả thi theo định luật II: chênh lệch nhiệt giữa mặt biển 28 độ C và đáy sâu 5 độ C chỉ tạo trần hiệu suất Carnot khoảng 6 đến 7,6%, và hiệu suất thực tế ròng chỉ đạt 2 đến 4%.",
+        "isPlausible": false
+      },
+      {
+        "label": "Khai thác OTEC quy mô lớn đòi hỏi bơm lưu lượng nước biển khổng lồ và ảnh hưởng trực tiếp tới tầng sinh thái mặt biển?",
+        "verdictVi": "Đúng về kỹ thuật và sinh thái: nước sâu giàu dinh dưỡng và giàu CO2 bị bơm lên mặt biển có thể thay đổi tảo nở hoa và cân bằng khí hậu bề mặt.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định trích xuất nhiệt lượng tương ứng mức giảm 1 độ C của tầng nước ấm 100 m trên mặt Biển Đông để chạy chu trình phát điện OTEC."
+      ],
+      "unchanged": [
+        "Giữ nguyên nhiệt dung riêng nước biển c = 3.993 J/(kg·K), khối lượng riêng 1.025 kg/m3, diện tích Biển Đông 3,5 triệu km2 và định lý giới hạn hiệu suất Carnot."
+      ],
+      "parameters": [
+        {
+          "name": "Diện tích bề mặt Biển Đông tham chiếu",
+          "symbol": "A_sea",
+          "value": "3,5",
+          "unit": "triệu km2",
+          "basis": "measured",
+          "uncertainty": "3,4 đến 3,6 triệu km2 tùy ranh giới vịnh phụ cận",
+          "sourceId": "src-wi-05"
+        },
+        {
+          "name": "Nhiệt lượng giải phóng khi tầng mặt 100 m nguội đi 1 độ C",
+          "symbol": "Q_1C",
+          "value": "1,43 x 10^21",
+          "unit": "J",
+          "basis": "derived",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Nhiệt độ nước mặt ấm và nước sâu 1.000 m vùng nhiệt đới",
+          "symbol": "T_hot / T_cold",
+          "value": "28 / 5",
+          "unit": "độ C",
+          "basis": "measured",
+          "uncertainty": "Nước mặt 26 đến 30 độ C, nước sâu 4 đến 6 độ C",
+          "sourceId": "src-wi-05"
+        },
+        {
+          "name": "Giới hạn hiệu suất Carnot hiệu dụng cho chu trình OTEC",
+          "symbol": "eta_OTEC",
+          "value": "6 đến 7",
+          "unit": "%",
+          "basis": "derived",
+          "uncertainty": "7,6% ở chênh lệch tuyệt đối 28 so với 5 độ C, còn ~6,7% sau tổn thất trao đổi nhiệt và 2 đến 4% ròng thực tế",
+          "sourceId": "src-wi-33"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phương trình nhiệt lượng Q = m · c · Delta T áp dụng cho khối nước biển",
+      "Định lý Carnot xác định trần hiệu suất tối đa eta_max = 1 - T_cold / T_hot",
+      "Chu trình Rankine hữu cơ (dùng amoniac sôi ở nhiệt độ thấp) trong công nghệ OTEC"
+    ],
+    "shortAnswer": "Chỉ riêng lớp nước ấm dày 100 m trên mặt Biển Đông khi hạ nhiệt đi 1 độ C đã giải phóng khoảng 1,43 x 10^21 J nhiệt năng (gần 398.000 TWh), tương đương hơn 13 năm tiêu thụ điện của toàn thế giới.\n\nTuy vậy, không thể biến toàn bộ nhiệt năng đó thành điện. Do chênh lệch nhiệt độ giữa nước mặt (~28 độ C) và nước sâu (~5 độ C) quá nhỏ, công nghệ OTEC bị khóa trần hiệu suất Carnot quanh 6 đến 7% (thực tế ròng chỉ ~2 đến 4%).",
+    "quickLayer": "Nước biển có nhiệt dung riêng rất lớn (~3.993 J/(kg·K)), biến các vùng biển nhiệt đới như Biển Đông thành những bình ắc quy nhiệt khổng lồ hấp thụ bức xạ Mặt Trời quanh năm. Một phép nhân đơn giản Q = m · c · Delta T cho thấy mức chênh 1 độ C trên một vùng biển rộng lớn tương đương lượng năng lượng khổng lồ.\n\nNhưng nhiệt năng ở 28 độ C có phẩm chất nhiệt động rất thấp: muốn chuyển thành cơ năng quay tua bin, nhà máy điện OTEC phải bơm nước lạnh 5 độ C từ độ sâu gần 1 km lên làm nguồn lạnh, khiến phần lớn năng lượng vẫn phải thải lại ra biển theo giới hạn Carnot.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng một thác nước khổng lồ chứa hàng tỷ mét khối nước nhưng chỉ chảy qua một bậc thềm cao vỏn vẹn vài chục centimet. Dù tổng lượng nước đồ sộ đến đâu, độ cao rơi quá thấp khiến lực đẩy lên cánh quạt tua bin yếu ớt.\n\nBiển Đông cũng vậy: kho nhiệt lượng ở 28 độ C mênh mông vô tận, nhưng độ dốc nhiệt so với đáy lạnh 5 độ C quá thoai thoải nên cỗ máy phát điện chỉ vắt ra được vài phần trăm năng lượng thành dòng điện.",
+      "mechanism": "Công nghệ chuyển đổi nhiệt năng đại dương (OTEC) hoạt động bằng cách dùng nước biển mặt 28 độ C đun sôi một chất lỏng có điểm sôi thấp như amoniac (NH3) trong dàn bay hơi kín. Hơi amoniac giãn nở quay tua bin phát điện rồi đi qua dàn ngưng tụ được làm lạnh bằng nước biển sâu 4 đến 5 độ C bơm từ độ sâu 800 đến 1.000 m.\n\nVì cả nguồn nóng (301,15 K) và nguồn lạnh (278,15 K) đều gần nhau trên thang nhiệt độ tuyệt đối Kelvin, hiệu suất lý tưởng Carnot chỉ đạt 1 - 278,15/301,15 = 7,64%. Khi trừ tiếp độ chênh nhiệt cần thiết qua vách bộ trao đổi nhiệt (khiến chu trình thực tế làm việc quanh 25 và 5 độ C), trần Carnot hiệu dụng chỉ còn ~6 đến 7%; sau khi trừ công bơm nước sâu, điện ròng thu được khoảng 2 đến 4%.",
+      "consequences": "Ngay cả với hiệu suất ròng khiêm tốn 3%, 1,43 x 10^21 J nhiệt lượng tương ứng ~12.000 TWh điện năng hữu ích, dư sức cấp điện ổn định 24/7 cho nhiều thập kỷ phát triển của khu vực. Điểm mạnh của OTEC là phát điện nền liên tục không phụ thuộc gió hay mây, đồng thời nước lạnh sạch từ đáy sâu còn phục vụ điều hòa khu nghỉ dưỡng và nuôi trồng thủy sản.\n\nTuy nhiên, rào cản lớn là kích thước công trình: để phát 100 MW điện ròng ở hiệu suất 3%, nhà máy phải hút và xả khoảng 300 đến 400 m3 nước biển mỗi giây qua ống đường kính tới vài mét dài hàng kilomet, làm chi phí vốn rất cao và tiềm ẩn xáo trộn tầng sinh thái biển.",
+      "surprisingFinding": "Biển Đông chứa lượng năng lượng nhiệt đủ chạy lưới điện thế giới hàng thập kỷ chỉ trong độ chênh 1 độ C, nhưng định luật II nhiệt động lực học buộc hơn 93% lượng nhiệt đó phải đi xuyên qua nhà máy vào nguồn lạnh chứ không thể biến thành điện."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Với diện tích Biển Đông $A = 3,5 \\times 10^{12}\\text{ m}^2$ và lớp nước mặt ấm dày $h = 100\\text{ m}$, thể tích nước mặt là $V = 3,5 \\times 10^{14}\\text{ m}^3$, tương ứng khối lượng $m = \\rho V = 1.025 \\times 3,5 \\times 10^{14} \\approx 3,588 \\times 10^{17}\\text{ kg}$. Áp dụng $Q = m \\cdot c \\cdot \\Delta T$ với $c = 3.993\\text{ J/(kg}\\cdot\\text{K)}$ và $\\Delta T = 1\\text{ K}$ cho ra $Q = 1,432 \\times 10^{21}\\text{ J} \\approx 397.914\\text{ TWh}$.\n\nXét giới hạn Carnot cho nhà máy OTEC với $T_{\\text{hot}} = 28^\\circ\\text{C} = 301,15\\text{ K}$ và $T_{\\text{cold}} = 5^\\circ\\text{C} = 278,15\\text{ K}$, hiệu suất lý tưởng là $\\eta_{\\text{Carnot}} = 1 - \\frac{278,15}{301,15} \\approx 7,64\\%$. Khi tính độ tụt nhiệt khoảng $3\\text{ K}$ qua bộ trao đổi nhiệt ($T_{\\text{hot, eff}} \\approx 298,15\\text{ K}$), giới hạn Carnot hiệu dụng giảm xuống còn $1 - \\frac{278,15}{298,15} \\approx 6,71\\%$ (~6 đến 7%).",
+      "sensitivityAndEdgeCases": "Nếu hạ nhiệt độ đi $1^\\circ\\text{C}$ cho toàn bộ thể tích Biển Đông (độ sâu trung bình $\\sim 1.150\\text{ m}$), nhiệt lượng lên tới $1,65 \\times 10^{22}\\text{ J}$, nhưng phần lớn nước dưới $200\\text{ m}$ vốn đã lạnh nên không thể dùng làm nguồn nóng.\n\nNếu công suất bơm nước sâu tiêu thụ khoảng $25\\%$ sản lượng gộp tua bin, hiệu suất ròng cuối cùng nằm ở khoảng $2\\text{ đến }4\\%$; kiểm chứng biến thiên $T_{\\text{cold}}/T_{\\text{hot}}$ trên `sim-wi-11` cho thấy đúng độ dốc hiệu suất thấp ở vùng nhiệt đới.",
+      "alternativeScenarios": [
+        "Kịch bản OTEC chu trình hở (Open-Cycle OTEC): Nước biển ấm 28 độ C được đưa vào buồng chân không 3 kPa để tự sôi thành hơi tinh khiết quay tua bin, sau đó ngưng tụ bằng nước sâu 5 độ C cho ra cả điện năng lẫn hàng triệu lít nước ngọt tinh khiết mỗi ngày.",
+        "Kịch bản so sánh với nhà máy nhiệt điện than/khí (T_hot ~ 850 K): Nhiệt độ nguồn nóng cao hơn nhiều giúp giới hạn Carnot vượt 64% và hiệu suất thực tế đạt 40 đến 60%, giải thích vì sao khai thác nhiệt chênh lệch thấp đòi hỏi lưu lượng chất lưu khổng lồ."
+      ],
+      "limitations": "Phép tính coi lớp nước mặt 100 m đồng nhất nhiệt độ và bỏ qua sự bổ sung nhiệt liên tục từ bức xạ Mặt Trời cũng như dòng hải lưu trao đổi qua eo biển Luzon và eo biển Đài Loan."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-010",
+      "title": "Tính nhiệt năng 1 độ C của tầng mặt Biển Đông và giới hạn Carnot OTEC",
+      "modelType": "thermodynamic",
+      "formulaLatex": "Q = m \\cdot c \\cdot \\Delta T \\quad ; \\quad \\eta_{\\text{Carnot}} = 1 - \\frac{T_{\\text{cold}}}{T_{\\text{hot}}}",
+      "steps": [
+        {
+          "label": "Tính khối lượng lớp nước mặt dày 100 m trên diện tích 3,5 triệu km2",
+          "expression": "m = 3,5e12 m2 x 100 m x 1.025 kg/m3",
+          "result": "3,588 x 10^17 kg",
+          "note": "Tương đương 350.000 km3 nước biển ấm vùng tầng mặt"
+        },
+        {
+          "label": "Tính nhiệt lượng giải phóng khi hạ 1 độ C bằng Q = m · c · Delta T",
+          "expression": "Q = 3,588e17 kg x 3.993 J/(kg·K) x 1 K",
+          "result": "1,432 x 10^21 J (~397.914 TWh)",
+          "note": "Gấp khoảng 13,7 lần tổng tiêu thụ điện thế giới mỗi năm (~29.000 TWh)"
+        },
+        {
+          "label": "Tính giới hạn hiệu suất Carnot giữa mặt biển 28 độ C (eff 25 độ C) và tầng sâu 5 độ C",
+          "expression": "eta_eff = 1 - (278,15 K / 298,15 K)",
+          "result": "6,71% (Carnot lý tưởng 7,64%, hiệu suất điện ròng OTEC ~2 đến 4%)",
+          "note": "Độ chênh nhiệt nhỏ khiến trần hiệu suất bị ghìm ở mức một chữ số"
+        }
+      ],
+      "outputLabel": "Giới hạn hiệu suất Carnot hiệu dụng OTEC",
+      "outputUnit": "%",
+      "uncertaintyRange": "Kịch bản độ nhạy minh họa: tùy mùa gió mùa làm nhiệt độ mặt Biển Đông dao động 25 đến 30 độ C, giới hạn Carnot hiệu dụng nằm trong khoảng 5,7 đến 7,6%",
+      "independentCheck": "Kiểm chứng thứ nguyên: kg · J/(kg·K) · K = J. Giá trị hiệu suất thực tế 2 đến 4% khớp với các nhà máy trình diễn OTEC 50 đến 100 kW tại Hawaii và Nhật Bản."
+    },
+    "heroAssetId": "diag-wi-067-amoc-thermohaline",
+    "visualAssetIds": [
+      "diag-wi-067-amoc-thermohaline",
+      "diag-22-heat-engine"
+    ],
+    "videoIds": [],
+    "simulationId": "sim-wi-11",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-02",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu năng lượng đại dương, dòng hải lưu và tiềm năng điện nhiệt biển OTEC."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại nhiệt lượng Q = m c Delta T và giới hạn hiệu suất động cơ nhiệt Carnot."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem nguyên lý chu trình Rankine chuyển đổi nhiệt năng thành điện năng."
+      }
+    ],
+    "aliases": [
+      "nhiet nang bien dong otec",
+      "ha nhiet bien dong 1 do c duoc bao nhieu dien",
+      "hieu suat carnot nha may dien nhiet dai duong"
+    ],
+    "tags": [
+      "OTEC",
+      "Biển Đông",
+      "Carnot",
+      "nhiệt dung",
+      "năng lượng biển"
+    ],
+    "claimIds": [
+      "clm-wi-11-010-a",
+      "clm-wi-11-010-b"
+    ],
+    "sourceIds": [
+      "src-wi-16",
+      "src-wi-33",
+      "src-wi-05"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-011",
+    "slug": "neu-cham-tay-vao-thanh-thep-va-mieng-go-o-cung-5-do-c",
+    "question": "Nếu bạn chạm tay vào một thanh thép và một miếng gỗ ở cùng nhiệt độ 5 độ C?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-06",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Trải nghiệm cảm giác nhiệt hằng ngày giải thích bằng hệ số trao đổi nhiệt",
+    "hypothesisSummary": "Đặt một thanh thép carbon và một khối gỗ thông khô đủ lâu trong tủ mát ở đúng 5 độ C để cân bằng nhiệt độ, sau đó đặt đầu ngón tay người (nhiệt độ da 33 độ C) chạm đồng thời vào cả hai bề mặt.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Thanh thép lạnh buốt hơn gỗ vì thực tế nhiệt độ của thép tự nhiên luôn thấp hơn gỗ vài độ?",
+        "verdictVi": "Hiểu lầm phổ biến: nếu đặt đủ lâu trong cùng phòng 5 độ C, nhiệt kế tiếp xúc khẳng định cả thép lẫn gỗ đều ở đúng 5 độ C theo định luật cân bằng nhiệt.",
+        "isPlausible": false
+      },
+      {
+        "label": "Thép tạo cảm giác lạnh buốt vì độ dẫn nhiệt và hệ số trao đổi nhiệt (effusivity) lớn rút nhiệt khỏi ngón tay rất nhanh?",
+        "verdictVi": "Đúng hoàn toàn: thép có hệ số effusivity cao gấp ~37 lần gỗ khô, làm nhiệt độ bề mặt da chỗ tiếp xúc tụt ngay xuống ~7,4 độ C.",
+        "isPlausible": true
+      },
+      {
+        "label": "Ở 60 độ C trong phòng xông hơi, thanh thép lại gây bỏng tay ngay lập tức trong khi ghế gỗ cùng nhiệt độ chỉ thấy ấm?",
+        "verdictVi": "Đúng theo cùng cơ chế đối xứng: các thụ thể nhiệt trên da đo tốc độ dòng nhiệt và nhiệt độ bề mặt da tại giao diện tiếp xúc chứ không đo nhiệt độ vật.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thay đổi vật liệu tiếp xúc với ngón tay giữa kim loại (thép carbon) và chất cách nhiệt hữu cơ (gỗ thông khô) khi cả hai giữ nguyên ở 5 độ C."
+      ],
+      "unchanged": [
+        "Giữ nguyên nhiệt độ ban đầu của ngón tay T_skin = 33 độ C, nhiệt độ môi trường T_obj = 5 độ C và mô hình truyền nhiệt bán vô hạn một chiều trong vài giây đầu tiếp xúc."
+      ],
+      "parameters": [
+        {
+          "name": "Hệ số trao đổi nhiệt (effusivity) của thép carbon",
+          "symbol": "e_steel",
+          "value": "13.868",
+          "unit": "W·s^0.5/(m2·K)",
+          "basis": "derived",
+          "uncertainty": "k ~ 50 W/(m·K), rho = 7.850 kg/m3, c_p = 490 J/(kg·K)",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Hệ số trao đổi nhiệt (effusivity) của gỗ thông khô",
+          "symbol": "e_wood",
+          "value": "374,5",
+          "unit": "W·s^0.5/(m2·K)",
+          "basis": "derived",
+          "uncertainty": "k ~ 0,15 W/(m·K), rho = 550 kg/m3, c_p = 1.700 J/(kg·K)",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Hệ số trao đổi nhiệt (effusivity) của mô da ngón tay",
+          "symbol": "e_skin",
+          "value": "1.280,5",
+          "unit": "W·s^0.5/(m2·K)",
+          "basis": "derived",
+          "uncertainty": "1.100 đến 1.500 W·s^0.5/(m2·K) tùy tuần hoàn máu mao mạch",
+          "sourceId": "src-wi-20"
+        },
+        {
+          "name": "Nhiệt độ giao diện tiếp xúc khi chạm thép so với gỗ 5 độ C",
+          "symbol": "T_contact",
+          "value": "7,4 / 26,7",
+          "unit": "độ C",
+          "basis": "derived",
+          "sourceId": "src-wi-16"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật không nhiệt động lực học: các vật đặt chung đủ lâu sẽ cân bằng về cùng một nhiệt độ",
+      "Hệ số trao đổi nhiệt bề mặt e = sqrt(k · rho · c_p) kết hợp độ dẫn nhiệt và nhiệt dung khối",
+      "Thụ thể nhiệt trên da cảm nhận nhiệt độ mô da và tốc độ mất nhiệt chứ không đo nhiệt độ vật"
+    ],
+    "shortAnswer": "Dù nhiệt kế xác nhận cả thanh thép lẫn miếng gỗ đều ở đúng 5 độ C, tay bạn cảm thấy thanh thép lạnh buốt còn miếng gỗ chỉ hơi mát nhẹ. Nguyên nhân không nằm ở nhiệt độ mà ở hệ số trao đổi nhiệt (effusivity), đại lượng kết hợp giữa độ dẫn nhiệt và nhiệt dung khối.\n\nThép có hệ số này lớn hơn gỗ tới 37 lần, rút nhiệt khỏi ngón tay nhanh chóng khiến bề mặt da lập tức tụt từ 33 độ C xuống chỉ còn ~7,4 độ C.",
+    "quickLayer": "Làn da của chúng ta thực chất là một cảm biến thông lượng nhiệt chứ không phải chiếc nhiệt kế chính xác. Khi ngón tay 33 độ C chạm vào một vật 5 độ C, cảm giác lạnh hay buốt phụ thuộc vào việc vật đó hút nhiệt khỏi da nhanh cỡ nào và sâu bên trong nó có đủ 'kho chứa' để không bị tay bạn làm ấm lên ngay.\n\nGỗ khô có độ dẫn nhiệt cực thấp và mật độ nhẹ nên chỉ lớp bề mặt mỏng tiếp xúc bị ngón tay sưởi ấm lên gần 27 độ C trong tích tắc. Ngược lại, thép đặc dẫn nhiệt cực nhanh qua khí electron tự do và có nhiệt dung khối gấp hơn 4 lần gỗ, giữ mặt tiếp xúc lạnh ngắt sát 5 độ C.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đổ một gáo nước ấm xuống hai nền nhà: một bên là nền xốp khô ráo, bên kia là tấm lưới cống thông thẳng xuống hầm nước lạnh. Trên nền xốp, nước ấm đọng ngay tại chỗ khiến mặt sàn ấm theo.\n\nTrên lưới thép dẫn nhiệt cao, toàn bộ nhiệt từ ngón tay bị hút tuột sâu vào lòng thanh thép rộng lớn, làm đầu ngón tay mất nhiệt không phanh dù nhiệt độ ban đầu của hai bề mặt giống hệt nhau.",
+      "mechanism": "Đại lượng vật lý quyết định cảm giác nóng lạnh khi tiếp xúc là hệ số trao đổi nhiệt bề mặt (thermal effusivity), ký hiệu e = sqrt(k · rho · c_p). Trong đó k là độ dẫn nhiệt, còn tích rho · c_p là nhiệt dung khối (lượng nhiệt cần để nâng 1 m3 vật liệu thêm 1 K).\n\nThép carbon vừa có độ dẫn nhiệt cao (k ~ 50 W/(m·K)) vừa có nhiệt dung khối lớn (3,85 MJ/(m3·K)), cho hệ số e khoảng 13.868 đơn vị. Gỗ thông khô lại có k chỉ ~0,15 W/(m·K) và nhiệt dung khối nhỏ (0,935 MJ/(m3·K)), cho e chỉ ~374,5 đơn vị. Tại giao diện chạm nhau, vật nào có effusivity lớn hơn sẽ thắng thế và áp đặt nhiệt độ của mình lên bề mặt tiếp xúc.",
+      "consequences": "Khi chạm vào thép 5 độ C, nhiệt độ ngay tại lớp biểu bì ngón tay rơi thẳng từ 33 độ C xuống 7,4 độ C, vượt qua ngưỡng kích hoạt thụ thể đau lạnh (~15 độ C) nên não bộ báo động buốt giá. Khi chạm gỗ 5 độ C, bề mặt da chỉ giảm nhẹ từ 33 xuống 26,7 độ C nên tạo cảm giác ôn hòa.\n\nQuy luật đối xứng này lý giải vì sao trong phòng xông hơi 70 độ C người ta lót băng ghế bằng gỗ chứ không dùng nhôm hay gạch men, và tay cầm xoong nồi thường bọc gỗ hoặc nhựa. Thậm chí xốp cách nhiệt (k ~ 0,03, mật độ ~30 kg/m3) cho cảm giác ấm áp gần như tức thì ngay cả vào mùa đông.",
+      "surprisingFinding": "Nếu chỉ xét riêng độ dẫn nhiệt k thì chưa đủ: một tấm lá nhôm siêu mỏng dẫn nhiệt cao nhưng có khối lượng nhiệt quá nhỏ nên cầm lên vẫn nhanh ấm theo tay; chỉ khi kết hợp cả độ dẫn nhiệt k và nhiệt dung khối (rho · c_p) trong hệ số effusivity mới giải thích trọn vẹn cảm giác khi chạm vật rắn."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Khi hai vật bán vô hạn có nhiệt độ ban đầu $T_{\\text{skin}} = 33^\\circ\\text{C}$ và $T_{\\text{obj}} = 5^\\circ\\text{C}$ áp sát vào nhau tại $t = 0$, nhiệt độ bề mặt giao diện tức thì là $T_{\\text{contact}} = \\frac{e_{\\text{skin}} T_{\\text{skin}} + e_{\\text{obj}} T_{\\text{obj}}}{e_{\\text{skin}} + e_{\\text{obj}}}$, với hệ số trao đổi nhiệt $e = \\sqrt{k \\cdot \\rho \\cdot c_p}$.\n\nVới da ngón tay ($k \\approx 0,45\\text{ W/(m}\\cdot\\text{K)}$, $\\rho = 1.050\\text{ kg/m}^3$, $c_p = 3.470\\text{ J/(kg}\\cdot\\text{K)}$), ta có $e_{\\text{skin}} \\approx 1.280,5\\text{ W}\\cdot\\text{s}^{1/2}/(\\text{m}^2\\cdot\\text{K})$.\n\nThép carbon ($k = 50$, $\\rho = 7.850$, $c_p = 490$) đạt $e_{\\text{steel}} = 13.868,1$, ép $T_{\\text{contact}} \\approx 7,37^\\circ\\text{C}$. Gỗ thông khô ($k = 0,15$, $\\rho = 550$, $c_p = 1.700$) chỉ có $e_{\\text{wood}} = 374,5$, giữ $T_{\\text{contact}} \\approx 26,66^\\circ\\text{C}$.",
+      "sensitivityAndEdgeCases": "Nếu đổi sang thép không gỉ (inox 304, $k \\approx 15\\text{ W/(m}\\cdot\\text{K)}$, $e \\approx 7.600$), bề mặt da khi chạm tụt xuống $T_{\\text{contact}} \\approx 9,0^\\circ\\text{C}$, vẫn rất buốt so với gỗ.\n\nNgược lại, nếu chạm vào gỗ bị ngâm ướt sũng nước (nước lấp đầy khe rỗng làm $k$ và $\\rho c_p$ tăng mạnh), hệ số effusivity tăng lên quanh $1.100\\text{ đến }1.400$, khiến gỗ ướt ở $5^\\circ\\text{C}$ lạnh rõ rệt hơn gỗ khô ($T_{\\text{contact}} \\approx 18\\text{ đến }20^\\circ\\text{C}$).",
+      "alternativeScenarios": [
+        "Kịch bản chạm vào xốp cách nhiệt polystyrene ở âm 10 độ C: Dù âm độ, e_foam rất nhỏ (~35 đơn vị) nên nhiệt độ tiếp xúc da chỉ tụt xuống ~31,8 độ C, hầu như không thấy buốt.",
+        "Kịch bản chạm vào vật cực nóng 70 độ C: Trên gỗ khô, bề mặt tiếp xúc chỉ đạt ~41,4 độ C (chỉ ấm rát nhẹ), còn trên thép 70 độ C bề mặt tiếp xúc nhảy vọt lên ~66,9 độ C gây bỏng nhiệt cấp độ hai chỉ sau dưới 1 giây."
+      ],
+      "limitations": "Phương trình bán vô hạn bỏ qua điện trở nhiệt tiếp xúc do độ nhám bề mặt vân tay hoặc màng mồ hôi mỏng và bỏ qua dòng máu ấm mao mạch liên tục bơm nhiệt vào đầu ngón tay sau vài giây đầu tiên."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-011",
+      "title": "Tính hệ số trao đổi nhiệt effusivity và nhiệt độ tiếp xúc da với thép và gỗ ở 5 độ C",
+      "modelType": "thermodynamic",
+      "formulaLatex": "e = \\sqrt{k \\cdot \\rho \\cdot c_p} \\quad ; \\quad T_{\\text{contact}} = \\frac{e_{\\text{skin}} T_{\\text{skin}} + e_{\\text{obj}} T_{\\text{obj}}}{e_{\\text{skin}} + e_{\\text{obj}}}",
+      "steps": [
+        {
+          "label": "Tính nhiệt dung khối và effusivity của thép carbon (k = 50, rho = 7.850, cp = 490)",
+          "expression": "e_steel = sqrt(50 x 7.850 x 490)",
+          "result": "13.868,1 W·s^0.5/(m2·K)",
+          "note": "Nhiệt dung khối đạt 3,85 MJ/(m3·K), gấp hơn 4 lần gỗ khô"
+        },
+        {
+          "label": "Tính effusivity của gỗ thông khô (k = 0,15, rho = 550, cp = 1.700)",
+          "expression": "e_wood = sqrt(0,15 x 550 x 1.700)",
+          "result": "374,5 W·s^0.5/(m2·K)",
+          "note": "Thấp hơn thép carbon đúng 37 lần"
+        },
+        {
+          "label": "Tính nhiệt độ mặt da tiếp xúc tức thì khi chạm từ ngón tay 33 độ C (e_skin = 1.280,5)",
+          "expression": "T_steel = (1.280,5x33 + 13.868,1x5) / 15.148,6 ; T_wood = (1.280,5x33 + 374,5x5) / 1.655",
+          "result": "Thép: 7,37 độ C | Gỗ: 26,66 độ C",
+          "note": "Mức 7,37 độ C kích hoạt mạnh thụ thể đau lạnh trên da (< 15 độ C)"
+        }
+      ],
+      "outputLabel": "Nhiệt độ tiếp xúc bề mặt da",
+      "outputUnit": "độ C",
+      "uncertaintyRange": "Kịch bản độ nhạy minh họa: tùy độ khô của da, lớp chai tay và áp lực ấn ngón tay, nhiệt độ tiếp xúc thép dao động từ 7 đến 12 độ C và gỗ từ 25 đến 29 độ C",
+      "independentCheck": "Kiểm chứng thứ nguyên: sqrt(W/(m·K) · kg/m3 · J/(kg·K)) = sqrt(J2/(s·m4·K2)) = J/(s^0.5·m2·K) = W·s^0.5/(m2·K). Tỷ lệ cảm giác lạnh hoàn toàn khớp thực nghiệm đo nhiệt độ da."
+    },
+    "heroAssetId": "diag-wi-071-thermal-effusivity-touch",
+    "visualAssetIds": [
+      "diag-wi-071-thermal-effusivity-touch",
+      "diag-wi-075-three-bucket-thermoreceptor"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cơ chế dẫn nhiệt qua chất rắn và khái niệm cân bằng nhiệt."
+      },
+      {
+        "lessonId": "les-06-18",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu thụ thể nhiệt và cơ chế dẫn truyền cảm giác nóng lạnh trên da người."
+      },
+      {
+        "lessonId": "les-03-08",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ cấu trúc mạng tinh thể kim loại với tốc độ truyền nhiệt vượt trội so với gỗ."
+      }
+    ],
+    "aliases": [
+      "cham thep va go o 5 do c",
+      "tai sao sat lanh hon go cung nhiet do",
+      "he so trao doi nhiet effusivity"
+    ],
+    "tags": [
+      "effusivity",
+      "dẫn nhiệt",
+      "nhiệt dung khối",
+      "thụ thể nhiệt",
+      "thép và gỗ"
+    ],
+    "claimIds": [
+      "clm-wi-11-011-a",
+      "clm-wi-11-011-b"
+    ],
+    "sourceIds": [
+      "src-wi-16",
+      "src-wi-20"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-012",
+    "slug": "neu-khong-khi-khong-co-doi-luu-tu-nhien",
+    "question": "Nếu không khí không có khả năng truyền nhiệt bằng đối lưu tự nhiên (luồng khí ấm không bốc lên)?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-03",
+      "dom-11"
+    ],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng tắt đối lưu lực nổi khí quyển (tương đương môi trường vi trọng lực)",
+    "hypothesisSummary": "Giả định trong không khí mọi chênh lệch khối lượng riêng theo nhiệt độ không còn tạo ra lực đẩy Archimedes đưa luồng khí ấm bốc lên và khí lạnh chìm xuống, trong khi các cơ chế dẫn nhiệt phân tử, khuếch tán khí và bức xạ vẫn giữ nguyên.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "simplified_model",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Ngọn nến đang cháy sẽ tắt nhanh hoặc co thành quả cầu sáng xanh mờ vì khí thải tự bóp nghẹt ngọn lửa?",
+        "verdictVi": "Đúng theo thực nghiệm không gian: thiếu luồng khí nóng bốc lên kéo oxy tươi từ dưới vào, oxy chỉ đi tới bấc nến bằng khuếch tán phân tử chậm hơn hàng trăm lần.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nồi nước đun trên bếp vẫn sôi đối lưu mạnh mẽ như thường nếu chỉ tắt đối lưu trong không khí?",
+        "verdictVi": "Đúng một phần trong lòng nước nếu giả định chỉ áp dụng cho chất khí: nước bên trong nồi vẫn đối lưu, nhưng ngọn lửa bếp gas không lấy được oxy và luồng nhiệt quanh vỏ nồi không bốc lên.",
+        "isPlausible": true
+      },
+      {
+        "label": "Bầu khí quyển sẽ không còn mây dông đối lưu, gió biển và cơ chế tự làm sạch không khí đô thị?",
+        "verdictVi": "Đúng hoàn toàn: mọi hoàn lưu đối lưu tầng đối lưu từ gió đất biển đến bão nhiệt đới đều chạy bằng lực đẩy nổi của không khí ấm ẩm bốc lên.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Loại bỏ lực đẩy nổi Archimedes gây bởi giãn nở nhiệt của không khí (số Rayleigh Ra = 0), khiến không khí ấm không tự bốc lên và khí lạnh không tự chìm xuống."
+      ],
+      "unchanged": [
+        "Giữ nguyên hệ số dẫn nhiệt phân tử của không khí tĩnh k_air = 0,026 W/(m·K), hệ số khuếch tán khí oxy D ~ 2 x 10^-5 m2/s, bức xạ nhiệt hồng ngoại, phản ứng cháy hóa học và áp suất thủy tĩnh."
+      ],
+      "parameters": [
+        {
+          "name": "Thời gian khuếch tán oxy qua lớp biên 5 cm quanh ngọn nến",
+          "symbol": "tau_diff",
+          "value": "62,5",
+          "unit": "giây",
+          "basis": "derived",
+          "uncertainty": "Chậm gấp ~625 lần so với thời gian đối lưu ~0,1 giây ở 0,5 m/s",
+          "sourceId": "src-wi-36"
+        },
+        {
+          "name": "Hệ số dẫn nhiệt phân tử của không khí tĩnh",
+          "symbol": "k_air",
+          "value": "0,026",
+          "unit": "W/(m·K)",
+          "basis": "measured",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Thông lượng nhiệt qua không khí 10 cm (dẫn thuần túy so với đối lưu)",
+          "symbol": "q_cond / q_conv",
+          "value": "2,6 / 35",
+          "unit": "W/m2",
+          "basis": "derived",
+          "uncertainty": "Ở chênh nhiệt Delta T = 10 K, đối lưu tự nhiên truyền nhiệt mạnh hơn > 13 lần",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Tỷ lệ suy giảm tản nhiệt thụ động trên thiết bị điện tử không quạt",
+          "symbol": "Nu_ratio",
+          "value": "10 đến 30",
+          "unit": "lần",
+          "basis": "derived",
+          "sourceId": "src-wi-16"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Lực đẩy Archimedes trong chất lưu phân tầng mật độ theo nhiệt độ",
+      "Số Rayleigh Ra = (g · beta · Delta T · L^3) / (nu · alpha) đặc trưng cho ngưỡng khởi phát đối lưu tự nhiên",
+      "Định luật khuếch tán Fick (thời gian khuếch tán tỷ lệ với bình phương khoảng cách L^2 / 2D)",
+      "Truyền nhiệt bức xạ Stefan Boltzmann và dẫn nhiệt phân tử trong khí tĩnh"
+    ],
+    "shortAnswer": "Nếu không khí mất đối lưu tự nhiên, thế giới quanh ta lập tức hành xử như khoang không trọng lực trên trạm vũ trụ. Ngọn nến mất dáng giọt nước vàng rực để co lại thành quả cầu xanh mờ yếu ớt và tự ngạt thở trong vỏ khí CO2 của chính mình vì khuếch tán chậm hơn đối lưu tới hơn 600 lần.\n\nCon người trong phòng kín, bộ tản nhiệt không quạt bị lớp khí nóng ẩm tù đọng bọc kín gây quá nhiệt, còn khí quyển đánh mất mây dông, gió mùa và hoàn lưu thời tiết.",
+    "quickLayer": "Bình thường chúng ta không nhìn thấy đối lưu tự nhiên, nhưng mỗi ngọn nến, mỗi tách trà nóng và cả cơ thể bạn đều đang tạo ra một ống khói không khí ấm vô hình bay thẳng lên trần nhà. Nhờ khí nóng nhẹ hơn tự nổi lên, khí tươi mát giàu oxy lập tức ùa từ dưới thế chỗ.\n\nKhi tắt cơ chế lực nổi đó, không khí trở thành một lớp chăn cách nhiệt tĩnh lặng cực kỳ kém dẫn nhiệt (0,026 W/(m·K)). Mọi ngọn lửa không có quạt thổi đều thiếu oxy, còn nhiệt từ lò sưởi, máy tính hay cơ thể bị giam chặt ngay tại nguồn phát.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đứng giữa một đám đông chen chúc không ai chịu bước sang bên nhường đường. Khi bạn muốn nhận gói hàng mới, người giao hàng phải len lỏi từng bước nhỏ chậm chạp qua hàng chục lớp người đứng im.\n\nĐối lưu tự nhiên giống như một chiếc thang cuốn đưa khí thải lên trần và đón khí sạch từ sàn nhà lên; khi thang cuốn ngừng chạy, phân tử oxy và nhiệt lượng chỉ còn cách va chạm khuếch tán từng bước siêu nhỏ hỗn loạn.",
+      "mechanism": "Trên Trái Đất, khí nóng nở ra làm giảm khối lượng riêng nên lực đẩy Archimedes lớn hơn trọng lượng nó, tạo thành dòng đối lưu hướng lên với vận tốc ~0,3 đến 0,8 m/s quanh ngọn nến hay bề mặt nóng. Trên trạm vũ trụ ISS, trọng lực hiệu dụng gần bằng 0 làm số Rayleigh tụt xuống 0 và triệt tiêu hoàn toàn hiện tượng này.\n\nKhông còn dòng khí cuốn, chất khí chuyển sang chế độ khuếch tán phân tử theo định luật Fick và dẫn nhiệt thuần túy. Trong buồng kín, sản phẩm cháy CO2 và hơi nước bao quanh bấc nến thành lớp vỏ cầu ngăn oxy tiến vào; tương tự, cơ thể người bị kẹt trong lớp không khí bão hòa ẩm nóng bao sát da, làm tắt kênh làm mát đối lưu và chậm hẳn bay hơi mồ hôi.",
+      "consequences": "Về sinh hoạt và kỹ thuật, mọi tủ lạnh, lò sưởi đối lưu, tản nhiệt thụ động của bóng đèn LED, ti vi hay bộ nguồn máy tính đều đồng loạt quá nhiệt vì không khí nóng bám chặt vào cánh tản nhiệt thay vì bốc lên. Ngay cả việc ngủ trong phòng đóng kín không bật quạt cũng trở nên ngột ngạt nguy hiểm vì khí CO2 bạn thở ra đọng thành đám mây cục bộ quanh mặt.\n\nỞ quy mô hành tinh, tầng đối lưu (0 đến 12 km) vốn được đặt tên theo chính cơ chế đối lưu: mất đối lưu tự nhiên đồng nghĩa nắng đốt nóng mặt đất tới nhiệt độ rất cao trong khi bầu trời phía trên lạnh giá không trộn lẫn, chấm dứt mây đối lưu, mưa rào nhiệt đới và gió biển.",
+      "surprisingFinding": "Ngọn lửa nến hình giọt nước màu vàng cam quen thuộc không phải hình dáng vốn có của lửa, mà là sản phẩm của trọng lực kéo khí lạnh xuống đẩy bồ hóng nóng lên; khi không có đối lưu tự nhiên, ngọn lửa tự nhiên thực chất là một khối cầu xanh lam tĩnh lặng."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "So sánh thang thời gian vận chuyển oxy qua lớp biên đặc trưng $L = 0,05\\text{ m}$ ($5\\text{ cm}$) quanh ngọn nến: với dòng đối lưu tự nhiên tốc độ $v \\approx 0,5\\text{ m/s}$, thời gian thay mới khí chỉ là $\\tau_{\\text{conv}} = \\frac{L}{v} = 0,10\\text{ giây}$.\n\nTrong môi trường không đối lưu, khuếch tán oxy ($D \\approx 2 \\times 10^{-5}\\text{ m}^2/\\text{s}$) mất $\\tau_{\\text{diff}} \\approx \\frac{L^2}{2D} = \\frac{0,05^2}{4 \\times 10^{-5}} = 62,5\\text{ giây}$, chậm hơn $625\\text{ lần}$.\n\nVề truyền nhiệt qua lớp không khí dày $d = 0,10\\text{ m}$ ở chênh nhiệt $\\Delta T = 10\\text{ K}$: dẫn nhiệt thuần túy với $k_{\\text{air}} = 0,026\\text{ W/(m}\\cdot\\text{K)}$ chỉ chuyển tải $q_{\\text{cond}} = \\frac{k_{\\text{air}} \\Delta T}{d} = \\frac{0,026 \\times 10}{0,10} = 2,6\\text{ W/m}^2$, kém xa đối lưu tự nhiên ($h \\approx 3,5\\text{ W/(m}^2\\cdot\\text{K)}$, $q_{\\text{conv}} = 35\\text{ W/m}^2$).",
+      "sensitivityAndEdgeCases": "Khi xét cơ thể người có diện tích da $A \\approx 1,8\\text{ m}^2$ ở $\\Delta T = 10\\text{ K}$, đối lưu tự nhiên thải khoảng $63\\text{ W}$ nhiệt; mất đối lưu khiến truyền nhiệt qua khí giảm hơn $13\\text{ lần}$, dồn toàn bộ tải tản nhiệt sang bức xạ hồng ngoại (~80 đến 100 W) và bay hơi. Tuy nhiên, chỉ cần bật một chiếc quạt gió thổi nhẹ ($v = 1\\text{ m/s}$), đối lưu cưỡng bức lập tức thay thế đối lưu tự nhiên và khôi phục hoàn toàn khả năng làm mát cũng như cấp oxy.",
+      "alternativeScenarios": [
+        "Kịch bản trên Trạm Vũ trụ Quốc tế (ISS): Vì không có đối lưu tự nhiên trong vi trọng lực, toàn bộ khoang tàu ISS bắt buộc phải chạy hệ thống quạt thông gió cưỡng bức liên tục 24/7; nếu tắt quạt, phi hành gia đang ngủ sẽ bị ngạt trong túi khí CO2 quanh mũi.",
+        "Kịch bản nghịch nhiệt mùa đông trong đô thị thực tế: Dù đối lưu tự nhiên vẫn tồn tại, khi xuất hiện lớp không khí ấm nằm đè lên lớp khí lạnh sát mặt đất (đảo ngược nhiệt độ), đối lưu bị khóa cứng khiến khói bụi mịn và khí thải tích tụ đậm đặc sát mặt đường."
+      ],
+      "limitations": "Thí nghiệm tư tưởng tách rời lực nổi nhiệt khỏi không khí mà vẫn giữ nguyên trọng lực lên chất lỏng và vật rắn; trong thực tế nhiệt động học, mọi chất khí có hệ số giãn nở nhiệt dương đặt trong trường trọng lực đều phát sinh đối lưu khi vượt ngưỡng Rayleigh tới hạn."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-012",
+      "title": "So sánh tốc độ cấp oxy và truyền nhiệt khi tắt đối lưu tự nhiên trong không khí",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\tau_{\\text{diff}} = \\frac{L^2}{2D} \\quad ; \\quad q_{\\text{cond}} = \\frac{k_{\\text{air}} \\cdot \\Delta T}{d}",
+      "steps": [
+        {
+          "label": "Tính thời gian khuếch tán oxy qua lớp không khí 5 cm khi không có đối lưu",
+          "expression": "tau_diff = (0,05 m)^2 / (2 x 2e-5 m2/s)",
+          "result": "62,5 giây (chậm gấp 625 lần so với ~0,1 giây của dòng đối lưu)",
+          "note": "Giải thích vì sao ngọn nến tự ngạt nhanh hoặc co thành cầu mờ xanh"
+        },
+        {
+          "label": "Tính mật độ dòng nhiệt dẫn thuần túy qua lớp khí tĩnh 10 cm ở Delta T = 10 K",
+          "expression": "q_cond = 0,026 W/(m·K) x 10 K / 0,10 m",
+          "result": "2,6 W/m2",
+          "note": "Không khí tĩnh là chất cách nhiệt rất tốt, giảm hơn 13 lần so với đối lưu tự nhiên (~35 W/m2)"
+        }
+      ],
+      "outputLabel": "Hệ số chậm lại của vận chuyển oxy (5 cm)",
+      "outputUnit": "lần",
+      "uncertaintyRange": "Kịch bản độ nhạy minh họa: tùy khoảng cách đặc trưng (2 đến 10 cm) và nhiệt độ vùng cháy làm thay đổi hệ số khuếch tán D, khuếch tán chậm hơn đối lưu khoảng 200 đến 1.500 lần",
+      "independentCheck": "Kiểm chứng thứ nguyên: m^2 / (m^2/s) = giây; (W/(m·K) · K) / m = W/m^2. Kết quả ngọn lửa hình cầu xanh khớp trực tiếp ảnh chụp thí nghiệm đốt nến trên trạm ISS của NASA."
+    },
+    "heroAssetId": "diag-wi-025-insulated-body",
+    "visualAssetIds": [
+      "diag-wi-025-insulated-body",
+      "diag-14-climate-zones"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại ba cơ chế truyền nhiệt: dẫn nhiệt, đối lưu và bức xạ nhiệt."
+      },
+      {
+        "lessonId": "les-11-24",
+        "relation": "applies_principle",
+        "noteVi": "Xem vai trò của đối lưu tầng đối lưu và hiện tượng nghịch nhiệt khóa khí thải đô thị."
+      },
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu sâu hơn về động lực học chất lưu và lớp biên vận chuyển."
+      }
+    ],
+    "aliases": [
+      "neu khong khi khong co doi luu tu nhien",
+      "ngon nen trong khong trong luc chay nhu the nao",
+      "tai sao khi nong boc len tren"
+    ],
+    "tags": [
+      "đối lưu tự nhiên",
+      "lực đẩy Archimedes",
+      "khuếch tán khí",
+      "ngọn nến không trọng lực",
+      "tầng đối lưu"
+    ],
+    "claimIds": [
+      "clm-wi-11-012-a",
+      "clm-wi-11-012-b"
+    ],
+    "sourceIds": [
+      "src-wi-16",
+      "src-wi-12",
+      "src-wi-36"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  }
+]

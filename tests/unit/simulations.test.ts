@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { getDefaultParams, runSimulation, SIMULATION_CATALOG } from '../../src/simulations/catalog.ts';
 import { birthdayExactProbability } from '../../src/simulations/engines/mathProb.ts';
 
-describe('90 Interactive Science Labs Verification (60 core + 30 What If?)', () => {
-  it('registers all 90 distinct simulations and runs every lab without NaN or errors', () => {
-    expect(SIMULATION_CATALOG).toHaveLength(90);
+describe('110 Interactive Science Labs Verification (60 core + 50 What If?)', () => {
+  it('registers all 110 distinct simulations and runs every lab without NaN or errors', () => {
+    expect(SIMULATION_CATALOG).toHaveLength(110);
     expect(SIMULATION_CATALOG.filter((s) => s.originScope !== 'what_if')).toHaveLength(60);
-    expect(SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if')).toHaveLength(30);
+    expect(SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if')).toHaveLength(50);
     const ids = new Set(SIMULATION_CATALOG.map((s) => s.id));
-    expect(ids.size).toBe(90);
+    expect(ids.size).toBe(110);
 
     for (const spec of SIMULATION_CATALOG) {
       const defaults = getDefaultParams(spec);
@@ -144,5 +144,43 @@ describe('90 Interactive Science Labs Verification (60 core + 30 What If?)', () 
     const tower = runSimulation('sim-wi-21', { heightKm: 10, materialStrengthMpa: 400 });
     expect(tower.readouts.find((r) => r.label.includes('Tỷ số tiết diện'))?.value).toBe('6.86');
     expect(tower.readouts.find((r) => r.label.includes('Ứng suất chân đế'))?.value).toBe('770');
+
+    // 14. What If? Batch 2 sim-wi-31: Earth rotation tangential speed 465 * cos(phi)
+    const rotEq = runSimulation('sim-wi-31', { latitudeDeg: 0 }, 1.0);
+    const rot60 = runSimulation('sim-wi-31', { latitudeDeg: 60 }, 1.0);
+    const rotPole = runSimulation('sim-wi-31', { latitudeDeg: 90 }, 1.0);
+    expect(Number(rotEq.readouts.find((r) => r.label.includes('Vận tốc tiếp tuyến'))?.value)).toBeCloseTo(465.0, 1);
+    expect(Number(rot60.readouts.find((r) => r.label.includes('Vận tốc tiếp tuyến'))?.value)).toBeCloseTo(232.5, 1);
+    expect(Number(rotPole.readouts.find((r) => r.label.includes('Vận tốc tiếp tuyến'))?.value)).toBe(0);
+
+    // 15. What If? Batch 2 sim-wi-39: Wet-Bulb (Stull) & 35 C threshold
+    const wbDry = runSimulation('sim-wi-39', { dryTempC: 40, relHumidityPct: 20 });
+    const wbLethal = runSimulation('sim-wi-39', { dryTempC: 38, relHumidityPct: 85 });
+    expect(Number(wbDry.readouts.find((r) => r.label.includes('Nhiệt độ bầu ướt'))?.value)).toBeLessThan(24);
+    expect(Number(wbLethal.readouts.find((r) => r.label.includes('Nhiệt độ bầu ướt'))?.value)).toBeGreaterThan(35);
+    expect(wbLethal.readouts.find((r) => r.label.includes('Trạng thái'))?.value).toContain('35 °C');
+
+    // 16. What If? Batch 2 sim-wi-46: Pi rounding error on Neptune orbit (4.5B km)
+    const piRough = runSimulation('sim-wi-46', { piPrecisionMode: 0, orbitRadiusBillionKm: 4.5 });
+    const piJpl = runSimulation('sim-wi-46', { piPrecisionMode: 4, orbitRadiusBillionKm: 4.5 });
+    expect(piRough.readouts.find((r) => r.label.includes('Sai số chu vi'))?.value).toContain('km');
+    expect(piJpl.readouts.find((r) => r.label.includes('Sai số chu vi'))?.value).toContain('mm');
+
+    // 17. What If? Batch 2 sim-wi-47: Monty Hall N=3..20 analytical (N-1)/N & deterministic seed
+    const mh3 = runSimulation('sim-wi-47', { doorCount: 3, trials: 1000, seed: 42 });
+    const mh20 = runSimulation('sim-wi-47', { doorCount: 20, trials: 1000, seed: 42 });
+    const mh20Repeat = runSimulation('sim-wi-47', { doorCount: 20, trials: 1000, seed: 42 });
+    expect(Number(mh3.readouts.find((r) => r.label.includes('đổi cửa (N-1)/N'))?.value)).toBeCloseTo(66.67, 2);
+    expect(Number(mh20.readouts.find((r) => r.label.includes('đổi cửa (N-1)/N'))?.value)).toBeCloseTo(95.0, 2);
+    expect(Number(mh20.readouts.find((r) => r.label.includes('giữ cửa'))?.value)).toBeCloseTo(5.0, 2);
+    expect(mh20.readouts).toEqual(mh20Repeat.readouts);
+
+    // 18. What If? Batch 2 sim-wi-49: Darcy-Weisbach 1/D^5 scaling (halving D -> 32x delta P)
+    const pipe20 = runSimulation('sim-wi-49', { diameterCm: 20, flowLps: 50, lengthKm: 1.0 });
+    const pipe10 = runSimulation('sim-wi-49', { diameterCm: 10, flowLps: 50, lengthKm: 1.0 });
+    const dp20 = Number(pipe20.readouts.find((r) => r.label.includes('Tổn thất áp suất'))?.value);
+    const dp10 = Number(pipe10.readouts.find((r) => r.label.includes('Tổn thất áp suất'))?.value);
+    expect(dp20).toBeCloseTo(126.7, 0);
+    expect(dp10 / dp20).toBeCloseTo(32.0, 0);
   });
 });

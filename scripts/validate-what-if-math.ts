@@ -76,6 +76,9 @@ function main() {
     }
 
     if (w.calculationBlock) {
+      if ((w.calculationBlock.interactiveInputs?.length ?? 0) > 0 && !w.calculationBlock.computePreset) {
+        errors.push(`[what-if:${w.id}] CalculationBlock declares interactiveInputs without computePreset`);
+      }
       for (const inp of w.calculationBlock.interactiveInputs ?? []) {
         if (!(inp.min <= inp.defaultValue && inp.defaultValue <= inp.max)) {
           errors.push(`[what-if:${w.id}] Calculation input "${inp.key}" defaultValue out of [min, max] bounds`);
