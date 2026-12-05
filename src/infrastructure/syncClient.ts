@@ -9,7 +9,31 @@ import {
 } from '../domain/schemas/user.ts';
 import { parseBoundedJson } from '../domain/security/safeJson.ts';
 import { mergeSyncRecords, type SyncRecord } from '../domain/sync/syncEngine.ts';
-import { exportUserBackup, kvDb, saveUserPreferences } from './db.ts';
+import { clearSyncDirty, exportUserBackup, isSyncDirty, kvDb, saveUserPreferences, setSyncDirtySuppressed } from './db.ts';
+
+const CLOUD_ACTIVE_KEY = 'kv_cloud_active';
+
+function setCloudActive(active: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (active) {
+      window.localStorage.setItem(CLOUD_ACTIVE_KEY, '1');
+    } else {
+      window.localStorage.removeItem(CLOUD_ACTIVE_KEY);
+    }
+  } catch {
+    // Ignore storage access errors in restricted modes
+  }
+}
+
+function isCloudActive(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(CLOUD_ACTIVE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 export interface CloudSessionState {
   cloudConfigured: boolean;
@@ -20,15 +44,26 @@ export interface CloudSessionState {
 }
 
 export async function fetchCloudSession(): Promise<CloudSessionState> {
-  const resp = await fetch('/api/v1/auth/session', { credentials: 'include' });
-  if (!resp.ok) {
+  try {
+    const resp = await fetch('/api/v1/auth/session', { credentials: 'include' });
+    const ct = resp.headers.get('content-type') ?? '';
+    if (!resp.ok || !ct.includes('application/json')) {
+      return {
+        cloudConfigured: false,
+        authenticated: false,
+        message: 'Không kết nối được máy chủ đồng bộ. Dữ liệu vẫn lưu cục bộ.',
+      };
+    }
+    const state = (await resp.json()) as CloudSessionState;
+    setCloudActive(Boolean(state.authenticated));
+    return state;
+  } catch {
     return {
       cloudConfigured: false,
       authenticated: false,
       message: 'Không kết nối được máy chủ đồng bộ. Dữ liệu vẫn lưu cục bộ.',
     };
   }
-  return (await resp.json()) as CloudSessionState;
 }
 
 export async function loginCloudAccount(
@@ -52,6 +87,7 @@ export async function loginCloudAccount(
   if (!resp.ok) {
     throw new Error(data.error ?? `Lỗi xác thực (${resp.status})`);
   }
+  setCloudActive(true);
   return {
     cloudConfigured: true,
     authenticated: true,
@@ -61,6 +97,7 @@ export async function loginCloudAccount(
 }
 
 export async function logoutCloudAccount(): Promise<void> {
+  setCloudActive(false);
   await fetch('/api/v1/auth/logout', { method: 'POST', credentials: 'include' });
 }
 
@@ -124,37 +161,42 @@ export async function runCloudDeltaSync(csrfToken: string): Promise<{ pushed: nu
 
   const merged = mergeSyncRecords(localRecords, remoteRecords);
 
-  // Apply remote-newer records locally with strict schema validation
-  for (const item of merged) {
-    if (item.deleted) continue;
-    const raw = parseBoundedJson(item.payloadJson, {
-      maxBytes: 16_384,
-      maxDepth: 6,
-      maxKeys: 1000,
-      maxArrayLength: 2000,
-    });
-    if (item.itemType === 'preferences') {
-      const valid = UserPreferencesSchema.safeParse(raw);
-      if (valid.success) await saveUserPreferences(valid.data);
-    } else if (item.itemType === 'progress') {
-      const valid = LessonProgressSchema.safeParse(raw);
-      if (valid.success) await kvDb.progress.put(valid.data);
-    } else if (item.itemType === 'srs') {
-      const valid = SrsCardStateSchema.safeParse(raw);
-      if (valid.success) await kvDb.srsCards.put(valid.data);
-    } else if (item.itemType === 'note') {
-      const valid = UserNoteSchema.safeParse(raw);
-      if (valid.success) await kvDb.notes.put(valid.data);
-    } else if (item.itemType === 'collection') {
-      const valid = UserCollectionSchema.safeParse(raw);
-      if (valid.success) await kvDb.collections.put(valid.data);
-    } else if (item.itemType === 'bookmark') {
-      const valid = BookmarkEntrySchema.safeParse(raw);
-      if (valid.success) await kvDb.bookmarks.put(valid.data);
-    } else if (item.itemType === 'video_state') {
-      const valid = VideoStateEntrySchema.safeParse(raw);
-      if (valid.success) await kvDb.videoStates.put(valid.data);
+  setSyncDirtySuppressed(true);
+  try {
+    // Apply remote-newer records locally with strict schema validation
+    for (const item of merged) {
+      if (item.deleted) continue;
+      const raw = parseBoundedJson(item.payloadJson, {
+        maxBytes: 16_384,
+        maxDepth: 6,
+        maxKeys: 1000,
+        maxArrayLength: 2000,
+      });
+      if (item.itemType === 'preferences') {
+        const valid = UserPreferencesSchema.safeParse(raw);
+        if (valid.success) await saveUserPreferences(valid.data);
+      } else if (item.itemType === 'progress') {
+        const valid = LessonProgressSchema.safeParse(raw);
+        if (valid.success) await kvDb.progress.put(valid.data);
+      } else if (item.itemType === 'srs') {
+        const valid = SrsCardStateSchema.safeParse(raw);
+        if (valid.success) await kvDb.srsCards.put(valid.data);
+      } else if (item.itemType === 'note') {
+        const valid = UserNoteSchema.safeParse(raw);
+        if (valid.success) await kvDb.notes.put(valid.data);
+      } else if (item.itemType === 'collection') {
+        const valid = UserCollectionSchema.safeParse(raw);
+        if (valid.success) await kvDb.collections.put(valid.data);
+      } else if (item.itemType === 'bookmark') {
+        const valid = BookmarkEntrySchema.safeParse(raw);
+        if (valid.success) await kvDb.bookmarks.put(valid.data);
+      } else if (item.itemType === 'video_state') {
+        const valid = VideoStateEntrySchema.safeParse(raw);
+        if (valid.success) await kvDb.videoStates.put(valid.data);
+      }
     }
+  } finally {
+    setSyncDirtySuppressed(false);
   }
 
   // Push local records in chunks of 100
@@ -172,5 +214,38 @@ export async function runCloudDeltaSync(csrfToken: string): Promise<{ pushed: nu
     if (!postResp.ok) throw new Error('Đồng bộ lên máy chủ thất bại.');
   }
 
+  clearSyncDirty();
   return { pushed: merged.length, pulled: remoteRecords.length };
+}
+
+let autoSyncInFlight: Promise<boolean> | null = null;
+
+export async function tryAutoCloudSync(forcePull = false): Promise<boolean> {
+  if (!isCloudActive()) {
+    return false;
+  }
+  if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    return false;
+  }
+  if (autoSyncInFlight) {
+    return autoSyncInFlight;
+  }
+  autoSyncInFlight = (async () => {
+    try {
+      const session = await fetchCloudSession();
+      if (!session.cloudConfigured || !session.authenticated || !session.csrfToken) {
+        return false;
+      }
+      if (!forcePull && !isSyncDirty()) {
+        return false;
+      }
+      await runCloudDeltaSync(session.csrfToken);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      autoSyncInFlight = null;
+    }
+  })();
+  return autoSyncInFlight;
 }

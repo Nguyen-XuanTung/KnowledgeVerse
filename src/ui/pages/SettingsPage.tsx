@@ -61,7 +61,14 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
       const next = await loginCloudAccount(authMode, username, password);
       setCloud(next);
       setPassword('');
-      setStatusMsg('Đăng nhập thành công. Bạn có thể đồng bộ dữ liệu giữa các thiết bị.');
+      if (next.csrfToken) {
+        const res = await runCloudDeltaSync(next.csrfToken);
+        setStatusMsg(
+          `Đăng nhập và đồng bộ thành công (${res.pushed} mục gửi/hợp nhất, ${res.pulled} mục từ đám mây).`,
+        );
+      } else {
+        setStatusMsg('Đăng nhập thành công. Bạn có thể đồng bộ dữ liệu giữa các thiết bị.');
+      }
     } catch (err) {
       setStatusMsg(err instanceof Error ? err.message : 'Đăng nhập thất bại.');
     }

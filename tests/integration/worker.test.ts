@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { mergeSyncRecords, type SyncRecord } from '../../src/domain/sync/syncEngine.ts';
 import { createWorkerApp } from '../../worker/index.ts';
 import type { D1Database, D1PreparedStatement, Env } from '../../worker/types.ts';
 
@@ -308,5 +309,109 @@ describe('Worker API Integration, Security & User Isolation', () => {
       env,
     );
     expect(blocked.status).toBe(429);
+  });
+
+  it('supports two-device login, concurrent note conflict preservation, and logout invalidation', async () => {
+    const env = makeEnv(true);
+
+    // Device A registers account
+    const regA = await app.request(
+      '/api/v1/auth/register',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'twodevice', password: 'StrongPassword99!', displayName: 'Sync Tester' }),
+      },
+      env,
+    );
+    expect(regA.status).toBe(201);
+    const cookieA = regA.headers.get('set-cookie')!.split(';')[0]!;
+    const csrfA = ((await regA.json()) as { csrfToken: string }).csrfToken;
+
+    // Device B logs in to the same account
+    const loginB = await app.request(
+      '/api/v1/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'twodevice', password: 'StrongPassword99!' }),
+      },
+      env,
+    );
+    expect(loginB.status).toBe(200);
+    const cookieB = loginB.headers.get('set-cookie')!.split(';')[0]!;
+    const csrfB = ((await loginB.json()) as { csrfToken: string }).csrfToken;
+
+    // Device A pushes initial note while Device B is offline
+    const noteKey = 'note:note-shared';
+    const noteA: SyncRecord = {
+      itemKey: noteKey,
+      itemType: 'note',
+      payloadJson: JSON.stringify({
+        id: 'note-shared',
+        lessonId: 'les-01-01',
+        noteText: 'Ghi chú từ máy tính',
+        createdAt: '2026-12-05T07:55:00.000Z',
+        updatedAt: '2026-12-05T08:00:00.000Z',
+      }),
+      updatedAt: '2026-12-05T08:00:00.000Z',
+      deleted: false,
+    };
+    const pushA = await app.request(
+      '/api/v1/sync/items',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: cookieA, 'X-CSRF-Token': csrfA },
+        body: JSON.stringify({ items: [noteA] }),
+      },
+      env,
+    );
+    expect(pushA.status).toBe(200);
+
+    // Device B pulls from cloud and merges with its own offline edit on the same note
+    const pullB = await app.request('/api/v1/sync/items', { headers: { Cookie: cookieB } }, env);
+    expect(pullB.status).toBe(200);
+    const remoteItems = ((await pullB.json()) as { items: SyncRecord[] }).items;
+    const localB: SyncRecord[] = [
+      {
+        itemKey: noteKey,
+        itemType: 'note',
+        payloadJson: JSON.stringify({
+          id: 'note-shared',
+          lessonId: 'les-01-01',
+          noteText: 'Ghi chú từ điện thoại',
+          createdAt: '2026-12-05T07:55:00.000Z',
+          updatedAt: '2026-12-05T08:05:00.000Z',
+        }),
+        updatedAt: '2026-12-05T08:05:00.000Z',
+        deleted: false,
+      },
+    ];
+    const mergedB = mergeSyncRecords(localB, remoteItems);
+    const pushB = await app.request(
+      '/api/v1/sync/items',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: cookieB, 'X-CSRF-Token': csrfB },
+        body: JSON.stringify({ items: mergedB }),
+      },
+      env,
+    );
+    expect(pushB.status).toBe(200);
+
+    // Device A pulls and confirms both device notes are preserved
+    const pullA = await app.request('/api/v1/sync/items', { headers: { Cookie: cookieA } }, env);
+    expect(pullA.status).toBe(200);
+    const syncedA = ((await pullA.json()) as { items: SyncRecord[] }).items;
+    expect(syncedA).toHaveLength(1);
+    const payload = JSON.parse(syncedA[0]!.payloadJson) as { noteText: string };
+    expect(payload.noteText).toContain('Ghi chú từ điện thoại');
+    expect(payload.noteText).toContain('[Bản ghi thiết bị khác]: Ghi chú từ máy tính');
+
+    // Device A logs out and subsequent sync call is rejected with 401
+    const logoutA = await app.request('/api/v1/auth/logout', { method: 'POST', headers: { Cookie: cookieA } }, env);
+    expect(logoutA.status).toBe(200);
+    const afterLogout = await app.request('/api/v1/sync/items', { headers: { Cookie: cookieA } }, env);
+    expect(afterLogout.status).toBe(401);
   });
 });

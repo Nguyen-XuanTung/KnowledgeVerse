@@ -153,4 +153,49 @@ describe('Quiz Scoring, SRS, Timeline, Backup and Sync Merge', () => {
     });
     expect(valid.success).toBe(true);
   });
+
+  it('preserves both concurrent note edits across devices instead of losing older offline text', () => {
+    const deviceALocal = [
+      {
+        itemKey: 'note:note-1',
+        itemType: 'note' as const,
+        payloadJson: JSON.stringify({
+          id: 'note-1',
+          lessonId: 'les-01-01',
+          noteText: 'Ghi chú từ máy tính ngoại tuyến',
+          createdAt: '2026-12-05T09:55:00.000Z',
+          updatedAt: '2026-12-05T10:00:00.000Z',
+        }),
+        updatedAt: '2026-12-05T10:00:00.000Z',
+        deleted: false,
+      },
+    ];
+    const deviceBRemote = [
+      {
+        itemKey: 'note:note-1',
+        itemType: 'note' as const,
+        payloadJson: JSON.stringify({
+          id: 'note-1',
+          lessonId: 'les-01-01',
+          noteText: 'Ghi chú từ điện thoại',
+          createdAt: '2026-12-05T09:55:00.000Z',
+          updatedAt: '2026-12-05T10:05:00.000Z',
+        }),
+        updatedAt: '2026-12-05T10:05:00.000Z',
+        deleted: false,
+      },
+    ];
+    const merged = mergeSyncRecords(deviceALocal, deviceBRemote);
+    expect(merged).toHaveLength(1);
+    const mergedPayload = JSON.parse(merged[0]!.payloadJson) as { noteText: string; updatedAt: string };
+    expect(mergedPayload.noteText).toContain('Ghi chú từ điện thoại');
+    expect(mergedPayload.noteText).toContain('[Bản ghi thiết bị khác]: Ghi chú từ máy tính ngoại tuyến');
+    expect(Date.parse(merged[0]!.updatedAt)).toBeGreaterThan(Date.parse('2026-12-05T10:05:00.000Z'));
+    expect(mergedPayload.updatedAt).toBe(merged[0]!.updatedAt);
+
+    // Second sync when remote already carries merged text stays idempotent
+    const secondMerge = mergeSyncRecords(merged, merged);
+    const secondPayload = JSON.parse(secondMerge[0]!.payloadJson) as { noteText: string };
+    expect(secondPayload.noteText).toBe(mergedPayload.noteText);
+  });
 });

@@ -63,6 +63,40 @@ export const DEFAULT_COLLECTION_TITLES: Array<{ id: string; title: string }> = [
   { id: 'col-formulas', title: 'Công thức thú vị' },
 ];
 
+export const SYNC_DIRTY_KEY = 'kv_sync_dirty';
+let dirtyTrackingSuppressed = false;
+
+export function setSyncDirtySuppressed(suppressed: boolean): void {
+  dirtyTrackingSuppressed = suppressed;
+}
+
+export function markSyncDirty(): void {
+  if (dirtyTrackingSuppressed || typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(SYNC_DIRTY_KEY, '1');
+  } catch {
+    // Ignore storage quota errors in restricted browsing modes
+  }
+}
+
+export function clearSyncDirty(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(SYNC_DIRTY_KEY);
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
+export function isSyncDirty(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(SYNC_DIRTY_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 class KnowledgeVerseDatabase extends Dexie {
   progress!: Table<LessonProgress, string>;
   srsCards!: Table<SrsCardState, string>;
@@ -87,6 +121,27 @@ class KnowledgeVerseDatabase extends Dexie {
       offlinePacks: 'packId, kind, downloadedAt',
       quizAttempts: 'id, questionId, lessonId, answeredAt',
     });
+
+    const syncedTables = [
+      this.progress,
+      this.srsCards,
+      this.notes,
+      this.collections,
+      this.bookmarks,
+      this.videoStates,
+      this.preferences,
+    ];
+    for (const table of syncedTables) {
+      table.hook('creating', () => {
+        markSyncDirty();
+      });
+      table.hook('updating', () => {
+        markSyncDirty();
+      });
+      table.hook('deleting', () => {
+        markSyncDirty();
+      });
+    }
   }
 }
 

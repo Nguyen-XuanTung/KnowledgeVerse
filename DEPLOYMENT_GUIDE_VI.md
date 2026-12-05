@@ -17,8 +17,8 @@
 
 ## 3. Tạo tài khoản đồng bộ cá nhân (tùy chọn hai thiết bị)
 
-1. Chạy `npx tsx scripts/setup-account.ts` trên terminal cục bộ để sinh câu lệnh SQL băm mật khẩu PBKDF2 an toàn, sau đó thực thi qua `npx wrangler d1 execute knowledgeverse-db --remote --command="..."`. Không ghi mật khẩu vào file cấu hình hay nhật ký Git.
-2. Đăng nhập cùng tài khoản tại `/settings` trên máy tính và điện thoại (kể cả khi mở lại từ LifeHub tại `https://lifehub.hanpath.workers.dev`) để đồng bộ dấu trang, ghi chú, bộ sưu tập, thẻ SRS và tiến độ video.
+1. Chạy `npm run account:setup` (hoặc `npm run account:setup -- --local` cho D1 cục bộ) trên terminal. Lệnh này sẽ che mật khẩu bằng dấu `*` khi nhập, tự kiểm tra và tạo `AUTH_SECRET` nếu chưa có, từ chối ghi đè nếu tài khoản đã tồn tại, băm PBKDF2-SHA256 và ghi trực tiếp vào `knowledgeverse-db` qua file SQL tạm phân quyền `0600`.
+2. Đăng nhập cùng tài khoản tại `/settings` trên máy tính và điện thoại (kể cả khi mở lại từ LifeHub tại `https://lifehub.hanpath.workers.dev`) để tự động đồng bộ dấu trang, ghi chú, bộ sưu tập, thẻ SRS và tiến độ video.
 
 ## 4. Sao lưu, nâng cấp PWA và khôi phục dữ liệu
 

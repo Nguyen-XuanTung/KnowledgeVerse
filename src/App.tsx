@@ -58,6 +58,24 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    const runAutoSync = () => {
+      void import('./infrastructure/syncClient.ts').then((mod) => mod.tryAutoCloudSync());
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void import('./infrastructure/syncClient.ts').then((mod) => mod.tryAutoCloudSync(true));
+      }
+    };
+    window.addEventListener('online', runAutoSync);
+    document.addEventListener('visibilitychange', handleVisibility);
+    runAutoSync();
+    return () => {
+      window.removeEventListener('online', runAutoSync);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
     const resolved = resolveTheme(themePref);
     document.documentElement.setAttribute('data-theme', resolved);
     if (themePref === 'light' || themePref === 'dark') {

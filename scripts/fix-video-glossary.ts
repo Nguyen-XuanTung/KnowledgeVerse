@@ -396,7 +396,7 @@ function main() {
   ];
 
   let replaced = 0;
-  let unmapped: string[] = [];
+  const unmapped: string[] = [];
 
   for (const file of files) {
     if (!fs.existsSync(file)) continue;
