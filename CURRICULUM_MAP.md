@@ -1,6 +1,6 @@
 # Bản đồ chương trình học KnowledgeVerse
 
-Tổng quan: 24 lĩnh vực, 240 nhánh kiến thức, 459 bài học xuất bản (390 khám phá, 69 chuyên sâu), 72 lộ trình học.
+Tổng quan: 24 lĩnh vực, 240 nhánh kiến thức, 511 bài học xuất bản (430 khám phá, 81 chuyên sâu), 72 lộ trình học.
 
 | STT | Lĩnh vực | Số nhánh | Bài khám phá | Bài chuyên sâu | Lộ trình |
 | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,10 @@ Tổng quan: 24 lĩnh vực, 240 nhánh kiến thức, 459 bài học xuất b�
 | 13 | Lịch sử và văn hóa Việt Nam | 10 | 20 | 4 | 3 |
 | 14 | Địa lý thế giới | 10 | 20 | 4 | 3 |
 | 15 | Văn hóa, ngôn ngữ và nhân học | 10 | 20 | 4 | 3 |
-| 16 | Kinh tế học | 10 | 10 | 1 | 3 |
-| 17 | Tài chính và tiền tệ | 10 | 10 | 1 | 3 |
-| 18 | Chính trị, pháp luật và xã hội | 10 | 10 | 1 | 3 |
-| 19 | Triết học và đạo đức | 10 | 10 | 1 | 3 |
+| 16 | Kinh tế học | 10 | 20 | 4 | 3 |
+| 17 | Tài chính và tiền tệ | 10 | 20 | 4 | 3 |
+| 18 | Chính trị, pháp luật và xã hội | 10 | 20 | 4 | 3 |
+| 19 | Triết học và đạo đức | 10 | 20 | 4 | 3 |
 | 20 | Công nghệ máy tính | 10 | 10 | 1 | 3 |
 | 21 | Trí tuệ nhân tạo | 10 | 10 | 1 | 3 |
 | 22 | Kỹ thuật và phát minh | 10 | 10 | 1 | 3 |
