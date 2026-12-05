@@ -8,7 +8,9 @@ Số liệu tổng hợp trực tiếp từ `scripts/lib/corpusStats.ts` và ki�
 - Sơ đồ vector SVG biên soạn nguyên bản: 71
 - Tài nguyên hình ảnh đã kiểm định ngữ nghĩa khớp bài học (`verified_semantic`): 172 / 172
 - Tổng lượt gắn kết hình ảnh trong các bài học: 993
-- Tổng số video trong danh mục kiểm định: 131 / mục tiêu 600 (còn hoạt động: 131)
-- Phân bố ngôn ngữ video hoạt động: Tiếng Việt 12, Tiếng Anh 119
-- Hỗ trợ nhúng `youtube-nocookie`: 131 (chỉ mở liên kết ngoài: 0)
-- Video có phụ đề tiếng Việt xác minh được: 129
+- Tổng số video trong danh mục kiểm định: 207 / mục tiêu 600 (còn hoạt động: 207)
+- Phân bố ngôn ngữ video hoạt động: Tiếng Việt 20, Tiếng Anh 187
+- Hỗ trợ nhúng `youtube-nocookie`: 207 (chỉ mở liên kết ngoài: 0)
+- Video có phụ đề tiếng Việt do tác giả cung cấp (`manual_vi`): 72
+- Video có phụ đề tiếng Việt tự động nhận dạng giọng nói (`auto_vi`): 18
+- Video chỉ hỗ trợ dịch máy từ phụ đề gốc (`auto_translate_only`): 115

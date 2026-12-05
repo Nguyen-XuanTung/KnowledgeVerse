@@ -113,8 +113,14 @@ export const VideoRecordSchema = z.object({
   channel: z.string().min(2),
   durationSeconds: z.number().int().positive().nullable(),
   language: z.enum(['vi', 'en']),
-  captionAvailability: z.enum(['verified_captions', 'auto_captions', 'unverified']),
+  captionAvailability: z.enum(['verified_captions', 'auto_captions', 'auto_translated', 'none', 'unverified']),
   vietnameseCaptionAvailable: z.boolean(),
+  vietnameseSubtitleKind: z
+    .enum(['manual_vi', 'auto_vi', 'auto_translate_only', 'none', 'unverified'])
+    .default('unverified'),
+  verificationScope: z
+    .enum(['oembed_and_caption_tracks', 'curated_summary_checked'])
+    .default('oembed_and_caption_tracks'),
   publishDate: z.string().nullable(),
   domainId: z.string().regex(/^dom-[0-9]{2}$/),
   relatedTopics: z.array(z.string()).min(1),

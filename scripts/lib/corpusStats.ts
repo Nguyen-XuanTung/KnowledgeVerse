@@ -39,6 +39,9 @@ export interface CanonicalStats {
   videosEmbeddable: number;
   videosExternalOnly: number;
   videosWithVerifiedCaptions: number;
+  videosWithManualViCaptions: number;
+  videosWithAutoViCaptions: number;
+  videosWithAutoTranslateViOnly: number;
   simulationsTotal: number;
   simulationsQuantitative: number;
   simulationsIllustrative: number;
@@ -96,9 +99,16 @@ export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStat
   const videosEnglish = videosAvailable.filter((v) => v.language === 'en').length;
   const videosEmbeddable = videosAvailable.filter((v) => v.embedStatus === 'embeddable').length;
   const videosExternalOnly = videosAvailable.filter((v) => v.embedStatus === 'external_only').length;
-  const videosWithVerifiedCaptions = videosAvailable.filter(
-    (v) => v.captionAvailability === 'verified_captions',
+  const videosWithManualViCaptions = videosAvailable.filter(
+    (v) => v.vietnameseSubtitleKind === 'manual_vi' || v.captionAvailability === 'verified_captions',
   ).length;
+  const videosWithAutoViCaptions = videosAvailable.filter(
+    (v) => v.vietnameseSubtitleKind === 'auto_vi' || v.captionAvailability === 'auto_captions',
+  ).length;
+  const videosWithAutoTranslateViOnly = videosAvailable.filter(
+    (v) => v.vietnameseSubtitleKind === 'auto_translate_only' || v.captionAvailability === 'auto_translated',
+  ).length;
+  const videosWithVerifiedCaptions = videosWithManualViCaptions;
 
   const simulationsQuantitative = SIMULATION_CATALOG.filter((s) => s.modelType === 'quantitative').length;
   const simulationsIllustrative = SIMULATION_CATALOG.filter((s) => s.modelType === 'illustrative_model').length;
@@ -139,6 +149,9 @@ export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStat
     videosEmbeddable,
     videosExternalOnly,
     videosWithVerifiedCaptions,
+    videosWithManualViCaptions,
+    videosWithAutoViCaptions,
+    videosWithAutoTranslateViOnly,
     simulationsTotal: SIMULATION_CATALOG.length,
     simulationsQuantitative,
     simulationsIllustrative,

@@ -36,11 +36,17 @@ export function PrivacyVideoPlayer({
     : 'Chưa xác minh thời lượng chính xác';
 
   const captionBadge =
-    video.captionAvailability === 'verified_captions' && video.vietnameseCaptionAvailable
-      ? 'Có phụ đề tiếng Việt (đã xác minh)'
-      : video.captionAvailability === 'auto_captions'
-        ? 'Phụ đề tự động'
-        : 'Phụ đề chưa xác minh';
+    video.vietnameseSubtitleKind === 'manual_vi' ||
+    (video.captionAvailability === 'verified_captions' && video.vietnameseCaptionAvailable)
+      ? 'Phụ đề tiếng Việt (tác giả cung cấp)'
+      : video.vietnameseSubtitleKind === 'auto_vi' || video.captionAvailability === 'auto_captions'
+        ? 'Phụ đề tiếng Việt tự động (ASR)'
+        : video.vietnameseSubtitleKind === 'auto_translate_only' ||
+            video.captionAvailability === 'auto_translated'
+          ? 'Dịch tự động từ phụ đề gốc'
+          : video.captionAvailability === 'none' || video.vietnameseSubtitleKind === 'none'
+            ? 'Không có phụ đề tiếng Việt'
+            : 'Chưa xác minh được phụ đề';
 
   return (
     <article className="surface-panel" style={{ marginBottom: '1rem' }}>

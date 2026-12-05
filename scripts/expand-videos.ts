@@ -1334,14 +1334,18 @@ async function main() {
         durationSeconds: null,
         language: seed.language,
         captionAvailability:
-          res.hasViCaption === true
+          res.subtitleKind === 'manual_vi'
             ? 'verified_captions'
-            : seed.language === 'vi'
-              ? res.hasViCaption === false
-                ? 'auto_captions'
-                : 'unverified'
-              : 'unverified',
+            : res.subtitleKind === 'auto_vi'
+              ? 'auto_captions'
+              : res.subtitleKind === 'auto_translate_only'
+                ? 'auto_translated'
+                : res.subtitleKind === 'none'
+                  ? 'none'
+                  : 'unverified',
         vietnameseCaptionAvailable: res.hasViCaption === true,
+        vietnameseSubtitleKind: res.subtitleKind,
+        verificationScope: 'oembed_and_caption_tracks',
         publishDate: null,
         domainId: seed.domainId,
         relatedTopics: [seed.titleVi, seed.domainId],
