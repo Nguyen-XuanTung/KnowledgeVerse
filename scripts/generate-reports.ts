@@ -49,11 +49,14 @@ function main() {
       '',
       'Mọi số liệu dưới đây được sinh từ nguồn thống kê duy nhất `scripts/lib/corpusStats.ts` trên dữ liệu thực tế.',
       '',
-      `- Tổng số bài học đã xuất bản (độc lập): ${stats.publishedLessons}`,
-      `- Bài khám phá độc lập: ${stats.publishedDiscoveryLessons} / mục tiêu 1.200`,
-      `- Bài chuyên sâu (Deep Dive): ${stats.publishedDeepDives} / mục tiêu 240`,
-      `- Bài còn ở trạng thái nháp (draft): ${stats.draftLessons}`,
-      `- Số câu hỏi kiểm tra có căn cứ: ${stats.quizzes} / mục tiêu 6.000`,
+      `- Tổng số bài học nền đã xuất bản (độc lập): ${stats.publishedLessons}`,
+      `- Bài khám phá độc lập (nền): ${stats.publishedDiscoveryLessons}`,
+      `- Bài chuyên sâu (Deep Dive nền): ${stats.publishedDeepDives}`,
+      `- Bài What If? | Nếu như đã xuất bản: ${stats.whatIfPublished} / mục tiêu dài hạn 2.400 (${stats.whatIfGroups} nhóm chủ đề, ${stats.whatIfDraft} bản nháp)`,
+      `- Kho câu hỏi What If? dự phòng đã phân loại: ${stats.whatIfCandidatesTotal}`,
+      `- Bộ sưu tập biên tập tuyển chọn: ${stats.editorialCollections}`,
+      `- Tổng bài viết xuất bản toàn KnowledgeVerse: ${stats.totalPublishedAllArticles}`,
+      `- Số câu hỏi kiểm tra: ${stats.quizzes} (nền) + ${stats.whatIfQuizzes} (What If?) = ${stats.totalAllQuizzes}`,
       `- Số bài giải thích hiểu lầm (Myth vs Fact): ${stats.myths}`,
       `- Số câu hỏi lớn (Big Questions): ${stats.bigQuestions}`,
       `- Số dòng thời gian (Time Machine): ${stats.timelines}`,
@@ -83,13 +86,13 @@ function main() {
       '',
       'Số liệu tổng hợp trực tiếp từ `scripts/lib/corpusStats.ts` và kiểm đối chiếu với tệp trên đĩa `public/media/`.',
       '',
-      `- Tổng tài nguyên hình ảnh duy nhất đã xuất bản: ${stats.assetsPublished} / mục tiêu 2.000 (trên đĩa: ${stats.assetFilesOnDiskPhotos} tệp raster trong \`photos/\`, ${stats.assetFilesOnDiskDiagrams} tệp SVG trong \`diagrams/\`)`,
+      `- Tổng tài nguyên hình ảnh duy nhất đã xuất bản: ${stats.assetsPublished} (${stats.assetsCorePublished} nền + ${stats.assetsNewWhatIf} mới cho What If?; tái sử dụng từ kho nền: ${stats.assetsReusedInWhatIf}; trên đĩa: ${stats.assetFilesOnDiskPhotos} tệp raster trong \`photos/\`, ${stats.assetFilesOnDiskDiagrams} tệp SVG)`,
       `- Ảnh tư liệu / khoa học / lịch sử / giải phẫu thực tế (raster): ${stats.assetsPhotoRaster}`,
       `- Sơ đồ minh họa dạng ảnh raster (\`diagram_raster\`): ${stats.assetsDiagramRaster}`,
       `- Sơ đồ vector SVG biên soạn nguyên bản: ${stats.assetsSvgVector}`,
       `- Tài nguyên hình ảnh đã kiểm định ngữ nghĩa khớp bài học (\`verified_semantic\`): ${stats.assetsSemanticallyAudited} / ${stats.assetsPublished}`,
       `- Tổng lượt gắn kết hình ảnh trong các bài học: ${stats.assetLessonLinks}`,
-      `- Tổng số video trong danh mục kiểm định: ${stats.videosTotal} / mục tiêu 600 (còn hoạt động: ${stats.videosAvailable})`,
+      `- Tổng số video trong danh mục kiểm định: ${stats.videosTotal} (hoạt động: ${stats.videosAvailable}, gồm ${stats.videosCoreAvailable} nền và ${stats.videosNewWhatIf} bổ sung cho What If?)`,
       `- Phân bố ngôn ngữ video hoạt động: Tiếng Việt ${stats.videosVietnamese}, Tiếng Anh ${stats.videosEnglish}`,
       `- Hỗ trợ nhúng \`youtube-nocookie\`: ${stats.videosEmbeddable} (chỉ mở liên kết ngoài: ${stats.videosExternalOnly})`,
       `- Video có phụ đề tiếng Việt do tác giả cung cấp (\`manual_vi\`): ${stats.videosWithManualViCaptions}`,
@@ -152,7 +155,7 @@ function main() {
       '',
       'Số liệu phân loại được tính trực tiếp từ `SIMULATION_CATALOG` thông qua `scripts/lib/corpusStats.ts`.',
       '',
-      `- Tổng số mô phỏng hoạt động: ${stats.simulationsTotal}`,
+      `- Tổng số mô phỏng hoạt động: ${stats.simulationsTotal} (${stats.simulationsCoreTotal} phòng thí nghiệm nền + ${stats.simulationsWhatIfTotal} mô phỏng mới cho What If?)`,
       `- Mô hình định lượng có phương trình: ${stats.simulationsQuantitative}`,
       `- Mô hình minh họa cơ chế: ${stats.simulationsIllustrative}`,
       `- Ma trận kiểm chứng biên tham số (mặc định, tối thiểu, tối đa) cho toàn bộ 60 mô phỏng: \`docs/audit/simulation-validation-matrix.json\` (${simMatrix.filter((m) => m.status === 'verified').length}/60 đạt).`,
@@ -166,12 +169,11 @@ function main() {
   );
 
   // 6. FINAL_RELEASE_REPORT.md
-  const meetsAllV11Goals =
+  const meetsAllLongTermGoals =
     stats.publishedDiscoveryLessons >= 1200 &&
     stats.publishedDeepDives >= 240 &&
-    stats.assetsPublished >= 2000 &&
-    stats.videosAvailable >= 600 &&
-    stats.quizzes >= 6000;
+    stats.whatIfPublished >= 2400 &&
+    stats.whatIfQuizzes >= 7200;
 
   fs.writeFileSync(
     path.join(ROOT_DIR, 'FINAL_RELEASE_REPORT.md'),
@@ -182,17 +184,19 @@ function main() {
       '',
       '- Phiên bản production (Cloudflare Workers Free + Static Assets + D1): https://knowledgeverse.hanpath.workers.dev',
       '- Kho mã nguồn chính thức: https://github.com/Nguyen-XuanTung/KnowledgeVerse.git (nhánh `main`)',
-      `- Đạt đủ cả 5 chỉ tiêu mở rộng quy mô lớn (1.200 khám phá, 240 chuyên sâu, 2.000 hình ảnh, 600 video, 6.000 câu hỏi): ${meetsAllV11Goals ? 'Đạt' : 'Chưa đạt hết, báo cáo trung thực số thực tế bên dưới'}`,
+      `- Trạng thái mục tiêu trần dài hạn (gồm 2.400 bài What If?): ${meetsAllLongTermGoals ? 'Đạt' : 'Đang triển khai theo từng đợt, báo cáo trung thực số thực tế bên dưới'}`,
       '',
-      '## 2. Quy mô học liệu và tính năng đã kiểm chứng từ nguồn thống kê duy nhất',
+      '## 2. Học liệu nền và chuyên mục What If? (nguồn thống kê duy nhất)',
       '',
-      `- Hệ thống phân loại tri thức: ${stats.domains} lĩnh vực, ${stats.branches} nhánh kiến thức, ${stats.paths} lộ trình học, đồ thị tri thức ${stats.concepts} khái niệm với ${stats.edges} liên kết (DAG không vòng lặp).`,
-      `- Bài học xuất bản: ${stats.publishedLessons} bài độc lập (${stats.publishedDiscoveryLessons} khám phá, ${stats.publishedDeepDives} chuyên sâu Deep Dive), ${stats.draftLessons} bài nháp.`,
-      `- Kiểm tra hiểu biết và phản biện: ${stats.quizzes} câu hỏi có căn cứ, ${stats.myths} phân tích Hiểu lầm và Sự thật, ${stats.bigQuestions} Câu hỏi lớn.`,
-      `- Khám phá trực quan và tương tác: ${stats.timelines} dòng thời gian, ${stats.maps} bản đồ chuyên đề, ${stats.simulationsTotal} phòng thí nghiệm tương tác (${stats.simulationsQuantitative} mô hình định lượng, ${stats.simulationsIllustrative} mô hình minh họa cơ chế).`,
-      `- Tài nguyên hình ảnh đã xuất bản: ${stats.assetsPublished} (gồm ${stats.assetsPhotoRaster} ảnh tư liệu thực tế, ${stats.assetsDiagramRaster} sơ đồ raster và ${stats.assetsSvgVector} sơ đồ SVG nguyên bản; đã kiểm định ngữ nghĩa: ${stats.assetsSemanticallyAudited}/${stats.assetsPublished}).`,
-      `- Thư viện video: ${stats.videosAvailable} video khả dụng (Tiếng Việt: ${stats.videosVietnamese}, Tiếng Anh: ${stats.videosEnglish}; nhúng \`youtube-nocookie\`: ${stats.videosEmbeddable}, liên kết ngoài: ${stats.videosExternalOnly}; phụ đề Việt thủ công: ${stats.videosWithManualViCaptions}, tự động ASR: ${stats.videosWithAutoViCaptions}, chỉ dịch tự động: ${stats.videosWithAutoTranslateViOnly}).`,
-      `- Nguồn và tuyên bố: ${stats.sources} nguồn, ${stats.claims} tuyên bố đối chiếu (${stats.humanReviewedCount} \`human_reviewed\`).`,
+      `- Hệ thống phân loại tri thức nền: ${stats.domains} lĩnh vực, ${stats.branches} nhánh kiến thức, ${stats.paths} lộ trình học, đồ thị tri thức ${stats.concepts} khái niệm với ${stats.edges} liên kết (DAG không vòng lặp).`,
+      `- Bài học nền xuất bản: ${stats.publishedLessons} bài (${stats.publishedDiscoveryLessons} khám phá, ${stats.publishedDeepDives} chuyên sâu Deep Dive), ${stats.draftLessons} bài nháp.`,
+      `- Chuyên mục What If? | Nếu như: ${stats.whatIfPublished} bài xuất bản trên ${stats.whatIfGroups} nhóm chủ đề (${stats.whatIfWithCalculation} bài có khối phép tính, ${stats.whatIfWithInteractiveCalculation} bài tương tác tham số, ${stats.whatIfDraft} nháp), ${stats.whatIfCandidatesTotal} câu hỏi dự phòng đã phân loại.`,
+      `- Tổng bài viết toàn KnowledgeVerse: ${stats.totalPublishedAllArticles} bài xuất bản; ${stats.editorialCollections} bộ sưu tập biên tập.`,
+      `- Câu hỏi kiểm tra hiểu biết: ${stats.quizzes} câu (nền) + ${stats.whatIfQuizzes} câu (What If?) = ${stats.totalAllQuizzes} câu; ${stats.myths} Hiểu lầm và Sự thật, ${stats.bigQuestions} Câu hỏi lớn.`,
+      `- Khám phá trực quan và tương tác: ${stats.timelines} dòng thời gian, ${stats.maps} bản đồ chuyên đề, ${stats.simulationsTotal} phòng thí nghiệm tương tác (${stats.simulationsCoreTotal} nền + ${stats.simulationsWhatIfTotal} mới cho What If?; phân loại: ${stats.simulationsQuantitative} định lượng, ${stats.simulationsIllustrative} minh họa cơ chế).`,
+      `- Tài nguyên hình ảnh đã xuất bản: ${stats.assetsPublished} (${stats.assetsCorePublished} nền + ${stats.assetsNewWhatIf} mới cho What If?, tái sử dụng ${stats.assetsReusedInWhatIf} tài nguyên nền; ${stats.assetsPhotoRaster} ảnh tư liệu, ${stats.assetsDiagramRaster} sơ đồ raster, ${stats.assetsSvgVector} SVG; kiểm định ngữ nghĩa: ${stats.assetsSemanticallyAudited}/${stats.assetsPublished}).`,
+      `- Thư viện video: ${stats.videosAvailable} video khả dụng (${stats.videosCoreAvailable} nền + ${stats.videosNewWhatIf} bổ sung What If?; Tiếng Việt: ${stats.videosVietnamese}, Tiếng Anh: ${stats.videosEnglish}; phụ đề Việt thủ công: ${stats.videosWithManualViCaptions}, ASR: ${stats.videosWithAutoViCaptions}, chỉ dịch tự động: ${stats.videosWithAutoTranslateViOnly}).`,
+      `- Nguồn và tuyên bố: ${stats.sources} nguồn, ${stats.claims} tuyên bố đối chiếu (${stats.whatIfClaims} cho What If?; ${stats.humanReviewedCount} \`human_reviewed\`).`,
       '',
       '## 3. Kết quả kiểm thử và giới hạn minh bạch',
       '',
@@ -215,13 +219,14 @@ function main() {
       '| --- | --- | --- |',
       `| Lĩnh vực tri thức | ${stats.domains} | Bao phủ Vũ trụ, Vật lý, Hóa học, Toán học, Sinh học, Y học, Não bộ, Tâm lý, Lịch sử, Địa lý, Kinh tế, AI |`,
       `| Nhánh kiến thức & Lộ trình | ${stats.branches} nhánh, ${stats.paths} lộ trình | Phân bổ đều 10 nhánh và 3 lộ trình cho mỗi lĩnh vực |`,
-      `| Bài học xuất bản độc lập | ${stats.publishedLessons} bài (${stats.publishedDiscoveryLessons} khám phá + ${stats.publishedDeepDives} chuyên sâu) | ${stats.draftLessons} bài nháp, vượt kiểm tra trùng lặp Jaccard 4-gram và chống AI slop |`,
+      `| Bài học nền xuất bản | ${stats.publishedLessons} bài (${stats.publishedDiscoveryLessons} khám phá + ${stats.publishedDeepDives} chuyên sâu) | Vượt kiểm tra trùng lặp Jaccard 4-gram và chống AI slop |`,
+      `| Chuyên mục What If? / Nếu như | ${stats.whatIfPublished} bài xuất bản trên ${stats.whatIfGroups} nhóm chủ đề | Kèm ${stats.whatIfCandidatesTotal} câu hỏi dự phòng đã phân loại và ${stats.editorialCollections} bộ sưu tập |`,
       `| Đồ thị tri thức | ${stats.concepts} khái niệm, ${stats.edges} liên kết | Đảm bảo cấu trúc DAG không vòng lặp |`,
-      `| Câu hỏi kiểm tra hiểu biết | ${stats.quizzes} câu | Trắc nghiệm và điền khuyết có giải thích căn cứ |`,
+      `| Câu hỏi kiểm tra hiểu biết | ${stats.totalAllQuizzes} câu (${stats.quizzes} nền + ${stats.whatIfQuizzes} What If?) | Giải thích phản hồi 5 phần và phân tích phương án nhiễu |`,
       `| Hiểu lầm vs Sự thật & Câu hỏi lớn | ${stats.myths} hiểu lầm, ${stats.bigQuestions} câu hỏi lớn | Phân tách rõ kiến thức xác lập, giả thuyết và vấn đề còn tranh luận |`,
       `| Dòng thời gian & Bản đồ chuyên đề | ${stats.timelines} dòng thời gian, ${stats.maps} bản đồ | Thể hiện rõ Quần đảo Hoàng Sa, Quần đảo Trường Sa và Biển Đông |`,
-      `| Phòng thí nghiệm tương tác | ${stats.simulationsTotal} mô phỏng | ${stats.simulationsQuantitative} mô hình định lượng và ${stats.simulationsIllustrative} mô hình minh họa cơ chế |`,
-      `| Hình ảnh & Video | ${stats.assetsPublished} ảnh/sơ đồ duy nhất, ${stats.videosAvailable} video | ${stats.assetsPhotoRaster} ảnh tư liệu, ${stats.assetsDiagramRaster} sơ đồ raster, ${stats.assetsSvgVector} SVG nguyên bản |`,
+      `| Phòng thí nghiệm tương tác | ${stats.simulationsTotal} mô phỏng (${stats.simulationsCoreTotal} nền + ${stats.simulationsWhatIfTotal} What If?) | ${stats.simulationsQuantitative} mô hình định lượng và ${stats.simulationsIllustrative} mô hình minh họa cơ chế |`,
+      `| Hình ảnh & Video | ${stats.assetsPublished} ảnh/sơ đồ (${stats.assetsNewWhatIf} mới What If?), ${stats.videosAvailable} video | ${stats.assetsPhotoRaster} ảnh tư liệu, ${stats.assetsDiagramRaster} sơ đồ raster, ${stats.assetsSvgVector} SVG |`,
       '<!-- STATS:END -->',
     ].join('\n');
     const updated = readme.replace(/<!-- STATS:START -->[\s\S]*?<!-- STATS:END -->/, statsBlock);

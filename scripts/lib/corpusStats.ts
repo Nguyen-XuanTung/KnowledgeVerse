@@ -24,6 +24,9 @@ export interface CanonicalStats {
   humanReviewedCount: number;
   assetsTotal: number;
   assetsPublished: number;
+  assetsCorePublished: number;
+  assetsNewWhatIf: number;
+  assetsReusedInWhatIf: number;
   assetsPhotoRaster: number;
   assetsDiagramRaster: number;
   assetsSvgVector: number;
@@ -34,6 +37,8 @@ export interface CanonicalStats {
   assetLicenses: Record<string, number>;
   videosTotal: number;
   videosAvailable: number;
+  videosCoreAvailable: number;
+  videosNewWhatIf: number;
   videosVietnamese: number;
   videosEnglish: number;
   videosEmbeddable: number;
@@ -43,8 +48,27 @@ export interface CanonicalStats {
   videosWithAutoViCaptions: number;
   videosWithAutoTranslateViOnly: number;
   simulationsTotal: number;
+  simulationsCoreTotal: number;
+  simulationsWhatIfTotal: number;
   simulationsQuantitative: number;
   simulationsIllustrative: number;
+  // What If? separate accounting
+  whatIfGroups: number;
+  whatIfPublished: number;
+  whatIfDraft: number;
+  whatIfCandidatesTotal: number;
+  whatIfCandidatesByStatus: Record<string, number>;
+  whatIfWithCalculation: number;
+  whatIfWithInteractiveCalculation: number;
+  whatIfWithImages: number;
+  whatIfWithSvg: number;
+  whatIfWithVideos: number;
+  whatIfWithSimulations: number;
+  whatIfQuizzes: number;
+  whatIfClaims: number;
+  editorialCollections: number;
+  totalPublishedAllArticles: number;
+  totalAllQuizzes: number;
 }
 
 export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStats {
@@ -56,9 +80,18 @@ export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStat
   const publishedDeepDives = publishedLessons.filter((l) => l.isDeepDive);
   const publishedDiscoveryLessons = publishedLessons.filter((l) => !l.isDeepDive);
 
+  const publishedWhatIf = corpus.whatIfArticles.filter(
+    (w) => w.verificationStatus !== 'draft' && w.verificationStatus !== 'withdrawn',
+  );
+  const draftWhatIf = corpus.whatIfArticles.filter((w) => w.verificationStatus === 'draft');
+  const publishedWhatIfIds = new Set(publishedWhatIf.map((w) => w.id));
+
   const verificationStatusCounts: Record<string, number> = {};
   for (const l of corpus.lessons) {
     verificationStatusCounts[l.verificationStatus] = (verificationStatusCounts[l.verificationStatus] ?? 0) + 1;
+  }
+  for (const w of corpus.whatIfArticles) {
+    verificationStatusCounts[w.verificationStatus] = (verificationStatusCounts[w.verificationStatus] ?? 0) + 1;
   }
 
   const publishedAssets = corpus.assets.filter(
@@ -76,25 +109,40 @@ export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStat
     (a) => a.semanticAuditStatus === 'verified_semantic',
   ).length;
 
+  const assetsNewWhatIfList = publishedAssets.filter((a) => a.originScope === 'what_if');
+  const assetsNewWhatIf = assetsNewWhatIfList.length;
+  const assetsCorePublished = publishedAssets.length - assetsNewWhatIf;
+  const whatIfReferencedAssets = new Set<string>();
+  for (const w of publishedWhatIf) {
+    whatIfReferencedAssets.add(w.heroAssetId);
+    w.visualAssetIds.forEach((id) => whatIfReferencedAssets.add(id));
+  }
+  const assetsReusedInWhatIf = publishedAssets.filter(
+    (a) => a.originScope !== 'what_if' && whatIfReferencedAssets.has(a.assetId),
+  ).length;
+
   const photosDir = path.join(ROOT_DIR, 'public', 'media', 'photos');
   const diagramsDir = path.join(ROOT_DIR, 'public', 'media', 'diagrams');
+  const whatIfMediaDir = path.join(ROOT_DIR, 'public', 'media', 'what-if');
   const assetFilesOnDiskPhotos = fs.existsSync(photosDir)
     ? fs.readdirSync(photosDir).filter((f) => /\.(jpg|jpeg|png|webp)$/i.test(f)).length
     : 0;
-  const assetFilesOnDiskDiagrams = fs.existsSync(diagramsDir)
-    ? fs.readdirSync(diagramsDir).filter((f) => /\.svg$/i.test(f)).length
-    : 0;
+  const assetFilesOnDiskDiagrams =
+    (fs.existsSync(diagramsDir) ? fs.readdirSync(diagramsDir).filter((f) => /\.svg$/i.test(f)).length : 0) +
+    (fs.existsSync(whatIfMediaDir) ? fs.readdirSync(whatIfMediaDir).filter((f) => /\.svg$/i.test(f)).length : 0);
 
-  const assetLessonLinks = publishedLessons.reduce(
-    (sum, l) => sum + new Set([l.heroAssetId, ...l.visualAssetIds]).size,
-    0,
-  );
+  const assetLessonLinks =
+    publishedLessons.reduce((sum, l) => sum + new Set([l.heroAssetId, ...l.visualAssetIds]).size, 0) +
+    publishedWhatIf.reduce((sum, w) => sum + new Set([w.heroAssetId, ...w.visualAssetIds]).size, 0);
+
   const assetLicenses: Record<string, number> = {};
   for (const a of publishedAssets) {
     assetLicenses[a.license] = (assetLicenses[a.license] ?? 0) + 1;
   }
 
   const videosAvailable = corpus.videos.filter((v) => v.availabilityStatus === 'available');
+  const videosNewWhatIf = videosAvailable.filter((v) => v.originScope === 'what_if').length;
+  const videosCoreAvailable = videosAvailable.length - videosNewWhatIf;
   const videosVietnamese = videosAvailable.filter((v) => v.language === 'vi').length;
   const videosEnglish = videosAvailable.filter((v) => v.language === 'en').length;
   const videosEmbeddable = videosAvailable.filter((v) => v.embedStatus === 'embeddable').length;
@@ -108,10 +156,32 @@ export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStat
   const videosWithAutoTranslateViOnly = videosAvailable.filter(
     (v) => v.vietnameseSubtitleKind === 'auto_translate_only' || v.captionAvailability === 'auto_translated',
   ).length;
-  const videosWithVerifiedCaptions = videosWithManualViCaptions;
 
+  const simulationsWhatIfTotal = SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if').length;
+  const simulationsCoreTotal = SIMULATION_CATALOG.length - simulationsWhatIfTotal;
   const simulationsQuantitative = SIMULATION_CATALOG.filter((s) => s.modelType === 'quantitative').length;
   const simulationsIllustrative = SIMULATION_CATALOG.filter((s) => s.modelType === 'illustrative_model').length;
+
+  const whatIfCandidatesByStatus: Record<string, number> = {};
+  for (const c of corpus.whatIfCandidates) {
+    whatIfCandidatesByStatus[c.status] = (whatIfCandidatesByStatus[c.status] ?? 0) + 1;
+  }
+
+  const assetById = new Map(publishedAssets.map((a) => [a.assetId, a]));
+  const whatIfWithCalculation = publishedWhatIf.filter((w) => Boolean(w.calculationBlock)).length;
+  const whatIfWithInteractiveCalculation = publishedWhatIf.filter(
+    (w) => Boolean(w.calculationBlock?.computePreset && w.calculationBlock.interactiveInputs?.length),
+  ).length;
+  const whatIfWithImages = publishedWhatIf.filter(
+    (w) => new Set([w.heroAssetId, ...w.visualAssetIds]).size > 0,
+  ).length;
+  const whatIfWithSvg = publishedWhatIf.filter((w) =>
+    [w.heroAssetId, ...w.visualAssetIds].some((id) => assetById.get(id)?.localPath.endsWith('.svg')),
+  ).length;
+  const whatIfWithVideos = publishedWhatIf.filter((w) => w.videoIds.length > 0).length;
+  const whatIfWithSimulations = publishedWhatIf.filter((w) => Boolean(w.simulationId)).length;
+  const whatIfQuizzes = corpus.whatIfQuizzes.filter((q) => publishedWhatIfIds.has(q.lessonId)).length;
+  const whatIfClaims = corpus.claims.filter((c) => c.lessonId.startsWith('wi-')).length;
 
   return {
     domains: corpus.domains.length,
@@ -134,6 +204,9 @@ export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStat
     humanReviewedCount: verificationStatusCounts.human_reviewed ?? 0,
     assetsTotal: corpus.assets.length,
     assetsPublished: publishedAssets.length,
+    assetsCorePublished,
+    assetsNewWhatIf,
+    assetsReusedInWhatIf,
     assetsPhotoRaster,
     assetsDiagramRaster,
     assetsSvgVector,
@@ -144,16 +217,36 @@ export function computeCanonicalStats(corpusInput?: LoadedCorpus): CanonicalStat
     assetLicenses,
     videosTotal: corpus.videos.length,
     videosAvailable: videosAvailable.length,
+    videosCoreAvailable,
+    videosNewWhatIf,
     videosVietnamese,
     videosEnglish,
     videosEmbeddable,
     videosExternalOnly,
-    videosWithVerifiedCaptions,
+    videosWithVerifiedCaptions: videosWithManualViCaptions,
     videosWithManualViCaptions,
     videosWithAutoViCaptions,
     videosWithAutoTranslateViOnly,
     simulationsTotal: SIMULATION_CATALOG.length,
+    simulationsCoreTotal,
+    simulationsWhatIfTotal,
     simulationsQuantitative,
     simulationsIllustrative,
+    whatIfGroups: corpus.whatIfGroups.length,
+    whatIfPublished: publishedWhatIf.length,
+    whatIfDraft: draftWhatIf.length,
+    whatIfCandidatesTotal: corpus.whatIfCandidates.length,
+    whatIfCandidatesByStatus,
+    whatIfWithCalculation,
+    whatIfWithInteractiveCalculation,
+    whatIfWithImages,
+    whatIfWithSvg,
+    whatIfWithVideos,
+    whatIfWithSimulations,
+    whatIfQuizzes,
+    whatIfClaims,
+    editorialCollections: corpus.editorialCollections.length,
+    totalPublishedAllArticles: publishedLessons.length + publishedWhatIf.length,
+    totalAllQuizzes: corpus.quizzes.length + whatIfQuizzes,
   };
 }

@@ -116,6 +116,11 @@ function main() {
   scanObjectStrings('timelines', corpus.timelines, errors);
   scanObjectStrings('maps', corpus.maps, errors);
   scanObjectStrings('videos', corpus.videos, errors);
+  scanObjectStrings('whatIfGroups', corpus.whatIfGroups, errors);
+  scanObjectStrings('whatIfArticles', corpus.whatIfArticles, errors);
+  scanObjectStrings('whatIfQuizzes', corpus.whatIfQuizzes, errors);
+  scanObjectStrings('whatIfCandidates', corpus.whatIfCandidates, errors);
+  scanObjectStrings('editorialCollections', corpus.editorialCollections, errors);
 
   // Check UI source files and markdown documentation for slop/emojis/em-dashes in user-facing text
   const mdFiles = fs

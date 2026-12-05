@@ -12,7 +12,7 @@ import { parseBoundedJson } from '../domain/security/safeJson.ts';
 
 export interface BookmarkEntry {
   id: string;
-  kind: 'lesson' | 'video' | 'question';
+  kind: 'lesson' | 'what_if' | 'video' | 'question' | 'myth' | 'big_question';
   updatedAt: string;
 }
 
@@ -49,6 +49,10 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   preferredDomainIds: [],
   mutedTopicIds: [],
   boostedTopicIds: [],
+  autoMarkRead: false,
+  readerSurface: 'default',
+  readerWidth: 'standard',
+  hideReadingStats: false,
   updatedAt: '2026-12-04T00:00:00.000Z',
 };
 
@@ -175,7 +179,7 @@ export async function getUserPreferences(): Promise<UserPreferences> {
   if (!row) return DEFAULT_PREFERENCES;
   const { key: _k, ...prefs } = row;
   void _k;
-  return prefs;
+  return { ...DEFAULT_PREFERENCES, ...prefs };
 }
 
 export async function saveUserPreferences(patch: Partial<UserPreferences>): Promise<UserPreferences> {

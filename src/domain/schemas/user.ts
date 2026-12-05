@@ -9,12 +9,35 @@ export const MasteryStageSchema = z.enum([
   'applied',
 ]);
 
+export const ContentItemTypeSchema = z.enum([
+  'lesson',
+  'deep_dive',
+  'what_if',
+  'myth',
+  'big_question',
+]);
+
+export const ReadingStatusSchema = z.enum(['unread', 'in_progress', 'read']);
+
 export const LessonProgressSchema = z.object({
-  lessonId: z.string().min(3).max(100),
+  lessonId: z.string().min(3).max(120),
+  contentType: ContentItemTypeSchema.optional(),
+  readingStatus: ReadingStatusSchema.optional(),
+  statusOrigin: z.enum(['auto', 'manual']).optional(),
+  manualStatusAt: z.string().max(40).optional(),
   stage: MasteryStageSchema,
   lastLayer: z.enum(['quick', 'explore', 'deep']),
+  completedLayers: z.array(z.enum(['quick', 'explore', 'deep'])).max(3).optional(),
   scrollRatio: z.number().min(0).max(1),
   readCompleted: z.boolean(),
+  readAgain: z.boolean().optional(),
+  favorite: z.boolean().optional(),
+  firstOpenedAt: z.string().max(40).optional(),
+  lastOpenedAt: z.string().max(40).optional(),
+  completedAt: z.string().max(40).optional(),
+  activeSeconds: z.number().min(0).max(864000).optional(),
+  revisitCount: z.number().int().min(0).max(10000).optional(),
+  contentRevision: z.string().max(40).optional(),
   updatedAt: z.string().max(40),
 });
 
@@ -51,7 +74,7 @@ export const UserCollectionSchema = z.object({
 
 export const BookmarkEntrySchema = z.object({
   id: z.string().min(2).max(120),
-  kind: z.enum(['lesson', 'video', 'question']),
+  kind: z.enum(['lesson', 'what_if', 'video', 'question', 'myth', 'big_question']),
   updatedAt: z.string().max(40),
 });
 
@@ -77,6 +100,10 @@ export const UserPreferencesSchema = z.object({
   preferredDomainIds: z.array(z.string().max(24)).max(48),
   mutedTopicIds: z.array(z.string().max(100)).max(1000),
   boostedTopicIds: z.array(z.string().max(100)).max(1000),
+  autoMarkRead: z.boolean().optional(),
+  readerSurface: z.enum(['default', 'sepia']).optional(),
+  readerWidth: z.enum(['standard', 'wide']).optional(),
+  hideReadingStats: z.boolean().optional(),
   updatedAt: z.string().max(40),
 });
 

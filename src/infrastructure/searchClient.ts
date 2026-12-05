@@ -49,7 +49,13 @@ class SearchClient {
 
   async search(
     query: string,
-    options: { kind?: SearchEntityKind; domainId?: string; limit?: number } = {},
+    options: {
+      kind?: SearchEntityKind;
+      domainId?: string;
+      limit?: number;
+      readingStatus?: 'unread' | 'in_progress' | 'read';
+      readingStatusById?: Record<string, 'unread' | 'in_progress' | 'read'>;
+    } = {},
   ): Promise<SearchResult[]> {
     if (!query.trim()) return [];
     await this.ensureInit();

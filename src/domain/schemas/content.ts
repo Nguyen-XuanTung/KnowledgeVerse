@@ -81,12 +81,15 @@ export const AssetRecordSchema = z.object({
     'diagram_svg',
     'diagram_raster',
     'chart_svg',
+    'comic_svg',
+    'infographic_svg',
     'historical_artifact',
     'astronomical',
     'microscopy',
     'anatomical',
     'map_graphic',
   ]),
+  originScope: z.enum(['core', 'what_if']).optional(),
   isAiIllustration: z.boolean().default(false),
   dimensions: z.object({
     width: z.number().int().positive(),
@@ -144,6 +147,7 @@ export const VideoRecordSchema = z.object({
   lastCheckedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   availabilityStatus: z.enum(['available', 'unavailable']),
   embedStatus: z.enum(['embeddable', 'external_only']),
+  originScope: z.enum(['core', 'what_if']).optional(),
   licenseTerms: z.string().min(4),
   difficulty: DifficultyLevelSchema,
 });

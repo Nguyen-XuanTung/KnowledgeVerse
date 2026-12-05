@@ -81,7 +81,7 @@ const SyncUpsertSchema = z.object({
 });
 
 const ReportSchema = z.object({
-  targetType: z.enum(['lesson', 'video', 'asset', 'simulation', 'map', 'timeline', 'myth', 'general']),
+  targetType: z.enum(['lesson', 'what_if', 'video', 'asset', 'simulation', 'map', 'timeline', 'myth', 'general']),
   targetId: z.string().trim().min(1).max(100),
   category: z.enum(['factual_error', 'broken_media', 'unclear_explanation', 'translation', 'technical_bug']),
   description: z.string().trim().min(10).max(1500),

@@ -1,8 +1,11 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import type { Branch, Domain, LearningPath, Lesson } from '../../domain/schemas/index.ts';
+import { resolveReadingStatus } from '../../domain/reading/readingStateEngine.ts';
+import type { Branch, Domain, LearningPath, Lesson, LessonProgress } from '../../domain/schemas/index.ts';
 import { contentClient } from '../../infrastructure/contentClient.ts';
+import { kvDb } from '../../infrastructure/db.ts';
+import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
 import { DIFFICULTY_VI, EPISTEMIC_LABELS_VI, labelVi } from '../utils/labelsVi.ts';
 
 export function DomainPage() {
@@ -11,17 +14,22 @@ export function DomainPage() {
   const [branches, setBranches] = useState<Branch[]>([]);
   const [paths, setPaths] = useState<LearningPath[]>([]);
   const [lessons, setLessons] = useState<Lesson[]>([]);
+  const [progressById, setProgressById] = useState<Record<string, LessonProgress>>({});
+  const [onlyUnread, setOnlyUnread] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let mounted = true;
-    Promise.all([contentClient.getTaxonomy(), contentClient.getDomainShard(domainId)])
-      .then(([tax, shard]) => {
+    Promise.all([contentClient.getTaxonomy(), contentClient.getDomainShard(domainId), kvDb.progress.toArray()])
+      .then(([tax, shard, prog]) => {
         if (!mounted) return;
         setDomain(shard.domain);
         setLessons(shard.lessons);
         setBranches(tax.branches.filter((b) => b.domainId === domainId));
         setPaths(tax.paths.filter((p) => p.domainId === domainId));
+        const map: Record<string, LessonProgress> = {};
+        for (const p of prog) map[p.lessonId] = p;
+        setProgressById(map);
         setLoading(false);
       })
       .catch(() => {
@@ -77,10 +85,17 @@ export function DomainPage() {
       )}
 
       <section>
-        <h2 className="section-heading">Các nhánh kiến thức ({branches.length})</h2>
+        <div className="section-heading">
+          <h2 style={{ margin: 0, fontSize: '1.1rem' }}>Các nhánh kiến thức ({branches.length})</h2>
+          <button type="button" className="chip" aria-pressed={onlyUnread} onClick={() => setOnlyUnread((u) => !u)}>
+            Chỉ hiện bài chưa đọc
+          </button>
+        </div>
         <div style={{ display: 'grid', gap: '1rem' }}>
           {branches.map((br) => {
-            const brLessons = lessons.filter((l) => l.branchId === br.id);
+            const brLessons = lessons.filter(
+              (l) => l.branchId === br.id && (!onlyUnread || resolveReadingStatus(progressById[l.id]) === 'unread'),
+            );
             return (
               <div key={br.id} className="surface-panel">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -96,6 +111,9 @@ export function DomainPage() {
                       <div key={les.id} className="editorial-row" style={{ padding: '0.65rem 0' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
                           <div>
+                            <div style={{ marginBottom: '4px' }}>
+                              <ReadingStatusBadge progress={progressById[les.id]} compact />
+                            </div>
                             <Link to={`/lesson/${les.id}`} style={{ fontWeight: 600 }}>
                               {les.title}
                             </Link>

@@ -2,11 +2,14 @@
 
 Mọi số liệu dưới đây được sinh từ nguồn thống kê duy nhất `scripts/lib/corpusStats.ts` trên dữ liệu thực tế.
 
-- Tổng số bài học đã xuất bản (độc lập): 720
-- Bài khám phá độc lập: 600 / mục tiêu 1.200
-- Bài chuyên sâu (Deep Dive): 120 / mục tiêu 240
-- Bài còn ở trạng thái nháp (draft): 0
-- Số câu hỏi kiểm tra có căn cứ: 1800 / mục tiêu 6.000
+- Tổng số bài học nền đã xuất bản (độc lập): 720
+- Bài khám phá độc lập (nền): 600
+- Bài chuyên sâu (Deep Dive nền): 120
+- Bài What If? | Nếu như đã xuất bản: 0 / mục tiêu dài hạn 2.400 (30 nhóm chủ đề, 0 bản nháp)
+- Kho câu hỏi What If? dự phòng đã phân loại: 0
+- Bộ sưu tập biên tập tuyển chọn: 0
+- Tổng bài viết xuất bản toàn KnowledgeVerse: 720
+- Số câu hỏi kiểm tra: 1800 (nền) + 0 (What If?) = 1800
 - Số bài giải thích hiểu lầm (Myth vs Fact): 300
 - Số câu hỏi lớn (Big Questions): 30
 - Số dòng thời gian (Time Machine): 40

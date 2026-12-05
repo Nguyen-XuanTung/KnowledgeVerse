@@ -1,5 +1,8 @@
 export type SearchEntityKind =
+  | 'what_if'
   | 'lesson'
+  | 'myth'
+  | 'big_question'
   | 'video'
   | 'asset'
   | 'concept'
@@ -13,6 +16,7 @@ export interface SearchDocument {
   title: string;
   titleNorm: string;
   domainId: string;
+  groupId?: string;
   route: string;
   snippet: string;
   keywords: string;
@@ -41,7 +45,35 @@ const SYNONYM_GROUPS: string[][] = [
   ['viet nam', 'hoang sa', 'truong sa', 'lich su viet nam'],
   ['kien tao mang', 'plate tectonics', 'dong dat', 'nui lua'],
   ['he mat troi', 'solar system', 'hanh tinh', 'quy dao'],
+  ['moi nguoi cung nhay', 'nhan loai cung nhay', 'khoi tam', 'dong luong', 'nhay mot luc'],
+  ['cao 10 met', 'binh phuong lap phuong', 'square cube', 'ty le co the', 'be nhu con kien'],
+  ['mat trang bien mat', 'thuy trieu', 'truc trai dat', 'nguyet thuc'],
+  ['trong luc bien mat', 'gravity disappeared', 'mat trong luc', 'khong trong luc'],
+  ['cay khong cao vo han', 'cay cao mot kilomet', 'mao dan', 'thoat hoi nuoc'],
+  ['vu tru', 'thien van', 'ngan ha', 'sao tho', 'vanh dai'],
+  ['dong vat', 'chim', 'ca voi', 'kien', 'bach tuoc'],
 ];
+
+const QUERY_FILLER_PHRASES = [
+  'bai chua doc ve',
+  'cau hoi ky la ve',
+  'cau hoi thu vi ve',
+  'what if',
+  'neu nhu',
+  'tim hieu ve',
+  'giai thich ve',
+  'chuyen muc',
+];
+
+export function stripNaturalQuestionNoise(rawQuery: string): string {
+  let norm = stripVietnameseDiacritics(rawQuery).trim();
+  for (const filler of QUERY_FILLER_PHRASES) {
+    if (norm.startsWith(filler + ' ')) {
+      norm = norm.slice(filler.length).trim();
+    }
+  }
+  return norm;
+}
 
 export function stripVietnameseDiacritics(input: string): string {
   return input
@@ -86,7 +118,7 @@ export function damerauLevenshtein(a: string, b: string): number {
 }
 
 export function expandQueryWithSynonyms(rawQuery: string): string[] {
-  const norm = stripVietnameseDiacritics(rawQuery).trim();
+  const norm = stripNaturalQuestionNoise(rawQuery);
   const terms = new Set(tokenizeNormalized(norm));
   for (const group of SYNONYM_GROUPS) {
     if (group.some((phrase) => norm.includes(phrase))) {
@@ -103,7 +135,10 @@ export function expandQueryWithSynonyms(rawQuery: string): string[] {
 export class KnowledgeSearchIndex {
   private docs: SearchDocument[] = [];
   private docTokens: string[][] = [];
+  private docLengths: number[] = [];
   private df = new Map<string, number>();
+  private postings = new Map<string, Array<{ idx: number; tf: number }>>();
+  private vocab: string[] = [];
   private avgLen = 1;
 
   constructor(docs: SearchDocument[] = []) {
@@ -113,87 +148,130 @@ export class KnowledgeSearchIndex {
   build(docs: SearchDocument[]): void {
     this.docs = docs;
     this.docTokens = [];
+    this.docLengths = [];
     this.df.clear();
+    this.postings.clear();
     let totalTokens = 0;
 
-    for (const doc of docs) {
+    for (let i = 0; i < docs.length; i++) {
+      const doc = docs[i]!;
       const tokens = tokenizeNormalized(`${doc.titleNorm} ${doc.titleNorm} ${doc.keywords}`);
       this.docTokens.push(tokens);
+      this.docLengths.push(tokens.length);
       totalTokens += tokens.length;
-      const seen = new Set(tokens);
-      for (const tok of seen) {
+
+      const localTf = new Map<string, number>();
+      for (const tok of tokens) {
+        localTf.set(tok, (localTf.get(tok) ?? 0) + 1);
+      }
+      for (const [tok, count] of localTf.entries()) {
         this.df.set(tok, (this.df.get(tok) ?? 0) + 1);
+        const bucket = this.postings.get(tok);
+        if (bucket) bucket.push({ idx: i, tf: count });
+        else this.postings.set(tok, [{ idx: i, tf: count }]);
       }
     }
+    this.vocab = Array.from(this.df.keys());
     this.avgLen = docs.length > 0 ? Math.max(1, totalTokens / docs.length) : 1;
   }
 
   search(
     rawQuery: string,
-    options: { kind?: SearchEntityKind; domainId?: string; limit?: number } = {},
+    options: {
+      kind?: SearchEntityKind;
+      domainId?: string;
+      limit?: number;
+      readingStatus?: 'unread' | 'in_progress' | 'read';
+      readingStatusById?: Record<string, 'unread' | 'in_progress' | 'read'>;
+    } = {},
   ): SearchResult[] {
-    const queryNorm = stripVietnameseDiacritics(rawQuery).trim();
+    const queryNorm = stripNaturalQuestionNoise(rawQuery);
     if (!queryNorm) return [];
 
     const baseTokens = tokenizeNormalized(queryNorm);
-    const expandedTokens = expandQueryWithSynonyms(queryNorm);
+    const expandedTokens = expandQueryWithSynonyms(rawQuery);
     const limit = options.limit ?? 30;
     const nDocs = this.docs.length;
     const k1 = 1.5;
     const b = 0.75;
 
-    const results: SearchResult[] = [];
+    const scores = new Map<number, number>();
+    const matchedByDoc = new Map<number, string[]>();
 
-    for (let i = 0; i < nDocs; i++) {
-      const doc = this.docs[i]!;
-      if (options.kind && doc.kind !== options.kind) continue;
-      if (options.domainId && doc.domainId !== options.domainId) continue;
+    for (const term of expandedTokens) {
+      const isBase = baseTokens.includes(term);
+      const weight = isBase ? 1.0 : 0.45;
+      const directList = this.postings.get(term);
 
-      const tokens = this.docTokens[i]!;
-      const tf = new Map<string, number>();
-      for (const tok of tokens) tf.set(tok, (tf.get(tok) ?? 0) + 1);
-
-      let score = 0;
-      const matchedTerms: string[] = [];
-
-      // Exact phrase boost in title or keywords
-      if (doc.titleNorm.includes(queryNorm)) {
-        score += 14;
-      } else if (doc.keywords.includes(queryNorm)) {
-        score += 6;
+      if (directList && directList.length > 0) {
+        const dfVal = this.df.get(term) ?? 1;
+        const idf = Math.log(1 + (nDocs - dfVal + 0.5) / (dfVal + 0.5));
+        for (const { idx, tf } of directList) {
+          const doc = this.docs[idx]!;
+          if (options.kind && doc.kind !== options.kind) continue;
+          if (options.domainId && doc.domainId !== options.domainId) continue;
+          const len = this.docLengths[idx] ?? 1;
+          const bm25 = (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * (len / this.avgLen)));
+          scores.set(idx, (scores.get(idx) ?? 0) + idf * bm25 * weight);
+          const list = matchedByDoc.get(idx);
+          if (list) {
+            if (!list.includes(term)) list.push(term);
+          } else {
+            matchedByDoc.set(idx, [term]);
+          }
+        }
+        continue;
       }
 
-      for (const term of expandedTokens) {
-        const isBase = baseTokens.includes(term);
-        const weight = isBase ? 1.0 : 0.45;
-        let freq = tf.get(term) ?? 0;
-
-        // Prefix or typo tolerance for base query tokens >= 4 chars
-        if (freq === 0 && isBase && term.length >= 4) {
-          for (const [docTok, count] of tf.entries()) {
-            if (docTok.startsWith(term)) {
-              freq += count * 0.65;
-              break;
-            }
-            if (Math.abs(docTok.length - term.length) <= 1 && damerauLevenshtein(term, docTok) <= 1) {
-              freq += count * 0.55;
-              break;
+      // Fuzzy prefix / Damerau-Levenshtein fallback on compact vocabulary
+      if (isBase && term.length >= 4) {
+        for (const vTok of this.vocab) {
+          const isPrefix = vTok.startsWith(term);
+          const isTypo = !isPrefix && Math.abs(vTok.length - term.length) <= 1 && damerauLevenshtein(term, vTok) <= 1;
+          if (!isPrefix && !isTypo) continue;
+          const factor = isPrefix ? 0.65 : 0.55;
+          const post = this.postings.get(vTok);
+          if (!post) continue;
+          const dfVal = this.df.get(vTok) ?? 1;
+          const idf = Math.log(1 + (nDocs - dfVal + 0.5) / (dfVal + 0.5));
+          for (const { idx, tf } of post) {
+            const doc = this.docs[idx]!;
+            if (options.kind && doc.kind !== options.kind) continue;
+            if (options.domainId && doc.domainId !== options.domainId) continue;
+            const len = this.docLengths[idx] ?? 1;
+            const effTf = tf * factor;
+            const bm25 = (effTf * (k1 + 1)) / (effTf + k1 * (1 - b + b * (len / this.avgLen)));
+            scores.set(idx, (scores.get(idx) ?? 0) + idf * bm25);
+            const list = matchedByDoc.get(idx);
+            if (list) {
+              if (!list.includes(term)) list.push(term);
+            } else {
+              matchedByDoc.set(idx, [term]);
             }
           }
         }
+      }
+    }
 
-        if (freq > 0) {
-          const dfVal = this.df.get(term) ?? 1;
-          const idf = Math.log(1 + (nDocs - dfVal + 0.5) / (dfVal + 0.5));
-          const bm25 = (freq * (k1 + 1)) / (freq + k1 * (1 - b + b * (tokens.length / this.avgLen)));
-          score += idf * bm25 * weight;
-          if (!matchedTerms.includes(term)) matchedTerms.push(term);
-        }
+    const results: SearchResult[] = [];
+    for (const [idx, baseScore] of scores.entries()) {
+      const doc = this.docs[idx]!;
+      if (options.readingStatus && options.readingStatusById) {
+        const st = options.readingStatusById[doc.id] ?? 'unread';
+        if (st !== options.readingStatus) continue;
       }
 
+      let score = baseScore;
       if (doc.titleNorm === queryNorm) score += 20;
+      else if (doc.titleNorm.includes(queryNorm)) score += 14;
+      else if (doc.keywords.includes(queryNorm)) score += 6;
+
+      if (doc.kind === 'what_if' && stripVietnameseDiacritics(rawQuery).includes('neu')) {
+        score += 1.5;
+      }
+
       if (score > 0.25) {
-        results.push({ doc, score, matchedTerms });
+        results.push({ doc, score, matchedTerms: matchedByDoc.get(idx) ?? [] });
       }
     }
 

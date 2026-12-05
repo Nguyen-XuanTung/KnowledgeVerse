@@ -1,4 +1,4 @@
-import { Compass, ExternalLink, FlaskConical, Home, Library, Moon, RefreshCw, Search, Settings, Sun } from 'lucide-react';
+import { Compass, ExternalLink, Home, Library, Moon, RefreshCw, Search, Settings, Sparkles, Sun } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { applyPwaUpdate, subscribePwaUpdate } from '../../infrastructure/pwaUpdater.ts';
@@ -12,7 +12,7 @@ interface LayoutProps {
 const NAV_ITEMS = [
   { to: '/', label: 'Hôm nay', icon: Home, end: true },
   { to: '/explore', label: 'Khám phá', icon: Compass, end: false },
-  { to: '/labs', label: 'Thí nghiệm', icon: FlaskConical, end: false },
+  { to: '/what-if', label: 'Nếu như', icon: Sparkles, end: false },
   { to: '/library', label: 'Thư viện', icon: Library, end: false },
 ];
 
@@ -25,6 +25,7 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
     location.pathname.startsWith('/explore') ||
     location.pathname.startsWith('/domain') ||
     location.pathname.startsWith('/lesson') ||
+    location.pathname.startsWith('/labs') ||
     location.pathname.startsWith('/videos') ||
     location.pathname.startsWith('/graph') ||
     location.pathname.startsWith('/timelines') ||

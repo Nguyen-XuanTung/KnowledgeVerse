@@ -182,3 +182,122 @@ export function pickRandomDiscovery(
   const idx = Math.floor(deterministicHash(seed) * candidates.length);
   return candidates[idx] ?? candidates[0] ?? null;
 }
+
+export type DiscoveryFilterMode =
+  | 'any'
+  | 'what_if_only'
+  | 'unread_only'
+  | 'under_5min'
+  | 'has_video'
+  | 'has_simulation'
+  | 'preferred_domain'
+  | 'unexplored_domain';
+
+export interface UniversalDiscoveryItem {
+  id: string;
+  kind: 'lesson' | 'what_if';
+  title: string;
+  route: string;
+  domainId: string;
+  readingMinutesExplore: number;
+  videoCount: number;
+  hasSimulation: boolean;
+  summary: string;
+}
+
+export interface RandomDiscoveryOutcome {
+  item: UniversalDiscoveryItem | null;
+  poolExhausted: boolean;
+  availableCount: number;
+  message?: string;
+}
+
+export function pickRandomContent(params: {
+  items: UniversalDiscoveryItem[];
+  progress: LessonProgress[];
+  preferences: UserPreferences;
+  filter: DiscoveryFilterMode;
+  recentSessionIds: string[];
+  seed: string;
+  allowRevisitRead?: boolean;
+}): RandomDiscoveryOutcome {
+  const { items, progress, preferences, filter, recentSessionIds, seed, allowRevisitRead = false } = params;
+  const muted = new Set(preferences.mutedTopicIds);
+  const readIds = new Set(
+    progress
+      .filter((p) => p.readingStatus === 'read' || p.readCompleted)
+      .map((p) => p.lessonId),
+  );
+  const exploredDomains = new Set<string>();
+  for (const item of items) {
+    if (readIds.has(item.id)) exploredDomains.add(item.domainId);
+  }
+  const preferred = new Set(preferences.preferredDomainIds);
+  const recentSet = new Set(recentSessionIds);
+
+  const byMode = items.filter((item) => {
+    if (muted.has(item.id) || muted.has(item.domainId)) return false;
+    if (filter === 'what_if_only' && item.kind !== 'what_if') return false;
+    if (filter === 'unread_only' && readIds.has(item.id)) return false;
+    if (filter === 'under_5min' && item.readingMinutesExplore > 5) return false;
+    if (filter === 'has_video' && item.videoCount === 0) return false;
+    if (filter === 'has_simulation' && !item.hasSimulation) return false;
+    if (filter === 'preferred_domain' && preferred.size > 0 && !preferred.has(item.domainId)) return false;
+    if (filter === 'unexplored_domain' && exploredDomains.has(item.domainId)) return false;
+    return true;
+  });
+
+  if (byMode.length === 0) {
+    return {
+      item: null,
+      poolExhausted: true,
+      availableCount: 0,
+      message: 'Bạn đã khám phá hết tập bài trong bộ lọc hiện tại. Hãy thử mở rộng bộ lọc hoặc chuyển sang "Tất cả chủ đề".',
+    };
+  }
+
+  const unreadFresh = byMode.filter((i) => !readIds.has(i.id) && !recentSet.has(i.id));
+  const unreadAny = byMode.filter((i) => !readIds.has(i.id));
+  const unseenInSession = byMode.filter((i) => !recentSet.has(i.id));
+
+  let pool: UniversalDiscoveryItem[] = [];
+  if (unreadFresh.length > 0) {
+    pool = unreadFresh;
+  } else if (unreadAny.length > 0) {
+    pool = unreadAny;
+  } else if (!allowRevisitRead && filter !== 'unread_only') {
+    return {
+      item: null,
+      poolExhausted: true,
+      availableCount: byMode.length,
+      message: `Bạn đã đọc toàn bộ ${byMode.length} bài trong bộ lọc này. Bạn có thể chọn "Khám phá lại cả bài đã đọc" hoặc đổi bộ lọc.`,
+    };
+  } else if (allowRevisitRead) {
+    pool = unseenInSession.length > 0 ? unseenInSession : byMode;
+  }
+
+  if (pool.length === 0) {
+    return {
+      item: null,
+      poolExhausted: true,
+      availableCount: 0,
+      message: 'Không còn bài chưa đọc phù hợp trong bộ lọc này.',
+    };
+  }
+
+  // Prefer domains not yet represented in recentSessionIds for diversity
+  const recentDomains = new Set(
+    recentSessionIds
+      .map((id) => items.find((i) => i.id === id)?.domainId)
+      .filter((d): d is string => Boolean(d)),
+  );
+  const diversePool = pool.filter((i) => !recentDomains.has(i.domainId));
+  const finalPool = diversePool.length > 0 ? diversePool : pool;
+
+  const idx = Math.floor(deterministicHash(seed) * finalPool.length);
+  return {
+    item: finalPool[idx] ?? finalPool[0] ?? null,
+    poolExhausted: false,
+    availableCount: pool.length,
+  };
+}

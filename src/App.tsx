@@ -5,6 +5,8 @@ import { Layout } from './ui/components/Layout.tsx';
 
 const TodayPage = lazy(() => import('./ui/pages/TodayPage.tsx').then((m) => ({ default: m.TodayPage })));
 const ExplorePage = lazy(() => import('./ui/pages/ExplorePage.tsx').then((m) => ({ default: m.ExplorePage })));
+const WhatIfPage = lazy(() => import('./ui/pages/WhatIfPage.tsx').then((m) => ({ default: m.WhatIfPage })));
+const WhatIfReaderPage = lazy(() => import('./ui/pages/WhatIfReaderPage.tsx').then((m) => ({ default: m.WhatIfReaderPage })));
 const DomainPage = lazy(() => import('./ui/pages/DomainPage.tsx').then((m) => ({ default: m.DomainPage })));
 const LessonReaderPage = lazy(() => import('./ui/pages/LessonReaderPage.tsx').then((m) => ({ default: m.LessonReaderPage })));
 const LabsPage = lazy(() => import('./ui/pages/LabsPage.tsx').then((m) => ({ default: m.LabsPage })));
@@ -53,6 +55,12 @@ export function App() {
           setThemePref(prefs.theme);
         }
         document.documentElement.setAttribute('data-font-size', prefs.fontSize);
+        if (prefs.readerSurface && prefs.readerSurface !== 'default') {
+          document.documentElement.setAttribute('data-reader-surface', prefs.readerSurface);
+        }
+        if (prefs.readerWidth && prefs.readerWidth !== 'standard') {
+          document.documentElement.setAttribute('data-reader-width', prefs.readerWidth);
+        }
       }),
     );
   }, []);
@@ -98,6 +106,8 @@ export function App() {
           <Routes>
             <Route path="/" element={<TodayPage />} />
             <Route path="/explore" element={<ExplorePage />} />
+            <Route path="/what-if" element={<WhatIfPage />} />
+            <Route path="/what-if/:slugOrId" element={<WhatIfReaderPage />} />
             <Route path="/domain/:domainId" element={<DomainPage />} />
             <Route path="/lesson/:lessonId" element={<LessonReaderPage />} />
             <Route path="/labs" element={<LabsPage />} />

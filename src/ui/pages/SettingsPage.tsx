@@ -128,6 +128,44 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
           />
           <span>Bật nhắc ôn kiến thức theo lịch lặp lại ngắt quãng</span>
         </label>
+
+        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}>
+          <input
+            type="checkbox"
+            checked={Boolean(prefs.autoMarkRead)}
+            onChange={async (e) => {
+              const updated = await saveUserPreferences({ autoMarkRead: e.target.checked });
+              setPrefs(updated);
+            }}
+          />
+          <span>Tự động đánh dấu đã đọc khi đọc hết bài và dành thời gian đọc thực tế</span>
+        </label>
+
+        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}>
+          <input
+            type="checkbox"
+            checked={(prefs.readerSurface ?? 'default') === 'sepia'}
+            onChange={async (e) => {
+              const nextSurf = e.target.checked ? 'sepia' : 'default';
+              document.documentElement.setAttribute('data-reader-surface', nextSurf);
+              const updated = await saveUserPreferences({ readerSurface: nextSurf });
+              setPrefs(updated);
+            }}
+          />
+          <span>Dùng nền đọc dịu mắt (Sepia) khi đọc bài dài</span>
+        </label>
+
+        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}>
+          <input
+            type="checkbox"
+            checked={Boolean(prefs.hideReadingStats)}
+            onChange={async (e) => {
+              const updated = await saveUserPreferences({ hideReadingStats: e.target.checked });
+              setPrefs(updated);
+            }}
+          />
+          <span>Ẩn phần thống kê đọc trong Thư viện cá nhân</span>
+        </label>
       </section>
 
       <section className="surface-panel" style={{ display: 'grid', gap: '0.75rem' }}>

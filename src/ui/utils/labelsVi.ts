@@ -55,6 +55,29 @@ export const SUPPORT_LEVEL_VI: Record<string, string> = {
   active_debate: 'Đang tranh luận tích cực',
 };
 
+export const FEASIBILITY_LABELS_VI: Record<string, string> = {
+  A: 'Loại A: Có thể xảy ra về mặt vật lý',
+  B: 'Loại B: Khả thi lý thuyết, vượt giới hạn kỹ thuật',
+  C: 'Loại C: Thí nghiệm tư tưởng giả định thay quy luật',
+  D: 'Loại D: Khoa học hiện tại chưa đủ dữ liệu',
+  E: 'Loại E: Kịch bản kinh tế, xã hội hoặc lịch sử phản thực tế',
+};
+
+export const PARAMETER_BASIS_VI: Record<string, string> = {
+  measured: 'Số liệu đo thực tế',
+  statistical: 'Dữ liệu thống kê',
+  assumed: 'Giả định minh họa',
+  derived: 'Giá trị suy ra',
+};
+
+export const KNOWLEDGE_RELATION_VI: Record<string, string> = {
+  prerequisite_foundation: 'Kiến thức nền',
+  explains_mechanism: 'Giải thích cơ chế',
+  applies_principle: 'Áp dụng nguyên lý',
+  contrasts_case: 'So sánh đối chiếu',
+  analogous_hypothesis: 'Giả định tương tự',
+};
+
 export function labelVi(map: Record<string, string>, key: string): string {
   return map[key] ?? key;
 }

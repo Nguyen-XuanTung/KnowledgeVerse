@@ -8,6 +8,7 @@ import type {
   ConceptEdge,
   ConceptNode,
   Domain,
+  EditorialCollection,
   LearningPath,
   Lesson,
   LicenseRecord,
@@ -17,6 +18,9 @@ import type {
   ThematicMap,
   Timeline,
   VideoRecord,
+  WhatIfArticle,
+  WhatIfCandidate,
+  WhatIfGroup,
 } from '../../src/domain/schemas/index.ts';
 
 export const ROOT_DIR = process.cwd();
@@ -60,6 +64,11 @@ export interface LoadedCorpus {
   bigQuestions: BigQuestion[];
   timelines: Timeline[];
   maps: ThematicMap[];
+  whatIfGroups: WhatIfGroup[];
+  whatIfArticles: WhatIfArticle[];
+  whatIfQuizzes: QuizQuestion[];
+  whatIfCandidates: WhatIfCandidate[];
+  editorialCollections: EditorialCollection[];
 }
 
 export function loadCorpus(): LoadedCorpus {
@@ -130,6 +139,29 @@ export function loadCorpus(): LoadedCorpus {
     else if (data && typeof data === 'object') maps.push(data);
   }
 
+  const whatIfDir = path.join(CONTENT_DIR, 'what-if');
+  const whatIfGroups = readJsonSafe<WhatIfGroup[]>(path.join(whatIfDir, 'groups.json'), []);
+  const editorialCollections = readJsonSafe<EditorialCollection[]>(path.join(whatIfDir, 'collections.json'), []);
+
+  const whatIfArticles: WhatIfArticle[] = [];
+  for (const file of listJsonFiles(path.join(whatIfDir, 'articles'))) {
+    const data = readJsonSafe<WhatIfArticle | WhatIfArticle[]>(file, []);
+    if (Array.isArray(data)) whatIfArticles.push(...data);
+    else if (data && typeof data === 'object') whatIfArticles.push(data);
+  }
+
+  const whatIfQuizzes: QuizQuestion[] = [];
+  for (const file of listJsonFiles(path.join(whatIfDir, 'quizzes'))) {
+    const data = readJsonSafe<QuizQuestion[]>(file, []);
+    if (Array.isArray(data)) whatIfQuizzes.push(...data);
+  }
+
+  const whatIfCandidates: WhatIfCandidate[] = [];
+  for (const file of listJsonFiles(path.join(whatIfDir, 'candidates'))) {
+    const data = readJsonSafe<WhatIfCandidate[]>(file, []);
+    if (Array.isArray(data)) whatIfCandidates.push(...data);
+  }
+
   return {
     domains,
     branches,
@@ -147,5 +179,10 @@ export function loadCorpus(): LoadedCorpus {
     bigQuestions,
     timelines,
     maps,
+    whatIfGroups,
+    whatIfArticles,
+    whatIfQuizzes,
+    whatIfCandidates,
+    editorialCollections,
   };
 }

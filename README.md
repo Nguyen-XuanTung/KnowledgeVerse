@@ -22,13 +22,14 @@ Nền tảng khám phá tri thức phổ thông bằng tiếng Việt: kết h�
 | --- | --- | --- |
 | Lĩnh vực tri thức | 24 | Bao phủ Vũ trụ, Vật lý, Hóa học, Toán học, Sinh học, Y học, Não bộ, Tâm lý, Lịch sử, Địa lý, Kinh tế, AI |
 | Nhánh kiến thức & Lộ trình | 240 nhánh, 72 lộ trình | Phân bổ đều 10 nhánh và 3 lộ trình cho mỗi lĩnh vực |
-| Bài học xuất bản độc lập | 720 bài (600 khám phá + 120 chuyên sâu) | 0 bài nháp, vượt kiểm tra trùng lặp Jaccard 4-gram và chống AI slop |
+| Bài học nền xuất bản | 720 bài (600 khám phá + 120 chuyên sâu) | Vượt kiểm tra trùng lặp Jaccard 4-gram và chống AI slop |
+| Chuyên mục What If? / Nếu như | 0 bài xuất bản trên 30 nhóm chủ đề | Kèm 0 câu hỏi dự phòng đã phân loại và 0 bộ sưu tập |
 | Đồ thị tri thức | 648 khái niệm, 1401 liên kết | Đảm bảo cấu trúc DAG không vòng lặp |
-| Câu hỏi kiểm tra hiểu biết | 1800 câu | Trắc nghiệm và điền khuyết có giải thích căn cứ |
+| Câu hỏi kiểm tra hiểu biết | 1800 câu (1800 nền + 0 What If?) | Giải thích phản hồi 5 phần và phân tích phương án nhiễu |
 | Hiểu lầm vs Sự thật & Câu hỏi lớn | 300 hiểu lầm, 30 câu hỏi lớn | Phân tách rõ kiến thức xác lập, giả thuyết và vấn đề còn tranh luận |
 | Dòng thời gian & Bản đồ chuyên đề | 40 dòng thời gian, 30 bản đồ | Thể hiện rõ Quần đảo Hoàng Sa, Quần đảo Trường Sa và Biển Đông |
-| Phòng thí nghiệm tương tác | 60 mô phỏng | 56 mô hình định lượng và 4 mô hình minh họa cơ chế |
-| Hình ảnh & Video | 172 ảnh/sơ đồ duy nhất, 207 video | 93 ảnh tư liệu, 8 sơ đồ raster, 71 SVG nguyên bản |
+| Phòng thí nghiệm tương tác | 60 mô phỏng (60 nền + 0 What If?) | 56 mô hình định lượng và 4 mô hình minh họa cơ chế |
+| Hình ảnh & Video | 172 ảnh/sơ đồ (0 mới What If?), 207 video | 93 ảnh tư liệu, 8 sơ đồ raster, 71 SVG |
 <!-- STATS:END -->
 
 ## Kiến trúc kỹ thuật

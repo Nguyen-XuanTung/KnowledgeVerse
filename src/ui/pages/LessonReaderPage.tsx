@@ -2,20 +2,24 @@ import {
   ArrowLeft,
   Bookmark,
   Check,
+  CheckCircle2,
   Copy,
   Download,
   Flag,
+  Heart,
   Maximize2,
   Minimize2,
+  RotateCcw,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { resolveReadingStatus, type ReadingLayer } from '../../domain/reading/readingStateEngine.ts';
 import type { LessonSummary } from '../../domain/recommendation/discoveryEngine.ts';
 import type {
   AssetRecord,
   ClaimRecord,
   Lesson,
-  MasteryStage,
+  LessonProgress,
   QuizQuestion,
   SourceRecord,
   VideoRecord,
@@ -23,15 +27,23 @@ import type {
 import { contentClient } from '../../infrastructure/contentClient.ts';
 import { kvDb, saveUserPreferences } from '../../infrastructure/db.ts';
 import { downloadOfflinePack } from '../../infrastructure/offlineManager.ts';
+import {
+  markReadManual,
+  markUnreadManual,
+  saveReadingProgress,
+  toggleContentFavorite,
+  toggleContentReadAgain,
+} from '../../infrastructure/readingStateStore.ts';
 import { getSimulationSpec } from '../../simulations/catalog.ts';
 import { EPISTEMIC_LABELS_VI, labelVi, VERIFICATION_STATUS_VI } from '../utils/labelsVi.ts';
 import { FigureLightbox } from '../components/FigureLightbox.tsx';
 import { FormulaBlock } from '../components/FormulaBlock.tsx';
 import { PrivacyVideoPlayer } from '../components/PrivacyVideoPlayer.tsx';
 import { QuizWidget } from '../components/QuizWidget.tsx';
+import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
 import { SimulationStage } from '../components/SimulationStage.tsx';
 
-type ReadingMode = 'quick' | 'explore' | 'deep';
+type ReadingMode = ReadingLayer;
 type DeepenKey =
   | 'simpler'
   | 'everyday'
@@ -42,37 +54,6 @@ type DeepenKey =
   | 'simulation'
   | 'evidence'
   | 'further';
-
-const STAGE_RANK: Record<MasteryStage, number> = {
-  unread: 0,
-  read: 1,
-  recognized: 2,
-  understood: 3,
-  retained: 4,
-  applied: 5,
-};
-
-async function persistLessonProgress(
-  lessonId: string,
-  nextMode: ReadingMode,
-  scrollRatio: number,
-): Promise<void> {
-  const prev = await kvDb.progress.get(lessonId);
-  const clampedRatio = Number(Math.min(1, Math.max(0, scrollRatio)).toFixed(2));
-  const nextReadCompleted = Boolean(prev?.readCompleted) || clampedRatio > 0.85;
-  const candidateStage: MasteryStage = nextReadCompleted ? 'read' : 'unread';
-  const nextStage =
-    prev && STAGE_RANK[prev.stage] > STAGE_RANK[candidateStage] ? prev.stage : candidateStage;
-
-  await kvDb.progress.put({
-    lessonId,
-    stage: nextStage,
-    lastLayer: nextMode,
-    scrollRatio: clampedRatio,
-    readCompleted: nextReadCompleted,
-    updatedAt: new Date().toISOString(),
-  });
-}
 
 function renderParagraphs(text: string) {
   const parts = text
@@ -101,6 +82,9 @@ export function LessonReaderPage() {
   const [mode, setMode] = useState<ReadingMode>('explore');
   const [activeDeepen, setActiveDeepen] = useState<DeepenKey | null>(null);
   const [fontSize, setFontSize] = useState<'sm' | 'md' | 'lg' | 'xl'>('md');
+  const [surface, setSurface] = useState<'default' | 'sepia'>('default');
+  const [autoMarkRead, setAutoMarkRead] = useState(false);
+  const [progress, setProgress] = useState<LessonProgress | undefined>(undefined);
   const [zenMode, setZenMode] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [bookmarked, setBookmarked] = useState(false);
@@ -112,6 +96,14 @@ export function LessonReaderPage() {
   const [reportText, setReportText] = useState('');
   const [reportStatus, setReportStatus] = useState('');
   const [loading, setLoading] = useState(true);
+  const activeSecRef = useRef(0);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-zen-mode', zenMode ? 'true' : 'false');
+    return () => {
+      document.documentElement.removeAttribute('data-zen-mode');
+    };
+  }, [zenMode]);
 
   useEffect(() => {
     let mounted = true;
@@ -151,6 +143,13 @@ export function LessonReaderPage() {
           setFontSize(pref.fontSize);
           document.documentElement.setAttribute('data-font-size', pref.fontSize);
         }
+        if (pref) {
+          const surf = pref.readerSurface ?? 'default';
+          setSurface(surf);
+          document.documentElement.setAttribute('data-reader-surface', surf);
+          setAutoMarkRead(Boolean(pref.autoMarkRead));
+        }
+        setProgress(savedProg);
         setBookmarked(Boolean(bm));
         setNotes(savedNotes);
         if (savedProg?.lastLayer) setMode(savedProg.lastLayer);
@@ -172,7 +171,7 @@ export function LessonReaderPage() {
     };
   }, [lessonId]);
 
-  // Track scroll progress & persist scroll restoration monotonically
+  // Track scroll progress & active foreground time cleanly
   useEffect(() => {
     if (!lesson) return;
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -180,21 +179,30 @@ export function LessonReaderPage() {
       const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       return Math.min(1, Math.max(0, window.scrollY / docH));
     };
+    const tickInterval = setInterval(() => {
+      if (document.visibilityState === 'visible') activeSecRef.current += 1;
+    }, 1000);
     const flushNow = () => {
       if (timer) {
         clearTimeout(timer);
         timer = null;
       }
-      void persistLessonProgress(lesson.id, mode, computeRatio());
+      const deltaActiveSeconds = activeSecRef.current;
+      activeSecRef.current = 0;
+      void saveReadingProgress({
+        contentId: lesson.id,
+        contentType: lesson.isDeepDive ? 'deep_dive' : 'lesson',
+        layer: mode,
+        scrollRatio: computeRatio(),
+        deltaActiveSeconds,
+        autoMarkRead,
+      }).then(setProgress);
     };
     const onScroll = () => {
       const ratio = computeRatio();
       setScrollPct(Math.round(ratio * 100));
       if (timer) clearTimeout(timer);
-      timer = setTimeout(() => {
-        timer = null;
-        void persistLessonProgress(lesson.id, mode, ratio);
-      }, 400);
+      timer = setTimeout(flushNow, 400);
     };
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') {
@@ -205,12 +213,13 @@ export function LessonReaderPage() {
     window.addEventListener('kv:flush-progress', flushNow);
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
+      clearInterval(tickInterval);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('kv:flush-progress', flushNow);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       if (timer) clearTimeout(timer);
     };
-  }, [lesson, mode]);
+  }, [lesson, mode, autoMarkRead]);
 
   const lessonAssets = useMemo(() => {
     if (!lesson) return [];
@@ -241,7 +250,28 @@ export function LessonReaderPage() {
     if (!lesson) return;
     const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = Math.min(1, Math.max(0, window.scrollY / docH));
-    void persistLessonProgress(lesson.id, nextMode, ratio);
+    void saveReadingProgress({
+      contentId: lesson.id,
+      contentType: lesson.isDeepDive ? 'deep_dive' : 'lesson',
+      layer: nextMode,
+      scrollRatio: ratio,
+      autoMarkRead,
+    }).then(setProgress);
+  };
+
+  const readingStatus = resolveReadingStatus(progress);
+
+  const handleToggleRead = async () => {
+    if (!lesson) return;
+    const next =
+      readingStatus === 'read'
+        ? await markUnreadManual({ contentId: lesson.id, contentType: lesson.isDeepDive ? 'deep_dive' : 'lesson' })
+        : await markReadManual({
+            contentId: lesson.id,
+            contentType: lesson.isDeepDive ? 'deep_dive' : 'lesson',
+            layer: mode,
+          });
+    setProgress(next);
   };
 
   const handleBookmark = async () => {
@@ -348,6 +378,18 @@ export function LessonReaderPage() {
             {zenMode ? <Minimize2 size={15} aria-hidden="true" /> : <Maximize2 size={15} aria-hidden="true" />}
             <span>{zenMode ? 'Thu gọn' : 'Toàn màn hình'}</span>
           </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={async () => {
+              const nextSurf = surface === 'sepia' ? 'default' : 'sepia';
+              setSurface(nextSurf);
+              document.documentElement.setAttribute('data-reader-surface', nextSurf);
+              await saveUserPreferences({ readerSurface: nextSurf });
+            }}
+          >
+            <span>{surface === 'sepia' ? 'Nền chuẩn' : 'Dịu mắt'}</span>
+          </button>
           <button type="button" className="btn btn-sm" onClick={() => void handleBookmark()}>
             <Bookmark size={15} aria-hidden="true" />
             <span>{bookmarked ? 'Đã lưu' : 'Lưu'}</span>
@@ -361,11 +403,40 @@ export function LessonReaderPage() {
 
       <header className="page-header">
         <div className="chip-row" style={{ marginBottom: '0.6rem' }}>
+          <ReadingStatusBadge progress={progress} />
           <span className="badge badge-info">{labelVi(EPISTEMIC_LABELS_VI, lesson.epistemicStatus)}</span>
           <span className="badge">{labelVi(VERIFICATION_STATUS_VI, lesson.verificationStatus)}</span>
           <span className="badge">Đọc nhanh {lesson.readingMinutesQuick}p · Khám phá {lesson.readingMinutesExplore}p · Chuyên sâu {lesson.readingMinutesDeep}p</span>
         </div>
         <h1 className="page-title">{lesson.title}</h1>
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.75rem' }}>
+          <button
+            type="button"
+            className={readingStatus === 'read' ? 'btn btn-sm' : 'btn btn-sm btn-primary'}
+            onClick={() => void handleToggleRead()}
+          >
+            <CheckCircle2 size={15} aria-hidden="true" />
+            <span>{readingStatus === 'read' ? 'Bỏ đánh dấu đã đọc' : 'Đánh dấu đã đọc'}</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            aria-pressed={Boolean(progress?.readAgain)}
+            onClick={async () => setProgress(await toggleContentReadAgain(lesson.id))}
+          >
+            <RotateCcw size={14} aria-hidden="true" />
+            <span>{progress?.readAgain ? 'Đã đánh dấu đọc lại' : 'Muốn đọc lại'}</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            aria-pressed={Boolean(progress?.favorite)}
+            onClick={async () => setProgress(await toggleContentFavorite(lesson.id))}
+          >
+            <Heart size={14} aria-hidden="true" />
+            <span>{progress?.favorite ? 'Đã thích' : 'Yêu thích'}</span>
+          </button>
+        </div>
         {lesson.cautionNotice && (
           <div className="notice-box notice-warning" style={{ marginTop: '0.75rem' }}>
             {lesson.cautionNotice}

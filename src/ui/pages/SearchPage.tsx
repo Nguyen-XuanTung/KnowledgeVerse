@@ -1,26 +1,53 @@
 import { Search } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { resolveReadingStatus, type ReadingStatus } from '../../domain/reading/readingStateEngine.ts';
+import type { LessonProgress } from '../../domain/schemas/index.ts';
 import type { SearchEntityKind, SearchResult } from '../../domain/search/searchEngine.ts';
+import { kvDb } from '../../infrastructure/db.ts';
 import { searchClient } from '../../infrastructure/searchClient.ts';
+import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
 
 const KIND_LABELS: Record<SearchEntityKind | 'all', string> = {
   all: 'Tất cả',
+  what_if: 'Nếu như (What If?)',
   lesson: 'Bài học',
-  video: 'Video',
-  asset: 'Hình ảnh',
-  concept: 'Khái niệm',
-  timeline: 'Dòng thời gian',
-  map: 'Bản đồ',
+  myth: 'Hiểu lầm',
+  big_question: 'Câu hỏi lớn',
   simulation: 'Mô phỏng',
+  video: 'Video',
+  concept: 'Khái niệm',
+  map: 'Bản đồ',
+  timeline: 'Dòng thời gian',
+  asset: 'Hình ảnh',
 };
+
+const READABLE_KINDS = new Set<SearchEntityKind>(['what_if', 'lesson', 'myth', 'big_question']);
 
 export function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('q') ?? '');
   const [kind, setKind] = useState<SearchEntityKind | 'all'>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | ReadingStatus>('all');
+  const [progressById, setProgressById] = useState<Record<string, LessonProgress>>({});
   const [results, setResults] = useState<SearchResult[]>([]);
   const [searching, setSearching] = useState(false);
+
+  useEffect(() => {
+    void kvDb.progress.toArray().then((rows) => {
+      const map: Record<string, LessonProgress> = {};
+      for (const r of rows) map[r.lessonId] = r;
+      setProgressById(map);
+    });
+  }, []);
+
+  const readingStatusById = useMemo(() => {
+    const out: Record<string, ReadingStatus> = {};
+    for (const [id, p] of Object.entries(progressById)) {
+      out[id] = resolveReadingStatus(p);
+    }
+    return out;
+  }, [progressById]);
 
   useEffect(() => {
     const q = query.trim();
@@ -31,22 +58,27 @@ export function SearchPage() {
     setSearching(true);
     const timer = setTimeout(() => {
       searchClient
-        .search(q, { kind: kind === 'all' ? undefined : kind, limit: 30 })
+        .search(q, {
+          kind: kind === 'all' ? undefined : kind,
+          limit: 40,
+          readingStatus: statusFilter === 'all' ? undefined : statusFilter,
+          readingStatusById,
+        })
         .then((res) => {
           setResults(res);
           setSearching(false);
         })
         .catch(() => setSearching(false));
-    }, 120);
+    }, 100);
     return () => clearTimeout(timer);
-  }, [query, kind]);
+  }, [query, kind, statusFilter, readingStatusById]);
 
   return (
     <div style={{ display: 'grid', gap: '1.25rem' }}>
       <header className="page-header" style={{ marginBottom: 0 }}>
-        <h1 className="page-title">Tìm kiếm tri thức</h1>
+        <h1 className="page-title">Tìm kiếm toàn kho tri thức</h1>
         <p className="page-subtitle">
-          Hỗ trợ tiếng Việt có dấu, không dấu (ví dụ "ho den", "gian no thoi gian"), thuật ngữ tiếng Anh ("black hole", "time dilation") và tên riêng.
+          Tìm theo tiếng Việt có dấu, không dấu, câu hỏi tự nhiên, từ khóa tiếng Anh hoặc tình huống giả định.
         </p>
 
         <div style={{ position: 'relative', marginTop: '1rem' }}>
@@ -60,7 +92,7 @@ export function SearchPage() {
               setQuery(e.target.value);
               setSearchParams(e.target.value ? { q: e.target.value } : {});
             }}
-            placeholder="Thử gõ: ho den, bau troi xanh, kim tu thap, 23 nguoi..."
+            placeholder="Thử gõ: mọi người cùng nhảy, ho den, neu mat trang bien mat, cao 10 met..."
           />
         </div>
 
@@ -68,6 +100,27 @@ export function SearchPage() {
           {(Object.keys(KIND_LABELS) as Array<SearchEntityKind | 'all'>).map((k) => (
             <button key={k} type="button" className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>
               {KIND_LABELS[k]}
+            </button>
+          ))}
+        </div>
+
+        <div className="chip-row" style={{ marginTop: '0.5rem' }} role="group" aria-label="Lọc theo trạng thái đọc">
+          {(
+            [
+              ['all', 'Mọi trạng thái đọc'],
+              ['unread', 'Chưa đọc'],
+              ['in_progress', 'Đang đọc'],
+              ['read', 'Đã đọc'],
+            ] as const
+          ).map(([st, label]) => (
+            <button
+              key={st}
+              type="button"
+              className="chip"
+              aria-pressed={statusFilter === st}
+              onClick={() => setStatusFilter(st)}
+            >
+              {label}
             </button>
           ))}
         </div>
@@ -80,7 +133,14 @@ export function SearchPage() {
             <span>Gợi ý tìm kiếm nhanh</span>
           </div>
           <div className="chip-row">
-            {['ho den', 'time dilation', 'tại sao bầu trời có màu xanh', 'tiền tệ', 'kim tự tháp', 'sinh nhật 23 người'].map((sample) => (
+            {[
+              'mọi người cùng nhảy',
+              'ho den',
+              'time dilation',
+              'nếu mặt trăng biến mất',
+              'tại sao cây không cao vô hạn',
+              'ca the nguoi cao 10 met',
+            ].map((sample) => (
               <button key={sample} type="button" className="chip" onClick={() => setQuery(sample)}>
                 {sample}
               </button>
@@ -91,7 +151,7 @@ export function SearchPage() {
         <div className="surface-panel">Đang tìm trong chỉ mục...</div>
       ) : results.length === 0 ? (
         <div className="surface-panel">
-          Không tìm thấy kết quả khớp với "{query}". Hãy thử từ khóa ngắn hơn hoặc chuyển sang tiếng Việt không dấu.
+          Không tìm thấy kết quả khớp với "{query}". Hãy thử từ khóa ngắn hơn hoặc bỏ bộ lọc trạng thái đọc.
         </div>
       ) : (
         <div className="editorial-list">
@@ -99,6 +159,9 @@ export function SearchPage() {
             <article key={`${r.doc.kind}-${r.doc.id}`} className="editorial-row">
               <div className="chip-row">
                 <span className="badge">{KIND_LABELS[r.doc.kind]}</span>
+                {READABLE_KINDS.has(r.doc.kind) && (
+                  <ReadingStatusBadge progress={progressById[r.doc.id]} compact />
+                )}
                 <span className="badge tabular-nums">Điểm {r.score.toFixed(1)}</span>
               </div>
               <h2 style={{ margin: '0.2rem 0', fontSize: '1.1rem' }}>

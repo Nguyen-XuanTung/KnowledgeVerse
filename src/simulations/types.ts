@@ -44,6 +44,7 @@ export interface SimSpec {
   title: string;
   category: SimCategory;
   modelType: 'quantitative' | 'illustrative_model';
+  originScope?: 'core' | 'what_if';
   animated: boolean;
   explorationQuestion: string;
   modelExplanation: string;

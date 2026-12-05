@@ -8,6 +8,7 @@ export async function downloadOfflinePack(params: {
   title: string;
   kind: OfflinePackEntry['kind'];
   domainIds: string[];
+  whatIfGroupIds?: string[];
   assetIds: string[];
 }): Promise<OfflinePackEntry> {
   const registries = await contentClient.getRegistries();
@@ -17,9 +18,13 @@ export async function downloadOfflinePack(params: {
     '/content/taxonomy.json',
     '/content/lessons-index.json',
     '/content/registries.json',
+    '/content/what-if/index.json',
   ]);
   for (const domId of params.domainIds) {
     urls.add(`/content/domains/${domId}.json`);
+  }
+  for (const grpId of params.whatIfGroupIds ?? []) {
+    urls.add(`/content/what-if/groups/${grpId}.json`);
   }
   for (const aid of params.assetIds) {
     const asset = assetById.get(aid);

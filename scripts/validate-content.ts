@@ -17,6 +17,10 @@ import {
   ThematicMapSchema,
   TimelineSchema,
   VideoRecordSchema,
+  WhatIfArticleSchema,
+  WhatIfCandidateSchema,
+  WhatIfGroupSchema,
+  EditorialCollectionSchema,
 } from '../src/domain/schemas/index.ts';
 import { loadCorpus, ROOT_DIR } from './lib/contentLoader.ts';
 import { computeCanonicalStats } from './lib/corpusStats.ts';
@@ -101,7 +105,11 @@ function main() {
   const assetIds = validateArray('asset', corpus.assets, AssetRecordSchema, (a) => a.assetId);
   const videoIds = validateArray('video', corpus.videos, VideoRecordSchema, (v) => v.videoId);
   const lessonIds = validateArray('lesson', corpus.lessons, LessonSchema, (l) => l.id);
-  validateArray('quiz', corpus.quizzes, QuizQuestionSchema, (q) => q.id);
+  const whatIfGroupIds = validateArray('whatIfGroup', corpus.whatIfGroups, WhatIfGroupSchema, (g) => g.id);
+  const whatIfIds = validateArray('whatIfArticle', corpus.whatIfArticles, WhatIfArticleSchema, (w) => w.id);
+  validateArray('whatIfCandidate', corpus.whatIfCandidates, WhatIfCandidateSchema, (c) => c.candidateId);
+  validateArray('editorialCollection', corpus.editorialCollections, EditorialCollectionSchema, (c) => c.id);
+  validateArray('quiz', [...corpus.quizzes, ...corpus.whatIfQuizzes], QuizQuestionSchema, (q) => q.id);
   validateArray('myth', corpus.myths, MythFactSchema, (m) => m.id);
   validateArray('bigQuestion', corpus.bigQuestions, BigQuestionSchema, (q) => q.id);
   validateArray('timeline', corpus.timelines, TimelineSchema, (t) => t.id);
@@ -127,12 +135,16 @@ function main() {
       errors.push(`[asset:${asset.assetId}] Published asset cannot use NC or unknown license`);
     }
     const isSvgPath = asset.localPath.toLowerCase().endsWith('.svg');
-    const isSvgKind = asset.mediaKind === 'diagram_svg' || asset.mediaKind === 'chart_svg';
+    const isSvgKind =
+      asset.mediaKind === 'diagram_svg' ||
+      asset.mediaKind === 'chart_svg' ||
+      asset.mediaKind === 'comic_svg' ||
+      asset.mediaKind === 'infographic_svg';
     if (!isSvgPath && isSvgKind) {
       errors.push(`[asset:${asset.assetId}] Raster asset (${asset.localPath}) must not use *_svg mediaKind (${asset.mediaKind})`);
     }
-    if (isSvgPath && asset.mediaKind !== 'diagram_svg' && asset.mediaKind !== 'chart_svg' && asset.mediaKind !== 'map_graphic') {
-      errors.push(`[asset:${asset.assetId}] SVG asset (${asset.localPath}) must use diagram_svg, chart_svg, or map_graphic`);
+    if (isSvgPath && !isSvgKind && asset.mediaKind !== 'map_graphic') {
+      errors.push(`[asset:${asset.assetId}] SVG asset (${asset.localPath}) must use diagram_svg, chart_svg, comic_svg, infographic_svg, or map_graphic`);
     }
   }
 
@@ -191,6 +203,35 @@ function main() {
     }
   }
 
+  for (const w of corpus.whatIfArticles) {
+    if (!whatIfGroupIds.has(w.groupId)) errors.push(`[whatIf:${w.id}] Unknown groupId ${w.groupId}`);
+    if (!domainIds.has(w.primaryDomainId)) errors.push(`[whatIf:${w.id}] Unknown primaryDomainId ${w.primaryDomainId}`);
+    if (!assetIds.has(w.heroAssetId)) errors.push(`[whatIf:${w.id}] Unknown heroAssetId ${w.heroAssetId}`);
+    for (const aid of w.visualAssetIds) {
+      if (!assetIds.has(aid)) errors.push(`[whatIf:${w.id}] Unknown visualAssetId ${aid}`);
+    }
+    for (const vid of w.videoIds) {
+      if (!videoIds.has(vid)) errors.push(`[whatIf:${w.id}] Unknown videoId ${vid}`);
+    }
+    for (const sid of w.sourceIds) {
+      if (!sourceIds.has(sid)) errors.push(`[whatIf:${w.id}] Unknown sourceId ${sid}`);
+    }
+    for (const cid of w.claimIds) {
+      if (!claimIds.has(cid)) errors.push(`[whatIf:${w.id}] Unknown claimId ${cid}`);
+    }
+    for (const link of w.knowledgeLinks) {
+      if (!lessonIds.has(link.lessonId)) errors.push(`[whatIf:${w.id}] Unknown knowledgeLink lessonId ${link.lessonId}`);
+    }
+  }
+
+  for (const col of corpus.editorialCollections) {
+    for (const itemId of col.itemIds) {
+      if (!lessonIds.has(itemId) && !whatIfIds.has(itemId)) {
+        errors.push(`[collection:${col.id}] Unknown itemId ${itemId}`);
+      }
+    }
+  }
+
   for (const quiz of corpus.quizzes) {
     if (!lessonIds.has(quiz.lessonId)) errors.push(`[quiz:${quiz.id}] Unknown lessonId ${quiz.lessonId}`);
     if (!sourceIds.has(quiz.sourceId)) errors.push(`[quiz:${quiz.id}] Unknown sourceId ${quiz.sourceId}`);
@@ -201,6 +242,22 @@ function main() {
           const rat = quiz.distractorRationales?.[opt]?.trim() ?? '';
           if (rat.length < 8) {
             errors.push(`[quiz:${quiz.id}] Missing or too brief distractorRationale for wrong option "${opt}"`);
+          }
+        }
+      }
+    }
+  }
+
+  for (const quiz of corpus.whatIfQuizzes) {
+    if (!whatIfIds.has(quiz.lessonId)) errors.push(`[whatIfQuiz:${quiz.id}] Unknown What If article lessonId ${quiz.lessonId}`);
+    if (!sourceIds.has(quiz.sourceId)) errors.push(`[whatIfQuiz:${quiz.id}] Unknown sourceId ${quiz.sourceId}`);
+    if (quiz.assetId && !assetIds.has(quiz.assetId)) errors.push(`[whatIfQuiz:${quiz.id}] Unknown assetId ${quiz.assetId}`);
+    if (quiz.options && quiz.options.length > 0) {
+      for (const opt of quiz.options) {
+        if (opt !== quiz.correctAnswer) {
+          const rat = quiz.distractorRationales?.[opt]?.trim() ?? '';
+          if (rat.length < 8) {
+            errors.push(`[whatIfQuiz:${quiz.id}] Missing or too brief distractorRationale for wrong option "${opt}"`);
           }
         }
       }
@@ -247,7 +304,7 @@ function main() {
   }
 
   console.log(
-    `Content validation passed: ${corpus.domains.length} domains, ${corpus.branches.length} branches, ${corpus.lessons.length} lessons, ${corpus.quizzes.length} quizzes, ${corpus.myths.length} myths, ${corpus.timelines.length} timelines, ${corpus.maps.length} maps, ${corpus.assets.length} assets, ${corpus.videos.length} videos.`,
+    `Content validation passed: ${corpus.domains.length} domains, ${corpus.branches.length} branches, ${corpus.lessons.length} lessons, ${corpus.whatIfGroups.length} What If groups, ${corpus.whatIfArticles.length} What If articles, ${corpus.quizzes.length + corpus.whatIfQuizzes.length} total quizzes, ${corpus.myths.length} myths, ${corpus.timelines.length} timelines, ${corpus.maps.length} maps, ${corpus.assets.length} assets, ${corpus.videos.length} videos.`,
   );
 }
 

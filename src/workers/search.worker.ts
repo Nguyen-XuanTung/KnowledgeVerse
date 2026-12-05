@@ -7,7 +7,13 @@ interface WorkerRequest {
   type: 'init' | 'search';
   docs?: SearchDocument[];
   query?: string;
-  options?: { kind?: SearchEntityKind; domainId?: string; limit?: number };
+  options?: {
+    kind?: SearchEntityKind;
+    domainId?: string;
+    limit?: number;
+    readingStatus?: 'unread' | 'in_progress' | 'read';
+    readingStatusById?: Record<string, 'unread' | 'in_progress' | 'read'>;
+  };
 }
 
 self.onmessage = (event: MessageEvent<WorkerRequest>) => {

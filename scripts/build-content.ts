@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { SIMULATION_CATALOG } from '../src/simulations/catalog.ts';
 import { loadCorpus, ROOT_DIR } from './lib/contentLoader.ts';
 import { computeCanonicalStats } from './lib/corpusStats.ts';
 
@@ -24,9 +25,15 @@ function main() {
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
 
-  // Filter out draft content from published output
-  const publishedLessons = corpus.lessons.filter((l) => l.verificationStatus !== 'draft' && l.verificationStatus !== 'withdrawn');
+  // Filter out draft/withdrawn content from published output
+  const publishedLessons = corpus.lessons.filter(
+    (l) => l.verificationStatus !== 'draft' && l.verificationStatus !== 'withdrawn',
+  );
   const publishedLessonIds = new Set(publishedLessons.map((l) => l.id));
+
+  const publishedWhatIf = corpus.whatIfArticles.filter(
+    (w) => w.verificationStatus !== 'draft' && w.verificationStatus !== 'withdrawn',
+  );
 
   const publishedAssets = corpus.assets.filter(
     (a) => a.reviewStatus !== 'draft' && a.commercialReuseStatus !== 'excluded_nc',
@@ -118,6 +125,52 @@ function main() {
   writeJson(path.join(outDir, 'timelines.json'), corpus.timelines);
   writeJson(path.join(outDir, 'maps.json'), corpus.maps);
 
+  // Sharded What If? index & per-group bundles (only published articles, zero candidates/drafts)
+  const whatIfIndex = publishedWhatIf.map((w) => ({
+    id: w.id,
+    slug: w.slug,
+    question: w.question,
+    groupId: w.groupId,
+    primaryDomainId: w.primaryDomainId,
+    secondaryDomainIds: w.secondaryDomainIds,
+    feasibilityCategory: w.feasibilityCategory,
+    difficulty: w.difficulty,
+    readingMinutesQuick: w.readingMinutesQuick,
+    readingMinutesExplore: w.readingMinutesExplore,
+    readingMinutesDeep: w.readingMinutesDeep,
+    heroAssetId: w.heroAssetId,
+    visualCount: new Set([w.heroAssetId, ...w.visualAssetIds]).size,
+    videoCount: w.videoIds.length,
+    simulationId: w.simulationId,
+    hasCalculation: Boolean(w.calculationBlock),
+    hasInteractiveCalc: Boolean(w.calculationBlock?.computePreset && w.calculationBlock.interactiveInputs?.length),
+    shortAnswer: w.shortAnswer,
+    hypothesisSummary: w.hypothesisSummary,
+    tags: w.tags,
+    aliases: w.aliases,
+    revision: w.revision,
+    lastReviewedDate: w.lastReviewedDate,
+  }));
+
+  writeJson(path.join(outDir, 'what-if', 'index.json'), {
+    groups: corpus.whatIfGroups,
+    articles: whatIfIndex,
+    collections: corpus.editorialCollections,
+  });
+
+  for (const grp of corpus.whatIfGroups) {
+    const grpArticles = publishedWhatIf.filter((w) => w.groupId === grp.id);
+    const grpIds = new Set(grpArticles.map((w) => w.id));
+    const grpQuizzes = corpus.whatIfQuizzes.filter((q) => grpIds.has(q.lessonId));
+    const grpClaims = corpus.claims.filter((c) => grpIds.has(c.lessonId));
+    writeJson(path.join(outDir, 'what-if', 'groups', `${grp.id}.json`), {
+      group: grp,
+      articles: grpArticles,
+      quizzes: grpQuizzes,
+      claims: grpClaims,
+    });
+  }
+
   // Copy GeoJSON files into public/content/geo/
   const geoSrcDir = path.join(ROOT_DIR, 'content', 'maps', 'geo');
   if (fs.existsSync(geoSrcDir)) {
@@ -130,8 +183,8 @@ function main() {
     }
   }
 
-  // Build compact search documents across all 7 entity types
-  const searchDocs = [
+  // Build search documents across core + What If? + interactive entities
+  const coreSearchDocs = [
     ...publishedLessons.map((l) => ({
       id: l.id,
       kind: 'lesson' as const,
@@ -192,8 +245,81 @@ function main() {
       snippet: m.description,
       keywords: removeDiacritics([m.title, m.category, m.description, ...m.markers.map((k) => k.name)].join(' ')),
     })),
+    ...SIMULATION_CATALOG.map((s) => ({
+      id: s.id,
+      kind: 'simulation' as const,
+      title: s.title,
+      titleNorm: removeDiacritics(s.title),
+      domainId: '',
+      route: `/labs/${s.id}`,
+      snippet: s.explorationQuestion,
+      keywords: removeDiacritics([s.title, s.explorationQuestion, s.modelExplanation, s.category].join(' ')),
+    })),
+    ...publishedMyths.map((m) => ({
+      id: m.id,
+      kind: 'myth' as const,
+      title: m.claim,
+      titleNorm: removeDiacritics(m.claim),
+      domainId: m.domainId,
+      route: `/myths?id=${m.id}`,
+      snippet: m.accurateUnderstanding,
+      keywords: removeDiacritics([m.claim, m.shortVerdict, m.whatIsFalse, m.accurateUnderstanding].join(' ')),
+    })),
+    ...corpus.bigQuestions.map((bq) => ({
+      id: bq.id,
+      kind: 'big_question' as const,
+      title: bq.question,
+      titleNorm: removeDiacritics(bq.question),
+      domainId: bq.domainIds[0] ?? '',
+      route: `/questions?id=${bq.id}`,
+      snippet: bq.knownConsensus,
+      keywords: removeDiacritics([bq.question, bq.knownConsensus, bq.unknowns].join(' ')),
+    })),
   ];
 
+  const whatIfSearchDocs = publishedWhatIf.map((w) => ({
+    id: w.id,
+    kind: 'what_if' as const,
+    title: w.question,
+    titleNorm: removeDiacritics(w.question),
+    domainId: w.primaryDomainId,
+    groupId: w.groupId,
+    route: `/what-if/${w.slug}`,
+    snippet: w.shortAnswer,
+    keywords: removeDiacritics(
+      [
+        w.question,
+        w.hypothesisSummary,
+        w.shortAnswer,
+        ...w.physicalLaws,
+        ...w.tags,
+        ...w.aliases,
+      ].join(' '),
+    ),
+  }));
+
+  const searchDocs = [...coreSearchDocs, ...whatIfSearchDocs];
+
+  // Emit sharded search index for fast streaming + maintain unified fallback for benchmarks
+  const shardPaths: string[] = [];
+  const CORE_SHARD_SIZE = 700;
+  for (let i = 0; i < coreSearchDocs.length; i += CORE_SHARD_SIZE) {
+    const idx = Math.floor(i / CORE_SHARD_SIZE) + 1;
+    const rel = `/content/search/core-${idx}.json`;
+    writeJson(path.join(outDir, 'search', `core-${idx}.json`), coreSearchDocs.slice(i, i + CORE_SHARD_SIZE));
+    shardPaths.push(rel);
+  }
+  const WI_SHARD_SIZE = 400;
+  for (let i = 0; i < whatIfSearchDocs.length; i += WI_SHARD_SIZE) {
+    const idx = Math.floor(i / WI_SHARD_SIZE) + 1;
+    const rel = `/content/search/what-if-${idx}.json`;
+    writeJson(path.join(outDir, 'search', `what-if-${idx}.json`), whatIfSearchDocs.slice(i, i + WI_SHARD_SIZE));
+    shardPaths.push(rel);
+  }
+  writeJson(path.join(outDir, 'search', 'manifest.json'), {
+    totalDocs: searchDocs.length,
+    shards: shardPaths,
+  });
   writeJson(path.join(outDir, 'search-index.json'), searchDocs);
 
   const stats = computeCanonicalStats(corpus);
@@ -202,11 +328,14 @@ function main() {
     .update(
       JSON.stringify({
         lessons: stats.publishedLessons,
+        whatIf: stats.whatIfPublished,
         assets: stats.assetsPublished,
         videos: stats.videosAvailable,
-        quizzes: stats.quizzes,
+        quizzes: stats.totalAllQuizzes,
         simulations: stats.simulationsTotal,
+        collections: stats.editorialCollections,
         searchDocs: searchDocs.length,
+        whatIfRevs: publishedWhatIf.map((w) => `${w.id}:${w.revision}`),
       }),
     )
     .digest('hex')
@@ -220,6 +349,9 @@ function main() {
       lessons: stats.publishedLessons,
       discoveryLessons: stats.publishedDiscoveryLessons,
       deepDives: stats.publishedDeepDives,
+      whatIfArticles: stats.whatIfPublished,
+      whatIfQuizzes: stats.whatIfQuizzes,
+      collections: stats.editorialCollections,
       assets: stats.assetsPublished,
       videos: stats.videosAvailable,
       quizzes: stats.quizzes,
@@ -228,7 +360,7 @@ function main() {
   });
 
   console.log(
-    `Built public/content/: ${publishedLessons.length} published lessons across ${corpus.domains.length} domains, ${searchDocs.length} search documents, ${publishedAssets.length} assets (version ${contentHash}).`,
+    `Built public/content/: ${publishedLessons.length} core lessons + ${publishedWhatIf.length} What If? across ${corpus.domains.length} domains & ${corpus.whatIfGroups.length} groups, ${searchDocs.length} search documents (${shardPaths.length} shards), ${publishedAssets.length} assets (version ${contentHash}).`,
   );
 }
 

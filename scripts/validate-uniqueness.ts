@@ -72,6 +72,37 @@ function main() {
     }
   }
 
+  // What If? uniqueness check (cross-article & cross-layer)
+  const whatIfShingles = corpus.whatIfArticles.map((w) => ({
+    id: w.id,
+    shingles: buildShingles(
+      [w.quickLayer, w.exploreLayer.intuition, w.exploreLayer.mechanism, w.exploreLayer.consequences].join(' '),
+    ),
+  }));
+  for (const w of corpus.whatIfArticles) {
+    const qS = buildShingles(w.quickLayer);
+    const eS = buildShingles(w.exploreLayer.mechanism);
+    const dS = buildShingles(w.deepLayer.modelAndDerivations);
+    const qe = jaccard(qS, eS);
+    const ed = jaccard(eS, dS);
+    if (qe >= layerDupThreshold) {
+      layerDuplicates.push({ lessonId: w.id, pair: 'quickLayer <-> mechanism', score: Number(qe.toFixed(3)) });
+    }
+    if (ed >= layerDupThreshold) {
+      layerDuplicates.push({ lessonId: w.id, pair: 'mechanism <-> modelAndDerivations', score: Number(ed.toFixed(3)) });
+    }
+  }
+  for (let i = 0; i < whatIfShingles.length; i++) {
+    for (let j = i + 1; j < whatIfShingles.length; j++) {
+      const a = whatIfShingles[i]!;
+      const b = whatIfShingles[j]!;
+      const sim = jaccard(a.shingles, b.shingles);
+      if (sim >= threshold) {
+        duplicates.push({ a: a.id, b: b.id, score: Number(sim.toFixed(3)) });
+      }
+    }
+  }
+
   // Check near-duplicate perceptual hashes on photographic assets
   const photoHashes = new Map<string, string>();
   const duplicateAssets: string[] = [];
