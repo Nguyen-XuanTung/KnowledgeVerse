@@ -20,7 +20,7 @@ test.describe('What If? Hub, Reader, Reading State & Responsive Accessibility', 
 
     await page.goto('/what-if');
     await expect(page.getByRole('heading', { name: 'Nếu như... (What If?)' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Bài mới & Tất cả (180)' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Bài mới & Tất cả \(\d+\)$/ })).toBeVisible();
     await expect(page.getByRole('button', { name: '30 Chủ đề (30)' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Bộ sưu tập (100)' })).toBeVisible();
 

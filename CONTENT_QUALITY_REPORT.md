@@ -7,7 +7,7 @@ Mọi số liệu dưới đây được sinh từ nguồn thống kê duy nhấ
 - Bài chuyên sâu (Deep Dive nền): 120
 - Bài What If? | Nếu như đã xuất bản: 180 / mục tiêu dài hạn 2.400 (30 nhóm chủ đề, 0 bản nháp)
 - Chỉ số hoàn thiện What If?: 177 bài có khối phép tính tái lập, 13 bài tương tác tham số, 180 bài có ảnh, 179 bài có sơ đồ nguyên bản, 128 bài có video, 157 bài có mô phỏng, 180 bài có quiz
-- Kho câu hỏi What If? dự phòng đã phân loại: 900
+- Kho câu hỏi What If? dự phòng đã phân loại: 5000
 - Bộ sưu tập biên tập tuyển chọn: 100
 - Tổng bài viết xuất bản toàn KnowledgeVerse: 900
 - Số câu hỏi kiểm tra: 1800 (nền) + 541 (What If?) = 2341
