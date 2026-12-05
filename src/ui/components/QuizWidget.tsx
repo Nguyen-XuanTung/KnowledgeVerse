@@ -74,13 +74,15 @@ export function QuizWidget({
           aria-label="Câu trả lời điền từ"
         />
       ) : (
-        <div style={{ display: 'grid', gap: '0.5rem' }}>
+        <div role="radiogroup" aria-label="Các lựa chọn đáp án" style={{ display: 'grid', gap: '0.5rem' }}>
           {options.map((opt) => {
             const active = selected === opt;
             return (
               <button
                 key={opt}
                 type="button"
+                role="radio"
+                aria-checked={active}
                 disabled={submitted}
                 onClick={() => setSelected(opt)}
                 style={{

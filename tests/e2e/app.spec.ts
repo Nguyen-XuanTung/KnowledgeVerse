@@ -62,7 +62,7 @@ test.describe('KnowledgeVerse End-to-End Acceptance', () => {
     expect(src).toContain('https://www.youtube-nocookie.com/embed/');
 
     // Answer first quiz question on the lesson
-    const firstOption = page.locator('section[aria-label="Kiểm tra hiểu biết"] button').first();
+    const firstOption = page.locator('section[aria-label="Kiểm tra hiểu biết"] [role="radio"]').first();
     await firstOption.click();
     await page.getByRole('button', { name: 'Kiểm tra đáp án' }).first().click();
     await expect(page.getByRole('status').first()).toBeVisible();
