@@ -148,6 +148,9 @@ export function LessonReaderPage() {
           const surf = pref.readerSurface ?? 'default';
           setSurface(surf);
           document.documentElement.setAttribute('data-reader-surface', surf);
+          if (typeof pref.zenMode === 'boolean') {
+            setZenMode(pref.zenMode);
+          }
           setAutoMarkRead(Boolean(pref.autoMarkRead));
         }
         setProgress(savedProg);
@@ -380,7 +383,15 @@ export function LessonReaderPage() {
               </button>
             ))}
           </div>
-          <button type="button" className="btn btn-sm" onClick={() => setZenMode((z) => !z)}>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => {
+              const nextZen = !zenMode;
+              setZenMode(nextZen);
+              void saveUserPreferences({ zenMode: nextZen });
+            }}
+          >
             {zenMode ? <Minimize2 size={15} aria-hidden="true" /> : <Maximize2 size={15} aria-hidden="true" />}
             <span>{zenMode ? 'Thu gọn' : 'Toàn màn hình'}</span>
           </button>

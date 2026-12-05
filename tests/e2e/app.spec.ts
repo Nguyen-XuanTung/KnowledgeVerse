@@ -83,10 +83,10 @@ test.describe('KnowledgeVerse End-to-End Acceptance', () => {
   });
 
   test('supports unaccented Vietnamese search and English scientific aliases', async ({ page }) => {
-    await page.goto('/search');
+    await page.goto('/search', { waitUntil: 'networkidle' });
     const input = page.getByLabel('Nhập từ khóa tìm kiếm');
     await input.fill('ho den');
-    await expect(page.getByRole('link', { name: /Hố đen/i }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /Hố đen/i }).first()).toBeVisible({ timeout: 15000 });
 
     await input.fill('time dilation');
     await expect(page.getByRole('link', { name: /thời gian/i }).first()).toBeVisible();

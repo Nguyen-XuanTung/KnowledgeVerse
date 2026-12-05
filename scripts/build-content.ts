@@ -342,7 +342,7 @@ function main() {
     .slice(0, 12);
 
   writeJson(path.join(ROOT_DIR, 'public', 'version.json'), {
-    appVersion: '1.2.0',
+    appVersion: '1.3.0',
     contentVersion: contentHash,
     builtAt: new Date().toISOString(),
     stats: {

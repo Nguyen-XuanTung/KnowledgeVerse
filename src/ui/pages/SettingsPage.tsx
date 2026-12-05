@@ -5,10 +5,12 @@ import {
   exportUserBackup,
   getUserPreferences,
   importUserBackup,
+  requestPersistentStorage,
   saveUserPreferences,
 } from '../../infrastructure/db.ts';
 import {
   fetchCloudSession,
+  isCloudActive,
   loginCloudAccount,
   logoutCloudAccount,
   runCloudDeltaSync,
@@ -21,16 +23,36 @@ interface SettingsPageProps {
 
 export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
   const [prefs, setPrefs] = useState(DEFAULT_PREFERENCES);
+  const [storagePersisted, setStoragePersisted] = useState<boolean | null>(null);
+  const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
   const [cloud, setCloud] = useState<CloudSessionState>({ cloudConfigured: false, authenticated: false });
+  const [cloudChecked, setCloudChecked] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [statusMsg, setStatusMsg] = useState('');
 
   useEffect(() => {
-    getUserPreferences().then(setPrefs);
-    fetchCloudSession().then(setCloud);
+    void getUserPreferences().then(setPrefs);
+    void requestPersistentStorage().then((res) => {
+      if (res.supported) setStoragePersisted(res.persisted);
+    });
+    if (isCloudActive()) {
+      void fetchCloudSession().then((s) => {
+        setCloud(s);
+        setCloudChecked(true);
+      });
+    }
   }, []);
+
+  const ensureCloudChecked = () => {
+    if (!cloudChecked) {
+      void fetchCloudSession().then((s) => {
+        setCloud(s);
+        setCloudChecked(true);
+      });
+    }
+  };
 
   const handleExport = async () => {
     const bundle = await exportUserBackup();
@@ -41,7 +63,7 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
     a.download = `knowledgeverse-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setStatusMsg('Đã xuất bản sao lưu JSON thành công.');
+    setStatusMsg('Đã xuất bản sao lưu JSON sạch (không chứa mật khẩu hay mã phiên). Bạn có thể lưu tệp vào máy hoặc Google Drive qua hộp thoại thiết bị.');
   };
 
   const handleImport = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -49,10 +71,15 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
     if (!file) return;
     try {
       const text = await file.text();
-      const res = await importUserBackup(text);
-      setStatusMsg(`Đã khôi phục ${res.importedItems} mục từ bản sao lưu.`);
+      const res = await importUserBackup(text, importMode);
+      const modeLabel = res.mode === 'merge' ? 'hợp nhất an toàn' : 'ghi đè thay thế';
+      setStatusMsg(`Đã khôi phục ${res.importedItems} mục từ bản sao lưu theo chế độ ${modeLabel}.`);
+      setPrefs(await getUserPreferences());
     } catch (err) {
-      setStatusMsg(err instanceof Error ? err.message : 'Tệp sao lưu không hợp lệ.');
+      const detail = err instanceof Error ? err.message : 'INVALID';
+      setStatusMsg(`Tệp sao lưu không hợp lệ (${detail}). Dữ liệu hiện tại được giữ nguyên vẹn.`);
+    } finally {
+      e.target.value = '';
     }
   };
 
@@ -87,9 +114,9 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
   return (
     <div style={{ display: 'grid', gap: '1.25rem' }}>
       <header className="page-header" style={{ marginBottom: 0 }}>
-        <h1 className="page-title">Cài đặt, sao lưu và đồng bộ</h1>
+        <h1 className="page-title">Cài đặt đọc và sao lưu cá nhân</h1>
         <p className="page-subtitle">
-          Toàn bộ tiến độ học được lưu cục bộ trên trình duyệt theo mặc định và không gửi dữ liệu cá nhân ra bên ngoài khi chưa kích hoạt đồng bộ.
+          Mặc định KnowledgeVerse chạy hoàn toàn cục bộ trên thiết bị mà không cần tài khoản hay đăng nhập. Toàn bộ trạng thái đọc, ghi chú, dấu trang và gói offline nằm trong trình duyệt của bạn.
         </p>
       </header>
 
@@ -120,13 +147,15 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
         <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}>
           <input
             type="checkbox"
-            checked={prefs.srsEnabled}
+            checked={(prefs.readerSurface ?? 'default') === 'sepia'}
             onChange={async (e) => {
-              const updated = await saveUserPreferences({ srsEnabled: e.target.checked });
+              const nextSurf = e.target.checked ? 'sepia' : 'default';
+              document.documentElement.setAttribute('data-reader-surface', nextSurf);
+              const updated = await saveUserPreferences({ readerSurface: nextSurf });
               setPrefs(updated);
             }}
           />
-          <span>Bật nhắc ôn kiến thức theo lịch lặp lại ngắt quãng</span>
+          <span>Dùng nền đọc dịu mắt (Sepia) khi đọc bài dài</span>
         </label>
 
         <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}>
@@ -144,15 +173,13 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
         <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}>
           <input
             type="checkbox"
-            checked={(prefs.readerSurface ?? 'default') === 'sepia'}
+            checked={prefs.srsEnabled}
             onChange={async (e) => {
-              const nextSurf = e.target.checked ? 'sepia' : 'default';
-              document.documentElement.setAttribute('data-reader-surface', nextSurf);
-              const updated = await saveUserPreferences({ readerSurface: nextSurf });
+              const updated = await saveUserPreferences({ srsEnabled: e.target.checked });
               setPrefs(updated);
             }}
           />
-          <span>Dùng nền đọc dịu mắt (Sepia) khi đọc bài dài</span>
+          <span>Hiện nhắc ôn tập câu hỏi tùy chọn (tắt mặc định để đọc thư giãn)</span>
         </label>
 
         <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}>
@@ -168,8 +195,39 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
         </label>
       </section>
 
-      <section className="surface-panel" style={{ display: 'grid', gap: '0.75rem' }}>
-        <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Sao lưu và khôi phục dữ liệu cá nhân</h2>
+      <section className="surface-panel" style={{ display: 'grid', gap: '0.85rem' }}>
+        <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Sao lưu và khôi phục không cần tài khoản</h2>
+        <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>
+          Xuất toàn bộ tiến độ đọc, lịch sử, bài đã lưu, yêu thích, ghi chú, highlight, bộ sưu tập và lịch sử quiz thành tệp JSON để lưu vào điện thoại, máy tính hoặc tải lên Google Drive cá nhân.
+        </p>
+
+        {storagePersisted !== null && (
+          <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+            Lưu trữ bền vững trình duyệt: {storagePersisted ? 'Đã bật bảo vệ ưu tiên (hạn chế tự xóa bộ nhớ đệm, vẫn nên sao lưu JSON định kỳ).' : 'Hoạt động bình thường trên IndexedDB cục bộ (khuyên dùng sao lưu JSON khi đổi máy).'}
+          </div>
+        )}
+
+        <div className="chip-row" role="radiogroup" aria-label="Chế độ nhập bản sao lưu">
+          <button
+            type="button"
+            className="chip"
+            role="radio"
+            aria-checked={importMode === 'merge'}
+            onClick={() => setImportMode('merge')}
+          >
+            Hợp nhất dữ liệu (Khuyên dùng)
+          </button>
+          <button
+            type="button"
+            className="chip"
+            role="radio"
+            aria-checked={importMode === 'replace'}
+            onClick={() => setImportMode('replace')}
+          >
+            Ghi đè toàn bộ
+          </button>
+        </div>
+
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <button type="button" className="btn btn-primary" onClick={() => void handleExport()}>
             Xuất file sao lưu (.json)
@@ -183,7 +241,7 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
             className="btn"
             onClick={async () => {
               await clearPersonalizationHistory();
-              setStatusMsg('Đã xóa lịch sử cá nhân hóa gợi ý trên thiết bị.');
+              setStatusMsg('Đã xóa lịch sử gợi ý trên thiết bị.');
             }}
           >
             Xóa lịch sử gợi ý
@@ -191,44 +249,62 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
         </div>
       </section>
 
-      <section className="surface-panel" style={{ display: 'grid', gap: '0.75rem' }}>
-        <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Đồng bộ đám mây (Cloudflare D1)</h2>
-        {!cloud.cloudConfigured ? (
-          <div className="notice-box">
-            <strong>Chế độ khách đang hoạt động:</strong> Máy chủ đồng bộ đám mây chưa bật khóa xác thực (`AUTH_SECRET`), nên API đồng bộ được khóa an toàn để bảo vệ quyền riêng tư. Bạn vẫn dùng được toàn bộ bài học, mô phỏng, quiz và sao lưu JSON trên thiết bị.
-          </div>
-        ) : cloud.authenticated ? (
-          <div style={{ display: 'grid', gap: '0.6rem' }}>
-            <div>Đang đăng nhập: <strong>{cloud.user?.displayName}</strong> ({cloud.user?.username})</div>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <button type="button" className="btn btn-primary" onClick={() => void handleSyncNow()}>Đồng bộ ngay</button>
-              <button
-                type="button"
-                className="btn"
-                onClick={async () => {
-                  await logoutCloudAccount();
-                  setCloud({ cloudConfigured: true, authenticated: false });
-                  setStatusMsg('Đã đăng xuất.');
-                }}
-              >
-                Đăng xuất
+      <details
+        className="surface-panel"
+        onToggle={(e) => {
+          if ((e.currentTarget as HTMLDetailsElement).open) {
+            ensureCloudChecked();
+          }
+        }}
+      >
+        <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '1rem' }}>
+          Tùy chọn nâng cao: Đồng bộ đám mây giữa nhiều thiết bị
+        </summary>
+        <div style={{ display: 'grid', gap: '0.75rem', marginTop: '0.85rem' }}>
+          <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
+            Không bắt buộc đối với người đọc một thiết bị. Chỉ dùng khi bạn chủ động muốn đồng bộ tiến độ giữa điện thoại và máy tính qua tài khoản riêng.
+          </p>
+          {!cloudChecked ? (
+            <div style={{ fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
+              Đang kiểm tra khả năng kết nối đồng bộ đám mây...
+            </div>
+          ) : !cloud.cloudConfigured ? (
+            <div className="notice-box">
+              Chế độ đọc cục bộ đang hoạt động đầy đủ. Tính năng đồng bộ đám mây hiện không được bật trên môi trường này.
+            </div>
+          ) : cloud.authenticated ? (
+            <div style={{ display: 'grid', gap: '0.6rem' }}>
+              <div>Đang đăng nhập: <strong>{cloud.user?.displayName}</strong> ({cloud.user?.username})</div>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <button type="button" className="btn btn-primary" onClick={() => void handleSyncNow()}>Đồng bộ ngay</button>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={async () => {
+                    await logoutCloudAccount();
+                    setCloud({ cloudConfigured: true, authenticated: false });
+                    setStatusMsg('Đã đăng xuất đồng bộ đám mây. Chế độ đọc cục bộ vẫn giữ nguyên.');
+                  }}
+                >
+                  Đăng xuất
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div style={{ display: 'grid', gap: '0.6rem', maxWidth: '380px' }}>
+              <div className="chip-row">
+                <button type="button" className="chip" aria-pressed={authMode === 'login'} onClick={() => setAuthMode('login')}>Đăng nhập</button>
+                <button type="button" className="chip" aria-pressed={authMode === 'register'} onClick={() => setAuthMode('register')}>Tạo tài khoản</button>
+              </div>
+              <input type="text" className="input" placeholder="Tên đăng nhập" value={username} onChange={(e) => setUsername(e.target.value)} />
+              <input type="password" className="input" placeholder="Mật khẩu (>= 8 ký tự)" value={password} onChange={(e) => setPassword(e.target.value)} />
+              <button type="button" className="btn btn-primary" onClick={() => void handleAuthSubmit()}>
+                {authMode === 'login' ? 'Đăng nhập đồng bộ' : 'Đăng ký tài khoản'}
               </button>
             </div>
-          </div>
-        ) : (
-          <div style={{ display: 'grid', gap: '0.6rem', maxWidth: '380px' }}>
-            <div className="chip-row">
-              <button type="button" className="chip" aria-pressed={authMode === 'login'} onClick={() => setAuthMode('login')}>Đăng nhập</button>
-              <button type="button" className="chip" aria-pressed={authMode === 'register'} onClick={() => setAuthMode('register')}>Tạo tài khoản</button>
-            </div>
-            <input type="text" className="input" placeholder="Tên đăng nhập" value={username} onChange={(e) => setUsername(e.target.value)} />
-            <input type="password" className="input" placeholder="Mật khẩu (>= 8 ký tự)" value={password} onChange={(e) => setPassword(e.target.value)} />
-            <button type="button" className="btn btn-primary" onClick={() => void handleAuthSubmit()}>
-              {authMode === 'login' ? 'Đăng nhập đồng bộ' : 'Đăng ký tài khoản'}
-            </button>
-          </div>
-        )}
-      </section>
+          )}
+        </div>
+      </details>
 
       <section className="surface-panel" style={{ fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>
         <h2 style={{ margin: '0 0 0.4rem 0', fontSize: '1.05rem', color: 'var(--ink-primary)' }}>Quyền riêng tư và bản quyền</h2>

@@ -21,14 +21,24 @@ class SearchClient {
           this.worker = new Worker(new URL('../workers/search.worker.ts', import.meta.url), {
             type: 'module',
           });
-          this.worker.onmessage = (e: MessageEvent<{ id: number; results?: SearchResult[]; ok?: boolean }>) => {
-            const resolver = this.pending.get(e.data.id);
-            if (resolver) {
-              this.pending.delete(e.data.id);
-              resolver(e.data.results ?? e.data.ok);
-            }
-          };
-          await this.callWorker({ type: 'init', docs });
+          await new Promise<void>((resolve, reject) => {
+            const timeoutId = setTimeout(() => reject(new Error('WORKER_INIT_TIMEOUT')), 4000);
+            this.worker!.onerror = () => {
+              clearTimeout(timeoutId);
+              reject(new Error('WORKER_ERROR'));
+            };
+            this.worker!.onmessage = (e: MessageEvent<{ id: number; results?: SearchResult[]; ok?: boolean }>) => {
+              const resolver = this.pending.get(e.data.id);
+              if (resolver) {
+                this.pending.delete(e.data.id);
+                resolver(e.data.results ?? e.data.ok);
+              }
+            };
+            void this.callWorker({ type: 'init', docs }).then(() => {
+              clearTimeout(timeoutId);
+              resolve();
+            });
+          });
           return;
         } catch {
           this.worker = null;

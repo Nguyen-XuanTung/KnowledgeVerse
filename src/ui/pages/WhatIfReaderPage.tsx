@@ -160,6 +160,9 @@ export function WhatIfReaderPage() {
           const wid = prefRow.readerWidth ?? 'standard';
           setReaderWidth(wid);
           document.documentElement.setAttribute('data-reader-width', wid);
+          if (typeof prefRow.zenMode === 'boolean') {
+            setZenMode(prefRow.zenMode);
+          }
           setAutoMarkRead(Boolean(prefRow.autoMarkRead));
         }
         if (savedProg?.lastLayer) setMode(savedProg.lastLayer);
@@ -342,7 +345,14 @@ export function WhatIfReaderPage() {
 
       {zenMode && (
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.75rem' }}>
-          <button type="button" className="btn btn-sm btn-primary" onClick={() => setZenMode(false)}>
+          <button
+            type="button"
+            className="btn btn-sm btn-primary"
+            onClick={() => {
+              setZenMode(false);
+              void saveUserPreferences({ zenMode: false });
+            }}
+          >
             <Minimize2 size={14} aria-hidden="true" />
             <span>Thoát chế độ Chỉ đọc</span>
           </button>
@@ -400,7 +410,15 @@ export function WhatIfReaderPage() {
             <span>{readerWidth === 'wide' ? 'Khổ chuẩn' : 'Khổ rộng'}</span>
           </button>
 
-          <button type="button" className="btn btn-sm" onClick={() => setZenMode((z) => !z)}>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => {
+              const nextZen = !zenMode;
+              setZenMode(nextZen);
+              void saveUserPreferences({ zenMode: nextZen });
+            }}
+          >
             <Maximize2 size={14} aria-hidden="true" />
             <span>Chỉ đọc</span>
           </button>

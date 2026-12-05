@@ -13,6 +13,7 @@ import { getDueSrsCards } from '../../domain/memory/memoryEngine.ts';
 import type { Domain, EditorialCollection, LessonProgress, UserPreferences, VideoRecord } from '../../domain/schemas/index.ts';
 import { contentClient, type WhatIfSummary } from '../../infrastructure/contentClient.ts';
 import { DEFAULT_PREFERENCES, kvDb, saveUserPreferences } from '../../infrastructure/db.ts';
+import { SIMULATION_CATALOG } from '../../simulations/catalog.ts';
 import { PrivacyVideoPlayer } from '../components/PrivacyVideoPlayer.tsx';
 import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
 
@@ -70,7 +71,14 @@ export function TodayPage() {
         if (savedPref) {
           const { key: _k, ...rest } = savedPref;
           void _k;
-          setPrefs({ ...DEFAULT_PREFERENCES, ...rest });
+          const merged = { ...DEFAULT_PREFERENCES, ...rest };
+          setPrefs(merged);
+          if (merged.randomFilterMode && RANDOM_FILTER_LABELS.some((r) => r.id === merged.randomFilterMode)) {
+            setRandomMode(merged.randomFilterMode as DiscoveryFilterMode);
+          }
+          if (typeof merged.allowRevisitRead === 'boolean') {
+            setAllowRevisitRead(merged.allowRevisitRead);
+          }
         }
         setLoading(false);
       })
@@ -143,6 +151,19 @@ export function TodayPage() {
     const dayIdx = new Date().getDate() % videos.length;
     return videos[dayIdx] ?? videos[0] ?? null;
   }, [videos]);
+
+  const freshlyUpdatedWhatIf = useMemo(() => {
+    const unread = whatIfArticles.filter((w) => resolveReadingStatus(progressMap.get(w.id)) === 'unread');
+    const pool = unread.length > 0 ? unread : whatIfArticles;
+    return pool.filter((w) => w.id !== featuredWhatIf?.id).slice(0, 3);
+  }, [whatIfArticles, progressMap, featuredWhatIf]);
+
+  const featuredSimulation = useMemo(() => {
+    const wiSims = SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if');
+    if (wiSims.length === 0) return SIMULATION_CATALOG[0] ?? null;
+    const idx = new Date().getDate() % wiSims.length;
+    return wiSims[idx] ?? wiSims[0] ?? null;
+  }, []);
 
   const universalPool: UniversalDiscoveryItem[] = useMemo(
     () => [
@@ -297,7 +318,10 @@ export function TodayPage() {
             <input
               type="checkbox"
               checked={allowRevisitRead}
-              onChange={(e) => setAllowRevisitRead(e.target.checked)}
+              onChange={(e) => {
+                setAllowRevisitRead(e.target.checked);
+                void saveUserPreferences({ allowRevisitRead: e.target.checked });
+              }}
             />
             <span>Cho phép lặp lại bài đã đọc khi hết kho mới</span>
           </label>
@@ -312,6 +336,7 @@ export function TodayPage() {
               onClick={() => {
                 setRandomMode(opt.id);
                 setRandomNotice('');
+                void saveUserPreferences({ randomFilterMode: opt.id });
               }}
             >
               {opt.label}
@@ -336,7 +361,38 @@ export function TodayPage() {
         </section>
       )}
 
-      {/* 3. Time-Budgeted Discovery Recommendations */}
+      {/* 4. Freshly Updated What If? Reads */}
+      {freshlyUpdatedWhatIf.length > 0 && (
+        <section aria-labelledby="fresh-whatif-heading">
+          <div className="section-heading">
+            <h2 id="fresh-whatif-heading" style={{ margin: 0, fontSize: '1.1rem' }}>
+              Bài Nếu như mới cập nhật
+            </h2>
+            <Link to="/what-if" style={{ fontSize: '0.88rem' }}>
+              Xem toàn bộ ({whatIfArticles.length})
+            </Link>
+          </div>
+          <div className="grid-3">
+            {freshlyUpdatedWhatIf.map((w) => (
+              <Link
+                key={w.id}
+                to={`/what-if/${w.slug}`}
+                className="surface-panel"
+                style={{ textDecoration: 'none', color: 'inherit', display: 'grid', gap: '0.4rem' }}
+              >
+                <div className="chip-row">
+                  <ReadingStatusBadge progress={progressMap.get(w.id)} currentRevision={w.revision} compact />
+                  <span className="badge">{w.readingMinutesExplore}p</span>
+                </div>
+                <strong style={{ fontSize: '0.98rem' }}>{w.question}</strong>
+                <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>{w.shortAnswer.slice(0, 110)}...</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 5. Time-Budgeted Discovery Recommendations & Favorite Topics */}
       <section aria-labelledby="session-heading">
         <div className="section-heading">
           <h2 id="session-heading" style={{ margin: 0, fontSize: '1.1rem' }}>
@@ -430,18 +486,35 @@ export function TodayPage() {
         </div>
       </section>
 
-      {/* 4. Curated Video Today */}
-      {featuredVideo && (
-        <section aria-labelledby="video-today-heading">
-          <div className="section-heading">
-            <h2 id="video-today-heading" style={{ margin: 0, fontSize: '1.1rem' }}>
-              Video đáng xem hôm nay
-            </h2>
-            <Link to="/videos" style={{ fontSize: '0.88rem' }}>
-              Xem thư viện video
-            </Link>
-          </div>
-          <PrivacyVideoPlayer video={featuredVideo} />
+      {/* 6. Curated Video & Simulation */}
+      {(featuredVideo || featuredSimulation) && (
+        <section aria-labelledby="video-today-heading" style={{ display: 'grid', gap: '1rem' }}>
+          {featuredSimulation && (
+            <div className="surface-panel" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+              <div>
+                <span className="badge badge-success">Phòng thí nghiệm thú vị hôm nay</span>
+                <h2 style={{ margin: '0.35rem 0 0.2rem 0', fontSize: '1.08rem' }}>{featuredSimulation.title}</h2>
+                <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>{featuredSimulation.explorationQuestion}</p>
+              </div>
+              <Link to={`/labs/${featuredSimulation.id}`} className="btn btn-sm btn-primary">
+                <span>Mở mô phỏng</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          )}
+          {featuredVideo && (
+            <div>
+              <div className="section-heading">
+                <h2 id="video-today-heading" style={{ margin: 0, fontSize: '1.1rem' }}>
+                  Video đáng xem hôm nay
+                </h2>
+                <Link to="/videos" style={{ fontSize: '0.88rem' }}>
+                  Xem thư viện video
+                </Link>
+              </div>
+              <PrivacyVideoPlayer video={featuredVideo} />
+            </div>
+          )}
         </section>
       )}
 

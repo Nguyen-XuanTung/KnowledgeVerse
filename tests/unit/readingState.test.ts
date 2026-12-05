@@ -12,6 +12,8 @@ import {
 } from '../../src/domain/reading/readingStateEngine.ts';
 import type { LessonProgress } from '../../src/domain/schemas/user.ts';
 import { mergeSyncRecords, type SyncRecord } from '../../src/domain/sync/syncEngine.ts';
+import { DEFAULT_PREFERENCES, mergeBackupData } from '../../src/infrastructure/db.ts';
+import { UserBackupBundleSchema, type UserBackupBundle } from '../../src/domain/schemas/user.ts';
 
 describe('Reading State Engine & Conflict-Safe Sync', () => {
   it('infers content types and resolves explicit vs legacy reading states', () => {
@@ -224,5 +226,103 @@ describe('Reading State Engine & Conflict-Safe Sync', () => {
     expect(mergedPayload.completedLayers).toEqual([]);
     expect(mergedPayload.activeSeconds).toBe(45);
     expect(mergedPayload.firstOpenedAt).toBe('2026-12-05T07:00:00.000Z');
+  });
+
+  it('merges v1.1 JSON backup bundles safely preserving manual reading state, notes, quizAttempts & collections without secrets', () => {
+    const incomingRaw = {
+      backupVersion: '1.1.0',
+      exportedAt: '2026-12-05T10:00:00.000Z',
+      preferences: { ...DEFAULT_PREFERENCES, readerSurface: 'sepia' as const, updatedAt: '2026-12-05T10:00:00.000Z' },
+      progress: [
+        markContentAsRead(undefined, {
+          contentId: 'wi-02-001',
+          contentType: 'what_if',
+          nowIso: '2026-12-05T09:00:00.000Z',
+        }),
+      ],
+      srsCards: [],
+      notes: [
+        {
+          id: 'note-merge',
+          lessonId: 'wi-01-001',
+          noteText: 'Ghi chú từ máy cũ',
+          createdAt: '2026-12-05T08:00:00.000Z',
+          updatedAt: '2026-12-05T08:30:00.000Z',
+        },
+      ],
+      collections: [
+        {
+          id: 'col-weird',
+          title: 'Những điều kỳ lạ',
+          isDefault: true,
+          lessonIds: ['wi-02-001'],
+          videoIds: [],
+          questionIds: [],
+          updatedAt: '2026-12-05T09:00:00.000Z',
+        },
+      ],
+      bookmarks: [{ id: 'wi-02-001', kind: 'what_if' as const, updatedAt: '2026-12-05T09:00:00.000Z' }],
+      watchLaterVideoIds: ['K0-GxoJ_Pcg'],
+      watchedVideoIds: [],
+      quizAttempts: [
+        {
+          id: 'qa-1',
+          questionId: 'quiz-wi-01-001-1',
+          lessonId: 'wi-01-001',
+          isCorrect: true,
+          skillTested: 'causal_mechanism',
+          answeredAt: '2026-12-05T09:05:00.000Z',
+        },
+      ],
+    };
+
+    const incoming: UserBackupBundle = UserBackupBundleSchema.parse(incomingRaw);
+    expect(JSON.stringify(incoming)).not.toMatch(/passwordHash|csrfToken|AUTH_SECRET/);
+
+    const merged = mergeBackupData(
+      {
+        preferences: DEFAULT_PREFERENCES,
+        progress: [
+          markContentAsUnread(undefined, {
+            contentId: 'wi-01-001',
+            contentType: 'what_if',
+            nowIso: '2026-12-05T09:30:00.000Z',
+          }),
+        ],
+        srsCards: [],
+        notes: [
+          {
+            id: 'note-merge',
+            lessonId: 'wi-01-001',
+            noteText: 'Ghi chú mới trên máy này',
+            createdAt: '2026-12-05T08:00:00.000Z',
+            updatedAt: '2026-12-05T09:15:00.000Z',
+          },
+        ],
+        collections: [
+          {
+            id: 'col-weird',
+            title: 'Những điều kỳ lạ',
+            isDefault: true,
+            lessonIds: ['wi-01-001'],
+            videoIds: [],
+            questionIds: [],
+            updatedAt: '2026-12-05T08:40:00.000Z',
+          },
+        ],
+        bookmarks: [{ id: 'wi-01-001', kind: 'what_if', updatedAt: '2026-12-05T08:40:00.000Z' }],
+        videoStates: [],
+        quizAttempts: [],
+      },
+      incoming,
+    );
+
+    expect(merged.progress.map((p) => p.lessonId).sort()).toEqual(['wi-01-001', 'wi-02-001']);
+    expect(merged.notes[0]?.noteText).toContain('Ghi chú mới trên máy này');
+    expect(merged.notes[0]?.noteText).toContain('[Bản ghi thiết bị khác]: Ghi chú từ máy cũ');
+    expect(merged.collections[0]?.lessonIds.sort()).toEqual(['wi-01-001', 'wi-02-001']);
+    expect(merged.bookmarks).toHaveLength(2);
+    expect(merged.quizAttempts).toHaveLength(1);
+    expect(merged.preferences.readerSurface).toBe('sepia');
   });
 });

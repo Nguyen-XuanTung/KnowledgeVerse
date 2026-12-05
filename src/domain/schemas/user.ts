@@ -85,6 +85,15 @@ export const VideoStateEntrySchema = z.object({
   updatedAt: z.string().max(40),
 });
 
+export const QuizAttemptEntrySchema = z.object({
+  id: z.string().min(2).max(160),
+  questionId: z.string().min(2).max(120),
+  lessonId: z.string().min(2).max(120),
+  isCorrect: z.boolean(),
+  skillTested: z.string().max(80),
+  answeredAt: z.string().max(40),
+});
+
 export const UserPreferencesSchema = z.object({
   theme: z.enum(['system', 'light', 'dark']),
   fontSize: z.enum(['sm', 'md', 'lg', 'xl']),
@@ -103,12 +112,15 @@ export const UserPreferencesSchema = z.object({
   autoMarkRead: z.boolean().optional(),
   readerSurface: z.enum(['default', 'sepia']).optional(),
   readerWidth: z.enum(['standard', 'wide']).optional(),
+  zenMode: z.boolean().optional(),
+  randomFilterMode: z.string().max(40).optional(),
+  allowRevisitRead: z.boolean().optional(),
   hideReadingStats: z.boolean().optional(),
   updatedAt: z.string().max(40),
 });
 
 export const UserBackupBundleSchema = z.object({
-  backupVersion: z.literal('1.0.0'),
+  backupVersion: z.enum(['1.0.0', '1.1.0']),
   exportedAt: z.string().max(40),
   preferences: UserPreferencesSchema,
   progress: z.array(LessonProgressSchema).max(10000),
@@ -118,9 +130,11 @@ export const UserBackupBundleSchema = z.object({
   bookmarks: z.array(BookmarkEntrySchema).max(10000),
   watchLaterVideoIds: z.array(z.string().max(40)).max(5000),
   watchedVideoIds: z.array(z.string().max(40)).max(5000),
+  quizAttempts: z.array(QuizAttemptEntrySchema).max(50000).default([]),
 });
 
 export type MasteryStage = z.infer<typeof MasteryStageSchema>;
+export type QuizAttemptEntry = z.infer<typeof QuizAttemptEntrySchema>;
 export type LessonProgress = z.infer<typeof LessonProgressSchema>;
 export type SrsCardState = z.infer<typeof SrsCardStateSchema>;
 export type UserNote = z.infer<typeof UserNoteSchema>;

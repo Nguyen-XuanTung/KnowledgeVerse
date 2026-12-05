@@ -26,7 +26,7 @@ function setCloudActive(active: boolean): void {
   }
 }
 
-function isCloudActive(): boolean {
+export function isCloudActive(): boolean {
   if (typeof window === 'undefined') return false;
   try {
     return window.localStorage.getItem(CLOUD_ACTIVE_KEY) === '1';

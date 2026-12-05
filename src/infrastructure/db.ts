@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie';
+import { mergeSyncRecords, type SyncRecord } from '../domain/sync/syncEngine.ts';
 import {
   UserBackupBundleSchema,
   type LessonProgress,
@@ -44,7 +45,7 @@ export interface QuizAttemptEntry {
 export const DEFAULT_PREFERENCES: UserPreferences = {
   theme: 'system',
   fontSize: 'md',
-  srsEnabled: true,
+  srsEnabled: false,
   dailyMinutes: 15,
   preferredDomainIds: [],
   mutedTopicIds: [],
@@ -52,6 +53,9 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   autoMarkRead: false,
   readerSurface: 'default',
   readerWidth: 'standard',
+  zenMode: false,
+  randomFilterMode: 'any',
+  allowRevisitRead: false,
   hideReadingStats: false,
   updatedAt: '2026-12-04T00:00:00.000Z',
 };
@@ -151,7 +155,25 @@ class KnowledgeVerseDatabase extends Dexie {
 
 export const kvDb = new KnowledgeVerseDatabase();
 
+export async function requestPersistentStorage(): Promise<{ supported: boolean; persisted: boolean }> {
+  if (typeof navigator === 'undefined' || !navigator.storage?.persisted) {
+    return { supported: false, persisted: false };
+  }
+  try {
+    const already = await navigator.storage.persisted();
+    if (already) return { supported: true, persisted: true };
+    if (typeof navigator.storage.persist === 'function') {
+      const granted = await navigator.storage.persist();
+      return { supported: true, persisted: granted };
+    }
+    return { supported: true, persisted: false };
+  } catch {
+    return { supported: false, persisted: false };
+  }
+}
+
 export async function ensureDefaultLocalState(): Promise<void> {
+  void requestPersistentStorage();
   const existingPref = await kvDb.preferences.get('user');
   if (!existingPref) {
     await kvDb.preferences.put({ key: 'user', ...DEFAULT_PREFERENCES });
@@ -195,7 +217,7 @@ export async function saveUserPreferences(patch: Partial<UserPreferences>): Prom
 
 export async function exportUserBackup(): Promise<UserBackupBundle> {
   await ensureDefaultLocalState();
-  const [preferences, progress, srsCards, notes, collections, bookmarks, videoStates] = await Promise.all([
+  const [preferences, progress, srsCards, notes, collections, bookmarks, videoStates, quizAttempts] = await Promise.all([
     getUserPreferences(),
     kvDb.progress.toArray(),
     kvDb.srsCards.toArray(),
@@ -203,10 +225,11 @@ export async function exportUserBackup(): Promise<UserBackupBundle> {
     kvDb.collections.toArray(),
     kvDb.bookmarks.toArray(),
     kvDb.videoStates.toArray(),
+    kvDb.quizAttempts.toArray(),
   ]);
 
   return {
-    backupVersion: '1.0.0',
+    backupVersion: '1.1.0',
     exportedAt: new Date().toISOString(),
     preferences,
     progress,
@@ -216,12 +239,153 @@ export async function exportUserBackup(): Promise<UserBackupBundle> {
     bookmarks,
     watchLaterVideoIds: videoStates.filter((v) => v.watchLater).map((v) => v.videoId),
     watchedVideoIds: videoStates.filter((v) => v.watched).map((v) => v.videoId),
+    quizAttempts,
   };
 }
 
 export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 
-export async function importUserBackup(rawJson: string): Promise<{ importedItems: number }> {
+export function mergeBackupData(
+  current: {
+    preferences: UserPreferences;
+    progress: LessonProgress[];
+    srsCards: SrsCardState[];
+    notes: UserNote[];
+    collections: UserCollection[];
+    bookmarks: BookmarkEntry[];
+    videoStates: VideoStateEntry[];
+    quizAttempts: QuizAttemptEntry[];
+  },
+  incoming: UserBackupBundle,
+): {
+  preferences: UserPreferences;
+  progress: LessonProgress[];
+  srsCards: SrsCardState[];
+  notes: UserNote[];
+  collections: UserCollection[];
+  bookmarks: BookmarkEntry[];
+  videoStates: VideoStateEntry[];
+  quizAttempts: QuizAttemptEntry[];
+} {
+  // 1. Merge progress & notes via conflict-safe mergeSyncRecords (respecting manualStatusAt & dual note edits)
+  const localProgRecs: SyncRecord[] = current.progress.map((p) => ({
+    itemKey: `prog:${p.lessonId}`,
+    itemType: 'progress',
+    payloadJson: JSON.stringify(p),
+    updatedAt: p.updatedAt,
+    deleted: false,
+  }));
+  const incomingProgRecs: SyncRecord[] = incoming.progress.map((p) => ({
+    itemKey: `prog:${p.lessonId}`,
+    itemType: 'progress',
+    payloadJson: JSON.stringify(p),
+    updatedAt: p.updatedAt,
+    deleted: false,
+  }));
+  const mergedProgress = mergeSyncRecords(localProgRecs, incomingProgRecs).map(
+    (r) => JSON.parse(r.payloadJson) as LessonProgress,
+  );
+
+  const localNoteRecs: SyncRecord[] = current.notes.map((n) => ({
+    itemKey: `note:${n.id}`,
+    itemType: 'note',
+    payloadJson: JSON.stringify(n),
+    updatedAt: n.updatedAt,
+    deleted: false,
+  }));
+  const incomingNoteRecs: SyncRecord[] = incoming.notes.map((n) => ({
+    itemKey: `note:${n.id}`,
+    itemType: 'note',
+    payloadJson: JSON.stringify(n),
+    updatedAt: n.updatedAt,
+    deleted: false,
+  }));
+  const mergedNotes = mergeSyncRecords(localNoteRecs, incomingNoteRecs).map(
+    (r) => JSON.parse(r.payloadJson) as UserNote,
+  );
+
+  // 2. Merge collections by id with union of item arrays
+  const colMap = new Map<string, UserCollection>(current.collections.map((c) => [c.id, c]));
+  for (const col of incoming.collections) {
+    const prev = colMap.get(col.id);
+    if (!prev) {
+      colMap.set(col.id, col);
+    } else {
+      colMap.set(col.id, {
+        ...prev,
+        title: col.updatedAt > prev.updatedAt ? col.title : prev.title,
+        lessonIds: Array.from(new Set([...prev.lessonIds, ...col.lessonIds])),
+        videoIds: Array.from(new Set([...prev.videoIds, ...col.videoIds])),
+        questionIds: Array.from(new Set([...prev.questionIds, ...col.questionIds])),
+        updatedAt: col.updatedAt > prev.updatedAt ? col.updatedAt : prev.updatedAt,
+      });
+    }
+  }
+
+  // 3. Merge bookmarks, SRS cards, video states, and quiz attempts without dropping existing items
+  const bmMap = new Map<string, BookmarkEntry>(current.bookmarks.map((b) => [b.id, b]));
+  for (const b of incoming.bookmarks) {
+    const prev = bmMap.get(b.id);
+    if (!prev || b.updatedAt >= prev.updatedAt) bmMap.set(b.id, b);
+  }
+
+  const srsMap = new Map<string, SrsCardState>(current.srsCards.map((s) => [s.questionId, s]));
+  for (const s of incoming.srsCards) {
+    const prev = srsMap.get(s.questionId);
+    if (!prev || s.lastReviewedAt >= prev.lastReviewedAt) srsMap.set(s.questionId, s);
+  }
+
+  const now = new Date().toISOString();
+  const vsMap = new Map<string, VideoStateEntry>(current.videoStates.map((v) => [v.videoId, v]));
+  for (const vid of incoming.watchLaterVideoIds) {
+    const prev = vsMap.get(vid);
+    vsMap.set(vid, { videoId: vid, watchLater: true, watched: prev?.watched ?? false, updatedAt: now });
+  }
+  for (const vid of incoming.watchedVideoIds) {
+    const prev = vsMap.get(vid);
+    vsMap.set(vid, { videoId: vid, watchLater: prev?.watchLater ?? false, watched: true, updatedAt: now });
+  }
+
+  const qaMap = new Map<string, QuizAttemptEntry>(current.quizAttempts.map((q) => [q.id, q]));
+  for (const q of incoming.quizAttempts ?? []) {
+    if (!qaMap.has(q.id)) qaMap.set(q.id, q);
+  }
+
+  const newerPref =
+    Date.parse(incoming.preferences.updatedAt) > Date.parse(current.preferences.updatedAt)
+      ? incoming.preferences
+      : current.preferences;
+  const mergedPreferences: UserPreferences = {
+    ...DEFAULT_PREFERENCES,
+    ...newerPref,
+    preferredDomainIds: Array.from(
+      new Set([...current.preferences.preferredDomainIds, ...incoming.preferences.preferredDomainIds]),
+    ),
+    mutedTopicIds: Array.from(
+      new Set([...current.preferences.mutedTopicIds, ...incoming.preferences.mutedTopicIds]),
+    ),
+    boostedTopicIds: Array.from(
+      new Set([...current.preferences.boostedTopicIds, ...incoming.preferences.boostedTopicIds]),
+    ),
+    updatedAt: now,
+  };
+
+  return {
+    preferences: mergedPreferences,
+    progress: mergedProgress,
+    srsCards: Array.from(srsMap.values()),
+    notes: mergedNotes,
+    collections: Array.from(colMap.values()),
+    bookmarks: Array.from(bmMap.values()),
+    videoStates: Array.from(vsMap.values()),
+    quizAttempts: Array.from(qaMap.values()),
+  };
+}
+
+export async function importUserBackup(
+  rawJson: string,
+  mode: 'merge' | 'replace' = 'merge',
+): Promise<{ importedItems: number; mode: 'merge' | 'replace' }> {
   const parsedJson = parseBoundedJson(rawJson, {
     maxBytes: MAX_BACKUP_BYTES,
     maxDepth: 10,
@@ -232,30 +396,93 @@ export async function importUserBackup(rawJson: string): Promise<{ importedItems
 
   await kvDb.transaction(
     'rw',
-    [kvDb.preferences, kvDb.progress, kvDb.srsCards, kvDb.notes, kvDb.collections, kvDb.bookmarks, kvDb.videoStates],
+    [
+      kvDb.preferences,
+      kvDb.progress,
+      kvDb.srsCards,
+      kvDb.notes,
+      kvDb.collections,
+      kvDb.bookmarks,
+      kvDb.videoStates,
+      kvDb.quizAttempts,
+    ],
     async () => {
-      await kvDb.preferences.put({ key: 'user', ...bundle.preferences });
-      if (bundle.progress.length) await kvDb.progress.bulkPut(bundle.progress);
-      if (bundle.srsCards.length) await kvDb.srsCards.bulkPut(bundle.srsCards);
-      if (bundle.notes.length) await kvDb.notes.bulkPut(bundle.notes);
-      if (bundle.collections.length) await kvDb.collections.bulkPut(bundle.collections);
-      if (bundle.bookmarks.length) await kvDb.bookmarks.bulkPut(bundle.bookmarks);
+      if (mode === 'replace') {
+        await Promise.all([
+          kvDb.progress.clear(),
+          kvDb.srsCards.clear(),
+          kvDb.notes.clear(),
+          kvDb.collections.clear(),
+          kvDb.bookmarks.clear(),
+          kvDb.videoStates.clear(),
+          kvDb.quizAttempts.clear(),
+        ]);
+        await kvDb.preferences.put({ key: 'user', ...DEFAULT_PREFERENCES, ...bundle.preferences });
+        if (bundle.progress.length) await kvDb.progress.bulkPut(bundle.progress);
+        if (bundle.srsCards.length) await kvDb.srsCards.bulkPut(bundle.srsCards);
+        if (bundle.notes.length) await kvDb.notes.bulkPut(bundle.notes);
+        if (bundle.collections.length) await kvDb.collections.bulkPut(bundle.collections);
+        if (bundle.bookmarks.length) await kvDb.bookmarks.bulkPut(bundle.bookmarks);
+        if (bundle.quizAttempts.length) await kvDb.quizAttempts.bulkPut(bundle.quizAttempts);
 
-      const now = new Date().toISOString();
-      const videoMap = new Map<string, VideoStateEntry>();
-      for (const vid of bundle.watchLaterVideoIds) {
-        videoMap.set(vid, { videoId: vid, watchLater: true, watched: false, updatedAt: now });
+        const now = new Date().toISOString();
+        const videoMap = new Map<string, VideoStateEntry>();
+        for (const vid of bundle.watchLaterVideoIds) {
+          videoMap.set(vid, { videoId: vid, watchLater: true, watched: false, updatedAt: now });
+        }
+        for (const vid of bundle.watchedVideoIds) {
+          const prev = videoMap.get(vid);
+          videoMap.set(vid, {
+            videoId: vid,
+            watchLater: prev?.watchLater ?? false,
+            watched: true,
+            updatedAt: now,
+          });
+        }
+        if (videoMap.size > 0) await kvDb.videoStates.bulkPut(Array.from(videoMap.values()));
+        return;
       }
-      for (const vid of bundle.watchedVideoIds) {
-        const prev = videoMap.get(vid);
-        videoMap.set(vid, {
-          videoId: vid,
-          watchLater: prev?.watchLater ?? false,
-          watched: true,
-          updatedAt: now,
-        });
-      }
-      if (videoMap.size > 0) await kvDb.videoStates.bulkPut(Array.from(videoMap.values()));
+
+      const [curPrefRow, curProg, curSrs, curNotes, curCols, curBms, curVs, curQa] = await Promise.all([
+        kvDb.preferences.get('user'),
+        kvDb.progress.toArray(),
+        kvDb.srsCards.toArray(),
+        kvDb.notes.toArray(),
+        kvDb.collections.toArray(),
+        kvDb.bookmarks.toArray(),
+        kvDb.videoStates.toArray(),
+        kvDb.quizAttempts.toArray(),
+      ]);
+      const curPref = curPrefRow
+        ? (() => {
+            const { key: _k, ...rest } = curPrefRow;
+            void _k;
+            return { ...DEFAULT_PREFERENCES, ...rest };
+          })()
+        : DEFAULT_PREFERENCES;
+
+      const merged = mergeBackupData(
+        {
+          preferences: curPref,
+          progress: curProg,
+          srsCards: curSrs,
+          notes: curNotes,
+          collections: curCols,
+          bookmarks: curBms,
+          videoStates: curVs,
+          quizAttempts: curQa,
+        },
+        bundle,
+      );
+
+      await kvDb.preferences.put({ key: 'user', ...merged.preferences });
+      if (merged.progress.length) await kvDb.progress.bulkPut(merged.progress);
+      if (merged.srsCards.length) await kvDb.srsCards.bulkPut(merged.srsCards);
+      if (merged.notes.length) await kvDb.notes.bulkPut(merged.notes);
+      if (merged.collections.length) await kvDb.collections.bulkPut(merged.collections);
+      if (merged.bookmarks.length) await kvDb.bookmarks.bulkPut(merged.bookmarks);
+      if (merged.videoStates.length) await kvDb.videoStates.bulkPut(merged.videoStates);
+      if (merged.quizAttempts.length) await kvDb.quizAttempts.bulkPut(merged.quizAttempts);
     },
   );
 
@@ -265,7 +492,9 @@ export async function importUserBackup(rawJson: string): Promise<{ importedItems
       bundle.srsCards.length +
       bundle.notes.length +
       bundle.collections.length +
-      bundle.bookmarks.length,
+      bundle.bookmarks.length +
+      (bundle.quizAttempts?.length ?? 0),
+    mode,
   };
 }
 
