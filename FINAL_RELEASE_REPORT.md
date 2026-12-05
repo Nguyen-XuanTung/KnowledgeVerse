@@ -12,7 +12,7 @@
 - Bài học xuất bản: 576 bài độc lập (480 khám phá, 96 chuyên sâu Deep Dive), 0 bài nháp.
 - Kiểm tra hiểu biết và phản biện: 1200 câu hỏi có căn cứ, 300 phân tích Hiểu lầm và Sự thật, 30 Câu hỏi lớn.
 - Khám phá trực quan và tương tác: 40 dòng thời gian, 30 bản đồ chuyên đề, 60 phòng thí nghiệm tương tác (54 mô hình định lượng, 6 mô hình minh họa cơ chế).
-- Tài nguyên hình ảnh đã xuất bản: 56 (gồm 28 ảnh tư liệu thực tế, 3 sơ đồ raster và 25 sơ đồ SVG nguyên bản; đã kiểm định ngữ nghĩa: 15/56).
+- Tài nguyên hình ảnh đã xuất bản: 103 (gồm 53 ảnh tư liệu thực tế, 5 sơ đồ raster và 45 sơ đồ SVG nguyên bản; đã kiểm định ngữ nghĩa: 33/103).
 - Thư viện video: 72 video khả dụng (Tiếng Việt: 3, Tiếng Anh: 69; nhúng `youtube-nocookie`: 72, liên kết ngoài: 0; phụ đề Việt xác minh: 72).
 - Nguồn và tuyên bố: 102 nguồn, 1202 tuyên bố đối chiếu (0 `human_reviewed`).
 

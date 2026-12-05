@@ -32,6 +32,7 @@ export function FigureLightbox({ asset }: { asset: AssetRecord }) {
           width={asset.dimensions.width}
           height={asset.dimensions.height}
           loading="lazy"
+          decoding="async"
           style={{ width: '100%', maxHeight: '420px', objectFit: 'contain', margin: '0 auto', cursor: 'zoom-in' }}
           onClick={() => {
             setZoom(1);
@@ -91,7 +92,7 @@ export function FigureLightbox({ asset }: { asset: AssetRecord }) {
               </button>
             </div>
           </div>
-          <div style={{ flex: 1, overflow: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ flex: 1, overflow: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center', touchAction: 'pinch-zoom pan-x pan-y' }}>
             <img
               src={asset.localPath}
               alt={asset.altVi}

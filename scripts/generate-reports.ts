@@ -208,6 +208,57 @@ function main() {
     simulations: `${stats.simulationsQuantitative} quantitative + ${stats.simulationsIllustrative} illustrative = ${stats.simulationsTotal}`,
     quizzes: stats.quizzes,
   });
+
+  // 8. IMAGE_CREDITS.md & ASSET_MANIFEST.json (single canonical source)
+  const cleanCell = (s: string) =>
+    s
+      .replace(/\|/g, ',')
+      .replace(/\u2014|\u2013/g, ',')
+      .replace(/\s-\s/g, ', ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  const publishedAssets = corpus.assets.filter(
+    (a) => a.reviewStatus !== 'draft' && a.commercialReuseStatus !== 'excluded_nc',
+  );
+  const creditRows = publishedAssets.map(
+    (a) =>
+      `| \`${a.assetId}\` | ${cleanCell(a.title)} | ${a.mediaKind} | ${cleanCell(a.creator)} | ${a.license} | ${cleanCell(a.attribution)} | ${a.semanticAuditStatus} | ${a.sourceUrl} |`,
+  );
+  fs.writeFileSync(
+    path.join(ROOT_DIR, 'IMAGE_CREDITS.md'),
+    [
+      '# Nguồn và ghi công tài nguyên hình ảnh',
+      '',
+      'Generated directly from canonical `assets` registries (`scripts/generate-reports.ts`).',
+      '',
+      '| Asset ID | Title | Kind | Creator | License | Attribution | Semantic Audit | Source URL |',
+      '| --- | --- | --- | --- | --- | --- | --- | --- |',
+      ...creditRows,
+      '',
+    ].join('\n'),
+    'utf8',
+  );
+
+  fs.writeFileSync(
+    path.join(ROOT_DIR, 'ASSET_MANIFEST.json'),
+    JSON.stringify(
+      {
+        generatedAt: new Date().toISOString(),
+        totalAssets: publishedAssets.length,
+        breakdown: {
+          photoRaster: stats.assetsPhotoRaster,
+          diagramRaster: stats.assetsDiagramRaster,
+          svgVector: stats.assetsSvgVector,
+          semanticallyAudited: stats.assetsSemanticallyAudited,
+        },
+        assets: publishedAssets,
+      },
+      null,
+      2,
+    ) + '\n',
+    'utf8',
+  );
 }
 
 main();
