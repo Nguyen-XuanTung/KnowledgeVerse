@@ -1,4 +1,4 @@
-import { Compass, FlaskConical, Home, Library, Moon, RefreshCw, Search, Settings, Sun } from 'lucide-react';
+import { Compass, ExternalLink, FlaskConical, Home, Library, Moon, RefreshCw, Search, Settings, Sun } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { applyPwaUpdate, subscribePwaUpdate } from '../../infrastructure/pwaUpdater.ts';
@@ -81,6 +81,15 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
             <Link to="/settings" className="icon-btn" aria-label="Cài đặt và đồng bộ">
               <Settings size={18} aria-hidden="true" />
             </Link>
+            <a
+              href="https://lifehub.hanpath.workers.dev"
+              className="icon-btn"
+              aria-label="Quay lại LifeHub"
+              title="LifeHub"
+              onClick={() => window.dispatchEvent(new Event('kv:flush-progress'))}
+            >
+              <ExternalLink size={18} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </header>

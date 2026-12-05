@@ -84,8 +84,11 @@ export function subscribePwaUpdate(listener: UpdateListener): () => void {
 }
 
 export function applyPwaUpdate(): void {
+  window.dispatchEvent(new Event('kv:flush-progress'));
   if (swReg?.waiting) {
     swReg.waiting.postMessage({ type: 'SKIP_WAITING' });
   }
-  window.location.reload();
+  setTimeout(() => {
+    window.location.reload();
+  }, 60);
 }

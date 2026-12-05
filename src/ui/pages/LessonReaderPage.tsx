@@ -176,18 +176,38 @@ export function LessonReaderPage() {
   useEffect(() => {
     if (!lesson) return;
     let timer: ReturnType<typeof setTimeout> | null = null;
-    const onScroll = () => {
+    const computeRatio = () => {
       const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, window.scrollY / docH));
+      return Math.min(1, Math.max(0, window.scrollY / docH));
+    };
+    const flushNow = () => {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      void persistLessonProgress(lesson.id, mode, computeRatio());
+    };
+    const onScroll = () => {
+      const ratio = computeRatio();
       setScrollPct(Math.round(ratio * 100));
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => {
+        timer = null;
         void persistLessonProgress(lesson.id, mode, ratio);
       }, 400);
     };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        flushNow();
+      }
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('kv:flush-progress', flushNow);
+    document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('kv:flush-progress', flushNow);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       if (timer) clearTimeout(timer);
     };
   }, [lesson, mode]);
