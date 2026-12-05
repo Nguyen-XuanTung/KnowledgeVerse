@@ -1,0 +1,318 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-001",
+    "slug": "neu-tung-dong-xu-cong-bang-mot-trieu-lan-moi-ngay",
+    "question": "Nếu bạn tung một đồng xu công bằng 1 triệu lần mỗi ngày?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-20", "dom-16"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Quy luật xác suất Bernoulli và độ dài chuỗi cực đại",
+    "hypothesisSummary": "Phân tích phân bố nhị thức, định luật số lớn và hiện tượng tập trung chuỗi đồng nhất khi lặp lại 1.000.000 phép thử tung đồng xu công bằng độc lập (p = 0,5) mỗi ngày.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Tỷ lệ tổng thể mặt ngửa sẽ nằm cực sát mức 50% (sai lệch chuẩn chỉ ~0,05%)?",
+        "verdictVi": "Đúng theo định luật số lớn: độ lệch chuẩn của tỷ lệ mẫu thu hẹp theo 1 / sqrt(N).",
+        "isPlausible": true
+      },
+      {
+        "label": "Hầu như chắc chắn xuất hiện một chuỗi dài 19 đến 20 lần mặt ngửa liên tiếp?",
+        "verdictVi": "Đúng với lý thuyết chuỗi Bernoulli: độ dài chuỗi cực đại kỳ vọng xấp xỉ log2(N) ~ 19,9.",
+        "isPlausible": true
+      },
+      {
+        "label": "Sau khi thấy 15 mặt ngửa liên tiếp, lần tung thứ 16 có xác suất ra sấp cao hơn 99%?",
+        "verdictVi": "Sai lầm kinh điển (ngụy biện con bạc): đồng xu không có trí nhớ nên xác suất lần tiếp theo vẫn đúng 50%.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử thực hiện chuỗi 1.000.000 lần tung đồng xu mỗi ngày bằng máy tung tốc độ cao hoặc mô phỏng ngẫu nhiên chuẩn xác."
+      ],
+      "unchanged": [
+        "Các lần tung hoàn toàn độc lập thống kê với xác suất mặt ngửa p = 0,5 và mặt sấp q = 0,5, không chịu sai lệch cơ học từ bàn tay người."
+      ],
+      "parameters": [
+        {
+          "name": "Số phép thử Bernoulli mỗi ngày",
+          "symbol": "N",
+          "value": "1.000.000",
+          "unit": "lần tung",
+          "basis": "assumed",
+          "sourceId": "src-wi-26"
+        },
+        {
+          "name": "Độ lệch chuẩn số mặt ngửa tuyệt đối",
+          "symbol": "sigma_k",
+          "value": "500",
+          "unit": "lần",
+          "basis": "derived",
+          "sourceId": "src-wi-26"
+        },
+        {
+          "name": "Độ dài chuỗi mặt ngửa liên tiếp kỳ vọng",
+          "symbol": "E[L_max]",
+          "value": "18,9",
+          "unit": "lần liên tiếp",
+          "basis": "derived",
+          "uncertainty": "thực tế phổ biến từ 18 đến 21 lần",
+          "sourceId": "src-wi-26"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật số lớn và hội tụ tỷ lệ phân bố nhị thức B(N, 0,5)",
+      "Phân bố độ dài chuỗi cực đại trong chuỗi phép thử Bernoulli độc lập (xấp xỉ log2 N)",
+      "Tính chất phi trí nhớ của các biến cố độc lập và bác bỏ ngụy biện con bạc"
+    ],
+    "shortAnswer": "Nếu tung đồng xu công bằng 1 triệu lần mỗi ngày, tỷ lệ mặt ngửa cả ngày gần như luôn nằm gọn trong khoảng 49,9% đến 50,1% nhờ định luật số lớn. Nhưng điều gây ngạc nhiên nhất với trực giác là ngay trong dãy kết quả cực kỳ cân đối đó, gần như ngày nào bạn cũng chứng kiến ít nhất một chuỗi dài 19 đến 20 lần mặt ngửa liên tiếp (xác suất trong một lượt riêng lẻ chỉ là một phần triệu, nhưng thử một triệu lần thì chuyện hiếm ấy trở thành tất yếu).",
+    "quickLayer": "Trực giác con người thường nghĩ ngẫu nhiên phải trông đều đặn như sấp rồi ngửa xen kẽ nhau, nên khi thấy 18 mặt ngửa ra liền một mạch, ta lập tức nghi ngờ đồng xu có nam châm hoặc ma thuật. Thực tế toán học chứng minh điều ngược lại: trong chuỗi 1 triệu lần tung độc lập, xác suất KHÔNG xuất hiện chuỗi 18 mặt ngửa liên tiếp còn thấp hơn rất nhiều so với việc gặp nó. Trong khi tỷ lệ chung tiến cực sát 50% với sai lệch chỉ vài trăm lần trên một triệu, những cụm trùng lặp cục bộ lại tự nhiên phình dài ra theo hàm logarit.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn chụp ảnh một triệu hạt mưa rơi ngẫu nhiên lên sân gạch rộng lớn. Nhìn tổng thể cả sân, mật độ nước phân bố gần như đều nhau tăm tắp, nhưng nếu soi kỹ từng viên gạch, chắc chắn có vài chỗ hai ba hạt rơi trúng sát nhau thành cụm dày bất thường mà chẳng cần lực hút nào kéo chúng lại.",
+      "mechanism": "Với $N = 10^6$ lần tung và $p = 0,5$, phân bố số lượng mặt ngửa tuân theo phân bố nhị thức có giá trị trung bình $500.000$ và độ lệch chuẩn $\\sigma = \\sqrt{N p (1-p)} = 500$. Điều này giải thích hai hiện tượng tưởng chừng mâu thuẫn: sai số tương đối $\\sigma / N = 0,05\\%$ co nhỏ sát mức 0, nhưng sai số tuyệt đối (khoảng chênh lệch hàng trăm lần giữa sấp và ngửa) lại tăng lên theo $\\sqrt{N}$. Đồng thời, để xuất hiện một chuỗi $k$ mặt ngửa liên tiếp bắt đầu ở một vị trí ngẫu nhiên, xác suất là $2^{-k}$; khi có tới gần $10^6$ điểm khởi đầu tiềm năng dọc theo dãy kết quả, giá trị $k$ mà $N \\cdot 2^{-k} \\approx 1$ rơi đúng vào $k \\approx \\log_2(10^6) \\approx 19,9$.",
+      "consequences": "Quy luật này là công cụ quan trọng giúp giới thống kê và kiểm toán phát hiện dữ liệu bị làm giả. Khi giảng viên yêu cầu sinh viên tự bịa một chuỗi 200 lần tung xu ngẫu nhiên bằng đầu óc, hầu hết mọi người đều vô thức né tránh việc viết ra 5 hay 6 chữ Ngửa liên tiếp vì cảm thấy quá giả tạo; chính sự thiếu vắng chuỗi dài đặc trưng đó lại tố cáo ngay đó là dãy số do con người tự nghĩ ra chứ không phải ngẫu nhiên thật.",
+      "surprisingFinding": "Nếu bạn tung bằng tay và bắt lại trên không thay vì để đồng xu nảy tự do trên bàn cứng, nghiên cứu cơ học của Persi Diaconis cho thấy đồng xu hơi thiên về giữ nguyên mặt xuất phát ở tỷ lệ khoảng 50,8% do trục quay đảo nhẹ, đòi hỏi hơn 250.000 lần tung mới phát hiện rõ độ lệch nhỏ xíu này."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi $L_{\\max}$ là độ dài chuỗi mặt ngửa dài nhất trong $N$ phép thử Bernoulli độc lập với $p = 0,5$. Theo định lý Erdős-Rényi cho chuỗi nhị phân ngẫu nhiên, khi $N$ lớn thì phân bố của $L_{\\max}$ tập trung rất hẹp quanh giá trị kỳ vọng $\\mathbb{E}[L_{\\max}] \\approx \\log_2(N) - 1 + \\frac{\\gamma}{\\ln 2} - \\frac{1}{2} \\approx \\log_2(N) - 0,67$, trong đó $\\gamma \\approx 0,5772$ là hằng số Euler-Mascheroni. Với $N = 10^6$, $\\log_2(10^6) \\approx 19,93$, nên $\\mathbb{E}[L_{\\max}] \\approx 19,26$ và xác suất gặp ít nhất một chuỗi dài $19$ mặt ngửa liên tiếp vượt quá $60\\%$. Phương sai của $L_{\\max}$ không tăng theo $N$ mà giữ ổn định quanh $3,5$, tức hầu hết các ngày kết quả chuỗi dài nhất chỉ dao động quanh $17$ đến $22$.",
+      "sensitivityAndEdgeCases": "Nếu tăng lên $N = 10^9$ lần tung (chẳng hạn 1 tỷ người mỗi người tung 1 lần mỗi ngày), tỷ lệ tổng quát hội tụ với sai lệch chuẩn chỉ $0,0016\\%$ nhưng chuỗi dài nhất kỳ vọng vọt lên $\\approx 29$ mặt giống nhau liên tiếp. Ngược lại, nếu đồng xu bị uốn cong nhẹ tạo thiên lệch nhỏ $p = 0,52$, thì với $N = 10^6$, kỳ vọng số mặt ngửa là $520.000 \\pm 500$, lệch khỏi $500.000$ tới $40$ độ lệch chuẩn nên phép kiểm định thống kê phát hiện gian lận dễ dàng ngay lập tức.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Xét cả hai mặt Ngửa hoặc Sấp liên tiếp): Số điểm khởi đầu hợp lệ tăng gấp đôi, đẩy độ dài chuỗi đồng nhất dài nhất (chỉ cần cùng mặt) tăng thêm 1 đơn vị lên trung bình ~20,3 lần liên tiếp.",
+        "Kịch bản 2 (Ứng dụng trong đánh giá rủi ro tài chính và thời tiết): Một sự kiện xác suất 1/1.000 mỗi ngày tưởng như cực hiếm nhưng trong mẫu 10.000 ngày quan sát trên 100 khu vực sẽ xuất hiện hàng trăm lần theo cùng quy luật tích lũy phép thử."
+      ],
+      "limitations": "Mô hình lý tưởng giả định các lần tung hoàn toàn độc lập và máy tung không gây mòn mép đồng xu làm dịch chuyển trọng tâm sau hàng trăm nghìn lần va đập cơ học."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-001",
+      "title": "Tính sai lệch chuẩn và độ dài chuỗi cực đại cho 1 triệu lần tung đồng xu",
+      "modelType": "probabilistic",
+      "formulaLatex": "\\sigma_p = \\frac{0,5}{\\sqrt{N}} \\quad ; \\quad \\mathbb{E}[L_{\\max}] \\approx \\log_2(N) - 0,67",
+      "steps": [
+        {
+          "label": "Bước 1: Tính sai số chuẩn của tỷ lệ mặt ngửa với N = 1.000.000",
+          "expression": "sigma_p = 0,5 / sqrt(1.000.000)",
+          "result": "0,0005 (0,05%)",
+          "note": "99,7% các ngày có tỷ lệ mặt ngửa nằm trong khoảng 49,85% đến 50,15%"
+        },
+        {
+          "label": "Bước 2: Tính sai lệch chuẩn theo số lượng tuyệt đối",
+          "expression": "sigma_k = 1.000.000 x 0,0005",
+          "result": "500 lần tung",
+          "note": "Số lượng tuyệt đối vẫn dao động hàng trăm lần dù tỷ lệ phần trăm cực sát 50%"
+        },
+        {
+          "label": "Bước 3: Ước lượng độ dài chuỗi mặt ngửa dài nhất kỳ vọng trong ngày",
+          "expression": "E[L_max] = log2(1.000.000) - 0,67 = 19,93 - 0,67",
+          "result": "~ 19,3 lần liên tiếp",
+          "note": "Nếu tính cả chuỗi sấp lẫn ngửa, độ dài chuỗi dài nhất trung bình vượt 20 lần"
+        }
+      ],
+      "uncertaintyRange": "Độ dài chuỗi cực đại thực tế mỗi ngày dao động quanh 17 đến 22 lần với độ lệch chuẩn ~1,87 bước bất chấp N lớn tới đâu.",
+      "independentCheck": "Kiểm chứng: xác suất thấy 1 chuỗi cụ thể dài 20 là 2^-20 = 1/1.048.576; chia cho quy mô 1.000.000 lần tung cho kỳ vọng khoảng 0,5 lần xuất hiện chuỗi rời rạc mỗi ngày, khớp định lý Erdős-Rényi."
+    },
+    "heroAssetId": "diag-wi-043-coin-streak-law",
+    "visualAssetIds": [
+      "diag-wi-043-coin-streak-law",
+      "comic-wi-20"
+    ],
+    "videoIds": ["AYnJv68T3MM"],
+    "simulationId": "sim-wi-20",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-01",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh nghịch lý ngày sinh với sự bất ngờ của trực giác con người trước tổ hợp xác suất lớn."
+      },
+      {
+        "lessonId": "les-04-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại định luật số lớn, phân bố chuẩn và bẫy xác suất có điều kiện."
+      },
+      {
+        "lessonId": "les-04-14",
+        "relation": "analogous_hypothesis",
+        "noteVi": "Liên hệ nguyên lý Dirichlet đảm bảo xuất hiện cấu trúc lặp lại khi tập mẫu đủ lớn."
+      },
+      {
+        "lessonId": "les-04-13",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu mô hình chuyển trạng thái Markov dùng để tính xác suất xuất hiện chuỗi mẫu."
+      }
+    ],
+    "aliases": [
+      "tung dong xu 1 trieu lan",
+      "tai sao co chuoi 20 mat ngua lien tiep",
+      "nguy bien con bac va quy luat so lon"
+    ],
+    "tags": ["xác suất", "định luật số lớn", "chuỗi Bernoulli", "ngụy biện con bạc"],
+    "claimIds": ["clm-wi-20-001-a", "clm-wi-20-001-b"],
+    "sourceIds": ["src-wi-26", "src-wi-09"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-002",
+    "slug": "neu-nhan-loai-dung-he-co-so-12-thay-cho-co-so-10",
+    "question": "Nếu toàn nhân loại dùng hệ thống đếm cơ số 12 thay cho hệ thập phân cơ số 10?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-20", "dom-16"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng số học biểu diễn và quy ước đo lường",
+    "hypothesisSummary": "So sánh cấu trúc biểu diễn số học, phân số thường gặp và đơn vị đo lường khi toàn xã hội sử dụng hệ đếm thập nhị phân (cơ số 12) thay vì hệ thập phân phổ biến ngày nay.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Các phân số quen thuộc như 1/3 và 1/4 đều biểu diễn gọn không lặp vô hạn trong cơ số 12?",
+        "verdictVi": "Chính xác toán học: trong cơ số 12, 1/3 viết là 0,4 còn 1/4 viết là 0,3 và 1/6 viết là 0,2.",
+        "isPlausible": true
+      },
+      {
+        "label": "Các định lý bản chất như số nguyên tố vô hạn hay tính vô tỷ của số pi sẽ thay đổi?",
+        "verdictVi": "Không bao giờ thay đổi: hệ cơ số chỉ là cách ghi ký hiệu trên giấy, không làm thay đổi tính chất nội tại của con số.",
+        "isPlausible": false
+      },
+      {
+        "label": "Dấu hiệu nhận biết chia hết cho 5 trong hệ cơ số 12 trở nên bất tiện hơn cơ số 10?",
+        "verdictVi": "Đúng về số học đồng dư: vì 5 không phải ước của 12 nên phân số 1/5 trở thành chuỗi tuần hoàn vô hạn trong cơ số 12.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định toàn bộ hệ thống giáo dục, tiền tệ, đo lường khoa học và ký hiệu chữ số sử dụng 12 chữ số (từ 0 đến 9 kèm hai ký hiệu cho giá trị mười và mười một) theo lũy thừa của 12."
+      ],
+      "unchanged": [
+        "Giữ nguyên các tiên đề số học Peano, tính chất số nguyên tố, giá trị thực của các hằng số toán học (pi, e, căn bậc hai của 2) và kiến trúc phần cứng máy tính dùng cơ số 2."
+      ],
+      "parameters": [
+        {
+          "name": "Số lượng ước số thực sự của cơ số 12",
+          "symbol": "d(12)",
+          "value": "4",
+          "unit": "ước (2, 3, 4, 6)",
+          "basis": "derived",
+          "sourceId": "src-wi-26"
+        },
+        {
+          "name": "Số lượng ước số thực sự của cơ số 10",
+          "symbol": "d(10)",
+          "value": "2",
+          "unit": "ước (2, 5)",
+          "basis": "derived",
+          "sourceId": "src-wi-26"
+        },
+        {
+          "name": "Biểu diễn số 100 thập phân trong cơ số 12",
+          "symbol": "100_10",
+          "value": "84_12",
+          "unit": "ký hiệu cơ số 12",
+          "basis": "derived",
+          "sourceId": "src-wi-09"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định lý biểu diễn vị trí số học theo cơ số nguyên dương b >= 2",
+      "Điều kiện phân số tối giản a/q có biểu diễn hữu hạn (mọi ước nguyên tố của q phải là ước của cơ số b)",
+      "Tính bất biến của cấu trúc đại số và giải tích trước phép đổi hệ ký hiệu số"
+    ],
+    "shortAnswer": "Nếu loài người dùng hệ đếm cơ số 12 ngay từ đầu thay cho cơ số 10, phép chia chẵn thường ngày trở nên gọn gàng hơn hẳn vì số 12 chia hết cho cả 2, 3, 4 và 6 (gấp đôi số ước thực sự của 10). Trong hệ thống này, một phần ba viết gọn là 0,4 còn một phần tư là 0,3 thay vì số lẻ dài 0,333... như hiện nay. Tuy nhiên, các định lý toán học bản chất như tính vô tỷ của số pi hay quy luật vật lý không hề thay đổi, và việc đổi ngược lại ở thời đại số hóa hiện nay gần như bất khả thi vì chi phí chuyển đổi hạ tầng khổng lồ.",
+    "quickLayer": "Con số 10 trở thành chuẩn mực toàn cầu chủ yếu vì tai nạn sinh học: loài người có 10 ngón trên hai bàn tay chứ không phải vì 10 là con số toán học tối ưu. Xét thuần túy về khả năng chia đều đồ vật hay tính nhẩm thương mại, số 12 vượt trội hơn vì 12 = 2^2 x 3, cho phép chia phần ba, phần tư và phần sáu thành những số cực ngắn gọn. Dấu tích của tư duy cơ số 12 vẫn còn in đậm trong đời sống ngày nay qua 12 tháng trong năm, mặt đồng hồ 12 giờ, một tá gồm 12 món và góc tròn 360 độ (bội số đẹp của 12).",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn cắt một chiếc bánh sinh nhật chia đều cho 3 người hoặc 4 người bạn. Với hộp 10 miếng bánh (hệ 10), chia cho 3 hoặc 4 đều bị lẻ phải bẻ vụn miếng bánh; nhưng với hộp 12 miếng bánh (một tá), cả nhóm 2, 3, 4 hay 6 người đều nhận được số miếng nguyên vẹn hoàn hảo.",
+      "mechanism": "Một phân số tối giản $p/q$ chỉ viết được thành số thập phân hữu hạn trong cơ số $b$ khi mọi thừa số nguyên tố của mẫu số $q$ đều nằm trong tập thừa số nguyên tố của $b$. Với hệ thập phân $b = 10 = 2 \\times 5$, chỉ các mẫu số cấu thành từ $2$ và $5$ (như $1/2, 1/4, 1/5, 1/8$) mới chấm dứt, còn ngay cả phân số cực phổ biến là $1/3$ cũng bị lặp vô hạn $0,333...$. Với cơ số $b = 12 = 2^2 \\times 3$, các phân số có mẫu $2, 3, 4, 6, 8, 9, 12$ đều dừng gọn chỉ sau một hoặc hai chữ số sau dấu phẩy (ví dụ $1/3 = 0,4_{12}$, $1/4 = 0,3_{12}$, $1/8 = 0,16_{12}$, $1/9 = 0,14_{12}$).",
+      "consequences": "Trong một nền văn minh dùng cơ số 12, bảng cửu chương cần ghi nhớ $12 \\times 12 = 144$ ô tính (nhiều hơn $100$ ô của hệ 10 khoảng $44\\%$) nhưng phép chia tỷ lệ thương mại và đo lường kỹ thuật nhẹ nhàng hơn rõ rệt. Toàn bộ hệ thống đo lường quốc tế SI có thể đã định nghĩa các tiền tố nhân theo $12^3 = 1.728$ thay vì $10^3 = 1.000$. Tuy vậy, con người vẫn không đổi bỏ máy tính nhị phân (cơ số 2) vì mạch điện tử hai trạng thái tắt mở dễ chống nhiễu nhất, dù việc chuyển đổi giữa nhị phân (cơ số 2) và cơ số 12 hoặc 16 có độ tương thích ước số 4 rất tốt.",
+      "surprisingFinding": "Nhiều ngôn ngữ và nền văn hóa cổ đại thực sự đã dùng đốt ngón tay để đếm theo cơ số 12: chỉ cần dùng ngón cái trên một bàn tay chạm lần lượt vào 12 đốt của 4 ngón còn lại, đồng thời bàn tay kia ghi nhớ số vòng đếm tới 60 hoặc 144."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Trong hệ vị trí cơ số $b$, giá trị thực của chuỗi ký hiệu $(d_k \\dots d_0, d_{-1} d_{-2} \\dots)_b$ bằng $\\sum_{i=-\\infty}^{k} d_i b^i$. Khả năng biểu diễn hữu hạn của $1/q$ tương đương điều kiện tồn tại số nguyên dương $m$ sao cho $q \\mid b^m$. Với $b = 12$, phân tích thừa số nguyên tố là $2^2 \\cdot 3$, giúp rút ngắn chiều dài chuỗi phân số tuần hoàn cho hầu hết phân số mẫu nhỏ trừ bội của $5$ và $7$: chẳng hạn $(1/5)_{10} = (0,24972497\\dots)_{12}$ và $(1/7)_{10} = (0,186A35\\dots)_{12}$ với $A$ ký hiệu giá trị $10$. Mặt khác, các dấu hiệu chia hết chuyển dịch tương ứng: số chia hết cho $11$ ($B_{12}$) được kiểm tra bằng tổng chữ số (tương tự chia hết cho $9$ trong hệ $10$), còn chia hết cho $2, 3, 4, 6, 12$ chỉ cần nhìn duy nhất chữ số tận cùng.",
+      "sensitivityAndEdgeCases": "Dù số 12 chia đẹp các phân số phổ thông, số nguyên tố như 5 lại mất lợi thế nhận biết tức thời ở chữ số cuối (chữ số cuối chia hết cho 0 hoặc 5 chỉ đúng ở cơ số 10). Nếu chọn cơ số 60 như người Babylon cổ đại (tích của 2^2 x 3 x 5), gần như mọi phân số quen thuộc 1/2, 1/3, 1/4, 1/5, 1/6 đều chẵn đẹp, nhưng cái giá phải trả là học sinh buộc phải thuộc bảng cửu chương gần 60 chữ số riêng biệt.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Tiến hóa sinh học có 6 ngón tay mỗi bàn tay): Hệ cơ số 12 chắc chắn trở thành chuẩn mực tự nhiên của nhân loại ngay từ thời tiền sử, đồng bộ hoàn toàn với đồng hồ 12 giờ và lịch 12 tháng.",
+        "Kịch bản 2 (Kế hoạch cải cách sang cơ số 12 trong thế giới hiện đại): Đòi hỏi thay thế toàn bộ biển báo tốc độ, đồng hồ đo điện nước, máy tính bỏ túi, sách giáo khoa, chuẩn kế toán ngân hàng và phần mềm hiển thị toàn cầu với chi phí khổng lồ vượt xa lợi ích chia phân số."
+      ],
+      "limitations": "Sự đánh đổi giữa kích thước bảng cửu chương (100 so với 144 cặp nhân) và sự tiện lợi chia hết chỉ phản ánh thói quen tính toán bằng tay của con người, gần như không ảnh hưởng tới tốc độ tính toán của bộ vi xử lý điện tử hiện đại."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-002",
+      "title": "Đối chiếu biểu diễn các phân số đơn vị trong cơ số 10 và cơ số 12",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "x = \\sum_{j=1}^{m} d_{-j} \\cdot 12^{-j}",
+      "steps": [
+        {
+          "label": "Bước 1: Biểu diễn phân số 1/3 trong cơ số 12",
+          "expression": "1/3 = 4 / 12 = 4 x 12^-1",
+          "result": "0,4 (cơ số 12)",
+          "note": "Chấm dứt sau đúng 1 chữ số thập phân thay vì lặp vô hạn 0,333... như hệ 10"
+        },
+        {
+          "label": "Bước 2: Biểu diễn phân số 1/4 và 1/6 trong cơ số 12",
+          "expression": "1/4 = 3 / 12 ; 1/6 = 2 / 12",
+          "result": "0,3 và 0,2 (cơ số 12)",
+          "note": "Cả 1/2, 1/3, 1/4, 1/6 đều chỉ cần đúng một chữ số sau dấu phẩy"
+        },
+        {
+          "label": "Bước 3: Biểu diễn phân số 1/5 trong cơ số 12 (mặt đánh đổi)",
+          "expression": "1/5 = 2/12 + 4/144 + 9/1728 + 7/20736 + ...",
+          "result": "0,(2497) lặp vô hạn (cơ số 12)",
+          "note": "Vì 5 không là ước của 12 nên phép chia 5 trở nên dài hơn hệ 10"
+        }
+      ],
+      "uncertaintyRange": "Không có sai số đo đạc vì đây là biến đổi đại số chính xác theo định lý chia Euclid trong cơ số 12.",
+      "independentCheck": "Kiểm chứng bằng giá trị thực: 4/12 = 1/3; 3/12 = 1/4; (2 x 12^3 + 4 x 12^2 + 9 x 12 + 7) / (12^4 - 1) = 4.147 / 20.735 = 1/5 chính xác tuyệt đối."
+    },
+    "heroAssetId": "diag-wi-044-base12-vs-10",
+    "visualAssetIds": [
+      "diag-wi-044-base12-vs-10",
+      "comic-wi-20"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-11",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại số học đồng dư và tính chất chia hết theo ước nguyên tố."
+      },
+      {
+        "lessonId": "les-04-02",
+        "relation": "contrasts_case",
+        "noteVi": "Phân biệt quy luật toán học bất biến với quy ước biểu diễn dữ liệu."
+      },
+      {
+        "lessonId": "les-04-12",
+        "relation": "analogous_hypothesis",
+        "noteVi": "Xem cách phân bố chữ số đầu tiên (định luật Benford) vẫn giữ nguyên bản chất thang logarit dù đổi cơ số."
+      },
+      {
+        "lessonId": "les-04-14",
+        "relation": "applies_principle",
+        "noteVi": "Áp dụng nguyên lý đếm chu kỳ phần dư giải thích vì sao số hữu tỷ lặp vô hạn."
+      }
+    ],
+    "aliases": [
+      "he dem co so 12 la gi",
+      "neu con nguoi dem theo ta 12 thay vi 10",
+      "tai sao he co so 12 chia phan so de hon"
+    ],
+    "tags": ["cơ số 12", "hệ thập phân", "số học đồng dư", "quy ước đo lường"],
+    "claimIds": ["clm-wi-20-002-a", "clm-wi-20-002-b"],
+    "sourceIds": ["src-wi-26", "src-wi-09"],
+    "lastReviewedDate": "2026-12-05"
+  }
+]

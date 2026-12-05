@@ -1,0 +1,310 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-21-001",
+    "slug": "neu-xay-toa-nha-choc-troi-cao-10-kilomet",
+    "question": "Nếu con người xây dựng một tòa nhà chọc trời cao tới 10 kilomet?",
+    "groupId": "wig-21",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": ["dom-02", "dom-03"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng vật liệu học và giới hạn tự chịu tải",
+    "hypothesisSummary": "Xét bài toán dựng một công trình dân dụng cao 10.000 m so với mặt đất bằng thép kết cấu thông thường, đối chiếu hình trụ thẳng đứng với cấu trúc thuôn nhọn giữ ứng suất nén không đổi.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Một cột thép thẳng đứng cao 10 km vẫn đứng vững bình thường như tòa nhà 100 tầng?",
+        "verdictVi": "Không xảy ra: áp suất tự trọng ở chân đế đạt ~770 MPa, vượt xa giới hạn chảy ~400 MPa của thép kết cấu thông thường.",
+        "isPlausible": false
+      },
+      {
+        "label": "Muốn đạt chiều cao 10 km với cùng ứng suất nén, chân đế phải phình rộng gấp gần 7 lần diện tích đỉnh?",
+        "verdictVi": "Có cơ sở cơ học: quy luật thuôn hàm mũ exp(rho*g*H/sigma) cho tỷ số diện tích đáy trên đỉnh xấp xỉ 6,9 lần ở ứng suất thiết kế 400 MPa.",
+        "isPlausible": true
+      },
+      {
+        "label": "Các tầng trên cùng vẫn mở cửa sổ hít thở không khí tự nhiên như dưới mặt đất?",
+        "verdictVi": "Không xảy ra: ở độ cao 10 km, áp suất khí quyển tụt còn khoảng 26% mặt biển và nhiệt độ xuống gần âm 50 độ C.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định con người tìm cách dựng một công trình kiến trúc cao 10.000 m tính từ móng lên đến mái."
+      ],
+      "unchanged": [
+        "Giữ nguyên gia tốc trọng trường Trái Đất 9,81 m/s^2, giới hạn bền vật liệu thép kết cấu, quy luật khí quyển chuẩn và cơ học chất lưu."
+      ],
+      "parameters": [
+        {
+          "name": "Chiều cao mục tiêu công trình",
+          "symbol": "H",
+          "value": "10.000",
+          "unit": "m",
+          "basis": "assumed"
+        },
+        {
+          "name": "Khối lượng riêng thép kết cấu",
+          "symbol": "rho",
+          "value": "7.850",
+          "unit": "kg/m^3",
+          "basis": "measured",
+          "sourceId": "src-wi-27"
+        },
+        {
+          "name": "Giới hạn bền nén thiết kế của thép cường độ cao",
+          "symbol": "sigma",
+          "value": "400",
+          "unit": "MPa",
+          "basis": "measured",
+          "uncertainty": "250 đến 550 MPa tùy mác thép",
+          "sourceId": "src-wi-27"
+        },
+        {
+          "name": "Áp suất khí quyển ở độ cao 10 km",
+          "symbol": "P_10km",
+          "value": "26,5",
+          "unit": "kPa",
+          "basis": "measured",
+          "sourceId": "src-wi-12"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Ứng suất nén do tự trọng cột vật liệu (sigma = rho * g * H)",
+      "Phương trình tiết diện giữ ứng suất không đổi theo chiều cao A(z) = A_top * exp(rho * g * z / sigma)",
+      "Dao động khí động học xoáy Karman và ổn định mất ổn định uốn dọc (Euler buckling)"
+    ],
+    "shortAnswer": "Không thể dựng một tòa tháp thẳng đứng cao 10 km bằng thép thông thường vì trọng lượng của chính 5,2 km thép bên trên đã đủ nghiền nát tầng trệt. Để vươn tới 10 km mà không vượt ngưỡng chịu nén 400 MPa, tòa tháp bắt buộc phải thuôn nhọn theo hàm mũ với diện tích chân đế rộng gấp gần 7 lần đỉnh (tính riêng diện tích chịu tải), đồng thời phải điều áp toàn bộ các tầng cao như khoang máy bay và chia hệ thống thang máy nhiều chặng trung chuyển.",
+    "quickLayer": "Tòa nhà cao nhất lịch sử nhân loại như Burj Khalifa mới đạt 828 m, tức chưa bằng một phần mười hai độ cao 10 km. Khi nhân chiều cao lên cỡ hàng nghìn mét, trọng lượng bản thân khung thép trở thành kẻ thù lớn hơn cả nội thất hay con người bên trong. Dưới lực nén 770 MPa tại chân đế, cột thép thẳng đứng cao 10 km sẽ chảy dẻo và sụp đổ ngay dưới sức nặng của chính nó. Thiết kế khả thi duy nhất về mặt tĩnh học là vát tháp thành hình kim tự tháp cong hàm mũ, mở rộng chân đế gần 7 lần diện tích mái, kết hợp lõi bê tông cốt thép siêu cường độ và hệ thống thang máy phân tầng.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn xếp các viên gạch lên nhau thành một cột thẳng đứng. Ở vài mét đầu, viên gạch dưới cùng chỉ đỡ vài viên phía trên nên rất nhàn nhã. Nhưng khi cột cao hàng kilomet, mỗi viên gạch ở tầng trệt phải gánh cả một ngọn núi gạch đè thẳng xuống đầu, và đến một ngưỡng nhất định thì chính viên gạch đáy sẽ vỡ vụn dù phía trên chưa chất thêm bất kỳ đồ đạc nào.",
+      "mechanism": "Với cột có tiết diện không đổi, áp suất nén tại chân đế tăng tuyến tính theo chiều cao theo công thức P = rho * g * H. Thép nặng 7.850 kg/m^3 tạo ra áp suất khoảng 77 MPa cho mỗi kilomet chiều cao thẳng đứng, nghĩa là ở độ cao 10 km ứng suất chạm 770 MPa, gần gấp đôi giới hạn chảy 400 MPa của thép kết cấu tốt. Để tránh sụp nén, mỗi lát cắt thấp hơn phải mở rộng tiết diện tỷ lệ thuận với khối lượng tăng thêm bên trên, dẫn tới phương trình vi phân cho hình dáng loe rộng theo hàm mũ e^(rho*g*H/sigma). Bên cạnh lực nén dọc, dòng gió tầng đối lưu trên cao thổi mạnh sinh ra các xoáy khí tách dòng luân phiên hai bên thân tháp, buộc công trình phải có khe rỗng xuyên gió và bộ giảm chấn khối lượng hàng nghìn tấn.",
+      "consequences": "Nếu công trình hoàn thành, tầng trệt sẽ giống một chân núi thép khổng lồ với diện tích đáy lớn gấp nhiều lần phần ngọn và phần lớn không gian lõi bị chiếm bởi cột trụ, giếng thang máy trung chuyển và đường ống kỹ thuật. Từ độ cao khoảng 3,5 km trở lên, áp suất không khí giảm mạnh gây thiếu oxy, còn ở đỉnh 10 km (tương đương trần bay máy bay chở khách) không khí loãng còn một phần tư và lạnh âm 50 độ C, khiến toàn bộ nửa trên tòa nhà phải đóng kín, điều áp và sưởi ấm liên tục.",
+      "surprisingFinding": "Khối lượng cáp thép treo buồng thang máy cũng bị giới hạn bởi chính định luật tự trọng: một sợi cáp dài 10 km tự kéo đứt chính nó trước khi kịp nâng cabin, nên mọi tòa tháp siêu cao đều phải chia thành nhiều chặng thang máy nối tiếp qua các tầng trung chuyển."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét cột chịu nén đồng nhất mật độ rho và ứng suất cho phép không đổi sigma. Cân bằng lực trên phần tử cao dz ở độ sâu z tính từ đỉnh cho phương trình dA / dz = (rho * g / sigma) * A(z). Lấy tích phân từ đỉnh z = 0 đến đáy z = H thu được A_base / A_top = exp(rho * g * H / sigma). Thay rho = 7.850 kg/m^3, g = 9,81 m/s^2, H = 10.000 m và sigma = 400 x 10^6 Pa cho số mũ không thứ nguyên bằng 1,925, suy ra A_base / A_top = exp(1,925) xấp xỉ 6,86 lần. Nếu xét thực tế tòa nhà chỉ dành khoảng 15% đến 25% tiết diện mặt bằng cho khung thép chịu lực còn lại là khoảng trống sử dụng, mật độ khối lượng biểu kiến giảm xuống nhưng tổng tải trọng sàn, vách kính và hệ số an toàn động đất lại kéo tỷ số chân đế thực tế lên mức tương đương hoặc lớn hơn rất nhiều.",
+      "sensitivityAndEdgeCases": "Nếu thay thép thường bằng sợi carbon hay vật liệu composite cường độ chịu kéo nén 2.000 MPa với khối lượng riêng chỉ 1.600 kg/m^3, số mũ rho*g*H/sigma giảm xuống còn 0,078, tức chân đế chỉ cần mở rộng thêm 8%. Ngược lại, nếu dùng bê tông thường chịu nén 50 MPa và mật độ 2.400 kg/m^3, số mũ vọt lên 4,71, đòi hỏi chân đế rộng gấp hơn 111 lần đỉnh tháp.",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng lõi bê tông siêu cường độ 120 MPa và thép hợp kim): Tòa tháp khả thi về tĩnh học với chân đế rộng khoảng 5 đến 10 lần phần ngọn, nhưng chi phí móng cọc xuống tầng đá gốc và năng lượng bơm nước lên cao 10 km trở thành rào cản kinh tế lớn.",
+        "Kịch bản B (Tháp bơm khí nén hoặc cấu trúc rỗng nhẹ kiểu X-Seed 4000): Thay vì làm tường đặc, kết cấu giàn không gian rỗng kiểu tháp Eiffel khổng lồ cho phép gió thổi xuyên qua, giảm mạnh tải trọng ngang nhưng vẫn đối mặt bài toán mất ổn định uốn cục bộ của từng thanh giàn."
+      ],
+      "limitations": "Phép tính ứng suất tĩnh một chiều chưa xét đầy đủ hệ số an toàn tải trọng động đất, dao động xoáy gió tầng cao, lún nền địa chất và biến dạng nhiệt giữa mặt đón nắng và mặt khuất bóng."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-21-001",
+      "title": "Tính chiều cao tự sụp của cột thép thẳng và tỷ số phình chân đế tháp 10 km",
+      "modelType": "scaling",
+      "formulaLatex": "\\frac{A_{\\text{base}}}{A_{\\text{top}}} = \\exp\\left(\\frac{\\rho g H}{\\sigma}\\right)",
+      "steps": [
+        {
+          "label": "Áp suất tự trọng ở đáy cột thép thẳng đứng cao 10 km",
+          "expression": "P_base = 7.850 x 9,81 x 10.000",
+          "result": "~ 770 MPa",
+          "note": "Gần gấp đôi giới hạn bền nén thiết kế 400 MPa của thép kết cấu"
+        },
+        {
+          "label": "Chiều cao giới hạn của cột thép thẳng đứng không thuôn",
+          "expression": "H_max = (400 x 10^6) / (7.850 x 9,81)",
+          "result": "~ 5.194 m (5,2 km)",
+          "note": "Vượt quá 5,2 km, đáy cột thẳng bị nghiền chảy dưới sức nặng chính nó"
+        },
+        {
+          "label": "Tỷ số diện tích chân đế trên đỉnh theo hàm mũ đẳng ứng suất",
+          "expression": "A_base / A_top = exp(770 / 400) = exp(1,925)",
+          "result": "~ 6,86 lần",
+          "note": "Nếu dùng bê tông 50 MPa (2.400 kg/m^3), tỷ số này vọt lên ~ 111 lần"
+        }
+      ],
+      "uncertaintyRange": "Từ 4 lần đến trên 20 lần diện tích đỉnh tùy hệ số an toàn kết cấu, tỷ lệ không gian rỗng sàn và mác thép hợp kim (sai số bậc thiết kế +/- 50%).",
+      "independentCheck": "Kiểm chứng thứ nguyên: (kg/m^3 x m/s^2 x m) / Pa = (kg/(m*s^2)) / (kg/(m*s^2)) = đại lượng không thứ nguyên hợp lệ trong hàm mũ."
+    },
+    "heroAssetId": "diag-wi-045-tower-taper",
+    "visualAssetIds": ["diag-wi-045-tower-taper", "comic-wi-21", "diag-wi-015-square-cube-giant"],
+    "videoIds": ["D-4rnpshjZg"],
+    "simulationId": "sim-wi-21",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-05",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu kết cấu chịu tải, phân bố lực nén và cơ chế giới hạn cáp thang máy trong công trình cao tầng."
+      },
+      {
+        "lessonId": "les-22-06",
+        "relation": "applies_principle",
+        "noteVi": "Đối chiếu vai trò của bê tông cốt thép và móng chịu tải trọng lớn trong kỹ thuật xây dựng."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Xem lại sự thay đổi mật độ khí quyển và áp suất theo độ cao từ mặt đất lên tầng đối lưu."
+      }
+    ],
+    "aliases": [
+      "toa nha cao 10 kilomet",
+      "gioi han chieu cao nha choc troi",
+      "thap thep cao 10 km co sup khong"
+    ],
+    "tags": ["kết cấu xây dựng", "ứng suất nén", "nhà chọc trời", "quy luật tỷ lệ"],
+    "claimIds": ["clm-wi-21-001-a", "clm-wi-21-001-b"],
+    "sourceIds": ["src-wi-27", "src-wi-12", "src-wi-09"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-21-002",
+    "slug": "neu-cau-be-tong-tu-han-gan-vet-nut-sau-mua",
+    "question": "Nếu tất cả cây cầu bê tông có khả năng tự hàn gắn vết nứt sau mỗi trận mưa?",
+    "groupId": "wig-21",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": ["dom-03", "dom-11"],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Khả thi có điều kiện bằng công nghệ vật liệu tự phục hồi",
+    "hypothesisSummary": "Phân tích kịch bản toàn bộ cầu bê tông cốt thép được tích hợp vi sinh vật hoặc vi nang tự bịt vết nứt nhỏ dưới 0,5 mm khi tiếp xúc nước mưa và tác động lên tuổi thọ hạ tầng lẫn phát thải xi măng.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Bê tông tự lành có thể tự nối lại hoàn toàn một nhịp cầu bị gãy đôi do động đất?",
+        "verdictVi": "Không xảy ra: cơ chế sinh học hay hóa học chỉ lấp được vi nứt rộng dưới khoảng 0,5 đến 0,8 mm chứ không phục hồi cốt thép đứt gãy.",
+        "isPlausible": false
+      },
+      {
+        "label": "Bịt kín sớm vi nứt giúp bảo vệ cốt thép khỏi nước muối và kéo dài đáng kể tuổi thọ cầu?",
+        "verdictVi": "Có cơ sở thực nghiệm: ngăn oxy và ion clo xâm nhập giúp làm chậm quá trình rỉ sét trương nở phá vỡ lớp bê tông bảo vệ.",
+        "isPlausible": true
+      },
+      {
+        "label": "Áp dụng rộng rãi vật liệu tự hàn gắn góp phần cắt giảm phát thải CO2 từ ngành xi măng?",
+        "verdictVi": "Có cơ sở định lượng: kéo dài vòng đời cầu giảm nhu cầu đập bỏ và đổ lại bê tông thay thế trong dài hạn.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử mọi kết cấu cầu bê tông đều trộn sẵn tác nhân tự phục hồi như bào tử vi khuẩn chịu kiềm kèm dưỡng chất hoặc vi nang silicat."
+      ],
+      "unchanged": [
+        "Giữ nguyên các phản ứng điện hóa ăn mòn cốt thép trong môi trường ẩm mặn, cường độ chịu kéo thấp của bê tông và phát thải CO2 khi nung clinker."
+      ],
+      "parameters": [
+        {
+          "name": "Bề rộng vết nứt tối đa có thể tự hàn gắn hiệu quả",
+          "symbol": "w_max",
+          "value": "0,5",
+          "unit": "mm",
+          "basis": "measured",
+          "uncertainty": "0,3 đến 0,8 mm tùy công nghệ vi khuẩn hoặc vi nang"
+        },
+        {
+          "name": "Mức tăng thể tích khi sắt cốt thép bị oxy hóa thành gỉ",
+          "symbol": "k_rust",
+          "value": "2 đến 6",
+          "unit": "lần",
+          "basis": "measured",
+          "sourceId": "src-wi-17"
+        },
+        {
+          "name": "Tỷ trọng phát thải CO2 của ngành sản xuất xi măng toàn cầu",
+          "symbol": "f_CO2",
+          "value": "7 đến 8",
+          "unit": "% tổng phát thải nhân sinh",
+          "basis": "statistical",
+          "uncertainty": "ước lượng giai đoạn 2020 đến 2024",
+          "sourceId": "src-owid"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Ăn mòn điện hóa cốt thép khi ion clo phá vỡ lớp màng thụ động trong môi trường kiềm bê tông",
+      "Kết tủa canxi cacbonat (CaCO3) hoặc gel silicat hydrat (C-S-H) lấp đầy khe mao dẫn khi có nước",
+      "Sự khuếch tán ẩm và khí CO2 theo định luật Fick trong môi trường xốp nứt vỡ"
+    ],
+    "shortAnswer": "Nếu các cây cầu bê tông tự hàn gắn vi nứt sau mỗi cơn mưa, tuổi thọ công trình sẽ tăng lên đáng kể vì nước mưa và hơi muối biển không còn đường len vào làm rỉ cốt thép bên trong. Dù không thể tự nối lại những vết nứt lớn hàng centimet hay hư hại do quá tải nặng, công nghệ tự bịt khe nứt dưới 0,5 mm giúp cắt giảm mạnh chi phí bảo trì cầu đường và gián tiếp giảm hàng trăm triệu tấn CO2 phát sinh từ việc xây thay thế hạ tầng xuống cấp.",
+    "quickLayer": "Kẻ thù thầm lặng giết chết các cây cầu bê tông không phải trọng lượng xe cộ một sớm một chiều, mà là những vết nứt li ti rộng chưa tới nửa milimet. Khi trời mưa, nước mang theo oxy và muối hòa tan chui qua khe nứt tới tận lõi thép bên trong. Sắt bị rỉ sẽ phồng to gấp nhiều lần thể tích ban đầu, tạo áp lực nội tại xé toạc lớp bê tông bọc ngoài. Nhờ trộn sẵn bào tử vi khuẩn chịu kiềm hoặc vi nang silicat, nước mưa lại trở thành công tắc kích hoạt phản ứng kết tủa đá vôi bịt kín vết nứt ngay từ khi mới chớm, biến mối đe dọa thấm dột thành cơ chế tự bảo dưỡng.",
+    "exploreLayer": {
+      "intuition": "Hãy nghĩ về vết trầy xước nhỏ trên da người: bản thân vết xước rất nông, nhưng nếu không liền miệng thì vi khuẩn bên ngoài sẽ xâm nhập gây nhiễm trùng sâu. Bê tông bình thường cũng chịu hàng nghìn vết xước nhỏ do nắng nóng co giãn và xe tải rung lắc; lớp tự hàn gắn đóng vai trò như tiểu cầu lập tức kết vảy khoáng chất ngay khi giọt mưa chạm vào khe hở.",
+      "mechanism": "Trong bê tông cốt thép khỏe mạnh, môi trường kiềm cao quanh pH 12,5 tạo một lớp màng oxit siêu mỏng bảo vệ thép không gỉ. Tuy nhiên, khi ứng suất kéo làm xuất hiện vết nứt chân chim, nước mưa chứa khí CO2 hòa tan và ion clo từ gió biển dễ dàng khuếch tán vào trong, làm tụt độ pH cục bộ và kích hoạt pin điện hóa ăn mòn sắt. Khi ứng dụng bê tông tự phục hồi, nước thấm vào vết nứt đánh thức các bào tử vi khuẩn như Bacillus pseudofirmus đang ngủ yên cùng nguồn canxi lactat, thúc đẩy quá trình chuyển hóa tạo tinh thể canxi cacbonat bám chặt thành vách khe nứt. Một hướng khác dùng vi nang chứa natri silicat vỡ ra ngay tại đầu mũi vết nứt để phản ứng với canxi hydroxit tự do sẵn có trong xi măng, hình thành gel C-S-H rắn chắc bịt đường dẫn nước trong vài tuần.",
+      "consequences": "Hạ tầng cầu đường ven biển, nơi chịu sương muối khắc nghiệt nhất, sẽ hưởng lợi rõ nhất khi chu kỳ đại tu giãn từ 15 năm lên 30 hoặc 40 năm. Các đội tuần tra cầu đường không còn phải thường xuyên dựng giàn giáo bơm keo epoxy cho hàng vạn mét vết nứt chân chim, giúp giao thông ít bị rào chắn sửa chữa hơn. Về môi trường, tuổi thọ công trình tăng giúp giảm nhu cầu nung clinker xi măng thay thế, vốn tiêu tốn nhiệt độ lò trên 1.400 độ C và giải phóng lượng lớn CO2 từ phản ứng phân hủy đá vôi.",
+      "surprisingFinding": "Điều nghịch lý thú vị là nước mưa vốn là tác nhân đẩy nhanh quá trình hư hại cầu bê tông thông thường, nhưng với vật liệu tự phục hồi thì chính độ ẩm từ cơn mưa lại là điều kiện bắt buộc để đánh thức cơ chế tái tạo khoáng chất bên trong khối đá nhân tạo."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tốc độ xâm nhập ion clo vào bê tông nứt tuân theo hệ số khuếch tán hiệu dụng tăng theo hàm bậc ba của bề rộng vết nứt (D_eff tỷ lệ với w^3 theo mô hình dòng chảy Poiseuille qua khe phẳng hẹp). Nếu một vết nứt rộng w = 0,4 mm được tự lấp thu hẹp còn w_healed = 0,04 mm (giảm 10 lần), lưu lượng thấm nước và tốc độ truyền ion có thể giảm theo bậc 10^3 lần, đưa tốc độ khuếch tán quay về gần mức của khối bê tông nguyên vẹn. Xét tuổi thọ công trình T = T_init + T_prop (thời gian khởi phát ăn mòn cộng thời gian lan truyền nứt vỡ), việc bịt kín vết nứt lặp lại giữ cho T_init kéo dài thêm hàng thập kỷ trước khi cốt thép vượt ngưỡng rỉ tới hạn gây bong tróc vỏ bảo vệ.",
+      "sensitivityAndEdgeCases": "Cơ chế tự hàn gắn bị giới hạn bởi ba ngưỡng vật lý. Thứ nhất, nếu vết nứt mở rộng quá 0,8 mm hoặc dao động đóng mở liên tục theo tải trọng xe nặng, tinh thể khoáng mới kết tủa bị nghiền vụn trước khi kịp bắc cầu nối hai mép. Thứ hai, các vi nang chỉ chứa lượng hóa chất hữu hạn nên tại cùng một vị trí bị nứt đi nứt lại nhiều lần thì kho dự trữ hóa chất sẽ cạn dần. Thứ ba, ở vùng khí hậu cực khô hạn quanh năm, thiếu ẩm làm phản ứng sinh khoáng diễn ra quá chậm.",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng vi khuẩn sinh khoáng): Chi phí nguyên liệu ban đầu cao hơn bê tông thường khoảng 30% đến 50%, nhưng vi khuẩn giữ khả năng tái kích hoạt nhiều chu kỳ khi có nước và thức ăn dự phòng.",
+        "Kịch bản B (Dùng sợi polyme biến dạng dẻo ECC kết hợp khoáng tự hàn): Các sợi nhỏ giữ cho mỗi vết nứt luôn mảnh dưới 0,1 mm thay vì gom thành một khe lớn, tạo điều kiện tối ưu cho hơi ẩm tự hàn gắn hoàn toàn gần 100% vết nứt bề mặt."
+      ],
+      "limitations": "Phân tích giả định điều kiện chất lượng thi công ban đầu đạt chuẩn và không tính các sự cố ngoại lệ như va chạm tàu thủy vào trụ cầu, sạt lở móng sông hoặc động đất vượt cấp thiết kế."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-21-002",
+      "title": "Ước lượng mức giảm lưu lượng thấm qua khe nứt và tác động vòng đời xi măng",
+      "modelType": "scaling",
+      "formulaLatex": "Q_{\\text{leak}} \\propto w^3",
+      "steps": [
+        {
+          "label": "Giảm bề rộng khe nứt nhờ kết tủa khoáng tự hàn",
+          "expression": "w_ban_dau = 0,4 mm -> w_sau_han = 0,04 mm",
+          "result": "Giảm 10 lần bề rộng khe",
+          "note": "Áp dụng cho vi nứt dưới 0,5 mm khi có độ ẩm kích hoạt"
+        },
+        {
+          "label": "Suy giảm lưu lượng thấm dòng chảy qua khe theo quy luật lập phương",
+          "expression": "Q_sau / Q_truoc = (0,04 / 0,4)^3 = 0,1^3",
+          "result": "0,001 (giảm 1.000 lần)",
+          "note": "Hạn chế mạnh tốc độ đưa nước muối tiếp xúc lõi thép"
+        },
+        {
+          "label": "Tác động phát thải gián tiếp nếu kéo dài tuổi thọ cầu từ 50 lên 80 năm",
+          "expression": "Muc giam nhu cau xay thay the ~ (80 - 50) / 80",
+          "result": "~ 37,5% chu kỳ thay mới",
+          "note": "Góp phần giảm phát thải từ ngành xi măng (chiếm ~7-8% CO2 toàn cầu)"
+        }
+      ],
+      "uncertaintyRange": "Mức giảm chi phí vòng đời cầu dao động từ 15% đến 40% tùy mức độ phơi nhiễm muối biển và tần suất tải trọng nặng.",
+      "independentCheck": "Kiểm chứng thực nghiệm: quy luật lập phương (cubic law) trong cơ học chất lưu khe nứt khẳng định lưu lượng chảy tầng tỷ lệ với w^3; thực tế cầu ven biển dùng lớp phủ chống thấm cũng cho tuổi thọ dài hơn đáng kể cầu không bảo vệ."
+    },
+    "heroAssetId": "diag-wi-027-iron-corrosion",
+    "visualAssetIds": ["diag-wi-027-iron-corrosion", "eng-golden-gate-bridge", "diag-v12-23-bridge-forces"],
+    "videoIds": ["D-4rnpshjZg"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-06",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem lại cấu tạo bê tông cốt thép và lý do thép chịu kéo kết hợp bê tông chịu nén."
+      },
+      {
+        "lessonId": "les-03-06",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu cơ chế điện hóa ăn mòn kim loại sắt trong môi trường ẩm có ion điện ly."
+      },
+      {
+        "lessonId": "les-22-05",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu phân bố lực kéo và lực nén trên các loại cầu dầm và cầu dây văng."
+      }
+    ],
+    "aliases": [
+      "be tong tu phuc hoi vet nut",
+      "cau be tong tu sua chua sau mua",
+      "vi khuan han gan be tong"
+    ],
+    "tags": ["bê tông tự phục hồi", "ăn mòn cốt thép", "kết cấu cầu", "vật liệu xây dựng"],
+    "claimIds": ["clm-wi-21-002-a", "clm-wi-21-002-b"],
+    "sourceIds": ["src-wi-17", "src-wi-27", "src-owid"],
+    "lastReviewedDate": "2026-12-05"
+  }
+]

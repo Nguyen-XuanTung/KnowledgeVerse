@@ -1,0 +1,302 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-001",
+    "slug": "neu-internet-toan-cau-ngung-hoat-dong-24-gio",
+    "question": "Nếu toàn bộ Internet toàn cầu đột ngột ngừng hoạt động trong đúng 24 giờ?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-16", "dom-22"],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Kịch bản căng thẳng hạ tầng số (rất khó xảy ra đồng loạt nhờ kiến trúc phân tán)",
+    "hypothesisSummary": "Phân tích chuỗi tác động trong 24 giờ mất kết nối Internet công cộng toàn cầu lên thanh toán điện tử, logistics, hàng không, lưới điện và làn sóng nghẽn mạng khi khôi phục.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Mọi máy bay đang bay trên trời đều rơi vì mất Internet?",
+        "verdictVi": "Không xảy ra: tàu bay điều hướng bằng sóng vô tuyến VHF, radar hàng không, cảm biến quán tính và tín hiệu vệ tinh GPS phát một chiều chứ không dùng Internet công cộng.",
+        "isPlausible": false
+      },
+      {
+        "label": "Thanh toán thẻ, mã QR, đặt xe công nghệ và chuỗi thủ tục cảng biển lập tức đình trệ nặng?",
+        "verdictVi": "Có cơ sở thực tế: đa số điểm bán lẻ và phần mềm điều phối kho bãi hiện đại phụ thuộc xác thực trực tuyến theo thời gian thực.",
+        "isPlausible": true
+      },
+      {
+        "label": "Lưới điện quốc gia và máy móc bệnh viện ngừng chạy ngay lập tức ở giây đầu tiên?",
+        "verdictVi": "Không hoàn toàn đúng: các hệ thống vận hành cốt lõi thường chạy trên mạng điều khiển tách biệt nội bộ hoặc máy phát dự phòng, chỉ bị gián đoạn khâu báo cáo từ xa.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử toàn bộ dịch vụ định tuyến Internet công cộng (BGP, DNS và truyền tải gói tin IP xuyên mạng) ngưng trệ trong đúng 24 giờ liên tục."
+      ],
+      "unchanged": [
+        "Giữ nguyên nguồn cấp điện lưới, mạng vô tuyến truyền thống, tín hiệu vệ tinh định vị một chiều và dữ liệu đã lưu sẵn trên ổ cứng cục bộ."
+      ],
+      "parameters": [
+        {
+          "name": "Thời lượng sự cố ngắt kết nối giả định",
+          "symbol": "T_out",
+          "value": "24",
+          "unit": "giờ",
+          "basis": "assumed"
+        },
+        {
+          "name": "Tốc độ truyền tín hiệu ánh sáng trong sợi cáp quang",
+          "symbol": "v_fiber",
+          "value": "204.000",
+          "unit": "km/s",
+          "basis": "measured",
+          "sourceId": "src-wi-29"
+        },
+        {
+          "name": "Sản lượng kinh tế toàn cầu bình quân mỗi ngày (năm 2024)",
+          "symbol": "GDP_day",
+          "value": "300",
+          "unit": "tỷ USD/ngày",
+          "basis": "statistical",
+          "uncertainty": "280 đến 320 tỷ USD/ngày",
+          "sourceId": "src-worldbank-data"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Kiến trúc chuyển mạch gói phân tán theo giao thức TCP/IP và định tuyến tự trị BGP không có công tắc tổng toàn cầu",
+      "Sự phụ thuộc thời gian thực của hệ thống xác thực đám mây (Cloud POS, OAuth, API ngân hàng)",
+      "Hiệu ứng bầy đàn tái kết nối đồng loạt (thundering herd) khi máy chủ nhận hàng tỷ truy vấn cùng lúc lúc phục hồi"
+    ],
+    "shortAnswer": "Trong thực tế rất khó có sự cố nào làm sập toàn bộ Internet cùng lúc vì mạng lưới gồm hàng chục nghìn hệ thống tự trị nối nhau qua cáp quang biển và vệ tinh. Tuy nhiên, nếu Internet mất trắng đúng 24 giờ, xã hội sẽ nếm trải cú sốc tức thì ở thanh toán thẻ và QR, giao hàng thương mại điện tử, thủ tục sân bay và làm việc từ xa; trong khi lưới điện cốt lõi, phát thanh vô tuyến, máy bay đang bay và các phần mềm vận hành ngoại tuyến vẫn duy trì hoạt động an toàn.",
+    "quickLayer": "Điều đầu tiên người dân cảm nhận khi Internet biến mất không phải là thảm họa vật lý mà là cảm giác bị cắt khỏi dòng thông tin và ví điện tử. Mọi màn hình báo mất mạng, quét mã QR thanh toán không phản hồi, cây ATM ngừng xác thực giao dịch và ứng dụng giao đồ ăn đóng băng. Thế nhưng đằng sau bức tranh hỗn loạn tiện ích đó, những hạ tầng sống còn như nhà máy điện, trạm cấp nước, bệnh viện và kiểm soát không lưu đều được thiết kế chạy trên mạng nội bộ tách biệt hoặc sóng vô tuyến độc lập, đủ sức cầm cự trọn vẹn 24 giờ nếu người dân giữ bình tĩnh và có sẵn tiền mặt dự phòng.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung hệ thống đường cao tốc toàn quốc bỗng nhiên đóng toàn bộ trạm thu phí và chốt giao lộ trong một ngày. Các khu phố bên trong vẫn còn điện nước và siêu thị vẫn còn bánh mì trên kệ, nhưng xe chở hàng xuyên tỉnh không thể đi qua, thẻ thanh toán không kiểm tra được số dư tại quầy và mọi cuộc hẹn từ xa đều phải quay về tin nhắn truyền miệng hoặc điện thoại nội hạt nếu đường dây tách riêng còn chạy.",
+      "mechanism": "Internet hiện đại kết nối hàng tỷ thiết bị thông qua bộ giao thức TCP/IP, hệ thống phân giải tên miền DNS và bảng định tuyến liên mạng BGP giữa hơn 70.000 mạng tự trị độc lập. Phần mềm thương mại hiện nay ưu tiên kiến trúc điện toán đám mây liên tục kiểm tra quyền truy cập và tồn kho qua máy chủ trung tâm, nên khi mất gói tin IP, cả máy tính tiền tại cửa hàng lẫn cổng thông quan cảng biển đều báo lỗi chờ phản hồi. Ngược lại, máy bay trên trời giao tiếp bằng sóng vô tuyến VHF tầm thẳng và định vị bằng con quay hồi chuyển kết hợp sóng vệ tinh GPS phát một chiều, còn máy phát điện tự điều chỉnh tốc độ quay theo tần số lưới 50 hoặc 60 Hz mà không cần hỏi máy chủ Internet.",
+      "consequences": "Trong 24 giờ đó, các đô thị lệ thuộc nặng vào thanh toán không tiền mặt sẽ ùn ứ tại siêu thị và trạm xăng, chuỗi cung ứng giao hàng tức thời tê liệt và hàng triệu chuyến bay bị hoãn do hệ thống làm thủ tục hành khách mất đồng bộ giữa các sân bay. Các bệnh viện chuyển sang đọc hồ sơ giấy hoặc máy chủ cục bộ trong tòa nhà, còn giao dịch tài chính quy mô lớn tạm dừng thanh toán bù trừ. Đáng chú ý nhất là ở giờ thứ 25 khi đường truyền thông suốt trở lại: hàng tỷ thiết bị đồng thời gửi yêu cầu cập nhật thời gian, làm mới phiên đăng nhập và đồng bộ dữ liệu, tạo ra cơn bão lưu lượng tái kết nối (thundering herd) có thể khiến nhiều dịch vụ chậm chạp thêm nhiều giờ sau khi mạng đã sửa xong.",
+      "surprisingFinding": "Khó khăn lớn nhất để Internet phục hồi mượt mà sau 24 giờ mất mạng không nằm ở việc nối lại sợi cáp quang, mà ở chỗ ngăn hàng tỷ điện thoại và máy chủ tự động đồng loạt gửi yêu cầu đăng nhập cùng một giây làm sập ngược lại các máy chủ vừa khởi động."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Về kinh tế lượng vĩ mô, tổng sản phẩm toàn cầu năm 2024 đạt xấp xỉ 110 nghìn tỷ USD mỗi năm, tương ứng lưu lượng giá trị bình quân khoảng 300 tỷ USD mỗi ngày. Giả sử tỷ trọng các hoạt động thương mại điện tử, dịch vụ số, giao dịch tài chính và logistics phụ thuộc Internet trực tiếp chiếm khoảng 25% đến 35% giá trị tạo ra theo ngày, và khoảng một nửa trong số đó không thể bù đắp ngay trong ngày hôm sau (như dịch vụ ăn uống, vận tải hành khách lỡ chuyến, quảng cáo trực tuyến, thời gian chờ chết dây chuyền). Thiệt hại ròng ước tính cho đúng 24 giờ sập mạng toàn cầu rơi vào khoảng 35 tỷ đến 60 tỷ USD, chưa tính chi phí khắc phục đồng bộ dữ liệu và ùn ứ tồn kho kéo dài sang ngày thứ hai.",
+      "sensitivityAndEdgeCases": "Mức độ tổn thương giữa các quốc gia và ngành nghề chênh lệch rất lớn. Các thành phố đã chuyển sang gần 95% giao dịch không tiền mặt sẽ rối loạn mua bán thiết yếu nhanh hơn nhiều so với vùng nông thôn vẫn giữ thói quen dùng tiền mặt và dự trữ lương thực ngắn ngày. Nếu sự cố không dừng ở 24 giờ mà kéo dài sang ngày thứ 5 đến ngày thứ 7, tình trạng thiếu hàng tại siêu thị mới thực sự nghiêm trọng vì các kho lạnh và chuỗi bổ sung hàng tự động hiện nay vận hành theo mô hình tồn kho tinh gọn (just in time).",
+      "alternativeScenarios": [
+        "Kịch bản A (Lỗi phân giải tên miền DNS hoặc chứng chỉ gốc toàn cầu): Hạ tầng cáp quang và định tuyến BGP vẫn thông nhưng trình duyệt không đổi được tên miền sang địa chỉ IP; các dịch vụ lưu sẵn IP tĩnh và mạng nội bộ doanh nghiệp vẫn liên lạc được.",
+        "Kịch bản B (Phần mềm thiết yếu thiết kế theo triết lý ngoại tuyến trước, offline first): Cửa hàng tạp hóa, bệnh viện và hệ thống vé xe buýt cho phép quẹt thẻ ngoại tuyến có hạn mức an toàn và lưu nhật ký cục bộ, tự động đối soát khi mạng trở lại, giảm hơn 70% rối loạn dân sinh trong ngày mất mạng."
+      ],
+      "limitations": "Ước tính thiệt hại kinh tế giả định nguồn điện lưới và an ninh xã hội vẫn ổn định trong 24 giờ; nếu mất Internet đi kèm mất điện diện rộng do bão từ mặt trời cực mạnh thì thiệt hại và rủi ro an toàn tăng lên gấp nhiều lần."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-001",
+      "title": "Ước lượng thiệt hại kinh tế trực tiếp trong 24 giờ mất Internet toàn cầu",
+      "modelType": "fermi",
+      "formulaLatex": "L_{24\\text{h}} \\approx \\text{GDP}_{\\text{day}} \\cdot s_{\\text{net}} \\cdot (1 - r_{\\text{recover}})",
+      "steps": [
+        {
+          "label": "Sản lượng kinh tế bình quân một ngày của thế giới (năm 2024)",
+          "expression": "GDP_day = 110.000 tỷ USD / 365 ngày",
+          "result": "~ 301 tỷ USD/ngày",
+          "note": "Quy mô nền kinh tế toàn cầu làm mốc tham chiếu"
+        },
+        {
+          "label": "Phần giá trị kinh tế phụ thuộc trực tiếp vào kết nối trực tuyến thời gian thực (~30%)",
+          "expression": "V_online = 301 x 0,30",
+          "result": "~ 90 tỷ USD/ngày",
+          "note": "Gồm thương mại điện tử, thanh toán số, logistics, hàng không, dịch vụ phần mềm"
+        },
+        {
+          "label": "Thiệt hại không thể bù lại ngay (giả sử 50% bù được vào ngày hôm sau)",
+          "expression": "L_24h = 90 x (1 - 0,50)",
+          "result": "~ 45 tỷ USD",
+          "note": "Chưa tính tắc nghẽn tái kết nối và chậm trễ chuỗi cung ứng ngày thứ hai"
+        }
+      ],
+      "uncertaintyRange": "Từ 25 tỷ đến 75 tỷ USD cho 24 giờ tùy tỷ lệ giao dịch được hoãn bù sang ngày hôm sau và mức độ dự phòng ngoại tuyến.",
+      "independentCheck": "Kiểm chứng tham chiếu: ước tính của NetBlocks và các công ty bảo hiểm an ninh mạng cho chi phí ngắt Internet từng quốc gia quy theo tỷ lệ GDP cũng cho kết quả tương đồng quanh 15% đến 25% GDP ngày của khu vực bị cắt mạng."
+    },
+    "heroAssetId": "diag-wi-049-light-latency",
+    "visualAssetIds": ["diag-wi-049-light-latency", "comic-wi-23", "diag-20-internet-packets", "com-fiber-optic"],
+    "videoIds": ["NiCgcUTL9_Q"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-02",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Xem lại kiến trúc phân tầng, bộ định tuyến và cách gói tin tìm đường trên Internet."
+      },
+      {
+        "lessonId": "les-20-06",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu vai trò của giao thức TCP/IP và hệ thống phân giải tên miền DNS trong kết nối Web."
+      },
+      {
+        "lessonId": "les-20-09",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu khả năng chịu lỗi và bài toán đồng bộ dữ liệu trong hệ thống phân tán."
+      }
+    ],
+    "aliases": [
+      "neu internet sap 24 gio",
+      "mat mang toan cau trong mot ngay",
+      "internet ngung hoat dong thi sao"
+    ],
+    "tags": ["Internet", "hệ thống phân tán", "chuyển mạch gói", "vận hành ngoại tuyến"],
+    "claimIds": ["clm-wi-23-001-a", "clm-wi-23-001-b"],
+    "sourceIds": ["src-wi-29", "src-rfc-ietf", "src-worldbank-data"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-002",
+    "slug": "neu-cpu-khong-co-bo-nho-dem-cache-truy-cap-thang-ram",
+    "question": "Nếu bộ vi xử lý CPU không hề có bộ nhớ đệm Cache L1, L2, L3 mà truy cập thẳng RAM?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-22", "dom-04"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng kiến trúc máy tính và bức tường bộ nhớ",
+    "hypothesisSummary": "Định lượng thời gian truy cập bộ nhớ trung bình (AMAT) và hiệu năng thực thi lệnh của bộ xử lý hiện đại khi loại bỏ hoàn toàn các tầng bộ nhớ đệm SRAM trên chip.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Máy tính chỉ chậm đi khoảng 5% vì dung lượng RAM vẫn rất lớn?",
+        "verdictVi": "Sai hoàn toàn: độ trễ RAM chậm hơn L1 Cache từ 60 đến 100 lần nên CPU bị treo chờ dữ liệu suốt hơn 95% thời gian.",
+        "isPlausible": false
+      },
+      {
+        "label": "Khi bỏ Cache L1/L2/L3, máy tính hiện đại có thể chậm đi từ 20 đến hơn 60 lần ở các tác vụ thông thường?",
+        "verdictVi": "Có cơ sở kiến trúc máy tính: mọi phép nạp lệnh và đọc ghi biến đều phải đợi hàng trăm chu kỳ xung nhịp RAM.",
+        "isPlausible": true
+      },
+      {
+        "label": "Giải pháp đơn giản là biến toàn bộ 16 GB RAM thành bộ nhớ SRAM siêu nhanh như L1 Cache?",
+        "verdictVi": "Không khả thi vật lý và kinh tế: mỗi bit SRAM tốn tới 6 transistor nên 16 GB SRAM sẽ có kích thước khổng lồ, cực đắt và tỏa nhiệt quá lớn.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử toàn bộ các tầng bộ nhớ đệm L1, L2 và L3 trên đế chip CPU bị gỡ bỏ hoàn toàn, buộc nhân xử lý gửi mọi yêu cầu đọc lệnh và dữ liệu thẳng ra DRAM."
+      ],
+      "unchanged": [
+        "Giữ nguyên xung nhịp CPU ~3,5 GHz, độ trễ truy cập vật lý của bộ nhớ DRAM (~60 đến 80 ns) và giới hạn tốc độ truyền tín hiệu trên bo mạch chủ."
+      ],
+      "parameters": [
+        {
+          "name": "Độ trễ truy cập bộ nhớ đệm L1 trên chip",
+          "symbol": "L_cache",
+          "value": "4",
+          "unit": "chu kỳ CPU (~1,1 ns)",
+          "basis": "measured",
+          "sourceId": "src-mit-ocw"
+        },
+        {
+          "name": "Độ trễ truy cập bộ nhớ chính DRAM",
+          "symbol": "L_DRAM",
+          "value": "250",
+          "unit": "chu kỳ CPU (~70 ns)",
+          "basis": "measured",
+          "uncertainty": "60 đến 100 ns tùy thế hệ DDR",
+          "sourceId": "src-mit-ocw"
+        },
+        {
+          "name": "Tỷ lệ trúng Cache tổng hợp ở máy tính thông thường",
+          "symbol": "h",
+          "value": "95 đến 99",
+          "unit": "%",
+          "basis": "statistical",
+          "sourceId": "src-mit-ocw"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Công thức thời gian truy cập bộ nhớ trung bình AMAT = h * L_cache + (1 - h) * L_DRAM",
+      "Nguyên lý cục bộ hóa không gian và thời gian (Spatial and Temporal Locality) của chương trình",
+      "Sự đánh đổi giữa mật độ lưu trữ (1 transistor DRAM vs 6 transistor SRAM) và độ trễ đường dây dẫn"
+    ],
+    "shortAnswer": "Nếu CPU không có bộ nhớ đệm Cache L1, L2, L3 mà phải truy cập thẳng RAM cho mọi lệnh và biến số, chiếc máy tính mạnh nhất ngày nay sẽ chạy chậm lại hàng chục lần, rơi về tốc độ của máy tính từ nhiều thập kỷ trước. Nguyên nhân nằm ở bức tường bộ nhớ: nhân CPU xử lý xong một phép cộng chỉ mất chưa tới 1 nanô giây, nhưng phải ngồi chờ tới 70 nanô giây (tương đương 250 chu kỳ xung nhịp nhàn rỗi) mỗi lần gửi tín hiệu qua bo mạch chủ tới RAM rồi đợi dữ liệu quay về.",
+    "quickLayer": "Trong suốt hơn ba thập kỷ qua, tốc độ tính toán của bộ xử lý tăng nhanh gấp nhiều lần tốc độ phản hồi của thanh RAM, tạo ra khoảng cách độ trễ gần 80 đến 100 lần. Bộ nhớ đệm Cache đóng vai trò bàn làm việc ngay sát tay người thợ: những dữ liệu vừa dùng hoặc sắp dùng được chép sẵn lên các kho nhỏ siêu nhanh nằm ngay trên cùng miếng silicon với nhân xử lý. Nếu dẹp bỏ hoàn toàn Cache, mỗi thao tác đơn giản như đếm vòng lặp hay đọc mã lệnh đều phải chạy bộ ra tận nhà kho RAM ở xa, khiến CPU lãng phí hơn 95% thời gian chỉ để ngồi đợi.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng một đầu bếp thái rau cực nhanh với tốc độ 4 nhát dao mỗi giây, nhưng mỗi khi cần thêm một củ hành hay một nhúm muối, đầu bếp phải chạy ra tận siêu thị cách nhà một cây số rồi mới quay về thái tiếp. Dù đôi tay đầu bếp có nhanh đến đâu, bữa ăn vẫn mất cả buổi tối mới nấu xong vì 95% thời gian đã trôi qua trên đường đi lấy nguyên liệu.",
+      "mechanism": "Kiến trúc máy tính hiện đại khắc phục nghẽn cổ chai này nhờ phân cấp bộ nhớ dựa trên hai tính chất tự nhiên của phần mềm: tính cục bộ thời gian (biến vừa dùng rất có thể sắp dùng lại ngay, như biến đếm vòng lặp) và tính cục bộ không gian (khi đọc một phần tử mảng thì các phần tử kế cận cũng hay được dùng tiếp). Cache L1 chỉ vài chục kilobyte chế tạo bằng mạch SRAM 6 transistor nằm sát nhân tính toán nên phản hồi trong ~4 chu kỳ (~1 ns). Khi bỏ sạch L1, L2, L3, cả thao tác lấy mã lệnh máy (instruction fetch) lẫn nạp dữ liệu đều đâm thẳng vào DRAM có độ trễ khoảng 250 chu kỳ, đồng thời làm tắc nghẽn hoàn toàn băng thông chân cắm bộ nhớ khi nhiều nhân CPU tranh nhau truy cập cùng lúc.",
+      "consequences": "Hiệu năng thực thi của hệ điều hành, trình duyệt web hay trò chơi điện tử sụt giảm thê thảm từ 20 đến hơn 80 lần dù thông số xung nhịp GHz trên vỏ hộp CPU vẫn giữ nguyên. Một bộ xử lý 8 nhân hoặc 16 nhân gần như không thể chạy song song hiệu quả vì toàn bộ các nhân phải xếp hàng chờ chung trên vài kênh đường truyền vật lý tới thanh RAM. Thêm vào đó, việc liên tục kích hoạt đường truyền ra ngoài chip tới thanh RAM khiến điện năng tiêu thụ cho việc di chuyển bit dữ liệu tăng vọt.",
+      "surprisingFinding": "Chiếm quá nửa diện tích miếng silicon trên các bộ xử lý máy tính cá nhân và máy chủ hiện đại ngày nay không phải các mạch làm phép cộng nhân, mà chính là hàng chục đến hàng trăm megabyte bộ nhớ đệm Cache SRAM dùng để che giấu độ trễ của RAM."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Sử dụng mô hình thời gian truy cập bộ nhớ trung bình AMAT = h * L_cache + (1 - h) * L_DRAM. Giả sử CPU chạy ở xung nhịp 3,5 GHz (chu kỳ ~0,286 ns), với L1 Cache mất L_cache = 4 chu kỳ và DRAM mất L_DRAM = 250 chu kỳ. Khi có hệ thống Cache đạt tỷ lệ trúng hiệu dụng h = 0,98, AMAT = 0,98 * 4 + 0,02 * 250 = 3,92 + 5,00 = 8,92 chu kỳ (hoặc thấp hơn nữa khi tính đến việc bộ nạp trước ẩn độ trễ). Khi xóa bỏ Cache (h = 0), AMAT vọt lên đúng 250 chu kỳ, tăng gấp 28 lần độ trễ trung bình mỗi truy cập dữ liệu. Nếu xét cả việc nạp từng dòng lệnh chương trình (vốn trước đây trúng Cache lệnh L1 tới >99%) nay đều phải gọi thẳng DRAM, tổng số chu kỳ trên mỗi lệnh (CPI) nhảy từ ~0,5-1,5 lên hàng chục đến hàng trăm chu kỳ, làm tốc độ chạy chương trình giảm từ 25 đến hơn 80 lần.",
+      "sensitivityAndEdgeCases": "Một số khối xử lý đặc thù như GPU đồ họa dù ít dựa vào Cache lớn theo kiểu CPU nhưng vẫn phải dùng hàng chục nghìn luồng chạy xen kẽ (massive multithreading) để che giấu độ trễ bộ nhớ khi một luồng đang đợi VRAM, kết hợp bộ nhớ băng thông cao HBM xếp chồng sát đế chip. Nếu một CPU thông thường không có cả Cache lẫn hàng nghìn luồng phần cứng thay thế, kỹ thuật thực thi ngoài thứ tự (out of order execution) cũng bó tay vì cửa sổ lệnh tối đa chỉ chứa vài trăm lệnh không đủ che lấp độ trễ liên tiếp từ RAM.",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng bộ nhớ Scratchpad quản lý bằng phần mềm như ở các vi điều khiển nhúng): Thay vì Cache tự động phần cứng, lập trình viên tự điều khiển DMA chép dữ liệu vào vùng SRAM nhỏ trên chip; vẫn đạt tốc độ cao với thuật toán cố định nhưng cực kỳ phức tạp cho phần mềm đa nhiệm thông thường.",
+        "Kịch bản B (Xếp chồng 3D DRAM trực tiếp lên đế CPU hoặc dùng bộ nhớ HBM): Rút ngắn khoảng cách dây dẫn vật lý giúp giảm điện năng truyền dữ liệu và tăng băng thông cực đại, nhưng độ trễ từng lần đọc tụ điện DRAM vẫn lớn hơn nhiều so với SRAM nên vẫn không thể bỏ hẳn L1 Cache."
+      ],
+      "limitations": "Mô hình AMAT đơn tầng gộp chung L1/L2/L3 thành một tỷ lệ trúng tổng hợp để minh họa bậc độ lớn; trong CPU thực tế, phân tích đầy đủ cần cộng độ trễ từng tầng miss penalty và yếu tố tranh chấp băng thông đa nhân."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-002",
+      "title": "Tính thời gian truy cập bộ nhớ trung bình (AMAT) có Cache và không có Cache",
+      "modelType": "scaling",
+      "formulaLatex": "\\text{AMAT} = h \\cdot L_{\\text{cache}} + (1 - h) \\cdot L_{\\text{DRAM}}",
+      "steps": [
+        {
+          "label": "AMAT khi có Cache với tỷ lệ trúng hiệu dụng h = 98%",
+          "expression": "AMAT_with_cache = 0,98 x 4 + 0,02 x 250",
+          "result": "8,92 chu kỳ CPU",
+          "note": "Phần lớn truy cập kết thúc chỉ trong 4 chu kỳ ngay trên chip"
+        },
+        {
+          "label": "AMAT khi loại bỏ hoàn toàn bộ nhớ đệm (h = 0%)",
+          "expression": "AMAT_no_cache = 0 x 4 + 1,00 x 250",
+          "result": "250 chu kỳ CPU",
+          "note": "CPU phải ngồi đợi DRAM cho mọi lệnh nạp dữ liệu và đọc mã máy"
+        },
+        {
+          "label": "Hệ số suy giảm tốc độ truy cập bộ nhớ trực tiếp",
+          "expression": "250 / 8,92",
+          "result": "Chậm hơn ~ 28 lần",
+          "note": "Nếu so với mức h = 99% (AMAT ~ 6,46 chu kỳ) hoặc tính cả lệnh đọc mã máy, mức chậm thực tế đạt 40 đến 80 lần"
+        }
+      ],
+      "uncertaintyRange": "Mức giảm hiệu năng thực tế dao động từ 20 đến 80 lần tùy mức độ tính toán thuần trên thanh ghi so với tỷ lệ truy cập mảng dữ liệu lớn của từng ứng dụng.",
+      "independentCheck": "Kiểm chứng kỹ thuật: trong bài tập kiến trúc máy tính kinh điển của Hennessy và Patterson (Computer Architecture), loại bỏ L1/L2 Cache làm CPI hiệu dụng tăng hàng chục lần, chứng minh vì sao ngay cả chip nhúng giá rẻ hiện đại vẫn giữ ít nhất vài chục kilobyte Cache."
+    },
+    "heroAssetId": "diag-wi-050-cpu-no-cache",
+    "visualAssetIds": ["diag-wi-050-cpu-no-cache", "com-cpu-evolution"],
+    "videoIds": ["SAk-6gVkio0"],
+    "simulationId": "sim-wi-23",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại kiến trúc von Neumann, thanh ghi, đơn vị xử lý và phân cấp bộ nhớ trong CPU."
+      },
+      {
+        "lessonId": "les-20-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu cách hệ điều hành quản lý bộ nhớ ảo, trang nhớ và ảnh hưởng của lỗi trang tới hiệu năng."
+      },
+      {
+        "lessonId": "les-22-08",
+        "relation": "applies_principle",
+        "noteVi": "Xem mật độ transistor trên vi mạch bán dẫn giải thích vì sao SRAM tốn diện tích hơn DRAM."
+      }
+    ],
+    "aliases": [
+      "cpu khong co cache l1 l2 l3",
+      "bo nho dem cpu la gi",
+      "tai sao can cache khi da co ram"
+    ],
+    "tags": ["kiến trúc máy tính", "bộ nhớ đệm Cache", "AMAT", "bức tường bộ nhớ"],
+    "claimIds": ["clm-wi-23-002-a", "clm-wi-23-002-b"],
+    "sourceIds": ["src-mit-ocw", "src-wi-29"],
+    "lastReviewedDate": "2026-12-05"
+  }
+]
