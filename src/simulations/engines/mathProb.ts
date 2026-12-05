@@ -352,43 +352,48 @@ export const mathProbEngines: Record<string, SimComputeFn> = {
   // 45. Game Theory (Iterated Prisoner's Dilemma)
   'sim-45': (p) => {
     const rounds = Math.round(p.rounds ?? 20);
+    const myType = Math.round(p.playerStrategy ?? 0); // 0 tit-for-tat, 1 always defect, 2 always coop
     const oppType = Math.round(p.opponentStrategy ?? 0); // 0 always defect, 1 always coop, 2 tit-for-tat
-    let tftScore = 0;
-    let defectScore = 0;
-    let lastOppMove: 'C' | 'D' = 'C';
+    let myScore = 0;
+    let oppScore = 0;
+    let prevOppMove: 'C' | 'D' = 'C';
+    let prevMyMove: 'C' | 'D' = 'C';
 
     for (let r = 0; r < rounds; r++) {
-      const myMove = r === 0 ? 'C' : lastOppMove; // Tit-for-Tat
-      const oppMove: 'C' | 'D' = oppType === 0 ? 'D' : oppType === 1 ? 'C' : r === 0 ? 'C' : 'C';
+      const myMove: 'C' | 'D' = myType === 1 ? 'D' : myType === 2 ? 'C' : r === 0 ? 'C' : prevOppMove;
+      const oppMove: 'C' | 'D' = oppType === 0 ? 'D' : oppType === 1 ? 'C' : r === 0 ? 'C' : prevMyMove;
       if (myMove === 'C' && oppMove === 'C') {
-        tftScore += 3;
-        defectScore += 3;
+        myScore += 3;
+        oppScore += 3;
       } else if (myMove === 'C' && oppMove === 'D') {
-        tftScore += 0;
-        defectScore += 5;
+        oppScore += 5;
       } else if (myMove === 'D' && oppMove === 'C') {
-        tftScore += 5;
-        defectScore += 0;
+        myScore += 5;
       } else {
-        tftScore += 1;
-        defectScore += 1;
+        myScore += 1;
+        oppScore += 1;
       }
-      lastOppMove = oppMove;
+      prevOppMove = oppMove;
+      prevMyMove = myMove;
     }
+
+    const myName = myType === 1 ? 'Luôn phản bội' : myType === 2 ? 'Luôn hợp tác' : 'Ăn miếng trả miếng';
+    const oppName = oppType === 0 ? 'Luôn phản bội' : oppType === 1 ? 'Luôn hợp tác' : 'Ăn miếng trả miếng';
 
     return {
       width: W,
       height: H,
       shapes: [
-        { kind: 'rect', x: 140, y: 270 - Math.min(200, tftScore * 2), w: 120, h: Math.min(200, tftScore * 2), fill: '#1D4ED8', label: `Ăn miếng trả miếng (${tftScore})` },
-        { kind: 'rect', x: 340, y: 270 - Math.min(200, defectScore * 2), w: 120, h: Math.min(200, defectScore * 2), fill: '#D97706', label: `Đối phương (${defectScore})` },
+        { kind: 'rect', x: 140, y: 270 - Math.min(200, myScore * 2), w: 120, h: Math.min(200, myScore * 2), fill: '#1D4ED8', label: `${myName} (${myScore})` },
+        { kind: 'rect', x: 340, y: 270 - Math.min(200, oppScore * 2), w: 120, h: Math.min(200, oppScore * 2), fill: '#D97706', label: `${oppName} (${oppScore})` },
         { kind: 'line', x1: 80, y1: 270, x2: 520, y2: 270, stroke: '#475569' },
       ],
       readouts: [
-        { label: 'Điểm Tit-for-Tat', value: String(tftScore) },
-        { label: 'Điểm đối phương', value: String(defectScore) },
+        { label: `Điểm người chơi (${myName})`, value: String(myScore), unit: 'điểm' },
+        { label: `Điểm đối phương (${oppName})`, value: String(oppScore), unit: 'điểm' },
+        { label: 'Tổng điểm hai bên', value: String(myScore + oppScore), unit: 'điểm' },
       ],
-      interpretation: 'Trong trò chơi lặp lại nhiều vòng, hợp tác có điều kiện (Tit-for-Tat) tránh bị bóc lột kéo dài trong khi duy trì lợi ích hợp tác.',
+      interpretation: 'Trong trò chơi lặp lại nhiều vòng, chiến lược Ăn miếng trả miếng khởi đầu bằng hợp tác và phản hồi tương xứng nước đi liền trước của đối phương, tránh bị khai thác kéo dài.',
     };
   },
 };

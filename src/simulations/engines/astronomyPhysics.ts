@@ -309,22 +309,46 @@ export const astronomyPhysicsEngines: Record<string, SimComputeFn> = {
     };
   },
 
-  // 9. Simple Pendulum (Exact Nonlinear ODE vs Small-Angle)
+  // 9. Simple Pendulum (Exact Nonlinear ODE via RK4 vs Small-Angle)
   'sim-09': (p, t) => {
     const L = p.lengthM ?? 1.5;
     const theta0Deg = p.theta0Deg ?? 25;
     const g = p.gravity ?? 9.81;
     const theta0 = (theta0Deg * Math.PI) / 180;
     const smallAnglePeriod = 2 * Math.PI * Math.sqrt(L / g);
-    // First-order nonlinear correction: T ~ T0 * (1 + theta0^2 / 16)
-    const exactPeriodApprox = smallAnglePeriod * (1 + (theta0 * theta0) / 16);
-    const omega = (2 * Math.PI) / exactPeriodApprox;
-    const theta = theta0 * Math.cos(omega * t);
+
+    // Exact period via Arithmetic-Geometric Mean (AGM) of (1, cos(theta0/2))
+    let a = 1;
+    let b = Math.cos(theta0 / 2);
+    for (let i = 0; i < 6; i++) {
+      const nextA = 0.5 * (a + b);
+      const nextB = Math.sqrt(a * b);
+      a = nextA;
+      b = nextB;
+    }
+    const exactPeriod = smallAnglePeriod / Math.max(1e-6, a);
+
+    // Keep phase integration bounded to 2 periods so frame runtime stays well under 0.1 ms
+    const cycleSpan = 2 * exactPeriod;
+    const tMod = ((t % cycleSpan) + cycleSpan) % cycleSpan;
+    const subSteps = Math.max(1, Math.ceil(tMod / 0.01));
+    const dt = tMod / subSteps;
+    let state = [theta0, 0];
+    for (let s = 0; s < subSteps; s++) {
+      state = rk4Step(state, dt, ([th, om]) => [om ?? 0, -(g / L) * Math.sin(th ?? 0)]);
+    }
+    const theta = state[0] ?? theta0;
+    const omegaSmall = Math.sqrt(g / L);
+    const thetaSmall = theta0 * Math.cos(omegaSmall * tMod);
+    const phaseDiffDeg = (Math.abs(theta - thetaSmall) * 180) / Math.PI;
+
     const pivotX = W / 2;
     const pivotY = 48;
     const pxLen = 120 + L * 45;
     const bx = pivotX + Math.sin(theta) * pxLen;
     const by = pivotY + Math.cos(theta) * pxLen;
+    const sbx = pivotX + Math.sin(thetaSmall) * pxLen;
+    const sby = pivotY + Math.cos(thetaSmall) * pxLen;
 
     return {
       width: W,
@@ -332,15 +356,18 @@ export const astronomyPhysicsEngines: Record<string, SimComputeFn> = {
       shapes: [
         { kind: 'line', x1: pivotX - 60, y1: pivotY, x2: pivotX + 60, y2: pivotY, stroke: '#475569', strokeWidth: 3 },
         { kind: 'line', x1: pivotX, y1: pivotY, x2: pivotX, y2: pivotY + pxLen + 20, stroke: '#CBD5E1', dashed: true },
+        { kind: 'line', x1: pivotX, y1: pivotY, x2: sbx, y2: sby, stroke: '#94A3B8', strokeWidth: 1.5, dashed: true },
+        { kind: 'circle', x: sbx, y: sby, r: 12, fill: 'none', stroke: '#94A3B8', strokeWidth: 1.5, label: 'Góc nhỏ' },
         { kind: 'line', x1: pivotX, y1: pivotY, x2: bx, y2: by, stroke: '#1E293B', strokeWidth: 2 },
-        { kind: 'circle', x: bx, y: by, r: 16, fill: '#1D4ED8', label: 'Quả nặng' },
+        { kind: 'circle', x: bx, y: by, r: 16, fill: '#1D4ED8', label: 'RK4 phi tuyến' },
       ],
       readouts: [
         { label: 'Chu kỳ góc nhỏ T0', value: smallAnglePeriod.toFixed(3), unit: 's' },
-        { label: 'Chu kỳ phi tuyến hiệu chỉnh', value: exactPeriodApprox.toFixed(3), unit: 's' },
-        { label: 'Góc hiện tại', value: ((theta * 180) / Math.PI).toFixed(1), unit: 'độ' },
+        { label: 'Chu kỳ phi tuyến chính xác (AGM)', value: exactPeriod.toFixed(3), unit: 's' },
+        { label: 'Góc RK4 hiện tại', value: ((theta * 180) / Math.PI).toFixed(1), unit: 'độ' },
+        { label: 'Độ lệch pha góc nhỏ vs RK4', value: phaseDiffDeg.toFixed(2), unit: 'độ' },
       ],
-      interpretation: 'Công thức chu kỳ con lắc đơn không phụ thuộc khối lượng, nhưng khi biên độ góc lớn hơn 15 độ thì xấp xỉ góc nhỏ bắt đầu sai lệch.',
+      interpretation: 'Công thức chu kỳ góc nhỏ bỏ qua thành phần phi tuyến sin(θ); tích phân RK4 nghiệm đúng cho thấy khi biên độ góc lớn, con lắc thực trễ pha dần so với mô hình tuyến tính.',
     };
   },
 
@@ -442,16 +469,21 @@ export const astronomyPhysicsEngines: Record<string, SimComputeFn> = {
     };
   },
 
-  // 13. Sky Color & Rayleigh Scattering
+  // 13. Sky Color & Rayleigh Scattering (Kasten-Young Air Mass & Spectral Transmittance)
   'sim-13': (p) => {
-    const sunElevDeg = p.sunElevationDeg ?? 55;
-    const airMass = 1 / Math.max(0.06, Math.sin((Math.max(2, sunElevDeg) * Math.PI) / 180));
-    const scatterRatioBlueToRed = Math.pow(650 / 450, 4); // ~4.35x
-    const blueTransmitted = Math.exp(-0.18 * airMass * scatterRatioBlueToRed * 0.25);
-    const redTransmitted = Math.exp(-0.18 * airMass * 0.25);
-    const skyR = Math.round(45 + (1 - blueTransmitted) * 185);
-    const skyG = Math.round(125 + blueTransmitted * 55);
-    const skyB = Math.round(90 + blueTransmitted * 155);
+    const sunElevDeg = Math.min(90, Math.max(1, p.sunElevationDeg ?? 55));
+    const elRad = (sunElevDeg * Math.PI) / 180;
+    // Kasten & Young (1989) optical air mass formula accurate down to low horizon angles
+    const airMass = 1 / (Math.sin(elRad) + 0.50572 * Math.pow(sunElevDeg + 6.07995, -1.6364));
+    const tau550 = 0.098;
+    const t450 = Math.exp(-tau550 * Math.pow(550 / 450, 4) * airMass);
+    const t550 = Math.exp(-tau550 * airMass);
+    const t650 = Math.exp(-tau550 * Math.pow(550 / 650, 4) * airMass);
+    const scatterRatioBlueToRed = Math.pow(650 / 450, 4);
+
+    const skyR = Math.round(52 + (1 - t450) * 188);
+    const skyG = Math.round(120 + t550 * 65);
+    const skyB = Math.round(80 + t450 * 168);
     const skyColor = `rgb(${Math.min(255, skyR)}, ${Math.min(255, skyG)}, ${Math.min(255, skyB)})`;
 
     return {
@@ -459,15 +491,17 @@ export const astronomyPhysicsEngines: Record<string, SimComputeFn> = {
       height: H,
       shapes: [
         { kind: 'rect', x: 30, y: 30, w: W - 60, h: 220, fill: skyColor, stroke: '#CBD5E1', label: 'Màu bầu trời cảm nhận' },
-        { kind: 'circle', x: 110 + (90 - sunElevDeg) * 3.2, y: 210 - sunElevDeg * 1.7, r: 22, fill: redTransmitted > 0.65 ? '#FBBF24' : '#EA580C', label: 'Mặt Trời' },
+        { kind: 'circle', x: 110 + (90 - sunElevDeg) * 3.2, y: 210 - sunElevDeg * 1.7, r: 22, fill: t650 > t450 * 1.6 ? '#EA580C' : '#FBBF24', label: 'Mặt Trời' },
         { kind: 'rect', x: 30, y: 250, w: W - 60, h: 70, fill: '#334155', label: 'Đường chân trời' },
       ],
       readouts: [
-        { label: 'Độ cao Mặt Trời', value: sunElevDeg.toFixed(0), unit: 'độ' },
-        { label: 'Độ dài đường truyền khí quyển (Air Mass)', value: airMass.toFixed(2), unit: 'x' },
-        { label: 'Tỷ lệ tán xạ xanh (450nm) / đỏ (650nm)', value: scatterRatioBlueToRed.toFixed(2), unit: 'lần' },
+        { label: 'Độ dài đường truyền (Air Mass Kasten-Young)', value: airMass.toFixed(2), unit: 'x' },
+        { label: 'Truyền thẳng 450nm (lam)', value: (t450 * 100).toFixed(1), unit: '%' },
+        { label: 'Truyền thẳng 550nm (lục)', value: (t550 * 100).toFixed(1), unit: '%' },
+        { label: 'Truyền thẳng 650nm (đỏ)', value: (t650 * 100).toFixed(1), unit: '%' },
+        { label: 'Tỷ lệ tán xạ 450nm / 650nm', value: scatterRatioBlueToRed.toFixed(2), unit: 'lần' },
       ],
-      interpretation: 'Cường độ tán xạ Rayleigh tỷ lệ nghịch với lũy thừa bậc 4 của bước sóng. Khi Mặt Trời xuống thấp, đường truyền qua khí quyển dài hơn làm ánh sáng xanh bị tán xạ hết trước khi tới mắt, để lại sắc cam đỏ lúc hoàng hôn.',
+      interpretation: 'Cường độ tán xạ Rayleigh tỷ lệ nghịch với lũy thừa bậc 4 của bước sóng. Khi Mặt Trời xuống thấp, khối khí quyển Kasten-Young tăng mạnh làm thành phần bước sóng ngắn trên chùm tia truyền thẳng bị suy giảm mạnh hơn nhiều so với bước sóng dài, khiến ánh sáng tới trực tiếp ngả sắc cam đỏ lúc hoàng hôn dù một phần ánh sáng bước sóng ngắn vẫn tồn tại sau đa tán xạ.',
     };
   },
 

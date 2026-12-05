@@ -3,7 +3,8 @@
 Số liệu phân loại được tính trực tiếp từ `SIMULATION_CATALOG` thông qua `scripts/lib/corpusStats.ts`.
 
 - Tổng số mô phỏng hoạt động: 60
-- Mô hình định lượng có phương trình: 54
-- Mô hình minh họa cơ chế: 6
-- Kiểm tra trường hợp chuẩn trong Vitest (`tests/unit/simulations.test.ts`): Định luật Ohm, Giãn nở thời gian tương đối tính (v = 0,866c), Phản xạ toàn phần Snell, Nghịch lý sinh nhật (n = 23 đạt 50,73% và lặp lại đúng theo random seed), Lãi kép, Phương trình trao đổi MV = PY, Hệ nhị phân 8-bit, Cổng logic XOR.
+- Mô hình định lượng có phương trình: 56
+- Mô hình minh họa cơ chế: 4
+- Ma trận kiểm chứng biên tham số (mặc định, tối thiểu, tối đa) cho toàn bộ 60 mô phỏng: `docs/audit/simulation-validation-matrix.json` (60/60 đạt).
+- Kiểm tra trường hợp chuẩn trong Vitest (`tests/unit/simulations.test.ts`): Con lắc phi tuyến RK4 (`sim-09`), Khối khí quyển Kasten-Young & tán xạ Rayleigh (`sim-13`), Điểm sôi Clausius-Clapeyron (`sim-22`), Tuần hoàn nhiệt muối Stommel (`sim-33`), Lý thuyết trò chơi Tit-for-Tat (`sim-45`), Mạng MLP giải XOR (`sim-58`), Định luật Ohm (`sim-15`), Giãn nở thời gian (`sim-06`), Định luật Snell (`sim-12`), Nghịch lý sinh nhật (`sim-36`), Lãi kép (`sim-47`), MV = PY (`sim-48`), Hệ nhị phân (`sim-53`), Cổng logic (`sim-52`).
 - Thời gian tính toán trung bình mỗi khung hình: 0.0426 ms (tối đa 1.083 ms).

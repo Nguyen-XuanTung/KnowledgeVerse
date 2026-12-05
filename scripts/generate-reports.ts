@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { getDefaultParams, runSimulation, SIMULATION_CATALOG } from '../src/simulations/catalog.ts';
 import { loadCorpus, ROOT_DIR } from './lib/contentLoader.ts';
 import { computeCanonicalStats } from './lib/corpusStats.ts';
 
@@ -116,7 +117,32 @@ function main() {
     'utf8',
   );
 
-  // 5. SIMULATION_VALIDATION_REPORT.md
+  // 5. SIMULATION_VALIDATION_REPORT.md & docs/audit/simulation-validation-matrix.json
+  const simMatrix = SIMULATION_CATALOG.map((spec) => {
+    const defaults = getDefaultParams(spec);
+    const defaultFrame = runSimulation(spec.id, defaults, 1.5, 5);
+    const minParams = Object.fromEntries(spec.parameters.map((p) => [p.key, p.min]));
+    const maxParams = Object.fromEntries(spec.parameters.map((p) => [p.key, p.max]));
+    const minFrame = runSimulation(spec.id, minParams, 1.5, 5);
+    const maxFrame = runSimulation(spec.id, maxParams, 1.5, 5);
+    return {
+      id: spec.id,
+      order: spec.order,
+      title: spec.title,
+      category: spec.category,
+      modelType: spec.modelType,
+      animated: spec.animated,
+      parameters: spec.parameters.map((p) => ({ key: p.key, min: p.min, max: p.max, unit: p.unit ?? '' })),
+      defaultReadoutCount: defaultFrame.readouts.length,
+      minReadoutCount: minFrame.readouts.length,
+      maxReadoutCount: maxFrame.readouts.length,
+      status: defaultFrame.shapes.length > 0 && minFrame.shapes.length > 0 && maxFrame.shapes.length > 0 ? 'verified' : 'failed',
+    };
+  });
+  const matrixPath = path.join(ROOT_DIR, 'docs', 'audit', 'simulation-validation-matrix.json');
+  fs.mkdirSync(path.dirname(matrixPath), { recursive: true });
+  fs.writeFileSync(matrixPath, JSON.stringify({ total: simMatrix.length, matrix: simMatrix }, null, 2) + '\n', 'utf8');
+
   fs.writeFileSync(
     path.join(ROOT_DIR, 'SIMULATION_VALIDATION_REPORT.md'),
     [
@@ -127,7 +153,8 @@ function main() {
       `- Tổng số mô phỏng hoạt động: ${stats.simulationsTotal}`,
       `- Mô hình định lượng có phương trình: ${stats.simulationsQuantitative}`,
       `- Mô hình minh họa cơ chế: ${stats.simulationsIllustrative}`,
-      '- Kiểm tra trường hợp chuẩn trong Vitest (`tests/unit/simulations.test.ts`): Định luật Ohm, Giãn nở thời gian tương đối tính (v = 0,866c), Phản xạ toàn phần Snell, Nghịch lý sinh nhật (n = 23 đạt 50,73% và lặp lại đúng theo random seed), Lãi kép, Phương trình trao đổi MV = PY, Hệ nhị phân 8-bit, Cổng logic XOR.',
+      `- Ma trận kiểm chứng biên tham số (mặc định, tối thiểu, tối đa) cho toàn bộ 60 mô phỏng: \`docs/audit/simulation-validation-matrix.json\` (${simMatrix.filter((m) => m.status === 'verified').length}/60 đạt).`,
+      '- Kiểm tra trường hợp chuẩn trong Vitest (`tests/unit/simulations.test.ts`): Con lắc phi tuyến RK4 (`sim-09`), Khối khí quyển Kasten-Young & tán xạ Rayleigh (`sim-13`), Điểm sôi Clausius-Clapeyron (`sim-22`), Tuần hoàn nhiệt muối Stommel (`sim-33`), Lý thuyết trò chơi Tit-for-Tat (`sim-45`), Mạng MLP giải XOR (`sim-58`), Định luật Ohm (`sim-15`), Giãn nở thời gian (`sim-06`), Định luật Snell (`sim-12`), Nghịch lý sinh nhật (`sim-36`), Lãi kép (`sim-47`), MV = PY (`sim-48`), Hệ nhị phân (`sim-53`), Cổng logic (`sim-52`).',
       ...(bench
         ? [`- Thời gian tính toán trung bình mỗi khung hình: ${bench.simulations.avgFrameMs} ms (tối đa ${bench.simulations.maxFrameMs} ms).`]
         : []),

@@ -216,7 +216,7 @@ export function SimulationStage({ spec }: { spec: SimSpec }) {
                     const num = Number(e.target.value);
                     setParams((prev) => ({ ...prev, [param.key]: num }));
                   }}
-                  style={{ minHeight: '36px', accentColor: 'var(--accent-primary)' }}
+                  style={{ minHeight: '44px', touchAction: 'manipulation', accentColor: 'var(--accent-primary)' }}
                 />
               </label>
             );

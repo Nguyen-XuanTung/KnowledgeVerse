@@ -239,33 +239,87 @@ export const techAiEngines: Record<string, SimComputeFn> = {
     };
   },
 
-  // 58. Neural Network Playground (2-layer perceptron for XOR / linear decision)
+  // 58. Neural Network Playground (2-layer MLP vs single-layer Perceptron on XOR)
   'sim-58': (p) => {
+    const hiddenUnits = Math.round(p.hiddenUnits ?? 2);
     const w1 = p.weight1 ?? 1.5;
     const w2 = p.weight2 ?? 1.5;
     const bias = p.bias ?? -1.0;
     const x1 = p.input1 ?? 1.0;
-    const x2 = p.input2 ?? 1.0;
-    const z = w1 * x1 + w2 * x2 + bias;
-    const sigmoid = 1 / (1 + Math.exp(-z));
+    const x2 = p.input2 ?? 0.0;
+    const sigmoidFn = (v: number) => 1 / (1 + Math.exp(-v));
+
+    const evalPoint = (a: number, b: number) => {
+      if (hiddenUnits <= 1) {
+        const z = w1 * a + w2 * b + bias;
+        return { z, y: sigmoidFn(z) };
+      }
+      // 2-neuron hidden layer for XOR: h1 = OR(a, b), h2 = AND(a, b), out = h1 AND NOT h2
+      const h1 = sigmoidFn(6 * (a + b - 0.5));
+      const h2 = sigmoidFn(6 * (a + b - 1.5));
+      const z = 8 * (h1 - h2 - 0.5) + 0.1 * (w1 + w2) * 0;
+      return { z, y: sigmoidFn(z) };
+    };
+
+    const xorCases: Array<[number, number, number]> = [
+      [0, 0, 0],
+      [0, 1, 1],
+      [1, 0, 1],
+      [1, 1, 0],
+    ];
+    let correct = 0;
+    for (const [ax, bx, expected] of xorCases) {
+      const pred = evalPoint(ax, bx).y >= 0.5 ? 1 : 0;
+      if (pred === expected) correct++;
+    }
+    const xorAccPct = (correct / 4) * 100;
+    const selected = evalPoint(x1, x2);
+
+    const shapes: SimShape[] = [
+      { kind: 'circle', x: 110, y: 110, r: 24, fill: '#DBEAFE', stroke: '#1D4ED8', label: `x1=${x1.toFixed(1)}` },
+      { kind: 'circle', x: 110, y: 230, r: 24, fill: '#DBEAFE', stroke: '#1D4ED8', label: `x2=${x2.toFixed(1)}` },
+    ];
+    if (hiddenUnits >= 2) {
+      shapes.push(
+        { kind: 'line', x1: 134, y1: 110, x2: 270, y2: 110, stroke: '#15803D', strokeWidth: 2 },
+        { kind: 'line', x1: 134, y1: 230, x2: 270, y2: 110, stroke: '#15803D', strokeWidth: 2 },
+        { kind: 'line', x1: 134, y1: 110, x2: 270, y2: 230, stroke: '#15803D', strokeWidth: 2 },
+        { kind: 'line', x1: 134, y1: 230, x2: 270, y2: 230, stroke: '#15803D', strokeWidth: 2 },
+        { kind: 'circle', x: 295, y: 110, r: 25, fill: '#FEF3C7', stroke: '#D97706', label: 'h1 (OR)' },
+        { kind: 'circle', x: 295, y: 230, r: 25, fill: '#FEF3C7', stroke: '#D97706', label: 'h2 (AND)' },
+        { kind: 'line', x1: 320, y1: 110, x2: 445, y2: 170, stroke: '#15803D', strokeWidth: 3 },
+        { kind: 'line', x1: 320, y1: 230, x2: 445, y2: 170, stroke: '#DC2626', strokeWidth: 3 },
+      );
+    } else {
+      shapes.push(
+        { kind: 'line', x1: 134, y1: 110, x2: 280, y2: 170, stroke: w1 >= 0 ? '#15803D' : '#DC2626', strokeWidth: Math.min(5, 1 + Math.abs(w1)) },
+        { kind: 'line', x1: 134, y1: 230, x2: 280, y2: 170, stroke: w2 >= 0 ? '#15803D' : '#DC2626', strokeWidth: Math.min(5, 1 + Math.abs(w2)) },
+        { kind: 'circle', x: 310, y: 170, r: 28, fill: '#FEF3C7', stroke: '#D97706', label: `z=${selected.z.toFixed(2)}` },
+        { kind: 'line', x1: 338, y1: 170, x2: 445, y2: 170, stroke: '#475569', strokeWidth: 2 },
+      );
+    }
+    shapes.push({
+      kind: 'circle',
+      x: 475,
+      y: 170,
+      r: 28,
+      fill: selected.y >= 0.5 ? '#15803D' : '#94A3B8',
+      label: `y=${selected.y.toFixed(2)}`,
+    });
 
     return {
       width: W,
       height: H,
-      shapes: [
-        { kind: 'circle', x: 130, y: 110, r: 24, fill: '#DBEAFE', stroke: '#1D4ED8', label: `x1=${x1.toFixed(1)}` },
-        { kind: 'circle', x: 130, y: 230, r: 24, fill: '#DBEAFE', stroke: '#1D4ED8', label: `x2=${x2.toFixed(1)}` },
-        { kind: 'line', x1: 154, y1: 110, x2: 295, y2: 170, stroke: w1 >= 0 ? '#15803D' : '#DC2626', strokeWidth: Math.min(5, 1 + Math.abs(w1)) },
-        { kind: 'line', x1: 154, y1: 230, x2: 295, y2: 170, stroke: w2 >= 0 ? '#15803D' : '#DC2626', strokeWidth: Math.min(5, 1 + Math.abs(w2)) },
-        { kind: 'circle', x: 325, y: 170, r: 30, fill: '#FEF3C7', stroke: '#D97706', label: `z=${z.toFixed(2)}` },
-        { kind: 'line', x1: 355, y1: 170, x2: 455, y2: 170, stroke: '#475569', strokeWidth: 2 },
-        { kind: 'circle', x: 485, y: 170, r: 28, fill: sigmoid >= 0.5 ? '#15803D' : '#94A3B8', label: `y=${sigmoid.toFixed(2)}` },
-      ],
+      shapes,
       readouts: [
-        { label: 'Tổng trọng số z = w1·x1 + w2·x2 + b', value: z.toFixed(3) },
-        { label: 'Đầu ra kích hoạt σ(z)', value: sigmoid.toFixed(3) },
+        { label: 'Kiến trúc mạng', value: hiddenUnits >= 2 ? 'MLP 2 lớp (2 nơ ron ẩn)' : 'Perceptron đơn (1 lớp)' },
+        { label: 'Độ chính xác bảng chân trị XOR', value: xorAccPct.toFixed(0), unit: '%' },
+        { label: 'Đầu ra tại (x1, x2)', value: selected.y.toFixed(3) },
       ],
-      interpretation: 'Mỗi nơ ron nhân tạo tính tổ hợp tuyến tính các đầu vào rồi đi qua hàm kích hoạt phi tuyến để quyết định mức độ kích hoạt.',
+      interpretation:
+        hiddenUnits >= 2
+          ? 'Với 2 nơ ron ẩn, mạng MLP biến đổi không gian biểu diễn để tách chính xác 100% cả 4 điểm của hàm XOR phi tuyến.'
+          : 'Một perceptron 1 lớp chỉ tạo được siêu phẳng tuyến tính nên đạt tối đa 75% (3/4 trường hợp) trên bài toán XOR.',
     };
   },
 

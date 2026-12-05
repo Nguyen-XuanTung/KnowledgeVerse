@@ -127,29 +127,36 @@ export const earthEnvEngines: Record<string, SimComputeFn> = {
     };
   },
 
-  // 33. Ocean Currents & Thermohaline Circulation
+  // 33. Ocean Currents & Thermohaline Circulation (Stommel 2-Box Density Model)
   'sim-33': (p) => {
     const meltFreshwater = p.freshwaterInput ?? 0.2;
     const tempGrad = p.tempGradient ?? 1.0;
-    const strengthSv = Math.max(2, 18 * tempGrad * (1 - meltFreshwater * 0.7));
+    const rho0 = 1027;
+    const alpha = 1.7e-4; // thermal expansion /degC
+    const beta = 7.6e-4; // haline contraction /psu
+    const deltaT = -14 * tempGrad; // cold pole relative to equator
+    const deltaS = 1.2 - 3.2 * meltFreshwater; // freshwater dilution reduces polar salinity anomaly
+    const deltaRho = rho0 * (-alpha * deltaT + beta * deltaS);
+    const strengthSv = Math.max(0, 8.5 * deltaRho);
 
     return {
       width: W,
       height: H,
       shapes: [
         { kind: 'rect', x: 50, y: 60, w: 500, h: 220, fill: '#EFF6FF', stroke: '#1D4ED8' },
-        { kind: 'line', x1: 110, y1: 95, x2: 480, y2: 95, stroke: '#DC2626', strokeWidth: 3.5 },
-        { kind: 'line', x1: 480, y1: 95, x2: 480, y2: 240, stroke: '#4F46E5', strokeWidth: 3.5 },
-        { kind: 'line', x1: 480, y1: 240, x2: 110, y2: 240, stroke: '#1D4ED8', strokeWidth: 3.5 },
-        { kind: 'line', x1: 110, y1: 240, x2: 110, y2: 95, stroke: '#0284C7', strokeWidth: 3.5 },
+        { kind: 'line', x1: 110, y1: 95, x2: 480, y2: 95, stroke: '#DC2626', strokeWidth: Math.max(1.5, Math.min(5, strengthSv / 5)) },
+        { kind: 'line', x1: 480, y1: 95, x2: 480, y2: 240, stroke: '#4F46E5', strokeWidth: Math.max(1.5, Math.min(5, strengthSv / 5)) },
+        { kind: 'line', x1: 480, y1: 240, x2: 110, y2: 240, stroke: '#1D4ED8', strokeWidth: Math.max(1.5, Math.min(5, strengthSv / 5)) },
+        { kind: 'line', x1: 110, y1: 240, x2: 110, y2: 95, stroke: '#0284C7', strokeWidth: Math.max(1.5, Math.min(5, strengthSv / 5)) },
         { kind: 'text', x: 295, y: 82, text: 'Dòng mặt ấm hướng về cực', align: 'center', size: 12, color: '#DC2626' },
         { kind: 'text', x: 295, y: 262, text: 'Dòng đáy lạnh và mặn chìm xuống', align: 'center', size: 12, color: '#1D4ED8' },
       ],
       readouts: [
+        { label: 'Chênh lệch khối lượng riêng Δρ', value: deltaRho.toFixed(2), unit: 'kg/m³' },
         { label: 'Lưu lượng tuần hoàn ước tính (AMOC)', value: strengthSv.toFixed(1), unit: 'Sv (triệu m³/s)' },
-        { label: 'Tác động nước ngọt băng tan', value: meltFreshwater > 0.5 ? 'Làm giảm độ mặn, suy yếu chìm nước sâu' : 'Ổn định tương đối' },
+        { label: 'Trạng thái chìm nước sâu', value: deltaRho <= 0.3 ? 'Suy yếu nghiêm trọng' : meltFreshwater > 0.5 ? 'Giảm mật độ mặt biển' : 'Ổn định tương đối' },
       ],
-      interpretation: 'Chênh lệch nhiệt độ và độ mặn (nhiệt muối) thúc đẩy băng chuyền đại dương; lượng lớn nước ngọt từ băng tan làm nước mặt nhẹ đi và khó chìm xuống.',
+      interpretation: 'Mô hình hai hộp Stommel tính chênh lệch khối lượng riêng Δρ = ρ0(-αΔT + βΔS): nước ngọt băng tan làm giảm độ mặn mặt biển khiến Δρ và lưu lượng tuần hoàn suy giảm.',
     };
   },
 

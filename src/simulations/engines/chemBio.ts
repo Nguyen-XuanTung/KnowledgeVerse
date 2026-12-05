@@ -150,12 +150,14 @@ export const chemBioEngines: Record<string, SimComputeFn> = {
     };
   },
 
-  // 22. States of Matter (Water phase curve simplified)
+  // 22. States of Matter (Water phase curve via Clausius-Clapeyron)
   'sim-22': (p) => {
     const tempC = p.tempC ?? 25;
-    const pressureAtm = p.pressureAtm ?? 1.0;
-    const meltC = 0 - (pressureAtm - 1) * 0.007;
-    const boilC = 100 + 28 * Math.log(Math.max(0.1, pressureAtm));
+    const pressureAtm = Math.max(0.05, p.pressureAtm ?? 1.0);
+    const meltC = 0 - (pressureAtm - 1) * 0.0074;
+    // Clausius-Clapeyron: 1/T_b = 1/373.15 - (R / dH_vap) * ln(P)
+    const invTb = 1 / 373.15 - (8.31446 / 40650) * Math.log(pressureAtm);
+    const boilC = 1 / invTb - 273.15;
     const state = tempC < meltC ? 'Rắn (Nước đá)' : tempC < boilC ? 'Lỏng (Nước)' : 'Khí (Hơi nước)';
 
     return {
@@ -171,9 +173,9 @@ export const chemBioEngines: Record<string, SimComputeFn> = {
         { label: 'Nhiệt độ', value: tempC.toFixed(0), unit: '°C' },
         { label: 'Áp suất', value: pressureAtm.toFixed(2), unit: 'atm' },
         { label: 'Trạng thái vật chất', value: state },
-        { label: 'Điểm sôi ước tính ở áp suất này', value: boilC.toFixed(1), unit: '°C' },
+        { label: 'Điểm sôi Clausius-Clapeyron', value: boilC.toFixed(1), unit: '°C' },
       ],
-      interpretation: 'Điểm sôi phụ thuộc vào áp suất khí quyển bên ngoài: trên núi cao áp suất thấp nên nước sôi dưới 100 độ C.',
+      interpretation: 'Theo phương trình Clausius-Clapeyron với ẩn nhiệt hóa hơi 40,65 kJ/mol, giảm áp suất khí quyển trên núi cao làm điểm sôi hạ xuống dưới 100°C (giả định hơi là khí lý tưởng và ẩn nhiệt không đổi quanh 1 atm).',
     };
   },
 
