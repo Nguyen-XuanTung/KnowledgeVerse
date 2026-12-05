@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { resolveReadingStatus } from '../../domain/reading/readingStateEngine.ts';
 import {
   pickRandomContent,
+  type LessonSummary,
   type UniversalDiscoveryItem,
 } from '../../domain/recommendation/discoveryEngine.ts';
 import type {
@@ -34,13 +35,16 @@ export function WhatIfPage() {
   const [articles, setArticles] = useState<WhatIfSummary[]>([]);
   const [collections, setCollections] = useState<EditorialCollection[]>([]);
   const [domains, setDomains] = useState<Domain[]>([]);
+  const [lessons, setLessons] = useState<LessonSummary[]>([]);
   const [assetsById, setAssetsById] = useState<Record<string, AssetRecord>>({});
   const [progressById, setProgressById] = useState<Record<string, LessonProgress>>({});
   const [bookmarkIds, setBookmarkIds] = useState<Set<string>>(new Set());
   const [prefs, setPrefs] = useState<UserPreferences>(DEFAULT_PREFERENCES);
   const [loading, setLoading] = useState(true);
 
-  const [tab, setTab] = useState<StatusTab>('unread');
+  const [tab, setTab] = useState<StatusTab>(
+    searchParams.get('collection') || searchParams.get('group') ? 'all_new' : 'unread',
+  );
   const [viewStyle, setViewStyle] = useState<ViewStyle>('list');
   const [sortMode, setSortMode] = useState<SortMode>('recommended');
   const [showFilters, setShowFilters] = useState(false);
@@ -63,9 +67,10 @@ export function WhatIfPage() {
   useEffect(() => {
     let mounted = true;
     const loadAll = async () => {
-      const [wi, tax, reg, prog, bms, prefRow] = await Promise.all([
+      const [wi, tax, lesIdx, reg, prog, bms, prefRow] = await Promise.all([
         contentClient.getWhatIfIndex(),
         contentClient.getTaxonomy(),
+        contentClient.getLessonIndex(),
         contentClient.getRegistries(),
         kvDb.progress.toArray(),
         kvDb.bookmarks.toArray(),
@@ -76,6 +81,7 @@ export function WhatIfPage() {
       setArticles(wi.articles);
       setCollections(wi.collections);
       setDomains(tax.domains);
+      setLessons(lesIdx);
       const aMap: Record<string, AssetRecord> = {};
       for (const a of reg.assets) aMap[a.assetId] = a;
       setAssetsById(aMap);
@@ -109,11 +115,30 @@ export function WhatIfPage() {
 
   const groupMap = useMemo(() => new Map(groups.map((g) => [g.id, g])), [groups]);
   const domainMap = useMemo(() => new Map(domains.map((d) => [d.id, d])), [domains]);
+  const activeCollection = useMemo(
+    () => (collectionFilter === 'all' ? null : (collections.find((c) => c.id === collectionFilter) ?? null)),
+    [collections, collectionFilter],
+  );
   const collectionItemSet = useMemo(() => {
-    if (collectionFilter === 'all') return null;
-    const found = collections.find((c) => c.id === collectionFilter);
-    return found ? new Set(found.itemIds) : null;
-  }, [collections, collectionFilter]);
+    return activeCollection ? new Set(activeCollection.itemIds) : null;
+  }, [activeCollection]);
+  const collectionCoreLessons = useMemo(() => {
+    if (!collectionItemSet) return [];
+    const qNorm = stripVietnameseDiacritics(query).trim();
+    return lessons.filter((l) => {
+      if (!collectionItemSet.has(l.id)) return false;
+      const status = resolveReadingStatus(progressById[l.id]);
+      if (tab === 'unread' && status !== 'unread') return false;
+      if (tab === 'in_progress' && status !== 'in_progress') return false;
+      if (tab === 'read' && status !== 'read') return false;
+      if (domainFilter !== 'all' && l.domainId !== domainFilter) return false;
+      if (qNorm) {
+        const hay = stripVietnameseDiacritics(`${l.title} ${l.quickSummary} ${l.tags.join(' ')}`);
+        if (!hay.includes(qNorm)) return false;
+      }
+      return true;
+    });
+  }, [collectionItemSet, domainFilter, lessons, progressById, query, tab]);
 
   const featuredArticle = useMemo(() => {
     const unread = articles.find((a) => resolveReadingStatus(progressById[a.id]) === 'unread');
@@ -477,7 +502,51 @@ export function WhatIfPage() {
             </div>
           )}
 
-          {filtered.length === 0 ? (
+          {activeCollection && (
+            <div className="surface-panel" aria-label="Bộ sưu tập đang chọn" style={{ display: 'grid', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap' }}>
+                <div>
+                  <span className="badge badge-info">Bộ sưu tập ({activeCollection.itemIds.length} mục)</span>
+                  <h2 style={{ margin: '0.35rem 0 0.25rem 0', fontSize: '1.15rem' }}>{activeCollection.title}</h2>
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>{activeCollection.subtitle}</p>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => {
+                    setCollectionFilter('all');
+                    const nextParams = new URLSearchParams(searchParams);
+                    nextParams.delete('collection');
+                    setSearchParams(nextParams);
+                  }}
+                >
+                  Bỏ lọc bộ sưu tập
+                </button>
+              </div>
+              {collectionCoreLessons.length > 0 && (
+                <div style={{ display: 'grid', gap: '0.5rem', marginTop: '0.25rem' }}>
+                  <strong style={{ fontSize: '0.88rem' }}>Kiến thức nền trong bộ sưu tập ({collectionCoreLessons.length} bài)</strong>
+                  <div className="grid-2">
+                    {collectionCoreLessons.map((les) => (
+                      <div key={les.id} className="editorial-row" style={{ display: 'grid', gap: '0.35rem' }}>
+                        <div className="chip-row">
+                          <ReadingStatusBadge progress={progressById[les.id]} compact />
+                          <span className="badge">{domainMap.get(les.domainId)?.title ?? les.domainId}</span>
+                          <span className="badge">{les.readingMinutesExplore}p</span>
+                        </div>
+                        <Link to={`/lesson/${les.id}`} style={{ fontWeight: 600, color: 'var(--ink-primary)', textDecoration: 'none' }}>
+                          {les.title}
+                        </Link>
+                        <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>{les.quickSummary}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {filtered.length === 0 && collectionCoreLessons.length === 0 ? (
             <div className="surface-panel">
               <p style={{ margin: '0 0 0.75rem 0' }}>Không có bài viết nào khớp với bộ lọc hiện tại.</p>
               <button type="button" className="btn btn-sm btn-primary" onClick={() => setTab('all_new')}>
