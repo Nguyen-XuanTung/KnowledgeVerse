@@ -302,5 +302,615 @@
     "claimIds": ["clm-wi-22-002-a", "clm-wi-22-002-b"],
     "sourceIds": ["src-wi-28", "src-worldbank-data"],
     "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-003",
+    "slug": "neu-moi-nguoi-dan-thanh-pho-duoi-8km-deu-di-lam-bang-xe-dap",
+    "question": "Nếu mọi người dân trong thành phố dưới 8 km đều đi làm bằng xe đạp?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-06",
+    "secondaryDomainIds": ["dom-16", "dom-22", "dom-11"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Khả thi cao nếu quy hoạch làn xe đạp tách biệt và bãi gửi an toàn",
+    "hypothesisSummary": "Phân tích chi phí năng lượng sinh học của xe đạp (~0,15 kWh cho mỗi 10 km), lợi ích sinh lý tim mạch cộng đồng và điều kiện hạ tầng làn đường tách biệt khi chuyển đổi toàn bộ chuyến đi làm dưới 8 km sang xe đạp.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Xe đạp tiêu tốn năng lượng sinh học cực thấp khoảng 0,15 kWh trên mỗi 10 km di chuyển?",
+        "verdictVi": "Chính xác về sinh cơ học: người đạp xe tốc độ 16 km/h chỉ tiêu hao khoảng 130 đến 180 kcal (~0,15 đến 0,21 kWh) năng lượng chuyển hóa cho quãng đường 10 km, thấp hơn hàng chục lần so với ô tô cá nhân.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chuyển hết chặng dưới 8 km sang xe đạp sẽ làm tỷ lệ bệnh tim mạch và tiểu đường tuýp 2 giảm rõ rệt?",
+        "verdictVi": "Được y học thực chứng ủng hộ: đạp xe 8 km mỗi chiều tạo ra khoảng 50 đến 60 phút vận động nhịp tim hiếu khí mỗi ngày, vượt chuẩn 150 phút mỗi tuần của Tổ chức Y tế Thế giới.",
+        "isPlausible": true
+      },
+      {
+        "label": "Thành phố chỉ cần phát động phong trào đạp xe mà không cần làm làn riêng hay thay đổi giao lộ?",
+        "verdictVi": "Thất bại về an toàn giao thông: trộn lẫn người đạp xe tốc độ 18 km/h vào dòng ô tô và xe tải nặng không có dải phân cách cứng khiến rủi ro tai nạn tăng vọt và cản trở đại đa số người dân tham gia.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử toàn bộ cư dân có khả năng vận động thực hiện mọi chuyến đi làm và đi học dưới 8 km trong đô thị bằng xe đạp thông thường hoặc xe đạp trợ lực điện."
+      ],
+      "unchanged": [
+        "Giữ nguyên các định luật cơ học lăn, lực cản khí động học, sinh lý chuyển hóa hiếu khí của cơ thể người và nhu cầu bảo đảm an toàn cho người khuyết tật hoặc người cao tuổi cần phương tiện hỗ trợ."
+      ],
+      "parameters": [
+        {
+          "name": "Năng lượng chuyển hóa sinh học trên 10 km đạp xe đô thị",
+          "symbol": "E_bio",
+          "value": "0,15",
+          "unit": "kWh/10 km",
+          "basis": "measured",
+          "uncertainty": "0,13 đến 0,21 kWh tùy địa hình dốc và tốc độ gió",
+          "sourceId": "src-wi-18"
+        },
+        {
+          "name": "Thời lượng vận động tim mạch trung bình cho hai lượt đi về 8 km",
+          "symbol": "t_active",
+          "value": "55",
+          "unit": "phút/ngày",
+          "basis": "derived",
+          "uncertainty": "45 đến 65 phút ở tốc độ 15 đến 18 km/h",
+          "sourceId": "src-who-health"
+        },
+        {
+          "name": "Khuyến nghị vận động hiếu khí tối thiểu hàng tuần cho người trưởng thành",
+          "symbol": "T_WHO",
+          "value": "150",
+          "unit": "phút/tuần",
+          "basis": "statistical",
+          "sourceId": "src-who-health"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hiệu suất truyền động xích đĩa cơ khí (~95% đến 98%) kết hợp bánh lăn ma sát thấp loại bỏ trọng lượng dư thừa",
+      "Chuyển hóa hiếu khí ATP từ glucose và acid béo giúp tăng thể tích nhát bóp cơ tim và độ nhạy insulin",
+      "Động năng va chạm tỷ lệ với khối lượng và bình phương vận tốc (Ek = 0,5 x m x v^2)"
+    ],
+    "shortAnswer": "Nếu toàn bộ các chuyến đi làm dưới 8 km trong thành phố chuyển sang xe đạp, cư dân sẽ di chuyển bằng cỗ máy tiết kiệm năng lượng nhất lịch sử kỹ thuật với mức tiêu hao chỉ khoảng 0,15 kWh sinh học cho mỗi 10 km. Cùng lúc, 50 đến 60 phút đạp xe hằng ngày đáp ứng trọn vẹn ngưỡng vận động tim mạch của Tổ chức Y tế Thế giới, kéo giảm mạnh chi phí y tế công cộng và giải phóng mặt đường. Tuy nhiên, kịch bản này chỉ an toàn khi có mạng lưới làn xe đạp tách biệt vật lý và giải pháp thay thế cho ngày mưa bão hay nhóm người hạn chế vận động.",
+    "quickLayer": "Một người nặng 70 kg ngồi trên chiếc xe đạp chỉ nặng 12 kg tạo ra tỷ lệ tải trọng hữu ích gần như tối ưu tuyệt đối. Nhờ tư thế ngồi cân bằng, ổ bi ma sát lăn cực nhỏ và bộ truyền động xích đạt hiệu suất trên 95%, việc đạp xe 8 km chỉ mất khoảng 25 đến 30 phút và tiêu tốn năng lượng tương đương một quả chuối nhỏ. Khác với ô tô nặng hơn một tấn dùng phần lớn nhiên liệu để kéo chính bộ khung thép của mình, xe đạp biến toàn thành phố thành một mạng lưới tập thể dục tự nhiên mỗi sáng, miễn là người lái được bảo vệ trong làn đường tách rời khỏi xe cơ giới hạng nặng.",
+    "exploreLayer": {
+      "intuition": "Hãy đặt một chiếc xe đạp nặng 12 kg cạnh một chiếc ô tô gia đình nặng 1.400 kg khi cả hai cùng chở duy nhất một nhân viên văn phòng đi quãng đường 6 km. Ở ô tô, hơn 95% khối lượng đang tăng tốc và phanh lại tại mỗi ngã tư là sắt thép, nhựa và kính chứ không phải cơ thể con người; còn trên xe đạp, gần 85% tổng khối lượng chuyển động chính là người đi làm.",
+      "mechanism": "Ở góc độ vật lý vận tải, xe đạp đánh bại cả động vật đi bộ lẫn mọi phương tiện cơ giới nhẹ về chi phí năng lượng trên đơn vị quãng đường. Khi đi bộ, trọng tâm cơ thể nhấp nhô lên xuống theo từng bước sải chân làm tiêu hao công cơ học liên tục; khi ngồi trên yên xe đạp, trọng tâm giữ độ cao ổn định còn bàn đạp biến chuyển động xoay tròn của nhóm cơ đùi lớn thành lực đẩy liên tục. Về sinh lý học, duy trì công suất cơ học nhẹ từ 60 đến 90 watt trong 30 phút làm nhịp tim tăng vào vùng hiếu khí vừa phải, kích thích nội mô mạch máu tiết oxit nitric giãn mạch, cải thiện phân suất tống máu và tăng mật độ ty thể trong cơ xương. Ngược lại, trong không gian đô thị, độ rộng một làn xe đạp chỉ 2 mét có thể thông qua vài nghìn người mỗi giờ mà không tạo sóng phanh dây chuyền kéo dài.",
+      "consequences": "Tác động kép xuất hiện đồng thời trên hai bảng cân đối: ngân sách y tế và ngân sách hạ tầng. Tỷ lệ tăng huyết áp, béo phì và trầm cảm do lối sống tĩnh tại giảm xuống khi vận động thể chất được tích hợp thẳng vào lịch trình đi làm thay vì phải dành thêm giờ đến phòng tập. Trên mặt phố, nồng độ khí độc hại tại tầm thở của trẻ nhỏ giảm mạnh, tiếng ồn nền hạ thấp và các cửa hàng bán lẻ nội khu thường đón nhiều lượt khách ghé tự phát hơn. Tuy vậy, thành phố phải đầu tư mạnh vào làn tách biệt có dải phân cách cứng tại các giao lộ, phòng tắm thay đồ tại công sở cho vùng khí hậu nóng ẩm, cùng hệ thống bãi giữ xe an toàn tránh trộm cắp.",
+      "surprisingFinding": "Xét trên tổng năng lượng tiêu thụ cho mỗi gram khối lượng di chuyển qua cùng một kilomet, một người đi xe đạp đạt hiệu quả năng lượng cao gấp khoảng 3 đến 4 lần chính người đó tự đi bộ, và thậm chí vượt qua cả loài cá hồi bơi trong nước hay chim ưng bay lượn trên không."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Ta tính trực tiếp công cơ học cần thiết cho một người đạp xe (tổng khối lượng hệ thống $M = 82\\text{ kg}$) di chuyển đều ở vận tốc $v = 4,5\\text{ m/s}$ ($16,2\\text{ km/h}$) trên đường bằng. Lực cản lăn với hệ số $C_{rr} = 0,005$ là $F_{\\text{lăn}} = C_{rr} M g \\approx 4,0\\text{ N}$. Lực cản khí động học với $C_d A \\approx 0,45\\text{ m}^2$ và mật độ không khí $\\rho = 1,225\\text{ kg/m}^3$ là $F_{\\text{gió}} = 0,5 \\rho C_d A v^2 \\approx 5,6\\text{ N}$. Tổng lực cản khoảng $9,6\\text{ N}$, tương ứng công suất đẩy tại bánh xe $P_{\\text{bánh}} = 9,6 \\times 4,5 \\approx 43,2\\text{ W}$. Tính thêm tổn thất truyền động xích (~4%) và hiệu suất chuyển hóa cơ bắp người (~23%), công suất trao đổi chất của cơ thể vào khoảng $P_{\\text{sinh học}} \\approx 196\\text{ W}$. Trong $t = 37\\text{ phút}$ ($2.222\\text{ giây}$) đi hết $10\\text{ km}$, tổng năng lượng sinh học tiêu hao là $196 \\times 2.222 \\approx 435\\text{ kJ}$, tương đương $0,121\\text{ kWh}$ (hoặc khoảng $0,15\\text{ kWh}$ khi tính thêm các pha tăng tốc dừng đèn đỏ). Trong khi đó, một ô tô xăng tiêu thụ $7\\text{ lít/100 km}$ tốn tới $6,3\\text{ kWh}$ năng lượng hóa học cho cùng $10\\text{ km}$, cao gấp hơn 40 lần.",
+      "sensitivityAndEdgeCases": "Mức tiêu hao tăng nhanh khi vận tốc vượt quá 25 km/h vì lực cản khí động học tỷ lệ với $v^2$ (công suất tỷ lệ với $v^3$), hoặc khi gặp dốc nghiêng dài 5% trở lên. Ở những thành phố nhiều đồi dốc hoặc có mùa hè nắng nóng trên 36 độ C, xe đạp trợ lực điện (e-bike) bổ sung một động cơ nhỏ 250 W giúp cắt giảm hơn một nửa gắng sức leo dốc và giảm đổ mồ hôi mà vẫn tiêu thụ chỉ khoảng 0,08 đến 0,12 kWh điện lưới cho mỗi 10 km, vẫn tiết kiệm năng lượng gấp hàng chục lần ô tô điện cỡ lớn.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Mô hình kết hợp xe đạp và tàu điện như Hà Lan): Người dân đạp xe 2 đến 5 km từ nhà tới ga tàu ngoại ô, gửi xe tại bãi ngầm nhiều tầng rồi đi tàu nhanh xuyên tâm, giúp mở rộng bán kính phục vụ của xe đạp vượt xa ngưỡng 8 km.",
+        "Kịch bản 2 (Đô thị thiếu làn tách biệt vật lý): Nếu chỉ kẻ vạch sơn mỏng sát lề đường chung với ô tô chạy 60 km/h, hiệu ứng rào cản tâm lý khiến tỷ lệ đi xe đạp bị bó hẹp ở nhóm người trẻ ưa mạo hiểm, không thể đạt mức phổ cập toàn dân."
+      ],
+      "limitations": "Mô hình 8 km giả định quãng đường bằng phẳng hoặc dốc nhẹ, thời tiết ôn hòa không mưa bão kéo dài, và chưa tính chi phí vận tải cho các công việc đặc thù phải chở dụng cụ nặng, trẻ sơ sinh hoặc người bệnh cần xe cấp cứu."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-003",
+      "title": "Tính chi phí năng lượng sinh học cho 10 km đạp xe và đối chiếu với ô tô xăng",
+      "modelType": "thermodynamic",
+      "formulaLatex": "E_{\\text{bio}} = \\frac{(C_{rr} M g + \\frac{1}{2}\\rho C_d A v^2) \\cdot d}{\\eta_{\\text{chain}} \\cdot \\eta_{\\text{muscle}}}",
+      "steps": [
+        {
+          "label": "Công cơ học thắng lực cản lăn và lực cản gió trên quãng đường 10 km ở 16,2 km/h",
+          "expression": "(4,0 N + 5,6 N) x 10.000 m",
+          "result": "96 kJ (~ 0,027 kWh cơ học)",
+          "note": "Lực cản khí động chiếm hơn nửa tổng lực cản ngay ở tốc độ vừa phải"
+        },
+        {
+          "label": "Năng lượng chuyển hóa sinh học của cơ thể (hiệu suất cơ bắp ~23%, xích ~96%)",
+          "expression": "96 kJ / (0,23 x 0,96) + phan tang toc dung den do",
+          "result": "~ 0,15 kWh (~ 130 kcal)",
+          "note": "Tương đương năng lượng từ một quả chuối lớn hoặc một bát cơm nhỏ"
+        },
+        {
+          "label": "So sánh với một ô tô xăng cỡ nhỏ chạy 10 km (mức tiêu thụ 7 lít/100 km)",
+          "expression": "0,7 lít xăng x 9,0 kWh/lít",
+          "result": "6,3 kWh (gấp ~ 42 lần)",
+          "note": "Phần lớn năng lượng ô tô bị mất vào nhiệt thải và kéo khung xe nặng trên 1 tấn"
+        }
+      ],
+      "uncertaintyRange": "Chi phí sinh học dao động từ 0,12 đến 0,25 kWh/10 km tùy độ dốc mặt đường, tốc độ đạp xe, gió ngược và tần suất dừng đèn đỏ.",
+      "independentCheck": "Kiểm chứng sinh lý học: đo trao đổi khí thực nghiệm (MET ~ 4 đến 6 cho đạp xe đi làm) trên người nặng 70 kg cho mức tiêu hao ~300 đến 400 kcal/giờ, tức ~150 đến 200 kcal (~0,17 đến 0,23 kWh) cho chuyến đi 35 phút dài 10 km."
+    },
+    "heroAssetId": "diag-06-heart-circulation",
+    "visualAssetIds": ["diag-06-heart-circulation", "diag-wi-048-phantom-traffic", "diag-wi-056-green-roof-cooling"],
+    "videoIds": ["-1Bv71mKocI"],
+    "simulationId": "sim-wi-22",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-06-01",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ cường độ vận động hiếu khí khi đạp xe với hoạt động bơm máu của hai vòng tuần hoàn."
+      },
+      {
+        "lessonId": "les-16-01",
+        "relation": "applies_principle",
+        "noteVi": "Phân tích chi phí cơ hội của quỹ đất mặt đường và ngoại tác sức khỏe tích cực trong đô thị."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu hiệu suất truyền động cơ khí trực tiếp của xe đạp với chu trình nhiệt của động cơ."
+      }
+    ],
+    "aliases": [
+      "di lam bang xe dap duoi 8km",
+      "hieu qua nang luong cua xe dap",
+      "dap xe tot cho tim mach va giao thong"
+    ],
+    "tags": ["xe đạp", "sức khỏe tim mạch", "hiệu quả năng lượng", "quy hoạch đô thị"],
+    "claimIds": ["clm-wi-22-003-a", "clm-wi-22-003-b"],
+    "sourceIds": ["src-who-health", "src-worldbank-data", "src-wi-18"],
+    "cautionNotice": "Lưu ý giáo dục và an toàn sức khỏe: bài phân tích minh họa sinh lý vận động và hiệu quả giao thông của việc đạp xe phục vụ mục đích học tập; người có bệnh lý tim mạch hoặc khớp mãn tính nên tham vấn bác sĩ trước khi tăng cường độ vận động, đồng thời luôn đội mũ bảo hiểm và tuân thủ luật giao thông.",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-004",
+    "slug": "neu-may-bay-cho-khach-khong-co-doi-canh-chi-dung-dong-co-day-thang",
+    "question": "Nếu máy bay chở khách không có đôi cánh nâng khí động mà chỉ dùng động cơ đẩy thẳng?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": ["dom-02", "dom-11"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng cho thấy vai trò sống còn của tỷ số nâng trên cản L/D",
+    "hypothesisSummary": "Phân tích hậu quả khí động lực học và nhiệt động lực học khi tước bỏ đôi cánh máy bay thương mại, buộc động cơ phải trực tiếp sinh lực đẩy thắng 100% trọng lực thay vì chỉ bù lực cản khoảng 1/18 trọng lượng.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Đôi cánh máy bay thương mại giúp động cơ chỉ phải tạo lực đẩy bằng khoảng 1/18 đến 1/20 trọng lượng máy bay khi bay bằng?",
+        "verdictVi": "Đúng với thiết kế hàng không hiện đại: máy bay chở khách có tỷ số nâng trên cản (L/D) đạt 18 đến 20 giúp tiết kiệm gần 95% lực đẩy so với treo thẳng đứng.",
+        "isPlausible": true
+      },
+      {
+        "label": "Bỏ đôi cánh sẽ khiến máy bay tiêu thụ hết sạch toàn bộ bình nhiên liệu chỉ trong vài phút đến vài chục phút thay vì bay xuyên lục địa?",
+        "verdictVi": "Chính xác về vật lý phản lực: động cơ phải gánh 100% trọng lượng liên tục nên suất tiêu hao nhiên liệu tăng vọt gấp hàng chục lần, không thể bay đường dài.",
+        "isPlausible": true
+      },
+      {
+        "label": "Bỏ đôi cánh giúp máy bay gọn nhẹ hơn nhiều nên tổng lực cản giảm xuống và bay được xa hơn?",
+        "verdictVi": "Sai lầm nghiêm trọng: phần cánh chính là bộ phận chuyển động năng về phía trước thành lực nâng chống trọng lực; mất cánh thì động cơ phải tự thổi toàn bộ trọng lượng máy bay xuống mặt đất.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Loại bỏ hoàn toàn đôi cánh nâng khí động học khỏi một máy bay chở khách thân ống nặng 200 tấn, chỉ giữ lại thân máy bay và hệ thống động cơ phản lực có khớp xoay hướng lực đẩy xuống dưới và về sau."
+      ],
+      "unchanged": [
+        "Giữ nguyên trường trọng lực Trái Đất (g = 9,81 m/s^2), mật độ khí quyển theo độ cao, định luật bảo toàn động lượng cho động cơ phản lực và giới hạn tỷ trọng nhiên liệu mang theo trên máy bay."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ số lực nâng trên lực cản hành trình (L/D) của máy bay cánh dài",
+          "symbol": "L/D",
+          "value": "19",
+          "unit": "không thứ nguyên",
+          "basis": "measured",
+          "uncertainty": "17 đến 21 ở máy bay thân rộng hiện đại",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Tỷ trọng nhiên liệu tối đa trên tổng khối lượng cất cánh",
+          "symbol": "f_fuel",
+          "value": "35",
+          "unit": "%",
+          "basis": "statistical",
+          "uncertainty": "25% đến 42% tùy tầm bay",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Gia tốc trọng trường bề mặt Trái Đất",
+          "symbol": "g",
+          "value": "9,81",
+          "unit": "m/s^2",
+          "basis": "measured",
+          "sourceId": "src-wi-03"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phương trình cân bằng lực bay bằng: Lực nâng L = Trọng lượng W và Lực đẩy T = Lực cản D = W / (L/D)",
+      "Định luật III Newton và bảo toàn động lượng dòng khí phụt (F = dm/dt x ve)",
+      "Phương trình tên lửa Tsiolkovsky và giới hạn hiệu suất đẩy theo lưu lượng khối lượng khí"
+    ],
+    "shortAnswer": "Nếu máy bay chở khách không có đôi cánh mà chỉ dùng động cơ đẩy thẳng, nó lập tức mất đi đòn bẩy khí động học kỳ diệu từng biến mỗi newton lực đẩy thành 18 đến 20 newton lực nâng. Động cơ buộc phải hướng lực đẩy xuống dưới để tự gánh 100% trọng lượng máy bay, khiến lực đẩy cần thiết tăng vọt gấp gần 20 lần. Với bình nhiên liệu chiếm khoảng 35% khối lượng, máy bay không cánh sẽ đốt sạch nhiên liệu chỉ sau vài phút đến vài chục phút treo lơ lửng như một tên lửa chậm, hoàn toàn không thể chở khách vượt đại dương.",
+    "quickLayer": "Đôi cánh không đơn thuần là nơi treo động cơ hay chứa thùng xăng, mà là một bộ khuếch đại lực thông minh mượn chính khối không khí xung quanh làm điểm tựa. Khi lao về phía trước, biên dạng cánh bẻ lệch một luồng không khí khổng lồ hướng xuống dưới, tạo ra lực nâng lớn gấp gần 20 lần lực cản kéo giật lại. Nếu cắt bỏ đôi cánh và chỉ dùng vòi phun thổi thẳng xuống đất, động cơ phải tự tay nâng toàn bộ khối kim loại nặng hàng trăm tấn bằng luồng khí phụt hẹp tốc độ cao, ngốn nhiên liệu nhanh gấp hàng chục lần và khiến thời gian bay thu ngắn từ nửa ngày xuống chỉ còn vài phút.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng sự khác biệt giữa việc trượt trên mặt đường dốc thoải bằng ván trượt với việc đứng nguyên tại chỗ dùng hai bình cứu hỏa gắn sau lưng để bay lơ lửng lên cao. Đôi cánh máy bay đóng vai trò như một tấm trượt không khí vô hình: nó chỉ cần lực đẩy ngang vừa phải để duy trì tốc độ, còn toàn bộ sức nặng của hành khách được áp suất khí quyển bên dưới đỡ trọn vẹn.",
+      "mechanism": "Ở trạng thái bay bằng hành trình, máy bay có khối lượng 200 tấn chịu trọng lực khoảng 1,96 meganewton. Nhờ sải cánh rộng tạo chênh lệch áp suất trên dưới và bẻ dòng khí (downwash) qua một tiết diện không khí rất rộng, tỷ số lực nâng trên lực cản đạt khoảng L/D = 18 đến 20. Điều này đồng nghĩa các động cơ chỉ cần tạo ra tổng lực đẩy khoảng 100 kilonewton để thắng lực cản, tức nhẹ hơn trọng lượng máy bay tới gần 20 lần. Ngược lại, một máy bay không cánh buộc phải tạo lực đẩy thẳng đứng ít nhất bằng đúng 1.960 kilonewton chỉ để đứng yên giữa không trung, chưa tính phần lực đẩy ngang để tiến tới đích và thắng lực cản thân ống. Thêm vào đó, diện tích vòi phụt động cơ nhỏ hơn sải cánh hàng trăm lần nên để giữ nguyên trọng lượng, động cơ phải thổi khí ở vận tốc rất cao, gây thất thoát động năng luồng phụt cực lớn theo bình phương vận tốc.",
+      "consequences": "Hệ quả đầu tiên là cấu trúc động cơ trở nên khổng lồ và cực kỳ nguy hiểm ở mặt đất. Sân bay không thể tiếp nhận những chiếc máy bay thổi luồng khí phản lực siêu âm trực diện xuống đường băng vì sức nóng và áp suất đủ làm nứt vỡ bê tông lẫn thổi bay xe cộ xung quanh. Tiếng ồn cất cánh tăng lên mức điếc tai, còn chi phí vé máy bay cho một chặng ngắn vài chục kilomet sẽ đắt ngang vé tàu vũ trụ cỡ nhỏ. Đó cũng là lý do các loại máy bay cất cánh thẳng đứng ngoài đời thực như trực thăng hay F-35B hoặc phải dùng cánh quạt cực rộng (chính là đôi cánh quay tròn) hoặc ngay sau khi rời mặt đất lập tức chuyển sang chế độ bay bằng nhờ cánh cố định.",
+      "surprisingFinding": "Nếu lấy đúng lượng nhiên liệu của một chuyến bay 10 tiếng xuyên lục địa nhưng dùng để nuôi động cơ tên lửa treo thẳng đứng thân máy bay không cánh tại chỗ, nhiên liệu sẽ cạn kiệt chỉ trong vỏn vẹn vài phút đầu tiên, dù máy bay còn chưa nhích qua khỏi ranh giới thành phố."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét máy bay khối lượng $M = 200.000\\text{ kg}$ (trọng lượng $W = M g = 1,962\\text{ MN}$) mang tỷ trọng nhiên liệu $35\\%$ ($M_{\\text{fuel}} = 70.000\\text{ kg}$). Ở máy bay có cánh chuẩn $L/D = 19$, lực đẩy hành trình chỉ là $T_{\\text{cánh}} = W / 19 \\approx 103,3\\text{ kN}$. Với suất tiêu hao nhiên liệu riêng của động cơ phản lực cánh quạt hiện đại $\\text{TSFC} \\approx 15\\text{ g/(kN}\\cdot\\text{s)}$, tốc độ đốt nhiên liệu bay bằng là $\\dot{m} = 103,3 \\times 0,015 \\approx 1,55\\text{ kg/s}$, cho thời gian bay tới $70.000 / 1,55 \\approx 45.160\\text{ giây}$ (hơn 12 giờ). Nếu bỏ cánh, lực đẩy tối thiểu để giữ thăng bằng thẳng đứng là $T_{\\text{treo}} = 1.962\\text{ kN}$. Ngay cả khi giả định một động cơ phản lực khí nén giữ nguyên được TSFC tốt như lúc bay bằng, tốc độ đốt nhiên liệu nhảy lên $1.962 \\times 0,015 \\approx 29,4\\text{ kg/s}$, đốt hết 70 tấn xăng chỉ trong khoảng 39 phút (hoặc tính theo khối lượng trung bình giảm dần là dưới 48 phút). Nếu dùng động cơ phản lực thuần (turbojet) hay tên lửa không hút khí ngoài với xung lực riêng $I_{sp} \\approx 300\\text{ s}$, tốc độ đốt nhiên liệu đạt $1.962.000 / (300 \\times 9,81) \\approx 667\\text{ kg/s}$, cạn sạch 70 tấn nhiên liệu chỉ sau đúng 105 giây!",
+      "sensitivityAndEdgeCases": "Công suất lý tưởng để tạo một lực nâng tĩnh $T$ qua đĩa đẩy diện tích $A$ tuân theo lý thuyết đĩa truyền động (Actuator Disc Theory): $P_{\\text{tĩnh}} = \\sqrt{T^3 / (2 \\rho A)}$. Vì công suất tỷ lệ nghịch với căn bậc hai của diện tích $A$, một cánh quạt trực thăng đường kính 15 m tốn ít công suất treo hơn rất nhiều so với hai ống phụt phản lực đường kính 2 m. Đây là lý do trực thăng treo được 2 đến 3 giờ bằng động cơ công suất vừa phải, trong khi tiêm kích phản lực cất cánh thẳng đứng như Harrier hay F-35B chỉ dám treo tại chỗ tối đa vài phút để hạ cánh tránh quá nhiệt và cạn nhiên liệu.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Dùng tên lửa đạn đạo xuyên lục địa để chở khách qua quỹ đạo phụ): Thay vì treo lơ lửng tốn kém, tên lửa đốt sạch nhiên liệu trong 2 đến 4 phút để bắn khoang hành khách theo đường đạn parabol ra rìa không gian rồi rơi tự do về đích, nhưng chịu gia tốc g cực lớn và rủi ro tái nhập khí quyển cao.",
+        "Kịch bản 2 (Thay cánh cố định bằng cánh quạt nâng cỡ lớn eVTOL/Tiltrotor): Kết hợp nhiều rotor lớn lúc cất cánh rồi xoay ngang thành cánh quạt đẩy trong khi một đôi cánh ngắn tạo lực nâng khi bay nhanh, phù hợp cự ly ngắn 50 đến 150 km."
+      ],
+      "limitations": "Phép tính giả định hệ thống vòi phụt không bị tổn thất khí động do hiệu ứng mặt đất hoặc hút lại khí nóng xả ra, đồng thời bỏ qua khối lượng gia cố kết cấu khổng lồ để chịu toàn bộ trọng tải treo tại khung động cơ."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-004",
+      "title": "Tính mức sụt giảm thời gian bay khi máy bay 200 tấn mất đôi cánh nâng (L/D = 19)",
+      "modelType": "newtonian",
+      "formulaLatex": "T_{\\text{cánh}} = \\frac{M g}{L / D} \\quad ; \\quad t_{\\text{bay}} = \\frac{M_{\\text{fuel}}}{T \\cdot \\text{TSFC}}",
+      "steps": [
+        {
+          "label": "Lực đẩy hành trình cần thiết khi có đôi cánh (L/D = 19, W = 1.962 kN)",
+          "expression": "T_canh = 1.962 kN / 19",
+          "result": "~ 103,3 kN (đốt ~1,55 kg xăng/giây)",
+          "note": "70 tấn nhiên liệu cho phép bay liên tục trên 12 giờ"
+        },
+        {
+          "label": "Lực đẩy tối thiểu khi bỏ cánh (treo thẳng đứng bằng động cơ phản lực cánh quạt)",
+          "expression": "T_treo = 1.962 kN ; đốt 1.962 x 0,015 kg/s",
+          "result": "~ 29,4 kg xăng/giây (~ 40 phút hết xăng)",
+          "note": "Chưa kể lực đẩy bổ sung để tăng tốc bay ngang tới đích"
+        },
+        {
+          "label": "Nếu dùng động cơ tên lửa đẩy thẳng (xung lực riêng Isp = 300 giây)",
+          "expression": "dm/dt = 1.962.000 N / (300 s x 9,81 m/s^2)",
+          "result": "~ 667 kg/giây (cạn 70 tấn sau ~ 105 giây)",
+          "note": "Tên lửa phóng thẳng tốn năng lượng gấp hàng trăm lần máy bay có cánh"
+        }
+      ],
+      "uncertaintyRange": "Thời gian treo thực tế của máy bay không cánh còn ngắn hơn vì động cơ phản lực đứng yên không nhận hiệu ứng nén khí động (ram air) và phải giảm tải nhiệt liên tục.",
+      "independentCheck": "Kiểm chứng thực tế: máy bay tiêm kích cất cánh thẳng đứng AV-8B Harrier II chỉ có thể bay treo khoảng 90 giây bằng lượng nước làm mát tuabin giới hạn trước khi bắt buộc phải chuyển sang bay tiến có cánh."
+    },
+    "heroAssetId": "diag-wi-019-dense-air-flight",
+    "visualAssetIds": ["diag-wi-019-dense-air-flight", "diag-22-heat-engine"],
+    "videoIds": ["Sf6H8kSunRA"],
+    "simulationId": "sim-wi-22",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem giải thích chi tiết về lực nâng biên dạng cánh, tỷ số nâng trên cản và động cơ phản lực."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại định luật bảo toàn năng lượng và giới hạn chuyển hóa nhiệt công trong động cơ."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "applies_principle",
+        "noteVi": "Áp dụng định luật Newton và định luật bảo toàn động lượng vào cơ chế đẩy luồng khí."
+      }
+    ],
+    "aliases": [
+      "may bay khong co canh bay duoc khong",
+      "ty so luc nang tren luc can l/d",
+      "dong co day thang so voi canh nang"
+    ],
+    "tags": ["khí động lực học", "lực nâng cánh", "động cơ phản lực", "tên lửa"],
+    "claimIds": ["clm-wi-22-004-a", "clm-wi-22-004-b"],
+    "sourceIds": ["src-wi-16", "src-wi-03", "src-wi-12"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-005",
+    "slug": "neu-mot-nga-tu-dong-duc-tat-toan-bo-den-tin-hieu-giao-thong",
+    "question": "Nếu một ngã tư đông đúc tắt toàn bộ đèn tín hiệu giao thông để xe tự nhường nhau (Shared Space)?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-16",
+    "secondaryDomainIds": ["dom-22", "dom-08"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Thiết kế không gian chia sẻ hiệu quả ở phố nhỏ nhưng sụp đổ tại đại lộ lớn",
+    "hypothesisSummary": "Đánh giá giới hạn quy mô của mô hình không gian chia sẻ (Shared Space) tắt đèn giao thông: cơ chế tâm lý giảm tốc bằng sự bất định ở nút giao nhỏ so với tình trạng khóa cứng đa làn và rào cản cho người khiếm thị tại ngã tư đông đúc.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Tắt đèn và bỏ vạch phân làn ở quảng trường nhỏ dưới 15.000 xe/ngày thường làm tài xế chạy chậm lại và giảm tai nạn nặng?",
+        "verdictVi": "Có bằng chứng thực tế: tại nhiều thị trấn châu Âu như Drachten hay Poynton, sự mơ hồ có chủ đích buộc người lái giảm tốc xuống dưới 25 km/h và giao tiếp bằng ánh mắt.",
+        "isPlausible": true
+      },
+      {
+        "label": "Áp dụng Shared Space cho ngã tư 6 làn xe đông đúc giờ cao điểm sẽ giúp dòng xe thông thoáng gấp đôi?",
+        "verdictVi": "Không xảy ra: khi mật độ vượt ngưỡng và có nhiều làn song song che khuất tầm nhìn, các luồng xe tự chèn vào lõi nút giao gây khóa cứng hỗn loạn và va chạm góc khuất.",
+        "isPlausible": false
+      },
+      {
+        "label": "Xóa bỏ bó vỉa hè và đèn tín hiệu âm thanh gây khó khăn nghiêm trọng cho người khiếm thị và trẻ nhỏ?",
+        "verdictVi": "Đúng với thực tế tiếp cận đô thị: người khiếm thị mất đi ranh giới xúc giác an toàn của vỉa hè và tín hiệu âm thanh ưu tiên để băng qua đường.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Tắt toàn bộ đèn tín hiệu giao thông tại một ngã tư đô thị đông đúc và chuyển sang nguyên tắc tự thương lượng quyền đi trước giữa xe cơ giới, xe đạp và người đi bộ."
+      ],
+      "unchanged": [
+        "Giữ nguyên thời gian phản xạ nhận thức của con người, kích thước điểm mù trên ô tô và xe buýt, cùng lưu lượng phương tiện đổ về nút giao vào giờ cao điểm."
+      ],
+      "parameters": [
+        {
+          "name": "Ngưỡng lưu lượng phù hợp của mô hình Shared Space một làn",
+          "symbol": "Q_shared",
+          "value": "12.000",
+          "unit": "xe/ngày",
+          "basis": "statistical",
+          "uncertainty": "8.000 đến 18.000 xe/ngày tùy tỷ lệ người đi bộ",
+          "sourceId": "src-worldbank-data"
+        },
+        {
+          "name": "Số điểm xung đột cơ bản tại giao lộ 4 nhánh hai làn truyền thống",
+          "symbol": "N_conflict",
+          "value": "32",
+          "unit": "điểm xung đột",
+          "basis": "derived",
+          "sourceId": "src-wi-28"
+        },
+        {
+          "name": "Tốc độ an toàn để hai bên kịp giao tiếp ánh mắt tại nút giao",
+          "symbol": "v_eye",
+          "value": "20",
+          "unit": "km/h",
+          "basis": "measured",
+          "uncertainty": "15 đến 25 km/h",
+          "sourceId": "src-wi-28"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tổ hợp điểm xung đột quỹ đạo giữa các hướng rẽ trái, đi thẳng và rẽ phải tại nút giao đồng mức",
+      "Lý thuyết trò chơi phối hợp và chi phí giao dịch thông tin khi thiếu tín hiệu phân luồng tập trung",
+      "Năng lượng va chạm tỷ lệ bình phương vận tốc quyết định xác suất chấn thương người đi bộ"
+    ],
+    "shortAnswer": "Tắt hết đèn tín hiệu để xe tự nhường nhau chỉ phát huy tác dụng ở các nút giao quy mô nhỏ, tốc độ chậm và ít làn xe, nơi sự thiếu chắc chắn khiến tài xế chủ động giảm ga dưới 25 km/h để quan sát bằng ánh mắt. Ngược lại, tại một ngã tư lớn đông đúc nhiều làn xe giờ cao điểm, việc bỏ đèn tín hiệu lập tức biến nút giao thành mê cung 32 điểm xung đột không ai nhường ai, gây khóa cứng toàn khu vực (gridlock) và đẩy người đi bộ, đặc biệt là người khiếm thị và trẻ em, vào tình thế cực kỳ nguy hiểm.",
+    "quickLayer": "Nghịch lý thú vị của thiết kế đường phố là càng lắp nhiều biển báo và đèn ưu tiên ở phố nhỏ, tài xế càng tin mình có quyền phóng nhanh khi thấy đèn xanh nên đôi khi ít chú ý đến xung quanh. Khi xóa bớt đèn hiệu tại một ngã tư nhỏ yên tĩnh, cảm giác bất định buộc mọi người giảm tốc và tự nhường nhau mượt mà hơn. Nhưng bài thuốc này có ngưỡng liều lượng rất hẹp: nếu mang áp dụng cho đại lộ rộng 4 đến 6 làn xe giờ cao điểm, ô tô làn trong che khuất tầm nhìn xe làn ngoài, luồng xe tràn vào giữa giao lộ chặn ngang nhau tạo thành nút tắc chết cứng không thể giải tỏa nếu thiếu chu kỳ đèn phân pha.",
+    "exploreLayer": {
+      "intuition": "Hãy so sánh cảnh 8 người bước qua một sảnh nhỏ không có vạch kẻ với cảnh 200 xe máy và ô tô ồ ạt đổ vào một ngã tư đại lộ rộng 30 mét. Trong sảnh nhỏ, ai cũng dễ dàng nhìn thấy ánh mắt của người đối diện và chỉ cần nhún nhẹ bước chân để nhường lối; nhưng giữa đám đông chen chúc nhiều tầng lớp, người ở phía sau không thể nhìn thấy người ở đầu bên kia nên dễ tiến lên bịt kín mọi khe hở thoát xe.",
+      "mechanism": "Ở góc độ lý thuyết trò chơi và kỹ thuật giao thông, đèn tín hiệu thực chất là một cơ chế điều phối tập trung giúp tách các luồng xung đột theo thời gian. Một ngã tư 4 nhánh thông thường chứa tới 32 điểm xung đột giữa các hướng đi thẳng, rẽ trái và nhập làn (chưa tính xung đột với người đi bộ). Khi lưu lượng thấp dưới ngưỡng 15.000 xe mỗi ngày trên đường một làn, xác suất hai xe cùng tới tâm ngã tư một lúc đủ nhỏ để tài xế xử lý bằng giao tiếp thị giác và nhường đường tự nguyện, giúp cắt bỏ thời gian chờ đèn đỏ vô ích. Nhưng khi lưu lượng cao giờ cao điểm vượt năng lực thông hành của giao lộ, chiến lược tự tối ưu cá nhân của mỗi tài xế ('nhích thêm một mét kẻo bị cắt đầu') dẫn tới bi kịch tài nguyên chung: các xe đan chéo khóa cứng ngay chính giữa ngã tư.",
+      "consequences": "Việc áp dụng sai quy mô mô hình không gian chia sẻ gây hai hệ lụy nghiêm trọng về kinh tế xã hội. Thứ nhất là thiệt hại thời gian khổng lồ khi chỉ một giao lộ khóa cứng đủ làm dòng xe dồn ứ lan tỏa ngược sang hàng loạt ngã tư lân cận. Thứ hai là vấn đề công bằng tiếp cận cho nhóm người yếu thế: người khiếm thị sử dụng vỉa hè gờ cao và đèn tín hiệu có âm thanh để định hướng an toàn; khi xóa bỏ ranh giới cứng giữa đường xe chạy và vỉa hè, họ mất hoàn toàn điểm tựa định vị, còn trẻ nhỏ với tầm vóc thấp dễ rơi vào điểm mù của xe SUV và xe tải lớn.",
+      "surprisingFinding": "Ở những dự án Shared Space thành công nhất châu Âu như ngã tư Laweiplein tại Drachten (Hà Lan), lưu lượng xe thực tế chỉ khoảng 20.000 lượt/ngày trên cấu trúc vòng xuyến gọn chứ không phải ngã tư đa làn siêu đô thị, và về sau nhiều địa phương vẫn phải khôi phục lại lối đi bộ kẻ vạch riêng để bảo vệ người khiếm thị."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét nút giao 4 hướng với tổng lưu lượng đến từ hai trục vuông góc là $Q_1$ và $Q_2$ (tính bằng xe/giờ). Dưới sự điều tiết của đèn tín hiệu 2 pha (thời gian chu kỳ $C = 90\\text{ s}$, thời gian mất mát chuyển pha $L = 10\\text{ s}$), mỗi trục nhận khoảng $40\\text{ s}$ đèn xanh, tương ứng thông lượng bão hòa gần $1.800\\text{ xe/giờ/làn} \\times (40/90) \\approx 800\\text{ xe/giờ/làn}$ hoàn toàn không có xung đột cắt ngang trực diện. Nếu tắt đèn tại giao lộ đa làn, mỗi xe muốn đi qua phải chờ khoảng trống an toàn tối thiểu $t_g \\approx 4$ đến $5\\text{ giây}$ đồng thời trên cả hai hướng cắt ngang. Theo mô hình khe hở tới hạn Tanner, khả năng xuyên dòng của hướng phụ suy giảm theo hàm mũ $\\exp(-q \\cdot t_g)$ khi lưu lượng hướng chính $q$ tăng lên: ở mức $q = 1.200\\text{ xe/giờ}$ ($0,33\\text{ xe/giây}$), xác suất xuất hiện khe hở 5 giây chỉ còn $\\exp(-1,67) \\approx 18,8\\%$. Khi dòng chờ tích tụ, người lái ép xe tiến vào giữa hộp giao lộ làm $t_g$ về 0 và kéo thông lượng thực tế sụp xuống gần mức khóa cứng.",
+      "sensitivityAndEdgeCases": "Mức độ thành công của việc bỏ đèn nhạy cảm mạnh với hai biến số: sự hiện diện của người đi bộ và sự đồng đều văn hóa nhường đường. Tại những nơi có mật độ xe hai bánh chen kẽ ô tô cao, khe hở vật lý liên tục bị lấp đầy bởi xe nhỏ khiến dòng rẽ trái không thể thoát, đẩy mức hỗn loạn tăng gấp bội. Ngược lại, khi chuyển nút giao đó thành vòng xuyến một làn (roundabout), toàn bộ 32 điểm xung đột cắt thẳng giảm xuống chỉ còn 8 điểm nhập và tách làn thuận chiều ở góc va chạm nhỏ, mang lại hiệu quả an toàn vượt trội hơn hẳn việc tắt đèn ở ngã tư chữ thập.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Tắt đèn khung giờ đêm khuya 23 giờ đến 5 giờ sáng sang chế độ nháy vàng cảnh báo): Khi lưu lượng giảm dưới 200 xe/giờ, chuyển sang chế độ nhường đường hoặc vòng xuyến giúp giảm đáng kể thời gian dừng chờ lãng phí nhiên liệu mà không gây kẹt xe.",
+        "Kịch bản 2 (Dùng Shared Space trong khu dân cư tốc độ 20 km/h kết hợp dải gờ xúc giác dẫn hướng): Giữ nguyên ưu tiên tuyệt đối cho người đi bộ, bổ sung gạch dẫn hướng nổi cho người khiếm thị và gờ giảm tốc vật lý ở cửa ngõ."
+      ],
+      "limitations": "Mô hình phân tích tập trung vào nút giao đồng mức bốn nhánh điển hình; chưa xét các giao lộ điều khiển bằng tín hiệu thích ứng thông minh theo cảm biến vòng từ hoặc camera AI thời gian thực."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-005",
+      "title": "Ước tính xác suất tìm được khe hở an toàn băng qua ngã tư không đèn theo lưu lượng",
+      "modelType": "probabilistic",
+      "formulaLatex": "P(\\text{gap} \\ge t_g) = \\exp(-q \\cdot t_g)",
+      "steps": [
+        {
+          "label": "Trường hợp đường vắng (q = 360 xe/giờ = 0,10 xe/giây, cần khe hở 4 giây)",
+          "expression": "P = exp(-0,10 x 4) = exp(-0,40)",
+          "result": "~ 67% cơ hội qua ngay",
+          "note": "Xe dễ dàng tự điều tiết nhường nhau mà không cần chờ chu kỳ đèn đỏ"
+        },
+        {
+          "label": "Trường hợp ngã tư đông giờ cao điểm (q = 1.440 xe/giờ = 0,40 xe/giây, cần khe hở 5 giây)",
+          "expression": "P = exp(-0,40 x 5) = exp(-2,0)",
+          "result": "~ 13,5% (rất hiếm khe trống)",
+          "note": "Hàng xe bị nghẽn kéo dài, kích thích hành vi lấn hộp giao lộ gây khóa cứng"
+        },
+        {
+          "label": "Đối chiếu số điểm xung đột giao lộ chữ thập so với vòng xuyến 1 làn",
+          "expression": "32 điểm xung đột (ngã tư) vs 8 điểm (vòng xuyến)",
+          "result": "Giảm 4 lần điểm xung đột",
+          "note": "Vòng xuyến loại bỏ toàn bộ các pha cắt trực diện 90 độ nguy hiểm"
+        }
+      ],
+      "uncertaintyRange": "Thời gian khe hở tới hạn thực tế biến thiên từ 3,5 đến 6,5 giây tùy bề rộng ngã tư, tầm nhìn góc khuất và tốc độ dòng xe cắt ngang.",
+      "independentCheck": "Kiểm chứng thực tế kỹ thuật giao thông: các cẩm nang thiết kế đường đô thị (NACTO và FHWA) chỉ cho phép bỏ đèn tại nút giao có lưu lượng thấp hoặc khi chuyển đổi cấu trúc sang vòng xuyến kiểm soát tốc độ dưới 30 km/h."
+    },
+    "heroAssetId": "diag-wi-048-phantom-traffic",
+    "visualAssetIds": ["diag-wi-048-phantom-traffic", "diag-wi-046-underground-streets", "comic-wi-22"],
+    "videoIds": ["-1Bv71mKocI"],
+    "simulationId": "sim-wi-22",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-16-01",
+        "relation": "applies_principle",
+        "noteVi": "Phân tích chi phí cơ hội của thời gian chờ đợi và cơ chế phân bổ tài nguyên đường phố."
+      },
+      {
+        "lessonId": "les-16-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu lý do thiếu quy tắc điều phối tại giao lộ đông dẫn đến ngoại tác tắc nghẽn chung."
+      },
+      {
+        "lessonId": "les-22-03",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh lưu lượng ổn định dưới điều khiển chu kỳ đèn với xung đột trực tiếp ở nút giao tự do."
+      }
+    ],
+    "aliases": [
+      "tat toan bo den giao thong",
+      "mo hinh shared space la gi",
+      "nga tu khong den tin hieu"
+    ],
+    "tags": ["shared space", "đèn tín hiệu", "quy hoạch đô thị", "an toàn giao thông"],
+    "claimIds": ["clm-wi-22-005-a", "clm-wi-22-005-b"],
+    "sourceIds": ["src-wi-28", "src-worldbank-data"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-006",
+    "slug": "neu-nguyen-nhan-gay-tac-duong-ma-la-mot-chiec-xe-di-cham",
+    "question": "Nếu nguyên nhân gây ra tắc đường ma trên cao tốc là một chiếc xe đi chậm chứ không phải tai nạn?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": ["dom-02", "dom-16"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện tượng vật lý có thật và tái lập được trong thí nghiệm vòng tròn xe chạy",
+    "hypothesisSummary": "Giải mã cơ chế sóng xung kích mật độ biến một chiếc xe giảm tốc nhẹ hoặc chạy chậm trên cao tốc đông thành dải tắc đường ma di chuyển giật lùi ~15 đến 20 km/h kéo dài hàng kilomet dù không hề có tai nạn.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Trên cao tốc đông sát ngưỡng bão hòa, chỉ một xe giảm nhẹ tốc độ vài giây cũng có thể tạo ra cụm kẹt xe kéo dài hàng chục phút sau khi xe đó đã rời đi?",
+        "verdictVi": "Được thực nghiệm xác nhận: chuỗi phản xạ chậm nối tiếp khuếch đại nhiễu động thành sóng nén mật độ tự duy trì rất lâu sau khi nguồn nhiễu ban đầu biến mất.",
+        "isPlausible": true
+      },
+      {
+        "label": "Cụm tắc đường ma đứng yên một chỗ tại vị trí chiếc xe chậm từng đi qua?",
+        "verdictVi": "Không đúng về động học sóng: vùng xe dừng hẳn thực chất trôi giật lùi ngược chiều dòng xe với vận tốc khoảng 15 đến 20 km/h như một cơn sóng nén.",
+        "isPlausible": false
+      },
+      {
+        "label": "Tăng tốc phóng nhanh ngay khi vừa thoát khỏi đoạn ùn ứ sẽ giúp giải tán tắc đường ma cho các xe phía sau?",
+        "verdictVi": "Phản tác dụng: phóng nhanh rồi phanh gấp trước cụm xe kế tiếp càng bơm thêm năng lượng cho sóng phanh mới; chính việc chạy đều ga và giữ khoảng đệm rộng mới triệt tiêu sóng tắc.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Một chiếc xe trên tuyến cao tốc đang ở mật độ cận bão hòa chạy chậm hơn dòng xe xung quanh hoặc rà phanh giảm 15 km/h trong 2 giây rồi tiếp tục di chuyển bình thường."
+      ],
+      "unchanged": [
+        "Giữ nguyên độ trễ phản xạ sinh học của người lái (~1,0 đến 1,2 giây), giới hạn gia tốc phanh của lốp xe và phương trình bảo toàn số lượng xe dọc tuyến đường."
+      ],
+      "parameters": [
+        {
+          "name": "Mật độ tới hạn kích hoạt bất ổn dòng xe một làn cao tốc",
+          "symbol": "k_crit",
+          "value": "38",
+          "unit": "xe/km/làn",
+          "basis": "measured",
+          "uncertainty": "32 đến 45 xe/km tùy tốc độ thiết kế",
+          "sourceId": "src-wi-28"
+        },
+        {
+          "name": "Tốc độ truyền lùi của sóng tắc đường ma ngược chiều dòng xe",
+          "symbol": "w_jam",
+          "value": "18",
+          "unit": "km/h",
+          "basis": "measured",
+          "uncertainty": "14 đến 22 km/h",
+          "sourceId": "src-wi-28"
+        },
+        {
+          "name": "Độ trễ phản xạ trung bình của tài xế trước đèn phanh xe trước",
+          "symbol": "tau",
+          "value": "1,1",
+          "unit": "giây",
+          "basis": "measured",
+          "uncertainty": "0,8 đến 1,5 giây",
+          "sourceId": "src-wi-28"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phương trình liên tục bảo toàn phương tiện (dk/dt + dQ/dx = 0) trong mô hình sóng động học Lighthill-Whitham-Richards",
+      "Bất ổn khuếch đại chuỗi xe (string instability) khi độ trễ phản xạ vượt nửa khoảng cách thời gian giữa hai xe",
+      "Sự bất đối xứng giữa gia tốc phanh gắt nhanh và gia tốc tăng tốc tăng dần của động cơ"
+    ],
+    "shortAnswer": "Trên một cao tốc đông đúc tiệm cận ngưỡng 35 đến 45 xe trên mỗi kilomet làn, một chiếc xe chạy chậm hoặc nhấp phanh nhẹ hoàn toàn có thể khai sinh ra cơn tắc đường ma không hề có tai nạn. Vì tài xế phía sau mất khoảng 1 giây mới phản ứng, họ buộc phải đạp phanh sâu hơn xe trước để giữ an toàn, khiến tốc độ dòng xe giảm dần thành điểm dừng hẳn. Vùng ùn tắc đó không đứng yên mà trôi ngược về phía sau với vận tốc ~15 đến 20 km/h, tồn tại hàng chục phút sau khi thủ phạm ban đầu đã đi xa.",
+    "quickLayer": "Ai từng chạy cao tốc cũng ít nhất một lần rơi vào cảnh phải phanh dừng hẳn giữa đường đông suốt 10 phút rồi bỗng nhiên thoát ra mặt đường thông thoáng mà chẳng thấy vụ tai nạn hay công trình sửa đường nào. Thủ phạm thường chỉ là một xe tải chuyển làn chậm hoặc một tài xế lỡ rà phanh nhẹ ở phía trước từ mười lăm phút trước. Khi các xe đang bám sát nhau, mỗi người phía sau phản ứng chậm khoảng 1 giây và thường phanh mạnh hơn một chút cho chắc ăn. Nhiễu loạn nhỏ đó tích tụ qua 15 đến 20 chiếc xe kế tiếp như hiệu ứng domino ngược, biến thành bức tường xe đứng im di chuyển giật lùi dọc cao tốc.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung một hàng dài những người đang chạy bộ sát gót nhau trên đường băng hẹp. Nếu người đứng đầu bỗng khựng bước 1 giây để buộc dây giày rồi chạy tiếp, người thứ hai giật mình dừng lại hẳn 2 giây để khỏi đâm sầm vào lưng người trước, người thứ ba dừng 3 giây. Chẳng mấy chốc người đầu hàng đã chạy mất hút ở phía trước nhưng phía sau lại hình thành một cục ùn ứ người đứng yên kéo dài về cuối hàng.",
+      "mechanism": "Hiện tượng này mang bản chất vật lý chất lưu và lý thuyết điều khiển gọi là mất ổn định chuỗi (string instability). Ở mật độ thưa dưới 25 xe/km, khoảng cách giữa hai xe lên tới trên 40 mét; nếu một xe đi chậm, xe sau có đủ khoảng đệm thời gian để chuyển làn hoặc nhả ga nhẹ mà không cần đạp phanh. Nhưng khi mật độ vượt ngưỡng ~38 xe/km, khoảng cách thời gian thu hẹp dưới 1,8 giây, sát giới hạn phản xạ của hệ thần kinh người lái. Khi chiếc xe chậm làm xe sau phanh xuống thấp hơn, hiệu ứng bất đối xứng xuất hiện: người lái luôn phanh gắt nhanh hơn tốc độ tăng ga thoát ra. Tốc độ dòng xe suy giảm qua từng lớp xe phía sau cho tới lúc chạm 0 km/h. Theo phương trình sóng động học, ranh giới nơi xe liên tục nhập vào đuôi đám kẹt di chuyển lùi với vận tốc âm khoảng 15 đến 20 km/h, nuốt chửng các đoàn xe mới đang lao tới từ phía sau.",
+      "consequences": "Tắc đường ma tiêu tốn hàng triệu giờ lao động và hàng trăm triệu lít nhiên liệu lãng phí mỗi năm vì các xe liên tục phải phanh bỏ hết động năng rồi tăng tốc lại từ 0 km/h. Trớ trêu hơn, hành vi tự nhiên của nhiều tài xế là nhấn ga phóng thật nhanh ngay khi vừa thoát khỏi đoạn kẹt để bù giờ lại làm mật độ nhập vào cụm ùn ứ phía trước tăng vọt, vô tình kích hoạt ngay làn sóng phanh thứ hai. Để hóa giải tắc đường ma, các tuyến cao tốc thông minh lắp biển giới hạn tốc độ biến thiên (hạ tốc độ xuống 70 hoặc 80 km/h từ xa trước khi vào nút đông) và phát triển hệ thống kiểm soát hành trình thích ứng (ACC) nhằm xóa độ trễ phản xạ người lái.",
+      "surprisingFinding": "Trong thí nghiệm vòng tròn nổi tiếng của nhóm nhà vật lý Yuki Sugiyama tại Nhật Bản (2008) với 22 chiếc xe chạy nối đuôi trên đường tròn hoàn toàn bằng phẳng không có giao lộ hay xe đi chậm cố tình, chỉ sau chưa đầy một phút chạy đều ở tốc độ mục tiêu 30 km/h, chính dao động ga tay lái tự nhiên của con người tự sinh ra một sóng tắc đường ma dừng hẳn quay ngược vòng tròn."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo mô hình động học dòng xe Lighthill-Whitham-Richards (LWR), lưu lượng $Q(k)$ và mật độ $k$ liên hệ qua phương trình bảo toàn $\\partial k / \\partial t + \\partial Q / \\partial x = 0$. Trong pha chảy tự do ở vận tốc $v_f = 100\\text{ km/h}$ với mật độ $k_1 = 20\\text{ xe/km}$, lưu lượng đạt $Q_1 = 2.000\\text{ xe/giờ}$. Khi một xe chạy chậm hoặc sóng phanh đẩy đoạn đường vào trạng thái kẹt đặc $k_2 = 120\\text{ xe/km}$ với tốc độ bò $v_2 = 5\\text{ km/h}$ ($Q_2 = 600\\text{ xe/giờ}$), tốc độ lan truyền của mặt sóng xung kích theo công thức Rankine-Hugoniot là $w = (Q_2 - Q_1) / (k_2 - k_1) = (600 - 2.000) / (120 - 20) = -1.400 / 100 = -14\\text{ km/h}$. Dấu âm chứng tỏ ranh giới đám kẹt di chuyển ngược chiều xe chạy với tốc độ $14\\text{ km/h}$. Trong mô hình vi mô bám đuôi có độ trễ $\\tau$, điều kiện ổn định chuỗi đòi hỏi tích độ nhạy phản ứng và độ trễ $\\lambda \\tau < 0,5$; khi mật độ cao làm người lái phản ứng gắt ($\\lambda$ lớn), bất kỳ nhiễu nhỏ nào cũng tăng biên độ theo cấp số nhân về phía sau.",
+      "sensitivityAndEdgeCases": "Khả năng hình thành tắc đường ma cực kỳ nhạy với sự chênh lệch tốc độ giữa các làn (ví dụ một xe chạy chậm bám làn tốc độ cao bên trái buộc nhiều xe phải phanh và chuyển làn cắt đầu) và tỷ lệ xe tải dài có khả năng tăng tốc yếu. Ngược lại, trong thí nghiệm của MIT và nhóm Hannah Fry, chỉ cần đưa vào đúng một chiếc xe có thuật toán lái êm (jam-absorbing vehicle) giữ tốc độ trung bình ổn định và chừa khoảng đệm lớn phía trước để hấp thụ dao động, cả đoàn xe phía sau thoát khỏi trạng thái dừng hẳn và lưu thông đều trở lại.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Áp dụng kiểm soát hành trình thích ứng kết hợp V2V trên toàn đội xe): Độ trễ phản xạ giảm từ 1,1 giây xuống dưới 0,3 giây cho phép xe giữ khoảng cách gần mà vẫn triệt tiêu hoàn toàn sóng khuếch đại phanh ngược.",
+        "Kịch bản 2 (Tách làn xe tải nặng tốc độ thấp và cấm chuyển làn liên tục tại đoạn nhập cao tốc): Loại bỏ nguồn nhiễu động đầu vào tại các điểm mật độ cao giúp ngưỡng $k_{\\text{crit}}$ duy trì ổn định hơn."
+      ],
+      "limitations": "Mô hình LWR bậc nhất bỏ qua hành vi chuyển làn đột ngột của từng tài xế và ảnh hưởng tâm lý khi thấy đèn phanh sáng đồng loạt ở làn kế bên."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-006",
+      "title": "Tính tốc độ truyền lùi của sóng tắc đường ma theo phương trình Rankine-Hugoniot",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "w_{\\text{jam}} = \\frac{Q_2 - Q_1}{k_2 - k_1}",
+      "steps": [
+        {
+          "label": "Trạng thái dòng xe tự do đang tiến vào đoạn nhiễu (k1 = 20 xe/km, v1 = 100 km/h)",
+          "expression": "Q1 = 20 x 100",
+          "result": "2.000 xe/giờ",
+          "note": "Dòng xe mật độ cận cao trước khi gặp sóng phanh"
+        },
+        {
+          "label": "Trạng thái cụm ùn ứ dày đặc bên trong sóng kẹt (k2 = 120 xe/km, v2 = 5 km/h)",
+          "expression": "Q2 = 120 x 5",
+          "result": "600 xe/giờ",
+          "note": "Số xe qua mỗi điểm sụt giảm tới 70% dù tổng số xe trên đường tăng"
+        },
+        {
+          "label": "Vận tốc dịch chuyển mặt sóng xung kích lùi ngược dòng xe",
+          "expression": "w = (600 - 2.000) / (120 - 20) = -1.400 / 100",
+          "result": "-14 km/h (lùi ngược chiều)",
+          "note": "Trong thực tế đo đạc trên cao tốc, sóng kẹt thường lùi ở mức -15 đến -20 km/h"
+        }
+      ],
+      "uncertaintyRange": "Tốc độ truyền lùi dao động trong khoảng 12 đến 22 km/h tùy mật độ xe trước khi kẹt và độ dãn cách khi xe tăng tốc thoát kẹt.",
+      "independentCheck": "Kiểm chứng thực nghiệm và mô phỏng sim-wi-22: đặt mật độ 45 xe/km và thời gian phản xạ 1,2 giây trong sim-wi-22 đẩy tuyến đường vào vùng mất ổn định sóng dừng dù không có đèn đỏ hay tai nạn."
+    },
+    "heroAssetId": "comic-wi-22",
+    "visualAssetIds": ["comic-wi-22", "diag-wi-048-phantom-traffic", "diag-wi-054-sync-grid-load"],
+    "videoIds": ["-1Bv71mKocI"],
+    "simulationId": "sim-wi-22",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại động học chuyển động, gia tốc phanh và tiêu hao năng lượng khi tăng giảm tốc lặp lại."
+      },
+      {
+        "lessonId": "les-22-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu mối liên hệ giữa kỹ thuật phanh ô tô, khoảng cách an toàn và lưu thông đường bộ."
+      },
+      {
+        "lessonId": "les-16-01",
+        "relation": "applies_principle",
+        "noteVi": "Xem xét chi phí thời gian và nhiên liệu bị lãng phí như ngoại tác tắc nghẽn kinh tế."
+      }
+    ],
+    "aliases": [
+      "tac duong ma khong co tai nan",
+      "mot xe di cham gay ket xe cao toc",
+      "song phanh nguoc chieu giao thong"
+    ],
+    "tags": ["tắc đường ma", "sóng xung kích", "cao tốc", "phản xạ tài xế"],
+    "claimIds": ["clm-wi-22-006-a", "clm-wi-22-006-b"],
+    "sourceIds": ["src-wi-28", "src-worldbank-data"],
+    "lastReviewedDate": "2026-12-05"
   }
 ]

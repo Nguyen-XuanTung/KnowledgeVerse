@@ -298,5 +298,619 @@
     "claimIds": ["clm-wi-23-002-a", "clm-wi-23-002-b"],
     "sourceIds": ["src-mit-ocw", "src-wi-29"],
     "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-003",
+    "slug": "neu-du-lieu-so-khong-bao-gio-xoa-hay-sua-duoc",
+    "question": "Nếu dữ liệu đã ghi lên không gian số không bao giờ có thể xóa hay sửa đổi được?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-18", "dom-16"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng lưu trữ số bất biến và xung đột quyền riêng tư",
+    "hypothesisSummary": "Phân tích hệ quả bùng nổ dung lượng lưu trữ, bế tắc bảo mật khi lộ khóa hoặc mật khẩu và xung đột với quyền được lãng quên nếu mọi byte dữ liệu đã ghi đều trở nên bất biến vĩnh viễn.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Không thể xóa dữ liệu giúp nhân loại không bao giờ mất bất kỳ tri thức nào mà chẳng tốn thêm chi phí đáng kể?",
+        "verdictVi": "Không đúng thực tế: hơn 80% dữ liệu tạo ra hằng ngày là bản nháp, tệp đệm tạm và nhật ký cảm biến rác; giữ lại toàn bộ sẽ làm chi phí đĩa cứng và điện năng tăng vọt nhiều lần.",
+        "isPlausible": false
+      },
+      {
+        "label": "Mật khẩu hoặc dữ liệu cá nhân bị ghi nhầm công khai sẽ không thể thu hồi trực tiếp mà phải vô hiệu hóa bằng cách xoay vòng khóa hoặc ghi đè lớp trạng thái mới?",
+        "verdictVi": "Có cơ sở kỹ thuật: các hệ thống bất biến như nhật ký chỉ ghi nối thêm phải dùng bản ghi đánh dấu hủy (tombstone) hoặc xóa khóa giải mã thay cho xóa vật lý.",
+        "isPlausible": true
+      },
+      {
+        "label": "Các đạo luật bảo vệ dữ liệu cá nhân như Quyền được lãng quên vẫn thực thi nguyên vẹn mà không gặp mâu thuẫn kỹ thuật?",
+        "verdictVi": "Mâu thuẫn trực tiếp: nếu hạ tầng lưu trữ cấm tuyệt đối việc tẩy xóa bit vật lý, yêu cầu xóa bỏ hồ sơ cá nhân theo pháp luật không thể đáp ứng trọn vẹn.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử mọi bit dữ liệu một khi đã ghi xuống bất kỳ hệ thống lưu trữ số nào đều ở trạng thái chỉ ghi nối thêm (append-only) và không thể xóa bỏ hay sửa đè tại chỗ."
+      ],
+      "unchanged": [
+        "Giữ nguyên nhu cầu phát sinh dữ liệu toàn cầu khoảng 150 zettabyte mỗi năm (mốc năm 2024), giá thành sản xuất chip nhớ NAND/ổ cứng và khung pháp lý bảo vệ dữ liệu cá nhân."
+      ],
+      "parameters": [
+        {
+          "name": "Lượng dữ liệu phát sinh và sao lưu toàn cầu mỗi năm (năm 2024)",
+          "symbol": "W_year",
+          "value": "150",
+          "unit": "zettabyte/năm",
+          "basis": "statistical",
+          "uncertainty": "140 đến 160 zettabyte/năm tùy tốc độ video và AI",
+          "sourceId": "src-mit-ocw"
+        },
+        {
+          "name": "Tỷ lệ dữ liệu tạm thời thường bị xóa hoặc ghi đè trong hệ thống thông thường",
+          "symbol": "r_ephem",
+          "value": "85",
+          "unit": "%",
+          "basis": "assumed",
+          "uncertainty": "75% đến 92% gồm cache, log tạm và bản nháp"
+        },
+        {
+          "name": "Hệ số nhân bản phiên bản nếu lưu mọi trạng thái trung gian khi soạn thảo",
+          "symbol": "k_ver",
+          "value": "3",
+          "unit": "lần",
+          "basis": "assumed"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Giới hạn vật lý của mật độ lưu trữ trên bán dẫn và từ tính cùng chi phí năng lượng làm mát trung tâm dữ liệu",
+      "Mô hình nhật ký bất biến (Append-only Log, Copy-on-Write, Merkle DAG) trong hệ thống tệp và cơ sở dữ liệu",
+      "Cơ chế xóa bằng mật mã (Cryptographic Erasure) và sự đánh đổi giữa tính bất biến kiểm toán với quyền riêng tư"
+    ],
+    "shortAnswer": "Nếu mọi dữ liệu đã ghi lên không gian số đều vĩnh viễn không thể xóa hay sửa, thế giới sẽ nhanh chóng nghẹt thở dưới núi bản nháp sai lỗi, tệp rác tạm thời và dữ liệu nhạy cảm bị rò rỉ. Dung lượng lưu trữ tích lũy trong một thập kỷ sẽ phình to gấp hàng chục lần so với hệ thống có thu hồi vùng nhớ, đồng thời tạo ra xung đột gay gắt với các quy định pháp lý về quyền riêng tư như quyền yêu cầu xóa dữ liệu cá nhân.",
+    "quickLayer": "Trong một hệ điều hành hay cơ sở dữ liệu bình thường, thao tác xóa tệp và thu hồi bộ nhớ diễn ra thầm lặng hàng triệu lần mỗi giây để nhường chỗ cho thông tin mới. Khi bỏ hẳn nút xóa và nút sửa, mỗi lần bạn gõ nhầm một câu rồi bấm sửa lại, cả phiên bản sai lẫn phiên bản đúng đều nằm vĩnh viễn trên đĩa cứng. Nguy hiểm hơn, một mật khẩu lỡ dán nhầm vào khung chat, một tin giả đã đăng hay dữ liệu y tế nhạy cảm sẽ mãi mãi tồn tại trong bản ghi lịch sử, buộc kỹ sư phải thiết kế các lớp mặt nạ che giấu hoặc mã hóa rồi vứt bỏ chìa khóa giải mã chứ không thể tẩy trắng dữ liệu gốc.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn viết nhật ký bằng bút mực không bao giờ tẩy được trên những cuốn sổ không được phép xé trang. Sau vài năm, căn phòng của bạn ngập tràn hàng nghìn trang gạch xóa, danh sách mua sắm cũ kỹ và cả những tờ giấy ghi nhầm mã PIN thẻ ngân hàng mà bạn chỉ có thể dán đè giấy trắng lên chứ không thể đốt bỏ.",
+      "mechanism": "Ở tầng phần mềm, cấu trúc chỉ ghi nối thêm vốn rất hữu ích trong nhật ký ghi trước (WAL), hệ thống quản lý phiên bản Git (DAG) hay hệ thống tệp Copy-on-Write vì giúp khôi phục khi mất điện và kiểm chứng lịch sử. Tuy nhiên, các hệ thống thực tế bắt buộc phải chạy tiến trình nén gộp (compaction) và thu gom rác (garbage collection) để xóa bỏ các khối dữ liệu hết hạn. Nếu cấm vĩnh viễn việc thu hồi không gian, mọi chỉnh sửa dữ liệu chỉ có thể thực hiện bằng cách ghi thêm bản ghi bù trừ hoặc nhãn đánh dấu đã xóa (tombstone), khiến dung lượng phình to liên tục và thời gian tra cứu trạng thái mới nhất chậm dần theo chiều dài lịch sử.",
+      "consequences": "Về kinh tế hạ tầng, các trung tâm dữ liệu phải liên tục đóng thêm tủ máy chủ để nuôi những khối dữ liệu chết không còn giá trị sử dụng, kéo theo mức tiêu thụ điện và đất hiếm tăng mạnh. Về an ninh mạng, bất kỳ bí mật nào từng chạm xuống ổ đĩa đều để lại dấu vết vĩnh viễn; ngay cả khi người dùng xóa khóa giải mã, kẻ tấn công có thể lưu giữ bản mã đó chờ máy tính tương lai giải mã ngược. Về xã hội và pháp luật, quyền được lãng quên trở nên bất khả thi về mặt vật lý, khiến sai lầm tuổi trẻ hay thông tin sai lệch gắn chặt vào hồ sơ số suốt đời.",
+      "surprisingFinding": "Ngay cả trong thế giới hiện đại vốn cho phép xóa tệp, thao tác nhấn Delete thông thường thực chất chỉ xóa con trỏ mục lục chứ chưa xóa bit vật lý trên ổ cứng, giống như xé mục lục sách mà vẫn giữ nguyên nội dung các trang cho tới khi có dữ liệu mới ghi đè lên."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét bài toán tăng trưởng dung lượng lưu trữ tích lũy trong chu kỳ T = 10 năm với lưu lượng ghi gốc W_year = 150 ZB/năm ở mốc năm 2024. Trong hệ thống thông thường có cơ chế xóa và nén gộp, phần lớn dữ liệu tạm thời (khoảng r_ephem = 85%) được thu hồi tái sử dụng không gian, chỉ còn khoảng 15% (22,5 ZB/năm) được giữ lại dài hạn, tương ứng nhu cầu tích lũy cỡ 225 ZB sau 10 năm trước khi tính hao mòn thay thế thiết bị. Ngược lại, trong mô hình bất biến tuyệt đối với hệ số phát sinh phiên bản sửa đổi k_ver = 3 (mỗi bản ghi trải qua vài lần chỉnh sửa nháp không thể xóa), tổng dung lượng buộc phải giữ nguyên vẹn sau 10 năm là S_10y = 150 x 10 x 3 = 4.500 ZB (tức 4,5 yottabyte), cao gấp 20 lần quỹ dữ liệu giữ lại thông thường.",
+      "sensitivityAndEdgeCases": "Nếu áp dụng kỹ thuật mã hóa từng bản ghi bằng khóa riêng và chỉ lưu bản mã bất biến (mô hình cryptographic erasure), việc hủy khóa giải mã trên thiết bị người dùng giúp vô hiệu hóa khả năng đọc dữ liệu ngay lập tức dù chuỗi bit mã hóa vẫn nằm lại trên hệ thống. Tuy nhiên, giải pháp này vẫn không giải phóng được dung lượng vật lý đã chiếm dụng và vẫn chịu rủi ro bị giải mã sau nhiều thập kỷ nếu thuật toán mã hóa hiện hành suy yếu trước thuật toán mới hoặc máy tính lượng tử.",
+      "alternativeScenarios": [
+        "Kịch bản A (Bất biến có chọn lọc theo lớp kiểm toán tài chính và mã nguồn): Chỉ áp dụng nhật ký bất biến cho giao dịch kế toán, hồ sơ pháp lý và lịch sử mã nguồn Git, còn bộ đệm tạm, video giám sát và dữ liệu cá nhân giữ chu kỳ hết hạn tự động để cân bằng chi phí và riêng tư.",
+        "Kịch bản B (Kiến trúc chỉ lưu hàm băm kiểm chứng trên sổ cái bất biến): Nội dung thật lưu ở kho ngoại tuyến có quyền xóa, còn hệ thống bất biến chỉ lưu dấu vân tay mật mã (hash) để đối chiếu tính toàn vẹn khi cần."
+      ],
+      "limitations": "Phép tính tích lũy 10 năm giả định tốc độ sinh dữ liệu giữ đều ở mức 150 ZB/năm; thực tế lưu lượng dữ liệu cảm biến và đa phương tiện có xu hướng tăng theo hàm mũ nên áp lực dung lượng còn lớn hơn."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-003",
+      "title": "So sánh dung lượng lưu trữ tích lũy 10 năm giữa hệ thống có thu hồi và bất biến tuyệt đối",
+      "modelType": "scaling",
+      "formulaLatex": "S_{10\\text{y}} = W_{\\text{year}} \\cdot T \\cdot k_{\\text{ver}}",
+      "steps": [
+        {
+          "label": "Dung lượng giữ lại dài hạn trong hệ thống thông thường (15% trên 150 ZB/năm trong 10 năm)",
+          "expression": "S_normal = 150 x 0,15 x 10",
+          "result": "225 ZB",
+          "note": "85% tệp tạm, cache và bản nháp cũ được xóa hoặc ghi đè tái sử dụng"
+        },
+        {
+          "label": "Dung lượng tích lũy nếu cấm xóa sửa với hệ số lưu nháp trung bình k_ver = 3",
+          "expression": "S_immutable = 150 x 10 x 3",
+          "result": "4.500 ZB (4,5 YB)",
+          "note": "Mọi lần sửa lỗi, bản nháp và dữ liệu lỗi thời đều nằm lại vĩnh viễn"
+        },
+        {
+          "label": "Hệ số phình to không gian lưu trữ cần cấp phát",
+          "expression": "4500 / 225",
+          "result": "Gấp 20 lần",
+          "note": "Chưa tính bản sao dự phòng 3 vùng địa lý vốn nhân thêm gấp 3 lần nữa"
+        }
+      ],
+      "uncertaintyRange": "Mức chênh lệch dao động từ 10 đến 40 lần tùy tỷ lệ tệp tạm và tần suất chỉnh sửa dữ liệu của từng ứng dụng.",
+      "independentCheck": "Kiểm chứng kỹ thuật: trong cơ sở dữ liệu dùng cây LSM hoặc blockchain thực tế, nếu tắt hoàn toàn quá trình nén gộp và cắt tỉa lịch sử (pruning), kích thước lưu trữ phình to tuyến tính theo tổng số lệnh ghi chứ không dừng theo số lượng bản ghi hiện hành."
+    },
+    "heroAssetId": "diag-v12-20-tcp-packets",
+    "visualAssetIds": ["diag-v12-20-tcp-packets", "diag-20-internet-packets", "com-silicon-die-microscope"],
+    "videoIds": ["AEaKrq3SpW8"],
+    "simulationId": "sim-wi-23",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cách bit nhị phân được lưu trữ và xử lý trong bộ nhớ máy tính."
+      },
+      {
+        "lessonId": "les-20-07",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu cơ chế nhật ký giao dịch, chỉ mục và tính toàn vẹn dữ liệu trong cơ sở dữ liệu."
+      },
+      {
+        "lessonId": "les-20-14",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách Git dùng cây Merkle bất biến để lưu lịch sử phiên bản mà vẫn kiểm soát dung lượng."
+      },
+      {
+        "lessonId": "les-20-22",
+        "relation": "contrasts_case",
+        "noteVi": "Hiểu hệ thống tệp nhật ký và kỹ thuật Copy-on-Write giải phóng khối nhớ cũ ra sao."
+      }
+    ],
+    "aliases": [
+      "du lieu so khong bao gio xoa duoc",
+      "quyen duoc lang quen va luu tru bat bien",
+      "khong the sua hay xoa du lieu internet"
+    ],
+    "tags": ["lưu trữ bất biến", "quyền riêng tư", "cơ sở dữ liệu", "bảo mật dữ liệu"],
+    "claimIds": ["clm-wi-23-003-a", "clm-wi-23-003-b"],
+    "sourceIds": ["src-mit-ocw", "src-nist-cryptography", "src-owasp-top10"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-004",
+    "slug": "neu-internet-viet-nam-chau-my-co-do-tre-ping-0-ms",
+    "question": "Nếu đường truyền Internet giữa Việt Nam và châu Mỹ có độ trễ ping bằng 0 ms?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-20", "dom-22"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng vi phạm giới hạn tốc độ ánh sáng và nguyên lý nhân quả",
+    "hypothesisSummary": "Tính ngưỡng độ trễ khứ hồi vật lý tối thiểu từ vận tốc ánh sáng trong sợi cáp quang (~204.000 km/s), giải thích vì sao ping bằng 0 ms vi phạm thuyết tương đối hẹp và cách mạng CDN vượt qua giới hạn khoảng cách.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Nâng cấp gói cước cáp quang lên tốc độ 10 Gbps sẽ giúp giảm ping từ Việt Nam sang Mỹ xuống gần 0 ms?",
+        "verdictVi": "Sai lầm phổ biến: băng thông (Gbps) là độ rộng làn đường chở nhiều bit cùng lúc, còn độ trễ (ms) bị chặn cứng bởi thời gian xung sáng chạy hết quãng đường vật lý.",
+        "isPlausible": false
+      },
+      {
+        "label": "Ping tối thiểu qua cáp quang giữa Việt Nam và châu Mỹ không thể thấp hơn ngưỡng vật lý quanh ~150 ms?",
+        "verdictVi": "Đúng theo vật lý quang học: ánh sáng trong sợi thủy tinh chỉ chạy khoảng 204.000 km/s nên hai lượt đi về qua ~16.000 km cáp cần trên 150 ms.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu có tín hiệu truyền với ping 0 ms tức thời thì mọi hệ quy chiếu quan sát vẫn đồng ý nguyên nhân luôn xảy ra trước kết quả?",
+        "verdictVi": "Không đúng theo thuyết tương đối hẹp: tín hiệu nhanh hơn c cho phép tồn tại hệ quy chiếu nhìn thấy gói tin phản hồi tới trước khi lệnh gửi được phát ra.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử tồn tại một kênh truyền thông tin xuyên lục địa giữa Việt Nam và châu Mỹ có thời gian khứ hồi bằng 0 mili giây, tương ứng vận tốc truyền tín hiệu vô hạn."
+      ],
+      "unchanged": [
+        "Giữ nguyên khoảng cách địa lý ~16.000 km theo tuyến cáp quang biển, bán kính Trái Đất ~6.371 km, chiết suất lõi thủy tinh sợi quang ~1,47 và cấu trúc không thời gian Minkowski."
+      ],
+      "parameters": [
+        {
+          "name": "Tốc độ ánh sáng trong chân không",
+          "symbol": "c",
+          "value": "299.792",
+          "unit": "km/s",
+          "basis": "measured",
+          "sourceId": "src-openstax-physics-v3"
+        },
+        {
+          "name": "Tốc độ xung ánh sáng trong lõi cáp quang thủy tinh (n ≈ 1,47)",
+          "symbol": "v_fiber",
+          "value": "204.000",
+          "unit": "km/s",
+          "basis": "derived",
+          "sourceId": "src-wi-29"
+        },
+        {
+          "name": "Chiều dài tuyến cáp quang thực tế Việt Nam đến Bắc Mỹ",
+          "symbol": "d",
+          "value": "16.000",
+          "unit": "km",
+          "basis": "statistical",
+          "uncertainty": "13.500 đến 19.000 km tùy bờ Tây hay bờ Đông"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Giới hạn tốc độ truyền tương tác và thông tin c = 299.792 km/s trong Thuyết tương đối hẹp",
+      "Chiết suất sợi thủy tinh n ≈ 1,47 làm vận tốc pha và tín hiệu giảm xuống v = c / n ≈ 204.000 km/s",
+      "Tính bất biến của cấu trúc nhân quả không thời gian (Light Cone) trước mọi phép biến đổi Lorentz"
+    ],
+    "shortAnswer": "Độ trễ ping từ Việt Nam sang châu Mỹ không bao giờ có thể đạt 0 ms vì điều đó đòi hỏi thông tin di chuyển với vận tốc vô hạn, vi phạm giới hạn tốc độ ánh sáng c trong thuyết tương đối hẹp và phá vỡ trật tự nhân quả của vũ trụ. Trong thực tế, xung laser chạy qua sợi cáp quang thủy tinh chỉ đạt khoảng 204.000 km/s, tạo ra mức sàn ping khứ hồi tối thiểu khoảng 150 đến 180 ms dù đường truyền không hề bị nghẽn.",
+    "quickLayer": "Nhiều người nhầm lẫn giữa tốc độ tải nhanh (băng thông tính bằng Mbps hay Gbps) với độ trễ ping (tính bằng mili giây). Mở rộng đường ống từ 100 Mbps lên 10 Gbps giống như mở đường cao tốc từ 2 làn lên 20 làn để chở nhiều xe cùng lúc, nhưng tốc độ tối đa của từng chiếc xe vẫn bị giới hạn bởi vận tốc ánh sáng trong sợi thủy tinh. Vì Việt Nam và châu Mỹ nằm cách nhau gần nửa vòng Trái Đất, gói tin luôn mất ít nhất khoảng 0,15 giây cho một vòng đi về. Để người dùng cảm thấy mượt mà gần như tức thì, kỹ sư không thể phá vỡ vật lý mà phải đưa bản sao dữ liệu về đặt tại các máy chủ đệm CDN ngay trong nước.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung bạn hét qua một thung lũng rộng 1,7 km để chờ tiếng vọng quay lại: dù bạn có hét to gấp mười lần thì âm thanh vẫn đi ở tốc độ 343 m/s nên bạn luôn phải đợi đúng 10 giây mới nghe tiếng dội. Tương tự, gói tin qua cáp quang là xung ánh sáng phải chạy hết hàng chục nghìn kilomet dưới đáy biển Thái Bình Dương mới chạm tới máy chủ bên kia.",
+      "mechanism": "Sợi cáp quang truyền tín hiệu nhờ hiện tượng phản xạ toàn phần bên trong lõi thủy tinh silica có chiết suất khoảng 1,47, khiến vận tốc truyền ánh sáng giảm từ 299.792 km/s trong chân không xuống còn xấp xỉ 204.000 km/s. Với tuyến đường dài khoảng 16.000 km từ Việt Nam sang Mỹ, chỉ riêng thời gian ánh sáng chạy một chiều đã mất gần 78,4 ms, nên một vòng hỏi đáp (ping hay RTT) tiêu tốn tối thiểu 157 ms trước khi cộng thêm độ trễ xử lý ở các bộ định tuyến. Nếu giả sử ping bằng 0 ms, thông tin truyền đi nhanh vô hạn (vượt c), theo thuyết tương đối hẹp của Einstein sẽ tồn tại một người quan sát chuyển động khác nhìn thấy máy chủ ở Mỹ gửi câu trả lời trước khi máy tính ở Việt Nam bấm nút gửi yêu cầu.",
+      "consequences": "Nếu một phép màu vật lý nào đó triệt tiêu độ trễ đường truyền mà vẫn giữ nguyên cấu trúc không thời gian, toàn bộ trò chơi đối kháng trực tuyến xuyên châu lục, giao dịch tài chính thuật toán toàn cầu và điều khiển robot phẫu thuật từ xa sẽ diễn ra mượt như ngồi cạnh nhau. Tuy nhiên, vì vũ trụ thực sự khóa chặt trần tốc độ ở hằng số c, các sàn chứng khoán tốc độ cao chỉ có thể cạnh tranh từng mili giây bằng cách đặt máy chủ sát cạnh nhau cùng một tòa nhà, còn mạng Internet dân dụng giải bài toán độ trễ bằng kiến trúc phân tán gần người dùng.",
+      "surprisingFinding": "Ngay cả khi nhân loại đào một đường hầm chân không xuyên thẳng qua lõi Trái Đất dài khoảng 12.500 km nối Việt Nam với châu Mỹ, ánh sáng chạy ở tốc độ tối đa trong chân không vẫn phải mất tối thiểu ~83 ms cho một lượt ping khứ hồi chứ không thể về 0 ms."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tính cận dưới vật lý cho độ trễ khứ hồi theo công thức RTT_min = (2 x d x n_fiber) / c. Với vận tốc ánh sáng chân không c = 299.792 km/s và chiết suất hiệu dụng sợi quang đơn mode n_fiber = 1,468, vận tốc lan truyền nhóm trong cáp quang là v_fiber = 299.792 / 1,468 ≈ 204.218 km/s. Đối với tuyến cáp biển APG hoặc AAG nối từ bờ biển Việt Nam sang bờ Tây Hoa Kỳ có chiều dài vật lý điển hình d ≈ 16.000 km (tính cả đoạn vòng tránh địa hình đáy biển và trạm lặp khuếch đại quang), thời gian truyền thuần túy trên dây dẫn là RTT_fiber = 2 x 16.000 / 204.218 ≈ 0,1567 giây = 156,7 ms. Trên đường truyền thực tế tới bờ Đông Hoa Kỳ (d ≈ 19.500 km) cộng thêm độ trễ xếp hàng ở bộ định tuyến, ping đo được thường nằm trong dải 190 đến 240 ms.",
+      "sensitivityAndEdgeCases": "Các công nghệ mới như cáp quang lõi rỗng (hollow-core fiber) dẫn ánh sáng qua không khí thay vì thủy tinh đặc có thể đưa chiết suất n tiến sát về 1,0003, giúp vận tốc truyền tăng từ 204.000 km/s lên gần 299.700 km/s (giảm độ trễ được tối đa khoảng 31%). Hệ thống vệ tinh quỹ đạo thấp (LEO ở độ cao ~550 km) trên những tuyến cực dài không có cáp thẳng cũng giúp rút ngắn đường đi hình học so với cáp biển vòng vèo, nhưng vẫn không bao giờ vượt qua trần c trong chân không.",
+      "alternativeScenarios": [
+        "Kịch bản A (Mạng phân phối nội dung CDN đặt máy chủ biên tại Việt Nam): Thay vì kéo gói tin qua 16.000 km cáp biển, yêu cầu tải trang web và video chỉ đi quãng đường d ≈ 30 km tới cụm máy chủ nội địa, hạ ping thực tế xuống 2 đến 8 ms mà không vi phạm định luật vật lý.",
+        "Kịch bản B (Giao thức QUIC/HTTP3 với kết nối 0-RTT và mô hình xử lý ngoại tuyến trước): Cắt giảm số vòng bắt tay TCP/TLS từ 3 lượt xuống 0 hoặc 1 lượt, đồng thời xử lý tương tác ngay trên máy người dùng rồi đồng bộ nền."
+      ],
+      "limitations": "Mô hình giả định tín hiệu đi thẳng không rớt gói; khi xảy ra đứt cáp quang biển buộc phải định tuyến vòng qua châu Âu hoặc Ấn Độ Dương, chiều dài đường truyền thực tế có thể tăng lên 25.000 đến 30.000 km khiến ping vọt lên 250 đến 350 ms."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-004",
+      "title": "Tính ngưỡng độ trễ khứ hồi tối thiểu giữa Việt Nam và châu Mỹ theo giới hạn tốc độ ánh sáng",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "\\text{RTT}_{\\min} = \\frac{2 \\cdot d \\cdot n_{\\text{fiber}}}{c}",
+      "steps": [
+        {
+          "label": "Tốc độ truyền xung ánh sáng trong sợi cáp quang thủy tinh (n = 1,468)",
+          "expression": "v_fiber = 299.792 / 1,468",
+          "result": "~ 204.218 km/s",
+          "note": "Chiết suất thủy tinh làm ánh sáng chậm hơn ~32% so với chân không"
+        },
+        {
+          "label": "Độ trễ khứ hồi tối thiểu trên tuyến cáp quang biển dài 16.000 km",
+          "expression": "RTT_fiber = 2 x 16.000 / 204.218",
+          "result": "~ 156,7 ms",
+          "note": "Mức sàn vật lý ngay cả khi bộ định tuyến không tốn thời gian xử lý"
+        },
+        {
+          "label": "So sánh với đường hầm chân không lý tưởng xuyên thẳng qua lòng đất (12.500 km)",
+          "expression": "RTT_vacuum = 2 x 12.500 / 299.792",
+          "result": "~ 83,4 ms",
+          "note": "Ngay cả giới hạn tuyệt đối của thuyết tương đối vẫn lớn hơn 0 ms rất nhiều"
+        }
+      ],
+      "uncertaintyRange": "Cận dưới thực tế dao động từ ~135 ms (tuyến ngắn bờ Tây) đến ~220 ms (tuyến bờ Đông qua nhiều trạm chuyển tiếp).",
+      "independentCheck": "Kiểm chứng thực nghiệm: lệnh ping đo từ Hà Nội hoặc Thành phố Hồ Chí Minh tới máy chủ đặt tại Los Angeles hoặc San Jose trong điều kiện cáp biển bình thường luôn dao động quanh 165 đến 195 ms, khớp sát với sàn lý thuyết ~157 ms."
+    },
+    "heroAssetId": "diag-wi-049-light-latency",
+    "visualAssetIds": ["diag-wi-049-light-latency", "comic-wi-23", "com-fiber-optic", "diag-v12-20-tcp-packets"],
+    "videoIds": ["NiCgcUTL9_Q"],
+    "simulationId": "sim-wi-23",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại bản chất sóng điện từ và tốc độ truyền ánh sáng trong môi trường vật chất."
+      },
+      {
+        "lessonId": "les-02-08",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu vì sao thuyết tương đối hẹp đặt trần tốc độ c cho mọi tín hiệu nhân quả."
+      },
+      {
+        "lessonId": "les-02-22",
+        "relation": "applies_principle",
+        "noteVi": "Khám phá hiện tượng phản xạ toàn phần dẫn xung sáng trong sợi cáp quang xuyên đại dương."
+      },
+      {
+        "lessonId": "les-20-02",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ độ trễ đường truyền vật lý với kiến trúc định tuyến gói tin và CDN trên Internet."
+      }
+    ],
+    "aliases": [
+      "ping 0 ms viet nam sang my",
+      "toc do anh sang trong cap quang",
+      "tai sao ping khong the bang 0"
+    ],
+    "tags": ["tốc độ ánh sáng", "độ trễ mạng", "cáp quang biển", "thuyết tương đối hẹp"],
+    "claimIds": ["clm-wi-23-004-a", "clm-wi-23-004-b"],
+    "sourceIds": ["src-wi-29", "src-wi-08", "src-openstax-physics-v3"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-005",
+    "slug": "neu-moi-may-tinh-va-dien-thoai-hop-luc-giai-mot-bai-toan",
+    "question": "Nếu mọi máy tính và điện thoại trên Trái Đất hợp lực giải cùng một bài toán tìm kiếm?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-04", "dom-22"],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Kịch bản tính toán phân tán quy mô hành tinh chịu giới hạn định luật Amdahl",
+    "hypothesisSummary": "Đánh giá tổng năng lực tính toán hợp nhất của hàng tỷ máy tính và điện thoại toàn cầu, phân biệt bài toán chia nhỏ song song hiệu quả với các rào cản từ định luật Amdahl và bùng nổ tổ hợp hàm mũ.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Huy động 8 tỷ thiết bị chạy song song chắc chắn làm mọi phần mềm chạy nhanh gấp 8 tỷ lần?",
+        "verdictVi": "Không đúng theo định luật Amdahl: chỉ cần 1% công việc buộc phải chạy tuần tự hoặc chờ đồng bộ qua mạng thì tốc độ tăng tối đa đã bị chặn trần ở 100 lần.",
+        "isPlausible": false
+      },
+      {
+        "label": "Các bài toán chia lát độc lập như tìm số nguyên tố lớn hay mô phỏng gấp protein sẽ tăng tốc vượt bậc so với một siêu máy tính đơn lẻ?",
+        "verdictVi": "Có cơ sở thực tế: mạng lưới tình nguyện kiểu Folding@home từng đạt quy mô exaFLOPS nhờ chia hàng triệu mảnh tính toán ít cần giao tiếp với nhau.",
+        "isPlausible": true
+      },
+      {
+        "label": "Toàn bộ máy tính và điện thoại Trái Đất hợp sức sẽ bẻ gãy được khóa mã hóa 256-bit trong vài ngày bằng cách thử mọi tổ hợp?",
+        "verdictVi": "Bất khả thi về mặt toán học: 2^256 lớn tới ~1,16 x 10^77 tổ hợp, nên toàn bộ thiết bị hành tinh chạy suốt tuổi đời vũ trụ cũng chỉ kiểm tra được phần cực nhỏ vô nghĩa.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử toàn bộ máy tính cá nhân, điện thoại thông minh và máy chủ kết nối Internet (ước tính cỡ 8 tỷ thiết bị tính toán hoạt động quanh năm 2024) đồng bộ tham gia giải một bài toán tìm kiếm chung."
+      ],
+      "unchanged": [
+        "Giữ nguyên độ trễ truyền tin qua mạng Internet (~10 đến 200 ms), tỷ lệ phần thuật toán tuần tự theo định luật Amdahl và giới hạn tản nhiệt năng lượng của thiết bị di động."
+      ],
+      "parameters": [
+        {
+          "name": "Số lượng thiết bị tính toán tham gia mạng lưới (mốc năm 2024)",
+          "symbol": "N_dev",
+          "value": "8 x 10^9",
+          "unit": "thiết bị",
+          "basis": "statistical",
+          "uncertainty": "6 đến 10 tỷ máy tính, điện thoại và nút biên",
+          "sourceId": "src-mit-ocw"
+        },
+        {
+          "name": "Năng lực tính toán duy trì bình quân mỗi thiết bị",
+          "symbol": "R_dev",
+          "value": "0,5",
+          "unit": "TFLOPS",
+          "basis": "assumed",
+          "uncertainty": "0,1 đến 2 TFLOPS tùy giới hạn pin và tản nhiệt"
+        },
+        {
+          "name": "Tỷ lệ phần thuật toán có thể song song hóa lý tưởng",
+          "symbol": "p",
+          "value": "99",
+          "unit": "%",
+          "basis": "assumed"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật Amdahl về giới hạn tăng tốc song song: S(N) = 1 / ((1 - p) + p / N)",
+      "Chi phí giao tiếp và đồng bộ trạng thái trong hệ thống phân tán (latency vs compute ratio)",
+      "Sự khác biệt giữa độ phức tạp đa thức và bùng nổ tổ hợp hàm mũ 2^n"
+    ],
+    "shortAnswer": "Nếu gom 8 tỷ máy tính và điện thoại trên Trái Đất thành một mạng lưới khổng lồ, tổng công suất tính toán lý thuyết đạt mức vài zettaFLOPS (khoảng 4 x 10^21 phép tính mỗi giây), mạnh hơn hàng nghìn lần siêu máy tính lớn nhất năm 2024. Với những bài toán tìm kiếm có thể cắt thành hàng tỷ phần việc độc lập ít giao tiếp, sức mạnh này tạo ra bước nhảy vọt kỳ diệu; nhưng với các bài toán phụ thuộc tuần tự hoặc không gian tìm kiếm hàm mũ như khóa 256-bit, ngay cả cả hành tinh hợp lực vẫn chạm tường bất lực.",
+    "quickLayer": "Trong khoa học máy tính, có một bài học bất ngờ: gom nhiều bộ xử lý lại không tự động nhân hiệu năng theo tỷ lệ thuận. Đối với những việc có thể tách rời hoàn toàn, chẳng hạn mỗi chiếc điện thoại tự dò một dãy số nguyên tố hoặc thử một cấu hình phân tử protein rồi gửi kết quả cuối cùng về máy chủ trung tâm, hàng tỷ thiết bị hợp sức thật sự tạo nên siêu máy tính hành tinh cực mạnh. Ngược lại, nếu các bước tính phải liên tục hỏi kết quả của nhau qua mạng Internet mất hàng trăm mili giây, cả tỷ chiếc điện thoại sẽ tốn thời gian ngồi chờ tin nhắn đồng bộ nhiều hơn thời gian làm phép cộng.",
+    "exploreLayer": {
+      "intuition": "Hãy so sánh việc tìm một chiếc chìa khóa rơi trên bãi biển rộng hàng nghìn kilomet với việc nấu chín một quả trứng. Nếu huy động 1 triệu người chia nhau từng mét vuông bãi biển, công việc tìm kiếm xong nhanh gấp gần 1 triệu lần. Nhưng bạn không thể huy động 1 triệu người cùng đứng quanh một chiếc nồi để luộc chín quả trứng trong một phần triệu giây, vì quá trình truyền nhiệt vẫn có bước tuần tự không thể chia nhỏ.",
+      "mechanism": "Hiệu quả của tính toán phân tán bị chi phối bởi tỷ số giữa thời gian tính toán cục bộ và độ trễ giao tiếp mạng, cùng với định luật Amdahl do nhà khoa học máy tính Gene Amdahl phát biểu. Định luật này chỉ ra rằng tốc độ tăng tối đa bị khống chế bởi phần việc không thể chạy song song (1 trừ p): khi 1% công việc buộc phải thực hiện tuần tự tại máy chủ điều phối, việc tăng từ 10.000 máy lên 8 tỷ máy gần như không làm chương trình nhanh thêm chút nào. Ngoài ra, nếu bài toán thuộc lớp hàm mũ như duyệt vét cạn không gian khóa mật mã 256-bit, mỗi bit tăng thêm lại nhân đôi số phép thử, dễ dàng nuốt chửng mọi lợi thế cộng gộp phần cứng.",
+      "consequences": "Trong thực tế, các dự án khoa học cộng đồng như Folding@home, BOINC hay tìm kiếm thiên văn đã khai thác rất thành công nguyên lý chia mảnh độc lập để mô phỏng cấu trúc protein và sàng lọc tín hiệu radio vũ trụ. Ở chiều ngược lại, nếu cố dùng mạng lưới phân tán toàn cầu để bẻ khóa mật mã đối xứng chuẩn AES-256 hoặc giải bài toán tối ưu tổ hợp cỡ lớn bằng cách thử mọi trường hợp thô bạo, chi phí điện năng khổng lồ cho hàng tỷ thiết bị và lưu lượng mạng toàn cầu sẽ trở thành vô ích trước bức tường hàm mũ.",
+      "surprisingFinding": "Với các tác vụ có phần tuần tự chỉ chiếm 1% tổng thời gian, việc huy động toàn bộ 8 tỷ thiết bị trên Trái Đất chỉ cho kết quả nhanh hơn khoảng 100 lần, tương đương lãng phí tới 99,99999% công suất phần cứng tham gia."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Ước lượng công suất thô khi kết hợp N_dev = 8 x 10^9 thiết bị với hiệu năng duy trì trung bình R_dev = 0,5 TFLOPS (5 x 10^11 phép tính dấu phẩy động mỗi giây): tổng thông lượng tính toán lý thuyết R_earth = 8 x 10^9 x 5 x 10^11 = 4 x 10^21 FLOPS (4 zettaFLOPS). Áp dụng định luật Amdahl S = 1 / ((1 - p) + p / N_dev) với tỷ lệ song song hóa p = 0,99: S = 1 / (0,01 + 0,99 / 8e9) ≈ 99,999 lần, nghĩa là trần tăng tốc chạm cứng ở 100 lần bất chấp N_dev lớn tới hàng tỷ. Trong trường hợp bài toán tìm kiếm song song hoàn hảo 100% (như thử khóa mật mã) đạt đủ 4 x 10^21 lần thử mỗi giây, tổng số khóa thử được trong 1 tỷ năm (3,15 x 10^16 giây) chỉ đạt K_tried ≈ 1,26 x 10^38. Con số này vẫn nhỏ hơn không gian khóa 256-bit (2^256 ≈ 1,16 x 10^77) tới gần 39 bậc độ lớn.",
+      "sensitivityAndEdgeCases": "Nếu tỷ lệ tuần tự được rút xuống cực nhỏ nhờ kiến trúc không cần đồng bộ thường xuyên (như thuật toán MapReduce truyền khối dữ liệu lớn một lần rồi tính nhiều giờ trên thiết bị), mức tăng tốc có thể tiến sát hàng chục triệu đến hàng tỷ lần cho đến khi chạm nút thắt băng thông của máy chủ tổng hợp kết quả cuối. Ngược lại, trong các thuật toán tìm kiếm đồ thị sâu cần chia sẻ danh sách nút đã thăm liên tục, độ trễ mạng 100 ms làm hiệu năng sụt thấp hơn cả một máy tính đơn lẻ dùng bộ nhớ RAM cục bộ.",
+      "alternativeScenarios": [
+        "Kịch bản A (Bài toán song song tự nhiên embarrassingly parallel): Sàng lọc phân tử thuốc mới hoặc tìm kiếm chữ ký tín hiệu vô tuyến vũ trụ; từng điện thoại nhận lô dữ liệu 10 MB, xử lý suốt 1 giờ khi đang cắm sạc ban đêm rồi trả kết quả vài kilobyte.",
+        "Kịch bản B (Thuật toán thông minh thay cho vét cạn toàn bộ): Thay vì huy động hàng tỷ máy thử bừa mọi tổ hợp, dùng thuật toán nhánh cận (branch and bound), quy hoạch động hoặc học máy thu hẹp không gian tìm kiếm trên một cụm máy chủ nhỏ vẫn vượt xa lực lượng vét cạn hành tinh."
+      ],
+      "limitations": "Ước tính 0,5 TFLOPS duy trì cho mỗi thiết bị bỏ qua hiện tượng quá nhiệt trên điện thoại mỏng khi chạy tối đa công suất liên tục và giả định người dùng toàn cầu sẵn sàng chia sẻ pin và băng thông."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-005",
+      "title": "Đánh giá trần tăng tốc theo định luật Amdahl và giới hạn vét cạn hàm mũ cho 8 tỷ thiết bị",
+      "modelType": "probabilistic",
+      "formulaLatex": "S(N) = \\frac{1}{(1 - p) + \\frac{p}{N}}",
+      "steps": [
+        {
+          "label": "Tổng năng lực tính toán lý thuyết của 8 tỷ thiết bị (0,5 TFLOPS/thiết bị)",
+          "expression": "R_earth = 8e9 x 5e11",
+          "result": "4 x 10^21 phép tính/s (~ 4 zettaFLOPS)",
+          "note": "Cao gấp ~ 2.000 lần siêu máy tính exaFLOPS đơn lẻ năm 2024"
+        },
+        {
+          "label": "Trần tăng tốc Amdahl nếu thuật toán có 1% phần tuần tự (p = 0,99)",
+          "expression": "S = 1 / (0,01 + 0,99 / 8e9)",
+          "result": "Tối đa ~ 100 lần",
+          "note": "Phần tuần tự và đồng bộ mạng chặn đứng hiệu quả mở rộng quy mô"
+        },
+        {
+          "label": "Số tổ hợp thử được trong 1 tỷ năm ở tốc độ 4 x 10^21 lần/s so với khóa 256-bit",
+          "expression": "K_tried = 4e21 x 3,15e16",
+          "result": "~ 1,26 x 10^38 (so với 2^256 ~ 1,16 x 10^77)",
+          "note": "Mới đi qua chưa tới 1 phần 10^38 của không gian khóa 256-bit"
+        }
+      ],
+      "uncertaintyRange": "Tổng công suất thô thực tế dao động trong khoảng 0,5 đến 10 zettaFLOPS tùy tỷ trọng GPU chuyên dụng và thời lượng chạy liên tục trước khi hạ xung nhiệt.",
+      "independentCheck": "Kiểm chứng thực tế: mạng tình nguyện Folding@home năm 2020 huy động hơn 1 triệu thiết bị cá nhân đã chạm ngưỡng hơn 1 exaFLOPS cho các mô phỏng phân tử song song độc lập, nhưng không thể tăng tốc các tác vụ đơn luồng có phụ thuộc dữ liệu chặt."
+    },
+    "heroAssetId": "com-cpu-evolution",
+    "visualAssetIds": ["com-cpu-evolution", "diag-wi-050-cpu-no-cache", "com-silicon-die-microscope", "diag-20-internet-packets"],
+    "videoIds": ["SAk-6gVkio0", "IAkj32VPcUE"],
+    "simulationId": "sim-wi-23",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại tốc độ xung nhịp, số nhân CPU và nguyên lý thực thi lệnh trên phần cứng."
+      },
+      {
+        "lessonId": "les-20-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu độ phức tạp thuật toán đa thức so với bùng nổ tổ hợp hàm mũ."
+      },
+      {
+        "lessonId": "les-20-09",
+        "relation": "applies_principle",
+        "noteVi": "Xem bài toán đồng bộ trạng thái và chi phí giao tiếp trong hệ thống phân tán."
+      }
+    ],
+    "aliases": [
+      "moi may tinh dien thoai hop luc tinh toan",
+      "dinh luat amdahl trong tinh toan phan tan",
+      "sieu may tinh toan cau 8 ty thiet bi"
+    ],
+    "tags": ["tính toán phân tán", "định luật Amdahl", "độ phức tạp thuật toán", "siêu máy tính"],
+    "claimIds": ["clm-wi-23-005-a", "clm-wi-23-005-b"],
+    "sourceIds": ["src-mit-ocw", "src-nist-cryptography", "src-v12-60"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-006",
+    "slug": "neu-8-ty-nguoi-dung-chung-mot-mat-khau-6-ky-tu",
+    "question": "Nếu tất cả mật khẩu đăng nhập 8 tỷ người dùng chuyển thành chung 1 chuỗi 6 ký tự đơn giản?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-04", "dom-24"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản rủi ro an ninh mạng thực chứng (xảy ra khi dùng mật khẩu yếu trùng lặp)",
+    "hypothesisSummary": "Định lượng thời gian bẻ khóa vét cạn chuỗi 6 ký tự trên phần cứng GPU hiện đại (~6 mili giây), phân tích hiệu ứng sụp đổ dây chuyền khi dùng chung mật khẩu và các lớp phòng vệ thực tế bằng Argon2 và Passkey.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Chỉ cần máy chủ dùng hàm băm SHA-256 che giấu mật khẩu thì chuỗi 6 ký tự vẫn đủ an toàn nhiều năm?",
+        "verdictVi": "Sai lầm nghiêm trọng: SHA-256 được thiết kế để chạy cực nhanh nên một cụm GPU dễ dàng thử sạch 309 triệu chuỗi 6 chữ cái chỉ trong vài mili giây.",
+        "isPlausible": false
+      },
+      {
+        "label": "Dùng chung một mật khẩu cho nhiều người và nhiều dịch vụ khiến một vụ lộ dữ liệu đơn lẻ làm sập dây chuyền hàng loạt tài khoản khác?",
+        "verdictVi": "Đúng với thực tế an ninh mạng: tin tặc dùng bot nhồi thông tin đăng nhập tự động (credential stuffing) để mở khóa mọi dịch vụ còn lại ngay lập tức.",
+        "isPlausible": true
+      },
+      {
+        "label": "Biện pháp bảo vệ đúng chuẩn là dùng mật khẩu dài duy nhất cho từng trang web kết hợp băm chậm có muối và xác thực đa yếu tố FIDO2/Passkey?",
+        "verdictVi": "Khuyến nghị chuẩn quốc tế: kết hợp độ dài tạo không gian tìm kiếm lớn, làm chậm chi phí đoán sai và khóa mật mã gắn với tên miền.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử toàn bộ 8 tỷ người dùng chuyển sang sử dụng chung đúng 1 chuỗi mật khẩu đơn giản dài 6 ký tự (ví dụ 6 chữ cái thường) cho mọi tài khoản trực tuyến."
+      ],
+      "unchanged": [
+        "Giữ nguyên tốc độ tính toán của phần cứng GPU phổ thông (hàng chục tỷ phép băm nhanh mỗi giây) và cơ chế kiểm tra mật khẩu từ điển, bảng băm cầu vồng."
+      ],
+      "parameters": [
+        {
+          "name": "Số tổ hợp mật khẩu 6 chữ cái thường (26^6)",
+          "symbol": "N_6",
+          "value": "308.915.776",
+          "unit": "tổ hợp",
+          "basis": "derived"
+        },
+        {
+          "name": "Tốc độ thử băm nhanh SHA-256 trên cụm GPU hiện đại",
+          "symbol": "R_GPU",
+          "value": "5 x 10^10",
+          "unit": "lần thử/giây",
+          "basis": "statistical",
+          "uncertainty": "20 tỷ đến 100 tỷ phép băm/giây tùy cấu hình cụm GPU",
+          "sourceId": "src-nist-cryptography"
+        },
+        {
+          "name": "Số tổ hợp mật khẩu 12 ký tự ngẫu nhiên chữ hoa, thường và số (62^12)",
+          "symbol": "N_12",
+          "value": "3,23 x 10^21",
+          "unit": "tổ hợp",
+          "basis": "derived"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tăng trưởng tổ hợp theo hàm mũ |Sigma|^L phụ thuộc mạnh vào độ dài L và bảng ký tự",
+      "Sự khác biệt giữa hàm băm mật mã nhanh (SHA-256) và hàm dẫn xuất khóa tốn bộ nhớ chậm (Argon2id, PBKDF2)",
+      "Xác thực khóa bất đối xứng chống giả mạo tên miền theo chuẩn FIDO2/WebAuthn"
+    ],
+    "shortAnswer": "Nếu 8 tỷ người dùng chung một mật khẩu 6 ký tự đơn giản, toàn bộ hệ thống định danh trực tuyến sẽ sụp đổ gần như tức thì. Chuỗi 6 chữ cái chỉ có khoảng 309 triệu khả năng, bị dàn GPU thử sạch trong chưa đầy 10 mili giây ngay cả khi đã băm bằng SHA-256, chưa kể việc dùng chung một chuỗi khiến chỉ cần một trang web bị rò rỉ là mọi tài khoản ngân hàng, thư điện tử và mạng xã hội của cả nhân loại đều mở toang cửa.",
+    "quickLayer": "Khi nhắc tới bảo mật mật khẩu, ba yếu tố sống còn là độ dài, tính duy nhất và cơ chế phòng vệ nhiều lớp. Một chuỗi 6 ký tự đơn giản nằm lọt thỏm trong tầm quét chớp nhoáng của máy tính hiện đại vốn thực hiện hàng chục tỷ phép thử mỗi giây. Tệ hơn nữa, nếu mọi người và mọi trang web dùng chung đúng một chuỗi, kẻ tấn công thậm chí không cần dò từng tài khoản: chỉ cần biết mật khẩu ở một diễn đàn nhỏ kém an toàn là đủ đăng nhập hàng loạt vào thư điện tử và tài khoản tài chính khắp thế giới.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng mọi căn nhà, két sắt ngân hàng và hòm thư của 8 tỷ người trên Trái Đất đều dùng chung một chiếc chìa khóa đồng chỉ có 6 rãnh răng nông. Kẻ trộm chỉ mất một tích tắc để dũa thử đủ mọi rãnh nông đó, và ngay giây tiếp theo chiếc chìa khóa ấy mở được toàn bộ ổ khóa từ nhà dân tới kho bạc.",
+      "mechanism": "Sức mạnh mật khẩu tuân theo quy luật lũy thừa |Sigma|^L, trong đó L là độ dài chuỗi và |Sigma| là kích thước tập ký tự. Với 6 chữ cái thường, không gian tổ hợp chỉ vỏn vẹn 26^6 = 308.915.776 chuỗi; ngay cả khi thêm chữ hoa và chữ số (62^6 ≈ 56,8 tỷ chuỗi), một máy trạm gắn vài GPU đồ họa vẫn quét sạch trong vài giây nếu máy chủ lưu hàm băm nhanh không có muối ngẫu nhiên (salt). Nguy hiểm thứ hai nằm ở tính đồng nhất: khi không có muối riêng cho mỗi người dùng, mọi bản băm của 8 tỷ tài khoản trong cơ sở dữ liệu trông giống hệt nhau, giúp kẻ tấn công bẻ 1 lần là mở khóa toàn bộ bảng dữ liệu và tái sử dụng sang hàng triệu website khác.",
+      "consequences": "Trong vòng vài phút đầu tiên kể từ khi mật khẩu chung bị phát hiện, các phần mềm tự động sẽ chiếm quyền điều khiển hàng tỷ hộp thư, đổi thông tin khôi phục tài khoản và rút cạn ví điện tử liên kết. Ngay cả các dịch vụ lớn có khóa giới hạn số lần nhập sai từ xa (rate limiting) cũng vẫn thất thủ nếu một trang nhỏ bị lộ tệp mật khẩu gốc dạng văn bản rõ hoặc hàm băm yếu. Bài học này giải thích vì sao các chuyên gia an ninh mạng coi mật khẩu ngắn trùng lặp là lỗ hổng con người phổ biến nhất trên không gian mạng.",
+      "surprisingFinding": "Tăng độ dài mật khẩu từ 6 ký tự lên 12 ký tự không chỉ làm khó khăn tăng gấp đôi mà làm không gian tìm kiếm phình to hàng nghìn tỷ lần, biến thời gian dò vét từ 6 mili giây thành hàng nghìn năm."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tính thời gian dò vét tối đa T_crack = |Sigma|^L / R_GPU đối với dàn GPU tính 5 x 10^10 phép băm SHA-256 mỗi giây. Với 6 chữ cái thường (26^6 = 308.915.776), T_crack = 3,089 x 10^8 / (5 x 10^10) ≈ 0,0062 giây (6,2 mili giây). Với 6 chữ số PIN (10^6), thời gian thậm chí chỉ còn 0,02 mili giây. Ngược lại, khi nâng lên mật khẩu ngẫu nhiên 12 ký tự gồm chữ hoa, chữ thường và số (62^12 ≈ 3,226 x 10^21), ở cùng tốc độ 5 x 10^10 phép/giây, thời gian quét hết không gian đạt 6,45 x 10^10 giây ≈ 2.046 năm. Nếu máy chủ sử dụng hàm băm chậm tốn bộ nhớ Argon2id (làm chậm tốc độ thử GPU từ 5 x 10^10 xuống còn khoảng 10^3 đến 10^4 lần/giây trên mỗi cụm máy), thời gian bẻ khóa mật khẩu 12 ký tự tăng thêm tới hàng tỷ năm.",
+      "sensitivityAndEdgeCases": "Các con số tính toán cho mật khẩu ngẫu nhiên hoàn toàn là kịch bản tốt nhất cho người phòng thủ; trên thực tế, con người thường đặt mật khẩu 12 ký tự theo từ điển dễ đoán (như tên kèm ngày sinh), khiến từ điển dò thông minh của kẻ tấn công chỉ cần thử vài triệu biến thể là trúng. Đó là lý do cần dùng trình quản lý mật khẩu tạo chuỗi ngẫu nhiên dài 14 đến 16 ký tự khác nhau cho từng dịch vụ và bật xác thực đa yếu tố.",
+      "alternativeScenarios": [
+        "Kịch bản A (Mỗi dịch vụ có mật khẩu ngẫu nhiên riêng lưu trong trình quản lý mật khẩu + Argon2id): Ngay cả khi một trang web bị đánh cắp toàn bộ cơ sở dữ liệu băm, kẻ tấn công tốn chi phí bộ nhớ khổng lồ cho từng tài khoản và không thể dùng mật khẩu đó sang trang khác.",
+        "Kịch bản B (Chuyển sang chuẩn Passkey / FIDO2 không dùng mật khẩu chia sẻ): Thiết bị người dùng giữ khóa bí mật phần cứng và ký xác thực gắn chặt tên miền trang web, vô hiệu hóa hoàn toàn tấn công nhồi thông tin đăng nhập và lừa đảo trang giả mạo (phishing)."
+      ],
+      "limitations": "Mô hình thời gian bẻ khóa tập trung vào tấn công ngoại tuyến trên tệp hàm băm bị rò rỉ; đối với tấn công trực tuyến qua màn hình đăng nhập, hệ thống phòng vệ còn có lớp khóa tạm tài khoản sau 5 đến 10 lần nhập sai."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-006",
+      "title": "Tính thời gian dò vét vét cạn mật khẩu 6 ký tự so với 12 ký tự trên cụm GPU",
+      "modelType": "probabilistic",
+      "formulaLatex": "T_{\\text{crack}} = \\frac{|\\Sigma|^L}{R_{\\text{GPU}}}",
+      "steps": [
+        {
+          "label": "Không gian tổ hợp của mật khẩu 6 chữ cái thường (26^6)",
+          "expression": "N_6 = 26^6",
+          "result": "308.915.776 chuỗi",
+          "note": "Thậm chí còn nhỏ hơn rất nhiều nếu người dùng chỉ chọn từ có nghĩa"
+        },
+        {
+          "label": "Thời gian quét toàn bộ 26^6 tổ hợp ở tốc độ 5 x 10^10 SHA-256/giây",
+          "expression": "T_6 = 308.915.776 / 50.000.000.000",
+          "result": "~ 0,0062 giây (6,2 mili giây)",
+          "note": "Chớp mắt là giải xong trước khi người dùng kịp đóng trình duyệt"
+        },
+        {
+          "label": "So sánh với chuỗi 12 ký tự ngẫu nhiên chữ hoa, thường và số (62^12)",
+          "expression": "T_12 = 62^12 / 5e10",
+          "result": "~ 2.046 năm (tăng gấp ~10^13 lần)",
+          "note": "Khi kết hợp thêm băm chậm Argon2id, thời gian tăng lên nhiều tỷ năm"
+        }
+      ],
+      "uncertaintyRange": "Thời gian thực tế phụ thuộc cấu hình cụm GPU của kẻ tấn công và thuật toán băm (nhanh như MD5/SHA-256 hay chậm như Argon2id/PBKDF2).",
+      "independentCheck": "Kiểm chứng chuẩn kỹ thuật: hướng dẫn NIST SP 800-63B và OWASP Password Storage Cheat Sheet đều cảnh báo độ dài tối thiểu 8 đến 12 ký tự trở lên, cấm mật khẩu phổ biến và bắt buộc dùng hàm dẫn xuất khóa tốn bộ nhớ có muối ngẫu nhiên."
+    },
+    "heroAssetId": "diag-v11-16-tls-handshake",
+    "visualAssetIds": ["diag-v11-16-tls-handshake", "diag-v12-20-tcp-packets", "com-cpu-evolution"],
+    "videoIds": ["NDgS__J1U-M", "2EJh6l_JXss"],
+    "simulationId": "sim-wi-23",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu biểu diễn ký tự nhị phân và sức mạnh xử lý song song của phần cứng máy tính."
+      },
+      {
+        "lessonId": "les-20-08",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại cơ chế hàm băm mật mã một chiều và khóa công khai bảo vệ dữ liệu."
+      },
+      {
+        "lessonId": "les-20-18",
+        "relation": "applies_principle",
+        "noteVi": "Khám phá cách muối ngẫu nhiên, PBKDF2 và Argon2 làm chậm đòn tấn công dò vét."
+      },
+      {
+        "lessonId": "les-20-20",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu biện pháp chống lừa đảo Phishing và bảo vệ phiên đăng nhập trên trình duyệt."
+      }
+    ],
+    "aliases": [
+      "8 ty nguoi dung chung mot mat khau",
+      "mat khau 6 ky tu bi be khoa bao lau",
+      "tai sao khong nen dung lai mat khau"
+    ],
+    "tags": ["an ninh mạng", "băm mật khẩu", "Argon2", "xác thực Passkey"],
+    "claimIds": ["clm-wi-23-006-a", "clm-wi-23-006-b"],
+    "sourceIds": ["src-nist-cryptography", "src-v12-72", "src-owasp-top10"],
+    "lastReviewedDate": "2026-12-05"
   }
 ]

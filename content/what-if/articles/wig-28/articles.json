@@ -312,5 +312,649 @@
     "claimIds": ["clm-wi-28-002-a", "clm-wi-28-002-b"],
     "sourceIds": ["src-wi-11", "src-wi-16", "src-wi-02"],
     "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-28-003",
+    "slug": "neu-toan-bo-dien-nang-quoc-gia-chi-tu-dien-gio-khong-pin-khong-thuy-dien",
+    "question": "Nếu toàn bộ điện năng của một quốc gia chỉ sản xuất duy nhất từ điện gió mà không có pin hay thủy điện?",
+    "groupId": "wig-28",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": ["dom-11", "dom-02"],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Kịch bản kỹ thuật hệ thống điện có cơ sở thực nghiệm",
+    "hypothesisSummary": "Phân tích động lực học khí động, cân bằng công suất tức thời và ổn định tần số lưới điện 50/60 Hz nếu một quốc gia phụ thuộc 100% vào tua bin gió mà thiếu bộ đệm pin lưu trữ, thủy điện tích năng hay đường dây liên kết rộng.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Khi tốc độ gió giảm một nửa trên diện rộng, công suất phát điện từ tua bin gió giảm tới 87,5%?",
+        "verdictVi": "Đúng theo vật lý dòng khí: công suất tua bin tỷ lệ thuận với lập phương vận tốc gió nên giảm 50% vận tốc khiến sản lượng tụt xuống còn 1/8.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chỉ cần lắp thêm thật nhiều tua bin gió là quốc gia tự động có điện ổn định suốt những ngày đứng gió hoàn toàn?",
+        "verdictVi": "Không khả thi: nếu vận tốc gió rơi xuống dưới ngưỡng khởi động (khoảng 3 m/s) ở cùng một vùng khí áp, hàng nghìn tua bin vẫn đứng yên phát 0 MW.",
+        "isPlausible": false
+      },
+      {
+        "label": "Thiếu máy phát đồng bộ quay hoặc biến tần tạo lưới sẽ khiến tần số 50/60 Hz dao động mạnh dẫn đến cắt rơ le bảo vệ hàng loạt?",
+        "verdictVi": "Có cơ sở kỹ thuật điện: mất cân bằng cung cầu tức thời làm tần số trôi nhanh, kích hoạt sa thải phụ tải hoặc rã lưới diện rộng.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định toàn bộ nguồn điện của một quốc gia có phụ tải trung bình 50 GW chỉ đến từ các trang trại điện gió trên bờ và ngoài khơi, loại bỏ hoàn toàn pin lưu trữ, hồ thủy điện và các nhà máy nhiệt điện hay điện hạt nhân dự phòng."
+      ],
+      "unchanged": [
+        "Giữ nguyên các định luật khí động lực học (giới hạn Betz, quan hệ lập phương vận tốc gió) và nguyên lý vận hành lưới điện xoay chiều đồng bộ tần số chuẩn 50 Hz hoặc 60 Hz.",
+        "Giữ nguyên nhu cầu tiêu thụ điện liên tục của bệnh viện, nhà máy công nghiệp, viễn thông và sinh hoạt dân cư."
+      ],
+      "parameters": [
+        {
+          "name": "Giới hạn hiệu suất khí động tối đa của tua bin gió (giới hạn Betz)",
+          "symbol": "C_p_max",
+          "value": "0,593",
+          "unit": "tỷ phần công suất",
+          "basis": "derived",
+          "uncertainty": "tua bin thương mại hiện đại đạt khoảng 0,40 đến 0,48",
+          "sourceId": "src-iea-renewables"
+        },
+        {
+          "name": "Hệ số công suất trung bình năm của điện gió hiện đại",
+          "symbol": "CF_wind",
+          "value": "0,30 đến 0,50",
+          "unit": "tỷ phần định mức",
+          "basis": "statistical",
+          "uncertainty": "cao hơn ngoài khơi, thấp hơn trong đất liền và biến thiên theo mùa",
+          "sourceId": "src-iea-renewables"
+        },
+        {
+          "name": "Biên độ sai lệch tần số lưới xoay chiều cho phép vận hành bình thường",
+          "symbol": "df_grid",
+          "value": "+/- 0,2 đến 0,5",
+          "unit": "Hz",
+          "basis": "measured",
+          "uncertainty": "vượt ngưỡng +/- 1 Hz các rơ le bảo vệ tổ máy sẽ tự ngắt để tránh hỏng thiết bị",
+          "sourceId": "src-eia-electricity"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật công suất dòng khí (P tỷ lệ thuận với diện tích quét và lập phương tốc độ gió v^3, bị chặn bởi giới hạn Betz 16/27)",
+      "Phương trình dao động đồng bộ và quán tính quay (tần số lưới giảm ngay khi phụ tải vượt công suất phát)",
+      "Bảo toàn năng lượng trong lưới điện xoay chiều (không có kho tích trữ trung gian thì điện sản xuất và điện tiêu thụ phải khớp nhau từng mili giây)"
+    ],
+    "shortAnswer": "Một quốc gia chạy 100% điện gió mà không có pin lưu trữ, thủy điện tích năng hay liên kết lưới rộng sẽ rơi vào tình trạng mất điện diện rộng ngay khi xuất hiện đợt áp cao đứng gió kéo dài vài giờ đến vài ngày. Do công suất gió tỷ lệ với lập phương tốc độ gió và lưới điện không tự tích trữ điện năng trên dây dẫn, bất kỳ sự sụt giảm gió đồng loạt nào cũng kéo tụt tần số lưới khỏi ngưỡng 50/60 Hz và buộc hệ thống phải ngắt tải khẩn cấp.",
+    "quickLayer": "Điện gió sạch và rẻ, nhưng khác với nhà máy nhiệt điện hay thủy điện có hồ chứa chủ động đóng mở van, tốc độ quay của cánh quạt phụ thuộc hoàn toàn vào thời tiết. Chỉ cần tốc độ gió giảm một nửa, năng lượng gió thổi qua cánh quạt giảm tới tám lần. Nếu không có hệ thống pin tích năng, hồ thủy điện làm bộ đệm hay đường dây siêu cao áp nối sang vùng khí hậu khác đang có gió thổi mạnh, lưới điện mất cân bằng tức thời sẽ sập tần số hoặc buộc phải cắt điện luân phiên quy mô lớn.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đạp một chiếc xe đạp đôi không có bánh đà nặng và không có phanh hãm, nối thẳng với máy xay sinh tố yêu cầu tốc độ quay chính xác 50 vòng mỗi giây. Chỉ cần luồng gió đẩy sau lưng bạn dịu lại trong vài chục giây, tốc độ vòng quay sụt xuống ngay lập tức làm máy dừng hoạt động, và ngược lại khi gió giật mạnh máy sẽ quá tải.",
+      "mechanism": "Trên lưới điện thực tế, tổng điện năng phát ra tại mọi thời điểm phải bằng đúng tổng điện năng tiêu thụ cộng tổn thất truyền tải. Với máy phát hơi nước hoặc thủy điện truyền thống, khối roto thép nặng hàng trăm tấn quay đồng bộ ở tốc độ chuẩn đóng vai trò bánh đà quán tính cơ học, giúp làm chậm tốc độ rơi tần số trong vài giây đầu khi có sự cố để hệ thống điều tốc kịp tăng ga. Ngược lại, tua bin gió nối lưới qua bộ biến tần điện tử công suất bị tách rời quán tính cơ học tự nhiên; nếu không có pin lưu trữ nối vào biến tần tạo lưới (grid-forming) và nguồn dự phòng linh hoạt, bất kỳ cơn gió lặng hoặc gió giật nào cũng gây dao động tần số đột ngột. Hơn nữa, trong hiện tượng thời tiết gọi là Dunkelflaute (trời âm u đứng gió kéo dài nhiều ngày trên cả một vùng rộng), sản lượng điện gió có thể tụt xuống dưới 5% công suất lắp đặt dù tổng công suất định danh lớn gấp đôi nhu cầu.",
+      "consequences": "Nếu ép vận hành hệ thống thuần gió không lưu trữ, quốc gia sẽ phải đối mặt hai thái cực lãng phí và thiếu hụt liên tiếp. Vào những đêm mùa đông gió bão mạnh nhưng nhà máy và hộ gia đình ngủ say, hàng chục gigawatt điện dư thừa phải xả bỏ hoàn toàn (curtailment) vì không có pin hay bể thủy điện tích năng để cất giữ. Ngược lại, vào những buổi chiều mùa hè oi bức khi áp cao ngự trị khiến gió lặng như tờ và điều hòa chạy hết công suất, lưới điện lập tức thiếu hàng chục gigawatt dẫn đến rã lưới dây chuyền.",
+      "surprisingFinding": "Mở rộng đường dây truyền tải siêu cao áp một chiều (HVDC) nối liền nhiều vùng khí hậu cách nhau 1.500 đến 2.000 km giúp làm mượt đáng kể sản lượng gió vì gió hiếm khi lặng cùng lúc ở cả vùng biển xa lẫn nội địa, nhưng ngay cả như vậy vẫn cần từ 10 đến 20% công suất lưu trữ và nguồn phát điều độ được cho các tuần lặng gió cực đoan."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Công suất cơ học mà tua bin bán kính $R$ thu được từ dòng khí mật độ $\\rho$ chuyển động với vận tốc $v$ tuân theo biểu thức $P = \\frac{1}{2} \\rho (\\pi R^2) v^3 C_p$, trong đó hệ số công suất bị chặn trên bởi giới hạn Betz $C_{p,\\max} = 16/27 \\approx 0,593$. Vì phụ thuộc bậc ba vào $v$, một biến động tốc độ gió từ $10\\text{ m/s}$ xuống $5\\text{ m/s}$ làm công suất giảm theo hệ số $(0,5)^3 = 0,125$. Về ổn định tần số lưới có công suất định mức $S_{\\text{sys}}$ và hằng số quán tính tương đương $H$, tốc độ biến thiên tần số tức thời khi mất cân bằng công suất $\\Delta P$ tuân theo phương trình dao động $\\text{RoCoF} = \\frac{df}{dt} = \\frac{\\Delta P}{2 H S_{\\text{sys}}} f_0$. Khi loại bỏ toàn bộ máy phát đồng bộ quay và không có quán tính tổng hợp từ pin BESS, $H$ tiến gần về $0$, khiến $\\text{RoCoF}$ vượt quá ngưỡng chịu đựng $\\pm 1\\text{ Hz/s}$ chỉ trong vài phần giây.",
+      "sensitivityAndEdgeCases": "Tác động phụ thuộc mạnh vào diện tích địa lý và cấu trúc phụ tải. Một quốc đảo nhỏ đường kính dưới 200 km thường chịu cùng một hệ thống áp cao hoặc áp thấp nên sản lượng của tất cả các trang trại gió lên xuống gần như đồng pha, làm rủi ro mất điện tăng vọt. Ngược lại, một quốc gia trải dài nhiều múi giờ với mạng truyền tải liên vùng mạnh giảm được biên độ dao động ngắn hạn theo giờ, nhưng vẫn bất lực trước biến động theo mùa nếu thiếu bộ nhớ năng lượng dài ngày.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Kết hợp điện gió với pin lưu trữ BESS 4 giờ và thủy điện tích năng): Pin xử lý dao động từng mili giây bằng biến tần tạo lưới và dịch chuyển điện dư trong ngày, còn thủy điện tích năng gánh phụ tải ban đêm.",
+        "Kịch bản 2 (Đa dạng hóa nguồn sạch gồm gió, mặt trời, thủy điện, địa nhiệt và hydro xanh dự phòng mùa): Điện mặt trời thường phát mạnh vào những ngày nắng lặng gió, bù trừ tự nhiên cho điện gió mạnh vào mùa đông và ban đêm.",
+        "Kịch bản 3 (Điều chỉnh phụ tải linh hoạt theo thời tiết): Các nhà máy điện phân, kho lạnh và sạc xe điện tự động tăng công suất khi gió thổi mạnh giá rẻ và tạm giảm tải khi gió yếu."
+      ],
+      "limitations": "Mô hình tính toán dựa trên hành vi lưới điện xoay chiều truyền thống không có công nghệ tích trữ nhiệt hay khí hydro trung gian; thực tế hầu hết các lưới điện sạch chi phí tối ưu đều phối hợp nhiều nguồn bổ trợ thay vì đơn canh một công nghệ."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-28-003",
+      "title": "Tính mức sụt công suất điện gió theo lập phương vận tốc gió và độ thiếu hụt lưới",
+      "modelType": "scaling",
+      "formulaLatex": "P_{\\text{wind}} = \\frac{1}{2} \\rho A v^3 C_p \\quad ; \\quad \\frac{P_2}{P_1} = \\left(\\frac{v_2}{v_1}\\right)^3",
+      "steps": [
+        {
+          "label": "Bước 1: Xét một quốc gia có nhu cầu trung bình 50 GW lắp đặt 140 GW điện gió định mức (CF ~ 36%)",
+          "expression": "P_avg = 140 GW x 0,36",
+          "result": "~ 50,4 GW trung bình năm",
+          "note": "Tổng điện năng cả năm vừa khớp nhu cầu nếu có kho lưu trữ hoàn hảo san đều giờ thừa sang giờ thiếu"
+        },
+        {
+          "label": "Bước 2: Khi tốc độ gió trung bình giảm từ 10 m/s xuống 5 m/s trên diện rộng",
+          "expression": "Ty_le_giam = (5 / 10)^3 = 0,125",
+          "result": "Sản lượng còn 12,5% mức 10 m/s (~ 17,5 GW)",
+          "note": "Trong khi phụ tải thực tế vẫn cần 50 GW, lưới điện thiếu hụt tức thì hơn 32 GW"
+        },
+        {
+          "label": "Bước 3: Khi gió giảm dưới ngưỡng khởi động 3 m/s trong đợt áp cao đứng gió 48 giờ",
+          "expression": "E_missing = 50 GW x 48 giờ",
+          "result": "Thiếu hụt 2.400 GWh điện năng",
+          "note": "Nếu không có pin, thủy điện tích năng hay liên kết lưới ngoài biên giới, hệ thống buộc phải cắt điện toàn bộ"
+        }
+      ],
+      "outputLabel": "Điện năng thiếu hụt trong đợt lặng gió 48 giờ ở lưới 50 GW",
+      "outputUnit": "GWh",
+      "uncertaintyRange": "Từ 1.200 GWh đến 3.500 GWh tùy quy mô quốc gia và mức độ phân tán địa lý của trang trại gió (+/- 40%)",
+      "independentCheck": "Kiểm chứng thứ nguyên: (m/s)^3 / (m/s)^3 là vô thứ nguyên; GW x giờ = GWh. Phù hợp với dữ liệu vận hành lưới điện châu Âu trong các đợt Dunkelflaute do IEA và EIA tổng hợp."
+    },
+    "heroAssetId": "eng-wind-turbine-nacelle",
+    "visualAssetIds": ["eng-wind-turbine-nacelle", "diag-wi-054-sync-grid-load"],
+    "videoIds": ["LxgMdjyw8uw"],
+    "simulationId": "sim-wi-28",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem lại đặc tính nguồn năng lượng tái tạo và nhu cầu phối hợp đa nguồn trên lưới điện."
+      },
+      {
+        "lessonId": "les-11-20",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu vai trò pin lưu trữ BESS và biến tần tạo lưới trong ổn định tần số lưới điện."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn tập nguyên lý máy phát điện quay đồng bộ và biến đổi cơ năng thành điện năng."
+      },
+      {
+        "lessonId": "les-11-01",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu vai trò điện gió trong cắt giảm phát thải khí nhà kính so với nhiên liệu hóa thạch."
+      }
+    ],
+    "aliases": [
+      "chi dung dien gio khong co pin",
+      "quoc gia 100 phan tram dien gio",
+      "mat dien khi dung gio dunkelflaute"
+    ],
+    "tags": ["điện gió", "ổn định lưới điện", "lưu trữ năng lượng", "giới hạn Betz"],
+    "claimIds": ["clm-wi-28-003-a", "clm-wi-28-003-b"],
+    "sourceIds": ["src-iea-renewables", "src-eia-electricity", "src-wi-33", "src-v12-65"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-28-004",
+    "slug": "neu-toan-the-gioi-cam-ngay-bao-bi-nhua-dung-mot-lan-trong-mot-dem",
+    "question": "Nếu toàn thế giới cấm ngay 100% bao bì nhựa dùng một lần trong một đêm?",
+    "groupId": "wig-28",
+    "primaryDomainId": "dom-11",
+    "secondaryDomainIds": ["dom-22", "dom-03"],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Kịch bản đánh giá vòng đời vật liệu và chuỗi cung ứng",
+    "hypothesisSummary": "Đánh giá hệ quả tức thời về khối lượng vận tải, phát thải nhiên liệu, an toàn vô trùng y tế và tỷ lệ hư hỏng thực phẩm nếu loại bỏ đột ngột 100% bao bì nhựa dùng một lần để thay thế bằng thủy tinh, giấy hoặc kim loại.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Thay chai nước nhựa bằng chai thủy tinh dùng một lần trên toàn bộ xe tải chở hàng sẽ làm tăng vọt mức tiêu thụ xăng dầu vận tải?",
+        "verdictVi": "Đúng theo khối lượng: chai thủy tinh 500 ml nặng hơn chai PET khoảng 20 đến 30 lần, làm tăng mạnh trọng lượng hàng hóa trên mỗi chuyến xe.",
+        "isPlausible": true
+      },
+      {
+        "label": "Mọi loại thịt cá, rau củ tươi và dụng cụ y tế đều có thể bọc bằng giấy báo thường thay nhựa mà không làm tăng hỏng hóc hay nhiễm khuẩn?",
+        "verdictVi": "Không đúng về hóa lý: giấy thường thấm ẩm và lọt oxy nhanh, không ngăn được vi khuẩn hiếu khí phát triển hay giữ độ vô trùng kín như màng polymer.",
+        "isPlausible": false
+      },
+      {
+        "label": "Lệnh cấm đột ngột qua một đêm giúp lượng rác thải nhựa mới trôi ra đại dương giảm mạnh gần như ngay lập tức?",
+        "verdictVi": "Có cơ sở dòng vật chất: nguồn phát sinh rác bao bì mỏng dùng một lần bị chặn đứng, nhưng vẫn cần nhiều năm xử lý lượng nhựa tồn lưu ngoài môi trường.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định một sắc lệnh toàn cầu cấm ngay lập tức 100% bao bì nhựa dùng một lần (túi nilon, chai PET mỏng, màng bọc thực phẩm, vỉ thuốc và ống tiêm bọc nhựa vô trùng) chỉ sau một đêm mà chưa kịp xây dựng hạ tầng rửa chai tái sử dụng quy mô lớn."
+      ],
+      "unchanged": [
+        "Giữ nguyên các định luật cơ học vận tải (lực cản và nhiên liệu tăng theo tổng khối lượng chở), tốc độ phân hủy sinh học thực phẩm theo độ ẩm và oxy, cùng yêu cầu vô trùng y tế.",
+        "Giữ nguyên nhu cầu ăn uống, phân phối lương thực đường dài và chăm sóc bệnh viện hằng ngày của 8 tỷ người."
+      ],
+      "parameters": [
+        {
+          "name": "Khối lượng một chai nhựa PET 500 ml tiêu chuẩn",
+          "symbol": "m_pet",
+          "value": "12 đến 15",
+          "unit": "gam",
+          "basis": "measured",
+          "uncertainty": "một số chai nước suối siêu nhẹ chỉ khoảng 9 đến 10 gam",
+          "sourceId": "src-wi-17"
+        },
+        {
+          "name": "Khối lượng một chai thủy tinh 500 ml thông dụng",
+          "symbol": "m_glass",
+          "value": "250 đến 400",
+          "unit": "gam",
+          "basis": "measured",
+          "uncertainty": "tùy độ dày thành thủy tinh chịu va đập hay có ga",
+          "sourceId": "src-owid"
+        },
+        {
+          "name": "Lượng rác bao bì nhựa phát sinh toàn cầu mỗi năm (ước tính giai đoạn 2022 đến 2024)",
+          "symbol": "M_pack",
+          "value": "140 đến 160",
+          "unit": "triệu tấn/năm",
+          "basis": "statistical",
+          "uncertainty": "chiếm khoảng 36 đến 40% tổng sản lượng nhựa thế giới",
+          "sourceId": "src-owid"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Động lực học vận tải và tiêu hao năng lượng (công ma sát lăn và leo dốc tăng tỷ lệ thuận với khối lượng tổng cộng của hàng và bao bì)",
+      "Tính thấm khí và hơi ẩm qua vật liệu (tốc độ khuếch tán oxy O2 và hơi nước chi phối tốc độ oxy hóa và phát triển vi sinh vật trên thực phẩm)",
+      "Phân tích vòng đời vật liệu LCA (đổi vật liệu nhẹ sang vật liệu nặng hoặc tốn nhiều nước và nhiệt nung có thể làm tăng tổng phát thải CO2)"
+    ],
+    "shortAnswer": "Cấm ngay 100% bao bì nhựa dùng một lần trong một đêm sẽ chặn đứng nguồn rác nhựa nhẹ trôi ra sông biển, nhưng ngay sáng hôm sau chuỗi cung ứng lương thực và y tế toàn cầu sẽ lâm vào khủng hoảng nặng nề. Do thủy tinh nặng gấp 20 lần nhựa, kim loại tốn nhiều điện nấu luyện và giấy thường không chặn được ẩm hay vi khuẩn, chi phí nhiên liệu vận tải sẽ tăng vọt trong khi tỷ lệ thực phẩm hư hỏng và thiếu hụt vật tư y tế vô trùng bùng phát.",
+    "quickLayer": "Bao bì nhựa mỏng thường bị ghét vì tồn tại hàng trăm năm ngoài tự nhiên, nhưng về mặt kỹ thuật vật liệu nó lại cực kỳ nhẹ, kín khí, chống ẩm và tiệt trùng dễ dàng với chi phí năng lượng rất thấp. Nếu cấm sạch chỉ sau một đêm mà không có thời gian chuyển sang hệ thống chai thủy tinh thu hồi rửa sạch tại chỗ hay vật liệu sinh học bền vững, việc thay thế vội vàng bằng thủy tinh dùng một lần và giấy nặng sẽ đẩy lượng khí thải xe tải và lượng thịt rau bị thối hỏng tăng lên gấp bội.",
+    "exploreLayer": {
+      "intuition": "Hãy thử nhấc một thùng gồm 24 chai nước suối bằng nhựa mỏng so với một thùng 24 chai nước ngọt bằng thủy tinh dày cùng thể tích nước bên trong. Lượng nước bạn uống được không hề thay đổi, nhưng tổng trọng lượng phải khuân vác và đẩy lên xe tải lại nặng hơn hẳn chỉ vì lớp vỏ bao bọc.",
+      "mechanism": "Chuỗi cung ứng hiện đại dựa vào hai đặc tính vật lý hiếm có của nhựa polymer: tỷ số bền trên khối lượng rất cao và hàng rào ngăn phân tử nước cùng khí oxy cực tốt ở độ dày chỉ vài chục micromet. Khi cấm nhựa đột ngột, phần lớn đồ uống và chất lỏng phải chuyển sang chai thủy tinh (nặng hơn khoảng 20 đến 25 lần) hoặc lon nhôm, còn thực phẩm khô chuyển sang hộp giấy dày hoặc túi giấy nhiều lớp. Để đạt cùng độ cứng khi xếp chồng trên xe tải và tránh vỡ nát, tổng khối lượng bao bì phải chở tăng hàng chục phần trăm, buộc đội xe tải và tàu thủy đốt thêm lượng lớn dầu diesel. Song song đó, thiếu màng bọc chân không và màng hút ẩm khiến rau quả mất nước héo rũ và thịt cá nhiễm khuẩn nhanh chỉ sau 1 đến 2 ngày.",
+      "consequences": "Trong ngành y tế, dây truyền dịch, túi máu mềm trong suốt, găng tay khám bệnh và bao gói kim tiêm tiệt trùng bằng tia gamma hay khí ethylene oxide gần như chưa có vật liệu thay thế tức thì vừa dẻo, vừa trong suốt, vừa kín khuẩn tuyệt đối như nhựa y tế. Việc cấm qua đêm sẽ làm gián đoạn phẫu thuật và tăng nguy cơ nhiễm trùng bệnh viện. Về môi trường, chặt thêm lượng lớn rừng để sản xuất túi giấy và nung lò thủy tinh ở nhiệt độ trên 1.400 độ C nếu không đi kèm hệ thống thu hồi tái sử dụng tuần hoàn tại địa phương có thể tạo ra phát thải CO2 vòng đời còn cao hơn cả nhựa.",
+      "surprisingFinding": "Trong nhiều nghiên cứu đánh giá vòng đời (LCA), thực phẩm bị vứt bỏ vì hư hỏng sớm lại có dấu chân carbon lớn gấp 5 đến 10 lần chính chiếc túi hay hộp nhựa mỏng dùng để bảo quản nó; ví dụ bảo quản một miếng thịt bò lâu hơn vài ngày tiết kiệm được nhiều khí nhà kính hơn rất nhiều so với lượng nhựa làm nên lớp màng bọc."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét một chuyến hàng chở $V = 10.000$ lít nước đóng chai loại $0,5$ lít ($N = 20.000$ chai). Tổng khối lượng nước lỏng là $M_{\\text{liquid}} = 10.000\\text{ kg}$. Nếu đóng bằng chai PET nặng $m_{\\text{pet}} = 14\\text{ g}$, tổng khối lượng vỏ chai chỉ là $M_{\\text{pet}} = 280\\text{ kg}$ (chiếm $2,7\\%$ tổng khối lượng kiện hàng). Nếu thay ngay bằng chai thủy tinh nặng $m_{\\text{glass}} = 300\\text{ g}$, tổng khối lượng vỏ chai tăng vọt lên $M_{\\text{glass}} = 6.000\\text{ kg}$, đẩy tổng tải trọng xe phải kéo từ $10,28\\text{ tấn}$ lên $16,0\\text{ tấn}$ (tăng hơn $55\\%$). Chưa kể vỏ thủy tinh chiếm thể tích rỗng lớn hơn và cần vách ngăn chống va đập, làm số chuyến xe tải phải tăng thêm $35\\%$ đến $60\\%$. Ở nhiệt độ lò nung thủy tinh khoảng $1.500\\ ^\\circ\\text{C}$, nhiệt lượng riêng chế tạo $1\\text{ kg}$ thủy tinh nguyên sinh cao hơn hẳn so với ép thổi một vỏ chai PET $14\\text{ g}$ ở khoảng $260\\ ^\\circ\\text{C}$.",
+      "sensitivityAndEdgeCases": "Kết quả so sánh đảo chiều hoàn toàn nếu thủy tinh không bị đập bỏ sau một lần dùng mà đi theo mô hình đặt cọc hoàn trả (deposit-return) tại địa phương: một chai thủy tinh dày rửa sạch tái sử dụng 25 đến 40 lần trong bán kính vận chuyển dưới 200 km có phát thải trên mỗi lượt đựng thấp hơn chai nhựa dùng một lần. Tương tự, màng phân hủy sinh học (PLA, PHA từ tinh bột hoặc vi sinh vật) phù hợp cho đồ ăn nhanh dùng tại chỗ, nhưng lại chưa đạt đủ độ bền cơ học và độ kín ẩm cho chuỗi phân phối lạnh đường dài nếu không được phối trộn chuẩn hóa.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Cấm có lộ trình theo nhóm hàng): Cấm ngay các đồ nhựa dùng một lần dễ thay thế và hay thất thoát ra biển (ống hút, dao nĩa, hộp xốp, túi nilon mỏng ở siêu thị), đồng thời miễn trừ tạm thời cho bao bì y tế vô trùng và màng bảo quản thực phẩm thiết yếu.",
+        "Kịch bản 2 (Chuẩn hóa đặt cọc hoàn trả và trạm chiết rót tại chỗ): Người dân mang bình cá nhân hoặc đổi vỏ chai thủy tinh chuẩn hóa ngay tại cửa hàng khu dân cư, cắt bỏ khâu chở vỏ chai nặng đi xa.",
+        "Kịch bản 3 (Tái chế vòng kín đơn vật liệu): Quy định chai nước chỉ dùng một loại nhựa PET trong suốt không nhuộm màu và không dán nhãn PVC pha tạp để tái chế thành chai mới hiệu suất cao."
+      ],
+      "limitations": "Phân tích tập trung vào kịch bản thay thế tức thời trên hạ tầng hiện hữu; khi công nghệ vật liệu sinh học biển phân hủy nhanh và lưới điện sạch chạy lò thủy tinh tái chế trưởng thành, bức tranh phát thải sẽ cải thiện đáng kể."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-28-004",
+      "title": "So sánh tải trọng vận chuyển 20.000 chai 500 ml bằng nhựa PET và thủy tinh",
+      "modelType": "fermi",
+      "formulaLatex": "M_{\\text{total}} = M_{\\text{liquid}} + N \\cdot m_{\\text{bottle}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tổng khối lượng kiện hàng gồm 10.000 kg nước khi dùng 20.000 chai nhựa PET (14 g/chai)",
+          "expression": "M_total_pet = 10.000 kg + (20.000 x 0,014 kg)",
+          "result": "10.280 kg (vỏ nhựa chỉ 280 kg)",
+          "note": "Bao bì chỉ chiếm chưa tới 3% tổng trọng lượng chuyên chở"
+        },
+        {
+          "label": "Bước 2: Tổng khối lượng kiện hàng khi thay bằng 20.000 chai thủy tinh (300 g/chai)",
+          "expression": "M_total_glass = 10.000 kg + (20.000 x 0,300 kg)",
+          "result": "16.000 kg (vỏ thủy tinh tới 6.000 kg)",
+          "note": "Trọng lượng bao bì tăng hơn 21 lần, làm tổng khối lượng xe phải chở tăng 55,6%"
+        },
+        {
+          "label": "Bước 3: Ước tính mức tăng số chuyến xe tải nếu mỗi xe chở tối đa 10 tấn tải trọng",
+          "expression": "Chuyen_glass / Chuyen_pet = 16.000 / 10.280",
+          "result": "Gấp ~1,56 lần số chuyến hoặc nhiên liệu",
+          "note": "Nếu không tái sử dụng chai thủy tinh tại chỗ nhiều vòng, phát thải vận tải tăng mạnh"
+        }
+      ],
+      "outputLabel": "Tỷ lệ tăng khối lượng vận chuyển khi đổi sang chai thủy tinh dùng 1 lần",
+      "outputUnit": "%",
+      "uncertaintyRange": "Tổng khối lượng tăng từ 45% đến 80% tùy độ dày vỏ chai thủy tinh và kết cấu thùng bảo vệ chống vỡ (+/- 20%)",
+      "independentCheck": "Kiểm chứng thứ nguyên: chai x kg/chai = kg. Khớp với các phân tích đánh giá vòng đời bao bì đồ uống được tổng hợp trên Our World in Data."
+    },
+    "heroAssetId": "comic-wi-28",
+    "visualAssetIds": ["comic-wi-28", "eco-cargo-container-ship"],
+    "videoIds": [],
+    "simulationId": "sim-wi-28",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-18",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem phương pháp đánh giá vòng đời LCA để tránh thay vật liệu nhẹ bằng vật liệu gây hại hơn."
+      },
+      {
+        "lessonId": "les-11-01",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ phát thải vận tải và sản xuất vật liệu với cân bằng khí nhà kính."
+      },
+      {
+        "lessonId": "les-11-02",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu vai trò nguồn năng lượng sạch khi vận hành nhà máy tái chế và lò nung vật liệu."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn tập công cơ học và hiệu suất động cơ trong bài toán tiêu hao nhiên liệu vận tải."
+      }
+    ],
+    "aliases": [
+      "cam ngay 100 phan tram nhua dung mot lan",
+      "thay nhua bang thuy tinh giay trong mot dem",
+      "danh gia vong doi bao bi nhua"
+    ],
+    "tags": ["bao bì nhựa", "đánh giá vòng đời", "vận tải", "kinh tế tuần hoàn"],
+    "claimIds": ["clm-wi-28-004-a", "clm-wi-28-004-b"],
+    "sourceIds": ["src-owid", "src-wi-25", "src-wi-17", "src-ipcc-ar6"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-28-005",
+    "slug": "neu-moi-thiet-bi-dien-tu-bat-buoc-thiet-ke-mo-dun-tu-thay-pin-man-hinh",
+    "question": "Nếu mọi thiết bị điện tử (điện thoại, laptop) đều bắt buộc thiết kế theo chuẩn mô đun tự thay pin, màn hình dễ dàng?",
+    "groupId": "wig-28",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": ["dom-11", "dom-03"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Giải pháp kỹ thuật thiết kế mô đun đã kiểm chứng",
+    "hypothesisSummary": "Đánh giá kỹ thuật cơ khí, điện hóa pin và kinh tế tài nguyên khi luật hóa thiết kế mô đun chuẩn hóa cho phép người dùng tự thay pin và màn hình trên mọi thiết bị điện tử cá nhân.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Thiết kế mô đun thay thế nhanh giúp kéo dài tuổi thọ trung bình của điện thoại và laptop từ 2,5 năm lên 6 đến 8 năm?",
+        "verdictVi": "Đúng với dữ liệu sửa chữa: pin chai sau 2 đến 3 năm và nứt màn hình là hai nguyên nhân hàng đầu khiến người dùng bỏ máy dù chip xử lý vẫn chạy tốt.",
+        "isPlausible": true
+      },
+      {
+        "label": "Bắt buộc dùng ốc vít và đầu nối mô đun sẽ làm thiết bị mỏng hơn nữa và chống nước tốt hơn mà không tốn thêm milimet không gian nào?",
+        "verdictVi": "Không chính xác về cơ khí: khung gá ốc vít, khớp gioăng cao su tháo rời và vỏ bảo vệ pin tháo lắp thường làm thân máy dày thêm khoảng 1 đến 2 mm.",
+        "isPlausible": false
+      },
+      {
+        "label": "Kéo dài gấp đôi vòng đời thiết bị giúp cắt giảm đáng kể nhu cầu khai thác mới coban, đồng, lithium và đất hiếm?",
+        "verdictVi": "Chính xác: khoảng 70 đến 80% dấu chân carbon và tài nguyên của smartphone nằm ở khâu chế tạo chip, màn hình và vỏ máy ban đầu.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định toàn bộ điện thoại thông minh và máy tính xách tay bán ra thị trường đều phải sử dụng ốc vít tiêu chuẩn, pin không đổ keo chết kèm vỏ bọc an toàn và đầu nối màn hình dễ tháo lắp tại nhà hoặc cửa hàng địa phương."
+      ],
+      "unchanged": [
+        "Giữ nguyên quy luật suy giảm dung lượng điện hóa của pin lithium-ion theo số chu kỳ nạp xả và giới hạn độ bền cơ học của đầu nối, gioăng chống nước.",
+        "Giữ nguyên lượng khí thải và năng lượng tiêu hao để tinh luyện silicon, đồng, coban, nhôm trong khâu sản xuất mới linh kiện."
+      ],
+      "parameters": [
+        {
+          "name": "Số chu kỳ sạc trước khi pin Li-ion còn khoảng 80% dung lượng ban đầu",
+          "symbol": "N_cycle",
+          "value": "500 đến 1.000",
+          "unit": "chu kỳ đầy",
+          "basis": "measured",
+          "uncertainty": "tương đương khoảng 2 đến 3 năm sử dụng hằng ngày",
+          "sourceId": "src-v12-08"
+        },
+        {
+          "name": "Tỷ trọng phát thải sản xuất trong tổng vòng đời một chiếc smartphone",
+          "symbol": "f_mfg",
+          "value": "70 đến 80",
+          "unit": "% tổng phát thải",
+          "basis": "statistical",
+          "uncertainty": "phần điện sạc pin suốt 3 năm chỉ chiếm 20 đến 30% còn lại",
+          "sourceId": "src-ipcc-ar6"
+        },
+        {
+          "name": "Độ dày thân máy tăng thêm trung bình do cơ cấu ốc vít và mô đun tháo rời",
+          "symbol": "dt_chassis",
+          "value": "1,0 đến 2,0",
+          "unit": "mm",
+          "basis": "measured",
+          "uncertainty": "được kiểm chứng trên các mẫu điện thoại và laptop mô đun thương mại",
+          "sourceId": "src-v12-66"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Điện hóa học pin thứ cấp (tăng nội trở và mất ion lithium hoạt động theo chu kỳ khiến pin hỏng sớm hơn nhiều so với vi mạch bán dẫn)",
+      "Cơ học kết cấu và làm kín (lực ép đều qua gioăng đàn hồi và ren vít cho phép đóng mở nhiều lần thay vì keo dán phá hủy một lần)",
+      "Phân tích vòng đời tài nguyên (giảm tốc độ thay mới phần cứng cắt giảm trực tiếp phát thải sản xuất trên mỗi năm sử dụng)"
+    ],
+    "shortAnswer": "Bắt buộc thiết kế mô đun dễ tự thay pin và màn hình sẽ kéo dài tuổi thọ sử dụng trung bình của điện thoại và laptop lên 6 đến 8 năm, giúp cắt giảm hơn một nửa lượng rác thải điện tử và nhu cầu khai thác coban, lithium, đất hiếm hằng năm. Đổi lại, các nhà sản xuất phải chấp nhận thân máy dày thêm khoảng 1 đến 2 mm để chừa chỗ cho khung vít chuẩn, gioăng cao su chống nước tháo lắp được và lớp vỏ cứng bảo vệ an toàn cho pin rời.",
+    "quickLayer": "Trong một chiếc điện thoại hiện đại, bộ vi xử lý silicon có thể chạy bền bỉ 8 đến 10 năm không hỏng, nhưng viên pin bên trong chỉ trụ được khoảng 2 đến 3 năm trước khi chai yếu. Khi nhà sản xuất đổ keo dán chết pin và ép chặt màn hình, chi phí sửa chữa trở nên quá đắt khiến người dùng chọn mua máy mới hoàn toàn. Chuẩn hóa mô đun tháo lắp bằng ốc vít chỉ làm máy dày hơn đôi chút ngang một chiếc ốp lưng mỏng, nhưng giải phóng toàn bộ giá trị sử dụng dài lâu của phần cứng còn lại.",
+    "exploreLayer": {
+      "intuition": "Hãy nghĩ tới một chiếc ô tô: không ai đem vứt cả chiếc xe chỉ vì bốn chiếc lốp bị mòn hay ắc quy hết điện sau ba năm chạy. Thế nhưng với nhiều mẫu điện thoại và laptop siêu mỏng đổ keo kín, việc 'mòn lốp' (chai pin) hay 'vỡ kính' lại thường biến thành án tử cho toàn bộ chiếc máy.",
+      "mechanism": "Ở cấp độ kỹ thuật, pin lithium-ion suy thoái không thể tránh khỏi do sự dày lên của lớp màng giao diện điện phân (SEI) và biến đổi cấu trúc tinh thể điện cực sau 500 đến 1.000 lần sạc. Trong khi đó, vi mạch silicon, bộ nhớ flash và vỏ kim loại gần như không bị lão hóa cơ học nếu không quá nhiệt. Thiết kế mô đun thay thế keo epoxy vĩnh viễn bằng các đầu nối bảng mạch (board-to-board connector) gia cố khung kim loại, khay pin có vỏ nhựa hoặc nhôm cứng chống đâm thủng khi tháo lắp và hệ thống ốc vít tiêu chuẩn kết hợp gioăng silicone đàn hồi giữ chuẩn kháng nước IP67 hoặc IP68. Khi một mô đun hỏng, người dùng chỉ thay đúng bộ phận chiếm 5 đến 15% khối lượng máy thay vì thải bỏ 100% thiết bị.",
+      "consequences": "Hệ quả rõ rệt nhất là giảm mạnh áp lực lên chu trình khai mỏ nguyên liệu chiến lược: hơn 60 đến 80% dấu chân carbon của smartphone nằm ở khâu tinh luyện nhôm, nấu chảy đồng, quang khắc chip bán dẫn và chế tạo tấm nền OLED. Nếu chu kỳ đổi máy giãn từ 2,5 năm lên 6 năm, phát thải phần cứng tính theo mỗi năm sử dụng giảm gần 60%. Đồng thời, thị trường sửa chữa độc lập và linh kiện tái chế phát triển mạnh, tạo ra tiêu chuẩn chung cho cổng kết nối, kích thước pin và mã QR hướng dẫn tháo lắp.",
+      "surprisingFinding": "Kháng nước chống bụi chuẩn cao hoàn toàn không mâu thuẫn với khả năng thay pin dễ dàng: từ nhiều thập kỷ qua, đồng hồ lặn sâu hàng trăm mét và nhiều thiết bị công nghiệp tháo lắp liên tục vẫn chống nước tuyệt đối nhờ gioăng cao su chữ O ép chặt bằng ốc vít, khác với keo dán nóng chảy bị giòn nứt sau vài năm nhiệt độ cao."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi $E_{\\text{mfg}}$ là năng lượng và phát thải cố định để sản xuất một chiếc điện thoại (trung bình $E_{\\text{mfg}} \\approx 60\\text{ kg CO}_2\\text{e}$), $e_{\\text{use}}$ là phát thải điện năng sạc dùng mỗi năm ($e_{\\text{use}} \\approx 5\\text{ kg CO}_2\\text{e/năm}$), và $E_{\\text{batt}} \\approx 4\\text{ kg CO}_2\\text{e}$ là phát thải chế tạo một viên pin thay thế. Nếu vứt bỏ máy sau $T_1 = 2,5$ năm, phát thải bình quân năm là $C_1 = \\frac{60 + 2,5 \\times 5}{2,5} = 29,0\\text{ kg CO}_2\\text{e/năm}$. Nếu thiết kế mô đun cho phép dùng tới $T_2 = 6$ năm kèm 1 lần thay pin ở năm thứ 3, tổng phát thải năm giảm xuống còn $C_2 = \\frac{60 + 4 + 6 \\times 5}{6} = 15,67\\text{ kg CO}_2\\text{e/năm}$, tức giảm khoảng $46\\%$ tổng phát thải vòng đời và giảm $58\\%$ lượng rác thải điện tử phần cứng (chỉ phát sinh $1$ thân máy thay vì $2,4$ thân máy trong 6 năm).",
+      "sensitivityAndEdgeCases": "Lợi ích của thiết kế mô đun bị triệt tiêu nếu nhà sản xuất vẫn khóa linh kiện bằng phần mềm (serialization pairing, từ chối nhận pin hoặc màn hình mới nếu không có mã kích hoạt độc quyền) hoặc ngừng cung cấp bản vá bảo mật hệ điều hành sau 2 năm. Về phần cứng, việc bổ sung vỏ cứng bảo vệ cell pin rời làm thể tích chứa vật liệu hoạt động giảm khoảng 5 đến 10% nếu giữ nguyên kích thước vỏ ngoài, dẫn tới dung lượng pin mỗi lần sạc giảm nhẹ nếu không tăng độ dày thêm 1 đến 2 mm.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Mô đun thực dụng tập trung vào bộ phận hay hỏng nhất): Chỉ mô đun hóa pin, cổng sạc USB-C, màn hình, loa và camera chính bằng ốc vít chuẩn, giữ nguyên bo mạch chủ tích hợp SoC để vừa gọn nhẹ vừa chặn 90% lý do vứt máy.",
+        "Kịch bản 2 (Chuẩn pin tháo nhanh không cần dụng cụ như quy định Ecodesign EU): Nắp lưng giữ bằng chốt cơ khí và gioăng cao su cho phép đổi pin chỉ trong 30 giây, phù hợp cho cả đội ngũ kỹ thuật hiện trường.",
+        "Kịch bản 3 (Kết hợp quyền sửa chữa phần cứng với cam kết cập nhật phần mềm tối thiểu 7 năm): Ngăn ngừa tình trạng máy còn tốt phần cứng nhưng bị lỗi thời ứng dụng ngân hàng và bảo mật."
+      ],
+      "limitations": "Phép tính giả định người dùng chọn giữ lại thiết bị lâu hơn khi có sẵn pin thay thế giá hợp lý; nếu tâm lý chạy theo mẫu mã mới hằng năm vẫn áp đảo thì hiệu quả giảm rác điện tử thực tế sẽ thấp hơn tiềm năng kỹ thuật."
+    },
+    "cautionNotice": "Khi tự thay pin lithium-ion trên thiết bị mô đun, cần ngắt nguồn hoàn toàn và sử dụng dụng cụ nhựa không dẫn điện, tránh uốn cong hoặc chọc thủng lớp vỏ cell pin để phòng ngừa đoản mạch gây cháy nhiệt.",
+    "calculationBlock": {
+      "id": "calc-wi-28-005",
+      "title": "Ước tính giảm phát thải vòng đời và rác thải điện tử nhờ kéo dài tuổi thọ thiết bị",
+      "modelType": "fermi",
+      "formulaLatex": "C_{\\text{annual}} = \\frac{E_{\\text{mfg}} + n_{\\text{batt}} E_{\\text{batt}} + T \\cdot e_{\\text{use}}}{T}",
+      "steps": [
+        {
+          "label": "Bước 1: Phát thải bình quân mỗi năm nếu đổi điện thoại mới mỗi 2,5 năm (60 kg sản xuất + 5 kg/năm dùng)",
+          "expression": "C_1 = (60 + 2,5 x 5) / 2,5",
+          "result": "29,0 kg CO2e/năm",
+          "note": "Trong 6 năm sẽ tiêu thụ tương đương 2,4 chiếc máy mới hoàn toàn"
+        },
+        {
+          "label": "Bước 2: Phát thải bình quân mỗi năm khi dùng 6 năm và thay 1 viên pin mới (4 kg CO2e)",
+          "expression": "C_2 = (60 + 4 + 6 x 5) / 6",
+          "result": "15,67 kg CO2e/năm",
+          "note": "Giảm ~46% lượng khí thải hằng năm và giảm 58% khối lượng thân máy thải bỏ"
+        },
+        {
+          "label": "Bước 3: Đánh đổi cơ khí cho lớp vỏ pin an toàn và khung vít chống nước",
+          "expression": "dt = 1,0 đến 2,0 mm độ dày bổ sung",
+          "result": "Thân máy ~9,5 mm thay vì 8,0 mm",
+          "note": "Tương đương độ dày khi lắp thêm một chiếc ốp lưng bảo vệ mỏng thông thường"
+        }
+      ],
+      "outputLabel": "Mức giảm phát thải carbon hằng năm trên mỗi thiết bị",
+      "outputUnit": "%",
+      "uncertaintyRange": "Giảm từ 35% đến 55% tùy nguồn điện sạc lưới địa phương và tỷ lệ thay màn hình kèm theo (+/- 20%)",
+      "independentCheck": "Kiểm chứng thứ nguyên: kg CO2e / năm = kg CO2e/năm. Phù hợp với các báo cáo vòng đời thiết bị điện tử và phân tích khoáng sản chiến lược của IEA."
+    },
+    "heroAssetId": "tech-silicon-wafer",
+    "visualAssetIds": ["tech-silicon-wafer", "com-silicon-die-microscope", "comic-wi-28"],
+    "videoIds": [],
+    "simulationId": "sim-wi-28",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-18",
+        "relation": "applies_principle",
+        "noteVi": "Áp dụng thứ bậc ưu tiên kinh tế tuần hoàn: sửa chữa kéo dài vòng đời luôn tốt hơn nấu chảy tái chế."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Liên hệ hiệu suất năng lượng và thiết kế kỹ thuật công nghiệp với tối ưu tài nguyên."
+      },
+      {
+        "lessonId": "les-11-01",
+        "relation": "contrasts_case",
+        "noteVi": "Xem lại tác động của phát thải khí nhà kính tích lũy từ công nghiệp chế tạo toàn cầu."
+      },
+      {
+        "lessonId": "les-11-02",
+        "relation": "analogous_hypothesis",
+        "noteVi": "Liên hệ nhu cầu khoáng sản pin lithium và đồng giữa thiết bị điện tử với hạ tầng năng lượng sạch."
+      }
+    ],
+    "aliases": [
+      "thiet bi dien tu thiet ke mo dun",
+      "quyen sua chua tu thay pin dien thoai",
+      "giam rac thai dien tu keo dai tuoi tho"
+    ],
+    "tags": ["quyền sửa chữa", "thiết kế mô đun", "rác thải điện tử", "pin lithium"],
+    "claimIds": ["clm-wi-28-005-a", "clm-wi-28-005-b"],
+    "sourceIds": ["src-v12-08", "src-v12-41", "src-v12-66", "src-ipcc-ar6"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-28-006",
+    "slug": "neu-8-ty-nguoi-moi-nguoi-cung-trong-va-cham-song-mot-cay-xanh-moi",
+    "question": "Nếu 8 tỷ người mỗi người cùng trồng và chăm sống một cây xanh mới?",
+    "groupId": "wig-28",
+    "primaryDomainId": "dom-11",
+    "secondaryDomainIds": ["dom-05", "dom-22"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Mô hình cân bằng carbon sinh thái có giới hạn định lượng",
+    "hypothesisSummary": "Định lượng khả năng hấp thụ CO2 thực tế, nhu cầu quỹ đất sinh thái và các phản hồi bức xạ bề mặt nếu toàn bộ 8 tỷ người đều trồng và nuôi sống thành công 1 cây xanh mới.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "8 tỷ cây xanh trưởng thành giúp hấp thụ khoảng 150 đến 200 triệu tấn CO2 mỗi năm, tương đương dưới 1% tổng phát thải hóa thạch hiện tại?",
+        "verdictVi": "Đúng định lượng: so với khoảng 37 tỷ tấn CO2 phát thải từ nhiên liệu hóa thạch mỗi năm, 8 tỷ cây chỉ bù đắp khoảng 0,5%.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chỉ cần mỗi người trồng 1 cây là nhân loại có thể thoải mái tiếp tục đốt than đá và dầu mỏ mà Trái Đất không nóng thêm?",
+        "verdictVi": "Sai lầm nghiêm trọng về quy mô: tốc độ đưa carbon hóa thạch từ lòng đất lên khí quyển lớn hơn gấp hàng trăm lần lượng 8 tỷ cây hấp thụ được.",
+        "isPlausible": false
+      },
+      {
+        "label": "Trồng cây sai vị trí như phủ rừng đặc trên vùng tuyết vĩ độ cao hoặc trên đồng cỏ tự nhiên lâu đời có thể gây hại sinh thái hoặc phản tác dụng làm ấm?",
+        "verdictVi": "Có cơ sở khoa học: tán lá sẫm màu hấp thụ nắng mạnh hơn mặt tuyết sáng (giảm albedo) và làm xáo trộn hệ sinh thái thảo nguyên bản địa.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định toàn bộ 8 tỷ người trên Trái Đất đều trồng thành công 1 cây xanh bản địa phù hợp hệ sinh thái và chăm sóc đến giai đoạn trưởng thành sinh trưởng mạnh (tỷ lệ sống sót đạt 100%)."
+      ],
+      "unchanged": [
+        "Giữ nguyên tốc độ quang hợp sinh học tối đa của thực vật, nhu cầu nước, nitơ, phốt pho của đất và giới hạn diện tích đất phù hợp rừng trên lục địa.",
+        "Giữ nguyên mức phát thải CO2 từ đốt nhiên liệu hóa thạch và sản xuất công nghiệp toàn cầu (khoảng 37 tỷ tấn CO2/năm theo số liệu giai đoạn 2023 đến 2024)."
+      ],
+      "parameters": [
+        {
+          "name": "Số lượng cây xanh mới được trồng và sống sót",
+          "symbol": "N_trees",
+          "value": "8 x 10^9",
+          "unit": "cây",
+          "basis": "assumed",
+          "uncertainty": "tương ứng dân số toàn cầu khoảng 8 tỷ người năm 2024",
+          "sourceId": "src-wi-02"
+        },
+        {
+          "name": "Tốc độ hấp thụ CO2 trung bình của một cây gỗ trưởng thành",
+          "symbol": "r_CO2",
+          "value": "20 đến 25",
+          "unit": "kg CO2/cây/năm",
+          "basis": "measured",
+          "uncertainty": "dao động 10 đến 40 kg/năm tùy khí hậu, loài cây và độ tuổi",
+          "sourceId": "src-noaa-climate-carbon"
+        },
+        {
+          "name": "Tổng phát thải CO2 từ nhiên liệu hóa thạch và xi măng toàn cầu (2023 đến 2024)",
+          "symbol": "E_fossil",
+          "value": "37",
+          "unit": "tỷ tấn CO2/năm",
+          "basis": "statistical",
+          "uncertainty": "cần cắt giảm trực tiếp ở nguồn phát thải năng lượng và công nghiệp",
+          "sourceId": "src-noaa-climate-carbon"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Sinh hóa quang hợp (6 CO2 + 6 H2O dưới ánh sáng tạo đường glucose và O2, tích lũy carbon trong sinh khối gỗ xenlulozơ)",
+      "Bảo toàn carbon giữa các bể chứa (cây xanh chỉ giữ carbon tạm thời trên mặt đất, khác với carbon hóa thạch nằm sâu dưới tầng đá hàng trăm triệu năm)",
+      "Cân bằng bức xạ bề mặt albedo (tán rừng sẫm màu hấp thụ bức xạ Mặt Trời nhiều hơn bề mặt tuyết hay cát sáng)"
+    ],
+    "shortAnswer": "Nếu 8 tỷ người cùng trồng và chăm sống được 8 tỷ cây xanh mới, lượng CO2 hấp thụ khi cây trưởng thành đạt khoảng 150 đến 200 triệu tấn mỗi năm, chỉ bù đắp được khoảng 0,5% tổng lượng CO2 nhân loại thải ra từ nhiên liệu hóa thạch (~37 tỷ tấn/năm). Trồng đúng cây bản địa trên đất rừng suy thoái mang lại giá trị vô giá cho đa dạng sinh học, giữ đất và làm mát địa phương, nhưng không thể thay thế việc chuyển đổi năng lượng sạch và cắt giảm phát thải tận gốc.",
+    "quickLayer": "Con số 8 tỷ cây nghe có vẻ khổng lồ so với khu vườn nhà, nhưng trên quy mô hành tinh vốn đã có khoảng 3.000 tỷ cây xanh tự nhiên, thêm 8 tỷ cây chỉ tương đương tăng chưa tới 0,3% số cây trên Trái Đất. Mỗi cây trưởng thành hấp thụ trung bình khoảng 22 kg CO2 một năm, nên cả 8 tỷ cây hợp sức lại mới xử lý được dưới 1% lượng khí thải công nghiệp hằng năm. Do đó, phục hồi rừng phải đi song song với điện sạch và giao thông ít phát thải thay vì coi trồng cây là cái cớ để tiếp tục đốt than dầu.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng một bồn tắm đang bị mở vòi nước xả vào tới 370 lít mỗi phút, còn bạn huy động thêm một chiếc cốc múc nước ra với tốc độ 1,8 lít mỗi phút. Chiếc cốc giúp đỡ tràn một chút và rất đáng quý để làm dịu mặt nước, nhưng muốn bồn tắm không ngập lụt thì việc đầu tiên bắt buộc phải làm là vặn nhỏ chiếc vòi xả chính.",
+      "mechanism": "Thực vật sử dụng năng lượng Mặt Trời để tách phân tử nước và cố định CO2 từ không khí thành chuỗi đường và lignin cấu tạo nên thân gỗ (khoảng 50% khối lượng gỗ khô là carbon nguyên chất). Tuy nhiên, tốc độ hấp thụ này không đều suốt vòng đời: cây non trong 3 đến 5 năm đầu hấp thụ rất ít, tăng tốc mạnh ở giai đoạn trung niên (10 đến 30 năm), rồi chậm dần về cân bằng khi cây già và lá mục rữa trả lại CO2 qua phân hủy vi sinh. Để trồng 8 tỷ cây với mật độ sinh thái hợp lý khoảng 500 cây/hecta, thế giới cần khoảng 160.000 km2 đất rừng phục hồi thích hợp, tức tương đương gần nửa diện tích Việt Nam, và phải là loài cây bản địa phù hợp lượng mưa địa phương.",
+      "consequences": "Nếu chiến dịch trồng cây chạy theo số lượng mà trồng rừng đơn loài keo bạch đàn tràn lan lên vùng đất ngập nước giàu than bùn hay thảo nguyên bản địa, quá trình đào hố thoát nước có thể làm oxy hóa đất bùn, giải phóng ngược lượng CO2 cổ đại còn nhiều hơn lượng cây non hấp thụ suốt nhiều năm. Ngược lại, phục hồi rừng hỗn giao bản địa tại các vùng đất trống đồi trọc nhiệt đới giúp hạ nhiệt độ vi khí hậu, giữ ẩm đất, chống sạt lở lũ quét và tạo hành lang sinh tồn cho hàng nghìn loài động vật.",
+      "surprisingFinding": "Ở các vĩ độ cao gần Bắc Cực có tuyết phủ nhiều tháng trong năm, việc cố trồng thêm rừng thông lá kim sẫm màu trên vùng lãnh nguyên tuyết trắng đôi khi lại làm Trái Đất nóng hơn: tán lá tối hấp thụ ánh nắng thay vì phản xạ như tuyết trắng (giảm albedo), tạo hiệu ứng làm ấm mạnh hơn cả lợi ích hút CO2 của chính những cái cây đó."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Với $N_{\\text{trees}} = 8 \\times 10^9$ cây sống sót đến độ tuổi sinh trưởng mạnh và tốc độ cô lập carbon ròng trung bình $r_{\\text{CO}_2} \\approx 22\\text{ kg CO}_2\\text{/cây/năm}$ (tương đương tích lũy khoảng $6\\text{ kg C/cây/năm}$ trong sinh khối thân, cành, rễ), tổng thông lượng hấp thụ toàn cầu là $\\Phi_{\\text{uptake}} = 8 \\times 10^9 \\times 22\\text{ kg/năm} = 1,76 \\times 10^{11}\\text{ kg/năm} = 0,176\\text{ GtCO}_2\\text{/năm}$. So với tổng phát thải $\\text{CO}_2$ từ nhiên liệu hóa thạch và sản xuất xi măng khoảng $E_{\\text{fossil}} \\approx 37\\text{ GtCO}_2\\text{/năm}$, tỷ phần bù đắp là $\\frac{\\Phi_{\\text{uptake}}}{E_{\\text{fossil}}} = \\frac{0,176}{37} \\approx 0,00476 \\approx 0,48\\%$. Về diện tích, ở mật độ tự nhiên $d = 500\\text{ cây/ha} = 50.000\\text{ cây/km}^2$, quỹ đất cần thiết là $A = \\frac{8 \\times 10^9}{50.000} = 160.000\\text{ km}^2$.",
+      "sensitivityAndEdgeCases": "Tốc độ hấp thụ thực tế thay đổi gấp 3 đến 4 lần theo vùng sinh thái: cây rừng ẩm nhiệt đới sinh trưởng nhanh có thể giữ 30 đến 40 kg CO2/năm ở giai đoạn trẻ, trong khi cây vùng khô hạn hoặc ôn đới lạnh chỉ đạt 8 đến 12 kg CO2/năm. Ngoài ra, tính bền vững của bể carbon rừng rất nhạy với rủi ro cháy rừng, sâu bệnh và hạn hán cực đoan: một trận cháy rừng lớn có thể giải phóng ngược toàn bộ lượng carbon tích lũy trong nhiều thập kỷ trở lại bầu khí quyển chỉ trong vài ngày.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Tái sinh rừng tự nhiên và bảo vệ rừng nguyên sinh hiện có): Giữ nguyên không chặt phá 1 hecta rừng nhiệt đới già giúp tránh phát thải tức thì hàng trăm tấn CO2 đã tích lũy, hiệu quả hơn nhiều so với chặt đi rồi trồng lại cây non.",
+        "Kịch bản 2 (Nông lâm kết hợp và phủ xanh đô thị): Trồng cây tán rộng xen canh cây nông nghiệp hoặc dọc phố vừa hấp thụ carbon, vừa giữ ẩm đất và hạ nhiệt không khí nơi con người sinh sống.",
+        "Kịch bản 3 (Kết hợp điện khí hóa sạch và phục hồi rừng): Cắt giảm mạnh 37 tỷ tấn CO2 phát thải gốc bằng năng lượng tái tạo, dùng phục hồi rừng để bù đắp phần phát thải khó giảm còn sót lại và bảo vệ đa dạng sinh học."
+      ],
+      "limitations": "Mô hình giả định tỷ lệ sống sót 100% và đất trồng không lấn vào đất nông nghiệp gây nạn phá rừng gián tiếp ở nơi khác; thực tế các chiến dịch trồng cây đại trà thiếu chăm sóc sau trồng thường có tỷ lệ chết cây non từ 30 đến 70%."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-28-006",
+      "title": "Tính lượng CO2 hấp thụ, tỷ lệ bù phát thải và diện tích đất của 8 tỷ cây xanh",
+      "modelType": "fermi",
+      "formulaLatex": "\\Phi_{\\text{uptake}} = N_{\\text{trees}} \\cdot r_{\\text{CO}_2} \\quad ; \\quad A = \\frac{N_{\\text{trees}}}{d}",
+      "steps": [
+        {
+          "label": "Bước 1: Tổng lượng CO2 được 8 tỷ cây trưởng thành hấp thụ mỗi năm (22 kg CO2/cây/năm)",
+          "expression": "Phi_uptake = (8 x 10^9 cây) x (22 kg CO2/năm)",
+          "result": "~ 176 triệu tấn CO2/năm (0,176 GtCO2/năm)",
+          "note": "Trong vài năm đầu khi cây còn nhỏ, con số thực tế thấp hơn mức này nhiều lần"
+        },
+        {
+          "label": "Bước 2: So sánh với tổng phát thải CO2 nhiên liệu hóa thạch toàn cầu (~37 tỷ tấn/năm)",
+          "expression": "Ty_le_bu = 0,176 / 37",
+          "result": "~ 0,48% (chưa tới 1%)",
+          "note": "Cho thấy trồng cây là mảnh ghép hỗ trợ quý giá nhưng không thể thay thế cắt giảm nhiên liệu hóa thạch"
+        },
+        {
+          "label": "Bước 3: Quỹ đất sinh thái cần thiết ở mật độ phục hồi chuẩn 500 cây/hecta (50.000 cây/km2)",
+          "expression": "A = (8 x 10^9) / 50.000",
+          "result": "160.000 km2 đất phù hợp",
+          "note": "Tương đương gần một nửa diện tích đất liền Việt Nam"
+        }
+      ],
+      "outputLabel": "Tỷ lệ bù đắp phát thải CO2 hóa thạch hằng năm bởi 8 tỷ cây",
+      "outputUnit": "%",
+      "uncertaintyRange": "Từ 0,25% đến 0,85% phát thải toàn cầu tùy loài cây, khí hậu và tỷ lệ sống sót sau 10 năm (+/- 50%)",
+      "independentCheck": "Kiểm chứng thứ nguyên: cây x kg/cây/năm = kg/năm; cây / (cây/km2) = km2. Khớp với báo cáo IPCC AR6 và ngân sách carbon toàn cầu NOAA."
+    },
+    "heroAssetId": "diag-wi-060-plant-8b-trees",
+    "visualAssetIds": ["diag-wi-060-plant-8b-trees", "diag-v12-12-carbon-cycle", "bio-chloroplast-stomata"],
+    "videoIds": ["ipVxxxqwBQw"],
+    "simulationId": "sim-wi-28",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem lại chu trình carbon và hiệu ứng nhà kính để hiểu sự chênh lệch giữa bể rừng và carbon hóa thạch."
+      },
+      {
+        "lessonId": "les-11-02",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ lý do chuyển dịch năng lượng tái tạo là giải pháp cốt lõi bên cạnh bảo vệ rừng."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu quy mô năng lượng từ đốt nhiên liệu hóa thạch với tốc độ tích lũy sinh học tự nhiên."
+      }
+    ],
+    "aliases": [
+      "8 ty nguoi trong 8 ty cay xanh",
+      "trong cay co du bu dap phat thai co2",
+      "gioi han hap thu carbon cua rung"
+    ],
+    "tags": ["trồng cây", "hấp thụ CO2", "chu trình carbon", "biến đổi khí hậu"],
+    "claimIds": ["clm-wi-28-006-a", "clm-wi-28-006-b"],
+    "sourceIds": ["src-noaa-climate-carbon", "src-nasa-climate-evidence", "src-ipcc-ar6", "src-wi-22", "src-wi-23", "src-wi-02"],
+    "lastReviewedDate": "2026-12-05"
   }
 ]

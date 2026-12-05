@@ -161,5 +161,329 @@
     },
     "sourceId": "src-mit-ocw",
     "assetId": "com-cpu-evolution"
+  },
+  {
+    "id": "quiz-wi-23-003-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-003",
+    "conceptId": "con-20-01",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Trong một hệ thống lưu trữ số thông thường hiện nay, điều gì thường xảy ra phía sau khi bạn nhấn nút Delete để xóa một tệp tin?",
+    "options": [
+      "Hệ thống tệp xóa liên kết trỏ tới tệp đó khỏi bảng mục lục và đánh dấu các khối nhớ là trống để dữ liệu mới ghi đè lên sau này",
+      "Ổ cứng lập tức bốc cháy phần đĩa chứa tệp để hủy dấu vết vật lý",
+      "Toàn bộ hệ điều hành phải cài đặt lại từ đầu mới thu hồi được dung lượng",
+      "Dữ liệu bị nén nhỏ lại thành 1 bit duy nhất rồi gửi lên vệ tinh"
+    ],
+    "correctAnswer": "Hệ thống tệp xóa liên kết trỏ tới tệp đó khỏi bảng mục lục và đánh dấu các khối nhớ là trống để dữ liệu mới ghi đè lên sau này",
+    "explanation": "Xóa tệp thông thường chỉ giải phóng con trỏ trong cấu trúc thư mục (như inode) nhằm tiết kiệm thời gian và hạn chế hao mòn ghi xóa ổ đĩa, giúp không gian đó sẵn sàng cho lần ghi kế tiếp.",
+    "keyTakeawayVi": "Thao tác xóa tệp thông thường chỉ thu hồi quyền tham chiếu và đánh dấu vùng nhớ trống để tái sử dụng.",
+    "exampleVi": "Đó là lý do phần mềm cứu dữ liệu có thể khôi phục tệp vừa xóa nhầm trước khi có tệp mới ghi đè lên cùng vị trí đĩa.",
+    "distractorRationales": {
+      "Ổ cứng lập tức bốc cháy phần đĩa chứa tệp để hủy dấu vết vật lý": "Thao tác xóa phần mềm không bao giờ tự hủy vật lý thiết bị lưu trữ.",
+      "Toàn bộ hệ điều hành phải cài đặt lại từ đầu mới thu hồi được dung lượng": "Hệ điều hành quản lý không gian trống tự động qua bảng phân bổ khối nhớ ngay khi đang chạy.",
+      "Dữ liệu bị nén nhỏ lại thành 1 bit duy nhất rồi gửi lên vệ tinh": "Không có thuật toán nén không mất dữ liệu nào thu gọn mọi tệp xuống còn 1 bit hay tự đẩy lên vệ tinh."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-v12-20-tcp-packets"
+  },
+  {
+    "id": "quiz-wi-23-003-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-003",
+    "conceptId": "con-20-01",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Nếu hạ tầng lưu trữ cấm tuyệt đối việc xóa hay sửa đè tại chỗ, các kỹ sư phần mềm buộc phải xử lý việc 'hủy' một bản ghi dữ liệu theo cơ chế nào?",
+    "options": [
+      "Ghi nối thêm một bản ghi đánh dấu đã hủy (tombstone) hoặc tiêu hủy khóa giải mã riêng của bản ghi đó (cryptographic erasure)",
+      "Rút dây nguồn toàn bộ trung tâm dữ liệu mỗi khi có một người dùng sửa lỗi chính tả",
+      "Chuyển toàn bộ dữ liệu số sang in ra giấy rồi xóa bằng bút chì",
+      "Đổi toàn bộ chữ cái trong cơ sở dữ liệu thành số nguyên tố"
+    ],
+    "correctAnswer": "Ghi nối thêm một bản ghi đánh dấu đã hủy (tombstone) hoặc tiêu hủy khóa giải mã riêng của bản ghi đó (cryptographic erasure)",
+    "explanation": "Trong kiến trúc chỉ ghi nối thêm (append-only), hệ thống thêm bản ghi trạng thái mới che phủ bản ghi cũ khi truy vấn, hoặc mã hóa dữ liệu trước khi lưu và xóa vĩnh viễn khóa giải mã để biến dữ liệu cũ thành chuỗi ngẫu nhiên vô nghĩa.",
+    "keyTakeawayVi": "Hệ thống bất biến không tẩy xóa dữ liệu cũ trực tiếp mà dùng bản ghi đánh dấu hủy hoặc xóa khóa mật mã.",
+    "exampleVi": "Trong cây LSM-tree, lệnh DELETE thực chất ghi thêm một thẻ đánh dấu tombstone mới trước khi quá trình nén gộp chạy.",
+    "distractorRationales": {
+      "Rút dây nguồn toàn bộ trung tâm dữ liệu mỗi khi có một người dùng sửa lỗi chính tả": "Ngắt điện làm sập toàn bộ dịch vụ chứ không hề xóa dữ liệu đã ghi trên ổ đĩa bền vững.",
+      "Chuyển toàn bộ dữ liệu số sang in ra giấy rồi xóa bằng bút chì": "Không thể xử lý hàng trăm zettabyte lưu lượng số toàn cầu bằng giấy và tẩy chì thủ công.",
+      "Đổi toàn bộ chữ cái trong cơ sở dữ liệu thành số nguyên tố": "Biến đổi sang số nguyên tố chỉ là phép mã hóa bảng chữ cái chứ không hủy bỏ hay giấu được bản ghi cũ."
+    },
+    "sourceId": "src-nist-cryptography",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-003-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-003",
+    "conceptId": "con-20-01",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Rủi ro dài hạn lớn nhất của việc lưu giữ vĩnh viễn các bản mã dữ liệu nhạy cảm trên hệ thống bất biến dù đã hủy khóa giải mã là gì?",
+    "options": [
+      "Kẻ tấn công có thể thu thập bản mã ngay hôm nay và chờ năng lực tính toán hoặc thuật toán tương lai giải mã ngược lại (rủi ro thu thập trước, giải mã sau)",
+      "Bản mã sẽ tự động biến thành văn bản thuần sau đúng 30 ngày không truy cập",
+      "Dung lượng bản mã tự động nhân đôi mỗi đêm ngay cả khi không ghi thêm dữ liệu",
+      "Mọi ổ cứng chứa bản mã đều mất khả năng đọc các tệp khác trong cùng máy chủ"
+    ],
+    "correctAnswer": "Kẻ tấn công có thể thu thập bản mã ngay hôm nay và chờ năng lực tính toán hoặc thuật toán tương lai giải mã ngược lại (rủi ro thu thập trước, giải mã sau)",
+    "explanation": "Bản mã không thể xóa tạo ra bề mặt tấn công kéo dài nhiều thập kỷ: thuật toán từng an toàn trong quá khứ có thể bị phá vỡ bởi lỗ hổng toán học mới hoặc máy tính lượng tử quy mô lớn trong tương lai.",
+    "keyTakeawayVi": "Lưu trữ vĩnh viễn bản mã đối mặt nguy cơ giải mã hồi tố khi công nghệ tính toán vượt qua chuẩn cũ.",
+    "exampleVi": "Các chuẩn mật mã hậu lượng tử đang được triển khai sớm nhằm bảo vệ dữ liệu nhạy cảm trước kịch bản thu thập trước, giải mã sau.",
+    "distractorRationales": {
+      "Bản mã sẽ tự động biến thành văn bản thuần sau đúng 30 ngày không truy cập": "Bản mã mật mã học không có cơ chế tự giải mã ngược thành dữ liệu gốc theo thời gian.",
+      "Dung lượng bản mã tự động nhân đôi mỗi đêm ngay cả khi không ghi thêm dữ liệu": "Kích thước một bản mã đã ghi giữ nguyên cố định nếu không có thao tác sao chép mới.",
+      "Mọi ổ cứng chứa bản mã đều mất khả năng đọc các tệp khác trong cùng máy chủ": "Dữ liệu mã hóa chỉ là các dãy bit nhị phân bình thường đối với bộ điều khiển ổ đĩa."
+    },
+    "sourceId": "src-nist-cryptography",
+    "assetId": "com-silicon-die-microscope"
+  },
+  {
+    "id": "quiz-wi-23-004-1",
+    "domainId": "dom-02",
+    "lessonId": "wi-23-004",
+    "conceptId": "con-20-01",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Vì sao việc nâng cấp gói cước mạng từ 100 Mbps lên 1 Gbps vẫn KHÔNG thể làm độ trễ ping từ Việt Nam sang châu Mỹ giảm xuống bằng 0 ms?",
+    "options": [
+      "Vì băng thông đo lượng dữ liệu truyền song song mỗi giây, còn độ trễ ping bị giới hạn bởi vận tốc ánh sáng (~204.000 km/s) qua quãng đường cáp quang dài hàng chục nghìn kilomet",
+      "Vì nhà mạng cố tình giữ gói tin đứng chờ tại trạm phát Wi-Fi trong 150 ms",
+      "Vì tín hiệu Internet qua biển được chuyển bằng tàu thủy thay vì cáp quang",
+      "Vì gói cước 1 Gbps chỉ chạy vào ban đêm còn ban ngày chạy bằng sóng âm"
+    ],
+    "correctAnswer": "Vì băng thông đo lượng dữ liệu truyền song song mỗi giây, còn độ trễ ping bị giới hạn bởi vận tốc ánh sáng (~204.000 km/s) qua quãng đường cáp quang dài hàng chục nghìn kilomet",
+    "explanation": "Băng thông giống độ rộng mặt đường còn độ trễ giống thời gian một chiếc xe chạy hết chiều dài tuyến đường. Ngay cả khi đường siêu rộng, xung ánh sáng trong sợi thủy tinh chiết suất ~1,47 vẫn cần hơn 150 ms để đi và về qua ~16.000 km.",
+    "keyTakeawayVi": "Tăng băng thông không rút ngắn được thời gian ánh sáng di chuyển hết khoảng cách địa lý.",
+    "exampleVi": "Hai người dùng gói 100 Mbps và 1 Gbps cùng ping một máy chủ ở California vẫn nhận được độ trễ vật lý xấp xỉ 170 ms giống nhau.",
+    "distractorRationales": {
+      "Vì nhà mạng cố tình giữ gói tin đứng chờ tại trạm phát Wi-Fi trong 150 ms": "Độ trễ ~150 ms xuất phát trực tiếp từ giới hạn tốc độ ánh sáng trên chiều dài cáp quang biển chứ không phải bộ đếm cố ý.",
+      "Vì tín hiệu Internet qua biển được chuyển bằng tàu thủy thay vì cáp quang": "Hơn 98% lưu lượng Internet liên lục địa truyền qua hệ thống cáp quang biển bằng xung laser.",
+      "Vì gói cước 1 Gbps chỉ chạy vào ban đêm còn ban ngày chạy bằng sóng âm": "Cáp quang truyền xung ánh sáng hồng ngoại liên tục ngày đêm bất kể gói cước."
+    },
+    "sourceId": "src-wi-29",
+    "assetId": "diag-wi-049-light-latency"
+  },
+  {
+    "id": "quiz-wi-23-004-2",
+    "domainId": "dom-02",
+    "lessonId": "wi-23-004",
+    "conceptId": "con-20-01",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Với tuyến cáp quang biển dài khoảng 16.000 km giữa Việt Nam và bờ Tây Hoa Kỳ cùng tốc độ ánh sáng trong sợi thủy tinh ~204.000 km/s, ngưỡng độ trễ khứ hồi (RTT) vật lý tối thiểu xấp xỉ bao nhiêu?",
+    "options": [
+      "Khoảng 157 ms (gồm ~78,4 ms lượt đi cộng ~78,4 ms lượt về)",
+      "Đúng 0,15 ms vì ánh sáng đi xuyên qua sợi thủy tinh nhanh gấp nghìn lần chân không",
+      "Khoảng 15,7 giây do xung sáng phải dừng nghỉ ở mỗi trạm khuếch đại",
+      "Khoảng 1,5 ms bất kể khoảng cách giữa hai châu lục"
+    ],
+    "correctAnswer": "Khoảng 157 ms (gồm ~78,4 ms lượt đi cộng ~78,4 ms lượt về)",
+    "explanation": "Áp dụng công thức RTT = 2 x d / v_fiber = 2 x 16.000 / 204.000 ≈ 0,1569 giây ≈ 157 ms. Đây là cận dưới vật lý thuần túy chưa tính độ trễ xử lý tại các bộ định tuyến.",
+    "keyTakeawayVi": "Thời gian khứ hồi tỷ lệ thuận với hai lần chiều dài tuyến cáp chia cho vận tốc ánh sáng trong sợi quang.",
+    "exampleVi": "Một vòng bắt tay bảo mật TLS cần 1 đến 2 lượt đi về trên tuyến 16.000 km sẽ tiêu tốn ngay khoảng 160 đến 320 ms trước khi trang web gửi xong dữ liệu đầu tiên.",
+    "distractorRationales": {
+      "Đúng 0,15 ms vì ánh sáng đi xuyên qua sợi thủy tinh nhanh gấp nghìn lần chân không": "Chiết suất thủy tinh ~1,47 làm ánh sáng chạy chậm lại còn khoảng 68% vận tốc trong chân không chứ không nhanh hơn.",
+      "Khoảng 15,7 giây do xung sáng phải dừng nghỉ ở mỗi trạm khuếch đại": "Bộ khuếch đại quang học EDFA tăng cường chùm sáng trực tiếp ở miền quang học với độ trễ nanô giây không đáng kể.",
+      "Khoảng 1,5 ms bất kể khoảng cách giữa hai châu lục": "Tín hiệu điện từ có tốc độ hữu hạn nên quãng đường tăng lên kéo theo thời gian truyền tăng tỷ lệ thuận."
+    },
+    "sourceId": "src-wi-29",
+    "assetId": "comic-wi-23"
+  },
+  {
+    "id": "quiz-wi-23-004-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-004",
+    "conceptId": "con-20-01",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Vì không thể vượt qua giới hạn tốc độ ánh sáng c theo thuyết tương đối hẹp, giải pháp kỹ thuật thực tế nào giúp người dùng tại Việt Nam mở trang web quốc tế với độ trễ chỉ vài mili giây?",
+    "options": [
+      "Đặt bản sao nội dung tại mạng phân phối nội dung (CDN) và điểm trung chuyển ngay trong nước, kết hợp giao thức QUIC giảm số vòng khứ hồi",
+      "Ép xung CPU trên điện thoại người dùng lên gấp 100 lần để kéo sóng ánh sáng chạy nhanh hơn",
+      "Tăng độ sáng đèn màn hình để tín hiệu mạng truyền thẳng qua không khí không cần cáp",
+      "Đổi tên miền trang web thành chuỗi ngắn hơn để gói tin nhẹ đi một nửa"
+    ],
+    "correctAnswer": "Đặt bản sao nội dung tại mạng phân phối nội dung (CDN) và điểm trung chuyển ngay trong nước, kết hợp giao thức QUIC giảm số vòng khứ hồi",
+    "explanation": "Thay vì vượt tốc độ ánh sáng, kiến trúc CDN rút ngắn biến số khoảng cách d từ ~16.000 km xuống còn vài chục kilomet trong nội địa, đưa độ trễ khứ hồi từ >150 ms xuống chỉ 2 đến 8 ms.",
+    "keyTakeawayVi": "Không tăng được tốc độ ánh sáng thì phải rút ngắn khoảng cách bằng máy chủ biên CDN đặt gần người dùng.",
+    "exampleVi": "Khi bạn xem video trên nền tảng lớn tại Hà Nội hoặc Thành phố Hồ Chí Minh, luồng dữ liệu thực chất được tải từ máy chủ đệm đặt ngay trong nước.",
+    "distractorRationales": {
+      "Ép xung CPU trên điện thoại người dùng lên gấp 100 lần để kéo sóng ánh sáng chạy nhanh hơn": "Xung nhịp chip xử lý không thể làm thay đổi hằng số vật lý của tốc độ ánh sáng trên tuyến cáp biển.",
+      "Tăng độ sáng đèn màn hình để tín hiệu mạng truyền thẳng qua không khí không cần cáp": "Đèn màn hình phát sáng cho mắt người nhìn chứ không phát sóng truyền gói tin xuyên đại dương.",
+      "Đổi tên miền trang web thành chuỗi ngắn hơn để gói tin nhẹ đi một nửa": "Độ dài tên miền chỉ khác nhau vài byte và không rút ngắn quãng đường 16.000 km dưới biển."
+    },
+    "sourceId": "src-openstax-physics-v3",
+    "assetId": "com-fiber-optic"
+  },
+  {
+    "id": "quiz-wi-23-005-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-005",
+    "conceptId": "con-20-01",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi kết nối 8 tỷ máy tính và điện thoại trên toàn cầu để giải một bài toán chung, loại nhiệm vụ nào mang lại mức tăng tốc ấn tượng nhất?",
+    "options": [
+      "Các bài toán chia mảnh độc lập hoàn toàn (embarrassingly parallel) như mô phỏng hàng triệu cấu hình phân tử hoặc tìm kiếm tín hiệu trên từng lát dữ liệu riêng lẻ",
+      "Các phép tính nối tiếp chặt chẽ nơi bước sau phải đợi kết quả từng bit của bước trước ngay lập tức",
+      "Đọc và ghi đồng thời vào cùng một biến đếm duy nhất trên một máy chủ đơn lẻ",
+      "Chạy một vòng lặp đơn luồng không thể tách nhánh thuật toán"
+    ],
+    "correctAnswer": "Các bài toán chia mảnh độc lập hoàn toàn (embarrassingly parallel) như mô phỏng hàng triệu cấu hình phân tử hoặc tìm kiếm tín hiệu trên từng lát dữ liệu riêng lẻ",
+    "explanation": "Khi các nút tính toán không cần trao đổi dữ liệu liên tục giữa chừng, độ trễ mạng 100 ms hầu như không gây ảnh hưởng, giúp hiệu năng tổng gần tỷ lệ thuận với số thiết bị tham gia.",
+    "keyTakeawayVi": "Tính toán phân tán tỏa sáng ở những bài toán tách thành nhiều phần độc lập ít phụ thuộc giao tiếp.",
+    "exampleVi": "Các mạng lưới tình nguyện như Folding@home chia từng mô phỏng gấp protein nhỏ gửi tới hàng triệu máy cá nhân tự chạy rồi nộp kết quả.",
+    "distractorRationales": {
+      "Các phép tính nối tiếp chặt chẽ nơi bước sau phải đợi kết quả từng bit của bước trước ngay lập tức": "Độ trễ mạng xuyên lục địa biến mọi phụ thuộc nối tiếp thành nút thắt chờ đợi hàng trăm mili giây mỗi bước.",
+      "Đọc và ghi đồng thời vào cùng một biến đếm duy nhất trên một máy chủ đơn lẻ": "Hàng tỷ thiết bị tranh chấp một khóa ghi duy nhất sẽ làm nghẽn sập hoàn toàn máy chủ trung tâm.",
+      "Chạy một vòng lặp đơn luồng không thể tách nhánh thuật toán": "Thuật toán đơn luồng thuần túy chỉ dùng được đúng một nhân xử lý tại một thời điểm."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "com-cpu-evolution"
+  },
+  {
+    "id": "quiz-wi-23-005-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-005",
+    "conceptId": "con-20-01",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Theo định luật Amdahl S = 1 / ((1 - p) + p / N), nếu một tác vụ tìm kiếm có 99% khối lượng chạy song song (p = 0,99) và 1% bắt buộc chạy tuần tự, mức tăng tốc tối đa khi huy động 8 tỷ thiết bị xấp xỉ bao nhiêu?",
+    "options": [
+      "Chỉ đạt tối đa khoảng 100 lần do bị phần tuần tự 1% khóa chặt",
+      "Tăng đúng 8 tỷ lần vì phần lớn công việc đã chạy song song",
+      "Tăng gấp 80 triệu lần bằng tích của 8 tỷ và 1%",
+      "Chậm đi 100 lần so với chạy trên một điện thoại đơn lẻ"
+    ],
+    "correctAnswer": "Chỉ đạt tối đa khoảng 100 lần do bị phần tuần tự 1% khóa chặt",
+    "explanation": "Khi N = 8 tỷ, số hạng p / N tiến sát về 0, nên S tiến tới giới hạn 1 / (1 - 0,99) = 1 / 0,01 = 100 lần. Dù bổ sung thêm hàng tỷ máy nữa thì phần 1% tuần tự vẫn giữ nguyên thời gian tối thiểu.",
+    "keyTakeawayVi": "Phần thuật toán tuần tự dù rất nhỏ vẫn đặt ra trần tăng tốc tuyệt đối cho mọi hệ thống song song.",
+    "exampleVi": "Nếu khâu chuẩn bị dữ liệu và tổng hợp kết quả mất 1 giây tuần tự trong bài toán 100 giây, không thể rút tổng thời gian xuống dưới 1 giây dù dùng bao nhiêu máy.",
+    "distractorRationales": {
+      "Tăng đúng 8 tỷ lần vì phần lớn công việc đã chạy song song": "Chỉ khi phần tuần tự bằng 0 tuyệt đối (p = 1) và không tốn phí đồng bộ thì mới tiệm cận tăng tốc tuyến tính.",
+      "Tăng gấp 80 triệu lần bằng tích của 8 tỷ và 1%": "Công thức Amdahl đặt phần tuần tự ở mẫu số làm giới hạn trên chứ không nhân trực tiếp với N.",
+      "Chậm đi 100 lần so với chạy trên một điện thoại đơn lẻ": "Nếu tỷ lệ tuần tự là 1% và phần song song được chia đều không tắc nghẽn mạng, tổng thời gian vẫn giảm gần 100 lần."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-005-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-23-005",
+    "conceptId": "con-20-01",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Vì sao toàn bộ năng lực tính toán hợp nhất của 8 tỷ thiết bị (~4 x 10^21 phép tính/giây) vẫn bất lực trước việc dò vét cạn một khóa mật mã 256-bit?",
+    "options": [
+      "Vì không gian khóa 2^256 (~1,16 x 10^77 tổ hợp) lớn theo hàm mũ đến mức chạy suốt hàng tỷ năm cũng mới thử được phần nhỏ hơn 10^-38 tổng số khóa",
+      "Vì các thiết bị điện thoại không hỗ trợ thực hiện phép toán nhị phân 256-bit",
+      "Vì mọi mật khẩu 256-bit đều tự động đổi giá trị mỗi giây một lần",
+      "Vì định luật Amdahl cấm các thiết bị sử dụng chung kết nối Wi-Fi để tính toán"
+    ],
+    "correctAnswer": "Vì không gian khóa 2^256 (~1,16 x 10^77 tổ hợp) lớn theo hàm mũ đến mức chạy suốt hàng tỷ năm cũng mới thử được phần nhỏ hơn 10^-38 tổng số khóa",
+    "explanation": "Ở tốc độ 4 x 10^21 phép thử/giây, trong 1 tỷ năm (3,15 x 10^16 giây) cả hành tinh chỉ thử được ~1,26 x 10^38 tổ hợp, vẫn thua xa 2^256 ≈ 1,16 x 10^77 tới 39 bậc độ lớn.",
+    "keyTakeawayVi": "Bùng nổ tổ hợp hàm mũ 2^n dễ dàng áp đảo sức mạnh cộng gộp phần cứng quy mô hành tinh.",
+    "exampleVi": "Chỉ cần tăng độ dài khóa đối xứng từ 128-bit lên 256-bit, độ khó vét cạn không tăng gấp đôi mà nhân lên gấp 2^128 lần.",
+    "distractorRationales": {
+      "Vì các thiết bị điện thoại không hỗ trợ thực hiện phép toán nhị phân 256-bit": "Bộ xử lý hiện đại đều hỗ trợ phép toán số lớn và thậm chí có tập lệnh tăng tốc AES phần cứng.",
+      "Vì mọi mật khẩu 256-bit đều tự động đổi giá trị mỗi giây một lần": "Khóa mật mã tĩnh dùng mã hóa tệp tin đứng yên cố định, sức mạnh bảo vệ đến từ độ lớn không gian tổ hợp 2^256.",
+      "Vì định luật Amdahl cấm các thiết bị sử dụng chung kết nối Wi-Fi để tính toán": "Định luật Amdahl là nguyên lý toán học về giới hạn tăng tốc song song chứ không phải quy định cấm kết nối mạng."
+    },
+    "sourceId": "src-nist-cryptography",
+    "assetId": "com-silicon-die-microscope"
+  },
+  {
+    "id": "quiz-wi-23-006-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-006",
+    "conceptId": "con-20-01",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Nếu tất cả mọi người đặt mật khẩu chỉ gồm 6 chữ cái thường (26^6 ≈ 309 triệu khả năng), một dàn GPU hiện đại chạy thử hàm băm nhanh ở tốc độ 50 tỷ lần/giây mất khoảng bao lâu để dò sạch?",
+    "options": [
+      "Khoảng 6,2 mili giây (chưa tới một phần trăm giây)",
+      "Khoảng 620 năm vì 309 triệu là con số rất lớn",
+      "Đúng 24 giờ đồng hồ liên tục",
+      "Khoảng 10 triệu năm ngay cả với siêu máy tính"
+    ],
+    "correctAnswer": "Khoảng 6,2 mili giây (chưa tới một phần trăm giây)",
+    "explanation": "Lấy 308.915.776 chia cho 5 x 10^10 lần thử/giây ra 0,00618 giây, tương đương ~6,2 mili giây. Nếu người dùng chọn từ có nghĩa trong từ điển, kẻ tấn công tìm ra còn nhanh hơn nữa.",
+    "keyTakeawayVi": "Mật khẩu 6 ký tự bị phần cứng GPU hiện đại vét cạn trong vài mili giây.",
+    "exampleVi": "Các công cụ kiểm thử bảo mật phổ biến có thể kiểm tra hết mật khẩu 6 ký tự trên máy tính để bàn gắn card đồ họa tầm trung trong tích tắc.",
+    "distractorRationales": {
+      "Khoảng 620 năm vì 309 triệu là con số rất lớn": "Với con người nhẩm tay thì 309 triệu rất lớn, nhưng với GPU tính hàng chục tỷ phép băm mỗi giây thì chỉ mất vài mili giây.",
+      "Đúng 24 giờ đồng hồ liên tục": "24 giờ có 86.400 giây, đủ để dàn GPU 50 tỷ phép/s thử tới hơn 4 triệu tỷ (4,3 x 10^15) chuỗi chứ không chỉ 309 triệu.",
+      "Khoảng 10 triệu năm ngay cả với siêu máy tính": "Thời gian hàng nghìn đến hàng triệu năm chỉ đạt được khi mật khẩu dài từ 12 đến 16 ký tự ngẫu nhiên kết hợp băm chậm."
+    },
+    "sourceId": "src-nist-cryptography",
+    "assetId": "diag-v11-16-tls-handshake"
+  },
+  {
+    "id": "quiz-wi-23-006-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-006",
+    "conceptId": "con-20-01",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Ngoài tốc độ bẻ khóa quá nhanh, vì sao việc 8 tỷ tài khoản dùng chung một mật khẩu trên nhiều dịch vụ lại gây thảm họa dây chuyền gọi là credential stuffing?",
+    "options": [
+      "Chỉ cần một trang web nhỏ bảo mật kém làm rò rỉ mật khẩu, kẻ tấn công dùng chính chuỗi đó đăng nhập tự động hàng loạt vào ngân hàng và thư điện tử toàn cầu",
+      "Vì cơ sở dữ liệu Internet chỉ cho phép lưu tối đa 1 triệu mật khẩu khác nhau",
+      "Vì trình duyệt sẽ tự động hiển thị mật khẩu giống nhau lên thanh tìm kiếm công cộng",
+      "Vì cáp quang truyền mật khẩu trùng nhau nhanh hơn mật khẩu riêng biệt"
+    ],
+    "correctAnswer": "Chỉ cần một trang web nhỏ bảo mật kém làm rò rỉ mật khẩu, kẻ tấn công dùng chính chuỗi đó đăng nhập tự động hàng loạt vào ngân hàng và thư điện tử toàn cầu",
+    "explanation": "Khi mật khẩu bị tái sử dụng giữa các dịch vụ, độ an toàn của tài khoản ngân hàng lại bị kéo xuống ngang bằng với trang web yếu nhất mà bạn từng đăng ký. Hơn nữa, nếu máy chủ không thêm muối ngẫu nhiên (salt), các tài khoản trùng mật khẩu sẽ có giá trị băm giống hệt nhau.",
+    "keyTakeawayVi": "Tái sử dụng mật khẩu biến một lỗ hổng đơn lẻ thành chìa khóa vạn năng mở mọi dịch vụ khác.",
+    "exampleVi": "Nhiều vụ lộ tài khoản lớn trên thế giới bắt nguồn từ danh sách email và mật khẩu cũ rò rỉ ở diễn đàn nhỏ bị thử lại trên dịch vụ tài chính.",
+    "distractorRationales": {
+      "Vì cơ sở dữ liệu Internet chỉ cho phép lưu tối đa 1 triệu mật khẩu khác nhau": "Mỗi trang web vận hành cơ sở dữ liệu độc lập và có thể lưu hàng tỷ chuỗi băm khác nhau.",
+      "Vì trình duyệt sẽ tự động hiển thị mật khẩu giống nhau lên thanh tìm kiếm công cộng": "Trình duyệt che dấu ký tự nhập và không đăng tải mật khẩu lên thanh tìm kiếm công cộng.",
+      "Vì cáp quang truyền mật khẩu trùng nhau nhanh hơn mật khẩu riêng biệt": "Đường truyền cáp quang chỉ truyền gói tin TLS đã mã hóa mà không phân biệt nội dung mật khẩu."
+    },
+    "sourceId": "src-owasp-top10",
+    "assetId": "diag-v12-20-tcp-packets"
+  },
+  {
+    "id": "quiz-wi-23-006-3",
+    "domainId": "dom-24",
+    "lessonId": "wi-23-006",
+    "conceptId": "con-20-01",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Tổ hợp biện pháp nào vừa bảo vệ phía máy chủ lẫn phía người dùng hiệu quả nhất theo chuẩn NIST SP 800-63B trước kịch bản dò vét và nhồi mật khẩu?",
+    "options": [
+      "Phía máy chủ dùng hàm băm chậm tốn bộ nhớ có muối ngẫu nhiên (Argon2id/PBKDF2); phía người dùng dùng mật khẩu dài duy nhất cho từng dịch vụ kèm Passkey hoặc xác thực đa yếu tố FIDO2",
+      "Yêu cầu mọi người đổi cùng một mật khẩu 6 ký tự sang viết hoa chữ đầu mỗi tuần một lần",
+      "Lưu trực tiếp mật khẩu dạng văn bản gốc vào tệp văn bản công khai để không bao giờ quên",
+      "Chỉ dùng mã PIN 4 chữ số giống nhau cho mọi ứng dụng ngân hàng và email"
+    ],
+    "correctAnswer": "Phía máy chủ dùng hàm băm chậm tốn bộ nhớ có muối ngẫu nhiên (Argon2id/PBKDF2); phía người dùng dùng mật khẩu dài duy nhất cho từng dịch vụ kèm Passkey hoặc xác thực đa yếu tố FIDO2",
+    "explanation": "Hàm băm chậm tốn RAM như Argon2id kèm muối riêng khiến GPU mất lợi thế song song và vô hiệu hóa bảng cầu vồng; mật khẩu dài duy nhất chặn credential stuffing; còn Passkey/FIDO2 gắn chữ ký mật mã với đúng tên miền chống cả trang giả mạo.",
+    "keyTakeawayVi": "Phòng thủ nhiều lớp kết hợp độ dài duy nhất, băm chậm có muối và xác thực FIDO2 bảo vệ tài khoản vững chắc.",
+    "exampleVi": "Trình quản lý mật khẩu tự tạo chuỗi ngẫu nhiên 16 ký tự riêng cho mỗi trang web, kết hợp khóa bảo mật phần cứng hoặc Passkey trên điện thoại.",
+    "distractorRationales": {
+      "Yêu cầu mọi người đổi cùng một mật khẩu 6 ký tự sang viết hoa chữ đầu mỗi tuần một lần": "Đổi theo quy luật đơn giản trên chuỗi 6 ký tự vẫn bị công cụ dò biến thể giải ra trong chớp mắt.",
+      "Lưu trực tiếp mật khẩu dạng văn bản gốc vào tệp văn bản công khai để không bao giờ quên": "Lưu văn bản thuần công khai trao thẳng quyền kiểm soát tài khoản cho bất kỳ ai đọc được tệp.",
+      "Chỉ dùng mã PIN 4 chữ số giống nhau cho mọi ứng dụng ngân hàng và email": "Mã PIN 4 số chỉ có 10.000 khả năng và việc dùng trùng lặp mở đường cho tấn công dây chuyền."
+    },
+    "sourceId": "src-v12-72",
+    "assetId": "com-cpu-evolution"
   }
 ]
