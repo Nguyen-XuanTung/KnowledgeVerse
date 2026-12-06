@@ -1,0 +1,1207 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-013",
+    "slug": "neu-xet-nghiem-benh-hiem-chinh-xac-99-phan-tram-bao-duong-tinh",
+    "question": "Nếu một xét nghiệm bệnh hiếm có độ chính xác 99% báo Dương tính cho một người bất kỳ (tỷ lệ bệnh thật 0,1%)?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-06", "dom-20"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Định lý Bayes, tỷ lệ nền và xác suất dương tính giả trong sàng lọc",
+    "hypothesisSummary": "Phân tích nghịch lý tỷ lệ gốc (Base Rate Fallacy) khi áp dụng xét nghiệm độ nhạy 99% và độ đặc hiệu 99% lên một bệnh hiếm có tỷ lệ lưu hành 0,1%, lý giải vì sao giá trị tiên đoán dương (PPV) chỉ đạt khoảng 9,02%.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Xác suất người nhận kết quả dương tính thực sự mắc bệnh chỉ khoảng 9,02% chứ không phải 99%?",
+        "verdictVi": "Đúng theo định lý Bayes: trên 10.000 người, có khoảng 10 ca dương tính thật nhưng tới khoảng 100 ca dương tính giả từ nhóm khỏe mạnh.",
+        "isPlausible": true
+      },
+      {
+        "label": "Vì xét nghiệm chính xác 99% nên người có kết quả dương tính gần như chắc chắn 99% đang mang bệnh?",
+        "verdictVi": "Sai do nhầm lẫn xác suất nghịch đảo: 99% là độ chính xác khi biết trước tình trạng bệnh, không phải xác suất mắc bệnh khi biết kết quả xét nghiệm.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu làm tiếp một xét nghiệm khẳng định độc lập khác cùng độ chính xác 99% và vẫn dương tính, xác suất mắc bệnh vượt trên 90%?",
+        "verdictVi": "Đúng hoàn toàn: cập nhật Bayes lần hai với tỷ lệ tiền nghiệm mới 9,02% đẩy xác suất hậu nghiệm lên khoảng 90,75%.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử xét nghiệm được thực hiện sàng lọc đại trà trên một người bất kỳ chưa có triệu chứng lâm sàng, với tỷ lệ hiện mắc trong quần thể là 0,1%."
+      ],
+      "unchanged": [
+        "Giữ nguyên các định luật xác suất có điều kiện Bayes, độ nhạy 99% (tỷ lệ dương tính thật) và độ đặc hiệu 99% (tỷ lệ âm tính thật, tương ứng 1% dương tính giả)."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ lệ hiện mắc bệnh hiếm (Prevalence)",
+          "symbol": "P(B)",
+          "value": "0,1",
+          "unit": "%",
+          "basis": "assumed",
+          "uncertainty": "tương đương 10 người bệnh trong 10.000 người",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Độ nhạy và độ đặc hiệu xét nghiệm",
+          "symbol": "Acc",
+          "value": "99,0",
+          "unit": "%",
+          "basis": "assumed",
+          "uncertainty": "tỷ lệ dương tính giả FPR = 1%",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Giá trị tiên đoán dương (PPV)",
+          "symbol": "P(B|+)",
+          "value": "9,02",
+          "unit": "%",
+          "basis": "derived",
+          "uncertainty": "chính xác 0,00099 / (0,00099 + 0,00999) = 11/122",
+          "sourceId": "src-sep-bayesian"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định lý Bayes về xác suất hậu nghiệm P(B|+) = P(+|B) P(B) / P(+)",
+      "Phân hoạch không gian mẫu thành dương tính thật (TP) và dương tính giả (FP)",
+      "Cập nhật tuần tự Bayes qua nhiều bằng chứng độc lập có điều kiện"
+    ],
+    "shortAnswer": "Nhận kết quả dương tính từ một xét nghiệm chính xác 99% không đồng nghĩa bạn có 99% khả năng mắc bệnh. Khi căn bệnh rất hiếm (chỉ gặp ở 0,1% dân số, tức 10 người trong 10.000 người), xác suất bạn thực sự mắc bệnh chỉ khoảng 9,02%.\n\nNguyên nhân nằm ở tỷ lệ nền áp đảo của nhóm người khỏe mạnh: trong 10.000 người xét nghiệm ngẫu nhiên, xét nghiệm bắt đúng gần 10 người bệnh thật, nhưng đồng thời sai sót 1% trên 9.990 người khỏe tạo ra tới gần 100 ca dương tính giả.",
+    "quickLayer": "Trực giác thường đánh đồng hai câu hỏi hoàn toàn khác nhau: 'Nếu mắc bệnh, khả năng xét nghiệm dương tính là bao nhiêu?' (99%) và 'Nếu xét nghiệm dương tính, khả năng mắc bệnh là bao nhiêu?' (chỉ 9,02%).\n\nTrong thực tế y khoa và cả hệ thống AI nhận diện an ninh, khi tỷ lệ đối tượng thật quá nhỏ, nhóm người vô tội hay khỏe mạnh đông gấp hàng nghìn lần sẽ tạo ra biển báo động giả lấn át số ca thật. Đó là lý do bác sĩ luôn cần đánh giá triệu chứng hoặc xét nghiệm khẳng định lần hai trước khi kết luận.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng một ngôi trường có 10.000 học sinh, trong đó chỉ có đúng 10 bạn thực sự bị sốt xuất huyết (tỷ lệ 0,1%) và 9.990 bạn hoàn toàn khỏe mạnh. Một máy đo nhanh mới đạt độ chính xác 99% được dùng để kiểm tra toàn trường.\n\nỞ nhóm 10 bạn bệnh thật, máy báo đúng khoảng 10 ca dương tính. Nhưng ở nhóm 9.990 bạn khỏe mạnh, sai số 1% vẫn báo nhầm gần 100 bạn là dương tính. Nhìn vào danh sách khoảng 110 cái tên bị gọi ra, cứ 11 người cầm giấy báo dương tính thì có tới 10 người hoàn toàn khỏe mạnh.",
+      "mechanism": "Hiện tượng này gọi là ngụy biện tỷ lệ gốc (Base Rate Fallacy), nảy sinh khi não bộ quên mất xác suất tiền nghiệm $P(B) = 0{,}001$. Theo định lý Bayes, xác suất mắc bệnh khi có kết quả dương tính là:\n\n$$P(B|+) = \\frac{P(+|B) P(B)}{P(+|B) P(B) + P(+|\\neg B) P(\\neg B)}$$\n\nThay số vào cho quần thể mẫu: tử số là $0{,}001 \\times 0{,}99 = 0{,}00099$ (tương ứng ~10 ca dương tính thật trên 10.000 người), còn phần dương tính giả ở mẫu số là $0{,}999 \\times 0{,}01 = 0{,}00999$ (tương ứng ~100 ca dương tính giả). Tổng xác suất $P(+) = 0{,}01098$, cho giá trị tiên đoán dương $\\text{PPV} = \\frac{0{,}00099}{0{,}01098} \\approx 9{,}02\\%$.",
+      "consequences": "Bài toán này giải thích nguyên tắc vàng trong y học thực chứng: không bao giờ nên sàng lọc đại trà không chọn lọc cho các bệnh cực hiếm nếu chi phí và rủi ro tâm lý từ dương tính giả quá cao. Khi bác sĩ chỉ chỉ định xét nghiệm cho người đã có triệu chứng (tỷ lệ tiền nghiệm tăng từ 0,1% lên 5%), PPV nhảy vọt ngay lên $83{,}9\\%$.\n\nTương tự trong an ninh mạng hay nhận diện khuôn mặt AI quy mô thành phố 10 triệu dân, một mô hình chính xác tới 99,9% để tìm 100 nghi phạm vẫn tạo ra 10.000 cảnh báo giả bắt nhầm người vô tội nếu chạy quét mù toàn bộ dân cư.",
+      "surprisingFinding": "Nếu một người dương tính ngẫu nhiên ở lần đầu (xác suất thật 9,02%) đi làm thêm một xét nghiệm khẳng định độc lập thứ hai cũng có độ chính xác 99% và nhận tiếp kết quả dương tính, xác suất mắc bệnh thực sự lập tức vọt từ 9,02% lên tới 90,75%."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi $B$ là biến cố mắc bệnh, $\\neg B$ là biến cố khỏe mạnh, và $+$ là kết quả xét nghiệm dương tính. Độ nhạy là $Se = P(+|B) = 0{,}99$, độ đặc hiệu là $Sp = P(-|\\neg B) = 0{,}99$, nên tỷ lệ dương tính giả là $\\text{FPR} = 1-Sp = 0{,}01$. Với tỷ lệ hiện mắc $p = P(B) = 0{,}001$:\n\n$$\\text{PPV} = \\frac{p \\cdot Se}{p \\cdot Se + (1-p)(1-Sp)} = \\frac{0{,}001 \\times 0{,}99}{0{,}001 \\times 0{,}99 + 0{,}999 \\times 0{,}01} = \\frac{0{,}00099}{0{,}01098} = \\frac{11}{122} \\approx 9{,}0164\\%$$\n\nCách tính nhanh bằng tỷ số cược (Odds Form của định lý Bayes) rất trực quan: cược tiền nghiệm là $1 : 999$. Tỷ số khả dĩ (Likelihood Ratio) của xét nghiệm dương tính là $LR^+ = \\frac{Se}{1-Sp} = \\frac{0{,}99}{0{,}01} = 99$. Cược hậu nghiệm sau lần xét nghiệm 1 bằng $99 \\times \\frac{1}{999} = \\frac{11}{111}$, cho xác suất $\\frac{11}{11+111} = \\frac{11}{122} \\approx 9{,}02\\%$. Nếu thêm xét nghiệm độc lập thứ hai dương tính, nhân tiếp với 99 cho cược mới $\\frac{1089}{111}$, tương ứng xác suất $\\frac{1089}{1200} = 90{,}75\\%$.",
+      "sensitivityAndEdgeCases": "Khi xét nghiệm trên 10.000 người có tỷ lệ bệnh $p = 0{,}1\\%$, số ca dương tính thật chính xác là $9{,}9$ người (làm tròn ~10) và số ca dương tính giả là $99{,}9$ người (làm tròn ~100). Chỉ cần độ đặc hiệu thay đổi nhẹ từ $99\\%$ lên $99{,}9\\%$, số dương tính giả giảm 10 lần xuống còn ~10 người, kéo PPV tăng vọt lên khoảng $49{,}8\\%$.\n\nNgược lại, nếu căn bệnh hiếm hơn nữa (chỉ $0{,}01\\%$, tức 1 người trong 10.000), ngay cả xét nghiệm 99% cũng cho PPV tụt xuống chưa tới $1\\%$ (chính xác $0{,}98\\%$). Điều này chứng tỏ ở vùng bệnh cực hiếm, độ đặc hiệu (tránh dương tính giả) quyết định giá trị thực tế của xét nghiệm sàng lọc mạnh hơn cả độ nhạy.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Sàng lọc có triệu chứng với p = 5%): Khi bác sĩ chỉ xét nghiệm nhóm nguy cơ cao, 500 người bệnh trong 10.000 tạo 495 TP và 95 FP, giúp PPV tăng lên 83,90%.",
+        "Kịch bản 2 (Ứng dụng AI quét toàn thành phố 10 triệu dân như biểu đồ diag-wi-114): Với 100 đối tượng mục tiêu và độ chính xác 99,9%, hệ thống tạo tới gần 10.000 báo động giả, khiến PPV tụt xuống chưa tới 1%."
+      ],
+      "limitations": "Mô hình mặc định độ nhạy và độ đặc hiệu không đổi ở mọi nhóm tuổi và hai xét nghiệm liên tiếp hoàn toàn độc lập có điều kiện; thực tế lâm sàng các xét nghiệm cùng cơ chế sinh học có thể chia sẻ chung nguyên nhân gây dương tính giả chéo."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-013",
+      "title": "Tính giá trị tiên đoán dương (PPV) theo tần suất tự nhiên trên 10.000 người",
+      "modelType": "probabilistic",
+      "formulaLatex": "\\text{PPV} = \\frac{P(B) \\cdot Se}{P(B) \\cdot Se + (1 - P(B))(1 - Sp)}",
+      "steps": [
+        {
+          "label": "Bước 1: Đếm số ca dương tính thật (TP) trong 10.000 người sàng lọc",
+          "expression": "TP = 10.000 x 0,001 x 0,99",
+          "result": "9,9 người (xấp xỉ 10 TP)",
+          "note": "Chỉ có 10 người mắc bệnh thật trong 10.000 người với tỷ lệ 0,1%"
+        },
+        {
+          "label": "Bước 2: Đếm số ca dương tính giả (FP) từ 9.990 người khỏe mạnh",
+          "expression": "FP = 10.000 x 0,999 x 0,01",
+          "result": "99,9 người (xấp xỉ 100 FP)",
+          "note": "Sai số dương tính giả 1% nhân với đám đông 9.990 người khỏe tạo số ca giả gấp 10 lần ca thật"
+        },
+        {
+          "label": "Bước 3: Tính tỷ lệ dương tính thật trên tổng số ca dương tính (PPV)",
+          "expression": "PPV = 0,00099 / (0,00099 + 0,00999) = 11 / 122",
+          "result": "9,02%",
+          "note": "Khớp trực tiếp với mô phỏng sim-wi-64 ở mặc định 0,1% và độ chính xác 99%"
+        }
+      ],
+      "uncertaintyRange": "Khi tỷ lệ hiện mắc tăng từ 0,1% lên 5% ở nhóm có triệu chứng, PPV nhảy từ 9,02% lên 83,90% dù dùng cùng một bộ xét nghiệm.",
+      "independentCheck": "Kiểm chứng bằng Odds Form: cược tiền nghiệm 1:999 nhân hệ số khả dĩ LR+ = 99 cho cược hậu nghiệm 99:999 = 11:111, suy ra xác suất 11 / (11 + 111) = 9,0164%."
+    },
+    "heroAssetId": "diag-wi-110-bayes-rare-disease-ppv",
+    "visualAssetIds": ["diag-wi-110-bayes-rare-disease-ppv", "diag-wi-114-false-positive-city-scale"],
+    "videoIds": ["U_85TaXbeIo"],
+    "simulationId": "sim-wi-64",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại định lý Bayes và cách xác suất có điều kiện cập nhật khi biết thêm bằng chứng."
+      },
+      {
+        "lessonId": "les-04-15",
+        "relation": "contrasts_case",
+        "noteVi": "Khám phá thêm một cạm bẫy diễn giải số liệu y khoa khác là nghịch lý Simpson khi gộp nhóm dữ liệu."
+      },
+      {
+        "lessonId": "les-dd-06",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu ứng dụng xác suất thống kê trong đánh giá thử nghiệm lâm sàng và y học thực chứng."
+      }
+    ],
+    "aliases": [
+      "nguy bien ty le goc bayes",
+      "xet nghiem 99 phan tram duong tinh gia",
+      "gia tri tien doan duong ppv"
+    ],
+    "tags": ["định lý Bayes", "dương tính giả", "tỷ lệ nền", "sàng lọc y khoa"],
+    "claimIds": ["clm-wi-20-013-a", "clm-wi-20-013-b"],
+    "sourceIds": ["src-wi-74", "src-sep-bayesian", "src-who-health"],
+    "cautionNotice": "Nội dung chỉ minh họa mô hình xác suất Bayes trong thống kê sàng lọc; khi nhận kết quả xét nghiệm y khoa dương tính, người bệnh cần bác sĩ đánh giá lâm sàng và làm xét nghiệm khẳng định độc lập.",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-014",
+    "slug": "neu-dinh-ly-pythagoras-khong-dung-tren-be-mat-hinh-cau-trai-dat",
+    "question": "Nếu định lý Pythagoras bỗng dưng không đúng trên bề mặt quả địa cầu hình cầu?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-10", "dom-01"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hình học phi Euclid trên mặt cầu Trái Đất và định lý Pythagoras cầu",
+    "hypothesisSummary": "Phân tích sự sụp đổ của hệ thức a^2 + b^2 = c^2 và tổng góc 180 độ khi vẽ tam giác lớn trên bề mặt cong dương của Trái Đất, thay thế bằng định lý Pythagoras cầu cos(c/R) = cos(a/R)cos(b/R) và định lý Girard.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Một tam giác vuông trên mặt cầu Trái Đất có thể sở hữu cả ba góc đều bằng 90 độ (tổng 270 độ)?",
+        "verdictVi": "Đúng hoàn toàn: đi 10.008 km từ Bắc Cực xuống xích đạo, rẽ 90 độ đi 10.008 km dọc xích đạo rồi rẽ 90 độ quay về Bắc Cực tạo ra tam giác 90-90-90 độ.",
+        "isPlausible": true
+      },
+      {
+        "label": "Trên mặt cầu có độ cong dương, cạnh huyền của tam giác vuông ngắn hơn kết quả tính theo định lý Pythagoras phẳng?",
+        "verdictVi": "Chính xác: vì cos(c/R) = cos(a/R)cos(b/R), cạnh huyền cầu luôn ngắn hơn căn bậc hai của (a^2 + b^2), ví dụ ở hai cạnh 1.000 km thì hụt khoảng 2,8 km.",
+        "isPlausible": true
+      },
+      {
+        "label": "Trên sân bóng đá hay thửa ruộng rộng vài trăm mét, định lý Pythagoras phẳng sai số hàng chục phần trăm?",
+        "verdictVi": "Không đúng: vì bán kính Trái Đất rất lớn (6.371 km), độ lệch trên tam giác cạnh 1 km nhỏ hơn 1 phần tỷ nên mặt đất cục bộ gần như phẳng.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thay mặt phẳng Euclid có độ cong Gauss K = 0 bằng bề mặt hình cầu bán kính R = 6.371 km có độ cong dương không đổi K = 1/R^2."
+      ],
+      "unchanged": [
+        "Các cạnh của tam giác vẫn là đường ngắn nhất trên mặt cầu (đường trắc địa hay cung tròn lớn như kinh tuyến và xích đạo)."
+      ],
+      "parameters": [
+        {
+          "name": "Bán kính trung bình Trái Đất",
+          "symbol": "R",
+          "value": "6.371",
+          "unit": "km",
+          "basis": "measured",
+          "sourceId": "src-wi-01"
+        },
+        {
+          "name": "Một phần tư chu vi kinh tuyến (từ cực tới xích đạo)",
+          "symbol": "pi R / 2",
+          "value": "10.007,5",
+          "unit": "km",
+          "basis": "derived",
+          "sourceId": "src-wi-01"
+        },
+        {
+          "name": "Độ hụt cạnh huyền khi hai cạnh góc vuông dài 1.000 km",
+          "symbol": "c_Euclid-c_sphere",
+          "value": "2,92",
+          "unit": "km",
+          "basis": "derived",
+          "uncertainty": "c_sphere ~ 1.411,30 km so với 1.414,21 km",
+          "sourceId": "src-wi-74"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định lý Pythagoras cầu cos(c/R) = cos(a/R) cos(b/R)",
+      "Định lý Girard về lượng dư góc cầu alpha + beta + gamma = pi + Diện tích / R^2",
+      "Tính phẳng cục bộ của đa tạp cong khi thang đo L nhỏ hơn rất nhiều bán kính cong R"
+    ],
+    "shortAnswer": "Định lý Pythagoras thực ra chưa bao giờ đúng tuyệt đối trên bề mặt Trái Đất, bởi Trái Đất là hình cầu chứ không phải tờ giấy phẳng. Ở quy mô sân bóng hay thành phố nhỏ, độ cong quá bé nên sai số gần bằng không; nhưng ở quy mô liên lục địa, cạnh huyền luôn ngắn hơn công thức phẳng.\n\nCực đoan nhất, nếu bạn đi 10.008 km từ Bắc Cực xuống xích đạo, rẽ 90 độ sang đông đi tiếp 10.008 km rồi rẽ 90 độ về lại Bắc Cực, bạn vẽ ra một tam giác có cả ba góc 90 độ (tổng 270 độ) và ba cạnh bằng nhau chứ không hề gấp căn 2 lần.",
+    "quickLayer": "Trong hình học phẳng Euclid, tổng ba góc tam giác luôn bằng 180 độ và cạnh huyền tuân theo a^2 + b^2 = c^2. Nhưng khi kéo căng các đoạn thẳng (cung tròn lớn) lên mặt cầu bán kính R, các đường kinh tuyến xuất phát song song ở xích đạo lại hội tụ về hai cực.\n\nSự hội tụ đó khiến tam giác phình ra, tổng ba góc vượt 180 độ và cạnh huyền bị rút ngắn lại so với tính toán phẳng. Hàng không, hàng hải đường dài và hệ thống đo đạc trắc địa toàn cầu đều phải dùng lượng giác cầu thay vì Pythagoras phẳng.",
+    "exploreLayer": {
+      "intuition": "Hãy thử vẽ một tam giác vuông lên vỏ quả bưởi rồi dùng kéo cắt dẹt mảnh tam giác đó ép xuống mặt bàn: bạn không thể làm phẳng nó mà không làm rách mép vỏ. Ngược lại, khi quấn một tam giác giấy phẳng lên quả địa cầu, phần mép bị thừa ra buộc các đường thẳng phải uốn cong và góc phải mở rộng hơn.\n\nChính vì bề mặt hình cầu luôn có độ cong dương hướng vào tâm, các cạnh càng kéo dài ra khỏi Bắc Cực thì khoảng cách giữa chúng không mở rộng nhanh bằng trên mặt phẳng, khiến cạnh thứ ba nối chúng lại ngắn hơn dự đoán Pythagoras.",
+      "mechanism": "Thay cho $a^2 + b^2 = c^2$, tam giác vuông góc $C = 90^\\circ$ trên mặt cầu bán kính $R$ tuân theo định lý Pythagoras cầu:\n\n$$\\cos\\left(\\frac{c}{R}\\right) = \\cos\\left(\\frac{a}{R}\\right) \\cdot \\cos\\left(\\frac{b}{R}\\right)$$\n\nKhi đi $a = b = 1.000\\text{ km}$ vuông góc với nhau trên Trái Đất ($R = 6.371\\text{ km}$), công thức cầu cho cạnh huyền $c \\approx 1.411{,}30\\text{ km}$, ngắn hơn $2{,}92\\text{ km}$ so với giá trị phẳng $1.414{,}21\\text{ km}$. Khi mở rộng đến $a = b = \\frac{\\pi R}{2} \\approx 10.007{,}5\\text{ km}$ (từ Bắc Cực tới xích đạo rồi đi dọc xích đạo $90^\\circ$ kinh tuyến), $\\cos(\\pi/2) = 0$ nên $c$ cũng chỉ bằng đúng $10.007{,}5\\text{ km}$.",
+      "consequences": "Hệ quả thực tế rõ nhất nằm ở bản đồ bay quốc tế và trắc địa vệ tinh. Đường bay ngắn nhất giữa Hà Nội và New York hay London không phải đường thẳng trên bản đồ Mercator phẳng, mà là cung tròn lớn vòng sát Bắc Cực (đường trắc địa).\n\nTrong khảo sát địa chính quốc gia hay xây cầu treo siêu dài như cầu Akashi Kaikyo, kỹ sư phải hiệu chỉnh độ cong Trái Đất (tháp cầu cách nhau gần 2 km có đỉnh cách xa nhau hơn chân tháp vài centimet) và phân biệt rõ đường trắc địa với lưới tọa độ phẳng.",
+      "surprisingFinding": "Theo định lý Girard, phần góc dôi ra ngoài 180 độ của bất kỳ tam giác cầu nào tỷ lệ chính xác với diện tích của nó: $\\alpha + \\beta + \\gamma-180^\\circ = \\frac{\\text{Diện tích}}{R^2} \\times \\frac{180^\\circ}{\\pi}$. Tam giác càng lớn, tổng góc càng phình to tới tối đa gần $540^\\circ$."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét mặt cầu bán kính $R$ có độ cong Gauss $K = 1/R^2 > 0$. Định lý cosin cầu tổng quát cho tam giác có các cạnh góc tâm $\\tilde{a} = a/R$, $\\tilde{b} = b/R$, $\\tilde{c} = c/R$ viết là:\n\n$$\\cos\\tilde{c} = \\cos\\tilde{a}\\cos\\tilde{b} + \\sin\\tilde{a}\\sin\\tilde{b}\\cos C$$\n\nKhi $C = 90^\\circ$ ($\\cos C = 0$), ta thu được định lý Pythagoras cầu $\\cos\\tilde{c} = \\cos\\tilde{a}\\cos\\tilde{b}$. Khai triển Taylor bậc 4 quanh $0$ với $\\cos x \\approx 1-\\frac{x^2}{2} + \\frac{x^4}{24}$ cho thấy:\n\n$$1-\\frac{c^2}{2R^2} + \\frac{c^4}{24R^4} \\approx 1-\\frac{a^2+b^2}{2R^2} + \\frac{a^4+b^4+6a^2b^2}{24R^4}$$\n\nRút gọn và dùng $c^2 \\approx a^2+b^2$ ở số hạng bậc 4 dẫn tới hiệu chỉnh bậc nhất $c^2 \\approx a^2 + b^2-\\frac{a^2b^2}{3R^2}$ (với tam giác vuông nhỏ, $\\Delta c \\approx -\\frac{a^2b^2}{6R^2\\sqrt{a^2+b^2}}$). Thử với $a = b = 1.000\\text{ km}$ và $R = 6.371\\text{ km}$, công thức xấp xỉ cho $\\Delta c \\approx -2{,}90\\text{ km}$, khớp sát giá trị chính xác $-2{,}92\\text{ km}$.",
+      "sensitivityAndEdgeCases": "Nếu một tam giác có cạnh chỉ dài $a = b = 1\\text{ km}$ trên Trái Đất, tỷ số $a/R \\approx 1{,}57 \\times 10^{-4}$, nên độ lệch cạnh huyền $\\Delta c$ chỉ vào khoảng $0{,}006\\text{ nanomet}$ (nhỏ hơn bán kính một nguyên tử). Vì vậy, mọi phép đo xây dựng dân dụng thông thường đều dùng hình học Euclid an toàn tuyệt đối.\n\nNgoài ra cần phân biệt giữa mặt cầu hoàn hảo và hình elipxoit WGS-84 thực tế của Trái Đất (bán kính xích đạo $6.378{,}1\\text{ km}$, bán kính cực $6.356{,}8\\text{ km}$), nơi định vị GPS kết hợp thuật toán Vincenty hoặc giải tích trên mặt elipxoit để đạt sai số dưới milimet.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Mặt phẳng Euclid K = 0): Giới hạn khi bán kính R tiến ra vô cùng; tổng ba góc luôn đúng 180 độ và a^2 + b^2 = c^2 ở mọi thang đo.",
+        "Kịch bản 2 (Mặt cong âm yên ngựa Hyperbolic K < 0): Ngược hoàn toàn với hình cầu, tổng ba góc tam giác nhỏ hơn 180 độ và cạnh huyền dài hơn giá trị Pythagoras phẳng."
+      ],
+      "limitations": "Mô hình giả định Trái Đất là hình cầu đồng nhất bán kính 6.371 km và mọi tuyến đi bám sát cung tròn lớn lý tưởng, chưa tính đến độ lồi lõm địa hình hay độ dẹt 1/298,257 của vỏ Trái Đất."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-014",
+      "title": "Tính cạnh huyền cầu ở thang đo 1.000 km và tam giác cực 90-90-90 độ",
+      "modelType": "scaling",
+      "formulaLatex": "\\cos\\left(\\frac{c}{R}\\right) = \\cos\\left(\\frac{a}{R}\\right)\\cos\\left(\\frac{b}{R}\\right)",
+      "steps": [
+        {
+          "label": "Bước 1: Quy đổi cung dài 1.000 km sang góc tâm theo radian (R = 6.371 km)",
+          "expression": "theta = 1.000 / 6.371",
+          "result": "0,156961 rad (~8,993 độ)",
+          "note": "Một cạnh 1.000 km chiếm gần 9 độ cung tròn trên bề mặt Trái Đất"
+        },
+        {
+          "label": "Bước 2: Áp dụng định lý Pythagoras cầu cho a = b = 1.000 km",
+          "expression": "c = 6.371 x arccos(cos(0,156961)^2)",
+          "result": "1.411,30 km (ngắn hơn 2,92 km so với 1.414,21 km phẳng)",
+          "note": "Lượng dư góc của tam giác 1.000 km này đạt khoảng 0,705 độ (tổng góc ~180,7 độ)"
+        },
+        {
+          "label": "Bước 3: Mở rộng ra tam giác nối Bắc Cực với 90 độ xích đạo (a = b = 10.007,5 km)",
+          "expression": "theta = pi / 2 ; cos(c/R) = cos(pi/2) x cos(pi/2) = 0",
+          "result": "c = 10.007,5 km và tổng 3 góc = 270 độ",
+          "note": "Trong khi định lý phẳng dự đoán sai lệch thành 14.152,8 km"
+        }
+      ],
+      "uncertaintyRange": "Dùng bán kính xích đạo 6.378,1 km thay cho 6.371 km chỉ làm tỷ lệ lệch cạnh ở mức ~0,11%.",
+      "independentCheck": "Kiểm chứng bằng định lý Girard cho tam giác 90-90-90 độ: diện tích bằng 1/8 diện tích mặt cầu = (4 pi R^2)/8 = (pi/2) R^2, suy ra lượng dư góc E = Diện tích / R^2 = pi/2 rad = 90 độ, cho tổng góc = 180 + 90 = 270 độ."
+    },
+    "heroAssetId": "diag-wi-005-spin-gravity",
+    "visualAssetIds": ["diag-wi-005-spin-gravity", "diag-wi-061-earth-spin-inertia"],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-23",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách hệ thống GPS giải hình học mặt cầu trong không gian ba chiều để định vị chính xác."
+      },
+      {
+        "lessonId": "les-04-09",
+        "relation": "explains_mechanism",
+        "noteVi": "Khám phá lý do trực giác phẳng thông thường sụp đổ khi bước sang hình học phi Euclid."
+      },
+      {
+        "lessonId": "les-10-02",
+        "relation": "contrasts_case",
+        "noteVi": "Tìm hiểu kích thước, bán kính và cấu trúc hình dạng thực tế của Trái Đất."
+      }
+    ],
+    "aliases": [
+      "pythagoras tren hinh cau",
+      "tam giac co 3 goc 90 do",
+      "hinh hoc phi euclid trai dat"
+    ],
+    "tags": ["hình học cầu", "định lý Pythagoras", "phi Euclid", "đường trắc địa"],
+    "claimIds": ["clm-wi-20-014-a", "clm-wi-20-014-b"],
+    "sourceIds": ["src-wi-01", "src-wi-74", "src-v12-11"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-015",
+    "slug": "neu-duong-kinh-banh-pizza-tang-tu-20-cm-len-30-cm-nhung-gia-chi-tang-50-phan-tram",
+    "question": "Nếu đường kính 1 chiếc bánh pizza tăng từ 20 cm lên 30 cm nhưng giá chỉ tăng 50%?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-17", "dom-08"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Luật tỷ lệ bình phương diện tích hình tròn và bẫy trực giác kích thước",
+    "hypothesisSummary": "Chứng minh diện tích hình tròn tỷ lệ với bình phương bán kính (pi x r^2), khiến bánh pizza đường kính 30 cm có diện tích gấp 2,25 lần bánh 20 cm và mang lại lượng bánh nhiều hơn cả 2 chiếc bánh 20 cm gộp lại.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 5,
+    "readingMinutesDeep": 10,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Bánh đường kính 30 cm có diện tích ăn lớn gấp 2,25 lần (tức tăng 125%) so với bánh 20 cm?",
+        "verdictVi": "Đúng chính xác: tỷ số diện tích bằng (15 / 10)^2 = 2,25, biến bánh 30 cm (706,86 cm^2) thành hời hơn hẳn bánh 20 cm (314,16 cm^2).",
+        "isPlausible": true
+      },
+      {
+        "label": "Một chiếc bánh 30 cm vẫn ít hơn hai chiếc bánh 20 cm cộng lại?",
+        "verdictVi": "Sai lầm trực giác phổ biến: hai chiếc bánh 20 cm chỉ có tổng diện tích 628,32 cm^2, ít hơn tới 11% so với một chiếc 30 cm (706,86 cm^2).",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu trừ phần viền bột dày 1,5 cm quanh rìa, phần nhân phủ của bánh 30 cm thậm chí gấp hơn 2,5 lần bánh 20 cm?",
+        "verdictVi": "Đúng toán học: bán kính phần nhân tăng từ 8,5 cm lên 13,5 cm cho tỷ số diện tích (13,5 / 8,5)^2 xấp xỉ 2,52 lần.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đường kính bánh tròn tăng 1,5 lần (từ 20 cm lên 30 cm) trong khi giá bán chỉ tăng 1,5 lần (tăng 50%)."
+      ],
+      "unchanged": [
+        "Giữ nguyên độ dày đế bánh đồng đều, mật độ phủ phô mai và nhân trên mỗi centimet vuông."
+      ],
+      "parameters": [
+        {
+          "name": "Diện tích bánh nhỏ (đường kính 20 cm, r = 10 cm)",
+          "symbol": "A_20",
+          "value": "314,16",
+          "unit": "cm^2",
+          "basis": "derived",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Diện tích bánh lớn (đường kính 30 cm, r = 15 cm)",
+          "symbol": "A_30",
+          "value": "706,86",
+          "unit": "cm^2",
+          "basis": "derived",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Hệ số nhân diện tích (15 / 10)^2",
+          "symbol": "A_30 / A_20",
+          "value": "2,25",
+          "unit": "lần",
+          "basis": "derived",
+          "uncertainty": "tăng thêm 125% diện tích so với cỡ nhỏ",
+          "sourceId": "src-wi-74"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Luật tỷ lệ bình phương diện tích hình học đồng dạng A tỷ lệ L^2",
+      "Công thức diện tích hình tròn A = pi x r^2 = (pi / 4) x d^2",
+      "Thiên kiến ước lượng tuyến tính của nhận thức thị giác trước đại lượng hai chiều"
+    ],
+    "shortAnswer": "Nếu giá chỉ tăng 50% khi đường kính pizza tăng từ 20 cm lên 30 cm, bạn đang nhận được một món hời khổng lồ: lượng bánh thực tế không tăng 50% mà tăng tới 125%, tức gấp 2,25 lần chiếc bánh nhỏ.\n\nNói cách khác, đơn giá cho mỗi centimet vuông bánh giảm tới một phần ba. Thậm chí một chiếc bánh 30 cm (706,9 cm^2) còn nhiều bánh hơn hẳn hai chiếc bánh 20 cm cộng lại (chỉ 628,3 cm^2) trong khi rẻ hơn 25% tiền.",
+    "quickLayer": "Con người có xu hướng nhìn vào chiều dài đường kính (tăng 1,5 lần từ 20 cm lên 30 cm) rồi ước lượng nhầm rằng chiếc bánh chỉ to hơn một nửa. Nhưng chiếc bánh mở rộng đồng thời cả chiều ngang lẫn chiều dọc, nên diện tích tăng theo bình phương tỷ lệ chiều dài.\n\nHiệu ứng bình phương này càng mạnh hơn nếu tính riêng phần nhân bánh vì phần viền bột ở mép không tăng theo tỷ lệ bình phương. Chính quy luật hình học đơn giản này giải thích vì sao các cỡ lớn ở hầu hết thực đơn ăn uống hay bao bì đều rẻ hơn nhiều trên mỗi đơn vị khối lượng.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn lát một hình vuông bằng 4 viên gạch cạnh 10 cm (kích thước tổng 20 x 20 cm). Khi tăng cạnh hình vuông thêm 50% lên 30 x 30 cm, bạn không chỉ thêm 2 viên gạch mà phải xếp tới 9 viên gạch, tức tăng hơn gấp đôi số gạch ban đầu.\n\nChiếc bánh pizza hình tròn tuân theo đúng quy luật đồng dạng đó: mọi hình phẳng hai chiều khi phóng đại kích thước dài lên $k$ lần đều có diện tích tăng lên $k^2$ lần.",
+      "mechanism": "Diện tích hình tròn bán kính $r$ được tính bằng $A = \\pi r^2$. Với bánh đường kính $20\\text{ cm}$ ($r_1 = 10\\text{ cm}$), diện tích bằng $100\\pi \\approx 314{,}16\\text{ cm}^2$. Với bánh đường kính $30\\text{ cm}$ ($r_2 = 15\\text{ cm}$), diện tích bằng $225\\pi \\approx 706{,}86\\text{ cm}^2$.\n\nTỷ số diện tích chính xác bằng $\\frac{\\pi \\cdot 15^2}{\\pi \\cdot 10^2} = \\left(\\frac{15}{10}\\right)^2 = 1{,}5^2 = 2{,}25$. Trong khi đó giá bán chỉ nhân hệ số $1{,}5$, nên giá mỗi $\\text{cm}^2$ giảm theo tỷ lệ $\\frac{1{,}5}{2{,}25} = \\frac{2}{3}$, tức rẻ hơn đúng $33{,}3\\%$.",
+      "consequences": "Trong kinh tế tiêu dùng, bẫy ước lượng tuyến tính (Linear Bias) khiến khách hàng thường chọn 2 chiếc bánh cỡ nhỏ vì nghĩ 20 + 20 = 40 cm lớn hơn 30 cm. Thực tế tổng diện tích 2 bánh nhỏ chỉ đạt $200\\pi \\approx 628{,}32\\text{ cm}^2$, vẫn thua chiếc 30 cm tới $78{,}54\\text{ cm}^2$ (tương đương mất không một miếng bánh cỡ vừa).\n\nNgược lại, các chuỗi nhà hàng định giá cỡ lớn tăng chậm hơn $k^2$ vì chi phí cố định (nhân công nướng, hộp giấy, giao hàng, mặt bằng) gần như không đổi dù đường kính bánh 20 cm hay 30 cm.",
+      "surprisingFinding": "Nếu trừ đi phần viền vỏ không phô mai dày $1{,}5\\text{ cm}$ ở cả hai cỡ, bán kính phần nhân bánh 20 cm chỉ còn $8{,}5\\text{ cm}$ ($227\\text{ cm}^2$) trong khi bánh 30 cm có bán kính nhân $13{,}5\\text{ cm}$ ($572{,}6\\text{ cm}^2$), giúp bạn ăn được nhiều phần nhân ngon gấp $2{,}52$ lần."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi $d_1, d_2$ là đường kính hai bánh tròn có giá bán tương ứng $P_1, P_2$. Tỷ số diện tích là $k^2 = (d_2 / d_1)^2$. Chi phí đơn vị diện tích $u = P / A$ biến thiên theo:\n\n$$\\frac{u_2}{u_1} = \\frac{P_2 / P_1}{(d_2 / d_1)^2}$$\n\nVới $d_1 = 20\\text{ cm}, d_2 = 30\\text{ cm}$ và $\\frac{P_2}{P_1} = 1{,}5$, ta có $\\frac{u_2}{u_1} = \\frac{1{,}5}{2{,}25} = \\frac{2}{3} \\approx 66{,}67\\%$. Giả sử chiếc 20 cm giá 100.000 đồng ($318{,}3\\text{ đồng/cm}^2$) thì chiếc 30 cm giá 150.000 đồng chỉ tốn $212{,}2\\text{ đồng/cm}^2$.\n\nNếu tách riêng vùng nhân với độ dày viền bột cố định $w = 1{,}5\\text{ cm}$, diện tích nhân là $A_{\\text{in}}(r) = \\pi(r-w)^2$. Khi đó tỷ số phần nhân $\\left(\\frac{15-1{,}5}{10-1{,}5}\\right)^2 = \\left(\\frac{13{,}5}{8{,}5}\\right)^2 = \\frac{729}{289} \\approx 2{,}5225$, trong khi tỷ lệ diện tích viền vỏ chỉ tăng $\\frac{15^2-13{,}5^2}{10^2-8{,}5^2} = \\frac{42{,}75}{27{,}75} \\approx 1{,}54$ lần.",
+      "sensitivityAndEdgeCases": "Trường hợp đặc biệt xảy ra nếu tiệm bánh cán mỏng đế bánh 30 cm hơn so với đế 20 cm (ví dụ dùng cùng một cục bột nặng như nhau kéo dãn rộng ra). Khi đó diện tích mặt phẳng vẫn gấp 2,25 lần nhưng khối lượng bột giảm tỷ lệ nghịch theo độ dày $h$, làm tổng thể tích đế bánh giữ nguyên.\n\nNgược lại, với cốc nước hình trụ hoặc hộp đồ ăn tăng đồng thời cả đường kính lẫn chiều cao lên 1,5 lần, thể tích tăng tới $1{,}5^3 = 3{,}375$ lần (quy luật lập phương $L^3$), tạo chênh lệch còn lớn hơn nữa so với trực giác tuyến tính.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (So sánh cỡ 30 cm với cỡ 40 cm): Tăng tiếp từ 30 cm lên 40 cm làm diện tích tăng (40/30)^2 = 1,78 lần, đạt 1.256,64 cm^2, gấp đúng 4 lần chiếc bánh 20 cm ban đầu.",
+        "Kịch bản 2 (Định giá công bằng theo diện tích): Để giữ nguyên đơn giá trên mỗi cm^2, chiếc bánh 30 cm đáng lẽ phải bán với giá gấp 2,25 lần chiếc 20 cm (tăng 125% chứ không phải 50%)."
+      ],
+      "limitations": "Phân tích giả định độ dày bánh, lượng phô mai và độ rộng viền đồng đều theo quy chuẩn nhà hàng; chưa xét đến sở thích cá nhân của những người thích ăn nhiều viền bánh giòn."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-015",
+      "title": "Tính tỷ lệ diện tích, phần nhân và đơn giá giữa pizza 20 cm và 30 cm",
+      "modelType": "scaling",
+      "formulaLatex": "\\frac{A_2}{A_1} = \\frac{\\pi r_2^2}{\\pi r_1^2} = \\left(\\frac{15}{10}\\right)^2 = 2{,}25",
+      "steps": [
+        {
+          "label": "Bước 1: Tính diện tích bánh nhỏ (d = 20 cm, r = 10 cm)",
+          "expression": "A_1 = pi x 10^2 = 100 x pi",
+          "result": "314,16 cm^2",
+          "note": "Hai chiếc bánh 20 cm cộng lại chỉ đạt 628,32 cm^2"
+        },
+        {
+          "label": "Bước 2: Tính diện tích bánh lớn (d = 30 cm, r = 15 cm)",
+          "expression": "A_2 = pi x 15^2 = 225 x pi",
+          "result": "706,86 cm^2",
+          "note": "Lớn gấp 2,25 lần bánh 20 cm và nhiều hơn 12,5% so với hai bánh 20 cm"
+        },
+        {
+          "label": "Bước 3: Tính mức giảm đơn giá trên mỗi cm^2 khi giá tăng 50% (x 1,5)",
+          "expression": "Ty_so_don_gia = 1,5 / 2,25",
+          "result": "0,667 (rẻ hơn 33,3% trên mỗi cm^2)",
+          "note": "Nếu trừ viền 1,5 cm, phần nhân bánh 30 cm còn gấp 2,52 lần bánh 20 cm"
+        }
+      ],
+      "uncertaintyRange": "Tỷ số 2,25 lần là bất biến hình học tuyệt đối; hiệu quả thực phẩm thực tế phụ thuộc thêm vào việc tiệm có giữ nguyên độ dày lớp nhân hay không.",
+      "independentCheck": "Kiểm chứng qua tỷ lệ đường kính: (30/20)^2 = (3/2)^2 = 9/4 = 2,25; tỷ số giá/diện tích = (3/2) / (9/4) = 2/3 = 66,67%, khớp với mức giảm đơn giá 33,33%."
+    },
+    "heroAssetId": "diag-wi-015-square-cube-giant",
+    "visualAssetIds": ["diag-wi-015-square-cube-giant", "diag-wi-016-ant-scale-heat"],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại mô hình hàm bậc hai và sự thay đổi phi tuyến khi nhân hệ số kích thước."
+      },
+      {
+        "lessonId": "les-04-09",
+        "relation": "explains_mechanism",
+        "noteVi": "Khám phá thêm những tình huống trực giác tuyến tính đánh lừa bộ não trước quy luật toán học."
+      },
+      {
+        "lessonId": "les-08-15",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách thiên kiến nhận thức ảnh hưởng đến quyết định chi tiêu và chọn lựa hằng ngày."
+      }
+    ],
+    "aliases": [
+      "bai toan dien tich banh pizza",
+      "pizza 30cm vs 20cm",
+      "ty le dien tich hinh tron"
+    ],
+    "tags": ["diện tích hình tròn", "luật bình phương", "bẫy trực giác", "tối ưu chi tiêu"],
+    "claimIds": ["clm-wi-20-015-a", "clm-wi-20-015-b"],
+    "sourceIds": ["src-wi-74", "src-wi-26", "src-fdic-money-smart"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-016",
+    "slug": "neu-xao-bo-bai-tay-52-la-ngau-nhien-hoan-hao",
+    "question": "Nếu một nhóm người xáo bộ bài tây 52 lá một cách ngẫu nhiên hoàn hảo?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-01", "dom-20"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Tổ hợp giai thừa 52! và không gian cấu hình siêu thiên văn",
+    "hypothesisSummary": "Tính toán độ lớn của 52! (~8,0658 x 10^67 hoán vị), đối chiếu với số nguyên tử trên Trái Đất và tuổi vũ trụ để chứng minh gần như chắc chắn tuyệt đối mọi ván bài xáo kỹ đều mang thứ tự độc nhất vô nhị trong lịch sử.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Thứ tự bộ bài 52 lá bạn vừa xáo kỹ gần như chắc chắn chưa từng xuất hiện một lần nào từ khi vũ trụ hình thành?",
+        "verdictVi": "Đúng hoàn toàn: 52! xấp xỉ 8,0658 x 10^67 lớn hơn hàng tỷ tỷ tỷ lần tổng số lần con người từng xáo bài trong lịch sử.",
+        "isPlausible": true
+      },
+      {
+        "label": "Số hoán vị 52! nhỏ hơn tổng số nguyên tử cấu tạo nên hành tinh Trái Đất?",
+        "verdictVi": "Sai ngược lại: Trái Đất chỉ có khoảng 1,33 x 10^50 nguyên tử, nhỏ hơn 52! tới hơn 600 triệu tỷ lần (6 x 10^17).",
+        "isPlausible": false
+      },
+      {
+        "label": "Ngoài đời thực chỉ cần khoảng 7 lần chẻ bài (riffle shuffle) là bộ bài 52 lá đã đạt trạng thái gần như ngẫu nhiên đều?",
+        "verdictVi": "Chính xác theo định lý Bayer và Diaconis (1992): sau 7 lần chẻ bài chuẩn, phân phối thứ tự hội tụ rất sát phân phối đều 1/52!.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử bộ bài 52 lá phân biệt được xáo bằng cơ chế ngẫu nhiên hoàn hảo sao cho mỗi hoán vị đều có xác suất xuất hiện bằng nhau là 1 / 52!."
+      ],
+      "unchanged": [
+        "Giữ nguyên các quy tắc tổ hợp giai thừa và lý thuyết xác suất rời rạc chuẩn."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng số hoán vị của 52 lá bài (52!)",
+          "symbol": "52!",
+          "value": "8,0658 x 10^67",
+          "unit": "cấu hình",
+          "basis": "derived",
+          "uncertainty": "số nguyên có 68 chữ số",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Lượng entropy thông tin của một cấu hình xáo chuẩn",
+          "symbol": "log2(52!)",
+          "value": "225,58",
+          "unit": "bit",
+          "basis": "derived",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Số nguyên tử ước tính của toàn hành tinh Trái Đất",
+          "symbol": "N_atom_Earth",
+          "value": "1,33 x 10^50",
+          "unit": "nguyên tử",
+          "basis": "derived",
+          "sourceId": "src-wi-01"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Nguyên lý nhân tổ hợp cho hoán vị không lặp P_n = n!",
+      "Độ phức tạp thông tin và entropy Shannon H = log2(N)",
+      "Xác suất trùng lặp theo nghịch lý sinh nhật trong không gian trạng thái lớn"
+    ],
+    "shortAnswer": "Mỗi khi bạn xáo kỹ một bộ bài tây 52 lá, thứ tự các lá bài vừa tạo ra gần như chắc chắn là duy nhất trong toàn bộ lịch sử vũ trụ, chưa từng xuất hiện ở bất cứ sòng bài hay bàn chơi nào trước đó.\n\nNguyên nhân là số cách sắp xếp 52 lá bài bằng 52 giai thừa, xấp xỉ 8,0658 x 10^67 (một con số có tới 68 chữ số). Con số này lớn hơn số giây đã trôi qua từ vụ nổ Big Bang tới gần 50 bậc độ lớn, và lớn hơn cả tổng số nguyên tử cấu tạo nên toàn bộ Trái Đất khoảng 600 triệu tỷ lần.",
+    "quickLayer": "Trí não con người quen cộng thêm hơn là nhân liên tiếp, nên 52 lá bài tưởng như nhỏ bé lại bùng nổ thành không gian trạng thái vượt mọi hình dung. Lá đầu tiên có 52 lựa chọn, lá thứ hai còn 51, cứ thế nhân dồn xuống 1.\n\nNgay cả khi toàn bộ 8 tỷ người trên Trái Đất đứng xáo bài liên tục 1 bộ mỗi giây suốt 13,8 tỷ năm tuổi vũ trụ, tổng số bộ bài được tạo ra vẫn chỉ như một hạt bụi so với đại dương 52!. Trong mật mã học hiện đại, không gian tổ hợp kiểu này tương đương khóa bí mật 225 bit, bất khả thi để dò vét.",
+    "exploreLayer": {
+      "intuition": "Để cảm nhận độ khổng lồ của $52!$, hãy thử tưởng tượng một đồng hồ đếm ngược kỳ lạ: bạn đứng ở xích đạo Trái Đất và chờ 1 tỷ năm mới bước đi đúng 1 bước dài 1 mét. Khi đi hết một vòng Trái Đất 40.075 km, bạn múc ra đúng 1 giọt nước từ Thái Bình Dương rồi đi tiếp.\n\nCứ múc cạn sạch toàn bộ đại dương trên Trái Đất theo cách đó, bạn đặt một tờ giấy xuống đất rồi lại đổ đầy nước đại dương làm lại từ đầu. Khi chồng giấy cao chạm tới Mặt Trăng, rồi lặp lại quy trình đó hàng tỷ lần, bạn vẫn chưa đi hết nổi một phần nhỏ của $52!$ giây.",
+      "mechanism": "Ở phép xáo chuẩn, lá thứ nhất có 52 vị trí, lá thứ hai còn 51, kéo dài đến lá cuối cùng cho tổng số hoán vị bằng $52! = 52 \\times 51 \\times 50 \\times ... \\times 1 \\approx 8{,}0658 \\times 10^{67}$. Mỗi lần thêm một lá bài, không gian trạng thái không cộng thêm mà nhân gấp bội.\n\nVề mặt lý thuyết thông tin, độ bất định này chứa $H = \\log_2(52!) \\approx 225{,}58\\text{ bit}$ entropy. Con số đó lớn ngang ngửa khóa mật mã đối xứng 256 bit: mạnh hơn rất nhiều so với giới hạn $2^{128}$ mà siêu máy tính hiện đại có thể vét cạn.",
+      "consequences": "Nếu 8 tỷ người xáo 1 bộ bài mỗi giây trong suốt 13,8 tỷ năm ($4{,}35 \\times 10^{17}\\text{ giây}$), tổng số lần xáo chỉ đạt $3{,}48 \\times 10^{27}$. Áp dụng ước lượng nghịch lý sinh nhật, xác suất có ít nhất hai lần xáo trùng hệt thứ tự nhau chỉ vào khoảng $\\frac{(3{,}48 \\times 10^{27})^2}{2 \\times 8{,}0658 \\times 10^{67}} \\approx 7{,}5 \\times 10^{-14}$ (gần như bằng không).\n\nVì không gian cấu hình quá lớn, trong bài toán thiết kế mã hóa hay xáo trộn danh sách phần mềm, lập trình viên không bao giờ được viết hàm xáo ngây thơ kiểu hoán đổi ngẫu nhiên sai phân phối mà phải dùng thuật toán Fisher-Yates để đảm bảo mọi hoán vị có xác suất đúng $1/n!$.",
+      "surprisingFinding": "Dù lý thuyết cần chọn đều trong $8{,}0658 \\times 10^{67}$ trạng thái, hai nhà toán học Persi Diaconis và Dave Bayer chứng minh năm 1992 rằng ngoài đời thực bạn chỉ cần thực hiện đúng 7 lần chẻ bài chuẩn (riffle shuffle) là thứ tự bộ bài đã tiệm cận trạng thái ngẫu nhiên đều."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Giá trị chính xác của $52!$ gồm 68 chữ số thập phân:\n\n$$52! \\approx 8{,}065817517094388 \\times 10^{67}$$\n\nCó thể ước lượng nhanh bằng công thức xấp xỉ Stirling $n! \\approx \\sqrt{2\\pi n}\\left(\\frac{n}{e}\\right)^n$. Với $n = 52$, $\\sqrt{104\\pi} \\approx 18{,}075$ và $(52/e)^{52} \\approx 4{,}455 \\times 10^{66}$, nhân lại thu được $8{,}053 \\times 10^{67}$ (sai lệch chỉ $0{,}16\\%$, thêm hệ số hiệu chỉnh $1 + \\frac{1}{12n}$ sẽ khớp tới 5 chữ số có nghĩa).\n\nTính theo logarit cơ số 2 bằng tổng $\\sum_{k=1}^{52} \\log_2(k) = 225{,}581\\text{ bit}$, nghĩa là một bộ bài xáo ngẫu nhiên hoàn hảo đóng vai trò bộ lưu trữ 225 bit ngẫu nhiên. Nếu xét xác suất trùng lặp (Birthday Bound) cho $M$ lần xáo, để đạt 50% cơ hội xuất hiện một cặp trùng nhau cần $M \\approx \\sqrt{2 \\cdot 52! \\cdot \\ln 2} \\approx 1{,}057 \\times 10^{34}$ lần xáo.",
+      "sensitivityAndEdgeCases": "Nếu con người chỉ xáo bài cẩu thả theo thói quen (ví dụ chỉ chẻ bài 2 hoặc 3 lần từ bộ bài mới mở hộp), độ lệch khỏi phân phối đều còn rất lớn nên các lá bài lân cận vẫn giữ dấu vết thứ tự gốc, làm sụp đổ giả định ngẫu nhiên hoàn hảo.\n\nTương tự trên máy tính, nếu dùng bộ sinh số giả ngẫu nhiên (PRNG) chỉ có hạt giống 32 bit ($2^{32} \\approx 4{,}29 \\times 10^9$ trạng thái), phần mềm chia bài trực tuyến chỉ tạo ra được 4,29 tỷ bộ bài khác nhau thay vì $8{,}0658 \\times 10^{67}$, tạo kẽ hở nghiêm trọng cho kẻ gian đoán trước lá bài tiếp theo.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Bộ bài 52 lá chỉ quan tâm chia 13 lá đầu cho một người chơi Poker/Tiến lên không xét thứ tự cầm trên tay): Số tổ hợp rút xuống C(52, 13) = 635.013.559.600 (~635 tỷ), nhỏ hơn 52! tới 56 bậc độ lớn.",
+        "Kịch bản 2 (Rút gọn còn bộ bài 10 lá): 10! = 3.628.800 cấu hình, đủ nhỏ để hai người chơi lặp lại trùng nhau chỉ sau khoảng 2.240 lần xáo."
+      ],
+      "limitations": "Khẳng định 'chưa từng xuất hiện trong lịch sử' dựa trên giả định phép xáo đạt chuẩn phân phối đều độc lập trên toàn bộ 52! hoán vị; không áp dụng cho những bộ bài mới mở hộp chưa xáo kỹ hoặc vừa được xếp lại theo chất."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-016",
+      "title": "Tính 52!, entropy bit và xác suất trùng lặp qua 13,8 tỷ năm",
+      "modelType": "probabilistic",
+      "formulaLatex": "52! = \\prod_{k=1}^{52} k \\approx \\sqrt{104\\pi}\\left(\\frac{52}{e}\\right)^{52} \\approx 8{,}0658 \\times 10^{67}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính tổng số hoán vị 52! và entropy tương đương",
+          "expression": "52! ~ 8,0658 x 10^67 ; H = log2(52!)",
+          "result": "8,0658 x 10^67 cấu hình (~225,58 bit)",
+          "note": "Lớn gấp ~6 x 10^17 lần số nguyên tử trên Trái Đất (~1,33 x 10^50)"
+        },
+        {
+          "label": "Bước 2: Tổng số lần xáo giả định nếu 8 tỷ người xáo 1 lần/giây suốt 13,8 tỷ năm",
+          "expression": "M = 8 x 10^9 x (13,8 x 10^9 x 3,1557 x 10^7 s)",
+          "result": "3,48 x 10^27 lần xáo",
+          "note": "M vẫn nhỏ hơn 52! tới hơn 2 x 10^40 lần"
+        },
+        {
+          "label": "Bước 3: Xác suất có 2 bộ bài trùng nhau theo nghịch lý sinh nhật",
+          "expression": "P_collision ~ M^2 / (2 x 52!)",
+          "result": "~ 7,5 x 10^-14",
+          "note": "Thấp hơn 1 phần 10 nghìn tỷ dù toàn nhân loại xáo bài không nghỉ từ Big Bang"
+        }
+      ],
+      "uncertaintyRange": "Công thức xấp xỉ Stirling cho sai số dưới 0,16% ở n = 52; với phép xáo thủ công cần tối thiểu 7 lần tráo chẻ chuẩn.",
+      "independentCheck": "Kiểm chứng ngưỡng trùng 50%: căn bậc hai của (2 x 8,0658e67 x ln 2) = 1,057 x 10^34 lần xáo, lớn hơn M = 3,48 x 10^27 tới 3 triệu lần."
+    },
+    "heroAssetId": "diag-wi-043-coin-streak-law",
+    "visualAssetIds": ["diag-wi-043-coin-streak-law", "comic-wi-20"],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại quy tắc đếm tổ hợp, chỉnh hợp và giai thừa trong không gian mẫu rời rạc."
+      },
+      {
+        "lessonId": "les-04-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu nghịch lý ngày sinh nhật để thấy cách xác suất trùng lặp tăng theo căn bậc hai của N."
+      },
+      {
+        "lessonId": "les-20-18",
+        "relation": "applies_principle",
+        "noteVi": "Xem ứng dụng không gian bit entropy lớn hơn 128 bit trong bảo mật mật mã học."
+      }
+    ],
+    "aliases": [
+      "52 giai thua lon co nao",
+      "xao bo bai 52 la doc nhat",
+      "hoan vi bo bai tay"
+    ],
+    "tags": ["52 giai thừa", "tổ hợp", "entropy", "nghịch lý sinh nhật"],
+    "claimIds": ["clm-wi-20-016-a", "clm-wi-20-016-b"],
+    "sourceIds": ["src-wi-74", "src-wi-26", "src-nist-cryptography"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-017",
+    "slug": "neu-thu-nhap-trung-binh-trong-quan-vot-len-100-lan-vi-mot-ty-phu-buoc-vao",
+    "question": "Nếu chỉ số thu nhập trung bình của 10 người trong quán vọt lên 100 lần vì một tỷ phú vừa bước vào?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-17", "dom-08"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Thống kê mô tả: độ nhạy ngoại lệ của Trung bình cộng (Mean) so với Trung vị (Median)",
+    "hypothesisSummary": "Phân tích sự méo mó của số trung bình cộng trước một giá trị ngoại lệ cực lớn trong phân bố thu nhập lệch phải, đối chiếu với tính bền vững của số trung vị (điểm sụp đổ 50% so với 0%).",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 5,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Trong quán có 10 người thu nhập quanh 15 triệu đồng/tháng và 1 tỷ phú thu nhập 16,35 tỷ đồng/tháng bước vào thì trung bình cộng vọt đúng 100 lần?",
+        "verdictVi": "Chính xác toán học: tổng thu nhập 11 người thành 16.500 triệu, chia cho 11 cho trung bình mới đúng 1.500 triệu/tháng (gấp 100 lần).",
+        "isPlausible": true
+      },
+      {
+        "label": "Số trung vị thu nhập của cả quán cũng tăng vọt theo trung bình cộng lên hàng trăm triệu đồng?",
+        "verdictVi": "Sai hoàn toàn: sau khi xếp thứ tự 11 người, vị trí chính giữa thứ 6 vẫn giữ nguyên mức 15 triệu đồng/tháng như trước khi tỷ phú xuất hiện.",
+        "isPlausible": false
+      },
+      {
+        "label": "Với dữ liệu có phân phối lệch phải mạnh như thu nhập hay giá nhà, hơn 90% mẫu có thể nằm dưới mức trung bình cộng?",
+        "verdictVi": "Đúng thực tế: trong kịch bản quán cà phê có 10/11 người (90,9%) kiếm ít hơn rất nhiều so với con số trung bình 1.500 triệu/tháng.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Bổ sung đúng 1 giá trị ngoại lệ cực lớn (16.350 triệu đồng/tháng) vào mẫu ban đầu gồm 10 người có thu nhập trung bình 15 triệu đồng/tháng."
+      ],
+      "unchanged": [
+        "Thu nhập của 10 vị khách ban đầu hoàn toàn không tăng thêm đồng nào trước và sau khi vị tỷ phú bước vào quán."
+      ],
+      "parameters": [
+        {
+          "name": "Trung bình cộng và Trung vị ban đầu (10 người)",
+          "symbol": "Mean_1, Med_1",
+          "value": "15,0",
+          "unit": "triệu đồng/tháng",
+          "basis": "assumed",
+          "sourceId": "src-wi-26"
+        },
+        {
+          "name": "Thu nhập của vị khách thứ 11 (tỷ phú)",
+          "symbol": "x_11",
+          "value": "16.350",
+          "unit": "triệu đồng/tháng",
+          "basis": "derived",
+          "uncertainty": "tương đương 16,35 tỷ đồng/tháng để kéo Mean tăng đúng 100 lần",
+          "sourceId": "src-wi-26"
+        },
+        {
+          "name": "Trung bình cộng mới vs Trung vị mới (11 người)",
+          "symbol": "Mean_2 / Med_2",
+          "value": "1.500 / 15",
+          "unit": "triệu đồng/tháng",
+          "basis": "derived",
+          "sourceId": "src-worldbank-data"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Độ nhạy tuyến tính của trung bình cộng trước ngoại lệ (điểm sụp đổ breakdown point = 0%)",
+      "Tính bền vững thứ hạng của trung vị (điểm sụp đổ = 50% số quan sát)",
+      "Bất đối xứng giữa Mean và Median trong phân phối lệch phải (Right-Skewed)"
+    ],
+    "shortAnswer": "Nếu 10 người trong quán cà phê kiếm trung bình 15 triệu đồng mỗi tháng và một tỷ phú thu nhập 16,35 tỷ đồng mỗi tháng bước vào, thu nhập trung bình cộng của cả quán lập tức nhảy vọt đúng 100 lần lên 1,5 tỷ đồng mỗi tháng.\n\nDù thống kê báo ai trong quán cũng 'giàu ngang tỷ phú' trên giấy tờ, 10 người ban đầu không hề giàu thêm đồng nào. Trong khi đó, số trung vị (người đứng chính giữa hàng ngũ) vẫn đứng im ở mức 15 triệu đồng, phản ánh trung thực đời sống thực tế của số đông.",
+    "quickLayer": "Trung bình cộng giống như đòn bẩy cân nặng: một người nặng gấp nghìn lần đặt ở đầu bẩy sẽ kéo lệch hoàn toàn tâm cân bằng về phía mình. Trong thống kê, chỉ cần duy nhất 1 giá trị ngoại lệ là đủ phá hỏng ý nghĩa đại diện của số trung bình cộng.\n\nNgược lại, trung vị chỉ nhìn vào thứ tự xếp hàng từ thấp đến cao và lấy người đứng đúng giữa. Do đó mọi cơ quan thống kê kinh tế uy tín trên thế giới đều phải công bố thu nhập trung vị hoặc phân chia nhóm tứ phân vị, bách phân vị thay vì chỉ nói mỗi số trung bình.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng 10 nhân viên văn phòng đang ngồi uống cà phê với mức lương từ 10 đến 20 triệu đồng mỗi tháng. Nếu có một tờ báo giật tít 'Thu nhập bình quân trong quán là 1,5 tỷ đồng/tháng' chỉ vì có một tỷ phú ghé mua ly trà đá, câu nói đó đúng về mặt phép chia số học nhưng lại hoàn toàn sai lệch về bức tranh thực tế.\n\nNếu đặt 11 người đứng thành một hàng ngang theo thu nhập tăng dần, vị tỷ phú chỉ đứng ở tận cùng bên phải, không hề làm xê dịch nhiều vị trí ở chính giữa hàng.",
+      "mechanism": "Với tập hợp 10 người có thu nhập lần lượt là $10, 11, 13, 14, 15, 15, 16, 17, 19, 20$ triệu đồng, tổng thu nhập là $150\\text{ triệu}$, cho trung bình cộng $\\mu_1 = 15\\text{ triệu}$ và trung vị $M_1 = 15\\text{ triệu}$. Khi thêm người thứ 11 có $x_{11} = 16.350\\text{ triệu}$, tổng mới lên tới $16.500\\text{ triệu}$.\n\nChia cho $11$ người cho trung bình cộng $\\mu_2 = \\frac{16.500}{11} = 1.500\\text{ triệu}$, tăng đúng 100 lần. Nhưng khi sắp xếp dãy 11 số tăng dần, phần tử đứng chính giữa (thứ 6) vẫn là $15\\text{ triệu}$, không đổi dù tỷ phú kiếm 16 tỷ hay 16 nghìn tỷ.",
+      "consequences": "Trong đời sống kinh tế xã hội, mọi phân phối về thu nhập, tài sản, giá bất động sản hay thời gian chờ đợi đều có đuôi lệch phải rất dài (nhóm siêu giàu hoặc các ca cực trị kéo lệch đuôi phải). Nếu chỉ đọc 'mức lương trung bình' trong quảng cáo tuyển dụng hoặc báo cáo tài chính mà thiếu trung vị, bạn rất dễ bị ảo giác lạc quan.\n\nTuy nhiên, trung bình cộng không hề vô dụng: khi cần tính tổng ngân sách thuế, tổng chi phí bảo hiểm hay GDP bình quân đầu người, bắt buộc phải dùng trung bình cộng vì $n \\times \\text{Mean}$ mới tái tạo lại được tổng lượng giá trị của toàn hệ thống.",
+      "surprisingFinding": "Trong thống kê học bền vững (Robust Statistics), trung bình cộng có điểm sụp đổ bằng đúng 0% (chỉ cần 1 ngoại lệ đủ đẩy giá trị ra vô cùng), còn trung vị đạt điểm sụp đổ tối đa 50% (phải thay đổi ít nhất một nửa dữ liệu mới phá vỡ được giới hạn)."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi mẫu ban đầu có $n$ quan sát với trung bình $\\bar{x}_n = \\frac{1}{n}\\sum_{i=1}^n x_i$. Khi thêm quan sát ngoại lệ $x_{n+1}$ sao cho trung bình mới $\\bar{x}_{n+1} = k \\cdot \\bar{x}_n$, ta giải phương trình:\n\n$$\\frac{n\\bar{x}_n + x_{n+1}}{n+1} = k\\bar{x}_n \\implies x_{n+1} = \\big(k(n+1)-n\\big)\\bar{x}_n$$\n\nVới $n = 10$, $\\bar{x}_{10} = 15\\text{ triệu}$ và hệ số khuếch đại $k = 100$, ta cần $x_{11} = (100 \\times 11-10) \\times 15 = 1.090 \\times 15 = 16.350\\text{ triệu đồng/tháng}$ (~$16{,}35\\text{ tỷ đồng/tháng}$). Về hàm mục tiêu tối ưu, trung bình cộng cực tiểu hóa tổng bình phương sai số $\\sum (x_i-c)^2$ nên phạt rất nặng các ngoại lệ xa, còn trung vị cực tiểu hóa tổng trị tuyệt đối $\\sum |x_i-c|$ nên chỉ phụ thuộc vào dấu chênh lệch (số lượng bên trái và bên phải).",
+      "sensitivityAndEdgeCases": "Trường hợp nhạy cảm của trung vị xảy ra với phân phối hai đỉnh (Bimodal Distribution): giả sử 50 người có thu nhập 5 triệu đồng và 50 người có thu nhập 100 triệu đồng. Khi đó trung bình cộng bằng $52{,}5\\text{ triệu}$ còn trung vị cũng nhảy vọt thành $52{,}5\\text{ triệu}$ dù không có một ai thực sự kiếm được mức đó.\n\nDo vậy, trong phân tích dữ liệu chuyên nghiệp, cần luôn đi kèm độ trải giữa (IQR từ bách phân vị thứ 25 đến 75) hoặc biểu đồ hộp (Box Plot) thay vì tin tuyệt đối vào một chỉ số đơn lẻ.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Trung bình cắt ngọn Trimmed Mean 10%): Bỏ đi 10% giá trị cao nhất và thấp nhất trước khi tính trung bình, giúp dung hòa tính ổn định của trung vị với độ mượt của trung bình cộng.",
+        "Kịch bản 2 (Phân tích trên thang logarit bằng trung bình nhân Geometric Mean): Với dữ liệu tỷ lệ hoặc thu nhập nhân hệ số, log(thu nhập) thường gần phân phối chuẩn đối xứng, nơi trung bình nhân tránh được bẫy tỷ phú."
+      ],
+      "limitations": "Ví dụ minh họa sử dụng mẫu nhỏ n = 10 người để làm nổi bật hiện tượng ngoại lệ; ở quy mô khảo sát dân số hàng triệu người, một tỷ phú duy nhất vẫn làm lệch trung bình quốc gia đáng kể nhưng cần tài sản cỡ hàng chục tỷ USD mới kéo tăng mạnh tương đương."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-017",
+      "title": "Tính mức thu nhập cần thiết để đẩy trung bình 10 người tăng 100 lần",
+      "modelType": "probabilistic",
+      "formulaLatex": "\\bar{x}_{11} = \\frac{\\sum_{i=1}^{10} x_i + x_{11}}{11} = 100 \\bar{x}_{10}",
+      "steps": [
+        {
+          "label": "Bước 1: Thiết lập mẫu 10 người ban đầu (đơn vị: triệu đồng/tháng)",
+          "expression": "Tap = [10, 11, 13, 14, 15, 15, 16, 17, 19, 20] ; Tong_10 = 150",
+          "result": "Mean_10 = 15 triệu ; Median_10 = 15 triệu",
+          "note": "Phân phối gần đối xứng nên Mean và Median trùng nhau"
+        },
+        {
+          "label": "Bước 2: Tính thu nhập người thứ 11 để Mean_11 đạt 1.500 triệu (tăng 100 lần)",
+          "expression": "x_11 = (11 x 1.500) minus 150 = 16.500 trừ 150",
+          "result": "16.350 triệu đồng/tháng (16,35 tỷ/tháng)",
+          "note": "Trung bình mới vọt lên 1.500 triệu nhưng 10/11 người (90,9%) kiếm dưới 21 triệu"
+        },
+        {
+          "label": "Bước 3: Xác định lại Trung vị mới trên dãy 11 người đã sắp xếp",
+          "expression": "Vi_tri_giua = (11 + 1) / 2 = phan_tu_thu_6",
+          "result": "Median_11 = 15 triệu đồng/tháng (biến động 0%)",
+          "note": "Cho thấy điểm sụp đổ 50% của trung vị miễn nhiễm hoàn toàn trước 1 ngoại lệ"
+        }
+      ],
+      "uncertaintyRange": "Nếu thay người thứ 11 bằng bất kỳ con số lớn hơn nữa (ví dụ 100 tỷ/tháng), Mean tăng không giới hạn còn Median vẫn bất biến tại 15 triệu.",
+      "independentCheck": "Kiểm chứng phép chia tổng mới: (150 + 16.350) / 11 = 16.500 / 11 = 1.500,0 triệu đồng/tháng; tỷ số 1.500 / 15 = 100 lần."
+    },
+    "heroAssetId": "diag-wi-085-nominal-vs-real-interest",
+    "visualAssetIds": ["diag-wi-085-nominal-vs-real-interest", "diag-wi-052-money-equal-reset"],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-05",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại các thước đo xu hướng trung tâm, phương sai và cạm bẫy diễn giải số liệu thống kê."
+      },
+      {
+        "lessonId": "les-04-02",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh phân phối chuẩn đối xứng (Mean = Median) với phân phối lệch đuôi dài trong thực tế."
+      },
+      {
+        "lessonId": "les-17-11",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách phân tích chỉ số thu nhập và sức mua thực tế trong kinh tế vĩ mô."
+      }
+    ],
+    "aliases": [
+      "trung binh cong va trung vi",
+      "ty phu buoc vao quan ca phe",
+      "mean vs median ngoai le"
+    ],
+    "tags": ["trung bình cộng", "trung vị", "ngoại lệ thống kê", "phân phối lệch"],
+    "claimIds": ["clm-wi-20-017-a", "clm-wi-20-017-b"],
+    "sourceIds": ["src-wi-26", "src-gso-vietnam", "src-worldbank-data"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-018",
+    "slug": "neu-liet-ke-vo-han-so-tu-nhien-trong-khach-san-hilbert",
+    "question": "Nếu chúng ta liệt kê toàn bộ số tự nhiên không giới hạn trong một khách sạn có vô hạn phòng (Khách sạn Hilbert)?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-20", "dom-01"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng Khách sạn vô hạn Hilbert và lực lượng tập hợp Aleph-0",
+    "hypothesisSummary": "Khám phá các quy tắc phản trực giác của tập hợp vô hạn đếm được (Aleph-0) qua bài toán Khách sạn vô hạn phòng của David Hilbert: từ cách đón thêm 1 khách, đón vô hạn khách mới bằng phép ánh xạ n sang 2n, đến giới hạn khi gặp tập số thực không đếm được.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Ngay cả khi mọi phòng 1, 2, 3... đều đã có người ở, quản lý vẫn nhận thêm được 1 đoàn khách gồm vô hạn người?",
+        "verdictVi": "Đúng toán học: yêu cầu mỗi khách ở phòng n dọn sang phòng 2n giúp giải phóng toàn bộ vô hạn phòng số lẻ 1, 3, 5... cho đoàn mới.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu 1.000 phòng đầu đều kín thì 1.000 phòng đó đầy tương tự như vô hạn phòng đều kín, không thể nhét thêm khách?",
+        "verdictVi": "Sai lầm trực giác hữu hạn: ở tập hữu hạn (nguyên lý chuồng bồ câu) kín phòng là hết chỗ, nhưng tập vô hạn luôn tạo được song ánh 1-1 với tập con thực sự của chính nó.",
+        "isPlausible": false
+      },
+      {
+        "label": "Khách sạn Hilbert vẫn bất lực nếu một đoàn khách được đánh số bằng toàn bộ các số thực trong đoạn [0, 1] tới thuê phòng?",
+        "verdictVi": "Chính xác theo định lý Cantor (1891): lực lượng tập số thực là vô hạn không đếm được (lực lượng continuum), lớn hơn hẳn Aleph-0 nên không thể xếp vào dãy phòng 1, 2, 3...",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định tồn tại một khách sạn toán học có vô hạn đếm được các phòng đánh số nguyên dương 1, 2, 3, ... và mọi khách có thể đổi phòng đồng thời theo quy tắc xác định."
+      ],
+      "unchanged": [
+        "Tuân thủ nguyên tắc mỗi phòng chỉ chứa tối đa 1 vị khách và mỗi vị khách phải có đúng một số phòng nguyên dương xác định."
+      ],
+      "parameters": [
+        {
+          "name": "Lực lượng tập hợp số tự nhiên (vô hạn đếm được)",
+          "symbol": "Aleph-0",
+          "value": "|N|",
+          "unit": "lực lượng tập hợp",
+          "basis": "derived",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Quy tắc đón 1 khách mới khi đã kín phòng",
+          "symbol": "f(n)",
+          "value": "n + 1",
+          "unit": "số phòng mới",
+          "basis": "derived",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Quy tắc đón vô hạn khách mới khi đã kín phòng",
+          "symbol": "g(n)",
+          "value": "2n",
+          "unit": "số phòng mới",
+          "basis": "derived",
+          "sourceId": "src-sep-goedel"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định nghĩa tập vô hạn Dedekind: tồn tại song ánh 1-1 với một tập con thực sự của chính nó",
+      "Phép toán lực lượng siêu hạn Aleph-0 + 1 = Aleph-0, Aleph-0 + Aleph-0 = Aleph-0, Aleph-0 x Aleph-0 = Aleph-0",
+      "Chứng minh đường chéo Cantor: lực lượng tập số thực c = 2^(Aleph-0) > Aleph-0"
+    ],
+    "shortAnswer": "Trong thế giới hữu hạn, khách sạn 100 phòng đã kín 100 khách thì không tài nào nhét thêm được dù chỉ 1 người. Nhưng ở Khách sạn vô hạn Hilbert có dãy phòng đánh số 1, 2, 3... kéo dài mãi mãi và tất cả đều đã có người, quản lý vẫn luôn đón thêm được khách mới.\n\nNếu có 1 khách tới, tất cả khách cũ chỉ cần dời từ phòng n sang phòng n+1 để trống phòng số 1. Thậm chí nếu cả một chiếc xe buýt chở vô hạn khách tới, quản lý chỉ cần dời khách phòng n sang phòng 2n là trống nguyên toàn bộ vô hạn phòng số lẻ 1, 3, 5... ngay lập tức.",
+    "quickLayer": "Vào năm 1924, nhà toán học David Hilbert nghĩ ra câu chuyện khách sạn kỳ lạ này để minh họa lý thuyết tập hợp vô hạn của Georg Cantor. Nghịch lý xảy ra vì trực giác của chúng ta hình thành từ các tập hữu hạn, nơi một tập hợp luôn lớn hơn tập con của nó.\n\nVới vô hạn đếm được (ký hiệu là Aleph-0), tập số chẵn 2, 4, 6... tuy chỉ là một nửa của tập số tự nhiên nhưng lại có thể ghép cặp 1-1 hoàn hảo với toàn bộ tập số tự nhiên. Tuy nhiên không phải mọi cái vô hạn đều bằng nhau: nếu đoàn khách là tập số thực, ngay cả khách sạn Hilbert cũng phải đầu hàng.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng dãy phòng đánh số 1, 2, 3... chạy thẳng ra vô tận không có bức tường cuối cùng. Khi bạn nói 'dời tất cả khách sang phòng kế tiếp bên phải', điều kỳ diệu là không có vị khách cuối cùng nào bị đẩy ra ngoài đường cả, bởi vì đằng sau mọi số tự nhiên $n$ luôn tồn tại số $n+1$.\n\nKhách sạn không hề 'chật' theo nghĩa vật lý: 'kín phòng' ở đây chỉ có nghĩa là hiện tại mọi số nguyên dương đều đang ghép cặp với một vị khách, chứ không có nghĩa nguồn cung phòng đã cạn kiệt.",
+      "mechanism": "Ba phép dịch chuyển kinh điển giải phóng chỗ trong Khách sạn Hilbert dựa trên song ánh (ánh xạ 1-1 và toàn ánh) trên tập $\\mathbb{N}$ có lực lượng $\\aleph_0$:\n\n1. Đón 1 khách mới: dời khách phòng $n \\mapsto n + 1$, trống phòng 1 ($\\aleph_0 + 1 = \\aleph_0$). 2. Đón vô hạn khách trên 1 xe buýt: dời khách phòng $n \\mapsto 2n$, giải phóng vô hạn phòng lẻ $1, 3, 5, ...$ ($\\aleph_0 + \\aleph_0 = \\aleph_0$). 3. Đón vô hạn xe buýt, mỗi xe chở vô hạn khách: dời khách cũ sang $2^n$, khách thứ $m$ trên xe buýt thứ $k$ vào phòng $p_{k+1}^m$ với $p_{k+1}$ là số nguyên tố lẻ thứ $k$ ($3, 5, 7, 11, ...$).",
+      "consequences": "Khách sạn Hilbert đặt nền móng cho toàn bộ toán học hiện đại và khoa học máy tính lý thuyết. Nhờ chứng minh $\\aleph_0 \\times \\aleph_0 = \\aleph_0$ bằng phép đếm đường chéo Cantor, chúng ta biết rằng toàn bộ tập số hữu tỷ $\\mathbb{Q}$ (mọi phân số $a/b$) hay toàn bộ các chương trình máy tính có thể viết ra đều chỉ thuộc loại vô hạn đếm được.\n\nNgược lại, phép chứng minh đường chéo Cantor năm 1891 chỉ ra rằng nếu có vô hạn khách mang thẻ số thực trong đoạn $[0, 1]$, không bao giờ tồn tại danh sách phòng $1, 2, 3...$ nào xếp hết nổi họ: luôn tạo ra được ít nhất một số thực bị bỏ sót.",
+      "surprisingFinding": "Khách sạn Hilbert không chỉ chứng minh $\\aleph_0 + 1 = \\aleph_0$, mà còn cho thấy có những cấp độ vô hạn lớn hơn vô hạn đếm được: tập số thực $\\mathbb{R}$ có lực lượng $2^{\\aleph_0}$, tức 'đông' hơn vô hạn phòng khách sạn một cách tuyệt đối."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo định nghĩa của Richard Dedekind (1888), một tập $S$ là vô hạn khi và chỉ khi tồn tại một tập con thực sự $T \\subsetneq S$ và một song ánh $f: S \\to T$. Với $S = \\mathbb{N} = \\{1, 2, 3, ...\\}$, hàm $g(n) = 2n$ là một song ánh lên tập số chẵn $2\\mathbb{N} \\subsetneq \\mathbb{N}$, chứng minh $|2\\mathbb{N}| = |\\mathbb{N}| = \\aleph_0$.\n\nTrong trường hợp có vô hạn đếm được các xe buýt ($k = 1, 2, 3, ...$) và mỗi xe có vô hạn khách ($m = 1, 2, 3, ...$), ta áp dụng Định lý cơ bản của số học (phân tích thừa số nguyên tố duy nhất). Đưa khách đang ở sẵn vào $2^n$, rồi đưa khách $(k, m)$ vào phòng $p_{k+1}^m$ (ví dụ xe 1 dùng $3^m$, xe 2 dùng $5^m$, xe 3 dùng $7^m$). Vì các lũy thừa của các số nguyên tố khác nhau không bao giờ trùng nhau, không có hai vị khách nào bị xếp chung một phòng (tuy còn dư vô hạn phòng hợp số như $6, 10, 12, ...$). Một cách lấp kín khít 100% không dư phòng nào là dùng hàm ghép cặp Cantor $\\pi(r, c) = \\frac{(r+c-2)(r+c-1)}{2} + c$.",
+      "sensitivityAndEdgeCases": "Ranh giới tuyệt đối của Khách sạn Hilbert xuất hiện khi đoàn khách mới là tập hợp mọi dãy nhị phân vô hạn hoặc tập số thực $[0, 1]$. Giả sử bạn đã xếp xong họ vào các phòng $1, 2, 3...$, trong đó khách ở phòng $n$ mang số thập phân $0,d_{n,1}d_{n,2}d_{n,3}...$.\n\nChỉ cần tạo số thực mới $x^* = 0,b_1b_2b_3...$ sao cho chữ số $b_n = 5$ nếu $d_{n,n} \\neq 5$ và $b_n = 6$ nếu $d_{n,n} = 5$. Số $x^*$ chắc chắn khác khách ở phòng $n$ ít nhất tại vị trí thập phân thứ $n$, với mọi $n$. Như vậy luôn có vị khách số thực bị đứng ngoài cửa vĩnh viễn.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Khách sạn Cantor dùng hàm ghép cặp không bỏ trống phòng nào): Đưa cả vô hạn hàng khách cũ và vô hạn xe buýt vào lưới 2 chiều rồi đi theo đường chéo ziczac giúp tận dụng chính xác 100% mọi phòng 1, 2, 3...",
+        "Kịch bản 2 (Ràng buộc vật lý thực tế): Nếu khách đi bộ giữa các phòng với tốc độ hữu hạn (chậm hơn tốc độ ánh sáng c), khách ở phòng thứ 10^100 không thể chuyển sang phòng 2 x 10^100 trong thời gian hữu hạn của vũ trụ."
+      ],
+      "limitations": "Khách sạn Hilbert là thí nghiệm tư tưởng thuần túy trong lý thuyết tập hợp ZFC; ngoài tự nhiên không có không gian, năng lượng hay vật chất vô hạn thực tại để xây dựng công trình có vô hạn phòng."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-018",
+      "title": "Xây dựng các ánh xạ song ánh 1-1 cho Khách sạn Hilbert",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "\\aleph_0 + 1 = \\aleph_0 \\quad ; \\quad \\aleph_0 + \\aleph_0 = \\aleph_0 \\quad ; \\quad \\aleph_0 \\cdot \\aleph_0 = \\aleph_0 < 2^{\\aleph_0}",
+      "steps": [
+        {
+          "label": "Bước 1: Đón k khách mới bằng phép tịnh tiến chỉ số phòng",
+          "expression": "Phong_moi(n) = n + k (giai phong k phong dau 1..k)",
+          "result": "Trống đúng k phòng (Aleph-0 + k = Aleph-0)",
+          "note": "Áp dụng với k = 1 hoặc bất kỳ số nguyên dương hữu hạn k nào"
+        },
+        {
+          "label": "Bước 2: Đón 1 đoàn khách vô hạn đếm được bằng phép nhân đôi",
+          "expression": "Phong_moi(n) = 2n (giai phong cac phong le 2m-1)",
+          "result": "Trống vô hạn phòng lẻ (Aleph-0 + Aleph-0 = Aleph-0)",
+          "note": "Toàn bộ khách cũ vào phòng chẵn 2, 4, 6... không thiếu một ai"
+        },
+        {
+          "label": "Bước 3: Đón vô hạn xe buýt chở vô hạn khách bằng số nguyên tố",
+          "expression": "Khach_cu -> 2^n ; Khach_m_xe_k -> (p_{k+1})^m",
+          "result": "Xếp đủ Aleph-0 x Aleph-0 khách (ví dụ phòng 3^1, 3^2, 5^1, 5^2...)",
+          "note": "Không trùng lặp nhờ tính duy nhất của phân tích thừa số nguyên tố"
+        }
+      ],
+      "uncertaintyRange": "Mọi tập vô hạn đếm được đều xếp vừa khít, nhưng tập số thực [0, 1] không bao giờ xếp được dù dùng bất kỳ hàm số học nào.",
+      "independentCheck": "Kiểm chứng tính đơn ánh của số nguyên tố: nếu p_a^b = p_c^d với hai số nguyên tố p_a, p_c và b, d >= 1 thì bắt buộc p_a = p_c và b = d, chứng tỏ không có hai khách nào chung phòng."
+    },
+    "heroAssetId": "diag-wi-087-positional-zero-system",
+    "visualAssetIds": ["diag-wi-087-positional-zero-system", "comic-wi-20"],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-18",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem bài học chuyên sâu về Khách sạn vô hạn Hilbert và các phép biến đổi song ánh."
+      },
+      {
+        "lessonId": "les-dd-04",
+        "relation": "applies_principle",
+        "noteVi": "Khám phá hệ thống cấp bậc lực lượng tập vô hạn Cantor và chứng minh đường chéo."
+      },
+      {
+        "lessonId": "les-04-14",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu nguyên lý chuồng bồ câu Dirichlet chỉ đúng trên tập hữu hạn với nghịch lý vô hạn."
+      }
+    ],
+    "aliases": [
+      "khach san vo han hilbert",
+      "tap vo han dem duoc aleph 0",
+      "chung minh duong cheo cantor"
+    ],
+    "tags": ["Khách sạn Hilbert", "vô hạn đếm được", "Aleph-0", "ánh xạ 1-1"],
+    "claimIds": ["clm-wi-20-018-a", "clm-wi-20-018-b"],
+    "sourceIds": ["src-wi-74", "src-sep-goedel", "src-sep-philosophy"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-019",
+    "slug": "neu-tinh-tong-vo-han-chuoi-hinh-hoc-1-cong-1-phan-2-cong-1-phan-4-mai-mai",
+    "question": "Nếu bạn tính tổng vô hạn 1 + 1/2 + 1/4 + 1/8 + ... mãi mãi không dừng?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-02", "dom-20"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Chuỗi hình học hội tụ với công bội |r| < 1 và giới hạn hữu hạn bằng 2",
+    "hypothesisSummary": "Chứng minh trực quan và đại số lý do tổng vô hạn các số hạng chia đôi liên tiếp 1 + 1/2 + 1/4 + 1/8 + ... không tăng tới vô cùng mà hội tụ chính xác về giá trị hữu hạn 2, giải quyết nghịch lý Zeno và đối chiếu chuỗi điều hòa phân kỳ.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 5,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Dù cộng thêm vô số số hạng dương, tổng 1 + 1/2 + 1/4 + 1/8 + ... vẫn không bao giờ vượt qua con số 2?",
+        "verdictVi": "Đúng tuyệt đối: tổng riêng phần đến số hạng (1/2)^N bằng 2 trừ 1/(2^N), tiến sát về 2 khi N tiến ra vô cùng.",
+        "isPlausible": true
+      },
+      {
+        "label": "Bất kỳ tổng vô hạn các số dương nào cũng bắt buộc tăng lên tới vô cực nếu cộng mãi không dừng?",
+        "verdictVi": "Sai lầm trực giác: nếu các số hạng giảm đủ nhanh theo cấp số nhân với công bội |r| < 1, phần dư thu hẹp về 0 nhanh hơn tốc độ cộng thêm.",
+        "isPlausible": false
+      },
+      {
+        "label": "Chỉ cần cộng tới bước N = 20 (tới số hạng 1 / 2^20), tổng đã chạm mức 1,99999905, lệch giới hạn 2 chưa tới một phần triệu?",
+        "verdictVi": "Chính xác: phần còn thiếu 1 / 1.048.576 nhỏ hơn 10^-6, phản ánh tốc độ hội tụ hàm mũ cực nhanh.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Cộng nối tiếp vô hạn số hạng của cấp số nhân có số hạng đầu a = 1 và công bội r = 1/2."
+      ],
+      "unchanged": [
+        "Áp dụng định nghĩa giới hạn tổng riêng phần S = lim_{N -> inf} S_N trong giải tích thực chuẩn."
+      ],
+      "parameters": [
+        {
+          "name": "Số hạng đầu và công bội",
+          "symbol": "a, r",
+          "value": "1 ; 0,5",
+          "unit": "không thứ nguyên",
+          "basis": "assumed",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Giới hạn tổng vô hạn S_inf = a / (1-r)",
+          "symbol": "S_inf",
+          "value": "2,0",
+          "unit": "không thứ nguyên",
+          "basis": "derived",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Tổng riêng phần tại N = 20 (21 số hạng)",
+          "symbol": "S_20",
+          "value": "1,99999905",
+          "unit": "không thứ nguyên",
+          "basis": "derived",
+          "uncertainty": "sai lệch 2^-20 ~ 9,537 x 10^-7",
+          "sourceId": "src-wi-74"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Công thức tổng riêng phần cấp số nhân S_N = a (1-r^(N+1)) / (1-r)",
+      "Tiêu chuẩn hội tụ chuỗi hình học |r| < 1",
+      "Giải pháp giới hạn giải tích cho nghịch lý phân đôi của Zeno"
+    ],
+    "shortAnswer": "Nếu bạn cộng liên tiếp 1 + 1/2 + 1/4 + 1/8 + ... mãi mãi không dừng, kết quả không hề tiến ra vô cực mà dừng lại ở một con số rất gọn: đúng bằng 2.\n\nMỗi bước cộng thêm đúng bằng một nửa khoảng trống còn lại đến mốc 2, nên bạn luôn tiến sát tới 2 nhưng không bao giờ bước qua được. Thậm chí chỉ sau 20 lần chia đôi, tổng đã đạt 1,999999, chỉ còn cách mốc 2 chưa tới một phần triệu.",
+    "quickLayer": "Trực giác khiến nhiều người nghĩ rằng cứ cộng thêm mãi một lượng lớn hơn 0 thì sớm muộn tổng cũng phá vỡ mọi giới hạn. Điều đó chỉ đúng nếu lượng cộng thêm không giảm đủ nhanh.\n\nVới chuỗi hình học 1/2, mỗi số hạng mới luôn nuốt gọn một nửa quãng đường còn lại đến 2. Vì khoảng cách còn thiếu giảm theo hàm mũ (còn 1/2, 1/4, 1/8...), phần còn lại co về 0 rất nhanh, giúp hàng vô hạn bước nhảy gói gọn hoàn toàn trong giá trị hữu hạn 2.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung bạn có một đoạn đường dài đúng 2 mét. Bước đầu tiên bạn đi 1 mét (còn cách đích 1 mét). Bước thứ hai đi 1/2 mét (còn 1/2 mét). Bước thứ ba đi 1/4 mét (còn 1/4 mét).\n\nBằng hình học, hãy đặt một hình vuông cạnh 1x1 nằm bên cạnh một hình vuông 1x1 thứ hai. Cắt đôi hình vuông thứ hai lấy phần 1/2, rồi cắt đôi phần còn lại lấy 1/4, lấy tiếp 1/8... Vô số mảnh ghép cắt nhỏ dần đó lấp vừa khít chính xác hình vuông thứ hai, cho tổng diện tích đúng bằng 2.",
+      "mechanism": "Gọi $S_N = 1 + \\frac{1}{2} + \\frac{1}{4} + ... + \\frac{1}{2^N}$ là tổng sau $N$ bước chia đôi. Nếu nhân đôi toàn bộ biểu thức ta có $2S_N = 2 + 1 + \\frac{1}{2} + ... + \\frac{1}{2^{N-1}}$. Lấy phương trình dưới trừ phương trình trên, hầu hết mọi số hạng giữa tự triệt tiêu nhau hoàn toàn:\n\n$$S_N = 2S_N-S_N = 2-\\frac{1}{2^N}$$\n\nKhi $N$ tiến ra vô cùng, $\\frac{1}{2^N}$ giảm theo hàm mũ về $0$, nên giới hạn $\\lim_{N \\to \\infty} S_N = 2$.",
+      "consequences": "Đây chính là lời giải toán học cho nghịch lý phân đôi nổi tiếng của triết gia Zeno thành Elea (thế kỷ 5 TCN): muốn đi hết quãng đường 2 mét, bạn phải đi 1 mét, rồi 0,5 mét, rồi 0,25 mét... qua vô hạn chặng nhỏ. Vì thời gian đi mỗi chặng cũng chia đôi theo đúng tỷ lệ, tổng thời gian qua vô hạn chặng vẫn là con số hữu hạn hoàn toàn đi qua được.\n\nTrong kinh tế và vật lý, nguyên lý chuỗi hình học xuất hiện khắp nơi: từ số nhân tiền tệ trong ngân hàng (khi tỷ lệ dự trữ bắt buộc là $r$, tổng lượng tiền mở rộng hội tụ về $\\frac{1}{r}$) đến tính quãng đường quả bóng nảy tắt dần theo hệ số phục hồi.",
+      "surprisingFinding": "Cùng có số hạng tổng quát tiến dần về 0, nhưng chuỗi hình học $(1/2)^k$ hội tụ cực nhanh về 2 trong khi chuỗi điều hòa $1/k$ lại phân kỳ tới vô cực. Bạn có thể thấy rõ đường cong tách đôi này ngay trong mô phỏng sim-wi-65."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Với chuỗi hình học tổng quát $\\sum_{k=0}^{\\infty} a r^k$ ($a \\neq 0$), tổng riêng phần bậc $N$ thỏa mãn $(1-r) S_N = a(1-r^{N+1})$. Khi $r \\neq 1$:\n\n$$S_N = a\\frac{1-r^{N+1}}{1-r}$$\n\nĐiều kiện cần và đủ để $\\lim_{N \\to \\infty} r^{N+1} = 0$ là $|r| < 1$. Khi đó chuỗi hội tụ tuyệt đối về $S = \\frac{a}{1-r}$. Với $a = 1$ và $r = \\frac{1}{2}$, công thức cho $S_N = 2-\\left(\\frac{1}{2}\\right)^N$ và $S = \\frac{1}{1-1/2} = 2$.\n\nTốc độ hội tụ của chuỗi hình học là tuyến tính trên thang logarit (hay hội tụ hàm mũ theo $N$): sai số cắt cụt $E_N = |S-S_N| = 2^{-N}$. Cứ tăng thêm 10 bước cộng, sai số giảm hơn 1.000 lần ($2^{10} = 1.024$).",
+      "sensitivityAndEdgeCases": "Chỉ cần đổi công bội từ $r = 0{,}5$ lên $r = 0{,}99$, chuỗi vẫn hội tụ vì $|0{,}99| < 1$, nhưng giới hạn nhảy vọt lên $S = \\frac{1}{1-0{,}99} = 100$ và cần tới $N \\approx 458$ số hạng mới đạt $99\\%$ giá trị giới hạn.\n\nNgược lại, ngay khi chạm ngưỡng $r = 1$ (chuỗi $1 + 1 + 1 + ...$) hoặc $r = -1$ (chuỗi Grandi $1-1+1-1+...$ dao động không có giới hạn), chuỗi lập tức phân kỳ. Đặc biệt trên máy tính dấu phẩy động 64 bit IEEE 754, khi $N \\ge 53$, $\\left(\\frac{1}{2}\\right)^N < 2^{-53}$ nhỏ hơn epsilon máy nên phép cộng $S_{52} + 2^{-53}$ cho kết quả làm tròn chạm cứng đúng bằng $2{,}0$.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Đổi công bội sang r = 1/3): Tổng 1 + 1/3 + 1/9 + ... hội tụ về 1/(1-1/3) = 1,5 thay vì 2.",
+        "Kịch bản 2 (Chuỗi đan dấu r = -1/2): Tổng 1-1/2+1/4-1/8+... hội tụ về 1/(1+1/2) = 2/3."
+      ],
+      "limitations": "Quy luật hội tụ về 2 đòi hỏi mọi số hạng đều tuân theo đúng cấp số nhân $r^k$ và phép cộng vô hạn được định nghĩa theo giới hạn tổng riêng phần chuẩn (không áp dụng cho chuỗi phân kỳ được gán tổng kiểu Ramanujan)."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-019",
+      "title": "Tính tổng riêng phần chuỗi hình học S_N = 2 trừ 2^(-N) và tốc độ hội tụ",
+      "modelType": "scaling",
+      "formulaLatex": "S_N = \\sum_{k=0}^{N} \\left(\\frac{1}{2}\\right)^k = 2 - \\frac{1}{2^N} \\xrightarrow{N \\to \\infty} 2",
+      "steps": [
+        {
+          "label": "Bước 1: Tính tổng các bước đầu tiên (N = 0 đến N = 4)",
+          "expression": "S_4 = 1 + 0,5 + 0,25 + 0,125 + 0,0625 = 2 trừ 1/16",
+          "result": "1,9375 (đã đạt 96,875% giới hạn 2)",
+          "note": "Chỉ với 5 số hạng đầu tiên, tổng đã tiến sát mốc 2"
+        },
+        {
+          "label": "Bước 2: Kiểm tra tại N = 20 (mặc định của mô phỏng sim-wi-65)",
+          "expression": "S_20 = 2 trừ 1 / 2^20 = 2 trừ 1 / 1.048.576",
+          "result": "1,99999905",
+          "note": "Phần còn thiếu tới 2 nhỏ hơn một phần triệu (9,54 x 10^-7)"
+        },
+        {
+          "label": "Bước 3: Giới hạn khi N tiến ra vô cùng",
+          "expression": "S_inf = a / (1 trừ r) = 1 / (1 trừ 0,5)",
+          "result": "Chính xác bằng 2",
+          "note": "Đối lập hoàn toàn với chuỗi điều hòa H_N tăng mãi ra vô cực trong sim-wi-65"
+        }
+      ],
+      "uncertaintyRange": "Tại N = 53 trở đi, máy tính chuẩn 64 bit không còn phân biệt được S_N với giá trị 2,0 do độ phân giải dấu phẩy động.",
+      "independentCheck": "Kiểm chứng đại số: đặt S = 1 + (1/2 + 1/4 + 1/8 + ...) = 1 + (1/2) S, chuyển vế thu được (1/2) S = 1, suy ra S = 2."
+    },
+    "heroAssetId": "diag-wi-044-base12-vs-10",
+    "visualAssetIds": ["diag-wi-044-base12-vs-10", "comic-wi-20"],
+    "videoIds": [],
+    "simulationId": "sim-wi-65",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-08",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu khái niệm vô hạn, giới hạn chuỗi hội tụ và hình học fractal tự đồng dạng."
+      },
+      {
+        "lessonId": "les-04-07",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại khái niệm giới hạn và tích lũy vô hạn trong giải tích nhập môn."
+      },
+      {
+        "lessonId": "les-04-09",
+        "relation": "contrasts_case",
+        "noteVi": "Khám phá thêm các nghịch lý toán học về vô hạn như nghịch lý Zeno và chuỗi phân kỳ."
+      }
+    ],
+    "aliases": [
+      "tong vo han 1 cong 1/2 cong 1/4",
+      "chuoi hinh hoc hoi tu ve 2",
+      "nghich ly zeno chuoi vo han"
+    ],
+    "tags": ["chuỗi hình học", "hội tụ", "nghịch lý Zeno", "giới hạn"],
+    "claimIds": ["clm-wi-20-019-a", "clm-wi-20-019-b"],
+    "sourceIds": ["src-wi-74", "src-sep-philosophy", "src-wi-09"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-20-020",
+    "slug": "neu-tinh-tong-dieu-hoa-1-cong-1-phan-2-cong-1-phan-3-tien-toi-vo-cung",
+    "question": "Nếu bạn tính tổng điều hòa 1 + 1/2 + 1/3 + 1/4 + ... + 1/n tiến tới vô cùng?",
+    "groupId": "wig-20",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-02", "dom-20"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Chuỗi điều hòa phân kỳ logarit và phép chứng minh gộp nhóm của Oresme và Cauchy",
+    "hypothesisSummary": "Chứng minh chuỗi điều hòa 1 + 1/2 + 1/3 + 1/4 + ... phân kỳ ra dương vô cùng dù số hạng 1/n tiến về 0 bằng phương pháp gộp nhóm lũy thừa của 2, đồng thời định lượng tốc độ tăng cực chậm theo hàm ln(n) + gamma.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Dù mỗi số hạng cộng thêm 1/n nhỏ dần về 0, tổng điều hòa vẫn tăng vượt qua mọi con số hữu hạn tới dương vô cực?",
+        "verdictVi": "Chính xác: phép gộp nhóm theo lũy thừa của 2 của Oresme và Cauchy chứng minh mỗi nhóm (1/3+1/4, 1/5+...+1/8...) đều lớn hơn 1/2.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chỉ cần cộng khoảng 100 số hạng đầu tiên là tổng điều hòa đã vượt qua giá trị 10?",
+        "verdictVi": "Sai lầm trực giác: chuỗi tăng chậm theo hàm logarit nên tại N = 200 tổng mới đạt ~5,88 và cần tới 12.367 số hạng mới chạm mốc 10.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu thay dấu xen kẽ 1-1/2+1/3-1/4+... thì chuỗi không còn phân kỳ mà hội tụ về ln(2) ~ 0,6931?",
+        "verdictVi": "Đúng hoàn toàn: chuỗi điều hòa đan dấu hội tụ có điều kiện về ln(2) theo tiêu chuẩn Leibniz.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thay quy luật giảm hàm mũ (1/2)^k của chuỗi hình học bằng quy luật giảm hàm nghịch đảo 1/k của chuỗi điều hòa."
+      ],
+      "unchanged": [
+        "Tính tổng riêng phần H_N = sum_{k=1}^N (1/k) theo định nghĩa giới hạn chuỗi số thực."
+      ],
+      "parameters": [
+        {
+          "name": "Hằng số Euler-Mascheroni (gamma)",
+          "symbol": "gamma",
+          "value": "0,577216",
+          "unit": "không thứ nguyên",
+          "basis": "derived",
+          "sourceId": "src-wi-09"
+        },
+        {
+          "name": "Tổng điều hòa tại N = 200",
+          "symbol": "H_200",
+          "value": "5,878",
+          "unit": "không thứ nguyên",
+          "basis": "derived",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Số hạng tối thiểu để H_N vượt mốc 10",
+          "symbol": "N(H>=10)",
+          "value": "12.367",
+          "unit": "số hạng",
+          "basis": "derived",
+          "uncertainty": "H_12367 xấp xỉ 10,000043",
+          "sourceId": "src-wi-74"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tiêu chuẩn gộp nhóm Oresme và Cauchy cho sự phân kỳ của chuỗi điều hòa",
+      "Xấp xỉ tiệm cận logarit H_N ~ ln(N) + gamma",
+      "Bài toán xếp chồng sách vươn xa vô hạn (Leaning Tower of Lire)"
+    ],
+    "shortAnswer": "Trực giác dễ khiến ta đoán 1 + 1/2 + 1/3 + 1/4 + ... cũng sẽ hội tụ giống chuỗi hình học vì các số hạng sau nhỏ dần về 0. Nhưng thực tế chuỗi điều hòa này tăng mãi không có điểm dừng và tiến ra dương vô cực.\n\nDù phân kỳ tới vô cực, nó tăng chậm đến mức đáng kinh ngạc: cộng 200 số hạng đầu mới được 5,88; phải cộng tới 12.367 số hạng tổng mới vượt nổi con số 10; và để tổng chạm mốc 100 bạn cần tới hơn 10 mũ 43 số hạng.",
+    "quickLayer": "Năm 1350, nhà toán học Nicole Oresme tìm ra mẹo chứng minh tuyệt đẹp mà không cần giải tích: nhóm các phân số lại thành từng cụm dài gấp đôi nhau. Cụm (1/3 + 1/4) lớn hơn (1/4 + 1/4) = 1/2; cụm (1/5 + 1/6 + 1/7 + 1/8) lớn hơn 4 lần 1/8 = 1/2.\n\nCứ thế, dù số hạng lẻ nhỏ dần về 0, ta luôn gom được vô số cụm mới mỗi cụm đóng góp thêm lớn hơn 1/2. Cộng 1/2 mãi mãi thì tổng bắt buộc phá vỡ mọi giới hạn hữu hạn, bất chấp tốc độ chậm chạp theo đường cong logarit tự nhiên.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn chạy bộ nhưng vận tốc giảm dần theo số ngày: ngày 1 chạy 1 km, ngày 2 chạy 1/2 km, ngày 3 chạy 1/3 km... Dù mỗi ngày bước chân ngắn lại gần như bằng 0, khoảng cách vẫn tích tụ âm thầm.\n\nBí quyết nằm ở chỗ 1/k giảm quá chậm: khi bạn tăng quãng đường từ 100 lên 200 ngày, 100 số hạng thêm vào tuy nhỏ nhưng vẫn gom lại đủ đẩy tổng lên thêm khoảng $\\ln(2) \\approx 0{,}693$. Chỉ cần kiên nhẫn gấp đôi số ngày, bạn lại kiếm thêm gần 0,7 đơn vị mới.",
+      "mechanism": "Phép chứng minh gộp nhóm của Oresme (sau được Cauchy hệ thống hóa thành tiêu chuẩn ngưng tụ Cauchy) viết chuỗi điều hòa thành:\n\n$$H = 1 + \\frac{1}{2} + \\left(\\frac{1}{3} + \\frac{1}{4}\\right) + \\left(\\frac{1}{5} + \\frac{1}{6} + \\frac{1}{7} + \\frac{1}{8}\\right) + \\left(\\frac{1}{9} + ... + \\frac{1}{16}\\right) + ...$$\n\nNhóm thứ $m$ chứa đúng $2^{m-1}$ số hạng mà số nhỏ nhất chính là $\\frac{1}{2^m}$, nên tổng mỗi nhóm luôn lớn hơn $2^{m-1} \\times \\frac{1}{2^m} = \\frac{1}{2}$. Vì vậy $H_{2^m} > 1 + \\frac{m}{2}$, tăng tuyến tính theo $m$ tới vô cùng khi $m \\to \\infty$.",
+      "consequences": "Chuỗi điều hòa minh họa bài học kinh điển trong giải tích: điều kiện $a_k \\to 0$ chỉ là điều kiện CẦN để chuỗi hội tụ chứ hoàn toàn KHÔNG PHẢI điều kiện ĐỦ. Nó giải thích trực tiếp nghịch lý xếp chồng sách (Leaning Tower of Lire): nếu bạn xếp $n$ quyển sách giống hệt nhau chồng lên mép bàn từ trên xuống, quyển trên cùng có thể vươn ra ngoài mép bàn khoảng $\\frac{1}{2} H_n$, nghĩa là về lý thuyết có thể vươn xa vô hạn mà không đổ.\n\nTrong khoa học máy tính, số điều hòa $H_N \\approx \\ln N + \\gamma$ xuất hiện liên tục khi tính độ phức tạp trung bình của thuật toán Quicksort hay bài toán thu thập đủ bộ nhãn (Coupon Collector's Problem).",
+      "surprisingFinding": "Nếu bạn chỉ thay đổi nhẹ mẫu số từ bậc 1 ($1/k$) sang bậc $1{,}001$ ($1/k^{1{,}001}$), chuỗi lập tức chuyển từ phân kỳ vô hạn sang hội tụ hữu hạn! Ngược lại, ngay cả khi chỉ giữ lại tổng nghịch đảo các số nguyên tố ($1/2 + 1/3 + 1/5 + 1/7 + 1/11 + ...$), Euler chứng minh chuỗi thưa thớt đó vẫn phân kỳ ra vô cực."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Bằng cách so sánh tổng diện tích các hình chữ nhật chiều rộng 1 và chiều cao $1/k$ với tích phân $\\int_1^{N+1} \\frac{1}{x} dx = \\ln(N+1)$, ta chặn dưới được ngay $H_N > \\ln(N+1) \\to \\infty$. Chính xác hơn, hiệu số $H_N-\\ln(N)$ hội tụ về hằng số Euler-Mascheroni $\\gamma \\approx 0{,}5772156649$:\n\n$$H_N = \\ln(N) + \\gamma + \\frac{1}{2N}-\\frac{1}{12N^2} + O(N^{-4})$$\n\nSử dụng công thức tiệm cận này có thể tính ngay ngưỡng $N$ để đạt mốc $M$: $N \\approx e^{M-\\gamma}$. Để đạt $H_N \\ge 10$, ta cần $N \\approx e^{10-0{,}57721566} \\approx 12.366{,}9$, chính xác là $N = 12.367$ ($H_{12367} = 10{,}000043$). Để đạt $H_N \\ge 100$, cần $N \\approx e^{99{,}4228} \\approx 1{,}509 \\times 10^{43}$ số hạng; nếu siêu máy tính cộng $10^{12}$ số hạng mỗi giây cũng mất $4{,}8 \\times 10^{23}$ năm (gấp hàng nghìn tỷ lần tuổi vũ trụ).",
+      "sensitivityAndEdgeCases": "Trong mô phỏng sim-wi-65, tại $N = 20$, $H_{20} \\approx 3{,}5977$ (gần gấp đôi giới hạn 2 của chuỗi hình học); kéo tới $N = 200$, $H_{200} \\approx 5{,}8780$ trong khi chuỗi hình học đứng yên ở $2{,}0000$.\n\nMột biến thể thú vị là chuỗi Kempner: nếu bạn xóa bỏ khỏi chuỗi điều hòa tất cả những số tự nhiên có chứa chữ số '9' trong hệ thập phân (ví dụ bỏ $1/9, 1/19, 1/90...$), phần còn lại giảm đủ nhanh để hội tụ về khoảng $22{,}9206766$. Ngoài ra, chuỗi p tổng quát $\\sum_{k=1}^{\\infty} \\frac{1}{k^p}$ hội tụ khi và chỉ khi $p > 1$ (tại $p = 2$, bài toán Basel cho kết quả $\\frac{\\pi^2}{6} \\approx 1{,}64493$).",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Chuỗi điều hòa đan dấu 1-1/2+1/3-1/4+...): Hội tụ có điều kiện về ln(2) ~ 0,693147; theo định lý Riemann, nếu sắp xếp lại thứ tự số hạng ta có thể ép tổng hội tụ về bất kỳ số thực nào.",
+        "Kịch bản 2 (Dùng máy tính 32 bit float cộng tuần tự H_N): Khoảng quanh N ~ 2.097.152, số hạng 1/N rơi xuống dưới độ chính xác đơn float 32 bit so với tổng H_N (~15,40), khiến máy tính cho ảo giác chuỗi bị đóng băng không tăng thêm nữa dù về mặt toán học vẫn tiến ra vô cực."
+      ],
+      "limitations": "Sự phân kỳ ra vô cực chỉ đúng với phép tính số học chính xác vô hạn chữ số; trên máy tính phần cứng độ chính xác hữu hạn (như float32), sai số làm tròn khi cộng số rất nhỏ vào tổng lớn sẽ làm chuỗi ngừng tăng nhân tạo sau vài triệu bước."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-20-020",
+      "title": "Chứng minh gộp nhóm Cauchy và tính ngưỡng số hạng chuỗi điều hòa",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "H_N = \\sum_{k=1}^{N} \\frac{1}{k} \\approx \\ln(N) + \\gamma \\xrightarrow{N \\to \\infty} +\\infty",
+      "steps": [
+        {
+          "label": "Bước 1: Chứng minh gộp nhóm theo lũy thừa của 2 (Oresme-Cauchy)",
+          "expression": "H_8 = 1 + 1/2 + (1/3 + 1/4) + (1/5 + 1/6 + 1/7 + 1/8) > 1 + 1/2 + 1/2 + 1/2",
+          "result": "H_{2^m} > 1 + m/2",
+          "note": "Nhóm m gồm 2^(m-1) số hạng, mỗi số >= 1/(2^m) nên tổng nhóm luôn lớn hơn 1/2"
+        },
+        {
+          "label": "Bước 2: Kiểm tra giá trị tại N = 20 và N = 200 trong mô phỏng sim-wi-65",
+          "expression": "H_200 ~ ln(200) + 0,577216 + 1/400",
+          "result": "H_20 ~ 3,598 ; H_200 ~ 5,878",
+          "note": "Trong khi chuỗi hình học sim-wi-65 đã dừng hẳn tại 2,0000"
+        },
+        {
+          "label": "Bước 3: Tìm số hạng N tối thiểu để H_N chạm mốc 10 và mốc 100",
+          "expression": "N ~ exp(M trừ 0,577216)",
+          "result": "M = 10 cần N = 12.367 ; M = 100 cần N ~ 1,51 x 10^43",
+          "note": "Tăng trưởng hàm mũ số hạng chỉ đổi lấy tăng trưởng tuyến tính của tổng H_N"
+        }
+      ],
+      "uncertaintyRange": "Công thức ln(N) + gamma + 1/(2N) đạt độ chính xác tới 6 chữ số thập phân ngay từ N >= 20.",
+      "independentCheck": "Kiểm chứng ở N = 12.367: ln(12.367) = 9,422784, cộng gamma = 0,577216 và 1/(2 x 12.367) = 0,000040 cho H_12367 = 10,000040 (H_12366 = 9,999962 < 10)."
+    },
+    "heroAssetId": "diag-wi-044-base12-vs-10",
+    "visualAssetIds": ["diag-wi-044-base12-vs-10", "diag-wi-043-coin-streak-law"],
+    "videoIds": ["4k1jegU4Wb4"],
+    "simulationId": "sim-wi-65",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-08",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem khái niệm chuỗi vô hạn và điều kiện phân biệt chuỗi hội tụ với chuỗi phân kỳ."
+      },
+      {
+        "lessonId": "les-04-07",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại quan hệ giữa tổng rời rạc và tích phân hàm 1/x tạo nên logarit tự nhiên."
+      },
+      {
+        "lessonId": "les-04-09",
+        "relation": "contrasts_case",
+        "noteVi": "Khám phá thêm những tình huống trực giác toán học thất bại trước tính chất tiệm cận chậm."
+      }
+    ],
+    "aliases": [
+      "chuoi dieu hoa phan ky",
+      "tong 1 cong 1/2 cong 1/3 cong 1/4",
+      "chung minh gop nhom cauchy oresme"
+    ],
+    "tags": ["chuỗi điều hòa", "phân kỳ logarit", "Euler-Mascheroni", "chứng minh Oresme"],
+    "claimIds": ["clm-wi-20-020-a", "clm-wi-20-020-b"],
+    "sourceIds": ["src-wi-74", "src-wi-09", "src-sep-philosophy"],
+    "lastReviewedDate": "2026-12-05"
+  }
+]

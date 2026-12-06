@@ -1,0 +1,1433 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-013",
+    "slug": "neu-duong-kinh-ong-mach-mau-toan-than-thu-hep-con-mot-nua",
+    "question": "Nếu đường kính ống mạch máu toàn thân người thu hẹp chỉ còn một nửa?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-06",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-05"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Giới hạn vật lý có thực và mô hình thủy động lực học tuần hoàn",
+    "hypothesisSummary": "Giả định toàn bộ đường kính lòng mạch máu từ động mạch chủ, tiểu động mạch đến hệ mao mạch trong cơ thể người trưởng thành đồng loạt thu hẹp xuống còn đúng 50% kích thước ban đầu, trong khi chiều dài mạng mạch, độ nhớt huyết tương và nhu cầu cung lượng tim 5 lít/phút vẫn giữ nguyên.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Đường kính mạch giảm một nửa thì sức cản dòng máu chỉ tăng gấp 2 hoặc 4 lần?",
+        "verdictVi": "Không đúng: theo định luật Hagen-Poiseuille, sức cản tỷ lệ nghịch với lũy thừa bậc 4 của bán kính nên tăng tới 2^4 = 16 lần.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu tim giữ nguyên mức chênh lệch áp suất bơm, lưu lượng máu toàn thân tụt xuống còn 1/16 (6,25%)?",
+        "verdictVi": "Đúng: với áp suất đẩy không đổi, lưu lượng tỷ lệ thuận với r^4 nên giảm xuống còn (0,5)^4 = 1/16, tương đương 6,25% mức bình thường.",
+        "isPlausible": true
+      },
+      {
+        "label": "Tế bào hồng cầu sẽ gặp tắc nghẽn cơ học tại hệ vi mạch trước cả khi tim chạm ngưỡng quá tải?",
+        "verdictVi": "Đúng: hồng cầu người rộng khoảng 7,5 micromet vốn phải uốn dẻo để chui qua mao mạch 3,5 đến 5 micromet; thu hẹp một nửa sẽ bít tắc vi tuần hoàn.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Bán kính trong r của toàn bộ các phân nhánh mạch máu giảm xuống còn 0,5r (tương đương đường kính giảm còn 50%, tiết diện cắt ngang giảm còn 25%)."
+      ],
+      "unchanged": [
+        "Giữ nguyên tổng chiều dài hệ mạch L, độ nhớt động lực học chuẩn của máu ở mạch lớn và nhu cầu lưu lượng tưới máu khi nghỉ ngơi khoảng 5,0 lít/phút."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ số bán kính mới trên bán kính gốc",
+          "symbol": "r_1 / r_0",
+          "value": "0,5",
+          "unit": "không thứ nguyên",
+          "basis": "assumed",
+          "uncertainty": "tương ứng thu hẹp đường kính lòng mạch còn một nửa"
+        },
+        {
+          "name": "Hệ số sức cản thủy lực Hagen-Poiseuille",
+          "symbol": "R_1 / R_0",
+          "value": "16",
+          "unit": "lần",
+          "basis": "derived",
+          "uncertainty": "tính theo 1 / (0,5)^4 cho dòng chảy tầng trong ống trụ",
+          "sourceId": "src-wi-66"
+        },
+        {
+          "name": "Lưu lượng tương đối khi giữ nguyên áp suất",
+          "symbol": "Q_1 / Q_0",
+          "value": "6,25",
+          "unit": "% (1/16)",
+          "basis": "derived",
+          "sourceId": "src-wi-66"
+        },
+        {
+          "name": "Áp suất động mạch trung bình bình thường",
+          "symbol": "MAP_0",
+          "value": "93",
+          "unit": "mmHg",
+          "basis": "measured",
+          "uncertainty": "khoảng 70 đến 100 mmHg ở người trưởng thành nghỉ ngơi",
+          "sourceId": "src-wi-18"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật Hagen-Poiseuille cho dòng chảy tầng: Q = (pi . delta_P . r^4) / (8 . eta . L)",
+      "Quan hệ sức cản thủy lực lũy thừa bậc 4: R = (8 . eta . L) / (pi . r^4) tỷ lệ nghịch với r^4",
+      "Công cơ học tim bơm máu: P_mech = Q . delta_P"
+    ],
+    "shortAnswer": "Nếu toàn bộ hệ mạch máu thu hẹp đường kính xuống còn một nửa, sức cản dòng chảy không chỉ tăng gấp đôi hay gấp bốn theo tiết diện mà vọt lên tới 16 lần do quy luật lũy thừa bậc 4 trong định luật Poiseuille. Khi giữ nguyên lực bơm của tim, lưu lượng máu tưới khắp cơ thể lập tức tụt xuống chỉ còn 1/16, tức vỏn vẹn 6,25% mức bình thường.\n\nMuốn duy trì đủ 5 lít máu mỗi phút nuôi não và các tạng, trái tim buộc phải đẩy huyết áp trung bình tăng gấp 16 lần lên gần 1.500 mmHg, tương đương gần 2 khí quyển, vượt xa giới hạn cơ học của cơ tim và thành mạch.",
+    "quickLayer": "Trong ống trụ dẫn chất lỏng chảy tầng, lớp dịch sát thành ống đứng yên vì ma sát nhớt còn dòng chảy nhanh nhất nằm ở trục giữa. Khi thu hẹp bán kính xuống một nửa, cả tiết diện ống lẫn khoảng trống cho dòng chảy tự do ở lõi đều co rút đồng thời, tạo ra hiệu ứng cộng hưởng lũy thừa bậc 4 khiến lưu lượng giảm còn 1/16 (6,25%) và sức cản tăng 16 lần.\n\nThực tế sinh học còn khắc nghiệt hơn mô hình ống trơn: hồng cầu người có đường kính khoảng 7,5 micromet bình thường đã phải gấp nếp để lách qua mao mạch 4 micromet, nên việc thu hẹp một nửa sẽ làm vi tuần hoàn ngừng trệ ngay lập tức.",
+    "exploreLayer": {
+      "intuition": "Hãy thử hút một ly trà sữa đặc bằng ống hút thông thường rồi đổi sang chiếc ống hút chỉ nhỏ bằng một nửa đường kính cũ. Bạn sẽ ngạc nhiên khi thấy không chỉ tốn sức gấp đôi hay gấp bốn mà gần như hút mãi không lên.\n\nNguyên nhân là lớp chất lỏng bám sát thành ống bị hãm lại bởi độ nhớt. Khi ống hẹp đi một nửa, vùng chất lỏng ở chính giữa vốn trôi tự do bị ép sát vào vùng ma sát thành ống, khiến sức cản vọt lên gấp mười sáu lần.",
+      "mechanism": "Thủy động lực học dòng chảy tầng trong ống tròn tuân theo phương trình Hagen-Poiseuille, trong đó lưu lượng thể tích Q tỷ lệ thuận với lũy thừa bậc 4 của bán kính r. Cụ thể, nếu tiết diện hình tròn chỉ giảm 4 lần khi bán kính còn 0,5r, thì vận tốc trung bình của dòng chảy dưới cùng chênh lệch áp suất cũng giảm thêm 4 lần do độ dốc vận tốc bị nén chặt.\n\nNhân hai yếu tố đó lại, lưu lượng Q giảm còn (1/4) x (1/4) = 1/16, tức chỉ còn 6,25% lưu lượng gốc, tương ứng sức cản toàn phần R tăng đúng 2^4 = 16 lần.",
+      "consequences": "Để giữ cung lượng tim 5 lít/phút không đổi, áp suất trung bình động mạch phải tăng từ khoảng 93 mmHg lên tới gần 1.490 mmHg (gần 200 kPa). Công suất cơ học tâm thất trái phải tăng gấp 16 lần từ cỡ 1 watt lên khoảng 16 đến 20 watt liên tục, dẫn tới suy kiệt cơ tim hoặc vỡ phình động mạch.\n\nNgoài gánh nặng cho tim, đường kính mao mạch giảm từ 4 đến 8 micromet xuống còn 2 đến 4 micromet sẽ chặn đứng hồng cầu 7,5 micromet, gây thiếu máu cục bộ đa cơ quan trong vài phút.",
+      "surprisingFinding": "Cơ thể người thực tế tận dụng chính quy luật r^4 nhạy bén này để điều phối máu cực nhanh: các tiểu động mạch chỉ cần co giãn bán kính khoảng 19% đã làm thay đổi lưu lượng tới mô đích tới gấp đôi mà tim không cần thay đổi nhịp đập nhiều."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét dòng chảy tầng ổn định của chất lỏng Newton có độ nhớt $\\eta$ trong ống trụ tròn bán kính $r$, chiều dài $L$ dưới chênh áp $\\Delta P$. Tích phân phân bố vận tốc parabol $v(\\rho) = \\frac{\\Delta P}{4\\eta L}(r^2-\\rho^2)$ trên toàn tiết diện cho phương trình Hagen-Poiseuille:\n\n$$Q = \\frac{\\pi \\Delta P r^4}{8 \\eta L} \\implies R = \\frac{\\Delta P}{Q} = \\frac{8 \\eta L}{\\pi r^4}$$\n\nKhi bán kính giảm từ $r_0$ xuống $r_1 = 0,5 r_0$, tỷ số sức cản và lưu lượng lần lượt là $\\frac{R_1}{R_0} = (0,5)^{-4} = 16$ và $\\frac{Q_1}{Q_0} = (0,5)^4 = \\frac{1}{16} = 0,0625$ (tức $6,25\\%$). Để duy trì cung lượng tim nghỉ $Q_0 \\approx 5,0\\text{ L/phút} = 8,33 \\times 10^{-5}\\text{ m}^3/\\text{s}$, hiệu áp suất phải tăng từ $\\Delta P_0 \\approx 93\\text{ mmHg} \\approx 12,4\\text{ kPa}$ lên $\\Delta P_1 = 16 \\Delta P_0 \\approx 1.488\\text{ mmHg} \\approx 198,4\\text{ kPa}$. Công bơm cơ học tức thời $P_{\\text{mech}} = Q \\Delta P$ nhảy từ $\\approx 1,03\\text{ W}$ lên $\\approx 16,5\\text{ W}$.",
+      "sensitivityAndEdgeCases": "Trong hệ tuần hoàn thật, máu là chất lỏng phi Newton có độ nhớt biểu kiến thay đổi theo tốc độ cắt. Tại các vi mạch có đường kính từ $10$ đến $300\\,\\mu\\text{m}$, hiệu ứng Fahraeus-Lindqvist giúp hồng cầu dồn vào trục giữa để giảm độ nhớt biểu kiến; nhưng khi đường kính thu hẹp xuống dưới $3\\,\\mu\\text{m}$ (nghịch đảo hiệu ứng Fahraeus-Lindqvist), sức cản tăng vọt còn mạnh hơn bậc 4 do biến dạng màng hồng cầu.\n\nỞ động mạch chủ nơi số Reynolds đỉnh tâm thu vượt ngưỡng $2.000$ đến $4.000$, dòng chảy mang tính xung và nhiễu loạn cục bộ nên áp dụng mô hình sóng mạch Windkessel thay vì dòng chảy dừng thuần túy.",
+      "alternativeScenarios": [
+        "Kịch bản hẹp cục bộ 50% đường kính trên một đoạn động mạch vành dài 1 cm (thường gặp trong xơ vữa mạch vành): dù phần lớn hệ mạch giữ nguyên, đoạn hẹp ngắn có sức cản tăng 16 lần cục bộ cũng đủ làm sụt giảm mạnh lưu lượng dự trữ vành khi gắng sức.",
+        "Kịch bản tiểu động mạch giãn nhẹ bán kính thêm 19% (lên 1,19r): lưu lượng tăng gấp $(1,19)^4 \\approx 2,0$ lần nhờ cơ chế điều hòa vận mạch sinh lý bình thường của cơ trơn thành mạch."
+      ],
+      "limitations": "Mô hình Poiseuille giả định thành mạch cứng tuyệt đối, dòng chảy liên tục không có xung nhịp tim và bỏ qua mạng lưới nối tắt song song hoặc phản xạ điều chỉnh nhịp tim qua thụ thể áp suất."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-013",
+      "title": "Định lượng hệ số Poiseuille r^4 khi bán kính mạch giảm còn 0,5r",
+      "modelType": "scaling",
+      "formulaLatex": "\\frac{Q_1}{Q_0} = \\left(\\frac{r_1}{r_0}\\right)^4 \\quad ; \\quad \\frac{R_1}{R_0} = \\left(\\frac{r_0}{r_1}\\right)^4",
+      "steps": [
+        {
+          "label": "Bước 1: Tính tỷ số lưu lượng máu khi giữ nguyên chênh lệch áp suất",
+          "expression": "Q_1 / Q_0 = (0,5)^4 = 1 / 16",
+          "result": "0,0625 (tức 6,25% lưu lượng gốc)",
+          "note": "Từ 5,0 lít/phút tụt xuống chỉ còn 0,3125 lít/phút nếu tim không tăng áp suất"
+        },
+        {
+          "label": "Bước 2: Tính hệ số tăng sức cản thủy lực toàn hệ mạch",
+          "expression": "R_1 / R_0 = 1 / (0,5)^4 = 2^4",
+          "result": "16 lần",
+          "note": "Mỗi đơn vị chiều dài mạch đòi hỏi hiệu áp cao gấp 16 lần để đẩy cùng lượng máu"
+        },
+        {
+          "label": "Bước 3: Áp suất động mạch trung bình cần thiết để giữ cung lượng 5 lít/phút",
+          "expression": "MAP_1 = 93 mmHg x 16",
+          "result": "1.488 mmHg (~198,4 kPa)",
+          "note": "Gấp gần 2 lần áp suất khí quyển bề mặt Trái Đất, vượt xa ngưỡng chịu tải sinh học"
+        }
+      ],
+      "uncertaintyRange": "Từ 14 lần đến hơn 20 lần sức cản thực tế tùy mức độ phi Newton của máu và khả năng biến dạng hồng cầu qua mao mạch.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (Pa) / (m^3/s) = Pa.s/m^3; trong biểu thức 8 . eta . L / (pi . r^4), đơn vị là (Pa.s . m) / m^4 = Pa.s/m^3, khớp hoàn toàn và nhất quán với định luật Ohm thủy lực."
+    },
+    "heroAssetId": "diag-wi-096-poiseuille-vessel-flow",
+    "visualAssetIds": [
+      "diag-wi-096-poiseuille-vessel-flow",
+      "diag-wi-073-rbc-enucleated-capillary"
+    ],
+    "videoIds": [
+      "9fxm85Fy4sQ"
+    ],
+    "simulationId": "sim-wi-58",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-06-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn tập cấu tạo tim bốn ngăn, động mạch, mao mạch và cơ chế bơm máu hai vòng tuần hoàn."
+      },
+      {
+        "lessonId": "les-dd-06-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu sâu vòng áp suất thể tích tâm thất và quan hệ giữa sức cản mạch với huyết áp."
+      },
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ phương trình động lực học chất lưu nhớt chảy tầng trong ống trụ."
+      },
+      {
+        "lessonId": "les-06-11",
+        "relation": "contrasts_case",
+        "noteVi": "Xem cách hệ dẫn truyền tim điều chỉnh nhịp đập khi nhu cầu tưới máu thay đổi."
+      }
+    ],
+    "aliases": [
+      "duong kinh mach mau giam mot nua",
+      "dinh luat poiseuille r mu 4",
+      "hep mach mau luu luong con 1 phan 16"
+    ],
+    "tags": [
+      "định luật Poiseuille",
+      "lũy thừa bậc 4",
+      "hệ tuần hoàn",
+      "sức cản mạch máu"
+    ],
+    "claimIds": [
+      "clm-wi-06-013-a",
+      "clm-wi-06-013-b"
+    ],
+    "sourceIds": [
+      "src-wi-66",
+      "src-wi-18",
+      "src-nih-medline"
+    ],
+    "cautionNotice": "Lưu ý y khoa và giáo dục: Bài viết phân tích định luật thủy động lực học Hagen-Poiseuille và sinh lý tuần hoàn ở góc độ khoa học giáo dục, không thay thế tư vấn chẩn đoán tim mạch hay chỉ định điều trị y khoa. Trong thực tế lâm sàng, hẹp mạch máu cục bộ (như xơ vữa động mạch) cần được bác sĩ chuyên khoa thăm khám và xử trí kịp thời.",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-014",
+    "slug": "neu-mat-ruoi-giam-phong-to-bang-mat-dai-bang-giu-cau-truc-mat-kep",
+    "question": "Nếu mắt của loài ruồi giấm được phóng to bằng mắt đại bàng giữ nguyên cấu trúc mắt kép?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-05",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-06"
+    ],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng quang học tiến hóa về giới hạn nhiễu xạ mắt kép",
+    "hypothesisSummary": "Giả định mắt kép của ruồi giấm (vốn rộng khoảng 0,4 mm với khoảng 750 mắt đơn) được phóng đại lên kích thước tương đương nhãn cầu đại bàng đường kính khoảng 30 mm (bán kính 1,5 cm) trong khi vẫn duy trì cơ chế tạo ảnh bằng mảng các mắt đơn độc lập (ommatidia) ở bước sóng ánh sáng khả kiến 550 nm.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Phóng to mắt kép bằng mắt đại bàng sẽ giúp ruồi giấm nhìn sắc nét ngang ngửa đại bàng?",
+        "verdictVi": "Không đúng: ngay cả khi xếp dày đặc tới giới hạn nhiễu xạ tối ưu, mắt kép đường kính 3 cm vẫn mờ hơn mắt đại bàng hay mắt người từ 20 đến 40 lần.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu giữ nguyên 750 mắt đơn phóng to 75 lần, mỗi ống mắt rộng tới 1,2 mm nhưng hình ảnh vẫn chỉ có độ phân giải thô như bức ảnh 750 điểm ảnh?",
+        "verdictVi": "Đúng: phóng đồng dạng không tăng số lượng mắt đơn nên góc phân giải giữa hai điểm ảnh vẫn khoảng 5 độ, kém xa độ phân giải dưới 1 phút cung.",
+        "isPlausible": true
+      },
+      {
+        "label": "Muốn mắt kép đạt độ sắc nét ngang mắt người, đường kính mắt kép phải to hàng mét?",
+        "verdictVi": "Đúng: theo phép tính của Kirschfeld (1976), để cân bằng giữa nhiễu xạ và khoảng cách lấy mẫu, mắt kép đạt thị lực người phải có bán kính cỡ hàng mét.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đường kính mắt kép tăng từ 0,4 mm ở ruồi giấm lên 30 mm (bán kính R = 1,5 cm) tương đương kích thước nhãn cầu chim săn mồi lớn, giữ nguyên nguyên lý mỗi mắt đơn thu một hướng ánh sáng riêng."
+      ],
+      "unchanged": [
+        "Giữ nguyên bước sóng ánh sáng nhìn thấy trung bình 550 nm, định luật nhiễu xạ sóng ánh sáng qua khẩu độ tròn và tính chất quang học môi trường khí quyển."
+      ],
+      "parameters": [
+        {
+          "name": "Bán kính mắt kép giả định bằng mắt đại bàng",
+          "symbol": "R",
+          "value": "0,015",
+          "unit": "m (1,5 cm)",
+          "basis": "assumed",
+          "uncertainty": "tương đương đường kính nhãn cầu đại bàng cỡ 28 đến 35 mm"
+        },
+        {
+          "name": "Đường kính mắt đơn tối ưu cân bằng nhiễu xạ",
+          "symbol": "D_opt",
+          "value": "91",
+          "unit": "micromet",
+          "basis": "derived",
+          "uncertainty": "tính tại bước sóng lambda = 550 nm theo D_opt = sqrt(lambda . R)",
+          "sourceId": "src-wi-20"
+        },
+        {
+          "name": "Độ phân giải góc tối đa của mắt kép 3 cm",
+          "symbol": "delta_phi",
+          "value": "0,006",
+          "unit": "rad (~0,35 độ)",
+          "basis": "derived",
+          "uncertainty": "kém hơn khoảng 20 lần so với mắt người (0,00029 rad) và 40 lần so với đại bàng",
+          "sourceId": "src-wi-43"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tiêu chuẩn nhiễu xạ qua khẩu độ tròn: góc nhòe nhiễu xạ tỷ lệ với lambda / D",
+      "Hình học lấy mẫu trên mặt cầu bán kính R: góc cách giữa hai mắt đơn cạnh nhau là D / R",
+      "Điều kiện tối ưu mắt kép: D_opt xấp xỉ sqrt(lambda . R) và độ phân giải tối thiểu sqrt(lambda / R)"
+    ],
+    "shortAnswer": "Ngay cả khi mắt kép của ruồi giấm được phóng to bằng cả nhãn cầu đại bàng (đường kính 3 cm), sinh vật đó vẫn nhìn thế giới mờ nhòe hơn mắt người và đại bàng hàng chục lần. Nếu chỉ phóng đồng dạng 750 mắt đơn cũ, độ phân giải vẫn giữ nguyên ở mức 5 độ cực thô.\n\nNgay cả khi lấp đầy quả cầu 3 cm bằng hàng trăm nghìn mắt đơn siêu nhỏ, giới hạn nhiễu xạ ánh sáng ở từng thấu kính li ti buộc độ sắc nét tốt nhất cũng chỉ đạt khoảng 0,35 độ. Để mắt kép sắc nét ngang mắt người, mỗi bên mắt phải phình to tới kích thước chiếc ô tô con.",
+    "quickLayer": "Mắt đại bàng và mắt người dùng một thấu kính lớn chung cho hàng triệu tế bào cảm quang phía sau, nên giới hạn nhiễu xạ chỉ tính trên một khẩu độ đồng tử rộng vài milimet. Ngược lại, mắt kép buộc mỗi điểm ảnh phải có một ống kính riêng (ommatidium).\n\nKhi thu nhỏ từng ống kính để nhét thêm điểm ảnh lên cùng diện tích, sóng ánh sáng bị nhiễu xạ nhòe đi nhanh chóng. Bài toán giằng co giữa số lượng điểm ảnh và độ nhòe nhiễu xạ giới hạn chặt chẽ độ phân giải góc theo căn bậc hai của bán kính mắt, khiến mắt kép bất lực khi tăng kích thước.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn muốn chụp một bức ảnh phong cảnh: một người dùng một máy ảnh ống kính lớn với cảm biến 20 triệu điểm ảnh, còn người kia ghép 20.000 chiếc máy ảnh ống hút siêu nhỏ xếp trên mặt một quả bóng nhựa.\n\nMỗi chiếc ống hút quá mảnh khiến tia sáng đi qua bị loe rộng vì nhiễu xạ, làm từng điểm ảnh nhòe vào nhau. Nếu muốn ống hút đủ rộng để bớt nhòe mà vẫn đủ 20 triệu chiếc, quả bóng gắn máy ảnh sẽ nặng và to khổng lồ.",
+      "mechanism": "Ở mắt kép bán kính R, hai mắt đơn cạnh nhau có đường kính D tạo ra góc lệch hướng nhìn là D/R. Nếu muốn tăng độ phân giải bằng cách thu nhỏ D, ta vấp ngay vào giới hạn nhiễu xạ sóng ánh sáng qua lỗ tròn: mỗi mắt đơn lại nhòe theo góc lambda/D.\n\nĐiểm cân bằng tối ưu xảy ra khi góc lấy mẫu bằng góc nhiễu xạ, tức D = sqrt(lambda . R). Với R = 1,5 cm và ánh sáng 550 nm, kích thước tối ưu mỗi mắt đơn là khoảng 91 micromet, cho độ phân giải góc 0,35 độ, kém hơn mắt người (0,017 độ) hơn 20 lần.",
+      "consequences": "Nếu chỉ phóng đồng dạng mắt ruồi giấm 0,4 mm lên 30 mm, 750 mắt đơn to ra thành những ống kính rộng 1,2 mm nhưng vẫn chỉ cho 750 điểm ảnh mờ mịt. Còn nếu tái thiết kế lên mức tối ưu 91 micromet, quả mắt đường kính 3 cm vẫn chỉ đạt thị lực tương đương người cận nặng khoảng 20/400.\n\nĐó là lời giải thích tiến hóa vì sao mọi loài động vật lớn có thị lực sắc bén từ mực ống, cá, chim săn mồi đến con người đều hội tụ về thiết kế mắt thấu kính đơn kiểu máy ảnh.",
+      "surprisingFinding": "Nhờ kích thước ống kính li ti nằm sát nhau không cần xoay nhãn cầu, mắt kép lại có lợi thế trường nhìn gần 360 độ và tốc độ xử lý chớp nhoáng trên 200 khung hình/giây ở kích thước milimet, lý tưởng cho ruồi tránh cú vỗ tay."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi $R$ là bán kính cong cục bộ của mắt kép và $D$ là đường kính khẩu độ mỗi mắt đơn (facet). Khoảng cách góc giữa hai mắt đơn kề nhau trên mặt cầu là $\\Delta \\phi_{\\text{geom}} = \\frac{D}{R}$. Trong khi đó, giới hạn nhiễu xạ qua mỗi khẩu độ tròn đường kính $D$ ở bước sóng $\\lambda$ tạo ra đĩa Airy với góc bán kính đặc trưng $\\Delta \\phi_{\\text{diff}} \\approx \\frac{\\lambda}{D}$ (theo tiêu chuẩn ghép tối ưu của Barlow và Kirschfeld, $\\Delta \\phi_{\\text{geom}} = \\Delta \\phi_{\\text{diff}}$):\n\n$$\\frac{D_{\\text{opt}}}{R} \\approx \\frac{\\lambda}{D_{\\text{opt}}} \\implies D_{\\text{opt}} \\approx \\sqrt{\\lambda R}, \\quad \\Delta\\phi_{\\min} \\approx \\sqrt{\\frac{\\lambda}{R}}$$\n\nThay $R = 0,015\\text{ m}$ và $\\lambda = 5,5 \\times 10^{-7}\\text{ m}$, ta thu được $D_{\\text{opt}} \\approx \\sqrt{8,25 \\times 10^{-9}} \\approx 90,8\\,\\mu\\text{m}$ và $\\Delta\\phi_{\\min} \\approx 6,05 \\times 10^{-3}\\text{ rad} \\approx 0,347^\\circ$. Ngược lại, mắt kiểu máy ảnh có đồng tử $A = 4\\text{ mm}$ đạt giới hạn nhiễu xạ $\\Delta\\phi_{\\text{cam}} = \\frac{1,22 \\lambda}{A} \\approx 1,68 \\times 10^{-4}\\text{ rad}$ (nhỏ hơn khoảng $36$ lần).",
+      "sensitivityAndEdgeCases": "Nếu đặt mục tiêu cho mắt kép đạt độ phân giải góc $\\Delta\\phi_{\\min} = 2,9 \\times 10^{-4}\\text{ rad}$ (khoảng $1$ phút cung của mắt người), bán kính cầu mắt bắt buộc phải thỏa $R = \\frac{\\lambda}{\\Delta\\phi_{\\min}^2} \\approx \\frac{5,5 \\times 10^{-7}}{(2,9 \\times 10^{-4})^2} \\approx 6,5\\text{ m}$ theo hệ thức đẳng hướng, hoặc ít nhất cỡ $1\\text{ m}$ nếu dùng tiêu chuẩn nới lỏng nửa bước sóng cho mắt kép chồng ảnh.\n\nỞ chuồn chuồn (động vật có mắt kép sắc nét nhất), tự nhiên phải lách giới hạn này bằng cách phóng to cục bộ một vùng nhỏ hướng lên phía trước (acute zone) với bán kính cong phẳng hơn để tăng $R$ cục bộ mà không làm nặng toàn bộ đầu.",
+      "alternativeScenarios": [
+        "Kịch bản phóng đồng dạng thuần túy 75 lần (giữ 750 mắt đơn): đường kính mỗi mặt kính tăng từ 16 micromet lên 1,2 mm; nhiễu xạ giảm hẳn nhưng góc lấy mẫu giữa các ống kính giữ nguyên 5 độ, tạo hình ảnh rỗ hạt cực lớn.",
+        "Kịch bản mắt kép siêu vị trí (superposition eye) như ở bướm đêm hoặc tôm càng: nhiều thấu kính gom sáng cùng hội tụ vào một tế bào cảm quang chung để tăng độ sáng ban đêm nhưng vẫn đánh đổi độ sắc nét."
+      ],
+      "limitations": "Mô hình giả định mặt cầu đồng nhất và bỏ qua giới hạn nhiễu hạt photon trong điều kiện ánh sáng yếu cũng như chi phí năng lượng nuôi hàng trăm nghìn sợi thần kinh thị giác."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-014",
+      "title": "Tính kích thước mắt đơn tối ưu và độ phân giải mắt kép bằng mắt đại bàng",
+      "modelType": "scaling",
+      "formulaLatex": "D_{\\text{opt}} = \\sqrt{\\lambda R} \\quad ; \\quad \\Delta\\phi_{\\min} = \\sqrt{\\frac{\\lambda}{R}}",
+      "steps": [
+        {
+          "label": "Bước 1: Đường kính mắt đơn tối ưu tại bán kính R = 1,5 cm (bước sóng 550 nm)",
+          "expression": "D_opt = sqrt(5,5 x 10^-7 m x 0,015 m)",
+          "result": "~ 90,8 micromet",
+          "note": "To hơn gần 6 lần mắt đơn ruồi giấm thật (16 um) để kìm hãm nhiễu xạ"
+        },
+        {
+          "label": "Bước 2: Độ phân giải góc tốt nhất của mắt kép 3 cm",
+          "expression": "delta_phi = sqrt(5,5 x 10^-7 / 0,015)",
+          "result": "0,00605 rad (~0,35 độ hoặc 21 phút cung)",
+          "note": "Mờ hơn khoảng 21 lần so với 1 phút cung của mắt người và ~40 lần so với đại bàng"
+        },
+        {
+          "label": "Bước 3: Bán kính mắt kép cần thiết để đạt 1 phút cung (0,00029 rad)",
+          "expression": "R_human_acuity = 5,5 x 10^-7 / (2,9 x 10^-4)^2",
+          "result": "~ 6,5 m (đường kính ~13 m)",
+          "note": "Cho thấy lý do sinh vật lớn không thể tiến hóa mắt kép có thị lực cao"
+        }
+      ],
+      "uncertaintyRange": "Từ 1 m đến 6,5 m bán kính cho thị lực tương đương người tùy theo tiêu chuẩn định nghĩa ngưỡng nhiễu xạ Rayleigh hay nửa chu kỳ lưới.",
+      "independentCheck": "Kiểm chứng thứ nguyên: sqrt(m . m) = m cho D_opt; sqrt(m / m) không thứ nguyên cho góc radian. Kết quả phù hợp công trình kinh điển của Horace Barlow (1952) và Kuno Kirschfeld (1976)."
+    },
+    "heroAssetId": "diag-wi-089-abbe-diffraction-limit",
+    "visualAssetIds": [
+      "diag-wi-089-abbe-diffraction-limit",
+      "diag-wi-069-snell-refraction-eye"
+    ],
+    "videoIds": [
+      "MUWUHf-rzks"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-05-08",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu vai trò của chọn lọc tự nhiên và giới hạn vật lý lên sự tiến hóa cơ quan cảm giác."
+      },
+      {
+        "lessonId": "les-02-05",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn tập hiện tượng khúc xạ thấu kính, giao thoa và nhiễu xạ sóng ánh sáng."
+      },
+      {
+        "lessonId": "les-06-08",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh cấu trúc mắt thấu kính đơn ở người với mắt kép ở côn trùng."
+      },
+      {
+        "lessonId": "les-02-24",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ khẩu độ ống kính và độ phân giải trong quang học máy ảnh."
+      }
+    ],
+    "aliases": [
+      "mat kep ruoi giam phong to bang mat dai bang",
+      "gioi han nhieu xa mat kep",
+      "mat con trung to bang mat nguoi"
+    ],
+    "tags": [
+      "mắt kép côn trùng",
+      "giới hạn nhiễu xạ",
+      "quang học sinh học",
+      "tiến hóa hội tụ"
+    ],
+    "claimIds": [
+      "clm-wi-06-014-a",
+      "clm-wi-06-014-b"
+    ],
+    "sourceIds": [
+      "src-wi-20",
+      "src-wi-14",
+      "src-wi-43"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-015",
+    "slug": "neu-chiec-cau-thep-dai-100m-nhan-ban-dung-ty-le-len-1000m",
+    "question": "Nếu một chiếc cầu thép dài 100 m nhân bản đúng tỷ lệ lên dài 1.000 m?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02"
+    ],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng cơ học kết cấu về quy luật bình phương lập phương",
+    "hypothesisSummary": "Giả định lấy bản vẽ thiết kế của một cây cầu dầm giàn thép dài 100 m đang hoạt động an toàn rồi phóng đại tất cả các chiều dài, chiều rộng, chiều cao và bề dày bản thép lên đúng 10 lần thành cây cầu dài 1.000 m bằng cùng loại thép kết cấu, dưới tác dụng của trọng trường Trái Đất 9,81 m/s^2.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Khi phóng to đồng dạng 10 lần, cả dầm thép lẫn tải trọng đều to gấp 10 lần nên cầu mới vẫn bền hệt cầu cũ?",
+        "verdictVi": "Không đúng: khối lượng tự thân tăng 10^3 = 1.000 lần trong khi tiết diện chịu lực chỉ tăng 10^2 = 100 lần, làm ứng suất tự trọng tăng 10 lần.",
+        "isPlausible": false
+      },
+      {
+        "label": "Cây cầu 1.000 m sẽ sập gãy ngay dưới trọng lượng bản thân mà chưa cần bất kỳ chiếc xe nào chạy qua?",
+        "verdictVi": "Đúng: cầu thép thông thường có hệ số an toàn khoảng 1,7 đến 2,5 nên ứng suất tăng 10 lần lập tức vượt giới hạn chảy và giới hạn bền kéo của thép.",
+        "isPlausible": true
+      },
+      {
+        "label": "Độ võng đàn hồi ở giữa nhịp cầu tăng lên tới 100 lần, tương đương tỷ lệ võng trên chiều dài nhịp tăng 10 lần?",
+        "verdictVi": "Đúng: theo lý thuyết dầm Euler-Bernoulli, độ võng tự trọng tỷ lệ với L^2 nên khi L = 10, độ võng tuyệt đối vọt lên gấp 100 lần.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Toàn bộ kích thước hình học ba chiều của cây cầu dầm thép nhịp 100 m được nhân đồng dạng với hệ số L = 10 lên nhịp 1.000 m."
+      ],
+      "unchanged": [
+        "Giữ nguyên vật liệu thép kết cấu (khối lượng riêng 7.850 kg/m^3, mô đun đàn hồi 200 GPa, giới hạn chảy 250 đến 355 MPa) và gia tốc trọng trường 9,81 m/s^2."
+      ],
+      "parameters": [
+        {
+          "name": "Hệ số phóng đại kích thước cầu",
+          "symbol": "L",
+          "value": "10",
+          "unit": "lần",
+          "basis": "assumed",
+          "uncertainty": "tăng chiều dài nhịp từ 100 m lên 1.000 m"
+        },
+        {
+          "name": "Hệ số tăng khối lượng thép bản thân",
+          "symbol": "M_1 / M_0",
+          "value": "1.000",
+          "unit": "lần",
+          "basis": "derived",
+          "sourceId": "src-wi-27"
+        },
+        {
+          "name": "Hệ số tăng diện tích tiết diện chịu lực",
+          "symbol": "A_1 / A_0",
+          "value": "100",
+          "unit": "lần",
+          "basis": "derived",
+          "sourceId": "src-wi-27"
+        },
+        {
+          "name": "Hệ số tăng ứng suất tự trọng và giới hạn chảy thép",
+          "symbol": "sigma_1 / sigma_0",
+          "value": "10",
+          "unit": "lần",
+          "basis": "derived",
+          "uncertainty": "giới hạn chảy thép thường 250 đến 355 MPa so với hệ số an toàn 1,7 đến 2,5",
+          "sourceId": "src-wi-10"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Quy luật bình phương lập phương: thể tích và trọng lượng tăng L^3 (1.000x), tiết diện chịu lực tăng L^2 (100x)",
+      "Ứng suất nén và uốn do tự trọng trong dầm tỷ lệ tuyến tính với hệ số phóng đại L (10x)",
+      "Độ võng đàn hồi của dầm tự mang tải tỷ lệ với L^2 (100x)"
+    ],
+    "shortAnswer": "Cây cầu thép 1.000 m phóng đại y nguyên tỷ lệ từ cầu 100 m sẽ gãy sập ngay dưới chính sức nặng của bản thân nó trước khi kịp thông xe. Khi mọi kích thước tăng 10 lần, diện tích mặt cắt thép chịu lực tăng 100 lần nhưng khối lượng thép cần nâng đỡ lại vọt lên tới 1.000 lần.\n\nSự chênh lệch giữa tăng 1.000 lần tải trọng và tăng 100 lần sức gánh khiến ứng suất trong từng thanh dầm tăng đúng 10 lần, dễ dàng xé toạc giới hạn chảy của thép kết cấu và làm độ võng giữa nhịp tăng tới 100 lần.",
+    "quickLayer": "Trong kỹ thuật kết cấu, bạn không thể lấy mô hình nhỏ rồi bấm nút phóng to để xây công trình khổng lồ. Theo quy luật bình phương lập phương của Galileo, khi phóng đại 10 lần, diện tích tiết diện dầm cột chỉ tăng theo bình phương (100 lần) trong khi trọng lượng vật liệu lại tăng theo lập phương (1.000 lần).\n\nHệ quả là mỗi centimet vuông thép trên cầu 1.000 m phải cõng sức nặng gấp 10 lần so với cầu 100 m. Đó chính là lý do các cầu nhịp siêu dài ngoài đời thực không bao giờ là cầu dầm đặc phóng to mà buộc phải chuyển sang cầu dây văng hoặc cầu treo parabol.",
+    "exploreLayer": {
+      "intuition": "Hãy thử cầm một thanh thước nhựa dài 20 cm theo phương ngang: nó đứng thẳng tắp gần như không cong. Nhưng nếu phóng to mọi chiều của thanh nhựa đó lên 10 lần thành chiếc xà dài 2 m dày gấp 10 lần bằng đúng loại nhựa cũ, bạn sẽ thấy nó oằn võng rõ rệt ngay khi vừa nhấc lên.\n\nNguyên nhân không phải vì nhựa yếu đi, mà vì sức nặng tăng lên một nghìn lần nhanh hơn gấp bội so với độ dày tăng sức chịu uốn.",
+      "mechanism": "Xét một dầm cầu tựa hai đầu dài l có tiết diện rộng b, cao h. Khi nhân bản tỷ lệ với hệ số L = 10, trọng lượng phân bố trên mỗi mét dài tăng tỷ lệ với diện tích tiết diện (100 lần), đồng thời chiều dài nhịp tăng 10 lần nên tổng trọng lượng cầu tăng 1.000 lần.\n\nMô men uốn lớn nhất ở giữa nhịp tỷ lệ với tổng trọng lượng nhân chiều dài nhịp (tăng 10.000 lần), trong khi mô đun chống uốn mặt cắt chỉ tăng L^3 (1.000 lần). Chia hai đại lượng cho nhau, ứng suất uốn từ tự trọng tăng đúng 10 lần, còn độ võng giữa nhịp vọt lên 100 lần.",
+      "consequences": "Các cây cầu dầm thép thông thường được thiết kế với ứng suất làm việc bằng khoảng 40% đến 60% giới hạn chảy của thép (250 đến 355 MPa). Khi ứng suất tự trọng nhân lên 10 lần, thanh thép rơi vào trạng thái biến dạng dẻo và đứt gãy ngay khi tháo giàn giáo.\n\nĐể vượt sông hay eo biển rộng 1.000 m đến 2.000 m (như cầu Akashi Kaikyo nhịp chính 1.991 m hay cầu Cổng Vàng 1.280 m), kỹ sư phải bỏ kết cấu dầm tự mang nặng nề, thay bằng cáp thép cường độ siêu cao treo rủ mặt cầu nhẹ nhàng theo đường parabol.",
+      "surprisingFinding": "Ngay cả khi đổi sang cầu dây treo bằng thép siêu cường độ 1.800 MPa, chiều dài nhịp cầu vẫn có một trần giới hạn tự nhiên gọi là chiều dài đứt tự thân: ở quy mô hơn 5 đến 10 kilomet, sợi cáp thép sẽ tự đứt dưới trọng lượng chính nó ngay cả khi không treo bất kỳ mặt cầu nào."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo lý thuyết uốn dầm Euler-Bernoulli cho dầm tiết diện đều đồng nhất chịu tải trọng bản thân phân bố đều $q = \\rho g A$, khi phóng đại mọi kích thước tuyến tính theo hệ số $L$: tiết diện $A \\propto L^2$, mô men quán tính tiết diện $I \\propto L^4$, và mô đun chống uốn $W_z = \\frac{I}{y_{\\max}} \\propto L^3$. Chiều dài nhịp $l \\propto L$ nên mô men uốn cực đại giữa nhịp $M_{\\max} = \\frac{q l^2}{8} \\propto L^2 \\cdot L^2 = L^4$.\n\nDo đó ứng suất uốn cực đại do tự trọng tăng tỷ lệ thuận với $L$:\n\n$$\\sigma_{\\max} = \\frac{M_{\\max}}{W_z} \\propto \\frac{L^4}{L^3} = L \\implies \\text{với } L = 10, \\quad \\sigma_1 = 10 \\sigma_0$$\n\nTương tự, độ võng đàn hồi cực đại ở giữa nhịp là $\\delta_{\\max} = \\frac{5 q l^4}{384 E I} \\propto \\frac{L^2 \\cdot L^4}{L^4} = L^2$. Khi $L = 10$, độ võng $\\delta_1$ tăng $100$ lần và độ võng tương đối $\\delta_{\\max} / l$ tăng $10$ lần.",
+      "sensitivityAndEdgeCases": "Nếu chiếc cầu 100 m ban đầu là giàn thép rỗng rất nhẹ được tối ưu hóa chỉ chịu tải xe cộ nặng hơn tự trọng cầu, việc phóng lên 1.000 m làm tỷ trọng tĩnh tải bản thân lấn át hoàn toàn hoạt tải xe cộ. Ngược lại, ngay cả khi tăng độ dày dầm lên mà giữ nguyên vật liệu, mỗi phần thép thêm vào lại tự cộng thêm trọng lượng theo quy luật hàm mũ tương tự tòa nhà chọc trời.\n\nNgoài độ bền kéo, các thanh giàn chịu nén trên nhịp dài còn đối mặt nguy cơ mất ổn định oằn Euler và cộng hưởng khí động học do gió xoáy Karman (như bài học cầu Tacoma Narrows năm 1940).",
+      "alternativeScenarios": [
+        "Kịch bản giữ nguyên dầm cầu bằng cách chuyển sang vật liệu sợi carbon hoặc hợp kim titan: độ bền riêng cao hơn thép thường giúp kéo dài nhịp cực đại lý thuyết, nhưng chi phí và độ giòn đứt gãy hạn chế ứng dụng đại trà.",
+        "Kịch bản thay đổi kiến trúc sang cầu treo dây võng hoặc cầu dây văng nhiều nhịp (như cầu cạn Millau cao 343 m): chia nhỏ nhịp dầm cần nâng đỡ xuống còn vài trăm mét mỗi khoang trong khi dồn toàn bộ lực kéo dọc trục lên cáp thép cường độ cao."
+      ],
+      "limitations": "Mô hình tỷ lệ đồng dạng bỏ qua tải trọng gió ngang, dao động nhiệt giãn nở dài hàng chục centimet và tải trọng động từ đoàn tàu hoặc xe tải nặng."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-015",
+      "title": "Định lượng quy luật bình phương lập phương cho cầu thép phóng đại 10 lần",
+      "modelType": "scaling",
+      "formulaLatex": "\\frac{M_1}{M_0} = L^3 \\quad ; \\quad \\frac{A_1}{A_0} = L^2 \\quad ; \\quad \\frac{\\sigma_1}{\\sigma_0} = L \\quad ; \\quad \\frac{\\delta_1}{\\delta_0} = L^2",
+      "steps": [
+        {
+          "label": "Bước 1: Tính mức tăng khối lượng bản thân và tiết diện thép ở L = 10",
+          "expression": "M_1 / M_0 = 10^3 ; A_1 / A_0 = 10^2",
+          "result": "Khối lượng tăng 1.000 lần | Tiết diện tăng 100 lần",
+          "note": "Trọng lượng cần gánh tăng nhanh hơn tiết diện gánh đúng 10 lần"
+        },
+        {
+          "label": "Bước 2: Tính mức tăng ứng suất tự trọng trong thanh dầm",
+          "expression": "sigma_1 / sigma_0 = (L^2 x L^2) / L^3 = 10^4 / 10^3",
+          "result": "10 lần",
+          "note": "Ứng suất làm việc ~120 MPa vọt lên ~1.200 MPa, vượt xa giới hạn chảy thép 250 đến 355 MPa"
+        },
+        {
+          "label": "Bước 3: Tính mức tăng độ võng đàn hồi ở giữa nhịp 1.000 m",
+          "expression": "delta_1 / delta_0 = (10^2 x 10^4) / 10^4 = 10^2",
+          "result": "100 lần (độ võng tương đối delta/l tăng 10 lần)",
+          "note": "Nếu cầu 100 m võng 5 cm thì cầu 1.000 m sẽ võng tới 5 m trước khi gãy dẻo"
+        }
+      ],
+      "interactiveInputs": [
+        {
+          "key": "scaleFactor",
+          "label": "Hệ số phóng đại chiều dài nhịp cầu L",
+          "min": 1,
+          "max": 15,
+          "step": 0.5,
+          "defaultValue": 10,
+          "unit": "lần"
+        }
+      ],
+      "computePreset": "square_cube_scaling",
+      "outputLabel": "Hệ số khối lượng và ứng suất tự trọng",
+      "outputUnit": "lần",
+      "uncertaintyRange": "Hệ số an toàn cầu thép thường từ 1,7 đến 2,5 tùy loại thép A36 (250 MPa) hay S355 (355 MPa) và tỷ trọng tĩnh tải trên tổng tải trọng.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (N/m . m^2) / m^3 = N/m^2 = Pa cho ứng suất; (N/m . m^4) / (Pa . m^4) = m cho độ võng, chuẩn xác theo lý thuyết uốn dầm."
+    },
+    "heroAssetId": "diag-wi-015-square-cube-giant",
+    "visualAssetIds": [
+      "diag-wi-015-square-cube-giant",
+      "diag-wi-116-millennium-bridge-resonance"
+    ],
+    "videoIds": [
+      "DX_zkaK5PaI"
+    ],
+    "simulationId": "sim-wi-06",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-02",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn tập cấu trúc cầu dầm, cầu vòm, cầu treo và cách truyền lực xuống trụ móng."
+      },
+      {
+        "lessonId": "les-22-05",
+        "relation": "explains_mechanism",
+        "noteVi": "Khám phá cầu dây văng và nguyên lý phân bố lực kéo nén trên nhịp cầu dài."
+      },
+      {
+        "lessonId": "les-22-15",
+        "relation": "contrasts_case",
+        "noteVi": "Xem thêm bài toán cộng hưởng gió và bộ giảm chấn trên các công trình nhịp lớn."
+      },
+      {
+        "lessonId": "les-dd-22-05",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ giới hạn mỏi, ứng suất vật liệu và mô hình phân tích phần tử hữu hạn."
+      }
+    ],
+    "aliases": [
+      "cau thep 100m phong to len 1000m",
+      "quy luat binh phuong lap phuong xay cau",
+      "gioi han nhip cau dam thep"
+    ],
+    "tags": [
+      "cầu thép",
+      "quy luật bình phương lập phương",
+      "ứng suất kết cấu",
+      "cơ học công trình"
+    ],
+    "claimIds": [
+      "clm-wi-06-015-a",
+      "clm-wi-06-015-b"
+    ],
+    "sourceIds": [
+      "src-wi-27",
+      "src-wi-10"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-016",
+    "slug": "neu-phoi-nguoi-khong-co-phe-nang-ma-chi-la-tui-tron",
+    "question": "Nếu diện tích bề mặt của hai lá phổi người không có phế nang li ti mà chỉ là túi trơn?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-06",
+    "secondaryDomainIds": [
+      "dom-05",
+      "dom-02"
+    ],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng sinh lý hô hấp về hình học diện tích trao đổi khí",
+    "hypothesisSummary": "Giả định hai lá phổi của một người trưởng thành giữ nguyên tổng thể tích khoang ngực (khoảng 3 lít lúc nghỉ đến 6 lít khi hít tối đa) nhưng mất hoàn toàn cấu trúc phân nhánh 23 thế hệ phế quản và khoảng 480 triệu phế nang, biến thành hai túi khí rỗng có bề mặt trong trơn nhẵn.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Nếu giữ nguyên thể tích không khí hít vào 500 mL mỗi nhịp thở, cơ thể vẫn lấy đủ oxy khi ngồi yên?",
+        "verdictVi": "Không đúng: diện tích tiếp xúc với máu tụt giảm hơn 500 đến 700 lần khiến tốc độ khuếch tán oxy xuống dưới 2% nhu cầu chuyển hóa cơ bản ngay cả lúc nằm im.",
+        "isPlausible": false
+      },
+      {
+        "label": "Diện tích bề mặt trao đổi khí giảm từ cỡ nửa sân quần vợt (~70 đến 100 m^2) xuống còn nhỏ hơn mặt một chiếc bàn học (< 0,2 m^2)?",
+        "verdictVi": "Đúng: hai túi cầu 1,5 đến 3 lít chỉ có tổng diện tích vỏ khoảng 0,12 đến 0,20 m^2, mất đi hơn 99,8% bề mặt hô hấp.",
+        "isPlausible": true
+      },
+      {
+        "label": "Một số loài lưỡng cư như ếch nhái vẫn sống được với phổi dạng túi trơn nhờ trao đổi khí thêm qua da ẩm?",
+        "verdictVi": "Đúng: động vật biến nhiệt tiêu thụ oxy thấp hơn động vật đẳng nhiệt cỡ 10 lần và bổ sung bằng hô hấp qua da.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Loại bỏ toàn bộ tiểu phế quản tận và khoảng 480 triệu phế nang, thay hai lá phổi bằng hai túi cầu vách trơn có tổng thể tích tương đương."
+      ],
+      "unchanged": [
+        "Giữ nguyên nhu cầu oxy cơ bản khi nghỉ của người trưởng thành (~250 mL O2/phút), độ dày màng phế nang mao mạch (~0,5 micromet) và chênh áp phân áp oxy giữa khí phế nang với máu tĩnh mạch."
+      ],
+      "parameters": [
+        {
+          "name": "Diện tích trao đổi khí phổi người bình thường",
+          "symbol": "A_normal",
+          "value": "70 đến 100",
+          "unit": "m^2",
+          "basis": "measured",
+          "uncertainty": "tương ứng khoảng 480 triệu phế nang ở người trưởng thành",
+          "sourceId": "src-wi-18"
+        },
+        {
+          "name": "Diện tích vỏ hai túi cầu trơn ở thể tích nghỉ (~3 lít)",
+          "symbol": "A_smooth",
+          "value": "0,12",
+          "unit": "m^2",
+          "basis": "derived",
+          "uncertainty": "khoảng 0,12 đến 0,20 m^2 tùy tính tại dung tích cặn chức năng 3 L hay dung tích toàn phổi 6 L"
+        },
+        {
+          "name": "Nhu cầu oxy cơ bản lúc nghỉ ngơi",
+          "symbol": "VO2_rest",
+          "value": "250",
+          "unit": "mL/phút",
+          "basis": "measured",
+          "sourceId": "src-wi-45"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật khuếch tán Fick: tốc độ truyền khí tỷ lệ thuận với diện tích bề mặt A và chênh lệch phân áp, tỷ lệ nghịch với độ dày màng",
+      "Hình học fractal phân nhánh và đóng gói cầu tối đa hóa tỷ số diện tích trên thể tích (S/V)",
+      "Cân bằng chuyển hóa hiếu khí ở động vật đẳng nhiệt"
+    ],
+    "shortAnswer": "Con người sẽ ngạt thở và mất ý thức chỉ trong vòng vài phút ngay cả khi đang nằm bất động và hít thở hết sức. Hai lá phổi bình thường không phải là hai quả bóng rỗng mà được gấp nếp thành gần nửa tỷ túi khí li ti gọi là phế nang, trải rộng tới 70 đến 100 mét vuông, tương đương diện tích một căn hộ rộng.\n\nKhi biến thành hai túi trơn cùng thể tích, diện tích trao đổi khí tụt giảm hơn 600 đến 700 lần xuống còn chưa đầy 0,2 mét vuông, chỉ đủ khuếch tán chưa tới 2% lượng oxy tối thiểu để duy trì sự sống.",
+    "quickLayer": "Theo định luật khuếch tán Fick, lượng oxy đi từ không khí vào máu mỗi giây tỷ lệ thuận trực tiếp với diện tích màng tiếp xúc. Hai lá phổi khỏe mạnh nén vừa vặn trong lồng ngực 3 đến 6 lít nhưng chứa tới 480 triệu phế nang, mở ra bề mặt khuếch tán rộng cỡ 70 đến 100 m^2.\n\nNếu xóa sạch hệ phế nang để lại hai túi rỗng trơn nhẵn, diện tích màng giảm xuống mức xấp xỉ hai tờ giấy khổ A2. Tốc độ thấm oxy giảm hàng trăm lần khiến não bộ thiếu oxy cấp tính chỉ sau 1 đến 2 phút dù không khí vẫn ra vào lồng ngực bình thường.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn muốn làm khô thật nhanh một xô nước đầy 5 lít bằng ánh nắng mặt trời. Nếu đổ nước vào một chiếc chậu sâu lòng trơn láng, nước bốc hơi rất chậm qua mặt thoáng bé xíu.\n\nNhưng nếu thấm toàn bộ lượng nước đó vào hàng nghìn chiếc khăn mỏng rồi giăng kín cả một sân phơi rộng 80 mét vuông, nước sẽ bay hơi nhanh hơn gấp hàng trăm lần. Phế nang chính là cách tự nhiên giăng sân phơi oxy khổng lồ bên trong lồng ngực chật hẹp.",
+      "mechanism": "Phế quản chia nhánh 23 lần như tán cây ngược để dẫn không khí tới khoảng 480 triệu phế nang đường kính chỉ 0,2 milimet, bọc kín bởi mạng lưới mao mạch mỏng 0,5 micromet. Nhờ đóng gói hàng trăm triệu quả cầu nhỏ, tỷ số diện tích trên thể tích tăng vọt lên hàng trăm lần.\n\nTrong mô hình túi trơn 3 lít (1,5 lít mỗi bên phổi lúc nghỉ), bán kính mỗi túi cầu là 7,1 cm cho tổng diện tích chưa tới 0,13 m^2. Vì phân áp oxy và độ dày màng không đổi, lưu lượng khuếch tán giảm đúng theo tỷ số diện tích, tức mất đi hơn 99,8% công suất.",
+      "consequences": "Khả năng khuếch tán oxy tối đa của phổi bình thường vượt quá 3.000 mL/phút khi chạy bộ để dự phòng an toàn cho mức nghỉ 250 mL/phút. Khi diện tích giảm khoảng 600 đến 700 lần, tốc độ khuếch tán tối đa rơi xuống chỉ còn khoảng 1 đến 4 mL/phút, đồng thời khí CO2 ứ đọng gây toan hô hấp nghiêm trọng.\n\nĐây cũng là lý do các bệnh lý phá hủy vách phế nang như khí phế thũng (emphysema) làm nhiều phế nang nhỏ sáp nhập thành túi khí lớn trơn hơn, khiến người bệnh khó thở nặng dù thể tích phổi vẫn to.",
+      "surprisingFinding": "Loài ếch và kỳ giông thực sự sở hữu phổi giống chiếc túi đơn giản khá trơn, nhưng chúng sống khỏe vì là động vật máu lạnh cần ít oxy hơn động vật có vú tới 10 lần và có thể hấp thụ thêm một nửa lượng oxy qua lớp da ẩm mỏng."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo định luật khuếch tán Fick thứ nhất áp dụng cho màng hô hấp, lưu lượng oxy khuếch tán $\\dot{V}_{O_2}$ được xác định bởi:\n\n$$\\dot{V}_{O_2} = D_{L,O_2} \\cdot (P_{A,O_2}-P_{\\bar{c},O_2}) = \\frac{k_{O_2} \\cdot A}{T} \\cdot \\Delta P$$\n\nTrong đó $A$ là diện tích màng trao đổi, $T \\approx 0,5\\,\\mu\\text{m}$ là bề dày hàng rào khí máu và $\\Delta P \\approx 60\\text{ mmHg}$ lúc nghỉ. Với phổi người trưởng thành có tổng thể tích dung tích cặn chức năng $V_{\\text{FRC}} \\approx 3\\text{ L} = 3 \\times 10^{-3}\\text{ m}^3$ chia đều hai lá ($1,5 \\times 10^{-3}\\text{ m}^3$ mỗi bên), giả sử mỗi túi trơn là hình cầu có bán kính $r = \\left(\\frac{3 V_1}{4\\pi}\\right)^{1/3} \\approx 0,071\\text{ m}$, tổng diện tích hình học hai túi cầu là:\n\n$$A_{\\text{smooth}} = 2 \\times 4\\pi r^2 \\approx 0,127\\text{ m}^2$$\n\nSo với diện tích phế nang thực tế $A_{\\text{real}} \\approx 75\\text{ đến }100\\text{ m}^2$ (theo đo đạc hình thái học của Ochs và cộng sự, 2004, với khoảng $480$ triệu phế nang), diện tích hiệu dụng giảm $590$ đến $790$ lần (hoặc hơn $700$ lần nếu trừ vùng mô liên kết không chứa mao mạch, còn dưới $0,1\\text{ m}^2$). Năng lực khuếch tán tối đa từ cỡ $3.000\\text{ mL/phút}$ tụt xuống còn khoảng $3,8\\text{ đến }5\\text{ mL/phút}$, chỉ đáp ứng chưa tới $2\\%$ mức nghỉ $250\\text{ mL/phút}$.",
+      "sensitivityAndEdgeCases": "Ngay cả khi người giả định hít thở oxy tinh khiết 100% ở áp suất 1 atm (tăng $P_{A,O_2}$ từ ~100 mmHg lên ~673 mmHg, tức tăng $\\Delta P$ khoảng $11$ lần), lượng oxy khuếch tán qua túi trơn vẫn chỉ đạt vài chục mL/phút, vẫn thiếu hụt gần 5 đến 10 lần so với nhu cầu sống cơ bản.\n\nNgoài ra, ở thể tích túi lớn với bán kính cong $r = 7\\text{ cm}$, áp suất Laplace $P = 2\\gamma/r$ để giữ túi không xẹp trở nên rất nhỏ so với phế nang $0,1\\text{ mm}$; thực tế chất hoạt diện phổi (surfactant) chỉ thật sự thiết yếu để chống xẹp cho hàng trăm triệu quả cầu siêu nhỏ.",
+      "alternativeScenarios": [
+        "Kịch bản phổi chim (hệ ống dẫn khí xuyên thẳng parabranchi thông khí một chiều): thay vì túi cụt phế nang, phổi chim dẫn dòng khí tươi đi một chiều liên tục qua mạng lưới mao mạch khí giúp tăng hiệu suất lấy oxy ở độ cao lớn.",
+        "Kịch bản động vật biến nhiệt kích thước nhỏ (ếch đồng): phổi dạng túi có vách ngăn thô chỉ đạt tỷ số S/V nhỏ, nhưng nhờ thân nhiệt thấp và trao đổi khí qua da ẩm nên không cần cấu trúc phân nhánh 23 bậc."
+      ],
+      "limitations": "Phép tính hình cầu giả định toàn bộ bề mặt túi trơn đều được tưới máu mao mạch đồng đều và không tính khoảng không gian chết sinh lý trong khí quản; thực tế túi lớn còn bị phân tầng khí chậm ở vùng trung tâm túi."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-016",
+      "title": "So sánh diện tích bề mặt và công suất khuếch tán giữa phổi thật và túi trơn",
+      "modelType": "scaling",
+      "formulaLatex": "A_{\\text{sphere}} = 4\\pi \\left(\\frac{3V}{4\\pi}\\right)^{2/3} \\quad ; \\quad \\dot{V}_{O_2} \\propto A",
+      "steps": [
+        {
+          "label": "Bước 1: Bán kính và diện tích bề mặt của hai túi cầu trơn (1,5 lít/bên)",
+          "expression": "r = (3 x 0,0015 / 4pi)^(1/3) = 0,071 m ; A_2 = 2 x 4pi x (0,071)^2",
+          "result": "~ 0,127 m^2 (trừ phần mô trơ còn < 0,1 m^2)",
+          "note": "Kể cả khi hít tối đa lên 6 lít tổng thể tích, diện tích hai túi chỉ đạt ~0,20 m^2"
+        },
+        {
+          "label": "Bước 2: Tỷ lệ sụt giảm diện tích so với phổi có 480 triệu phế nang (~75 m^2)",
+          "expression": "A_normal / A_smooth = 75 / 0,10",
+          "result": "Giảm khoảng 600 đến hơn 750 lần",
+          "note": "Mất đi trên 99,8% bề mặt trao đổi oxy với máu"
+        },
+        {
+          "label": "Bước 3: Ước lượng lưu lượng oxy khuếch tán tối đa còn lại",
+          "expression": "VO2_max_smooth = 3.000 mL/phut / 750",
+          "result": "~ 4 mL/phút (so với nhu cầu nghỉ 250 mL/phút)",
+          "note": "Thiếu hụt hơn 98% lượng oxy cần thiết để duy trì chuyển hóa cơ bản"
+        }
+      ],
+      "uncertaintyRange": "Từ 350 lần đến hơn 800 lần suy giảm diện tích tùy chọn giá trị tham chiếu diện tích phổi 70 hay 100 m^2 và trạng thái hít hay thở ra.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (m^3)^(2/3) = m^2 cho diện tích cầu; 480 triệu phế nang đường kính 0,2 mm có tổng diện tích cầu phần mở khoảng 70 đến 90 m^2, khớp số liệu giải phẫu chuẩn."
+    },
+    "heroAssetId": "diag-wi-103-avian-unidirectional-lung",
+    "visualAssetIds": [
+      "diag-wi-103-avian-unidirectional-lung",
+      "diag-wi-066-cell-diffusion-scaling"
+    ],
+    "videoIds": [
+      "9fxm85Fy4sQ"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-06-02",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn tập cấu tạo phổi, đường dẫn khí và cơ chế trao đổi oxy, CO2 tại phế nang."
+      },
+      {
+        "lessonId": "les-06-12",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu sức căng bề mặt phế nang, vai trò chất hoạt diện surfactant và khuếch tán khí."
+      },
+      {
+        "lessonId": "les-dd-06-03",
+        "relation": "applies_principle",
+        "noteVi": "Xem đường cong phân ly hemoglobin và cân bằng thông khí tưới máu trong hô hấp."
+      },
+      {
+        "lessonId": "les-05-02",
+        "relation": "contrasts_case",
+        "noteVi": "Liên hệ nhu cầu oxy cuối chuỗi hô hấp tế bào để tạo ATP trong ty thể."
+      }
+    ],
+    "aliases": [
+      "phoi nguoi khong co phe nang",
+      "dien tich be mat phe nang 70 m2",
+      "neu phoi la tui tron"
+    ],
+    "tags": [
+      "phế nang phổi",
+      "trao đổi khí",
+      "định luật Fick",
+      "diện tích trên thể tích"
+    ],
+    "claimIds": [
+      "clm-wi-06-016-a",
+      "clm-wi-06-016-b"
+    ],
+    "sourceIds": [
+      "src-wi-18",
+      "src-wi-45",
+      "src-nih-medline"
+    ],
+    "cautionNotice": "Lưu ý y khoa và giáo dục: Bài viết mô hình hóa sinh lý hô hấp và định luật khuếch tán Fick nhằm mục đích giáo dục khoa học, không thay thế tư vấn chuyên khoa hô hấp hoặc chẩn đoán lâm sàng các bệnh lý làm suy giảm diện tích phế nang (như khí phế thũng hay xơ phổi).",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-017",
+    "slug": "neu-ruot-non-nguoi-trai-phang-khong-co-nhung-mao-va-nep-gap",
+    "question": "Nếu toàn bộ ruột non người trải phẳng không có nhung mao và nếp gấp?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-06",
+    "secondaryDomainIds": [
+      "dom-05",
+      "dom-03"
+    ],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng giải phẫu sinh lý về khuếch đại diện tích hấp thụ",
+    "hypothesisSummary": "Giả định đoạn ruột non dài khoảng 4 đến 6 m và đường kính trong khoảng 2,5 đến 3 cm của người trưởng thành mất hoàn toàn ba cấp độ gấp nếp bề mặt gồm nếp gấp vòng niêm mạc, nhung mao và vi nhung mao, trở thành một ống trụ lót biểu mô phẳng trơn.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Ống ruột non dài tới 6 mét nên dù trải phẳng vẫn đủ diện tích hấp thụ toàn bộ bữa ăn hằng ngày?",
+        "verdictVi": "Không đúng: một ống trụ trơn dài 6 m rộng 3 cm chỉ có diện tích khoảng 0,56 m^2 (giảm 60 đến 90 lần so với ~30 m^2), không thể đáp ứng đủ calo và vi chất.",
+        "isPlausible": false
+      },
+      {
+        "label": "Việc mất vi nhung mao còn làm biến mất luôn phần lớn enzyme tiêu hóa cuối cùng gắn trên màng bàn chải?",
+        "verdictVi": "Đúng: enzyme phân giải đường đôi (như lactase, sucrase) và peptide nhỏ gắn trực tiếp trên màng vi nhung mao, nên tiêu hóa hóa học cũng tê liệt theo.",
+        "isPlausible": true
+      },
+      {
+        "label": "Thức ăn không được hấp thụ hết sẽ kéo nước vào lòng ruột gây tiêu chảy thẩm thấu nghiêm trọng?",
+        "verdictVi": "Đúng: đường và muối không được vận chuyển qua thành ruột làm tăng áp suất thẩm thấu trong lòng ruột, rút nước ra khỏi niêm mạc.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Loại bỏ toàn bộ nếp gấp vòng Kerckring, các nhung mao (villi) cao 0,5 đến 1 mm và vi nhung mao (microvilli) dài 1 micromet dọc suốt chiều dài ruột non."
+      ],
+      "unchanged": [
+        "Giữ nguyên chiều dài ruột non (khoảng 3,5 đến 6 m), tốc độ nhu động ruột, lượng dịch mật và dịch tụy tiết ra, cùng nhu cầu chuyển hóa cơ bản 1.400 đến 1.800 kcal/ngày."
+      ],
+      "parameters": [
+        {
+          "name": "Diện tích bề mặt hấp thụ ruột non thực tế",
+          "symbol": "A_real",
+          "value": "~30",
+          "unit": "m^2",
+          "basis": "measured",
+          "uncertainty": "theo số liệu giải phẫu hiện đại của Helander & Fandriks (2014)",
+          "sourceId": "src-nih-medline"
+        },
+        {
+          "name": "Diện tích ống trụ ruột non khi trải phẳng",
+          "symbol": "A_flat",
+          "value": "0,33 đến 0,56",
+          "unit": "m^2",
+          "basis": "derived",
+          "uncertainty": "tính với ống dài 3,5 đến 6 m và đường kính trong 2,5 đến 3 cm"
+        },
+        {
+          "name": "Hệ số khuếch đại diện tích tổng hợp 3 tầng",
+          "symbol": "K_amp",
+          "value": "60 đến 90",
+          "unit": "lần",
+          "basis": "measured",
+          "sourceId": "src-nih-medline"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hình học khuếch đại diện tích đa tầng: nếp gấp vòng x nhung mao x vi nhung mao",
+      "Động học vận chuyển qua màng tế bào biểu mô (kênh đồng vận chuyển SGLT1, kênh axit amin)",
+      "Cân bằng áp suất thẩm thấu nước qua biểu mô ruột"
+    ],
+    "shortAnswer": "Nếu toàn bộ ruột non trở thành một chiếc ống trơn phẳng không có nếp gấp và nhung mao, diện tích tiếp xúc thức ăn sẽ thu nhỏ từ khoảng 30 mét vuông xuống còn vỏn vẹn nửa mét vuông, tức giảm đi từ 60 đến 90 lần. Với mặt tiếp xúc bé như một chiếc khăn trải bàn nhỏ, cơ thể không thể hấp thụ đủ calo, axit amin và nước để duy trì chuyển hóa cơ bản.\n\nĐồng thời, lớp vi nhung mao còn là nơi neo giữ các enzyme cắt đường và đạm ở chặng cuối, nên việc làm phẳng ruột khiến cơ thể suy dinh dưỡng kiệt quệ dù ăn uống đầy đủ.",
+    "quickLayer": "Trong suốt hơn một thế kỷ, sách giáo khoa từng ước tính diện tích ruột non cỡ một sân quần vợt (200 m^2), nhưng các phép đo giải phẫu hiện đại năm 2014 đã xác định lại con số thực là khoảng 30 m^2, tức rộng gần bằng nửa sân cầu lông. Diện tích ấn tượng này được gói gọn trong chiếc ống dài vài mét nhờ ba tầng gấp nếp: nếp gấp vòng, nhung mao và vi nhung mao.\n\nKhi trải phẳng ba tầng này thành ống trơn có diện tích dưới 0,6 m^2, tốc độ hấp thụ dưỡng chất tụt dốc thảm hại, thức ăn trôi tuột xuống đại tràng kéo theo mất nước và suy kiệt dinh dưỡng nặng.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung một bức tường thẳng dài 5 mét và một dãy hàng rào xếp hình răng cưa dày đặc có thêm hàng triệu sợi lông bàn chải phủ lên từng chiếc răng cưa. Nếu bạn sơn hoặc thấm nước lên dãy hàng rào có lông bàn chải đó, lượng sơn bám vào sẽ gấp hàng chục lần bức tường trơn cùng chiều dài.\n\nRuột non chính là đường ống lót bàn chải ba tầng như thế để vắt kiệt từng phân tử đường, đạm và chất béo trước khi dòng thức ăn đi qua hết trong vài giờ.",
+      "mechanism": "Ba tầng kiến trúc ruột non hoạt động theo cấp số nhân: nếp gấp vòng lớn như gờ giảm tốc xoắn ốc giúp tăng diện tích khoảng 1,6 đến 3 lần; phủ trên đó là hàng triệu nhung mao (villi) nhô lên như thảm cỏ tăng diện tích thêm 6 đến 10 lần; và trên mỗi tế bào nhung mao lại mọc hàng nghìn vi nhung mao (microvilli) tăng thêm 15 đến 20 lần.\n\nNhờ phép nhân ba tầng này, chiếc ống trụ kích thước hình học khoảng 0,4 đến 0,5 m^2 nở ra thành bề mặt chức năng ~30 m^2 chứa dày đặc bơm vận chuyển glucose (SGLT1), chất mang axit amin và mạch dưỡng chấp hút mỡ.",
+      "consequences": "Khi mất toàn bộ ba tầng gấp nếp, diện tích hấp thụ giảm 60 đến 90 lần làm tổng lượng năng lượng cơ thể hấp thu tối đa mỗi ngày rơi xuống dưới mức chuyển hóa cơ bản (~1.500 kcal/ngày). Các chất tan không được hấp thụ như lactose hay glucose đi thẳng xuống ruột già, làm tăng áp suất thẩm thấu hút nước gây tiêu chảy kéo dài và mất điện giải.\n\nNgoài tự nhiên, bệnh lý teo nhung mao nặng (như trong bệnh Celiac không kiểm soát) hoặc hội chứng ruột ngắn minh họa rõ hậu quả này khi người bệnh sụt cân nhanh và cần nuôi dưỡng tĩnh mạch.",
+      "surprisingFinding": "Để đạt được hiệu quả hấp thụ tương đương mà không có nhung mao và nếp gấp, một chiếc ống ruột trơn đường kính 3 cm sẽ phải dài tới khoảng 320 mét, gấp chiều dài sân bóng đá hơn ba lần và không thể chứa vừa trong ổ bụng người."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét ruột non như một ống trụ tròn chiều dài $L \\approx 5\\text{ m}$ (dao động $3,5\\text{ m}$ khi có trương lực cơ sống đến $6\\text{ m}$ khi giãn hoàn toàn) và đường kính lòng ống $d \\approx 2,5\\text{ đến }3,0\\text{ cm}$. Diện tích mặt trong của ống trụ trơn là:\n\n$$A_{\\text{flat}} = \\pi d L \\approx \\pi \\times 0,028\\text{ m} \\times 5\\text{ m} \\approx 0,44\\text{ m}^2$$\n\nTheo nghiên cứu mô hình hóa giải phẫu của Helander và Fandriks (2014), tích hợp cả nếp gấp vòng ($K_1 \\approx 1,6$), nhung mao ($K_2 \\approx 6,5$) và vi nhung mao ($K_3 \\approx 6\\text{ đến }15$ tùy đoạn tá tràng, hỗng tràng hay hồi tràng), tổng diện tích niêm mạc ruột non thực tế đạt:\n\n$$A_{\\text{real}} = A_{\\text{flat}} \\cdot K_1 K_2 K_3 \\approx 30\\text{ m}^2$$\n\nSự sụt giảm hệ số diện tích từ $\\sim 30\\text{ m}^2$ xuống $0,33\\text{ đến }0,56\\text{ m}^2$ tương ứng mất $55$ đến $90$ lần số lượng kênh đồng vận chuyển $Na^+$/glucose (SGLT1) và enzyme thủy phân màng bàn chải. Vì thời gian lưu thức ăn trong ruột non chỉ khoảng $3$ đến $5$ giờ, phần lớn dưỡng chất chưa kịp tiếp xúc màng tế bào đã bị đẩy qua van hồi manh tràng.",
+      "sensitivityAndEdgeCases": "Một phần đường đơn giản và điện giải vẫn có thể khuếch tán hoặc hấp thụ qua khoảng $0,5\\text{ m}^2$ bề mặt phẳng còn lại nếu chia bữa ăn thành lượng rất nhỏ dạng lỏng đẳng trương liên tục. Tuy nhiên, quá trình nhũ tương hóa và hấp thụ chất béo mạch dài cùng vitamin tan trong dầu (A, D, E, K) cần mạch bạch huyết dưỡng chấp nằm bên trong trục từng nhung mao; mất nhung mao làm gián đoạn nặng nề kênh vận chuyển lipid.\n\nNgoài ra, hệ vi sinh vật đại tràng sẽ lên men lượng tinh bột và đường dư thừa dồn xuống, sinh khí chướng bụng và axit hữu cơ gây kích ứng niêm mạc.",
+      "alternativeScenarios": [
+        "Kịch bản làm chậm tốc độ nhu động ruột xuống gấp 10 lần: dù kéo dài thời gian lưu thức ăn lên 30 đến 50 giờ để bù diện tích nhỏ, tình trạng ứ đọng dịch tiêu hóa tạo môi trường cho vi khuẩn phát triển quá mức (SIBO) và tắc ruột cơ năng.",
+        "Kịch bản nuôi dưỡng tĩnh mạch hoàn toàn (TPN) trong y khoa hiện đại: bỏ qua đường tiêu hóa bằng cách truyền trực tiếp glucose, axit amin, nhũ tương lipid và vi chất vào tĩnh mạch trung tâm khi diện tích ruột chức năng không còn đủ duy trì sự sống."
+      ],
+      "limitations": "Mô hình hình học bỏ qua sự hỗ trợ khuấy trộn cơ học của lớp nhầy không khuấy (unstirred water layer) và khả năng thích nghi phì đại niêm mạc từng phần mà cơ thể thật thường kích hoạt sau phẫu thuật cắt đoạn ruột."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-017",
+      "title": "Tính hệ số sụt giảm diện tích hấp thụ khi làm phẳng ruột non",
+      "modelType": "scaling",
+      "formulaLatex": "A_{\\text{flat}} = \\pi d L \\quad ; \\quad K_{\\text{loss}} = \\frac{A_{\\text{real}}}{A_{\\text{flat}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính diện tích mặt trong ruột non ở dạng ống trụ trơn (L = 5 m, d = 2,8 cm)",
+          "expression": "A_flat = pi x 0,028 m x 5,0 m",
+          "result": "~ 0,44 m^2 (dao động 0,33 đến 0,56 m^2)",
+          "note": "Chưa tới nửa mét vuông, tương đương mặt một chiếc bàn học sinh nhỏ"
+        },
+        {
+          "label": "Bước 2: So sánh với diện tích niêm mạc thực tế (~30 m^2)",
+          "expression": "K_loss = 30 m^2 / 0,44 m^2",
+          "result": "Giảm khoảng 68 lần (dải 55 đến 90 lần)",
+          "note": "Do mất đồng thời nếp gấp vòng, nhung mao và vi nhung mao"
+        },
+        {
+          "label": "Bước 3: Chiều dài ống trụ trơn cần thiết nếu muốn giữ nguyên 30 m^2",
+          "expression": "L_needed = 30 m^2 / (pi x 0,028 m)",
+          "result": "~ 341 m",
+          "note": "Dài gấp hơn 3 lần chiều dài sân bóng đá, bất khả thi về mặt giải phẫu"
+        }
+      ],
+      "uncertaintyRange": "Hệ số sụt giảm từ 55 đến 90 lần tùy chọn chiều dài ruột sống (3,5 m) hay chiều dài giải phẫu sau khi cơ giãn hoàn toàn (6 m).",
+      "independentCheck": "Kiểm chứng thứ nguyên: m x m = m^2 cho diện tích trụ; m^2 / m = m cho chiều dài ống quy đổi. Số liệu ~30 m^2 khớp với phép đo lập thể của Helander & Fandriks (2014)."
+    },
+    "heroAssetId": "diag-wi-066-cell-diffusion-scaling",
+    "visualAssetIds": [
+      "diag-wi-066-cell-diffusion-scaling",
+      "diag-wi-077-mycorrhizal-root-network"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-06-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn tập cấu trúc ống tiêu hóa, enzyme tiêu hóa và vai trò hấp thụ chính của ruột non."
+      },
+      {
+        "lessonId": "les-dd-06-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Khám phá chi tiết cơ chế đồng vận chuyển qua màng vi nhung mao ruột non (SGLT1)."
+      },
+      {
+        "lessonId": "les-06-13",
+        "relation": "contrasts_case",
+        "noteVi": "Tìm hiểu hệ thần kinh ruột và sự lên men của hệ vi sinh vật khi thức ăn xuống đại tràng."
+      },
+      {
+        "lessonId": "les-05-01",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ cấu trúc màng sinh chất và sự gấp nếp để tối ưu hóa trao đổi chất tế bào."
+      }
+    ],
+    "aliases": [
+      "ruot non trai phang khong co nhung mao",
+      "dien tich hap thu ruot non 30 m2",
+      "vi sao ruot non co nhung mao"
+    ],
+    "tags": [
+      "nhung mao ruột non",
+      "diện tích hấp thụ",
+      "sinh lý tiêu hóa",
+      "vi nhung mao"
+    ],
+    "claimIds": [
+      "clm-wi-06-017-a",
+      "clm-wi-06-017-b"
+    ],
+    "sourceIds": [
+      "src-nih-medline",
+      "src-wi-18",
+      "src-wi-48"
+    ],
+    "cautionNotice": "Lưu ý y khoa và giáo dục: Bài viết giải thích sinh lý giải phẫu và hình học diện tích hấp thụ của đường tiêu hóa phục vụ mục đích học tập khoa học, không thay thế tư vấn bác sĩ chuyên khoa tiêu hóa hay dinh dưỡng lâm sàng đối với các bệnh lý teo nhung mao hoặc hội chứng kém hấp thu (như bệnh Celiac hay hội chứng ruột ngắn).",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-018",
+    "slug": "neu-chieu-dai-chan-nhen-nuoc-tang-gap-10-lan-khong-doi-can-nang",
+    "question": "Nếu chiều dài chân của một loài nhện nước tăng gấp 10 lần nhưng không đổi cân nặng?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-05",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-03"
+    ],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng cơ sinh học về sức căng bề mặt và độ cứng kết cấu",
+    "hypothesisSummary": "Giả định một con nhện nước (bọ gọng vó họ Gerridae) nặng khoảng 10 mg được kéo dài các đôi chân kỵ nước tiếp xúc mặt nước lên gấp 10 lần (từ chiều dài tiếp xúc ~1 cm mỗi chân thành ~10 cm) trong khi tổng trọng lượng cơ thể vẫn giữ nguyên 10 mg ở nhiệt độ nước 20 độ C.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Sức nâng tối đa từ sức căng bề mặt nước tăng gấp 10 lần, giúp nhện nước gần như không làm lõm màng nước?",
+        "verdictVi": "Đúng: lực đỡ từ sức căng bề mặt tỷ lệ thuận với chu vi đường tiếp xúc, nên kéo dài chân 10 lần giúp phân tán trọng lượng đều gấp 10 lần.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nhện nước chân dài gấp 10 lần sẽ bơi lướt nhanh và linh hoạt hơn gấp 10 lần trên mặt hồ?",
+        "verdictVi": "Không đúng: lực cản nhớt và lực bám mao dẫn tăng mạnh dọc theo đôi chân siêu dài, đồng thời mô men uốn khiến chân mảnh dễ bị oằn gập nếu không tăng khối lượng.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nhện nước đứng nổi trên mặt nước chủ yếu nhờ sức căng bề mặt thay vì lực đẩy Ác-si-mét?",
+        "verdictVi": "Đúng: phần thể tích nước bị đẩy dưới vết lõm chân chỉ tạo một phần lực đẩy nhỏ; phần lớn lực nâng đến từ độ căng màng liên kết hydro của nước.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Chiều dài phần ống chân kỵ nước áp sát mặt nước tăng gấp 10 lần (tổng chiều dài tiếp xúc từ khoảng 2,5 cm lên 25 cm)."
+      ],
+      "unchanged": [
+        "Giữ nguyên tổng khối lượng nhện nước m = 10 mg (trọng lượng ~9,8 x 10^-5 N), sức căng bề mặt nước tinh khiết 0,0728 N/m ở 20 độ C và lớp lông tơ siêu kỵ nước trên chân."
+      ],
+      "parameters": [
+        {
+          "name": "Sức căng bề mặt nước ở 20 độ C",
+          "symbol": "gamma",
+          "value": "0,0728",
+          "unit": "N/m",
+          "basis": "measured",
+          "sourceId": "src-wi-40"
+        },
+        {
+          "name": "Trọng lượng cơ thể nhện nước điển hình",
+          "symbol": "W",
+          "value": "9,8 x 10^-5",
+          "unit": "N (~10 mg)",
+          "basis": "measured",
+          "uncertainty": "từ 5 đến 25 mg tùy loài bọ gọng vó"
+        },
+        {
+          "name": "Hệ số an toàn sức căng bề mặt mới",
+          "symbol": "F_max / W",
+          "value": "~370",
+          "unit": "lần",
+          "basis": "derived",
+          "uncertainty": "tăng gấp 10 lần so với mức ~37 lần ở nhện nước bình thường"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Lực nâng sức căng bề mặt dọc theo đường tiếp xúc: F_gamma = 2 . gamma . L_contact . cos(theta)",
+      "Số Baudoin tỷ số giữa trọng lực và sức căng bề mặt: Ba = m g / (gamma P)",
+      "Cơ học uốn thanh mảnh (mô men uốn tỷ lệ chiều dài) và lực cản nhớt tỷ lệ diện tích tiếp xúc"
+    ],
+    "shortAnswer": "Khi giữ nguyên trọng lượng chỉ 10 miligam mà kéo dài đôi chân kỵ nước lên gấp 10 lần, lực nâng tối đa của màng nước tăng vọt 10 lần giúp nhện nước có thể gánh sức nặng gấp gần 400 lần cơ thể mà không chìm. Bề mặt nước dưới chân nó gần như phẳng lặng thay vì lõm sâu.\n\nTuy nhiên, lợi thế nổi này phải trả giá đắt về cơ học: giữ nguyên cân nặng nghĩa là đôi chân dài gấp 10 lần phải mỏng đi, khiến chúng dễ bị oằn gập khi chịu sóng gió và vướng lực cản nhớt lớn mỗi lần chèo.",
+    "quickLayer": "Khác với con thuyền nổi nhờ lực đẩy Ác-si-mét theo thể tích chìm, côn trùng nhỏ như nhện nước đứng trên hồ nhờ sức căng bề mặt, tức lực hút giữa các phân tử nước liên kết hydro tại mặt thoáng. Lực nâng tối đa tỷ lệ thuận trực tiếp với chiều dài tiếp xúc chứ không phải diện tích.\n\nVì thế, tăng chiều dài chân gấp 10 lần giúp lực nâng cực đại tăng đúng 10 lần và giảm độ lún màng nước xuống còn 1/10. Nhưng ở chiều ngược lại, mô men bẻ cong tại khớp hông cũng tăng 10 lần khiến đôi chân không tăng cân nặng trở nên cực kỳ mong manh trước gợn sóng và gió nhẹ.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung bạn đặt một chiếc kim khâu bằng thép nằm ngang nhẹ nhàng lên mặt nước trong cốc: chiếc kim nổi dù thép nặng hơn nước gần tám lần. Nếu bạn hàn nối mười chiếc kim giống hệt nhau thành một thanh mảnh dài gấp mười nhưng tổng khối lượng vẫn giữ nhẹ bằng một chiếc kim cũ, thanh đó càng khó chọc thủng màng nước hơn.\n\nNhưng bù lại, chỉ cần một cơn gió thổi ngang hay một giọt nước bắn vào, chiếc thanh mảnh dài ngoằng đó sẽ cong vẹo hoặc vướng víu rất khó xoay trở.",
+      "mechanism": "Tại bề mặt nước ở 20 độ C, sức căng bề mặt đạt 0,0728 N/m. Mỗi centimet chiều dài chân kỵ nước tiếp xúc trên cả hai mép trái phải của mặt thoáng tạo lực đỡ cực đại khoảng 1,45 mN, tương đương sức nặng của 150 mg. Nhện nước thật có tổng chiều dài tiếp xúc khoảng 2,5 cm nên chịu tải tối đa gấp 37 lần trọng lượng 10 mg của nó.\n\nKhi kéo dài chân gấp 10 lần thành tổng cộng 25 cm tiếp xúc, tải trọng đỡ tối đa nhảy lên khoảng 3,6 gam (gấp ~370 lần cân nặng), khiến số Baudoin giảm đi 10 lần và vết lõm mặt nước gần như biến mất.",
+      "consequences": "Trong thế giới không đổi cân nặng, tổng khối lượng vỏ kitin của chân vẫn phải giữ cố định, nghĩa là kéo dài 10 lần làm tiết diện thành ống chân giảm đi 10 lần và mô men quán tính chống uốn giảm tới 100 lần. Chỉ cần một cú đạp chèo mạnh, đôi chân dài mảnh có thể gập oằn hoặc dính bết vào giọt mưa.\n\nNgoài ra, quãng đường vung chân rộng gấp 10 lần đòi hỏi công cơ học thắng lực cản không khí và lực kéo màng nước lớn hơn, giải thích vì sao tiến hóa luôn giữ tỷ lệ chân của nhện nước ở một điểm ngọt vừa đủ.",
+      "surprisingFinding": "Nhện nước thực chất không đạp vào nước giống mái chèo mà tạo ra những xoáy nước hình chữ U và sóng mao dẫn nhỏ ở mặt nước để đẩy cơ thể trượt đi nhanh tới hơn 1 m/s (tương đương gần 100 lần chiều dài thân mỗi giây)."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi $L_{\\text{contact}}$ là tổng chiều dài đoạn ống chân tiếp xúc nằm ngang trên mặt nước. Vì mặt cong lõm (meniscus) kéo lên ở cả hai bên thành ống chân kỵ nước với góc tiếp xúc hiệu dụng tạo lực thẳng đứng tối đa gần $\\sin\\beta \\approx 1$, lực đỡ sức căng bề mặt cực đại tuân theo công thức:\n\n$$F_{\\gamma,\\max} = 2 \\gamma L_{\\text{contact}}$$\n\nVới $\\gamma = 0,0728\\text{ N/m}$ và $L_{\\text{contact},0} \\approx 0,025\\text{ m}$ ở nhện nước bình thường ($m = 10^{-5}\\text{ kg}$, $W = 9,8 \\times 10^{-5}\\text{ N}$), lực đỡ cực đại là $F_{\\gamma,0} \\approx 3,64 \\times 10^{-3}\\text{ N}$ (hệ số an toàn $\\approx 37$). Khi $L_{\\text{contact},1} = 10 L_{\\text{contact},0} = 0,25\\text{ m}$ mà $W$ không đổi, lực nâng cực đại đạt $F_{\\gamma,1} \\approx 3,64 \\times 10^{-2}\\text{ N}$ (gấp $371$ lần trọng lượng), đồng thời số không thứ nguyên Baudoin giảm $10$ lần:\n\n$$Ba = \\frac{m g}{2 \\gamma L_{\\text{contact}}} \\propto \\frac{1}{L_{\\text{contact}}}$$\n\nTuy nhiên, xét chân như một dầm công xôn dài $l$ chịu tải đầu mút $F = W/6$, độ võng uốn đàn hồi là $\\delta = \\frac{F l^3}{3 E I}$. Khi giữ nguyên thể tích vật liệu chân ($V = A \\cdot l = \\text{const}$), tăng $l$ lên $10$ lần buộc diện tích cắt $A$ giảm $10$ lần và mô men quán tính $I \\propto A^2$ giảm $100$ lần, làm độ võng uốn vọt lên $10^3 \\times 100 = 10^5$ lần!",
+      "sensitivityAndEdgeCases": "Nếu nguồn nước có chứa chất hoạt động bề mặt (như xà phòng hoặc nước thải sinh hoạt) làm sức căng bề mặt $\\gamma$ tụt từ $0,073\\text{ N/m}$ xuống còn $0,025\\text{ N/m}$ và làm ướt lớp lông tơ kỵ nước, nhện nước chân dài vẫn giữ được hệ số an toàn dư thừa về mặt hình học miễn là góc tiếp xúc vẫn lớn hơn $90^\\circ$, nhưng một khi nước thấm ướt ống chân dài thì lực hút mao dẫn kéo chìm cũng tăng gấp 10 lần.\n\nỞ điều kiện có gió bề mặt hoặc hạt mưa rơi, diện tích đón gió của sáu chiếc chân dài gấp 10 lần biến sinh vật nhẹ 10 mg thành chiếc diều dễ bị lật úp.",
+      "alternativeScenarios": [
+        "Kịch bản kéo dài chân gấp 10 lần nhưng giữ độ dày tương ứng để không bị gãy (phóng to ống chân với tỷ lệ độ cứng đủ dùng): trọng lượng riêng của bộ chân nặng lên gấp hàng chục lần, triệt tiêu bớt lợi thế giảm số Baudoin.",
+        "Kịch bản nước hòa tan xà phòng làm giảm sức căng bề mặt và mất tính kỵ nước: ngay cả chân dài gấp 10 lần cũng chìm nghỉm khi góc tiếp xúc bị phá vỡ."
+      ],
+      "limitations": "Mô hình 2D tuyến tính giả định toàn bộ chiều dài chân áp phẳng đồng đều trên mặt thoáng tĩnh lặng; thực tế chân nhện nước cong tự nhiên và phân bố áp lực không đều từ khớp cổ chân tới đầu bàn chân."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-018",
+      "title": "Tính hệ số nâng sức căng bề mặt và đánh đổi độ cứng khi kéo dài chân 10 lần",
+      "modelType": "scaling",
+      "formulaLatex": "F_{\\gamma,\\max} = 2\\gamma L_{\\text{contact}} \\quad ; \\quad \\delta_{\\text{bend}} = \\frac{F l^3}{3 E I}",
+      "steps": [
+        {
+          "label": "Bước 1: Lực nâng sức căng bề mặt tối đa trước và sau khi kéo dài chân 10 lần",
+          "expression": "F_1 = 2 x 0,0728 N/m x 0,25 m",
+          "result": "0,0364 N (tăng 10 lần từ 0,00364 N)",
+          "note": "Đủ đỡ vật nặng tới 3,7 gam, gấp ~370 lần trọng lượng 10 mg của nhện nước"
+        },
+        {
+          "label": "Bước 2: Tỷ số trọng lượng trên lực căng bề mặt (số Baudoin)",
+          "expression": "Ba_1 / Ba_0 = 1 / 10",
+          "result": "Giảm 10 lần (còn ~0,0027)",
+          "note": "Mặt nước gần như phẳng lặng dưới chân vì lực phân tán rất mỏng"
+        },
+        {
+          "label": "Bước 3: Mức tăng độ võng đàn hồi của chân nếu giữ nguyên khối lượng chân",
+          "expression": "delta_1 / delta_0 = (10)^3 / (0,1)^2 = 1.000 x 100",
+          "result": "Võng gấp 100.000 lần (gãy oằn ngay)",
+          "note": "Chứng tỏ không thể kéo dài chân 10 lần mà không gia cố thêm khối lượng kitin"
+        }
+      ],
+      "uncertaintyRange": "Hệ số nâng thực tế dao động 20 đến 40 lần lúc bình thường (và 200 đến 400 lần khi tăng 10x chiều dài) tùy góc tiếp xúc siêu kỵ nước và độ cong chân.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (N/m) x m = N cho lực căng bề mặt; (N . m^3) / (N/m^2 . m^4) = m cho độ võng dầm, chuẩn xác theo cơ học chất lỏng và sức bền vật liệu."
+    },
+    "heroAssetId": "diag-wi-016-ant-scale-heat",
+    "visualAssetIds": [
+      "diag-wi-016-ant-scale-heat",
+      "diag-wi-017-freshwater-ocean"
+    ],
+    "videoIds": [
+      "H6q6pYZ9Fho"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-05-08",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu cơ chế chọn lọc tự nhiên tối ưu hóa hình thái cơ thể theo môi trường sống."
+      },
+      {
+        "lessonId": "les-02-11",
+        "relation": "contrasts_case",
+        "noteVi": "Phân biệt lực đẩy Ác-si-mét ở vật thể lớn với lực căng bề mặt ở kích thước nhỏ."
+      },
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu sâu động lực học chất lưu nhớt và tương tác mặt thoáng."
+      },
+      {
+        "lessonId": "les-03-13",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách phân tử hoạt động bề mặt phá vỡ liên kết hydro làm giảm sức căng mặt nước."
+      }
+    ],
+    "aliases": [
+      "nhen nuoc chan dai gap 10 lan",
+      "suc cang be mat bo gong vo",
+      "di tren mat nuoc nho suc cang be mat"
+    ],
+    "tags": [
+      "nhện nước",
+      "sức căng bề mặt",
+      "số Baudoin",
+      "cơ sinh học côn trùng"
+    ],
+    "claimIds": [
+      "clm-wi-06-018-a",
+      "clm-wi-06-018-b"
+    ],
+    "sourceIds": [
+      "src-wi-40",
+      "src-wi-27",
+      "src-wi-10"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-019",
+    "slug": "neu-hat-bui-min-pm25-duoc-phong-to-bang-mot-vien-gach",
+    "question": "Nếu mỗi hạt bụi mịn đường kính 2,5 micromet được phóng to bằng một viên gạch?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-11",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-06"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Đối chiếu vật lý có thực giữa chế độ lắng Stokes vi mô và rơi tự do vĩ mô",
+    "hypothesisSummary": "So sánh một hạt bụi mịn PM2.5 kích thước chuẩn đường kính 2,5 micromet (khối lượng riêng khoảng 1.500 kg/m^3) với trường hợp phóng đại đường kính lên 40.000 lần thành kích thước tương đương một viên gạch cỡ 10 cm trong không khí tĩnh ở mặt đất.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 5,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Trong không khí đứng yên tuyệt đối, hạt bụi mịn PM2.5 rơi chậm hơn 1 milimet mỗi giây?",
+        "verdictVi": "Đúng: theo định luật lắng Stokes tỷ lệ bình phương đường kính (d^2), hạt PM2.5 rơi chỉ khoảng 0,28 mm/giây (~1 mét mỗi giờ).",
+        "isPlausible": true
+      },
+      {
+        "label": "Khi phóng to đường kính lên 40.000 lần thành viên gạch, tốc độ rơi giới hạn tăng đúng 40.000^2 = 1,6 tỷ lần?",
+        "verdictVi": "Không đúng: viên gạch không còn nằm trong chế độ chảy tầng Stokes mà chuyển sang chế độ lực cản rối Newton (tỷ lệ v^2), đạt vận tốc giới hạn cỡ 40 đến 50 m/s.",
+        "isPlausible": false
+      },
+      {
+        "label": "Chính vì tốc độ rơi quá nhỏ so với luồng khí đối lưu tự nhiên, bụi mịn PM2.5 có thể lơ lửng hàng tuần ngoài trời?",
+        "verdictVi": "Đúng: các dòng đối lưu nhẹ nhất trong phòng hoặc khí quyển cũng nhanh hơn tốc độ rơi 0,3 mm/s hàng trăm đến hàng nghìn lần.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đường kính đặc trưng của vật thể tăng 40.000 lần từ d_1 = 2,5 micromet (bụi mịn PM2.5) lên d_2 = 10 cm (cỡ viên gạch xây dựng)."
+      ],
+      "unchanged": [
+        "Giữ nguyên khối lượng riêng vật chất (~1.500 kg/m^3), gia tốc trọng trường 9,81 m/s^2, khối lượng riêng không khí (1,225 kg/m^3) và độ nhớt không khí (1,81 x 10^-5 Pa.s)."
+      ],
+      "parameters": [
+        {
+          "name": "Đường kính hạt bụi mịn PM2.5",
+          "symbol": "d_1",
+          "value": "2,5",
+          "unit": "micromet",
+          "basis": "measured",
+          "sourceId": "src-wi-69"
+        },
+        {
+          "name": "Vận tốc lắng Stokes của PM2.5 trong khí tĩnh",
+          "symbol": "v_t1",
+          "value": "0,28",
+          "unit": "mm/giây (~1 m/giờ)",
+          "basis": "derived",
+          "uncertainty": "khoảng 0,25 đến 0,35 mm/s tùy khối lượng riêng hạt 1.300 đến 1.800 kg/m^3 và hiệu chỉnh trượt",
+          "sourceId": "src-wi-69"
+        },
+        {
+          "name": "Thời gian viên gạch 10 cm rơi từ độ cao 1,5 m",
+          "symbol": "t_brick",
+          "value": "0,55",
+          "unit": "giây",
+          "basis": "derived",
+          "sourceId": "src-wi-12"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật lắng Stokes cho số Reynolds nhỏ (Re << 1): v_t = g . (rho_p-rho_a) . d^2 / (18 . eta)",
+      "Chế độ lực cản khí động học bậc hai ở số Reynolds lớn (Re > 10^4): F_d = 0,5 . rho_a . C_d . A . v^2",
+      "Sự cạnh tranh giữa tốc độ lắng trọng lực và luồng đối lưu khí quyển"
+    ],
+    "shortAnswer": "Thả một viên gạch cỡ 10 cm từ ngang thắt lưng xuống, nó rơi cái rầm chạm đất chỉ sau nửa giây vì trọng lượng tăng theo lập phương kích thước áp đảo hoàn toàn sức cản không khí. Nhưng ở kích thước nhỏ hơn 40.000 lần, hạt bụi mịn PM2.5 sống trong một thế giới mà không khí đặc sệt như mật ong.\n\nTheo định luật Stokes, vận tốc rơi tỷ lệ với bình phương đường kính, khiến hạt PM2.5 trôi xuống cực chậm khoảng 0,28 milimet mỗi giây, dễ dàng bị gió nhẹ thổi bay lơ lửng suốt nhiều ngày đến nhiều tuần.",
+    "quickLayer": "Tại sao viên gạch cùng chất liệu đất đá lại rơi thẳng xuống đất trong nửa giây còn hạt bụi mịn PM2.5 lại lơ lửng hàng tuần trong thành phố? Bí mật nằm ở cuộc đua giữa trọng lực (tỷ lệ theo thể tích d^3) và lực cản nhớt của không khí (tỷ lệ theo đường kính d trong vùng kích thước micromet).\n\nKết quả là vận tốc rơi ổn định của hạt bụi tỷ lệ với bình phương đường kính (d^2). Giảm kích thước đi 40.000 lần từ viên gạch xuống hạt PM2.5 khiến thế giới không khí trở nên đặc quánh, kéo tốc độ lắng xuống chỉ khoảng 1 mét mỗi giờ.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn thả một viên sỏi vào bể nước: nó chìm ngay xuống đáy. Bây giờ nghiền viên sỏi đó thành bột mịn cỡ vi khuẩn rồi khuấy nhẹ lên: nước trong bể trở nên đục ngầu suốt nhiều ngày không lắng.\n\nKhông khí quanh chúng ta cũng là một chất lưu giống nước, chỉ loãng hơn. Đối với viên gạch, không khí rất loãng; nhưng đối với hạt bụi 2,5 micromet, từng phân tử khí va đập xung quanh tạo ra ma sát nhớt cản đường đi mạnh gấp bội trọng lực.",
+      "mechanism": "Ở kích thước micromet, số Reynolds nhỏ hơn một phần nghìn nên không khí chảy trơn láng quanh hạt theo định luật Stokes. Lực kéo trọng lực tỷ lệ với d^3 trong khi lực cản nhớt tỷ lệ với d nhân vận tốc, suy ra vận tốc rơi giới hạn tỷ lệ với d^2.\n\nVới hạt đường kính 2,5 micromet, tốc độ rơi đạt khoảng 0,28 mm/s (tức mất khoảng 1 giờ mới rơi hết 1 mét trong phòng kín tuyệt đối). Khi phóng to lên 10 cm cỡ viên gạch, số Reynolds vượt 10^4 chuyển sang chế độ cản rối Newton, viên gạch rơi 1,5 m chỉ trong 0,55 giây.",
+      "consequences": "Trong bầu khí quyển thực tế, ngay cả luồng khí đối lưu yếu nhất từ mặt đường ấm hay gió nhẹ cũng có vận tốc thẳng đứng cỡ 0,1 đến 1 m/s, nhanh gấp hàng trăm lần tốc độ lắng 0,00028 m/s của PM2.5. Do đó bụi mịn trôi nổi nhiều ngày, di chuyển hàng trăm kilomet và chỉ bị dọn sạch chủ yếu nhờ mưa.\n\nCũng vì quá nhẹ để quán tính đâm dính vào thành mũi họng như bụi thô PM10, hạt PM2.5 lướt theo luồng khí hít vào sâu tận phế nang phổi.",
+      "surprisingFinding": "Ở thang kích thước bụi siêu mịn nhỏ hơn nữa (cỡ 0,1 micromet), chuyển động nhiệt hỗn loạn Brownian của các phân tử không khí va đập liên tục còn lấn át luôn cả trọng lực, khiến hạt bụi rung lắc zíc zắc không bao giờ chịu nằm yên trên sàn."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Ở chế độ dòng chảy tầng số Reynolds $Re = \\frac{\\rho_a v d}{\\eta} \\ll 1$, hạt cầu đường kính $d$ chịu lực cản Stokes $F_{\\text{Stokes}} = 3\\pi \\eta d v$. Cân bằng với trọng lực hiệu dụng $F_g = \\frac{\\pi}{6} d^3 (\\rho_p-\\rho_a) g$ cho vận tốc lắng giới hạn:\n\n$$v_{t,\\text{Stokes}} = \\frac{(\\rho_p-\\rho_a) g d^2}{18 \\eta} C_c$$\n\nThay $\\rho_p \\approx 1.500\\text{ kg/m}^3$, $\\eta \\approx 1,81 \\times 10^{-5}\\text{ Pa}\\cdot\\text{s}$, $d_1 = 2,5 \\times 10^{-6}\\text{ m}$ và hệ số hiệu chỉnh trượt Cunningham $C_c \\approx 1,07$, ta có $v_{t1} \\approx 2,8 \\times 10^{-4}\\text{ m/s} \\approx 0,28\\text{ mm/s}$ (khoảng $1,0\\text{ m/giờ}$). Ngược lại, khi phóng to lên $d_2 = 0,10\\text{ m}$ ($40.000\\times$), nếu dùng công thức Stokes sẽ ra con số phi lý hàng trăm nghìn m/s vì $Re$ vượt xa $1$. Thực tế chế độ cản chuyển sang bình phương vận tốc $F_d = \\frac{1}{2} \\rho_a C_d A v^2$ (với $C_d \\approx 0,8$), cho vận tốc giới hạn cỡ $v_{t2} \\approx 45\\text{ m/s}$; thả từ $h = 1,5\\text{ m}$, thời gian chạm đất là $t = \\sqrt{\\frac{2h}{g}} \\approx 0,55\\text{ s}$.",
+      "sensitivityAndEdgeCases": "Đối với bụi thô PM10 (đường kính $10\\,\\mu\\text{m}$, gấp 4 lần PM2.5), quy luật $d^2$ khiến tốc độ lắng tăng vọt $16$ lần lên khoảng $4,5\\text{ mm/s}$ (~16 m/giờ). Vì vậy bụi PM10 từ công trường xây dựng thường lắng sạch sau vài giờ khi gió lặng, còn khói cháy rừng hay khí thải PM2.5 lại bám dai dẳng trong không khí.\n\nKhi trời đổ mưa, hạt mưa rơi kích thước $1$ đến $3\\text{ mm}$ quét bắt và cuốn trôi bụi lơ lửng xuống mặt đất theo cơ chế rửa trôi ướt (wet deposition).",
+      "alternativeScenarios": [
+        "Kịch bản trong buồng chân không hoàn toàn (không có không khí): cả hạt bụi mịn PM2.5 lẫn viên gạch đều chịu gia tốc 9,81 m/s^2 như nhau và cùng rơi 1,5 m chạm đáy trong đúng 0,55 giây.",
+        "Kịch bản so sánh PM2.5 với giọt sương mù 20 micromet: giọt sương mù đường kính gấp 8 lần nên tốc độ lắng nhanh gấp 64 lần (cỡ 1,8 cm/s), dễ tụ sương trên lá cây vào sáng sớm."
+      ],
+      "limitations": "Công thức Stokes giả định hạt bụi hình cầu đặc đồng nhất; hạt bồ hóng thực tế có cấu trúc chuỗi fractal xốp làm diện tích cản khí lớn hơn và lắng còn chậm hơn nữa."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-019",
+      "title": "Tính tốc độ lắng Stokes của PM2.5 so với thời gian rơi của viên gạch 10 cm",
+      "modelType": "scaling",
+      "formulaLatex": "v_t = \\frac{(\\rho_p-\\rho_a) g d^2}{18\\eta} \\quad \\text{(Re << 1)} \\quad ; \\quad t = \\sqrt{\\frac{2h}{g}} \\quad \\text{(vĩ mô)}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính vận tốc lắng giới hạn của hạt PM2.5 (d = 2,5 micromet)",
+          "expression": "v_t1 = (1.500 x 9,81 x (2,5 x 10^-6)^2) / (18 x 1,81 x 10^-5)",
+          "result": "~ 0,28 mm/giây (khoảng 1 m mỗi giờ)",
+          "note": "Thua xa vận tốc dòng khí đối lưu thông thường (100 đến 1.000 mm/s)"
+        },
+        {
+          "label": "Bước 2: Hệ số phóng đại kích thước lên viên gạch 10 cm",
+          "expression": "k = 0,10 m / (2,5 x 10^-6 m)",
+          "result": "40.000 lần",
+          "note": "Số Reynolds nhảy từ ~0,00005 lên trên 30.000, đổi hẳn chế độ lực cản"
+        },
+        {
+          "label": "Bước 3: Thời gian viên gạch 10 cm rơi từ độ cao 1,5 m xuống đất",
+          "expression": "t_brick = sqrt(2 x 1,5 / 9,81)",
+          "result": "~ 0,55 giây (hạt PM2.5 cần ~1,5 giờ trong khí tĩnh)",
+          "note": "Chênh lệch thời gian rơi qua cùng 1,5 m lên tới gần 10.000 lần"
+        }
+      ],
+      "uncertaintyRange": "Từ 0,20 đến 0,40 mm/s cho PM2.5 tùy khối lượng riêng (muội than xốp nhẹ hay khoáng silicat nặng) và hình dạng hạt không cầu.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (kg/m^3 . m/s^2 . m^2) / (kg/(m.s)) = m/s cho vận tốc Stokes; sqrt(m / (m/s^2)) = s cho thời gian rơi, khớp hoàn toàn."
+    },
+    "heroAssetId": "diag-wi-065-penny-terminal-velocity",
+    "visualAssetIds": [
+      "diag-wi-065-penny-terminal-velocity",
+      "diag-wi-066-cell-diffusion-scaling"
+    ],
+    "videoIds": [
+      "H6q6pYZ9Fho"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-09",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn tập kiến thức về bụi mịn PM2.5, ô nhiễm không khí và tác động sức khỏe."
+      },
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu sâu phương trình động lực học chất lưu nhớt, số Reynolds và chuyển chế độ dòng chảy."
+      },
+      {
+        "lessonId": "les-06-02",
+        "relation": "applies_principle",
+        "noteVi": "Xem đường đi của không khí hít vào phổi và lý do hạt mịn lọt sâu xuống phế nang."
+      },
+      {
+        "lessonId": "les-11-24",
+        "relation": "contrasts_case",
+        "noteVi": "Tìm hiểu vai trò lớp biên khí quyển và nghịch nhiệt trong việc giữ bụi lơ lửng."
+      }
+    ],
+    "aliases": [
+      "bui min pm2.5 phong to bang vien gach",
+      "dinh luat stokes bui lo lung",
+      "vi sao bui min khong roi xuong dat"
+    ],
+    "tags": [
+      "bụi mịn PM2.5",
+      "định luật Stokes",
+      "số Reynolds",
+      "lực cản không khí"
+    ],
+    "claimIds": [
+      "clm-wi-06-019-a",
+      "clm-wi-06-019-b"
+    ],
+    "sourceIds": [
+      "src-wi-69",
+      "src-wi-12",
+      "src-noaa-atmosphere"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-020",
+    "slug": "neu-may-bay-cho-khach-thu-nho-thanh-mo-hinh-do-choi",
+    "question": "Nếu máy bay chở khách thu nhỏ thành mô hình đồ chơi bay tốc độ tương ứng?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện tượng khí động lực học có thực trong thử nghiệm hầm gió và mô hình nhỏ",
+    "hypothesisSummary": "Giả định một máy bay chở khách thân hẹp dài ~40 m (dây cung cánh trung bình ~4 m, bay 230 m/s) được thu nhỏ đồng dạng theo tỷ lệ 1:300 thành mô hình đồ chơi dài khoảng 13 cm (dây cung cánh ~1,3 cm) bay trong không khí bình thường ở tốc độ thu nhỏ theo tỷ lệ (~0,8 đến 5 m/s).",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Mô hình đồ chơi tỷ lệ 1:300 giữ nguyên hình dáng cánh Boeing sẽ đạt hiệu suất lướt mượt mà hệt máy bay thật?",
+        "verdictVi": "Không đúng: độ nhớt không khí không hề thu nhỏ theo máy bay khiến số Reynolds tụt đi hàng nghìn đến chục nghìn lần, làm tỷ số nâng/cản (L/D) sụp đổ mạnh.",
+        "isPlausible": false
+      },
+      {
+        "label": "Lớp không khí trượt trên mặt cánh đồ chơi bị tách dòng sớm, làm máy bay mô hình rơi chúi nhanh hơn nhiều?",
+        "verdictVi": "Đúng: ở số Reynolds thấp cỡ vài nghìn, biên dạng cánh dày của máy bay chở khách tạo bong bóng tách dòng lớn khiến tỷ số L/D tụt từ ~18 xuống còn 2 đến 5.",
+        "isPlausible": true
+      },
+      {
+        "label": "Côn trùng và máy bay siêu nhỏ khắc phục vấn đề không khí nhớt này bằng cánh bản mỏng hoặc đập cánh tạo xoáy?",
+        "verdictVi": "Đúng: cánh bản mỏng cong, mép gồ ghề hoặc kỹ thuật vỗ cánh tạo xoáy mép trước giúp duy trì lực nâng ở vùng số Reynolds thấp.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Kích thước tuyến tính máy bay giảm 300 lần (dây cung cánh từ 4,0 m còn 0,0133 m) và vận tốc bay giảm từ 230 m/s xuống dải tốc độ mô hình 0,8 đến 5,0 m/s."
+      ],
+      "unchanged": [
+        "Giữ nguyên môi trường không khí 1 atm tại mực nước biển có độ nhớt động học nu = 1,5 x 10^-5 m^2/s và hình dạng mặt cắt cánh (airfoil) của máy bay thương mại."
+      ],
+      "parameters": [
+        {
+          "name": "Số Reynolds máy bay chở khách thật (c = 4 m, v = 230 m/s)",
+          "symbol": "Re_full",
+          "value": "~6 x 10^7",
+          "unit": "không thứ nguyên",
+          "basis": "derived",
+          "uncertainty": "khoảng 2 x 10^7 ở độ cao hành trình 11 km và 6 x 10^7 ở mực nước biển",
+          "sourceId": "src-wi-27"
+        },
+        {
+          "name": "Số Reynolds mô hình đồ chơi (c = 1,3 cm, v = 5 m/s)",
+          "symbol": "Re_toy",
+          "value": "~4.300",
+          "unit": "không thứ nguyên",
+          "basis": "derived",
+          "uncertainty": "từ ~700 (ở 0,8 m/s) đến ~4.300 (ở 5 m/s)",
+          "sourceId": "src-wi-03"
+        },
+        {
+          "name": "Tỷ số nâng trên cản (L/D) máy bay thật vs mô hình",
+          "symbol": "L/D",
+          "value": "18 so với 3",
+          "unit": "lần",
+          "basis": "measured",
+          "uncertainty": "máy bay thật đạt 17 đến 20; cánh thương mại thu nhỏ cỡ Re < 5.000 tụt xuống 2 đến 5"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Số Reynolds tỷ số lực quán tính trên lực nhớt: Re = (v . c) / nu",
+      "Sự tách dòng lớp biên tầng (Laminar Boundary Layer Separation) trên mặt cánh cong ở Re thấp",
+      "Tỷ số lực nâng trên lực cản (L/D) quyết định góc lướt liệng của tàu bay"
+    ],
+    "shortAnswer": "Một chiếc mô hình thu nhỏ y hệt Boeing hay Airbus cỡ bằng bàn tay sẽ bay rất tệ, chao đảo và rơi nhanh như một phi tiêu giấy nặng nề chứ không thể lướt êm như máy bay thật. Lý do là khi bạn thu nhỏ chiếc máy bay đi 300 lần, kích thước các phân tử không khí và độ nhớt của không khí vẫn giữ nguyên.\n\nDo ma sát nhớt của không khí trở nên lấn át gấp hàng chục nghìn lần (số Reynolds tụt từ hàng chục triệu xuống chỉ vài nghìn), luồng khí tách rời khỏi mặt trên cánh thay vì bám theo tạo lực nâng, làm hiệu suất lướt giảm tới 4 đến 6 lần.",
+    "quickLayer": "Trong khí động lực học, hai chiếc máy bay có hình dáng giống hệt nhau nhưng khác kích thước sẽ không trải qua cùng một loại không khí. Với máy bay thật dài 40 m bay 830 km/h, không khí hành xử rất loãng và bám mượt vào cánh ở số Reynolds hàng chục triệu, cho phép máy bay lướt đi 18 mét ngang mới hạ độ cao 1 mét.\n\nKhi thu nhỏ xuống cỡ 13 cm và bay vài mét mỗi giây, số Reynolds rơi xuống dưới 5.000: không khí trở nên nhớt tương đối như siro loãng, trượt tách khỏi mặt cánh dày, khiến mô hình chỉ lướt được 2 đến 4 mét ngang cho mỗi mét rơi.",
+    "exploreLayer": {
+      "intuition": "Hãy thử ném một chiếc máy bay giấy gấp khéo rồi so sánh với cảnh bơi trong bể mật ong loãng: bạn không thể thu nhỏ độ nhớt của môi trường khi thu nhỏ vật thể. Một chiếc tàu ngầm lớn rẽ nước rất mượt nhờ quán tính thắng nhớt, nhưng một vi khuẩn hay mô hình tí hon bơi cùng nước đó lại cảm thấy nước đặc quánh.\n\nTương tự, với món đồ chơi máy bay 13 cm, không khí bỗng hóa đặc sệt làm hỏng hoàn toàn nguyên lý khí động vốn thiết kế riêng cho cánh khổng lồ.",
+      "mechanism": "Thước đo quyết định tính chất dòng khí quanh cánh là số Reynolds (Re), bằng vận tốc nhân chiều dài dây cung cánh chia cho độ nhớt động học của không khí. Máy bay thương mại có Re khoảng 20 đến 60 triệu, tạo lớp biên mỏng dính sát giúp luồng khí uốn mượt xuống dưới để sinh lực nâng mạnh với tỷ số nâng/cản (L/D) cỡ 18.\n\nKhi thu nhỏ 300 lần còn dây cung 1,3 cm và bay 5 m/s, Re tụt hơn 10.000 lần xuống ~4.300. Lúc này lớp biên tầng dày phồng không đủ năng lượng bám qua phần cong lưng cánh, bị tách dòng sớm tạo vùng xoáy cản lớn.",
+      "consequences": "Hiệu suất khí động học L/D tụt từ ~18 xuống chỉ còn ~2 đến 5 khiến mô hình tiêu hao năng lượng pin cực nhanh và dễ thất tốc đột ngột khi gặp gió thoảng. Trong ngành hàng không, đó là lý do các kỹ sư thử nghiệm mô hình thu nhỏ trong hầm gió không bao giờ dùng không khí thường ở tốc độ chậm mà phải bơm khí nén mật độ cao hoặc làm lạnh để giữ đúng số Reynolds.\n\nCũng vì vậy, các máy bay siêu nhỏ (drone cánh bằng mini) hay chuồn chuồn đều dùng cánh màng cực mỏng uốn cong nhẹ hoặc đập cánh thay vì sao chép cánh máy bay chở khách.",
+      "surprisingFinding": "Chuồn chuồn và ong nghệ thực tế có sải cánh cỡ vài centimet bay trong đúng vùng số Reynolds 1.000 đến 5.000 khó nhằn này; chúng vượt rào cản nhớt bằng đôi cánh có gân lồi lõm zíc zắc để giữ dòng xoáy nhỏ bám dính mặt cánh, tạo lực nâng tốt hơn hẳn cánh trơn nhẵn của Boeing nếu thu nhỏ."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Số Reynolds đặc trưng của dòng khí quanh tiết diện cánh dây cung $c$ bay ở vận tốc $v$ trong không khí có độ nhớt động học $\\nu \\approx 1,5 \\times 10^{-5}\\text{ m}^2/\\text{s}$ (tại mực nước biển) là:\n\n$$Re = \\frac{v \\cdot c}{\\nu}$$\n\nVới máy bay thương mại ($c = 4,0\\text{ m}$, $v = 230\\text{ m/s}$ quy đổi ở mật độ mực nước biển hoặc $\\nu_{\\text{11km}} \\approx 3,5 \\times 10^{-5}\\text{ m}^2/\\text{s}$ ở trần bay 11 km), ta có $Re_{\\text{full}} \\approx 2,6 \\times 10^7$ đến $6,1 \\times 10^7$. Ở chế độ này, hệ số lực nâng cực đại $C_{L,\\max}$ cao và tỷ số $L/D \\approx 17\\text{ đến }20$ (góc lướt $\\arctan(1/18) \\approx 3,2^\\circ$).\n\nThu nhỏ tỷ lệ $1:300$ xuống $c_{\\text{toy}} = 0,0133\\text{ m}$: ngay cả nếu bay theo tỷ lệ Froude ($v \\propto \\sqrt{1/300}$, tức $v_{\\text{toy}} \\approx 13,3\\text{ m/s}$, hoặc bay thực tế cỡ $5\\text{ m/s}$ hay tỷ lệ vận tốc $1:300$ là $0,77\\text{ m/s}$), $Re_{\\text{toy}}$ chỉ nằm trong khoảng $680$ đến $11.800$. Dưới ngưỡng $Re \\sim 5 \\times 10^4$, lớp biên tầng không thể tự chuyển sang chảy rối để chống lại gradient áp suất nghịch phía sau đỉnh cánh, gây tách dòng tầng diện rộng làm $L/D$ rơi xuống $2\\text{ đến }5$ (góc lướt chúi xuống $11^\\circ$ đến $26^\\circ$).",
+      "sensitivityAndEdgeCases": "Nếu cố giữ nguyên số Reynolds $Re_{\\text{toy}} = Re_{\\text{full}}$ cho mô hình 1:300 trong không khí chuẩn 1 atm, chiếc đồ chơi dài 13 cm sẽ buộc phải bay nhanh gấp 300 lần máy bay thật, tức gần $69.000\\text{ m/s}$ (Mach 200), lập tức bốc cháy thành plasma vì nén khí.\n\nNgược lại, khi thử nghiệm mô hình tàu bay trong bể nước thay cho không khí, vì độ nhớt động học của nước ($\\nu_{\\text{water}} \\approx 1,0 \\times 10^{-6}\\text{ m}^2/\\text{s}$) nhỏ hơn không khí tới 15 lần, ta dễ đạt số Reynolds cao hơn ở tốc độ thử nghiệm vừa phải.",
+      "alternativeScenarios": [
+        "Kịch bản thay mặt cắt cánh dày của Boeing bằng cánh bản mỏng uốn cong nhẹ (cambered thin plate) hoặc gắn dây tạo rối ở mép trước: giúp giảm tách dòng tầng và cải thiện tỷ số L/D của máy bay mô hình lên mức 6 đến 10 ở Re khoảng 10.000.",
+        "Kịch bản thử nghiệm trong hầm gió áp suất cao (nén không khí lên 20 đến 30 atm hoặc dùng khí nitơ lạnh ở -150 độ C): làm giảm độ nhớt động học nu để mô phỏng chính xác số Reynolds hàng chục triệu trên mô hình nhỏ."
+      ],
+      "limitations": "Phép phân tích giả định dòng khí không nén ở mô hình nhỏ và bỏ qua ảnh hưởng của độ nén cận âm (số Mach ~0,78) vốn làm thay đổi đặc tính sóng xung kích trên cánh máy bay chở khách thật khi bay cao."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-020",
+      "title": "So sánh số Reynolds và tỷ số nâng/cản giữa máy bay thật và mô hình 1:300",
+      "modelType": "scaling",
+      "formulaLatex": "Re = \\frac{v \\cdot c}{\\nu} \\quad ; \\quad \\theta_{\\text{glide}} = \\arctan\\left(\\frac{1}{L/D}\\right)",
+      "steps": [
+        {
+          "label": "Bước 1: Số Reynolds của máy bay chở khách thật (c = 4 m, v = 230 m/s)",
+          "expression": "Re_full = (230 m/s x 4,0 m) / (1,5 x 10^-5 m^2/s)",
+          "result": "~ 6,1 x 10^7 (ở 11 km là ~2,6 x 10^7)",
+          "note": "Lớp biên mỏng bám mượt vào cánh, đạt L/D ~ 18 (lướt 18 m ngang mỗi 1 m rơi)"
+        },
+        {
+          "label": "Bước 2: Số Reynolds của mô hình tỷ lệ 1:300 (c = 1,33 cm, v = 5 m/s)",
+          "expression": "Re_toy = (5,0 m/s x 0,0133 m) / (1,5 x 10^-5 m^2/s)",
+          "result": "~ 4.430 (giảm hơn 10.000 lần)",
+          "note": "Nếu giảm tốc độ đúng 300 lần còn 0,77 m/s thì Re chỉ còn ~680"
+        },
+        {
+          "label": "Bước 3: Góc lướt chúi xuống khi L/D tụt từ 18 xuống 3",
+          "expression": "theta_full = arctan(1/18) vs theta_toy = arctan(1/3)",
+          "result": "3,2 độ (máy bay thật) vs 18,4 độ (mô hình)",
+          "note": "Mô hình rơi chúc đầu nhanh gấp gần 6 lần trên mỗi mét bay tới"
+        }
+      ],
+      "uncertaintyRange": "Tỷ số L/D của mô hình cỡ 13 cm dao động từ 2 đến 5 tùy góc tấn, độ nhám cánh và tốc độ ném ban đầu.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (m/s . m) / (m^2/s) = 1 không thứ nguyên cho số Reynolds; góc lướt arctan(D/L) ra độ/radian hoàn toàn nhất quán với khí động lực học thực nghiệm."
+    },
+    "heroAssetId": "diag-wi-019-dense-air-flight",
+    "visualAssetIds": [
+      "diag-wi-019-dense-air-flight",
+      "diag-wi-016-ant-scale-heat"
+    ],
+    "videoIds": [
+      "H6q6pYZ9Fho"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn tập nguyên lý tạo lực nâng trên cánh máy bay và lực cản khí động học."
+      },
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu sâu phương trình Navier-Stokes, lớp biên nhớt và ý nghĩa số Reynolds."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ hiệu suất năng lượng và công suất cần thiết để thắng lực cản chuyển động."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "contrasts_case",
+        "noteVi": "Xem lại định luật bảo toàn và phân tích lực tác dụng lên vật bay cân bằng."
+      }
+    ],
+    "aliases": [
+      "thu nho may bay cho khach thanh do choi",
+      "so reynolds canh may bay nho",
+      "vi sao may bay mo hinh kho luot xa"
+    ],
+    "tags": [
+      "khí động lực học",
+      "số Reynolds",
+      "mô hình tỷ lệ",
+      "lực nâng trên lực cản"
+    ],
+    "claimIds": [
+      "clm-wi-06-020-a",
+      "clm-wi-06-020-b"
+    ],
+    "sourceIds": [
+      "src-wi-27",
+      "src-wi-03"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  }
+]

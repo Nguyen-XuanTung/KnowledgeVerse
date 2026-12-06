@@ -6,8 +6,8 @@ Báo cáo tổng hợp số liệu đo lường thực tế trên bản build pr
 
 ## 1. Kích thước gói build và giới hạn Cloudflare Free
 
-- Thư mục phân phối `dist/client`: **474 tệp** tài sản tĩnh (Wrangler đọc 486 mục gồm cấu hình ẩn, dưới rất xa ngưỡng 20.000 tệp của Cloudflare Static Assets), tổng dung lượng **60,2 MB**, tệp đơn lớn nhất `ast-pillars-jwst.png` có kích thước **3.190.726 byte** (~3,04 MiB, dưới giới hạn 25 MiB).
-- Tệp JS khởi tạo ban đầu (`index-*.js`): **40,80 kB** theo báo cáo Vite (`13,16 kB` gzip; `12,85 KiB` gzip theo phép đo benchmark).
+- Thư mục phân phối `dist/client`: **505 tệp** tài sản tĩnh (Wrangler đọc 517 mục gồm cấu hình ẩn, dưới rất xa ngưỡng 20.000 tệp của Cloudflare Static Assets), tổng dung lượng **67,44 MB**, tệp đơn lớn nhất `content/search-index.json` có kích thước **3.689.086 byte** (~3,52 MiB, dưới giới hạn 25 MiB; tệp ảnh lớn nhất `ast-pillars-jwst.png` là **3.190.726 byte**).
+- Tệp JS khởi tạo ban đầu (`index-*.js`): **40,80 kB** theo báo cáo Vite (`13,17 kB` gzip; `12,86 KiB` gzip theo phép đo benchmark).
 - Worker bundle (`npx wrangler deploy --dry-run`): **860,80 KiB** chưa nén, tương đương **142,70 KiB gzip** (dưới rất xa giới hạn 3 MB nén của Cloudflare Workers Free).
 - KaTeX (`vendor-katex-*.js`, 77,96 KB gzip) chỉ tải lười khi mở khối công thức; các trang định tuyến tải lười theo đường dẫn; học liệu nền chia mảnh theo 24 lĩnh vực (`public/content/domains/dom-01.json` đến `dom-24.json`) và học liệu What If? chia mảnh theo 30 nhóm chủ đề (`public/content/what-if/groups/wig-01.json` đến `wig-30.json`).
 
@@ -15,10 +15,10 @@ Báo cáo tổng hợp số liệu đo lường thực tế trên bản build pr
 
 | Thành phần | Quy mô kiểm thử | Kết quả đo thực tế |
 | --- | --- | --- |
-| Search Engine (BM25 + chuẩn hóa dấu tiếng Việt) | 2.818 tài liệu (5 mảnh `/content/search/`) | Thời gian dựng chỉ mục: 72,87 ms; Recall@5: 1,00; MRR: 1,00; p50: 3,004 ms; p95: 4,742 ms (15 truy vấn) |
-| Daily Discovery (MMR đa lĩnh vực) | 720 bài học nền | Thời gian lập phiên khám phá: 7,341 ms |
-| Knowledge Graph (tìm đường BFS) | 648 khái niệm, 1.401 cạnh | Thời gian tìm đường ngắn nhất mẫu: 0,678 ms |
-| 110 phòng thí nghiệm tương tác | 110 mô phỏng (gồm RK4 & Seeded PRNG) | Trung bình 0,0308 ms mỗi khung hình; tối đa 0,761 ms |
+| Search Engine (BM25 + chuẩn hóa dấu tiếng Việt) | 3.152 tài liệu (6 mảnh `/content/search/`) | Thời gian dựng chỉ mục: 96,18 ms; Recall@5: 1,00; MRR: 1,00; p50: 3,614 ms; p95: 5,3 ms (15 truy vấn) |
+| Daily Discovery (MMR đa lĩnh vực) | 720 bài học nền | Thời gian lập phiên khám phá: 3,51 ms |
+| Knowledge Graph (tìm đường BFS) | 648 khái niệm, 1.401 cạnh | Thời gian tìm đường ngắn nhất mẫu: 0,695 ms |
+| 130 phòng thí nghiệm tương tác | 130 mô phỏng (gồm RK4 & Seeded PRNG) | Trung bình 0,0358 ms mỗi khung hình; tối đa 0,7974 ms |
 
 ## 3. Tối ưu Cloudflare Workers Free
 

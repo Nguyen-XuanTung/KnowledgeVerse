@@ -1,0 +1,1194 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-013",
+    "slug": "neu-toan-bo-trang-web-khong-nen-gzip-brotli-va-anh-hien-dai",
+    "question": "Nếu toàn bộ trang web không áp dụng nén Gzip/Brotli và nén ảnh hiện đại (WebP/AVIF)?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-04", "dom-22"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản hiệu năng web thực chứng (HTTP Content-Encoding RFC 9110 và chuẩn ảnh WebP/AVIF)",
+    "hypothesisSummary": "Đo lường tác động trực tiếp lên dung lượng truyền tải, thời gian hiển thị trang đầu tiên, cước dữ liệu di động và mức tiêu hao pin khi toàn bộ máy chủ web tắt hoàn toàn nén văn bản Gzip/Brotli và phát ảnh thô hoặc định dạng cũ chưa tối ưu.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Trang báo hoặc ứng dụng học tập bình thường chỉ nặng thêm khoảng 10% nên tốc độ mở trang gần như không đổi?",
+        "verdictVi": "Sai: mã HTML/CSS/JS chưa nén Gzip/Brotli phình to gấp 4 đến 6 lần, khiến tổng lưu lượng tải trang tăng vọt 60% đến 85% so với mức nén chuẩn.",
+        "isPlausible": false
+      },
+      {
+        "label": "Điện thoại dùng mạng 3G/4G ở vùng sóng yếu sẽ chậm mở trang nhiều giây và hao pin nhanh hơn rõ rệt?",
+        "verdictVi": "Chính xác: bộ thu phát sóng vô tuyến 4G phải giữ trạng thái công suất cao lâu gấp nhiều lần để tải hết lượng byte dư thừa.",
+        "isPlausible": true
+      },
+      {
+        "label": "Tắt nén giúp máy chủ và điện thoại tiết kiệm được rất nhiều thời gian hơn so với lúc bật nén?",
+        "verdictVi": "Không đúng: chi phí giải nén Gzip/Brotli trên CPU chỉ vài mili giây, nhỏ hơn hàng trăm lần thời gian chờ truyền thêm hàng megabyte qua mạng di động.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử toàn bộ máy chủ web tắt tiêu đề Content-Encoding (không dùng Gzip hay Brotli) cho văn bản HTML, CSS, JavaScript, JSON, SVG và không chuyển đổi ảnh sang WebP/AVIF."
+      ],
+      "unchanged": [
+        "Giữ nguyên cấu trúc mã nguồn trang web hiện đại, băng thông mạng 3G/4G thực tế từ 1,5 đến 5 Mbps ở vùng xa và công suất tiêu thụ bộ thu phát vô tuyến di động."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ lệ giảm dung lượng văn bản web bằng Gzip hoặc Brotli",
+          "symbol": "R_text",
+          "value": "70 đến 82",
+          "unit": "%",
+          "basis": "measured",
+          "uncertainty": "từ 65% với JSON ngắn tới 85% với HTML/CSS/JS có nhiều lặp lại",
+          "sourceId": "src-rfc-9110-http"
+        },
+        {
+          "name": "Mức tiết kiệm dung lượng ảnh của WebP/AVIF so với JPEG chuẩn",
+          "symbol": "R_img",
+          "value": "25 đến 50",
+          "unit": "%",
+          "basis": "measured",
+          "sourceId": "src-w3c-web"
+        },
+        {
+          "name": "Băng thông tải xuống thực tế trên mạng di động vùng sóng yếu",
+          "symbol": "B_net",
+          "value": "2",
+          "unit": "Mbps",
+          "basis": "assumed",
+          "uncertainty": "dao động từ 1 Mbps trên 3G tới 10 Mbps trên 4G trung bình"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Nén không mất dữ liệu LZ77 kết hợp mã hóa entropy Huffman/ANS triệt tiêu tính dư thừa cú pháp văn bản",
+      "Thời gian truyền tải mạng tỷ lệ thuận với tổng số bit truyền và tỷ lệ nghịch với thông lượng băng thông hiệu dụng",
+      "Tiêu hao năng lượng vô tuyến di động tăng theo thời gian duy trì trạng thái thu phát công suất cao (radio tail energy)"
+    ],
+    "shortAnswer": "Nếu toàn bộ Internet bỏ nén Gzip/Brotli và các định dạng ảnh hiện đại như WebP hay AVIF, một trang web hay ứng dụng giáo dục bình thường sẽ nặng gấp 4 đến 6 lần trên đường truyền.\n\nTrên mạng cáp quang tốc độ cao sự chậm trễ có thể chỉ vài trăm mili giây, nhưng trên mạng 3G/4G ở vùng xa, thời gian chờ hiển thị tăng từ 2 giây lên hơn 10 giây, ngốn gấp nhiều lần gói cước dữ liệu và khiến modem điện thoại phải phát sóng lâu hơn làm tụt pin nhanh chóng.",
+    "quickLayer": "Mã nguồn web như HTML, CSS, JavaScript và dữ liệu JSON chứa hàng loạt thẻ đóng mở, tên biến và từ khóa lặp đi lặp lại. Thuật toán Gzip và Brotli dùng từ điển chuỗi lặp LZ77 kết hợp mã hóa bit tối ưu để rút gọn 70% đến 82% kích thước tệp văn bản mà vẫn khôi phục nguyên vẹn từng ký tự.\n\nSong song đó, chuẩn ảnh WebP và AVIF dùng dự đoán khối điểm ảnh và biến đổi tần số tiên tiến hơn JPEG/PNG cũ, cắt giảm thêm 25% đến 50% dung lượng ảnh. Thiếu cả hai lớp nén này, đường truyền di động sẽ nghẽn nặng vì phải gánh hàng megabyte dư thừa trong mỗi lần chuyển trang.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn muốn gửi bản hướng dẫn nấu ăn gồm 100 trang trong đó cụm từ 'cho một thìa dầu ăn vào chảo nóng' lặp lại tới 50 lần. Thay vì chép tay nguyên xi 50 lần tốn giấy và tiền bưu phí, bạn ghi chú một lần ở trang đầu rồi những chỗ sau chỉ viết mã rút gọn tham chiếu lại.\n\nNén dữ liệu web hoạt động theo đúng mẹo tiết kiệm đó: máy chủ thay thế mọi đoạn mã lặp bằng con trỏ ngắn gọn và nén ảnh bằng thuật toán mắt người ít nhận ra sai lệch, giúp gói hàng đi qua ống dẫn mạng nhỏ gọn hơn rất nhiều.",
+      "mechanism": "Trong giao thức HTTP (RFC 9110), trình duyệt tự động gửi tiêu đề Accept-Encoding báo cho máy chủ biết mình hiểu chuẩn nén gzip và br (Brotli). Máy chủ chạy thuật toán LZ77 tìm các chuỗi byte lặp lại trong cửa sổ trượt rồi mã hóa tần suất bằng cây Huffman (Gzip) hoặc hệ số bất đối xứng kết hợp từ điển tĩnh có sẵn 120 KB từ khóa web phổ biến (Brotli).\n\nVới hình ảnh, chuẩn AVIF kế thừa công nghệ nén khung hình video AV1: chia ảnh thành các khối kích thước linh hoạt, dự đoán hướng cạnh và lọc nhiễu khối mịn màng hơn JPEG năm 1992. Kết hợp hai lớp này, một trang bài học có thể gọn từ 5,5 MB dữ liệu thô xuống còn khoảng 0,9 MB truyền qua mạng.",
+      "consequences": "Hậu quả rõ rệt nhất rơi vào nhóm người dùng di động có băng thông hạn chế hoặc gói cước tính theo gigabyte. Ở tốc độ 2 Mbps, tải 0,9 MB mất khoảng 3,6 giây truyền dữ liệu, nhưng tải 5,5 MB không nén kéo dài tới 22 giây chưa kể thời gian bắt tay kết nối và nghẽn cửa sổ TCP.\n\nNgoài thời gian chờ, bộ thu phát 4G trên điện thoại tiêu tốn khoảng 1 đến 2 watt khi truyền nhận liên tục và còn giữ trạng thái chờ công suất cao thêm vài giây sau khi gói tin cuối kết thúc. Việc bắt modem bật lâu gấp 5 lần làm tiêu hao pin lớn hơn rất nhiều so với vài miliwatt CPU cần để giải nén tại chỗ.",
+      "surprisingFinding": "Nhiều người ngại bật nén vì sợ tốn CPU làm chậm máy yếu, nhưng thực tế tốc độ giải nén Brotli hoặc Gzip trên CPU điện thoại đạt hàng trăm megabyte mỗi giây, nhanh hơn tốc độ mạng 4G hàng trăm lần."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Giả sử một ứng dụng học tập tải gói tài nguyên gồm $S_{\\text{text}} = 2{,}8\\text{ MB}$ (HTML, CSS, JS, JSON dữ liệu bài học) và $S_{\\text{img}} = 2{,}7\\text{ MB}$ ảnh PNG/JPEG chưa tối ưu, tổng cộng $S_{\\text{raw}} = 5{,}5\\text{ MB} = 44\\text{ Mbit}$.\n\nKhi bật nén Brotli đạt tỷ lệ giảm 78% cho văn bản ($2{,}8 \\times 0{,}22 \\approx 0{,}62\\text{ MB}$) và chuyển ảnh sang AVIF/WebP giảm 45% ($2{,}7 \\times 0{,}55 \\approx 1{,}49\\text{ MB}$), tổng lượng truyền chỉ còn $S_{\\text{comp}} \\approx 2{,}11\\text{ MB}$ (hoặc dưới $1\\text{ MB}$ nếu nạp ảnh đúng kích thước màn hình). Trên kênh $B = 2\\text{ Mbps}$, thời gian truyền tải thuần túy giảm từ $t_{\\text{raw}} = \\frac{44}{2} = 22\\text{ s}$ xuống $t_{\\text{comp}} \\approx 8{,}4\\text{ s}$ (giảm $13{,}6\\text{ s}$ chờ đợi).",
+      "sensitivityAndEdgeCases": "Nếu một ứng dụng chỉ chứa dữ liệu tài chính dạng số đã đóng gói nhị phân hoặc video MP4/H.265 đã nén chặt, bật thêm Gzip ở tầng HTTP hầu như không giảm được dung lượng thậm chí phình nhẹ thêm khoảng 18 byte tiêu đề.\n\nNgược lại, với dữ liệu văn bản lặp cấu trúc cao như tệp từ điển tìm kiếm JSON hoặc đồ họa vector SVG, Brotli mức nén tĩnh 11 có thể giảm tới 85% đến 90% dung lượng gốc nếu được nén trước lúc đóng gói bản dựng (pre-compression).",
+      "alternativeScenarios": [
+        "Kịch bản A (Nén tĩnh trước khi triển khai kết hợp Cache HTTP dài hạn): Máy chủ trả ngay tệp .br và .avif đã nén sẵn từ CDN biên mà không tốn 0% CPU nén lại theo từng lượt truy cập.",
+        "Kịch bản B (Nén thích ứng theo mạng chậm Save-Data): Khi trình duyệt gửi cờ báo tiết kiệm dữ liệu, máy chủ chuyển sang cấp ảnh AVIF chất lượng nén cao hơn và trì hoãn tải ảnh ngoài khung nhìn."
+      ],
+      "limitations": "Mô hình tính thời gian truyền ở đây bỏ qua độ trễ RTT bắt tay TLS, kích thước cửa sổ khởi tạo TCP (IW10) và chi phí giải mã ảnh AVIF trên các vi xử lý rất cũ không có nhân giải mã phần cứng."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-013",
+      "title": "Tính chênh lệch dung lượng và thời gian tải trang trên mạng 2 Mbps",
+      "modelType": "scaling",
+      "formulaLatex": "t_{\\text{transfer}} = \\frac{8 \\cdot (S_{\\text{text}}(1-r_t) + S_{\\text{img}}(1-r_i))}{B_{\\text{Mbps}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tổng dung lượng khi không nén",
+          "expression": "S_raw = 2,8 MB (text) + 2,7 MB (img)",
+          "result": "5,5 MB (44 Mbit)",
+          "note": "Trên mạng 2 Mbps mất ít nhất 22 giây truyền tải liên tục"
+        },
+        {
+          "label": "Bước 2: Dung lượng sau nén Brotli 78% và WebP/AVIF 45%",
+          "expression": "S_comp = 2,8 x 0,22 + 2,7 x 0,55",
+          "result": "2,10 MB (16,8 Mbit)",
+          "note": "Thời gian truyền giảm còn khoảng 8,4 giây, tiết kiệm 3,4 MB cước di động mỗi lượt tải"
+        }
+      ],
+      "uncertaintyRange": "Mức giảm thực tế dao động từ 50% đến 85% tùy tỷ lệ chữ so với ảnh trên từng trang web cụ thể.",
+      "independentCheck": "Kiểm chứng thứ nguyên: MB quy đổi sang Mbit (nhân 8) chia cho Mbit/giây (Mbps) cho đơn vị giây chính xác."
+    },
+    "heroAssetId": "diag-wi-059-global-library-size",
+    "visualAssetIds": ["diag-wi-059-global-library-size", "diag-wi-049-light-latency", "comic-wi-30"],
+    "videoIds": ["goOa3DGezUA", "NiCgcUTL9_Q"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-02",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cách trình duyệt và máy chủ trao đổi dữ liệu trang web qua HTTP."
+      },
+      {
+        "lessonId": "les-20-06",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu vai trò của băng thông và tiêu đề giao thức web trong tối ưu tốc độ tải."
+      },
+      {
+        "lessonId": "les-dd-04-05",
+        "relation": "applies_principle",
+        "noteVi": "Xem lý thuyết thông tin Shannon và mã hóa entropy làm nền cho mọi chuẩn nén."
+      },
+      {
+        "lessonId": "les-20-19",
+        "relation": "contrasts_case",
+        "noteVi": "Khám phá cách mạng phân phối nội dung CDN lưu sẵn bản nén gần người dùng."
+      }
+    ],
+    "aliases": [
+      "khong nen gzip brotli web",
+      "tai sao can nen webp avif",
+      "toc do mang 3g 4g nen du lieu web"
+    ],
+    "tags": ["Gzip", "Brotli", "WebP", "AVIF", "hiệu năng web", "nén dữ liệu"],
+    "claimIds": ["clm-wi-23-013-a", "clm-wi-23-013-b"],
+    "sourceIds": ["src-rfc-9110-http", "src-w3c-web", "src-wi-72"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-014",
+    "slug": "neu-bong-ban-dan-tren-chip-thu-nho-xuong-duoi-1-nanomet",
+    "question": "Nếu mật độ bóng bán dẫn trên chip tiếp tục thu nhỏ xuống kích thước dưới 1 nanomet (bằng 3 nguyên tử)?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-20", "dom-22"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản vật lý chất rắn thực chứng (giới hạn mạng tinh thể silic và xuyên hầm lượng tử)",
+    "hypothesisSummary": "Phân tích rào cản vật lý lượng tử, điện dung cổng và mật độ tỏa nhiệt khi kích thước đặc trưng của bóng bán dẫn silic tiến xuống dưới 1 nanomet, cùng lý do ngành vi mạch chuyển sang kiến trúc 3D và vật liệu mới.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Bóng bán dẫn nhỏ dưới 1 nm sẽ càng tiết kiệm điện hơn mãi mãi theo định luật thu nhỏ cổ điển?",
+        "verdictVi": "Sai: dưới ngưỡng khoảng 1,5 đến 2 nm, electron xuyên thẳng qua rào cản cách điện bằng hiệu ứng đường hầm lượng tử, tạo dòng rò lớn và làm nóng chip ngay cả khi công tắc đang tắt.",
+        "isPlausible": false
+      },
+      {
+        "label": "Kích thước dưới 1 nm chỉ tương đương bề rộng vài nguyên tử silic nên sai lệch dù chỉ 1 nguyên tử cũng làm thay đổi mạnh ngưỡng đóng ngắt?",
+        "verdictVi": "Chính xác: hằng số mạng tinh thể silic là 0,543 nm, nên chiều dày 1 nm chỉ chứa chưa tới 2 ô mạng tinh thể và chịu biến thiên thống kê nguyên tử rất lớn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Để tiếp tục tăng hiệu năng tính toán, ngành chip chuyển sang xếp chồng 3D, cổng bao quanh và bộ xử lý chuyên dụng?",
+        "verdictVi": "Chính xác: kiến trúc GAAFET, xếp chồng CFET và chiplet giúp vượt qua giới hạn thu nhỏ phẳng 2D.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử tiếp tục thu nhỏ hình học phẳng của bóng bán dẫn MOSFET silic xuống kích thước kênh dẫn hoặc lớp cách điện cổng dưới 1 nm."
+      ],
+      "unchanged": [
+        "Giữ nguyên các hằng số cơ bản của cơ học lượng tử (hằng số Planck rút gọn, khối lượng hiệu dụng electron trong silic) và kích thước mạng tinh thể kim cương của silic."
+      ],
+      "parameters": [
+        {
+          "name": "Hằng số mạng tinh thể silic đơn tinh thể (300 K)",
+          "symbol": "a_Si",
+          "value": "0,5431",
+          "unit": "nm",
+          "basis": "measured",
+          "sourceId": "src-nist-constants"
+        },
+        {
+          "name": "Khoảng cách liên kết Si-Si gần nhất",
+          "symbol": "d_Si-Si",
+          "value": "0,235",
+          "unit": "nm",
+          "basis": "measured",
+          "sourceId": "src-nist-constants"
+        },
+        {
+          "name": "Mật độ công suất nhiệt giới hạn tản nhiệt trên đế chip hiện đại",
+          "symbol": "P_dens",
+          "value": "100 đến 150",
+          "unit": "W/cm^2",
+          "basis": "statistical",
+          "uncertainty": "vượt ngưỡng này khiến làm mát bằng khí thông thường không kịp giải nhiệt"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hiệu ứng đường hầm lượng tử với xác suất xuyên rào giảm theo hàm mũ của bề dày rào thế",
+      "Điện dung cổng MOSFET tỷ lệ thuận với hằng số điện môi và tỷ lệ nghịch với bề dày lớp cách điện",
+      "Giới hạn nhiệt động lực học mật độ tỏa nhiệt và kết thúc định luật thu nhỏ Dennard"
+    ],
+    "shortAnswer": "Ở thang kích thước dưới 1 nanomet, một bóng bán dẫn silic chỉ còn bề rộng bằng khoảng 3 đến 4 khoảng cách nguyên tử và mất khả năng đóng ngắt sạch sẽ. Thay vì hoạt động như một van khóa kín, electron bắt đầu xuyên thẳng qua lớp cách điện mỏng nhờ hiệu ứng đường hầm lượng tử.\n\nDòng rò tĩnh và mật độ tỏa nhiệt tăng vọt khiến chiến lược thu nhỏ phẳng 2D chạm tường vật lý. Vì vậy, ngành bán dẫn hiện đại không cố làm phẳng mỏng hơn mãi mà chuyển sang cổng bao quanh 3D, vật liệu điện môi hằng số cao và kiến trúc chip xếp chồng chuyên dụng.",
+    "quickLayer": "Tinh thể silic có khoảng cách hai nguyên tử kề nhau là 0,235 nm, nên mốc dưới 1 nm chỉ bằng độ dày 3 đến 4 nguyên tử xếp hàng. Ở quy mô này, lớp cách điện cổng quá mỏng khiến sóng xác suất lượng tử của electron thấm xuyên qua rào thế ngay cả khi đặt điện áp tắt, biến công tắc số 0 và 1 thành chiếc vòi nước rò rỉ liên tục.\n\nNgoài ra, kỹ sư phải giữ điện dung cổng đủ lớn để điều khiển dòng điện mà không dát mỏng lớp oxit xuống dưới ngưỡng rò lượng tử, bằng cách thay SiO2 bằng vật liệu điện môi hằng số cao (high-k) và chuyển sang bóng bán dẫn 3D xếp chồng nhiều tầng.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn xây một bức tường gạch dày để ngăn người đi qua phòng bên cạnh. Khi bức tường dày hàng chục hàng gạch, không ai bước qua nổi; nhưng nếu bạn gọt mỏng bức tường xuống chỉ còn đúng 2 lớp giấy mỏng, âm thanh và thậm chí lực đẩy xuyên qua dễ dàng.\n\nTrong thế giới vi mô của electron, các hạt không phải viên bi cứng mà mang bản chất sóng. Khi lớp cách điện hoặc rào thế ngắn hơn khoảng 1 nm, sóng electron thò sang tận bên kia rào và có xác suất xuất hiện thẳng phía đối diện mà không cần trèo qua đỉnh rào năng lượng.",
+      "mechanism": "Trong bóng bán dẫn trường MOSFET, cực cổng điều khiển kênh dẫn thông qua điện dung cổng C_ox = epsilon_ox . A / d, trong đó d là bề dày lớp điện môi. Để thu nhỏ diện tích A mà vẫn giữ lực tĩnh điện điều khiển kênh mạnh, trước đây kỹ sư liên tục giảm bề dày d.\n\nTuy nhiên, khi d tiến về 1 nm, xác suất xuyên hầm lượng tử tăng theo hàm mũ exp(-2 . kappa . d). Giảm d từ 2 nm xuống 1 nm có thể làm dòng rò cổng tăng vọt hàng trăm đến hàng triệu lần. Đồng thời với kênh dẫn dưới 1 nm, electron xuyên thẳng từ cực nguồn sang cực máng bất chấp điện áp cổng, làm tỷ lệ dòng bật/tắt sụp đổ.",
+      "consequences": "Nếu ép chạy chip có dòng rò lớn ở mật độ hàng trăm tỷ bóng bán dẫn trên một con chip nhỏ bằng móng tay, công suất tỏa nhiệt tĩnh đốt nóng đế silicon vượt quá 100 W/cm^2, tương đương mật độ nhiệt của bếp điện nung nóng hội tụ, gây lỗi bit và hỏng mạch.\n\nChính vì giới hạn vật lý này, tên gọi các tiến trình ngày nay như 3 nm hay 2 nm thực chất là tên tiếp thị mật độ mạch chứ không còn là độ dài cổng vật lý 2 nm thật sự. Các hãng chip dùng vật liệu high-k (như HfO2) để tăng epsilon_ox mà vẫn giữ lớp cách điện đủ dày, cùng thiết kế cổng bao 4 mặt GAAFET để siết chặt kênh dẫn.",
+      "surprisingFinding": "Ngay cả khi khống chế được xuyên hầm lượng tử bằng vật liệu mới, chỉ riêng việc đếm số nguyên tử pha tạp ở kênh dưới 1 nm cũng gặp sai số ngẫu nhiên lớn: thiếu hay thừa đúng 1 nguyên tử tạp chất làm hai bóng bán dẫn cạnh nhau có điện áp mở lệch hẳn nhau."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo xấp xỉ WKB trong cơ học lượng tử một chiều, xác suất xuyên hầm $T$ của một electron có năng lượng $E$ qua rào thế chữ nhật cao $V_0$ và bề dày $d$ tuân theo:\n\n$$T \\approx \\exp\\!\\left(-\\frac{2d\\sqrt{2m^*(V_0-E)}}{\\hbar}\\right) = \\exp(-2\\kappa d)$$\n\nVới lớp cách điện $\\text{SiO}_2$ ($V_0-E \\approx 3{,}1\\text{ eV}$, $m^* \\approx 0{,}5 m_e$), hệ số suy giảm $\\kappa \\approx 6{,}4\\text{ nm}^{-1}$. Khi giảm bề dày từ $d = 2{,}0\\text{ nm}$ xuống $d = 1{,}0\\text{ nm}$, giá trị $2\\kappa d$ giảm từ $25{,}6$ xuống $12{,}8$, làm $T$ tăng thêm hệ số $e^{12{,}8} \\approx 3{,}6 \\times 10^5$ lần.\n\nĐể giữ điện dung cổng $C_{\\text{ox}} = \\frac{\\varepsilon_{\\text{ox}} A}{d}$ không đổi mà vẫn chặn xuyên hầm, kỹ sư dùng độ dày oxit tương đương EOT với vật liệu $\\text{HfO}_2$ ($k \\approx 22$ so với $k_{\\text{SiO}_2} = 3{,}9$): lớp vật lý dày $3{,}0\\text{ nm}$ $\\text{HfO}_2$ cho điện dung tương đương chỉ $0{,}53\\text{ nm}$ $\\text{SiO}_2$ nhưng cắt giảm xác suất xuyên hầm theo hàm mũ.",
+      "sensitivityAndEdgeCases": "Khi nhiệt độ chip tăng cao, một phần electron có thêm năng lượng nhiệt vượt rào theo cơ chế phát xạ nhiệt (thermionic emission), cộng hưởng với dòng rò xuyên hầm tạo vòng lặp phản hồi dương nhiệt (thermal runaway) nếu hệ thống làm mát thất bại.\n\nNgoài silicon, các vật liệu bán dẫn hai chiều (2D materials) như MoS2 hay ống nano carbon có bề dày thân kênh đúng 1 lớp nguyên tử (~0,65 nm) nhưng có vùng cấm rộng và khối lượng hiệu dụng phù hợp hơn đang được nghiên cứu để kéo dài giới hạn điều khiển kênh ở thang sub-nanomet.",
+      "alternativeScenarios": [
+        "Kịch bản A (Kiến trúc 3D CFET và phân phối nguồn mặt sau): Xếp chồng bóng bán dẫn nMOS lên trên pMOS theo chiều đứng để tăng gấp đôi mật độ mạch mà không cần co ngắn kênh dẫn xuống vùng rò lượng tử.",
+        "Kịch bản B (Chuyên biệt hóa phần cứng và thuật toán): Tận dụng bộ nhân ma trận chuyên dụng, chiplet kết nối tốc độ cao và lượng tử hóa mô hình AI xuống 4-bit hoặc 8-bit để tăng hiệu suất trên mỗi watt điện."
+      ],
+      "limitations": "Công thức WKB một chiều giả định rào thế vuông lý tưởng và bỏ qua điện trở tiếp xúc kim loại bán dẫn, tán xạ bề mặt dây dẫn đồng và tự đốt nóng cục bộ ở nút vi mạch thực tế."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-014",
+      "title": "Ước lượng bước nhảy dòng rò xuyên hầm và quy đổi high-k EOT",
+      "modelType": "scaling",
+      "formulaLatex": "T \\propto e^{-2\\kappa d},\\quad \\text{EOT} = d_{\\text{high-k}}\\cdot\\frac{k_{\\text{SiO}_2}}{k_{\\text{high-k}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Đếm số khoảng cách nguyên tử silic trong 1 nm",
+          "expression": "N_atom = 1,0 nm / 0,235 nm",
+          "result": "~ 4,25 khoảng cách liên kết Si-Si",
+          "note": "Tương đương chưa tới 2 lần hằng số mạng tinh thể silic 0,543 nm"
+        },
+        {
+          "label": "Bước 2: Hệ số tăng xác suất xuyên hầm khi giảm d từ 2 nm về 1 nm",
+          "expression": "T(1 nm) / T(2 nm) ≈ exp(12,8)",
+          "result": "~ 360.000 lần",
+          "note": "Giải thích vì sao lớp SiO2 không thể dát mỏng dưới 1,2 nm trong chip thương mại"
+        },
+        {
+          "label": "Bước 3: Quy đổi bề dày oxit tương đương EOT bằng HfO2 (d = 3 nm, k = 22)",
+          "expression": "EOT = 3,0 nm x (3,9 / 22)",
+          "result": "~ 0,53 nm EOT",
+          "note": "Vẫn giữ bề dày vật lý 3 nm chống rò lượng tử mà đạt điện dung mạnh như SiO2 0,53 nm"
+        }
+      ],
+      "uncertaintyRange": "Hệ số nhân dòng rò thực tế phụ thuộc vào điện áp đặt lên cổng và phân bố tạp chất vùng biên bán dẫn.",
+      "independentCheck": "Kiểm chứng thứ nguyên: tích kappa (1/nm) nhân d (nm) là đại lượng không thứ nguyên trong hàm mũ."
+    },
+    "heroAssetId": "diag-wi-089-abbe-diffraction-limit",
+    "visualAssetIds": ["diag-wi-089-abbe-diffraction-limit", "diag-wi-050-cpu-no-cache"],
+    "videoIds": ["rtaRzsM9vhM", "MiUHjLxm3V0"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-19",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu bản chất hiệu ứng đường hầm lượng tử trong vật lý bán dẫn và ổ cứng SSD."
+      },
+      {
+        "lessonId": "les-02-07",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cấu trúc vùng năng lượng và tính chất dẫn điện của chất bán dẫn silic."
+      },
+      {
+        "lessonId": "les-02-09",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ lưỡng tính sóng hạt và nguyên lý bất định ở thang kích thước nguyên tử."
+      },
+      {
+        "lessonId": "les-20-01",
+        "relation": "contrasts_case",
+        "noteVi": "Xem cách hàng tỷ bóng bán dẫn hợp thành cổng logic và bộ xử lý CPU hiện đại."
+      }
+    ],
+    "aliases": [
+      "bong ban dan duoi 1 nanomet",
+      "hieu ung duong ham luong tu chip",
+      "gioi han dinh luat moore silicon"
+    ],
+    "tags": ["bán dẫn", "đường hầm lượng tử", "điện dung cổng", "high-k", "GAAFET", "silic"],
+    "claimIds": ["clm-wi-23-014-a", "clm-wi-23-014-b"],
+    "sourceIds": ["src-nist-constants", "src-nobel-physics-prize", "src-wi-09"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-015",
+    "slug": "neu-thiet-bi-iot-trong-nha-khong-bao-gio-nhan-ban-va-bao-mat",
+    "question": "Nếu tất cả thiết bị IoT thông minh trong nhà (bóng đèn, camera, khóa cửa) không bao giờ nhận bản vá bảo mật?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-22", "dom-04"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản an ninh mạng thực chứng (lỗ hổng IoT, botnet DDoS và phân đoạn mạng VLAN)",
+    "hypothesisSummary": "Phân tích chuỗi rủi ro an toàn thông tin và an toàn vật lý khi hàng tỷ thiết bị IoT gia dụng giữ nguyên mật khẩu mặc định và lỗi phần mềm không được vá suốt vòng đời, cùng biện pháp phòng thủ tách mạng bảo vệ người dùng.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Bóng đèn hay camera không chứa dữ liệu ngân hàng nên dù bị xâm nhập cũng vô hại hoàn toàn?",
+        "verdictVi": "Sai: thiết bị bị chiếm quyền trở thành bàn đạp tấn công sang laptop cùng Wi-Fi và góp băng thông tạo mạng botnet đánh sập hạ tầng Internet.",
+        "isPlausible": false
+      },
+      {
+        "label": "Hàng trăm nghìn camera lỗi thời từng bị gom thành mạng botnet đánh gián đoạn dịch vụ DNS lớn trên toàn cầu?",
+        "verdictVi": "Chính xác: năm 2016, mã độc Mirai chiếm quyền hàng trăm nghìn thiết bị IoT dùng mật khẩu mặc định để tung đòn DDoS làm gián đoạn dịch vụ của Dyn DNS.",
+        "isPlausible": true
+      },
+      {
+        "label": "Đưa thiết bị IoT sang mạng Wi-Fi khách (Guest Wi-Fi / VLAN tách biệt) và tắt UPnP giúp cô lập rủi ro lây lan nội bộ?",
+        "verdictVi": "Chính xác: phân đoạn mạng chặn thiết bị IoT giao tiếp ngang với máy tính cá nhân và không cho tự động mở cổng ra Internet.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử mọi thiết bị IoT dân dụng như camera IP, bóng đèn Wi-Fi, ổ cắm và khóa thông minh không bao giờ nhận bản vá lỗ hổng bảo mật sau khi xuất xưởng."
+      ],
+      "unchanged": [
+        "Giữ nguyên kiến trúc mạng gia đình phổ thông (một bộ định tuyến NAT nối Wi-Fi nội bộ dùng chung) và cơ chế tự động rà quét địa chỉ IPv4 công cộng trên Internet."
+      ],
+      "parameters": [
+        {
+          "name": "Thời gian trung bình một thiết bị lộ cổng Telnet mặc định bị bot tự động quét trúng trên Internet",
+          "symbol": "t_scan",
+          "value": "vài phút",
+          "unit": "phút",
+          "basis": "statistical",
+          "sourceId": "src-owasp-top10"
+        },
+        {
+          "name": "Quy mô lưu lượng tấn công DDoS kỷ lục từ các mạng botnet IoT như Mirai",
+          "symbol": "R_ddos",
+          "value": "> 1",
+          "unit": "Tbps",
+          "basis": "measured",
+          "uncertainty": "đỉnh tấn công đạt khoảng 1,2 Tbps năm 2016 và tiếp tục tăng theo tốc độ cáp quang gia đình",
+          "sourceId": "src-rfc-ietf"
+        },
+        {
+          "name": "Số cặp tài khoản mặc định phổ biến mã độc Mirai sử dụng để chiếm quyền",
+          "symbol": "N_cred",
+          "value": "~ 62",
+          "unit": "cặp tài khoản",
+          "basis": "measured"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Bề mặt tấn công tỷ lệ thuận với số cổng dịch vụ mở và thời gian tồn tại lỗ hổng chưa vá trên mạng",
+      "Khuếch đại lưu lượng phân tán: N thiết bị băng thông nhỏ gộp thành tổng lưu lượng N nhân B vượt ngưỡng máy chủ đích",
+      "Nguyên lý phân đoạn mạng đặc quyền tối thiểu (VLAN isolation) cắt đứt đường di chuyển ngang trong LAN"
+    ],
+    "shortAnswer": "Nếu toàn bộ thiết bị IoT trong nhà không bao giờ nhận bản vá bảo mật, chỉ trong vài năm hàng chục triệu camera, ổ cắm và bộ định tuyến sẽ trở thành đội quân máy tính ma (botnet) hoạt động âm thầm dưới quyền điều khiển của tin tặc.\n\nNgay tại ngôi nhà của bạn, một chiếc bóng đèn thông minh bị chiếm quyền trên cùng mạng Wi-Fi có thể trở thành cửa hậu để kẻ xấu dò quét máy tính làm việc, nghe lén thiết bị lưu trữ nội bộ hoặc mở khóa cửa thông minh trái phép.",
+    "quickLayer": "Thiết bị IoT giá rẻ thường dùng nhân Linux cũ kỹ, cài mật khẩu quản trị mặc định gắn cứng trong firmware và bật sẵn giao thức UPnP tự mở cổng ra ngoài Internet. Khi nhà sản xuất bỏ rơi bản vá, bot rà quét tự động tìm thấy các lỗ hổng đã công bố chỉ trong vài phút.\n\nThay vì phá hỏng thiết bị khiến chủ nhà nghi ngờ, kẻ tấn công biến chúng thành mắt xích botnet thực hiện tấn công từ chối dịch vụ phân tán (DDoS) như sự cố Mirai năm 2016, hoặc dùng thiết bị đó làm trạm trung chuyển tấn công các máy tính và điện thoại cùng mạng Wi-Fi.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung ngôi nhà của bạn có cửa chính khóa rất kỹ (máy tính cài phần mềm diệt virus, điện thoại đặt mã PIN), nhưng bạn lại lắp một chiếc chuông cửa thông minh có ổ khóa vạn năng bán sẵn ngoài chợ mà không ai thèm thay lõi khóa.\n\nKẻ trộm không cần phá cửa chính; chúng chỉ cần mở khóa chiếc chuông cửa đó để luồn dây vào bên trong mạng nội bộ, rồi từ ngay phòng khách tìm cách mở tiếp mọi thiết bị khác không khóa kỹ.",
+      "mechanism": "Chuỗi xâm nhập IoT thường bắt đầu từ hai ngõ: mật khẩu mặc định giống hệt nhau trên hàng triệu thiết bị cùng mẫu và các lỗi tràn bộ đệm trong máy chủ web nhúng cấu hình thiết bị. Nhờ tốc độ rà quét toàn bộ dải địa chỉ IPv4 công cộng chỉ mất vài chục phút, mã độc tự động lây nhiễm theo cấp số nhân.\n\nSau khi chiếm quyền, thiết bị vẫn bật đèn và truyền hình ảnh bình thường cho chủ nhà, nhưng ngầm lắng nghe lệnh gửi lưu lượng rác TCP SYN hoặc UDP flood (DDoS) tới máy chủ mục tiêu. Bên trong mạng gia đình phẳng (flat LAN), thiết bị bị nhiễm tự do gửi gói tin ARP/mDNS giả mạo để đánh cắp phiên đăng nhập của máy tính.",
+      "consequences": "Trên quy mô xã hội, sự cố Mirai năm 2016 chứng minh chỉ cần vài trăm nghìn camera và đầu ghi hình không vá lỗi đồng loạt xả lưu lượng vượt 1 Tbps đã làm tê liệt nhà cung cấp DNS Dyn, khiến hàng loạt dịch vụ lớn không truy cập được trong nhiều giờ.\n\nVới hộ gia đình, rủi ro trực tiếp hơn là xâm phạm quyền riêng tư hình ảnh từ camera trong nhà, chiếm quyền điều khiển khóa cửa hay bình nóng lạnh thông minh, và lộ địa chỉ IP gia đình do bị lợi dụng làm proxy cho lưu lượng độc hại.",
+      "surprisingFinding": "Khác với tin đồn rằng botnet cần siêu máy tính mạnh mẽ, một camera an ninh dùng chip giá vài đô la nhưng nối đường truyền cáp quang gia đình 100 Mbps đã có thể bơm lưu lượng tấn công mạnh ngang một máy chủ nhỏ."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét quy mô tổng hợp lưu lượng của một mạng botnet gồm $N_{\\text{bot}}$ thiết bị IoT gia đình có băng thông tải lên trung bình $B_{\\text{up}}$:\n\n$$R_{\\text{total}} = N_{\\text{bot}} \\cdot B_{\\text{up}} \\cdot \\eta$$\n\nNgay cả khi mỗi camera chỉ dùng $B_{\\text{up}} = 10\\text{ Mbps}$ với hiệu suất đồng bộ $\\eta = 0{,}6$, một đội quân $N_{\\text{bot}} = 200.000$ thiết bị chưa vá đã tạo được luồng tấn công lên tới $R_{\\text{total}} = 200.000 \\times 10\\text{ Mbps} \\times 0{,}6 = 1{,}2 \\times 10^6\\text{ Mbps} = 1{,}2\\text{ Tbps}$.\n\nNếu tin tặc kết hợp thêm kỹ thuật phản xạ khuếch đại qua các dịch vụ UDP không xác thực nguồn gửi (như DNS hoặc NTP có hệ số khuếch đại $A_{\\text{amp}} \\approx 10$ đến $50$), băng thông cần thiết từ mỗi thiết bị IoT giảm đi hàng chục lần mà vẫn đạt sức công phá tương đương.",
+      "sensitivityAndEdgeCases": "Nếu bộ định tuyến gia đình tắt hoàn toàn UPnP và chặn truy cập quản trị từ phía WAN, tốc độ lây nhiễm trực tiếp từ Internet giảm mạnh. Tuy nhiên thiết bị vẫn có thể bị nhiễm nếu ứng dụng điều khiển hoặc máy tính nội bộ bị tấn công trước (lây ngang), hoặc nếu thiết bị tải bản cập nhật giả mạo qua kết nối HTTP không kiểm tra chữ ký số.\n\nNgoài ra, thiết bị hết vòng đời hỗ trợ (End-of-Life) không có bản vá sau 2 đến 3 năm sử dụng vẫn chiếm tỷ lệ lớn vì bóng đèn và ổ cắm thường được dùng bền 7 đến 10 năm.",
+      "alternativeScenarios": [
+        "Kịch bản A (Phân đoạn mạng gia đình bằng VLAN hoặc Guest Wi-Fi): Tách toàn bộ thiết bị IoT vào phân đoạn mạng riêng có bật cách ly máy khách (client isolation), cấm hoàn toàn truy cập sang dải IP máy tính và NAS cá nhân.",
+        "Kịch bản B (Kiến trúc cập nhật OTA có chữ ký mật mã và hết hạn chứng chỉ): Hệ sinh thái chuẩn hóa như Matter hoặc hướng dẫn NIST yêu cầu thiết bị phải bỏ mật khẩu mặc định chung, kiểm tra chữ ký số trước khi nạp firmware và tự động cập nhật."
+      ],
+      "limitations": "Mô hình tính lưu lượng bỏ qua cơ chế lọc lưu lượng đầu nguồn (BCP 38 chống giả mạo IP) của các nhà mạng lớn và hệ thống hấp thụ DDoS phân tán của các nhà cung cấp đám mây."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-015",
+      "title": "Ước tính tổng băng thông tấn công của mạng botnet IoT gia đình",
+      "modelType": "scaling",
+      "formulaLatex": "R_{\\text{total}} = N_{\\text{bot}} \\cdot B_{\\text{up}} \\cdot \\eta",
+      "steps": [
+        {
+          "label": "Bước 1: Quy mô số thiết bị và băng thông tải lên mỗi hộ gia đình",
+          "expression": "N_bot = 200.000 thiết bị, B_up = 10 Mbps, hệ số đồng bộ = 0,6",
+          "result": "6 Mbps hiệu dụng mỗi thiết bị",
+          "note": "Thấp hơn nhiều giới hạn đường truyền cáp quang gia đình phổ biến hiện nay"
+        },
+        {
+          "label": "Bước 2: Tổng lưu lượng hội tụ tại máy chủ nạn nhân",
+          "expression": "R_total = 200.000 x 6 Mbps",
+          "result": "1.200.000 Mbps (1,2 Tbps)",
+          "note": "Đủ làm quá tải các cụm dịch vụ DNS hoặc trang web không có lớp lọc CDN chuyên dụng"
+        }
+      ],
+      "uncertaintyRange": "Quy mô thực tế dao động từ vài trăm Gbps tới nhiều Tbps tùy tốc độ tải lên thực tế của hạ tầng cáp quang khu vực.",
+      "independentCheck": "Kiểm chứng thứ nguyên: số thiết bị không thứ nguyên nhân Mbps cho đơn vị Mbps rồi chia 1.000.000 ra Tbps."
+    },
+    "heroAssetId": "diag-wi-083-tcp-vs-udp-packets",
+    "visualAssetIds": ["diag-wi-083-tcp-vs-udp-packets", "diag-wi-054-sync-grid-load"],
+    "videoIds": ["NIg8sV88qcE", "NDgS__J1U-M"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-20",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem nguyên lý cách ly nguồn gốc và các lớp phòng thủ bảo mật ứng dụng phổ biến."
+      },
+      {
+        "lessonId": "les-20-18",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu tầm quan trọng của mật khẩu mạnh và hàm băm bảo vệ xác thực."
+      },
+      {
+        "lessonId": "les-20-06",
+        "relation": "applies_principle",
+        "noteVi": "Ôn lại cách giao thức TCP/IP định tuyến và cách tường lửa lọc cổng mạng."
+      },
+      {
+        "lessonId": "les-20-19",
+        "relation": "contrasts_case",
+        "noteVi": "Tìm hiểu kiến trúc DNS Anycast và CDN giúp hấp thụ các đợt tấn công DDoS lớn."
+      }
+    ],
+    "aliases": [
+      "thiet bi iot khong cap nhat bao mat",
+      "mang botnet mirai camera thong minh",
+      "tach mang wifi khach vlan cho iot"
+    ],
+    "tags": ["IoT", "botnet", "DDoS", "an toàn mạng", "VLAN", "mật khẩu mặc định"],
+    "claimIds": ["clm-wi-23-015-a", "clm-wi-23-015-b"],
+    "sourceIds": ["src-owasp-top10", "src-v12-72", "src-rfc-ietf"],
+    "cautionNotice": "Lưu ý an toàn mạng: Bài viết chỉ phân tích cơ chế phòng thủ và rủi ro hệ thống ở mức khái niệm. Tuyệt đối không quét cổng, dò mật khẩu mặc định hoặc kiểm thử xâm nhập lên thiết bị hay mạng không thuộc quyền sở hữu hợp pháp của bạn; luôn đổi mật khẩu mặc định, tắt UPnP và tách thiết bị IoT sang mạng Wi-Fi riêng (VLAN).",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-016",
+    "slug": "neu-tim-kiem-khong-dung-inverted-index-ma-quet-tuan-tu-1000-bai",
+    "question": "Nếu chỉ mục tìm kiếm không sử dụng Inverted Index mà duyệt quét tuần tự toàn bộ 1.000 bài viết mỗi lần gõ phím?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-04", "dom-22"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản thuật toán truy xuất thông tin thực chứng (Quét tuyến tính O(N) vs Chỉ mục ngược O(k))",
+    "hypothesisSummary": "So sánh độ phức tạp tính toán, ngân sách thời gian khung hình 60 fps trên thiết bị yếu và cơ chế nén danh sách bài đăng giữa tìm kiếm quét toàn bộ văn bản O(N) với cấu trúc Chỉ mục ngược (Inverted Index) O(k).",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Quét tuần tự 1.000 bài viết vẫn giữ mượt mà dưới 1 mili giây trên mọi điện thoại giá rẻ?",
+        "verdictVi": "Không: với 1.000 bài dài 10.000 ký tự, mỗi phím gõ buộc trình duyệt duyệt 10 triệu ký tự (vài chục đến hơn trăm mili giây), gây giật khung hình rõ rệt và tăng độ trễ theo cấp số khi kho bài lớn dần.",
+        "isPlausible": false
+      },
+      {
+        "label": "Chỉ mục ngược giúp thời gian tìm kiếm chỉ phụ thuộc vào số bài khớp từ khóa (k) thay vì tổng số bài viết (N)?",
+        "verdictVi": "Chính xác: tra bảng từ điển nhảy thẳng tới danh sách postings gồm k bài chứa từ đó, giữ độ trễ dưới 1 đến 5 ms ngay cả khi N lên tới hàng trăm nghìn bài.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chỉ mục ngược hoàn toàn miễn phí về bộ nhớ và không cần chuẩn bị trước?",
+        "verdictVi": "Sai: chỉ mục ngược đòi hỏi bước tách từ, chuẩn hóa và tốn thêm bộ nhớ lưu bảng từ điển cùng danh sách bài đăng.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử công cụ tìm kiếm trong ứng dụng học tập bỏ qua cấu trúc Inverted Index mà thực hiện so khớp chuỗi tuần tự qua toàn bộ văn bản mỗi lần người dùng gõ một ký tự."
+      ],
+      "unchanged": [
+        "Giữ nguyên tập dữ liệu từ 1.000 đến 100.000 bài viết có độ dài trung bình 10.000 ký tự mỗi bài và ngưỡng thời gian khung hình 16,6 ms (60 khung hình/giây) trên trình duyệt di động."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng số ký tự phải quét ở quy mô 1.000 bài x 10.000 ký tự",
+          "symbol": "C_1k",
+          "value": "10^7",
+          "unit": "ký tự",
+          "basis": "derived",
+          "sourceId": "src-wi-72"
+        },
+        {
+          "name": "Ngân sách thời gian tối đa cho một khung hình mượt 60 fps",
+          "symbol": "T_frame",
+          "value": "16,6",
+          "unit": "ms",
+          "basis": "derived",
+          "sourceId": "src-w3c-web"
+        },
+        {
+          "name": "Độ trễ tra cứu Chỉ mục ngược cho truy vấn phổ thông",
+          "symbol": "T_inv",
+          "value": "< 5",
+          "unit": "ms",
+          "basis": "measured",
+          "uncertainty": "thường dưới 1 ms nếu từ khóa xuất hiện trong k dưới vài nghìn bài"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Độ phức tạp quét tuyến tính tỷ lệ với tích số tài liệu và chiều dài bài O(N . L)",
+      "Chỉ mục ngược quy giản tìm kiếm về tra cứu từ điển O(1)/O(log V) cộng giao danh sách postings O(k1 + k2)",
+      "Phân mảnh chỉ mục (sharding) và nén khoảng cách (delta encoding) cân bằng giữa RAM và tốc độ"
+    ],
+    "shortAnswer": "Nếu bỏ Chỉ mục ngược (Inverted Index) để quét tuần tự toàn bộ 1.000 bài viết mỗi khi bạn gõ một chữ cái, ô tìm kiếm trên điện thoại tầm trung sẽ khựng lại thấy rõ vì CPU phải đọc lại hàng chục triệu ký tự ngay trên luồng giao diện.\n\nNgược lại, Chỉ mục ngược đảo ngược bài toán giống phần mục lục cuối sách giáo khoa: thay vì lật từng trang tìm từ 'quán tính', hệ thống tra ngay bảng từ điển để lấy danh sách đúng những mã bài chứa từ đó chỉ trong dưới 1 đến 5 mili giây, ngay cả khi kho dữ liệu tăng lên hàng trăm nghìn bài và đang mất mạng.",
+    "quickLayer": "Trong tìm kiếm quét tuyến tính O(N), mỗi lần gõ phím máy tính phải duyệt qua toàn bộ N tài liệu từ đầu đến cuối. Với 1.000 bài dài 10.000 ký tự (10 MB chữ), chỉ một từ gõ nhanh 5 ký tự liên tiếp đã ép thiết bị xử lý 50 triệu phép kiểm tra ký tự, dễ vượt ngưỡng 16,6 ms một khung hình và làm đơ bàn phím ảo.\n\nChỉ mục ngược giải quyết tận gốc bằng cách chuẩn bị trước một từ điển ánh xạ từng từ khóa sang danh sách mã tài liệu (postings list) chứa từ đó. Khi người dùng gõ truy vấn, thuật toán chỉ tra bảng băm rồi giao các danh sách có kích thước k nhỏ, bỏ qua 99% bài viết không liên quan.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung bạn cần tìm mọi trang nhắc tới khái niệm 'hiệu ứng Coriolis' trong một cuốn bách khoa toàn thư dày 1.000 trang. Cách quét tuần tự là đọc lướt từng dòng từ trang 1 đến trang 1.000 mỗi lần có câu hỏi mới.\n\nChỉ mục ngược chính là phần 'Bảng tra cứu thuật ngữ' ở cuối sách: bạn lật thẳng tới mục chữ C, thấy ngay ghi chú 'trang 42, 187, 519' rồi mở đúng 3 trang đó ra đọc mà không cần đụng vào 997 trang còn lại.",
+      "mechanism": "Ở bước lập chỉ mục trước (indexing), hệ thống tách văn bản của từng bài thành các từ đơn (token), chuyển chữ thường, bỏ dấu phụ nếu hỗ trợ tìm không dấu và gom vào bảng ánh xạ từ khóa -> danh sách ID bài viết sắp xếp tăng dần. Danh sách ID này gọi là postings list và có thể kèm thêm tần suất từ để tính điểm liên quan BM25.\n\nKhi người dùng nhập truy vấn nhiều từ như 'nang luong hat nhan', động cơ tìm kiếm lấy 4 danh sách postings tương ứng và dùng thuật toán hai con trỏ chạy giao nhau với chi phí O(k1 + k2), nhanh gấp hàng trăm đến hàng nghìn lần quét toàn văn bản khi số lượng tài liệu N lớn.",
+      "consequences": "Nếu dùng quét tuần tự trong một ứng dụng web chạy ngoại tuyến (offline-first), bạn không chỉ làm giật khung hình khi gõ mà còn phải nạp toàn bộ nội dung văn bản khổng lồ vào bộ nhớ RAM ngay lúc khởi động.\n\nNhờ kết hợp Chỉ mục ngược đã phân mảnh gọn theo từng chủ đề hoặc chữ cái đầu, ứng dụng giáo dục chỉ cần tải đúng mảnh chỉ mục nhẹ vài trăm kilobyte vào IndexedDB. Ngay cả trên điện thoại cấu hình thấp không có kết nối Internet, kết quả gợi ý vẫn hiện ra tức thì dưới 20 ms sau mỗi nhịp gõ.",
+      "surprisingFinding": "Chỉ bằng kỹ thuật nén hiệu số (lưu khoảng cách giữa các ID bài viết liên tiếp như 102, +3, +7 thay vì số ID đầy đủ), danh sách postings của hàng trăm nghìn tài liệu chỉ chiếm dung lượng rất nhỏ mà vẫn giải mã siêu nhanh."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "So sánh chi phí thao tác giữa hai thuật toán trên kho gồm $N$ bài viết, mỗi bài dài $L$ ký tự:\n\n$$T_{\\text{scan}}(N) \\propto N \\cdot L, \\qquad T_{\\text{inv}}(k) \\propto q + \\sum_{i=1}^{q} k_i$$\n\nvới $q$ là số từ trong câu truy vấn và $k_i$ là số bài viết chứa từ thứ $i$. Khi $N = 1.000$ bài và $L = 10.000$ ký tự, quét tuyến tính cần duyệt $10^7$ ký tự mỗi ký tự gõ. Nếu nâng lên $N = 100.000$ bài (tổng $1\\text{ GB}$ văn bản), quét tuyến tính phải duyệt $10^9$ ký tự, tốn hàng giây cho một lần tìm.\n\nVới Chỉ mục ngược và từ khóa đặc trưng xuất hiện trong $k = 25$ bài, tra bảng băm mất $O(1)$ và duyệt giao $25$ phần tử ID số nguyên chỉ tốn vài micro giây đến dưới $1\\text{ ms}$, hoàn toàn độc lập với $99.975$ bài không chứa từ khóa đó.",
+      "sensitivityAndEdgeCases": "Trường hợp xấu nhất của Chỉ mục ngược xảy ra với các từ hư từ quá phổ biến (stop words như 'và', 'là', 'của') xuất hiện trong $k \\approx N$ bài viết. Để khắc phục, bộ lập chỉ mục loại bỏ stop words khỏi truy vấn mặc định hoặc dùng con trỏ nhảy (skip pointers) để bỏ qua nhanh các đoạn ID không trùng khớp khi giao với một từ hiếm.\n\nNgược lại, với tìm kiếm cụm ký tự con tùy ý giữa từ (wildcard `*abc*`) mà không tách từ trước, từ điển từ chuẩn không tra trực tiếp được ngay mà phải bổ sung chỉ mục N-gram (như trigram 3 ký tự liên tiếp).",
+      "alternativeScenarios": [
+        "Kịch bản A (Phân mảnh chỉ mục theo tên miền hoặc chữ cái đầu): Thay vì tải cả chỉ mục toàn bộ kho tri thức, trình duyệt chỉ tải mảnh chỉ mục cần thiết khi người dùng bắt đầu gõ, giữ bộ nhớ khởi động nhẹ.",
+        "Kịch bản B (Chạy tìm kiếm trên Web Worker): Đưa phép giải mã danh sách postings và tính điểm xếp hạng BM25 sang luồng nền Web Worker để luồng giao diện chính luôn giữ trọn vẹn 60 fps."
+      ],
+      "limitations": "Phép phân tích chỉ mục ngược cơ bản bỏ qua tìm kiếm ngữ nghĩa theo vectơ nhúng (vector embeddings), nơi từ đồng nghĩa hoàn toàn khác mặt chữ vẫn cần được liên kết."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-016",
+      "title": "So sánh số phép toán giữa Quét tuyến tính và Chỉ mục ngược",
+      "modelType": "scaling",
+      "formulaLatex": "C_{\\text{scan}} = N \\cdot L \\quad \\text{so với} \\quad C_{\\text{inv}} \\approx \\sum k_i",
+      "steps": [
+        {
+          "label": "Bước 1: Số ký tự phải duyệt khi quét tuần tự 1.000 bài",
+          "expression": "C_scan = 1.000 x 10.000",
+          "result": "10.000.000 ký tự mỗi lần tìm",
+          "note": "Nếu người dùng gõ từ dài 6 chữ mà không debounce, trình duyệt quét tới 60 triệu ký tự"
+        },
+        {
+          "label": "Bước 2: Số phần tử ID cần giao bằng Chỉ mục ngược (k1 = 40, k2 = 25)",
+          "expression": "C_inv = 40 + 25",
+          "result": "65 phép so sánh số nguyên",
+          "note": "Giảm khối lượng tính toán hơn 150.000 lần và giữ thời gian phản hồi dưới 1 ms"
+        }
+      ],
+      "uncertaintyRange": "Tốc độ thực tế trên trình duyệt phụ thuộc vào việc chỉ mục có phải giải nén từ điển JSON lúc khởi tạo hay được đọc từng mảnh.",
+      "independentCheck": "Kiểm chứng thứ nguyên: cả hai đại lượng đều đếm số đơn vị thao tác cơ bản (ký tự hoặc số nguyên ID) cho mỗi truy vấn."
+    },
+    "heroAssetId": "diag-wi-059-global-library-size",
+    "visualAssetIds": ["diag-wi-059-global-library-size", "diag-wi-050-cpu-no-cache"],
+    "videoIds": ["SAk-6gVkio0", "goOa3DGezUA"],
+    "simulationId": "sim-wi-67",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại phân tích độ phức tạp thuật toán O(N) và cấu trúc dữ liệu cơ bản."
+      },
+      {
+        "lessonId": "les-20-17",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh chỉ mục B+Tree trong cơ sở dữ liệu SQL và cái giá của quét toàn bảng."
+      },
+      {
+        "lessonId": "les-20-23",
+        "relation": "applies_principle",
+        "noteVi": "Xem thêm cấu trúc dữ liệu xác suất Bloom Filter giúp bỏ qua nhanh từ không tồn tại."
+      },
+      {
+        "lessonId": "les-20-12",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu lý do dữ liệu quét lớn tràn bộ nhớ đệm Cache L1/L2/L3 làm CPU chờ RAM."
+      }
+    ],
+    "aliases": [
+      "chi muc nguoc inverted index la gi",
+      "tim kiem o(n) vs inverted index o(k)",
+      "tai sao tim kiem web nhanh duoi 20 ms"
+    ],
+    "tags": ["Inverted Index", "tìm kiếm", "độ phức tạp O(N)", "truy xuất thông tin", "BM25"],
+    "claimIds": ["clm-wi-23-016-a", "clm-wi-23-016-b"],
+    "sourceIds": ["src-wi-72", "src-w3c-web"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-017",
+    "slug": "neu-tat-ca-man-hinh-chi-hien-thi-2-mau-den-trang-e-ink-1-bit",
+    "question": "Nếu tất cả màn hình thiết bị chỉ hiển thị 2 màu đen trắng (e-ink 1-bit) thay vì 16 triệu màu?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-02", "dom-22"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản phần cứng hiển thị thực chứng (Mực điện tử điện di lưỡng ổn 1-bit vs RGB 24-bit)",
+    "hypothesisSummary": "Đánh giá sự đánh đổi giữa tiết kiệm pin cực hạn, khả năng đọc dưới nắng gắt và giảm băng thông bộ đệm khung hình 24 lần của màn hình e-ink 1-bit so với sự mất mát thông tin màu sắc và tốc độ làm tươi 60 fps.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Một thiết bị đọc văn bản tĩnh bằng màn hình e-ink có thể dùng pin lâu hơn gấp khoảng 10 lần và đọc rõ giữa trưa nắng gắt?",
+        "verdictVi": "Chính xác: hạt mực điện di giữ nguyên vị trí không tốn điện lúc người dùng dừng đọc và tận dụng ánh sáng môi trường phản xạ như trang giấy.",
+        "isPlausible": true
+      },
+      {
+        "label": "Dung lượng bộ đệm khung hình thô giảm còn đúng 1/24 so với màn hình màu 24-bit RGB?",
+        "verdictVi": "Chính xác: mỗi điểm ảnh chỉ cần 1 bit biểu diễn đen hoặc trắng thay vì 24 bit cho 3 kênh màu đỏ, lục, lam.",
+        "isPlausible": true
+      },
+      {
+        "label": "Màn hình e-ink 1-bit hoàn toàn đáp ứng tốt mô phỏng vật lý chuyển động 60 fps và ảnh chụp y khoa đa sắc độ?",
+        "verdictVi": "Sai: tốc độ di chuyển vật lý của hạt sắc tố giới hạn tần số làm tươi chỉ vài đến mười mấy Hz, còn 1-bit gây mất thông tin màu sắc khoa học.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử toàn bộ màn hình điện thoại, máy tính bảng và laptop được thay bằng tấm nền mực điện tử phản xạ (e-ink) đơn sắc 1-bit đen trắng."
+      ],
+      "unchanged": [
+        "Giữ nguyên quy luật quang học phản xạ khuếch tán, độ linh động điện di của hạt sắc tố trong vi nang chất lỏng và cấu trúc thị giác 3 tế bào nón của mắt người."
+      ],
+      "parameters": [
+        {
+          "name": "Độ sâu màu chuẩn 24-bit RGB so với đơn sắc 1-bit",
+          "symbol": "b_depth",
+          "value": "24 so với 1",
+          "unit": "bit/pixel",
+          "basis": "measured",
+          "sourceId": "src-w3c-web"
+        },
+        {
+          "name": "Công suất duy trì trang văn bản tĩnh trên tấm nền e-ink lưỡng ổn (tắt đèn nền)",
+          "symbol": "P_hold",
+          "value": "~ 0",
+          "unit": "mW",
+          "basis": "measured",
+          "sourceId": "src-wi-14"
+        },
+        {
+          "name": "Thời gian chuyển trạng thái toàn trang của mực điện tử điện di",
+          "symbol": "t_refresh",
+          "value": "120 đến 450",
+          "unit": "ms",
+          "basis": "measured",
+          "uncertainty": "chế độ lật nhanh cắt bớt mức xám xuống khoảng 80 ms nhưng vẫn xa ngưỡng 16,6 ms của 60 fps"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tính chất lưỡng ổn điện di (electrophoretic bistability) giữ trạng thái không cần điện trường duy trì",
+      "Phản xạ khuếch tán ánh sáng môi trường tạo độ tương phản tăng theo cường độ sáng xung quanh",
+      "Mất kênh thông tin đa chiều khi chiếu không gian màu RGB 24-bit xuống nhị phân 1-bit"
+    ],
+    "shortAnswer": "Nếu mọi màn hình chuyển sang e-ink 1-bit đen trắng, pin thiết bị khi đọc sách báo tĩnh có thể kéo dài hàng tuần thay vì một ngày, dung lượng bộ đệm khung hình thô giảm còn đúng 1/24 và bạn đọc chữ sắc nét ngay giữa bãi biển nắng gắt.\n\nĐổi lại, video 60 khung hình/giây và mô phỏng khoa học chuyển động mượt sẽ biến mất do hạt mực vật lý trượt quá chậm, đồng thời toàn bộ dữ liệu mã hóa bằng màu sắc trong y khoa, bản đồ nhiệt hay giao diện cảnh báo bị xóa sạch.",
+    "quickLayer": "Màn hình OLED hay LCD phải chiếu sáng liên tục hàng triệu điểm ảnh 60 đến 120 lần mỗi giây, đốt hàng watt điện ngay cả khi bạn đang dừng mắt suy ngẫm một trang chữ. Màn hình mực điện tử e-ink thì khác: các vi nang chứa hạt sắc tố đen trắng mang điện trái dấu chỉ di chuyển lúc bạn lật trang, rồi bám dính tại chỗ mà không tốn 1 miliwatt điện nào.\n\nTuy nhiên, vì dựa vào chuyển động cơ học thực sự của hạt mực trong chất lỏng, thời gian đổi trang mất hàng trăm mili giây gây bóng mờ. Và với chỉ 2 trạng thái đen trắng, mọi bức ảnh màu phải dùng kỹ thuật chấm hạt (dithering), làm mất chi tiết quan trọng của biểu đồ đa biến.",
+    "exploreLayer": {
+      "intuition": "Hãy so sánh bảng thông báo đèn LED nhấp nháy ở quảng trường với tấm bảng nam châm lật hai mặt trắng đen ở sân ga. Bảng đèn LED phải cấp điện liên tục suốt ngày đêm nếu không màn hình tắt tối om, còn ngoài trời nắng trưa bạn phải che tay mới nhìn thấy chữ.\n\nBảng lật cơ học chỉ tốn một cú đẩy điện lúc thay đổi chữ, sau đó bạn rút phích cắm điện ra chữ vẫn nằm nguyên đó nhiều ngày, và trời càng nắng to thì bảng trắng chữ đen càng hiện rõ mồn một.",
+      "mechanism": "Bên trong mỗi điểm ảnh e-ink là các vi nang kích thước cỡ sợi tóc chứa dầu trong suốt cùng hai loại hạt nano: hạt titan dioxide màu trắng tích điện dương và hạt carbon đen tích điện âm. Khi cấp xung điện trường giữa hai điện cực trên dưới, hạt trắng nổi lên tạo điểm trắng hoặc hạt đen nổi lên tạo điểm đen.\n\nVì bề mặt tấm nền phản xạ khuếch tán ánh sáng trời giống giấy in, độ tương phản không bị lóa như mặt kính phát sáng. Nhưng ma sát nhớt trong dầu khiến hạt sắc tố không thể đảo chiều 60 lần mỗi giây như tinh thể lỏng hay diode phát quang OLED.",
+      "consequences": "Trong thế giới toàn màn hình 1-bit, mỗi khung hình độ phân giải Full HD 1920 x 1080 chỉ tốn 259 KB thay vì 6,22 MB, giúp vi điều khiển siêu nhỏ cũng điều khiển nổi màn hình lớn. Giáo dục đọc sách, báo chí và thiết bị ghi chú ngoài trời đạt hiệu quả năng lượng tối đa.\n\nNgược lại, mắt người vốn có 3 loại tế bào nón cảm nhận 16,7 triệu sắc thái bị tước mất kênh truyền thông tin trực quan mạnh nhất. Phẫu thuật viên không đọc được ảnh nội soi mạch máu, kỹ sư không phân biệt nổi đèn báo đỏ hay xanh, và học sinh không xem được mô phỏng quỹ đạo động.",
+      "surprisingFinding": "Để lừa mắt người nhìn thấy sắc độ xám và ảnh chụp trên tấm nền chỉ có đúng 2 màu đen trắng 1-bit, kỹ sư dùng thuật toán khuếch tán lỗi Floyd-Steinberg rải các chấm đen thưa hoặc dày như tranh khắc báo giấy cổ điển."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "So sánh bộ nhớ bộ đệm khung hình thô (raw framebuffer) cho màn hình độ phân giải $W \\times H = 1920 \\times 1080 = 2.073.600\\text{ pixel}$:\n\n$$M_{24\\text{-bit}} = 2.073.600 \\times 24\\text{ bit} = 49.766.400\\text{ bit} \\approx 6{,}22\\text{ MB}$$\n\n$$M_{1\\text{-bit}} = 2.073.600 \\times 1\\text{ bit} = 2.073.600\\text{ bit} \\approx 259{,}2\\text{ KB}$$\n\nTỷ số dung lượng đạt $\\frac{M_{1\\text{-bit}}}{M_{24\\text{-bit}}} = \\frac{1}{24}$. Về công suất trung bình khi đọc văn bản tĩnh (trung bình $30\\text{ s}$ mới lật trang một lần, mỗi lần lật dùng $P_{\\text{pulse}} = 200\\text{ mW}$ trong $0{,}3\\text{ s}$), công suất trung bình của tấm nền chỉ khoảng $P_{\\text{avg}} = \\frac{200\\text{ mW} \\times 0{,}3\\text{ s}}{30\\text{ s}} = 2\\text{ mW}$, thấp hơn hàng trăm lần mức $500$ đến $1.500\\text{ mW}$ của màn hình điện thoại tự phát sáng thông thường.",
+      "sensitivityAndEdgeCases": "Nếu sử dụng màn hình e-ink vào ban đêm trong phòng tối hoàn toàn, tính chất phản xạ thụ động trở thành nhược điểm: người dùng bắt buộc phải bật đèn nền chiếu cạnh (frontlight LED), khi đó công suất tiêu thụ tăng lên đáng kể dù vẫn thấp hơn màn hình LCD lớn.\n\nCác công nghệ mực điện tử màu thế hệ mới như Kaleido dùng màng lọc màu RGB đặt trên hạt đen trắng nhưng phải hy sinh độ phân giải màu và giảm hơn một nửa độ sáng phản xạ nền trắng.",
+      "alternativeScenarios": [
+        "Kịch bản A (Màn hình lai kép hoặc RLCD): Dùng mực điện tử hoặc LCD phản xạ cho đọc tài liệu dài và thiết bị OLED 120 Hz cho đồ họa, video và mô phỏng tương tác.",
+        "Kịch bản B (Thiết kế giao diện thích nghi độ tương phản cao): Sử dụng nét viền rõ, họa tiết gạch chéo thay cho dải màu chuyển sắc khi hiển thị biểu đồ trên thiết bị đọc sách e-ink."
+      ],
+      "limitations": "Tính toán công suất trên chỉ tính phần tấm nền hiển thị mà chưa cộng công suất tiêu thụ nền của bộ xử lý chính SoC, bộ nhớ RAM và sóng kết nối không dây."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-017",
+      "title": "Tính dung lượng bộ đệm khung hình 1-bit và công suất đọc tĩnh trung bình",
+      "modelType": "scaling",
+      "formulaLatex": "M = W \\cdot H \\cdot b_{\\text{depth}}, \\quad P_{\\text{avg}} = \\frac{P_{\\text{pulse}} \\cdot t_{\\text{refresh}}}{T_{\\text{read}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Dung lượng bộ đệm khung hình Full HD 1-bit so với 24-bit",
+          "expression": "M_1bit = 1920 x 1080 x 1 / 8 byte",
+          "result": "259,2 KB (giảm 24 lần so với 6,22 MB của 24-bit)",
+          "note": "Giúp giảm mạnh băng thông truyền dữ liệu hiển thị"
+        },
+        {
+          "label": "Bước 2: Công suất tấm nền trung bình khi đọc 30 giây mỗi trang",
+          "expression": "P_avg = (200 mW x 0,3 s) / 30 s",
+          "result": "2 mW",
+          "note": "Tiết kiệm gấp hàng chục đến hàng trăm lần màn hình tự phát sáng"
+        }
+      ],
+      "uncertaintyRange": "Đọc càng chậm thì công suất trung bình càng tiến gần 0 mW, nhưng lướt cuộn trang liên tục sẽ làm mất ưu thế lưỡng ổn.",
+      "independentCheck": "Kiểm chứng thứ nguyên: mW nhân giây chia giây ra mW; pixel nhân bit chia 8 ra byte."
+    },
+    "heroAssetId": "diag-wi-021-vision-spectrum",
+    "visualAssetIds": ["diag-wi-021-vision-spectrum", "diag-wi-058-mirror-reflection-law"],
+    "videoIds": ["l8_fZPHasdo", "dkocGur84i8"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cách biểu diễn dữ liệu bằng bit nhị phân trong phần cứng máy tính."
+      },
+      {
+        "lessonId": "les-02-05",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu cơ chế phản xạ ánh sáng và quang học đằng sau hiển thị phản xạ."
+      },
+      {
+        "lessonId": "les-02-24",
+        "relation": "contrasts_case",
+        "noteVi": "Tìm hiểu cách cảm biến và màn hình màu tái tạo không gian thị giác."
+      },
+      {
+        "lessonId": "les-dd-04-05",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ lượng thông tin tính bằng bit của một điểm ảnh màu so với nhị phân."
+      }
+    ],
+    "aliases": [
+      "man hinh e ink 1 bit den trang",
+      "so sanh e ink voi oled lcd",
+      "bo dem khung hinh 24 bit vs 1 bit"
+    ],
+    "tags": ["e-ink", "hiển thị 1-bit", "tiết kiệm pin", "lưỡng ổn", "24-bit RGB"],
+    "claimIds": ["clm-wi-23-017-a", "clm-wi-23-017-b"],
+    "sourceIds": ["src-wi-14", "src-w3c-web", "src-wi-20"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-018",
+    "slug": "neu-thuat-toan-nen-du-lieu-hua-hen-nen-moi-tep-ngau-nhien-nho-di-mot-nua",
+    "question": "Nếu thuật toán nén tệp dữ liệu hứa hẹn nén MỌI tệp ngẫu nhiên bất kỳ nhỏ đi một nửa mãi mãi?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-20", "dom-02"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Định lý bất khả thi toán học thực chứng (Nguyên lý chuồng bồ câu và Entropy Shannon)",
+    "hypothesisSummary": "Chứng minh bằng phép đếm tổ hợp rằng không một thuật toán nén không mất dữ liệu nào có thể thu nhỏ MỌI chuỗi dài N bit thành ít hơn N bit, vạch rõ lừa đảo kỹ thuật khi hứa nén vô hạn mọi tệp ngẫu nhiên.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Một thuật toán thông minh đủ tốt có thể nén không mất dữ liệu mọi tệp N bit xuống dưới N bit không sót tệp nào?",
+        "verdictVi": "Bất khả thi toán học: có tới 2^N tệp độ dài N bit nhưng tổng số mọi tệp ngắn hơn N bit chỉ có (2^N)-1, thiếu ít nhất một chỗ chứa cho ánh xạ một đối một.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu một công cụ nén làm một số tệp nhỏ đi mà không mất bit nào, nó bắt buộc phải làm ít nhất một tệp khác dài ra?",
+        "verdictVi": "Chính xác: vì hàm giải nén phải khôi phục duy nhất từng tệp gốc, phần bù cho tệp nén gọn chính là những tệp ngẫu nhiên bị phình thêm tối thiểu 1 bit.",
+        "isPlausible": true
+      },
+      {
+        "label": "Các tệp văn bản, mã nguồn vẫn nén được rất tốt vì dữ liệu thực tế không hề phân bố ngẫu nhiên đều?",
+        "verdictVi": "Chính xác: ngôn ngữ và dữ liệu cấu trúc có entropy Shannon thấp nên tập trung vào một góc rất nhỏ trong không gian 2^N chuỗi.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử tồn tại một thuật toán nén không mất dữ liệu (lossless) tuyên bố nén được MỌI chuỗi nhị phân bất kỳ dài N bit xuống còn tối đa N/2 bit (hoặc ít hơn N bit) mà vẫn giải nén khôi phục nguyên vẹn 100%."
+      ],
+      "unchanged": [
+        "Giữ nguyên phép đếm tập hợp hữu hạn của toán học rời rạc và yêu cầu tiên quyết của nén không mất dữ liệu: mỗi đầu ra giải nén ra duy nhất một đầu vào."
+      ],
+      "parameters": [
+        {
+          "name": "Số lượng chuỗi nhị phân phân biệt có độ dài đúng N bit",
+          "symbol": "S_N",
+          "value": "2^N",
+          "unit": "chuỗi",
+          "basis": "derived",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Tổng số mọi chuỗi nhị phân ngắn hơn nghiêm ngặt N bit (từ 0 đến N-1 bit)",
+          "symbol": "S_<N",
+          "value": "(2^N)-1",
+          "unit": "chuỗi",
+          "basis": "derived",
+          "sourceId": "src-wi-74"
+        },
+        {
+          "name": "Tỷ lệ tệp N bit có thể nén ngắn hơn ít nhất 10 bit",
+          "symbol": "P_comp10",
+          "value": "< 1 / 1.024",
+          "unit": "xác suất",
+          "basis": "derived",
+          "uncertainty": "nén một nửa tới N/2 bit chỉ áp dụng được cho chưa tới 2^(-N/2) tổng số chuỗi có thể"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Nguyên lý chuồng bồ câu (Dirichlet): không có đơn ánh từ tập 2^N phần tử vào tập (2^N)-1 phần tử",
+      "Giới hạn nguồn của Shannon: độ dài mã trung bình không thể nhỏ hơn entropy H(X)",
+      "Bất khả nén Kolmogorov: hầu hết các chuỗi nhị phân ngẫu nhiên không có mô tả ngắn hơn chính nó"
+    ],
+    "shortAnswer": "Lời hứa nén không mất dữ liệu mọi tệp ngẫu nhiên nhỏ đi một nửa mãi mãi là điều bất khả thi về mặt toán học, ngang bằng với việc hứa nhét 100 con chim bồ câu vào 99 chiếc chuồng sao cho mỗi chuồng chỉ có tối đa một con.\n\nCó đúng 2^N chuỗi nhị phân dài N bit khác nhau, nhưng tổng số mọi chuỗi ngắn hơn (dài từ 0 đến N-1 bit) chỉ là (2^N)-1 chuỗi. Khi số tệp cần nén nhiều hơn số chỗ chứa ngắn hơn, chắc chắn có ít nhất một số tệp bị đụng độ không thể giải nén ngược lại, hoặc thuật toán phải làm một số tệp dài thêm ra.",
+    "quickLayer": "Nén không mất dữ liệu (lossless) giống như đổi tên tệp sang mã rút gọn để truyền đi rồi khôi phục lại y hệt từng bit ban đầu. Để giải nén không nhầm lẫn hai tệp khác nhau, mỗi tệp đầu vào dài N bit phải nhận một chuỗi đầu ra riêng biệt. Thế nhưng tổng số mọi chuỗi ngắn hơn N bit cộng gộp lại chỉ bằng (2^N)-1, ít hơn số đầu vào 2^N ít nhất một chuỗi.\n\nNếu ép nén nhỏ hơn N/2 bit, số ô chứa đầu ra chỉ còn một phần vô cùng nhỏ bé (cỡ 2^(-N/2)) so với tổng số tệp có thể. Các công cụ nén thật như Gzip hay Zstandard hoạt động hiệu quả chỉ vì văn bản con người viết ra mang cấu trúc lặp chứ không phải chuỗi ngẫu nhiên thuần túy.",
+    "exploreLayer": {
+      "intuition": "Hãy thử trò chơi với một tệp siêu nhỏ chỉ dài đúng 3 bit. Ta có tổng cộng 8 tệp đầu vào khác nhau: 000, 001, 010, 011, 100, 101, 110 và 111. Bây giờ bạn thử tìm tất cả các chuỗi ngắn hơn 3 bit để gán cho 8 tệp này.\n\nTổng cộng chỉ có 1 chuỗi rỗng (0 bit), 2 chuỗi 1 bit (0 và 1) và 4 chuỗi 2 bit (00, 01, 10, 11), cộng lại chỉ được đúng 7 mã. Dù thuật toán thông minh tới đâu cũng thiếu mất 1 mã cho tệp thứ 8.",
+      "mechanism": "Phép đếm cho thấy nếu mỗi lần chạy, thuật toán nén làm giảm được ít nhất một chuỗi dài N bit xuống ngắn hơn thì để giữ tính khả nghịch (một đối một), bắt buộc có chuỗi khác dài N bit phải bị đẩy sang tệp đầu ra dài hơn hoặc bằng N bit.\n\nThậm chí nếu bạn yêu cầu nén lặp nhiều lần mỗi lần nhỏ đi một nửa, sau vài chục vòng nén, một bộ phim dung lượng nhiều gigabyte sẽ bị ép thành đúng 1 bit duy nhất (0 hoặc 1). Nhưng 1 bit chỉ phân biệt được tối đa 2 bộ phim khác nhau trên đời, toàn bộ thông tin còn lại bị tiêu hủy vĩnh viễn.",
+      "consequences": "Định lý chuồng bồ câu trong lý thuyết thông tin giúp bạn nhận diện ngay các tuyên bố lừa đảo kỹ thuật kiểu 'nén dữ liệu vô hạn bất chấp nội dung'. Không phần mềm hợp lệ nào nén được dữ liệu đã mã hóa AES chuẩn hoặc nhiễu ngẫu nhiên trắng (white noise) nhỏ đi đáng kể.\n\nTrong kỹ thuật phần mềm, đây cũng là lý do khi thiết kế giao thức truyền tải, người ta đặt một bit cờ báo hiệu 'đã nén' hay 'giữ nguyên'. Nhờ đó tệp ngẫu nhiên tệ nhất cũng chỉ phình thêm tối đa 1 bit hoặc 1 byte tiêu đề thay vì phình mất kiểm soát.",
+      "surprisingFinding": "Nếu lấy ngẫu nhiên một chuỗi nhị phân bằng cách tung đồng xu 1 triệu lần, xác suất chuỗi đó nén ngắn đi được dù chỉ 10 bit là dưới 1 phần 1.024, và xác suất nén nhỏ đi một nửa gần như bằng không tuyệt đối trong tuổi thọ vũ trụ."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét tập tất cả các chuỗi nhị phân độ dài đúng $N$ bit có lực lượng $|\\{0,1\\}^N| = 2^N$. Tập tất cả các chuỗi nhị phân có độ dài nhỏ hơn nghiêm ngặt $N$ bit là hợp các chuỗi độ dài từ $0$ đến $N-1$:\n\n$$\\sum_{k=0}^{N-1} 2^k = 2^N-1 < 2^N$$\n\nTheo nguyên lý chuồng bồ câu, không tồn tại hàm đơn ánh $f: \\{0,1\\}^N \\to \\bigcup_{k=0}^{N-1} \\{0,1\\}^k$. Nếu yêu cầu nén mọi tệp xuống độ dài tối đa $\\lfloor N/2 \\rfloor$, số lượng đầu ra khả dĩ chỉ là $2^{\\lfloor N/2 \\rfloor+1}-1$. Tỷ lệ phần trăm các tệp có thể nén sâu tới mức đó chỉ đạt:\n\n$$p \\le \\frac{2^{\\lfloor N/2 \\rfloor+1}-1}{2^N} \\approx 2^{1-N/2}$$\n\nVới tệp nhỏ $N = 8.000\\text{ bit}$ ($1\\text{ KB}$), tỷ lệ này nhỏ hơn $2^{-3999}$, tức coi như bằng không đối với dữ liệu ngẫu nhiên đều.",
+      "sensitivityAndEdgeCases": "Kết quả này chỉ áp dụng cho nén không mất dữ liệu (lossless) bảo toàn 100% bit gốc. Với nén mất dữ liệu (lossy) như JPEG, MP3 hay H.265, thuật toán chủ động vứt bỏ các chi tiết tần số cao mà tai và mắt người khó nhận biết, nên nhiều tệp gốc khác nhau cùng ánh xạ vào một bản nén giống nhau.\n\nNgoài ra, nếu một tệp chứa toàn 1 tỷ số 0 liên tiếp, dù dài nhưng độ phức tạp Kolmogorov cực thấp vì mô tả bằng một vòng lặp vài chục byte là khôi phục được hết.",
+      "alternativeScenarios": [
+        "Kịch bản A (Nén hướng phân bố dữ liệu chuyên biệt): Bộ nén Zstandard huấn luyện từ điển riêng trên 1.000 mẫu JSON cùng cấu trúc đạt tỷ lệ nén cao gấp đôi Gzip cho đúng loại dữ liệu đó, đổi lại tệp ngẫu nhiên tăng thêm vài byte tiêu đề.",
+        "Kịch bản B (Kiểm tra tính nén trước khi truyền): Hệ thống kiểm tra entropy nhanh hoặc phần mở rộng tệp (đã là .avif, .mp4, .zip) để bỏ qua bước nén HTTP tốn CPU."
+      ],
+      "limitations": "Phép đếm chuỗi hữu hạn bỏ qua phần mềm nén tự chứa bộ giải mã khổng lồ: nếu thuật toán lén giấu dữ liệu vào bảng từ điển cố định bên ngoài tệp nén thì phần giấu đó vẫn phải tính vào tổng độ dài mô tả."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-018",
+      "title": "Phép đếm chuồng bồ câu cho tập chuỗi N bit và N/2 bit",
+      "modelType": "probabilistic",
+      "formulaLatex": "|S_{<N}| = \\sum_{k=0}^{N-1} 2^k = 2^N - 1 < 2^N",
+      "steps": [
+        {
+          "label": "Bước 1: Đếm ví dụ nhỏ với N = 3 bit",
+          "expression": "2^3 = 8 đầu vào so với (2^0 + 2^1 + 2^2) = 7 đầu ra ngắn hơn",
+          "result": "Thiếu ít nhất 1 chỗ chứa",
+          "note": "Bất khả thi nén tất cả 8 tệp xuống ngắn hơn 3 bit mà vẫn phân biệt được"
+        },
+        {
+          "label": "Bước 2: Tỷ lệ tệp 1 KB (N = 8.000 bit) nén gọn một nửa không mất dữ liệu",
+          "expression": "p ≈ 2^(4.001) / 2^(8.000)",
+          "result": "2^(-3.999) (gần bằng 0 tuyệt đối)",
+          "note": "Chỉ những tệp có cấu trúc lặp rất mạnh mới rơi vào góc siêu nhỏ này"
+        }
+      ],
+      "uncertaintyRange": "Định lý đếm là chân lý toán học tuyệt đối không có sai số thống kê đối với ánh xạ một đối một.",
+      "independentCheck": "Kiểm chứng tổng cấp số nhân: (1 + 2 + 4 + ... + 2^(N-1)) + 1 = 2^N với mọi số nguyên dương N."
+    },
+    "heroAssetId": "diag-wi-059-global-library-size",
+    "visualAssetIds": ["diag-wi-059-global-library-size", "comic-wi-30"],
+    "videoIds": ["goOa3DGezUA"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-14",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại nguyên lý chuồng bồ câu Dirichlet và sức mạnh chứng minh bằng phép đếm."
+      },
+      {
+        "lessonId": "les-dd-04-05",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu lý thuyết thông tin Shannon và giới hạn entropy trong nén dữ liệu."
+      },
+      {
+        "lessonId": "les-04-21",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách chứng minh phản chứng loại bỏ hoàn toàn các tuyên bố bất khả thi."
+      },
+      {
+        "lessonId": "les-04-04",
+        "relation": "contrasts_case",
+        "noteVi": "Liên hệ đếm tổ hợp cấu hình nhị phân 2^N trong toán học rời rạc."
+      }
+    ],
+    "aliases": [
+      "nguyen ly chuong bo cau nen du lieu",
+      "khong the nen moi tep ngau nhien",
+      "tai sao khong nen duoc tep da ma hoa"
+    ],
+    "tags": ["nguyên lý chuồng bồ câu", "nén không mất dữ liệu", "Shannon", "entropy", "toán rời rạc"],
+    "claimIds": ["clm-wi-23-018-a", "clm-wi-23-018-b"],
+    "sourceIds": ["src-wi-74", "src-wi-72"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-019",
+    "slug": "neu-hai-nguoi-o-xa-thong-nhat-khoa-bi-mat-chung-qua-kenh-bi-nghe-len",
+    "question": "Nếu hai người ở xa nhau muốn thống nhất một khóa bí mật chung mà kẻ nghe lén nhìn thấy mọi tin nhắn đi qua?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": ["dom-20", "dom-22"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản mật mã học thực chứng (Diffie-Hellman g^a mod p, ECDHE và xác thực chống MitM)",
+    "hypothesisSummary": "Giải thích phép toán đồng dư một chiều Diffie-Hellman (cùng ẩn dụ pha màu sơn), lý do bài toán logarit rời rạc ngăn kẻ nghe lén thụ động và điều kiện bắt buộc phải ghép với chữ ký số trong TLS 1.3 để chống tấn công người đứng giữa.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Không thể nào hai người chưa từng gặp mặt tạo được cùng một mật khẩu chung nếu đối thủ nhìn thấy 100% tin nhắn trao đổi?",
+        "verdictVi": "Sai: giao thức Diffie-Hellman dùng phép lũy thừa đồng dư giao hoán cho phép cả hai tạo ra đúng một khóa chung g^(ab) mod p mà không bao giờ gửi khóa riêng a hay b.",
+        "isPlausible": false
+      },
+      {
+        "label": "Kẻ nghe lén thụ động thấy đủ g, p, g^a mod p và g^b mod p vẫn gặp bế tắc vì bài toán logarit rời rạc cực khó đảo ngược ở cỡ khóa chuẩn?",
+        "verdictVi": "Chính xác: với số nguyên tố lớn từ 2048 bit hoặc đường cong elliptic 256 bit (ECDH), máy tính cổ điển không thể giải ngược tìm a hay b.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chỉ dùng Diffie-Hellman thuần túy không có chữ ký xác thực vẫn đủ an toàn chống mọi kiểu tấn công trên mạng?",
+        "verdictVi": "Sai: kẻ tấn công chủ động đứng giữa (Man-in-the-Middle) có thể chặn tin nhắn và tráo hai khóa riêng với hai bên nếu thiếu chứng chỉ số xác thực danh tính.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử Alice và Bob chưa từng chia sẻ bất kỳ mật khẩu bí mật nào trước đó và mọi gói tin trao đổi qua lại đều bị kẻ nghe lén Eve ghi chép đầy đủ."
+      ],
+      "unchanged": [
+        "Giữ nguyên các định luật số học đồng dư, tính bất đối xứng tính toán của bài toán logarit rời rạc (DLP/ECDLP) và cấu trúc bắt tay bảo mật TLS 1.3."
+      ],
+      "parameters": [
+        {
+          "name": "Cỡ số nguyên tố an toàn tối thiểu trong Diffie-Hellman cổ điển chuẩn NIST",
+          "symbol": "L_p",
+          "value": ">= 2.048",
+          "unit": "bit",
+          "basis": "measured",
+          "sourceId": "src-wi-73"
+        },
+        {
+          "name": "Cỡ khóa đường cong elliptic ECDH cho độ an toàn tương đương (~128 bit bảo mật)",
+          "symbol": "L_ecdh",
+          "value": "256",
+          "unit": "bit",
+          "basis": "measured",
+          "sourceId": "src-wi-73"
+        },
+        {
+          "name": "Số vòng khứ hồi thiết lập trao đổi khóa ECDHE kèm xác thực trong TLS 1.3",
+          "symbol": "RTT_tls13",
+          "value": "1",
+          "unit": "vòng khứ hồi",
+          "basis": "measured",
+          "sourceId": "src-rfc-8446-tls"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tính giao hoán của lũy thừa đồng dư: (g^a mod p)^b mod p = (g^b mod p)^a mod p = g^(ab) mod p",
+      "Tính bất đối xứng tính toán giữa lũy thừa nhanh và bài toán logarit rời rạc ngược lại",
+      "Tách biệt giữa trao đổi khóa bí mật (ECDHE) và xác thực danh tính (chữ ký số PKI) để chống MitM"
+    ],
+    "shortAnswer": "Ngay cả khi kẻ nghe lén nhìn thấy mọi tin nhắn đi qua trên đường truyền công cộng, Alice và Bob vẫn tạo ra được đúng một khóa bí mật chung nhờ giao thức trao đổi khóa Diffie-Hellman.\n\nBằng phép tính lũy thừa đồng dư một chiều g^a mod p, hai bên chỉ gửi cho nhau kết quả đã trộn mà giữ kín số bí mật riêng a và b. Tuy nhiên, Diffie-Hellman thuần túy chỉ chống được kẻ nghe lén thụ động; trong HTTPS / TLS 1.3 thực tế phải ghép thêm chữ ký số và chứng chỉ X.509 để ngăn kẻ tấn công chủ động đứng giữa giả mạo danh tính.",
+    "quickLayer": "Hãy hình dung Alice và Bob đồng ý dùng chung một thùng sơn vàng công khai. Alice tự pha thêm một màu bí mật riêng rồi gửi hỗn hợp cho Bob; Bob cũng pha màu bí mật riêng của mình vào sơn vàng rồi gửi cho Alice. Khi nhận được hỗn hợp của nhau, mỗi người đổ thêm đúng màu bí mật riêng của mình vào một lần nữa, cả hai đều thu được cùng một màu nâu cuối cùng mà kẻ nhìn trộm không thể tách ngược hỗn hợp để tìm màu gốc.\n\nTrong toán học, 'pha sơn' chính là tính g^a mod p: tính xuôi rất nhanh, nhưng giải ngược tìm a từ g^a mod p (bài toán logarit rời rạc) là bất khả thi ở cỡ khóa lớn. Khi kết hợp thêm chữ ký số xác thực danh tính ở TLS 1.3, kết nối HTTPS vừa bí mật vừa chống giả mạo.",
+    "exploreLayer": {
+      "intuition": "Pha màu sơn dễ nhưng lọc tách ngược hai màu sơn đã trộn đều gần như bất khả thi. Trên kênh truyền công khai, Alice và Bob công khai công thức nền gồm một số nguyên tố p và phần tử sinh g (giống màu sơn vàng chung ai cũng thấy).\n\nMỗi người chọn thầm một con số bí mật riêng không bao giờ nói ra ngoài, biến đổi màu nền bằng số bí mật đó rồi gửi phần đã trộn qua đường dây cho đối phương. Nhờ phép trộn có tính chất giao hoán, trộn theo thứ tự A trước B sau hay B trước A sau đều ra đúng cùng một kết quả bí mật cuối cùng.",
+      "mechanism": "Ở bước tính toán, Alice chọn số nguyên bí mật a, tính A = g^a mod p và gửi A công khai. Bob chọn số bí mật b, tính B = g^b mod p rồi gửi lại. Alice lấy B nhận được mũ a theo modulo p: B^a mod p = g^(ba) mod p. Bob lấy A mũ b theo modulo p: A^b mod p = g^(ab) mod p. Hai bên nhận được cùng khóa S.\n\nKẻ nghe lén thụ động Eve thấy p, g, A và B nhưng để tính ra S, Eve phải tìm lại a từ A = g^a mod p (bài toán logarit rời rạc DLP). Trong TLS 1.3 hiện đại, phép toán đồng dư số lớn thường được thay bằng phép nhân điểm trên đường cong elliptic (ECDHE, như X25519) giúp khóa chỉ 256 bit mà chạy rất nhanh.",
+      "consequences": "Tuy nhiên, cần nhấn mạnh một cảnh báo sống còn: Diffie-Hellman nguyên thủy KHÔNG xác thực người đang nói chuyện với bạn là ai! Nếu kẻ tấn công chủ động Mallory đứng giữa cắt đứt gói tin, hắn có thể đóng vai Bob trả về khóa giả cho Alice và đóng vai Alice trả về khóa giả cho Bob.\n\nKhi đó Alice và Bob thực chất nói chuyện qua hai khóa riêng với Mallory mà hoàn toàn không hay biết (tấn công Man-in-the-Middle). Đó là lý do giao thức TLS 1.3 bắt buộc máy chủ ký số tham số ECDHE bằng khóa riêng gắn với chứng chỉ X.509 để trình duyệt xác minh đúng danh tính máy chủ.",
+      "surprisingFinding": "Nhờ dùng khóa tạm thời mới cho mỗi phiên kết nối (ECDHE thay vì dùng khóa cố định lâu dài), ngay cả khi khóa chứng chỉ máy chủ bị lộ nhiều năm sau đó, kẻ nghe lén từng ghi lại lưu lượng cũ cũng không giải mã ngược lại được nội dung cũ (tính năng Forward Secrecy)."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Với nhóm nhân $\\mathbb{Z}_p^*$ có phần tử sinh $g$ và hai khóa bí mật $a, b \\in \\{2, \\dots, p-2\\}$:\n\n$$A = g^a \\bmod p, \\qquad B = g^b \\bmod p$$\n\nKhóa chung được tính tại hai đầu mút là:\n\n$$S_A = B^a \\bmod p = (g^b)^a \\bmod p = g^{ab} \\bmod p = (g^a)^b \\bmod p = A^b \\bmod p = S_B$$\n\nVí dụ minh họa với số nhỏ $p = 23, g = 5$: Alice chọn $a = 6$ gửi $A = 5^6 \\bmod 23 = 8$; Bob chọn $b = 15$ gửi $B = 5^{15} \\bmod 23 = 19$. Alice tính $19^6 \\bmod 23 = 2$ và Bob tính $8^{15} \\bmod 23 = 2$. Khi nâng cấp lên số nguyên tố an toàn $2048\\text{ bit}$ hoặc đường cong elliptic X25519 ($256\\text{ bit}$), thuật toán bình phương nhân chỉ mất khoảng $256$ đến $384$ bước nhân điểm, trong khi thuật toán Pollard rho hay Number Field Sieve cổ điển đòi hỏi cỡ $2^{128}$ phép tính.",
+      "sensitivityAndEdgeCases": "Nếu chọn tham số $p$ có cấu trúc yếu (nhóm con nhỏ dễ mắc kẹt) hoặc dùng lại khóa tạm thời $a$ qua nhiều phiên, tính bí mật chuyển tiếp bị phá vỡ và dễ lộ thông tin qua tấn công nhóm con nhỏ.\n\nTrong tương lai dài hạn, máy tính lượng tử quy mô lớn chạy thuật toán Shor có thể giải bài toán logarit rời rạc trong thời gian đa thức. Vì thế chuẩn NIST mới (ML-KEM / Kyber) dựa trên bài toán mạng lưới đang được kết hợp song song với X25519 trong TLS lai (hybrid key exchange).",
+      "alternativeScenarios": [
+        "Kịch bản A (Trao đổi khóa ECDHE kèm xác thực chứng chỉ TLS 1.3): Khóa chung được băm qua hàm dẫn xuất HKDF để tạo các khóa mã hóa đối xứng AES-GCM hoặc ChaCha20-Poly1305 chỉ trong 1 RTT.",
+        "Kịch bản B (Trao đổi khóa lai hậu lượng tử X25519 + ML-KEM): Kết hợp tính an toàn đã kiểm chứng của đường cong elliptic với lớp phòng thủ chống giải mã lưu trữ tương lai của máy tính lượng tử."
+      ],
+      "limitations": "An toàn của kênh HTTPS thực tế phụ thuộc vào bộ tạo số ngẫu nhiên phần cứng sinh ra các số bí mật a, b không thể đoán trước và hệ thống kiểm soát chứng chỉ gốc CA trên thiết bị."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-019",
+      "title": "Kiểm chứng toán học ví dụ Diffie-Hellman (p = 23, g = 5)",
+      "modelType": "probabilistic",
+      "formulaLatex": "A = g^a \\bmod p,\\; B = g^b \\bmod p \\implies B^a \\bmod p = A^b \\bmod p",
+      "steps": [
+        {
+          "label": "Bước 1: Alice và Bob tính thông điệp công khai gửi qua kênh",
+          "expression": "A = 5^6 mod 23 ; B = 5^15 mod 23",
+          "result": "A = 8, B = 19",
+          "note": "Kẻ nghe lén chỉ thấy p = 23, g = 5, A = 8 và B = 19"
+        },
+        {
+          "label": "Bước 2: Hai bên tự tính khóa chung bằng số bí mật của mình",
+          "expression": "S_Alice = 19^6 mod 23 ; S_Bob = 8^15 mod 23",
+          "result": "Cùng ra đúng S = 2",
+          "note": "Thực tế dùng số 2.048 bit hoặc ECDH 256 bit kèm chữ ký số chống MitM"
+        }
+      ],
+      "uncertaintyRange": "Ví dụ số nhỏ p = 23 chỉ để kiểm chứng đại số; thực tế p phải lớn từ 2.048 bit trở lên để chống vét cạn.",
+      "independentCheck": "Kiểm chứng trực tiếp: 5^90 mod 23 (với a x b = 6 x 15 = 90); theo định lý nhỏ Fermat 5^22 ≡ 1 (mod 23), nên 5^90 ≡ 5^2 ≡ 25 ≡ 2 (mod 23)."
+    },
+    "heroAssetId": "diag-wi-113-diffie-hellman-key-exchange",
+    "visualAssetIds": ["diag-wi-113-diffie-hellman-key-exchange", "diag-wi-083-tcp-vs-udp-packets"],
+    "videoIds": ["NmM9HA2MQGI", "1rQEGKjcVEM", "2EJh6l_JXss"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-dd-20",
+        "relation": "explains_mechanism",
+        "noteVi": "Khám phá chi tiết toán học RSA, Diffie-Hellman và chữ ký số trong TLS 1.3."
+      },
+      {
+        "lessonId": "les-04-11",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại số học đồng dư và hàm một chiều trong mật mã khóa công khai."
+      },
+      {
+        "lessonId": "les-20-08",
+        "relation": "applies_principle",
+        "noteVi": "Hiểu vai trò của chữ ký số và hàm băm trong xác thực danh tính chống MitM."
+      },
+      {
+        "lessonId": "les-dd-04-02",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh trao đổi khóa ECDHE với mã hóa bất đối xứng RSA dùng đệm OAEP."
+      }
+    ],
+    "aliases": [
+      "trao doi khoa diffie hellman la gi",
+      "pha mau son diffie hellman mitm",
+      "logarit roi rac ecdh trong https tls 1.3"
+    ],
+    "tags": ["Diffie-Hellman", "ECDHE", "TLS 1.3", "logarit rời rạc", "MitM", "mật mã học"],
+    "claimIds": ["clm-wi-23-019-a", "clm-wi-23-019-b"],
+    "sourceIds": ["src-wi-73", "src-rfc-8446-tls", "src-nist-cryptography"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-020",
+    "slug": "neu-luu-toan-bo-bai-hoc-vao-indexeddb-ma-khong-dong-bo-khi-len-mang",
+    "question": "Nếu người dùng lưu toàn bộ bài học quan trọng của ứng dụng vào IndexedDB mà không kiểm tra đồng bộ khi lên mạng?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-04", "dom-22"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản kiến trúc dữ liệu trình duyệt thực chứng (IndexedDB cục bộ, xung đột đồng bộ và schema drift)",
+    "hypothesisSummary": "Phân tích ranh giới lưu trữ của IndexedDB, rủi ro mất dữ liệu khi đổi thiết bị hoặc trình duyệt thu hồi bộ nhớ, cùng các bẫy kỹ thuật kinh điển như lệch đồng hồ xung đột và lệch phiên bản lược đồ (schema drift) khi thiết kế ứng dụng Offline-first.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Lưu vào IndexedDB trên điện thoại nghĩa là mở laptop lên dữ liệu tự động có sẵn không cần máy chủ đồng bộ?",
+        "verdictVi": "Sai: IndexedDB bị cô lập theo từng trình duyệt và từng thiết bị riêng lẻ; không có bước đồng bộ thì đổi máy hay xóa dữ liệu trình duyệt là mất trắng.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu giải quyết xung đột khi lên mạng chỉ bằng cách so dấu thời gian Date.now() trên thiết bị, đồng hồ bị lệch có thể xóa đè dữ liệu mới?",
+        "verdictVi": "Chính xác: đồng hồ tường trên thiết bị người dùng dễ chạy lệch múi giờ hoặc nhanh chậm vài phút, gây ghi đè sai bản ghi khi gộp thay đổi.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khi một tab mở bản cũ và một tab mở bản mới cùng đụng vào IndexedDB, việc nâng cấp cấu trúc bảng có thể bị kẹt do schema drift?",
+        "verdictVi": "Chính xác: trình duyệt chỉ chạy onupgradeneeded sau khi các kết nối cũ đóng lại qua sự kiện versionchange.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử ứng dụng học tập lưu toàn bộ ghi chú, kết quả bài kiểm tra và tiến độ đọc vào cơ sở dữ liệu IndexedDB của trình duyệt mà không xây dựng quy trình đồng bộ hai chiều có kiểm soát xung đột khi trực tuyến."
+      ],
+      "unchanged": [
+        "Giữ nguyên đặc tả chuẩn W3C IndexedDB 3.0, chính sách cô lập nguồn gốc (same-origin), cơ chế dọn bộ nhớ khi đầy ổ đĩa (Storage Eviction) và sự độc lập giữa nhiều thiết bị người dùng."
+      ],
+      "parameters": [
+        {
+          "name": "Phạm vi tồn tại mặc định của kho IndexedDB",
+          "symbol": "Scope",
+          "value": "1 trình duyệt / 1 origin",
+          "unit": "phạm vi",
+          "basis": "measured",
+          "sourceId": "src-w3c-web"
+        },
+        {
+          "name": "Tác nhân xóa sạch dữ liệu chưa đồng bộ cục bộ",
+          "symbol": "Risk_evict",
+          "value": "Xóa cache hoặc đầy ổ đĩa",
+          "unit": "sự kiện",
+          "basis": "measured",
+          "sourceId": "src-w3c-web"
+        },
+        {
+          "name": "Số phiên bản lược đồ gây xung đột nếu hai tab không đóng kết nối cũ",
+          "symbol": "Delta_ver",
+          "value": ">= 1",
+          "unit": "phiên bản",
+          "basis": "derived"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Cô lập nguồn gốc và hạn mức cục bộ khiến trạng thái đa thiết bị phân kỳ ngay khi thiếu đồng bộ",
+      "Lệch đồng hồ vật lý phá vỡ tính thứ tự nhân quả nếu dùng dấu thời gian cục bộ làm trọng tài xung đột",
+      "Lệch phiên bản lược đồ (schema drift) đòi hỏi di trú dữ liệu tương thích ngược và hàng đợi thao tác bất biến"
+    ],
+    "shortAnswer": "Lưu toàn bộ bài học vào IndexedDB giúp ứng dụng mở tức thì và học mượt ngay cả trên máy bay hay vùng mất sóng, nhưng nếu không đồng bộ lên máy chủ khi có mạng, toàn bộ ghi chú và tiến độ của bạn chỉ bị nhốt trong duy nhất một trình duyệt trên một chiếc máy.\n\nChỉ cần bạn đổi điện thoại, bấm dọn dữ liệu trình duyệt hoặc ổ đĩa gần đầy bị hệ thống tự thu hồi dung lượng, công sức học tập sẽ biến mất. Ngược lại, khi thêm tính năng đồng bộ, kỹ sư còn phải giải bài toán xung đột dữ liệu giữa hai thiết bị và lỗi lệch phiên bản bảng (schema drift) giữa các tab.",
+    "quickLayer": "IndexedDB là cơ sở dữ liệu phi quan hệ ngay bên trong trình duyệt, có thể chứa hàng trăm megabyte nội dung để học ngoại tuyến. Tuy nhiên nó hoàn toàn cục bộ: điện thoại không tự thấy ghi chú trên laptop và có thể bị trình duyệt tự dọn sạch nếu không được cấp quyền lưu trữ bền vững.\n\nKhi bổ sung đồng bộ hóa lúc có mạng trở lại, cách làm ngây thơ kiểu 'ai lưu giờ đồng hồ mới hơn thì thắng' dễ bị hỏng nếu một máy bị lệch giờ. Hệ thống chuẩn dùng hàng đợi thao tác (outbox), số phiên bản đơn điệu từ máy chủ hoặc cấu trúc dữ liệu hợp nhất không xung đột (CRDT) kết hợp xử lý nâng cấp phiên bản lược đồ an toàn.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn chép bài giảng vào một cuốn sổ tay đặt ở bàn học ở nhà (IndexedDB). Lúc mất điện hay đứt mạng bạn vẫn mở sổ ra đọc và ghi chú cực nhanh. Nhưng nếu sáng hôm sau bạn đi công tác mà quên chép lại vào hệ thống chung trên mây, chiếc laptop mang theo sẽ hoàn toàn trống rỗng.\n\nTệ hơn, nếu cả bạn ở nhà và đồng nghiệp ở văn phòng cùng sửa cùng một trang tài liệu trong lúc mất liên lạc rồi đem gộp lại mà không ghi rõ ai sửa dựa trên bản gốc số mấy, trang mới dễ dàng ghi đè mất sạch công sức của người kia.",
+      "mechanism": "Ở tầng trình duyệt, IndexedDB hỗ trợ giao dịch ACID cục bộ rất tốt, nhưng dữ liệu vẫn dễ tổn thương trước nút 'Xóa dữ liệu trang web' và chính sách thu hồi bộ nhớ (Storage Eviction) khi thiết bị cạn dung lượng. Để vừa ngoại tuyến mượt vừa an toàn đa thiết bị, kiến trúc Offline-first đặt một hàng đợi outbox ghi lại từng thay đổi kèm mã phiên bản gốc (baseRevision).\n\nKhi kết nối mạng phục hồi, ứng dụng gửi lần lượt các thay đổi lên máy chủ kèm kiểm tra ETag hoặc số phiên bản đơn điệu. Nếu một thiết bị khác đã cập nhật lên phiên bản mới hơn ở giữa chừng, máy chủ trả mã xung đột HTTP 409 để hợp nhất từng trường dữ liệu thay vì âm thầm xóa đè theo dấu thời gian Date.now() không đáng tin cậy.",
+      "consequences": "Một cạm bẫy tinh vi khác là lệch lược đồ (schema drift) khi ứng dụng cập nhật mã mới. Giả sử tab trình duyệt số 1 đang chạy giao diện bản cũ dùng IndexedDB phiên bản 2, trong khi người dùng mở tab số 2 nạp Service Worker bản mới yêu cầu nâng cấp bảng sang phiên bản 3.\n\nLệnh nâng cấp onupgradeneeded sẽ bị treo cứng chờ mãi mãi nếu tab số 1 không lắng nghe sự kiện onversionchange để tự đóng kết nối cũ và tải lại. Tương tự, các bản ghi cũ nằm chờ trong hàng đợi outbox trước khi cập nhật ứng dụng phải mang kèm mã schemaVersion để máy chủ hoặc bộ di trú đọc hiểu chính xác.",
+      "surprisingFinding": "Dấu thời gian Date.now() trên thiết bị người dùng thường sai lệch từ vài giây đến hàng năm do pin CMOS hết, chỉnh tay giờ để chơi game hoặc lỗi múi giờ; dựa vào nó để phân xử đồng bộ gần như chắc chắn gây mất dữ liệu ngẫu nhiên."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét hai bản chỉnh sửa đồng thời $E_1$ (trên điện thoại ngoại tuyến lúc $t_1$ thực tế, nhưng đồng hồ thiết bị bị chạy nhanh thành $t_1 + \\Delta t$) và $E_2$ (trên máy tính trực tuyến lúc $t_2 > t_1$ thực tế) cùng xuất phát từ trạng thái gốc phiên bản $r_0$:\n\nNếu hệ thống dùng Last-Write-Wins theo đồng hồ tường, điều kiện chọn bản ghi trở thành so sánh $t_1 + \\Delta t > t_2$. Chỉ cần đồng hồ điện thoại chạy nhanh hơn thực tế $\\Delta t > t_2-t_1$, bản sửa cũ $E_1$ sẽ thắng và xóa sạch $E_2$.\n\nThay vào đó, với kiểm soát đồng thời lạc quan dùng phiên bản đơn điệu trên máy chủ ($r_0 \\to r_1$), lần đẩy thứ hai gửi `baseRevision = r_0` trong khi máy chủ đang giữ `currentRevision = r_1 > r_0`. Hệ thống phát hiện xung đột chính xác 100% không phụ thuộc đồng hồ thiết bị và tiến hành hợp nhất ở mức trường (field-level merge) hoặc hợp nhất văn bản bằng cấu trúc CRDT.",
+      "sensitivityAndEdgeCases": "Nếu một người dùng chỉ học trên một máy tính duy nhất và không xóa lịch sử trình duyệt, gọi API `navigator.storage.persist()` có thể xin trình duyệt bảo vệ IndexedDB khỏi bị xóa tự động khi ổ đĩa đầy, giảm rủi ro mất dữ liệu cục bộ nhưng vẫn không bảo vệ được trước hư hỏng phần cứng thiết bị.\n\nVới dữ liệu chỉ đọc như bộ bài giảng tĩnh hoặc chỉ mục tìm kiếm đã tải xuống, không phát sinh xung đột ghi nên đồng bộ chỉ cần đối chiếu hàm băm phiên bản nội dung (manifest hash) để cập nhật sạch toàn bộ gói mới.",
+      "alternativeScenarios": [
+        "Kịch bản A (Kiến trúc Outbox + Hợp nhất theo trường + CRDT cho ghi chú): Mỗi thao tác tạo ghi chú hoặc đánh dấu hoàn thành bài học đi vào hàng đợi bất biến, tách biệt giữa trạng thái chờ đẩy lên (dirty) và trạng thái máy chủ đã xác nhận.",
+        "Kịch bản B (Giao thức nâng cấp lược đồ an toàn qua BroadcastChannel): Khi Service Worker kích hoạt bản mới có lược đồ IndexedDB v3, tab mới phát tín hiệu qua BroadcastChannel và sự kiện onversionchange để các tab cũ đóng kết nối ngay, tránh treo khóa dữ liệu."
+      ],
+      "limitations": "Giải pháp hợp nhất CRDT tuy triệt tiêu xung đột cho ghi chú tự do nhưng đòi hỏi kích thước siêu dữ liệu lớn hơn dữ liệu thô và cần quy trình nén rác định kỳ (garbage collection) khi lịch sử sửa đổi kéo dài nhiều năm."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-020",
+      "title": "Điều kiện mất dữ liệu do lệch đồng hồ LWW so với đối chiếu phiên bản gốc",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "\\text{Sai LWW} \\iff \\Delta t_{\\text{clock}} > t_2 - t_1",
+      "steps": [
+        {
+          "label": "Bước 1: Tình huống lệch đồng hồ 10 phút trên điện thoại ngoại tuyến",
+          "expression": "E1 sửa lúc 09:00 thực (đồng hồ máy báo 09:10); E2 sửa lúc 09:05 thực",
+          "result": "Đồng hồ LWW chấm E1 thắng dù E2 mới hơn 5 phút",
+          "note": "Bản sửa mới hơn E2 bị ghi đè âm thầm mà người dùng không nhận được cảnh báo"
+        },
+        {
+          "label": "Bước 2: Kiểm tra theo phiên bản gốc baseRevision",
+          "expression": "E2 cập nhật r0 thành r1; E1 đẩy lên với baseRevision = r0 != r1",
+          "result": "Phát hiện xung đột chính xác (HTTP 409) bất kể đồng hồ máy lệch bao nhiêu",
+          "note": "Ứng dụng giữ cả hai thay đổi để gộp an toàn theo trường hoặc theo CRDT"
+        }
+      ],
+      "uncertaintyRange": "Mức lệch đồng hồ thực tế trên thiết bị di động không có NTP hoặc chỉnh tay có thể từ vài giây tới nhiều ngày.",
+      "independentCheck": "Kiểm chứng tính nhân quả Lamport: nếu một sự kiện diễn ra sau nhưng dựa trên r0 cũ, mọi bộ đếm phiên bản đơn điệu tại máy chủ đều bắt được điểm rẽ nhánh."
+    },
+    "heroAssetId": "diag-wi-049-light-latency",
+    "visualAssetIds": ["diag-wi-049-light-latency", "diag-wi-083-tcp-vs-udp-packets"],
+    "videoIds": ["AEaKrq3SpW8", "NiCgcUTL9_Q"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-dd-20-05",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu đồng hồ logic Lamport, đồng hồ vector và thứ tự nhân quả trong hệ phân tán."
+      },
+      {
+        "lessonId": "les-20-09",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại định lý CAP và đánh đổi giữa tính sẵn sàng ngoại tuyến với tính nhất quán dữ liệu."
+      },
+      {
+        "lessonId": "les-20-07",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh giao dịch ACID trên máy chủ tập trung với lưu trữ cục bộ trình duyệt."
+      },
+      {
+        "lessonId": "les-20-24",
+        "relation": "applies_principle",
+        "noteVi": "Xem nguyên lý nhật ký ghi trước WAL và hàng đợi bất biến giữ an toàn dữ liệu."
+      }
+    ],
+    "aliases": [
+      "indexeddb khong dong bo khi len mang",
+      "xung dot du lieu offline first schema drift",
+      "last write wins lech dong ho crdt"
+    ],
+    "tags": ["IndexedDB", "Offline-first", "đồng bộ dữ liệu", "schema drift", "CRDT", "xung đột"],
+    "claimIds": ["clm-wi-23-020-a", "clm-wi-23-020-b"],
+    "sourceIds": ["src-w3c-web", "src-rfc-9110-http", "src-wi-52"],
+    "lastReviewedDate": "2026-12-05"
+  }
+]

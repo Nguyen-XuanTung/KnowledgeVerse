@@ -1,0 +1,1444 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-28-013",
+    "slug": "neu-tat-ca-pin-xe-dien-het-tuoi-tho-bi-vut-ra-bai-rac",
+    "question": "Nếu tất cả pin xe điện đã hết tuổi thọ trên xe (còn ~75% dung lượng) bị vứt ra bãi rác ngay lập tức?",
+    "groupId": "wig-28",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-11",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản vòng đời công nghệ pin và tái chế khoáng sản",
+    "hypothesisSummary": "Phân tích rủi ro cháy nổ thoát nhiệt, thất thoát khoáng sản chiến lược (Li, Ni, Co, Cu) và cơ hội kinh tế tuần hoàn khi so sánh việc chôn lấp trực tiếp pin xe điện hết hạn vận hành trên ô tô (còn khoảng 70 đến 80% dung lượng) với tái sử dụng vòng hai và tái chế thủy luyện.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Pin xe điện hết hạn trên ô tô thực chất đã cạn 0% khả năng tích điện và không thể dùng cho việc gì khác?",
+        "verdictVi": "Không đúng: ngưỡng thay thế trên xe thường là 70 đến 80% dung lượng ban đầu vì xe cần dòng phóng lớn để tăng tốc và quãng đường dài, nhưng lượng dung lượng còn lại vẫn thừa sức phục vụ lưu trữ điện tĩnh tại thêm khoảng 10 năm.",
+        "isPlausible": false
+      },
+      {
+        "label": "Vứt pin lithium-ion còn điện áp cao ra bãi rác chôn lấp sẽ gây cháy ngầm kéo dài khó dập tắt và rò rỉ hóa chất độc hại?",
+        "verdictVi": "Chính xác: xe ép rác làm biến dạng màng ngăn gây đoản mạch nội bộ và phản ứng thoát nhiệt giải phóng oxy từ cực dương cùng khí HF ăn mòn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Quy trình tái chế thủy luyện hiện đại có thể thu hồi trên 95% niken, coban và đồng từ khối pin thải loại?",
+        "verdictVi": "Có cơ sở kỹ thuật: tách nghiền cơ học kết hợp hòa tách hóa học cho phép thu hồi phần lớn kim loại quý để đúc cell pin mới khép kín.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định toàn bộ khối pin xe điện đạt ngưỡng suy giảm công suất trên ô tô (còn khoảng 75% dung lượng danh định) bị thải bỏ trực tiếp ra bãi chôn lấp rác thải rắn đô thị thay vì đi qua hệ thống tái sử dụng vòng hai hoặc nhà máy tái chế."
+      ],
+      "unchanged": [
+        "Giữ nguyên các phản ứng điện hóa của cell lithium-ion (NMC, NCA hoặc LFP), điện thế vận hành 300 đến 800 V của gói pin ô tô, cơ chế nén ép tại xe rác và giới hạn địa chất trữ lượng niken, coban, lithium trên vỏ Trái Đất."
+      ],
+      "parameters": [
+        {
+          "name": "Dung lượng khả dụng còn lại khi nghỉ hưu khỏi xe điện (SoH)",
+          "symbol": "SoH_eol",
+          "value": "70 đến 80",
+          "unit": "% dung lượng gốc",
+          "basis": "measured",
+          "uncertainty": "mức 75% là ngưỡng phổ biến trước khi quãng đường chạy bị rút ngắn đáng kể",
+          "sourceId": "src-v12-64"
+        },
+        {
+          "name": "Tuổi thọ bổ sung trong ứng dụng lưu trữ điện tĩnh tại vòng hai",
+          "symbol": "t_2nd",
+          "value": "7 đến 12",
+          "unit": "năm",
+          "basis": "statistical",
+          "uncertainty": "tùy hóa học LFP hay NMC và dòng nạp xả C-rate thấp 0,2C đến 0,5C",
+          "sourceId": "src-v12-64"
+        },
+        {
+          "name": "Tỷ lệ thu hồi coban, niken và đồng bằng tái chế thủy luyện",
+          "symbol": "eta_rec",
+          "value": "> 95",
+          "unit": "% khối lượng",
+          "basis": "measured",
+          "uncertainty": "lithium thu hồi đạt khoảng 85 đến 90% ở dây chuyền tiên tiến",
+          "sourceId": "src-v12-41"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Điện hóa học xen kẽ ion lithium và sự gia tăng nội trở R_int theo số chu kỳ nạp xả",
+      "Phản ứng thoát nhiệt (thermal runaway) tỏa nhiệt tự duy trì khi màng ngăn polymer bị thủng và cực dương oxit giải phóng oxy",
+      "Định luật bảo toàn vật chất trong chuỗi tái chế tuần hoàn khoáng sản"
+    ],
+    "shortAnswer": "Vứt pin xe điện còn 75% dung lượng ra bãi rác chẳng khác nào ném một kho kim loại quý và thuốc nổ âm ỉ vào đống rác sinh hoạt. Trên xe hơi, pin nghỉ hưu chỉ vì nội trở tăng khiến xe yếu đi khi tăng tốc và giảm một phần tư tầm hoạt động, hoàn toàn không phải vì pin đã chết.\n\nỞ bãi rác, lực ép từ xe ủi dễ làm thủng màng ngăn, kích hoạt phản ứng thoát nhiệt tự cháy kéo dài hàng tuần kèm khí độc. Ngược lại, nếu ghép thành trạm lưu trữ điện mặt trời tĩnh tại, chúng chạy bền thêm khoảng 10 năm trước khi đem tái chế thu hồi trên 95% niken, coban và đồng.",
+    "quickLayer": "Một khối pin xe điện 60 kWh khi còn 75% dung lượng vẫn chứa tới 45 kWh điện năng, đủ cung cấp điện sinh hoạt cho một hộ gia đình trong 3 đến 4 ngày. Lý do duy nhất khiến nó rời khỏi ô tô là nội trở tăng làm sụt áp khi đạp ga mạnh và thu hẹp quãng đường di chuyển.\n\nNếu bị đổ thẳng ra bãi rác, chất điện phân hữu cơ dễ cháy cùng thế oxy hóa cao bên trong cell sẽ phát nổ hoặc cháy ngầm ngay khi bị máy đầm nén chọc thủng. Lộ trình hợp lý về kỹ thuật là đưa pin sang vòng hai lưu trữ điện mặt trời tĩnh tại với dòng xả êm ái, rồi cuối cùng đưa vào nhà máy thủy luyện để tái sinh thành nguyên liệu pin mới.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung một vận động viên điền kinh chuyên nghiệp giải nghệ ở tuổi 35. Anh ấy không còn đủ sức chạy nước rút phá kỷ lục thế giới, nhưng vẫn dư sức làm huấn luyện viên thể lực đi bộ đường dài thêm nhiều năm nữa.\n\nPin xe điện cũng tuân theo quy luật tương tự: chiếc xe nặng gần hai tấn đòi hỏi công suất phóng cực đại 2C đến 4C khi leo dốc hay vượt xe. Một viên pin đã giảm còn 75% dung lượng gặp hụt hơi ở cường độ cao đó, nhưng lại vận hành vô cùng nhàn nhã khi chỉ phải tích điện mặt trời vào ban ngày và phát đều đặn vào buổi tối.",
+      "mechanism": "Bên trong mỗi cell lithium-ion, lớp màng ngăn (separator) mỏng vài chục micromet cách ly hai điện cực được ngâm trong dung môi cacbonat dễ bắt lửa. Khi bị máy xúc bãi rác cán nát, đoản mạch nội bộ sinh nhiệt vượt quá 130 đến 180 độ C làm tan màng ngăn, kéo theo phản ứng phân hủy cực dương oxit kim loại tự giải phóng khí oxy ngay trong lòng cell kín.\n\nVì tự cung cấp oxy cho ngọn lửa nên đám cháy pin lithium-ion không thể dập tắt bằng cách phủ cát hay cắt khí trời thông thường. Nhiệt độ cháy vượt 800 độ C còn làm muối điện phân LiPF6 phản ứng với hơi ẩm tạo khí hydro florua (HF) cực độc, trong khi nước mưa rửa trôi niken, coban và dung môi xuống mạch nước ngầm.",
+      "consequences": "Vứt bỏ toàn bộ pin hết hạn trên xe sẽ lãng phí ngay lập tức khoảng 75% công suất lưu trữ năng lượng sẵn có và ép ngành khai mỏ phải đào xới thêm hàng triệu tấn quặng lithium, coban, niken mới mỗi năm với dấu chân carbon và nước ngọt khổng lồ.\n\nTrái lại, chu trình hai bước gồm tái sử dụng vòng hai (Second-life BESS) và tái chế thủy luyện khép kín biến đội xe điện cũ thành mỏ khoáng sản đô thị giàu hàm lượng gấp nhiều lần quặng tự nhiên. Thu hồi trên 95% coban, niken và đồng giúp cắt giảm mạnh chi phí sản xuất pin thế hệ tiếp theo và bảo vệ lưới điện tái tạo.",
+      "surprisingFinding": "Pin thải loại từ xe điện thường có hàm lượng kim loại quý tinh khiết cao gấp 5 đến 10 lần quặng thô khai thác từ mỏ đá tự nhiên, nên tái chế pin cũ thực chất là khai thác một mỏ khoáng sản đã được làm giàu sẵn."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Giả sử gói pin ô tô có dung lượng ban đầu $E_0 = 60\\text{ kWh}$ và khối lượng $m_{\\text{pack}} \\approx 400\\text{ kg}$. Tại ngưỡng $SoH = 75\\%$, dung lượng hữu dụng còn lại đạt $E_2 = 0{,}75 \\times 60 = 45\\text{ kWh}$. Nếu một hộ gia đình tiêu thụ trung bình $E_{\\text{day}} = 12\\text{ kWh/ngày}$ và dùng dải nạp xả êm $DoD = 80\\%$ (tương ứng $36\\text{ kWh}$ hữu ích mỗi chu kỳ ở dòng phóng $0{,}2\\text{C}$ thay vì $3\\text{C}$ trên xe), nhiệt tỏa Joule $P_{\\text{loss}} = I^2 R_{\\text{int}}$ giảm tới $(3 / 0{,}2)^2 = 225$ lần.\n\nMức sinh nhiệt cực thấp kết hợp làm mát ổn định giúp quá trình suy giảm tiếp theo từ $75\\%$ xuống $50\\%$ $SoH$ kéo dài thêm khoảng $2.500$ đến $3.500$ chu kỳ, tức khoảng $7$ đến $10$ năm khai thác tĩnh tại. Sau giai đoạn vòng hai, công đoạn nghiền thu hồi khối đen (black mass) và hòa tách axit chọn lọc đạt hiệu suất $\\eta_{\\text{Ni,Co,Cu}} > 95\\%$.",
+      "sensitivityAndEdgeCases": "Pin LFP (Lithium Iron Phosphate) có độ ổn định nhiệt cao hơn nhiều so với pin giàu niken như NMC811 vì liên kết cộng hóa trị P-O giữ oxy chặt hơn, khó bùng phát thoát nhiệt khi quá nhiệt nhưng vẫn dễ cháy dung môi hữu cơ nếu bị dập nát cơ học ở trạng thái còn điện.\n\nHiệu quả kinh tế của tái sử dụng vòng hai nhạy cảm với chi phí tháo dỡ kiểm định từng mô-đun cũ: nếu giá cell pin LFP mới giảm quá nhanh, việc tháo ghép thủ công các gói pin cũ dán keo nguyên khối (cell-to-pack) có thể đắt hơn làm mới, khi đó pin cũ nên đi thẳng tới dây chuyền tái chế thủy luyện thay vì vòng hai.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Tái sử dụng vòng hai làm trạm BESS đệm cho trạm sạc nhanh hoặc điện mặt trời áp mái): Kéo dài vòng đời thêm ~10 năm và giảm 40 đến 60% chi phí đầu tư bộ tích điện lưới.",
+        "Kịch bản 2 (Tái chế trực tiếp cathode-to-cathode): Tái bổ sung lithium vào vật liệu cực dương cũ mà không cần hòa tan thành muối đơn lẻ, tiết kiệm năng lượng hóa học hơn thủy luyện truyền thống.",
+        "Kịch bản 3 (Chuẩn hóa hộ chiếu pin điện tử và thiết kế tháo lắp mô-đun): Ghi lại lịch sử nhiệt độ và chu kỳ ngay trong BMS để phân loại tự động cell khỏe cho vòng hai chỉ trong vài phút."
+      ],
+      "limitations": "Mô hình ước lượng 10 năm vòng hai giả định các cell trong gói pin không bị lệch áp quá nghiêm trọng và được tháo xả an toàn về mức dưới 30% trước khi vận chuyển; ngoài thực tế, chi phí logistics vận chuyển pin nặng như hàng nguy hiểm chiếm tỷ trọng lớn trong bài toán kinh tế."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-28-013",
+      "title": "Tính toán năng lượng vòng hai và lượng kim loại thu hồi từ gói pin 60 kWh",
+      "modelType": "thermodynamic",
+      "formulaLatex": "E_{\\text{use},2} = E_0 \\cdot \\text{SoH}_{\\text{eol}} \\cdot \\text{DoD} \\quad ; \\quad P_{\\text{Joule}} = I^2 R_{\\text{int}}",
+      "steps": [
+        {
+          "label": "Bước 1: Dung lượng hữu ích còn lại của gói pin 60 kWh ở mức SoH 75%",
+          "expression": "E_use,2 = 60 kWh x 0,75 x 0,80",
+          "result": "36 kWh hữu ích mỗi chu kỳ",
+          "note": "Đủ cấp điện cho một hộ gia đình dùng 12 kWh/ngày trong 3 ngày liên tục"
+        },
+        {
+          "label": "Bước 2: Tỷ lệ giảm nhiệt hao phí Joule khi chuyển từ phóng 3C trên xe sang 0,2C tĩnh tại",
+          "expression": "P_car / P_bess = (3 / 0,2)^2",
+          "result": "Giảm 225 lần tổn thất nhiệt",
+          "note": "Giảm mạnh tốc độ lão hóa điện cực so với điều kiện tăng tốc trên đường"
+        },
+        {
+          "label": "Bước 3: Khối lượng kim loại thu hồi trên mỗi gói pin NMC chứa ~40 kg Ni, Co, Cu, Li",
+          "expression": "M_rec = 40 kg x 0,95",
+          "result": "~ 38 kg kim loại tinh chế thu hồi",
+          "note": "Tránh phát thải khai mỏ và ngăn nguy cơ rò rỉ độc hại tại bãi chôn lấp"
+        }
+      ],
+      "uncertaintyRange": "Từ 7 đến 12 năm tuổi thọ vòng hai tùy hóa học LFP hay NMC và điều kiện khí hậu khu vực lắp đặt trạm lưu trữ.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (kWh) x (tỷ lệ không thứ nguyên) = kWh; tỷ lệ dòng (A / A)^2 không thứ nguyên khớp với độ giảm công suất tỏa nhiệt I^2 R."
+    },
+    "heroAssetId": "diag-wi-047-ev-grid-shift",
+    "visualAssetIds": [
+      "diag-wi-047-ev-grid-shift",
+      "diag-wi-054-sync-grid-load"
+    ],
+    "videoIds": [
+      "yiw6_JakZFc"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-22",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu cấu trúc pin LFP, NMC và vai trò của hệ thống quản lý nhiệt BMS trong kiểm soát an toàn cell."
+      },
+      {
+        "lessonId": "les-11-20",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách pin lưu trữ quy mô lưới điện cân bằng nguồn phát mặt trời và gió bị gián đoạn theo giờ."
+      },
+      {
+        "lessonId": "les-03-17",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cơ chế xen kẽ ion lithium giữa cực âm than chì và cực dương oxit trong quá trình nạp xả."
+      },
+      {
+        "lessonId": "les-11-18",
+        "relation": "contrasts_case",
+        "noteVi": "Đánh giá vòng đời vật liệu LCA để thấy lý do thu hồi khoáng sản vòng kín vượt trội hơn chôn lấp."
+      }
+    ],
+    "aliases": [
+      "pin xe dien het han vut ra bai rac",
+      "tai su dung pin xe dien vong hai",
+      "tai che pin lithium ion"
+    ],
+    "tags": [
+      "pin xe điện",
+      "lưu trữ năng lượng",
+      "thoát nhiệt pin",
+      "tái chế khoáng sản",
+      "kinh tế tuần hoàn"
+    ],
+    "claimIds": [
+      "clm-wi-28-013-a",
+      "clm-wi-28-013-b"
+    ],
+    "sourceIds": [
+      "src-v12-64",
+      "src-v12-41",
+      "src-iea-renewables",
+      "src-wi-17"
+    ],
+    "cautionNotice": "Cảnh báo an toàn: Không được tháo rời, chọc thủng hoặc vứt pin lithium-ion chung vào rác thải sinh hoạt; pin còn điện áp cao rất dễ chập mạch gây phản ứng thoát nhiệt cháy nổ và rò rỉ kim loại nặng ra đất và nguồn nước.",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-28-014",
+    "slug": "neu-phun-bui-luu-huynh-len-tang-binh-luu-lam-mat-mat-troi",
+    "question": "Nếu chúng ta cố tình phun bụi lưu huỳnh lên tầng bình lưu (Kỹ thuật địa chất làm mát Mặt Trời)?",
+    "groupId": "wig-28",
+    "primaryDomainId": "dom-11",
+    "secondaryDomainIds": [
+      "dom-03",
+      "dom-10"
+    ],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Kịch bản địa kỹ thuật bức xạ Mặt Trời (SAI) quy mô hành tinh",
+    "hypothesisSummary": "Phân tích cơ chế phản xạ bức xạ ngắn của sol khí sunfat ở độ cao 18 đến 25 km (tương tự vụ phun trào núi lửa Pinatubo 1991), cùng bốn đánh đổi nghiêm trọng: axit hóa đại dương không giảm, rối loạn gió mùa, xúc tác phá hủy tầng ozone và sốc kết thúc nếu ngừng phun.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Phun khí SO2 lên tầng bình lưu ở độ cao 18 đến 25 km thực sự có thể làm giảm nhiệt độ trung bình bề mặt Trái Đất trong thời gian ngắn?",
+        "verdictVi": "Có cơ sở quan sát: hạt sol khí H2SO4 phản xạ 1 đến 2% ánh nắng tới, tương tự vụ phun trào Mt. Pinatubo năm 1991 từng làm mát toàn cầu khoảng 0,5 độ C.",
+        "isPlausible": true
+      },
+      {
+        "label": "Giải pháp làm mát Mặt Trời này đồng thời giải quyết luôn tình trạng axit hóa đại dương do khí CO2?",
+        "verdictVi": "Không xảy ra: chắn bớt ánh nắng không hề lấy đi phân tử CO2 nào trong khí quyển, nên nước biển vẫn tiếp tục hấp thụ CO2 và giảm độ pH.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu hệ thống phun ngừng hoạt động đột ngột khi CO2 vẫn cao, Trái Đất sẽ tăng nhiệt vọt trở lại cực nhanh (Termination Shock)?",
+        "verdictVi": "Chính xác: sol khí bình lưu lắng xuống hết sau 1 đến 3 năm, giải phóng tức thì toàn bộ lượng nhiệt bị che chắn trước đó với tốc độ nhanh gấp nhiều lần biến đổi tự nhiên.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định đội bay chuyên dụng hoạt động liên tục ở độ cao tầng bình lưu 18 đến 25 km để phun hàng triệu tấn khí SO2 mỗi năm nhằm duy trì màn sương sol khí H2SO4 phản xạ khoảng 1 đến 2% bức xạ Mặt Trời."
+      ],
+      "unchanged": [
+        "Giữ nguyên quy luật cân bằng bức xạ Trái Đất, động lực hoàn lưu gió mùa nhiệt đới, phản ứng quang hóa phá hủy ozone trên bề mặt hạt lỏng, quá trình hòa tan CO2 vào nước biển và thời gian lưu trú 1 đến 2 năm của sol khí ở tầng bình lưu."
+      ],
+      "parameters": [
+        {
+          "name": "Độ cao tầng bình lưu mục tiêu để sol khí tồn lưu lâu",
+          "symbol": "h_strat",
+          "value": "18 đến 25",
+          "unit": "km",
+          "basis": "measured",
+          "uncertainty": "nằm trên đối lưu đỉnh nhiệt đới nên không bị mưa rửa trôi nhanh",
+          "sourceId": "src-wi-57"
+        },
+        {
+          "name": "Mức hạ nhiệt toàn cầu quan sát sau vụ phun trào núi lửa Mt. Pinatubo 1991",
+          "symbol": "dT_1991",
+          "value": "~ 0,5",
+          "unit": "độ C",
+          "basis": "measured",
+          "uncertainty": "từ khoảng 15 đến 20 megatấn SO2 phun vào bình lưu năm 1991",
+          "sourceId": "src-wi-57"
+        },
+        {
+          "name": "Thời gian lắng đọng sol khí sau khi ngừng phun",
+          "symbol": "tau_res",
+          "value": "1 đến 3",
+          "unit": "năm",
+          "basis": "measured",
+          "uncertainty": "nhanh hơn rất nhiều so với thời gian tồn tại hàng thế kỷ của CO2",
+          "sourceId": "src-v12-33"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tán xạ Mie của hạt sol khí sunfat kích thước 0,2 đến 0,5 micromet đối với bức xạ ngắn Mặt Trời",
+      "Cân bằng bức xạ hành tinh và sự bất đối xứng nhiệt giữa che bức xạ ngắn với hiệu ứng nhà kính bức xạ dài",
+      "Xúc tác dị thể trên bề mặt hạt axit sunfuric kích hoạt gốc tự do clo và brom phá hủy tầng ozone"
+    ],
+    "shortAnswer": "Phun bụi lưu huỳnh lên tầng bình lưu (SAI) ở độ cao 18 đến 25 km giống như cho Trái Đất uống thuốc hạ sốt cực mạnh mà không chữa căn bệnh gốc là CO2. Màn hạt axit sunfuric có thể phản xạ 1 đến 2% ánh nắng và hạ nhiệt nhanh, từng được tự nhiên kiểm chứng khi núi lửa Pinatubo phun năm 1991 làm mát hành tinh khoảng 0,5 độ C.\n\nTuy vậy, cái giá đi kèm rất đắt: đại dương vẫn tiếp tục bị axit hóa, lượng mưa gió mùa châu Á và châu Phi có nguy cơ xáo trộn, tầng ozone bị bào mòn bởi xúc tác bề mặt, và nếu dừng phun đột ngột sẽ bùng phát cú sốc nóng khủng khiếp.",
+    "quickLayer": "Trong tự nhiên, vụ phun trào núi lửa Mt. Pinatubo năm 1991 đã đẩy khoảng 15 đến 20 triệu tấn SO2 lên tầng bình lưu cao 20 km, hình thành giọt mịn H2SO4 lơ lửng suốt gần 2 năm và làm mát toàn cầu khoảng 0,5 độ C. Kỹ thuật SAI mô phỏng cơ chế này bằng đội máy bay tầm cao.\n\nNhưng che nắng không xóa bỏ CO2 nên axit hóa đại dương vẫn diễn ra không suy giảm. Hơn nữa, làm mát bề mặt bằng cách giảm nắng khiến chênh lệch nhiệt đất liền với đại dương thay đổi, làm yếu chu trình bốc hơi và gây lệch đới mưa gió mùa. Nguy hiểm nhất là hiệu ứng sốc kết thúc: chỉ cần gián đoạn phun vài năm, hành tinh sẽ nóng vọt trở lại với tốc độ vượt sức thích nghi của mọi hệ sinh thái.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đậy nắp một nồi nước đang sôi trên bếp lửa lớn bằng một chiếc dù che nắng đặt bên ngoài cửa sổ. Nhiệt độ bề mặt tạm giảm chút ít, nhưng bếp lửa CO2 bên dưới vẫn đang đốt hừng hực và nước trong nồi vẫn biến chất từng giờ.\n\nNếu một ngày chiếc dù bất ngờ gãy sập, toàn bộ sức nóng bị nén lại lập tức ập xuống cùng lúc. Đó chính xác là bản chất tạm bợ và đầy rủi ro chính trị của việc dùng màn chắn sol khí để đối phó với khí nhà kính tích tụ.",
+      "mechanism": "Khí SO2 phun ở độ cao 18 đến 25 km nằm trên tầng đối lưu nơi hình thành mây mưa nên không bị rửa trôi trong vài tuần như khói công nghiệp mặt đất. Chúng oxy hóa thành giọt axit sunfuric kích thước dưới 1 micromet, tán xạ hiệu quả ánh sáng Mặt Trời ngược ra không gian.\n\nTuy nhiên, bức xạ Mặt Trời là sóng ngắn cực đại ở vùng nhiệt đới ban ngày, còn bức xạ nhiệt giữ lại bởi CO2 là sóng hồng ngoại tỏa đều cả ngày lẫn đêm tới tận hai cực. Sự lệch pha này làm thay đổi hoàn lưu Hadley và làm lệch dải mưa gió mùa châu Á và Tây Phi. Đồng thời, bề mặt giọt axit tạo điểm xúc tác dị thể giải phóng clo hoạt tính phá hủy phân tử O3 bình lưu.",
+      "consequences": "Bốn hệ quả nghiêm trọng khiến giới khoa học khí hậu cực kỳ thận trọng với SAI bao gồm: thứ nhất, pH nước biển tiếp tục giảm vì CO2 khí quyển không đổi, đe dọa rạn san hô và động vật vỏ canxi cacbonat; thứ hai, nguy cơ hạn hán hoặc lũ lụt bất thường tại các vùng nông nghiệp phụ thuộc gió mùa nuôi sống hàng tỷ người.\n\nThứ ba, bầu trời ban ngày sẽ bạc trắng hơn do ánh sáng khuếch tán tăng mạnh, làm giảm hiệu suất các nhà máy điện mặt trời hội tụ gương; thứ tư, nhân loại bị khóa chặt vào nghĩa vụ phải duy trì đội bay phun lưu huỳnh liên tục hàng trăm năm để tránh cú sốc kết thúc (Termination Shock).",
+      "surprisingFinding": "Khí CO2 tồn tại trong khí quyển và đại dương hàng trăm đến hàng nghìn năm, nhưng hạt lưu huỳnh ở tầng bình lưu rơi xuống hết chỉ sau 1 đến 3 năm; sự chênh lệch thang thời gian gấp trăm lần này biến SAI thành một cam kết không có nút thoát an toàn."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Hiệu ứng cưỡng bức bức xạ khi tăng gấp đôi nồng độ $\\text{CO}_2$ so với tiền công nghiệp vào khoảng $\\Delta F_{2\\times \\text{CO}_2} \\approx +3{,}7\\text{ đến } +3{,}9\\text{ W/m}^2$. Với cường độ bức xạ Mặt Trời trung bình trên đỉnh khí quyển $\\bar{I}_0 = S_0 / 4 \\approx 340\\text{ W/m}^2$ và suất phản chiếu hành tinh $\\alpha \\approx 0{,}29$, bức xạ hấp thụ ròng là $(1-\\alpha)\\bar{I}_0 \\approx 241\\text{ W/m}^2$. Để bù trừ mức $+3{,}7\\text{ W/m}^2$, SAI phải cắt giảm khoảng $\\frac{3{,}7}{241} \\approx 1{,}5\\%$ năng lượng Mặt Trời tới.\n\nDựa trên dữ liệu vệ tinh sau vụ Mt. Pinatubo 1991 ($\\sim 17\\text{ Mt SO}_2$ tạo cưỡng bức âm cực đại khoảng $-3\\text{ W/m}^2$ và làm giảm nhiệt độ toàn cầu $\\sim 0{,}5^{\\circ}\\text{C}$ trong 1 đến 2 năm), việc duy trì ổn định trạng thái làm mát $-1^{\\circ}\\text{C}$ đòi hỏi phun đều đặn khoảng $8$ đến $15\\text{ Mt SO}_2$ mỗi năm ở tầng bình lưu.",
+      "sensitivityAndEdgeCases": "Nếu ngừng phun đột ngột khi nồng độ $\\text{CO}_2$ vẫn ở mức cao (ví dụ $560\\text{ ppm}$), hạt sol khí lắng xuống hết trong khoảng $\\tau \\approx 1\\text{ đến } 2\\text{ năm}$, khiến độ ấm bị che giấu ($1{,}5\\text{ đến } 2{,}5^{\\circ}\\text{C}$) quay trở lại chỉ trong một thập kỷ thay vì một thế kỷ, gây tốc độ ấm lên nhanh gấp 5 đến 10 lần hiện nay.\n\nNgoài ra, phun tập trung ở một bán cầu (như bán cầu Bắc) sẽ đẩy dải hội tụ nhiệt đới ITCZ dịch mạnh về phía bán cầu đối diện, gây hạn hán nghiêm trọng ở vùng Sahel châu Phi hoặc tiểu lục địa Ấn Độ, làm nảy sinh xung đột địa chính trị về quyền điều khiển bộ điều nhiệt Trái Đất.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Cắt giảm phát thải CO2 về mức phát thải ròng bằng 0 kết hợp phục hồi bể chứa carbon): Giải quyết trực tiếp nguyên nhân gốc rễ, chấm dứt đồng thời nóng lên toàn cầu lẫn axit hóa đại dương.",
+        "Kịch bản 2 (SAI liều thấp tạm thời cắt đỉnh nhiệt trong lúc giảm phát thải nhanh): Chỉ cân nhắc trong nghiên cứu mô hình lý thuyết để hạ nhiệt thêm 0,3 đến 0,5 độ C nhằm tránh điểm bùng phát băng tan, nhưng vẫn vướng bài toán quản trị toàn cầu.",
+        "Kịch bản 3 (Nghiên cứu vật liệu thay thế như CaCO3 để giảm phá hủy ozone): Thử nghiệm trong phòng thí nghiệm nhằm giảm xúc tác clo nhưng vẫn không giải quyết được axit hóa đại dương và rủi ro gió mùa."
+      ],
+      "limitations": "Độ bất định về tương tác giữa hạt sol khí sunfat và mây ti tầng đối lưu trên cao vẫn còn lớn trong các mô hình khí hậu CMIP6, đồng thời chưa có khuôn khổ pháp lý quốc tế nào cho phép triển khai thử nghiệm quy mô hành tinh."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-28-014",
+      "title": "Ước tính tỷ lệ ánh nắng cần phản xạ để bù trừ tăng gấp đôi CO2",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "\\Delta F_{\\text{SAI}} = -\\Delta f_{\\text{solar}} \\cdot (1 - \\alpha) \\cdot \\frac{S_0}{4}",
+      "steps": [
+        {
+          "label": "Bước 1: Năng lượng bức xạ Mặt Trời hấp thụ trung bình toàn cầu",
+          "expression": "I_abs = (1-0,29) x (1.361 / 4) W/m2",
+          "result": "~ 241,6 W/m2",
+          "note": "Với hằng số Mặt Trời S0 = 1.361 W/m2 và albedo hành tinh 0,29"
+        },
+        {
+          "label": "Bước 2: Phần trăm bức xạ Mặt Trời cần phản xạ thêm để bù +3,7 W/m2 của 2xCO2",
+          "expression": "Delta f_solar = 3,7 / 241,6",
+          "result": "~ 1,53%",
+          "note": "Khớp với dải 1 đến 2% ánh nắng cần phản xạ trong mô phỏng khí hậu"
+        },
+        {
+          "label": "Bước 3: Đối chiếu tốc độ hồi nhiệt nếu xảy ra Sốc kết thúc trong 10 năm",
+          "expression": "Rate_shock = 2,0 độ C / 10 năm",
+          "result": "~ 0,20 độ C mỗi năm (2,0 độ C/thập kỷ)",
+          "note": "Nhanh gấp khoảng 10 lần tốc độ ấm lên trung bình hiện đại (~0,2 độ C/thập kỷ)"
+        }
+      ],
+      "uncertaintyRange": "Tỷ lệ phản xạ cần thiết dao động từ 1,2% đến 2,0% tùy phản hồi mây ti và phân bố vĩ độ phun sol khí.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (W/m2) / (W/m2) = tỷ lệ không thứ nguyên; kết quả 1,53% khớp chuẩn với tổng quan địa kỹ thuật IPCC AR6."
+    },
+    "heroAssetId": "diag-wi-118-sai-stratosphere-tradeoff",
+    "visualAssetIds": [
+      "diag-wi-118-sai-stratosphere-tradeoff",
+      "diag-wi-068-ozone-uv-shield",
+      "diag-wi-022-rayleigh-scattering"
+    ],
+    "videoIds": [
+      "dSu5sXmsur4"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-06",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Nắm vững cân bằng bức xạ sóng ngắn Mặt Trời và sóng dài hồng ngoại của hiệu ứng nhà kính."
+      },
+      {
+        "lessonId": "les-11-24",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu cấu trúc nghịch nhiệt tầng bình lưu giúp hạt sol khí lưu lại lâu và chu trình quang hóa ozone."
+      },
+      {
+        "lessonId": "les-11-14",
+        "relation": "contrasts_case",
+        "noteVi": "Xem lý do nồng độ CO2 cao tiếp tục gây axit hóa đại dương dù nhiệt độ không khí được hạ nhân tạo."
+      },
+      {
+        "lessonId": "les-dd-03-02",
+        "relation": "applies_principle",
+        "noteVi": "Khám phá cơ chế Chapman và chu trình xúc tác gốc tự do làm mỏng tầng ozone trên bề mặt hạt aerosol."
+      }
+    ],
+    "aliases": [
+      "phun luu huynh tang binh luu",
+      "ky thuat dia chat lam mat mat troi",
+      "stratospheric aerosol injection sai"
+    ],
+    "tags": [
+      "địa kỹ thuật",
+      "sol khí bình lưu",
+      "Mt Pinatubo",
+      "tầng ozone",
+      "axit hóa đại dương",
+      "sốc kết thúc"
+    ],
+    "claimIds": [
+      "clm-wi-28-014-a",
+      "clm-wi-28-014-b"
+    ],
+    "sourceIds": [
+      "src-v12-33",
+      "src-wi-57",
+      "src-wi-39",
+      "src-wi-41",
+      "src-ipcc-ar6"
+    ],
+    "cautionNotice": "Cảnh báo rủi ro hành tinh: Kỹ thuật địa chất làm mát Mặt Trời không giải quyết nguyên nhân gốc là khí CO2, không ngăn được axit hóa đại dương, có thể làm rối loạn mưa gió mùa, làm suy giảm tầng ozone và gây sốc tăng nhiệt cực nhanh nếu ngừng phun đột ngột.",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-28-015",
+    "slug": "neu-moi-ho-chung-cu-tach-sach-100-rac-huu-co-khoi-rac-kho",
+    "question": "Nếu mọi hộ chung cư đều tách sạch 100% rác hữu cơ thực phẩm khỏi rác khô nhựa giấy?",
+    "groupId": "wig-28",
+    "primaryDomainId": "dom-11",
+    "secondaryDomainIds": [
+      "dom-03",
+      "dom-05"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản quản lý chất thải đô thị và hóa sinh phân hủy",
+    "hypothesisSummary": "Đánh giá tác động kép của việc phân loại 100% rác thải thực phẩm ướt khỏi dòng rác khô tại chung cư: cắt giảm phát thải khí metan CH4 từ bãi chôn lấp yếm khí, loại bỏ nước rỉ rác ô nhiễm và cứu hàng loạt giấy, bìa carton, nhựa sạch quay lại dây chuyền tái chế.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Rác thực phẩm khi bị nén sâu trong bãi rác thiếu oxy sẽ sinh ra khí metan gây nóng lên toàn cầu mạnh gấp nhiều lần CO2?",
+        "verdictVi": "Đúng về mặt hóa sinh: phân hủy kỵ khí tạo hỗn hợp khí bãi rác gồm khoảng 50% CH4, mà CH4 có tiềm năng giữ nhiệt GWP20 cao gấp ~80 lần CO2.",
+        "isPlausible": true
+      },
+      {
+        "label": "Tách riêng rác ướt thực phẩm không giúp tăng tỷ lệ tái chế giấy và nhựa vì máy tái chế vẫn giặt rửa dễ dàng mọi vết dầu mỡ?",
+        "verdictVi": "Không đúng: giấy và bìa carton bị ngấm dầu mỡ hoặc nước rác ướt thường bị đứt sợi và loại bỏ ngay tại nhà máy phân loại, buộc phải đem đốt hoặc chôn lấp.",
+        "isPlausible": false
+      },
+      {
+        "label": "Rác thực phẩm tách sạch có thể đi theo hai hướng an toàn: ủ hiếu khí làm mùn hữu cơ hoặc ủ kỵ khí kín thu khí sinh học phát điện?",
+        "verdictVi": "Chính xác: cả hai lộ trình đều kiểm soát được dòng carbon và nitơ thay vì để thất thoát thành khí nhà kính và nước rỉ rác.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định 100% hộ gia đình trong khu chung cư tách riêng hoàn toàn rác thải thực phẩm (chiếm khoảng 45 đến 55% khối lượng rác sinh hoạt đô thị) ra khỏi thùng rác khô chứa giấy, bìa carton, nhựa và kim loại."
+      ],
+      "unchanged": [
+        "Giữ nguyên thành phần độ ẩm 65 đến 80% của rác thực phẩm, con đường chuyển hóa vi sinh vật kỵ khí so với hiếu khí, các chuẩn chấp nhận nguyên liệu của nhà máy tái chế giấy và tiềm năng giữ nhiệt của metan theo IPCC AR6."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ trọng rác thực phẩm và hữu cơ trong rác sinh hoạt đô thị",
+          "symbol": "f_org",
+          "value": "45 đến 55",
+          "unit": "% khối lượng",
+          "basis": "statistical",
+          "uncertainty": "cao hơn ở các đô thị nấu ăn tươi tại nhà",
+          "sourceId": "src-wi-35"
+        },
+        {
+          "name": "Tiềm năng làm ấm toàn cầu của metan khung 20 năm (GWP20)",
+          "symbol": "GWP_20",
+          "value": "~ 80",
+          "unit": "lần CO2",
+          "basis": "measured",
+          "uncertainty": "khoảng 79,7 đối với CH4 nguồn sinh học và 82,5 nguồn hóa thạch theo IPCC AR6",
+          "sourceId": "src-ipcc-ar6"
+        },
+        {
+          "name": "Nhiệt độ pha ưa nhiệt trong ủ phân hiếu khí chuẩn",
+          "symbol": "T_comp",
+          "value": "55 đến 65",
+          "unit": "độ C",
+          "basis": "measured",
+          "uncertainty": "duy trì nhiều ngày giúp tiêu diệt mầm bệnh và hạt cỏ dại",
+          "sourceId": "src-wi-35"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Chuyển hóa kỵ khí tạo CH4 khi thiếu O2 đối chiếu hô hấp hiếu khí tạo CO2 và mùn ổn định",
+      "Sự suy giảm lực liên kết hydro giữa sợi xenlulozơ giấy khi thấm nước và dầu mỡ",
+      "Cân bằng bức xạ hồng ngoại của khí metan (CH4) so với CO2"
+    ],
+    "shortAnswer": "Chỉ một thao tác tách riêng thức ăn thừa khỏi thùng rác khô trong chung cư giải quyết cùng lúc hai điểm nghẽn lớn nhất của rác đô thị. Thứ nhất, giấy và bìa carton không bị nước canh hay dầu mỡ làm hỏng nên tỷ lệ tái chế tăng vọt ngay lập tức.\n\nThứ hai, rác thực phẩm sạch không còn bị chôn nén yếm khí dưới bãi rác để vi khuẩn biến thành khí metan (CH4), loại khí giữ nhiệt mạnh gấp khoảng 80 lần CO2 trong 20 năm đầu. Thay vào đó, dòng hữu cơ này biến thành phân mùn giàu dinh dưỡng hoặc khí sinh học chạy máy phát điện.",
+    "quickLayer": "Trong một túi rác sinh hoạt trộn lẫn thông thường, gần một nửa khối lượng là thức ăn thừa chứa 70% nước và dầu mỡ. Khi bị nén chung với giấy báo, bìa carton và chai nhựa, nước bẩn thấm vào xơ sợi giấy khiến dây chuyền tái chế phải loại bỏ cả lô hàng vì chi phí tẩy rửa quá đắt.\n\nKhi đưa ra bãi chôn lấp, lớp rác hữu cơ bị chôn sâu thiếu oxy trở thành lò phản ứng yếm khí khổng lồ xả khí bãi rác chứa 50% metan và nước rỉ rác bốc mùi. Tách sạch từ bếp cho phép ủ hiếu khí ở 55 đến 65 độ C tạo phân mùn bón cây, hoặc đưa vào hầm biogas thu giữ toàn bộ metan làm năng lượng sạch.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn bỏ một chiếc áo sơ mi trắng mới tinh vào chung một chiếc balo với hộp cơm sườn bị hở nắp trên đường đi làm. Khi mở balo ra, thứ bị hỏng không chỉ là phần cơm đổ mà cả chiếc áo lẫn tập tài liệu giấy bên trong đều mất giá trị.\n\nHệ thống tái chế đô thị cũng đang chịu cảnh tương tự mỗi ngày: một ít nước canh hay vỏ trái cây thối trong thùng rác chung đủ biến hàng tấn bìa carton sạch thành rác thải ô nhiễm chỉ có thể đem đốt hoặc chôn lấp.",
+      "mechanism": "Ở cấp độ vi sinh vật, số phận của phân tử carbon trong vỏ rau củ phụ thuộc hoàn toàn vào sự hiện diện của khí oxy. Trong bãi chôn lấp bị xe ủi đầm chặt, oxy cạn kiệt chỉ sau vài ngày, nhường chỗ cho vi khuẩn cổ sinh metan (methanogens) chuyển hóa axit hữu cơ thành khí CH4 và CO2 theo tỷ lệ xấp xỉ 1 trên 1.\n\nNgược lại, khi được tách riêng để ủ phân hiếu khí có đảo trộn thoáng khí (tỷ lệ C/N cân bằng khoảng 25 đến 30 trên 1), vi khuẩn ưa nhiệt sinh năng lượng làm đống ủ nóng lên 55 đến 65 độ C, tiêu diệt vi khuẩn gây bệnh và biến chất hữu cơ thành hợp chất mùn humic ổn định mà gần như không phát sinh metan.",
+      "consequences": "Nếu toàn bộ chung cư đô thị tách sạch 100% rác thực phẩm, thể tích và khối lượng rác đưa ra bãi chôn lấp giảm ngay một nửa, mùi hôi và ruồi nhặng tại phòng rác tòa nhà giảm mạnh nhờ thu gom dòng ướt hàng ngày.\n\nĐồng thời, dòng rác khô còn lại như giấy văn phòng, hộp carton, lon nhôm và nhựa PET giữ được độ khô sạch, nâng tỷ lệ thu hồi vật liệu tái chế tăng thêm hàng chục phần trăm và giảm gánh nặng xử lý nước rỉ rác giàu amoniac tại các bãi chôn lấp ngoại thành.",
+      "surprisingFinding": "Nếu có điều kiện đầu tư hầm phân hủy kỵ khí công nghiệp kín (anaerobic digester) thay vì bãi chôn lấp hở, các vi sinh vật sinh metan từng là thủ phạm gây nóng lên toàn cầu lại biến thành công nhân miễn phí sản xuất khí biogas sạch và bùn phân bón giàu đạm."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét $1.000\\text{ kg}$ ($1\\text{ tấn}$) rác thực phẩm ướt với độ ẩm $70\\%$, chứa $300\\text{ kg}$ chất khô hữu cơ và khoảng $140\\text{ kg}$ carbon hữu cơ phân hủy sinh học ($DOC$). Nếu bị chôn lấp kỵ khí không thu khí với hệ số chuyển hóa thực tế $\\text{DOC}_f \\approx 0{,}5$ và $50\\%$ khí sinh ra là $\\text{CH}_4$ (chỉ $10\\%$ bị oxy hóa qua lớp đất phủ), lượng metan thoát lên khí quyển là $m_{\\text{CH}_4} = 140 \\times 0{,}5 \\times 0{,}5 \\times \\frac{16}{12} \\times 0{,}9 \\approx 42\\text{ kg CH}_4$.\n\nNhân với hệ số $GWP_{20} \\approx 80$ của IPCC AR6, chỉ $1\\text{ tấn}$ rác bếp chôn lấp yếm khí gây tác động ấm lên trong 20 năm tương đương $42 \\times 80 \\approx 3.360\\text{ kg CO}_2\\text{e}$ ($3{,}36\\text{ tấn CO}_2\\text{e}$). Chuyển sang ủ hiếu khí hoặc thu hồi biogas kín gần như triệt tiêu khoản phát thải ngắn hạn khổng lồ này.",
+      "sensitivityAndEdgeCases": "Rủi ro thất bại lớn nhất trong thực tế tại chung cư là ô nhiễm chéo dù chỉ 5% túi nilon, thủy tinh vỡ hoặc pin tiểu lọt vào thùng rác hữu cơ; tạp chất nhựa vi mảnh sẽ làm hỏng cả mẻ phân compost thành phẩm.\n\nNgoài ra, ủ hiếu khí quy mô lớn nếu nén quá chặt hoặc tưới quá ướt làm tắc lỗ khí vẫn tạo ra các túi yếm khí cục bộ phát thải CH4 và khí cười N2O; do đó kiểm soát độ rỗng bằng mùn cưa hoặc lá khô (nguồn carbon) cùng độ ẩm 50 đến 60% là điều kiện kỹ thuật bắt buộc.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Phân hủy kỵ khí kín thu hồi biogas cho rác ướt chung cư mật độ cao): Đòi hỏi ít diện tích mặt bằng hơn ủ phân lộ thiên và thu trực tiếp điện, nhiệt từ CH4.",
+        "Kịch bản 2 (Ủ hiếu khí cộng đồng kết hợp nuôi ấu trùng ruồi lính đen): Chuyển hóa nhanh rác thực phẩm sạch thành đạm sinh học làm thức ăn thủy sản và phân bón hữu cơ trong vòng 12 đến 14 ngày.",
+        "Kịch bản 3 (Giảm thất thoát từ khâu mua sắm trước khi thành rác): Bảo quản lạnh hợp lý và khẩu phần vừa đủ giúp giảm 20 đến 30% lượng thực phẩm bị bỏ đi ngay từ đầu nguồn."
+      ],
+      "limitations": "Phép tính phát thải khí bãi rác giả định bãi chôn lấp chưa lắp đặt hệ thống giếng thu hồi khí metan hiệu suất cao; ở các bãi rác hiện đại thu hồi được 60 đến 75% khí, mức phát thải ròng giảm tương ứng nhưng vẫn cao hơn nhiều so với tách nguồn từ bếp."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-28-015",
+      "title": "Tính toán phát thải tương đương CO2e tránh được trên mỗi tấn rác bếp tách khỏi bãi chôn lấp",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "E_{\\text{CH}_4} = m_{\\text{DOC}} \\cdot f_{\\text{deg}} \\cdot 0{,}5 \\cdot \\frac{16}{12} \\cdot (1 - f_{\\text{ox}})",
+      "steps": [
+        {
+          "label": "Bước 1: Lượng carbon phân hủy sinh học hữu hiệu trong 1 tấn rác bếp ẩm 70%",
+          "expression": "C_deg = 140 kg C x 0,5",
+          "result": "70 kg C phân hủy thành khí",
+          "note": "Trong điều kiện chôn lấp kỵ khí nén chặt thiếu oxy"
+        },
+        {
+          "label": "Bước 2: Quy đổi 50% lượng carbon khí hóa thành khối lượng khí CH4 thoát ra",
+          "expression": "m_CH4 = 70 x 0,5 x (16 / 12) x 0,9",
+          "result": "~ 42 kg CH4 phát thải",
+          "note": "Giả định lớp đất phủ trên bãi rác chỉ oxy hóa lại được 10% lượng khí thoát"
+        },
+        {
+          "label": "Bước 3: Quy đổi tác động giữ nhiệt khung 20 năm (GWP20 = 80)",
+          "expression": "CO2e_20y = 42 kg x 80",
+          "result": "~ 3.360 kg CO2e (3,36 tấn CO2e)",
+          "note": "Chưa tính lợi ích bổ sung từ giấy, bìa carton sạch được cứu để tái chế"
+        }
+      ],
+      "uncertaintyRange": "Từ 1,8 đến 3,8 tấn CO2e mỗi tấn rác thực phẩm tùy độ ẩm thức ăn, hệ số phân hủy khí hậu nóng ẩm và mức thu khí của bãi rác.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (kg C) x (kg CH4 / kg C) = kg CH4; nhân hệ số GWP20 không thứ nguyên cho ra kg CO2e."
+    },
+    "heroAssetId": "diag-wi-078-aerobic-vs-chemosynthesis",
+    "visualAssetIds": [
+      "diag-wi-078-aerobic-vs-chemosynthesis",
+      "diag-wi-117-haber-bosch-nitrogen"
+    ],
+    "videoIds": [
+      "7u57zTsAi-U"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-16",
+        "relation": "explains_mechanism",
+        "noteVi": "So sánh cơ chế giữ nhiệt hồng ngoại mạnh nhưng thời gian tồn lưu ngắn hơn giữa khí metan (CH4) và CO2."
+      },
+      {
+        "lessonId": "les-11-18",
+        "relation": "applies_principle",
+        "noteVi": "Đánh giá vòng đời LCA để tối ưu hóa luồng vật liệu sạch trong kinh tế tuần hoàn đô thị."
+      },
+      {
+        "lessonId": "les-10-16",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu vai trò của mùn hữu cơ trong cấu trúc giữ ẩm, giữ dinh dưỡng và độ phì nhiêu của đất."
+      },
+      {
+        "lessonId": "les-05-02",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu con đường chuyển hóa năng lượng hiếu khí sử dụng oxy và lên men kỵ khí ở vi sinh vật."
+      }
+    ],
+    "aliases": [
+      "tach rac huu co chung cu",
+      "u phan compost giam khi metan",
+      "chong o nhiem giay tai che"
+    ],
+    "tags": [
+      "rác thải thực phẩm",
+      "khí metan CH4",
+      "ủ phân hữu cơ",
+      "biogas",
+      "tái chế giấy sạch"
+    ],
+    "claimIds": [
+      "clm-wi-28-015-a",
+      "clm-wi-28-015-b"
+    ],
+    "sourceIds": [
+      "src-ipcc-ar6",
+      "src-wi-35",
+      "src-v12-33",
+      "src-wi-76"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-28-016",
+    "slug": "neu-uong-nuoc-mua-dau-tran-sau-1-thang-kho-han-khong-xa-bo",
+    "question": "Nếu nguồn nước mưa đầu trận sau 1 tháng khô hạn ở thành phố lớn bị thu trực tiếp vào bể lọc thô để uống không xả bỏ phần đầu?",
+    "groupId": "wig-28",
+    "primaryDomainId": "dom-11",
+    "secondaryDomainIds": [
+      "dom-06",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản thủy văn đô thị, chất lượng nước và vi sinh y tế",
+    "hypothesisSummary": "Phân tích hiện tượng dòng chảy rửa trôi đầu trận (First flush) trên mái nhà đô thị sau 30 ngày nắng hạn, lý giải vì sao lọc cát sỏi thô không thể loại bỏ PAH, kim loại nặng hòa tan và vi khuẩn đường ruột từ phân chim, cũng như vai trò bắt buộc của van tách dòng đầu và khử trùng.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Nước mưa trên mái nhà thành phố sạch tinh khiết như nước cất ngay từ những giọt đầu tiên?",
+        "verdictVi": "Không xảy ra: sau 1 tháng không mưa, mái nhà tích tụ dày đặc bụi giao thông chứa kim loại nặng, muội PAH và phân chim, bị cơn mưa đầu rửa trôi dồn hết xuống máng xối.",
+        "isPlausible": false
+      },
+      {
+        "label": "Bể lọc thô bằng lưới chắn rác, sỏi và cát xây dựng có thể giữ lại vi khuẩn E. coli và kim loại nặng hòa tan?",
+        "verdictVi": "Không đúng: khe rỗng của cát sỏi rộng hàng chục đến hàng trăm micromet, để lọt toàn bộ vi khuẩn (1 đến 3 micromet), virus và ion kim loại nặng hòa tan.",
+        "isPlausible": false
+      },
+      {
+        "label": "Dùng bộ tách dòng xả bỏ 10 đến 15 phút mưa đầu rồi qua lọc than hoạt tính, màng siêu lọc và khử trùng giúp nước mưa đạt chuẩn an toàn?",
+        "verdictVi": "Chính xác: xả bỏ dòng rửa trôi đầu loại 70 đến 90% tải lượng ô nhiễm ban đầu, tạo điều kiện cho bước lọc tinh và khử trùng hoạt động hiệu quả.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định toàn bộ nước mưa từ phút đầu tiên rơi xuống mái nhà đô thị sau 30 ngày khô hạn liên tiếp được dẫn thẳng qua bể lọc sỏi cát thô để sử dụng làm nước uống mà không lắp bộ tách xả nước đầu trận (first-flush diverter) và không đun sôi hay khử trùng."
+      ],
+      "unchanged": [
+        "Giữ nguyên tốc độ lắng bụi khí quyển tại thành phố lớn (bụi PM, muội khói, mài mòn lốp và má phanh), thói quen đậu đỗ của chim và gặm nhấm trên mái nhà, vật lý rửa trôi đầu trận và kích thước lỗ rỗng của vật liệu lọc thô."
+      ],
+      "parameters": [
+        {
+          "name": "Chiều dày lượng mưa đầu trận mang tải lượng rửa trôi cao nhất",
+          "symbol": "d_ff",
+          "value": "0,5 đến 2,0",
+          "unit": "mm mưa đầu",
+          "basis": "measured",
+          "uncertainty": "tương ứng khoảng 0,5 đến 2 lít/m2 diện tích mái hay 10 đến 15 phút mưa vừa",
+          "sourceId": "src-v12-70"
+        },
+        {
+          "name": "Tỷ lệ tải lượng bụi mịn, kim loại và hữu cơ bị cuốn trong dòng đầu trận",
+          "symbol": "f_poll",
+          "value": "70 đến 90",
+          "unit": "% tổng tải tích tụ",
+          "basis": "statistical",
+          "uncertainty": "tăng mạnh sau thời gian khô hạn kéo dài trên 20 đến 30 ngày",
+          "sourceId": "src-wi-69"
+        },
+        {
+          "name": "Kích thước vi khuẩn đường ruột so với lỗ rỗng bể lọc cát thô",
+          "symbol": "d_bact",
+          "value": "0,5 đến 5",
+          "unit": "micromet",
+          "basis": "measured",
+          "uncertainty": "nhỏ hơn 20 đến 200 lần khe hở hạt cát sỏi lọc thô",
+          "sourceId": "src-v12-70"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Động lực học dòng chảy rửa trôi đầu trận (First-flush exponential wash-off theo hàm mũ suy giảm nồng độ)",
+      "Giới hạn sàng lọc cơ học theo kích thước lỗ rỗng (cát sỏi chỉ chặn cặn lơ lửng >50 micromet)",
+      "Cơ chế hấp phụ phân tử hữu cơ PAH trên than hoạt tính và bất hoạt vi sinh vật bằng nhiệt hoặc tia UV"
+    ],
+    "shortAnswer": "Uống nước mưa đầu trận sau một tháng nắng hạn ở thành phố lớn chỉ qua bể lọc thô chẳng khác nào uống nước rửa mái nhà pha bụi giao thông và phân chim. Tuy giọt mưa trên cao khá sạch, nhưng trong 30 ngày khô ráo, mái nhà đã hứng trọn muội khói chứa PAH, kim loại nặng từ lốp phanh xe và mầm bệnh vi sinh.\n\nChỉ 10 đến 15 phút mưa đầu đã rửa trôi 70 đến 90% khối chất bẩn đó vào bể, còn cát sỏi thô hoàn toàn bất lực trước vi khuẩn và kim loại hòa tan. Phải xả bỏ dòng đầu bằng bộ tách dòng, sau đó lọc tinh kết hợp đun sôi hoặc khử trùng UV mới đủ an toàn.",
+    "quickLayer": "Trong suốt 30 ngày nắng ráo ở đô thị đông đúc, lắng đọng khô liên tục phủ lên mái tôn hay sân thượng một lớp bụi hỗn hợp gồm kẽm, chì, đồng từ mài mòn phanh và lốp xe, muội than hydrocarbon thơm đa vòng (PAH) từ ống xả, cùng phân chim chứa vi khuẩn E. coli và Salmonella.\n\nKhi cơn mưa đầu tiên đổ xuống, hiệu ứng rửa trôi đầu trận (first flush) cuốn phăng 70 đến 90% lượng chất độc đó trong khoảng 10 đến 15 phút đầu. Bể lọc cát sỏi thô chỉ giữ được lá cây và bùn cát lớn, để lọt toàn bộ vi khuẩn và độc chất hòa tan, buộc người dùng phải lắp ống tách xả phần nước đầu và khử trùng kỹ trước khi uống.",
+    "exploreLayer": {
+      "intuition": "Hãy nghĩ về mặt kính chiếc ô tô đỗ ngoài trời một tháng không rửa: chỉ một vệt nước phun đầu tiên sẽ tạo ra dòng nước đen kịt chảy xuống nắp ca-pô, nhưng sau vài phút xả tiếp thì mặt kính mới thực sự sạch bóng.\n\nMái nhà rộng 100 mét vuông của bạn chính là một tấm phễu hứng bụi khổng lồ suốt 30 ngày. Lấy luôn những xô nước rửa phễu đầu tiên để lọc sơ qua cát sỏi rồi uống sẽ đưa thẳng toàn bộ lớp bụi bẩn tích tụ suốt một tháng vào cơ thể.",
+      "mechanism": "Sự rửa trôi chất ô nhiễm trên bề mặt không thấm tuân theo quy luật suy giảm hàm mũ: nồng độ đạt đỉnh cực đại ngay khi màng nước chảy tràn bắt đầu cuốn các hạt bụi bám lỏng lẻo và hòa tan muối vô cơ, rồi giảm nhanh sau 1 đến 2 mm mưa tích lũy.\n\nTại sao bể lọc thô thất bại? Hạt cát thô cỡ 0,5 đến 1 mm tạo khe hở rộng từ 50 đến 200 micromet, trong khi vi khuẩn dài chỉ 1 đến 3 micromet, bào tử ký sinh trùng Cryptosporidium cỡ 4 đến 6 micromet, còn ion kim loại nặng (Pb2+, Zn2+, Cu2+) và phân tử PAH hòa tan lại nhỏ ở thang nanomet nên chui lọt gần như 100%.",
+      "consequences": "Nếu uống trực tiếp nguồn nước này, nguy cơ tức thời nhất là tiêu chảy cấp, viêm dạ dày ruột do nhiễm khuẩn E. coli, Campylobacter hoặc ký sinh trùng Giardia từ phân chim và chuột trên mái.\n\nVề dài hạn, tích lũy kim loại nặng và hợp chất PAH gây tổn thương gan, thận và tăng nguy cơ đột biến tế bào. Ngoài ra, ở những khu vực mái lợp tôn mạ kẽm cũ hoặc mái chứa amiăng, nước mưa hơi axit nhẹ (pH khoảng 5,5 do hòa tan CO2 và oxit nitơ đô thị) còn hòa tan thêm kẽm, chì hoặc sợi khoáng vào bể chứa.",
+      "surprisingFinding": "Chỉ cần lắp một ống đứng đơn giản có phao bi tự đóng để xả bỏ đúng 0,5 đến 1 lít nước đầu cho mỗi mét vuông mái (tức chỉ 50 đến 100 lít cho cả mái nhà 100 m2), nồng độ độ đục, vi khuẩn và PAH rơi vào bể chứa giảm ngay lập tức từ 70 đến hơn 85% với chi phí gần như bằng không."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Nồng độ chất ô nhiễm $C(V)$ theo thể tích nước chảy tràn tích lũy $V$ thường được mô hình hóa bằng hàm rửa trôi hàm mũ: $M(V) = M_0 (1-e^{-k \\cdot V / A})$, trong đó $M_0$ là khối lượng bụi tích tụ trên diện tích mái $A$ sau $N = 30$ ngày khô hạn, và $k$ là hệ số rửa trôi đặc trưng của độ dốc mái.\n\nVới hệ số rửa trôi điển hình $k \\approx 1{,}2\\text{ mm}^{-1}$ cho hạt bụi mịn và mầm bệnh trên mái tôn trơn, chỉ cần lượng mưa đầu $h = V / A = 1{,}5\\text{ mm}$ (tương đương $1{,}5\\text{ lít/m}^2$), tỷ lệ khối lượng chất bẩn đã bị cuốn vào bể lên tới $1-e^{-1{,}2 \\times 1{,}5} = 1-e^{-1{,}8} \\approx 83{,}5\\%$. Nếu bỏ đi đúng $1{,}5\\text{ lít/m}^2$ đầu trận, tải lượng chất bẩn đi vào bể chứa giảm chỉ còn $16{,}5\\%$ giá trị ban đầu.",
+      "sensitivityAndEdgeCases": "Nếu cơn mưa đầu trận chỉ lất phất (mưa phùn kéo dài dưới 1 mm tổng lượng), dòng nước không đủ lực kéo trôi sạch hết bụi bết dính mà chỉ làm ẩm và hòa tan nồng độ cực đậm chất độc vào bể nếu không có cơ chế xả đáy hoàn toàn.\n\nNgoài ra, nước mưa để lưu cữu nhiều tuần trong bể hở thiếu nắp kín sẽ tạo môi trường cho muỗi vằn sinh sản và vi khuẩn tái sinh trong màng sinh học thành bể, khiến bước khử trùng cuối (đun sôi 100 độ C, đèn UV hoặc clo chuẩn liều) vẫn bắt buộc ngay cả khi đã tách xả đầu trận.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Hệ thống thu hồi nước mưa chuẩn uống theo WHO): Lắp lưới lọc lá thô + ống tách xả nước đầu 1 đến 2 lít/m2 + lọc cặn 5 micromet + lõi than hoạt tính hấp phụ PAH/kim loại + màng siêu lọc UF hoặc đun sôi/UV.",
+        "Kịch bản 2 (Tách dùng cho mục đích phi thực phẩm): Dùng nước mưa đầu trận đã lắng thô cho tưới cây, rửa sân hoặc xả bồn cầu thay vì đưa vào hệ thống nước ăn uống.",
+        "Kịch bản 3 (Mái nhà xanh phủ thực vật thay mái tôn): Lớp giá thể và rễ cây giữ lại phần lớn kim loại nặng và lọc sinh học dòng chảy, nhưng nước thoát ra vẫn chỉ phù hợp tưới tiêu hoặc làm mát chứ không dùng uống trực tiếp."
+      ],
+      "limitations": "Mô hình hàm mũ giả định mưa phân bố đều trên mái nhẵn không đọng vũng; với mái bằng bê tông nhiều rêu mốc hoặc khe nứt, sự rửa trôi kéo dài lâu hơn và đòi hỏi thể tích xả bỏ đầu trận lớn gấp đôi mái tôn dốc."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-28-016",
+      "title": "Tính lượng nước xả bỏ đầu trận cho mái nhà 100 m2 sau 30 ngày khô hạn",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "\\frac{M(h)}{M_0} = 1 - e^{-k h} \\quad ; \\quad V_{\\text{divert}} = A \\cdot h_{\\text{ff}}",
+      "steps": [
+        {
+          "label": "Bước 1: Phần trăm bụi bẩn bị rửa trôi trong 1,5 mm mưa đầu (k = 1,2 mm^-1)",
+          "expression": "f_washed = 1-exp(-1,2 x 1,5)",
+          "result": "~ 83,5% khối lượng chất ô nhiễm",
+          "note": "Cho thấy phần nước đầu trận chứa nồng độ chất bẩn đậm đặc nhất"
+        },
+        {
+          "label": "Bước 2: Thể tích ống tách dòng đầu cần xả cho mái nhà 100 m2",
+          "expression": "V_divert = 100 m2 x 1,5 lít/m2",
+          "result": "150 lít nước đầu trận",
+          "note": "Tương đương một ống đứng PVC đường kính 200 mm cao ~4,8 m tự động đầy và đóng van phao"
+        },
+        {
+          "label": "Bước 3: Tỷ lệ nước sạch thu được trong một trận mưa rào 30 mm",
+          "expression": "V_clean = 100 m2 x (30-1,5) lít/m2",
+          "result": "2.850 lít nước sạch hơn hẳn (giữ lại 95% lượng mưa)",
+          "note": "Chỉ hy sinh 5% lượng mưa để loại bỏ hơn 80% chất ô nhiễm ban đầu"
+        }
+      ],
+      "uncertaintyRange": "Hệ số rửa trôi k thay đổi từ 0,8 đến 2,0 mm^-1 tùy độ dốc mái, vật liệu lợp và cường độ hạt mưa.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (m2) x (lít/m2) = lít; số mũ k x h có đơn vị (mm^-1) x (mm) = không thứ nguyên."
+    },
+    "heroAssetId": "diag-wi-056-green-roof-cooling",
+    "visualAssetIds": [
+      "diag-wi-056-green-roof-cooling",
+      "diag-wi-041-no-fridge-q10"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-09",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu nguồn gốc bụi mịn, kim loại nặng và hợp chất hữu cơ độc hại tích tụ trong môi trường đô thị."
+      },
+      {
+        "lessonId": "les-11-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại vòng tuần hoàn nước và sự khác biệt giữa nước mưa khí quyển với dòng chảy bề mặt đô thị."
+      },
+      {
+        "lessonId": "les-22-16",
+        "relation": "applies_principle",
+        "noteVi": "Xem nguyên lý màng lọc bán thấm và kích thước khe lọc cần thiết để tách ion hòa tan và vi sinh vật."
+      },
+      {
+        "lessonId": "les-dd-11-02",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh mái bê tông trơ không thấm phát sinh dòng chảy rửa trôi nhanh với mái xanh giữ và lọc nước."
+      }
+    ],
+    "aliases": [
+      "nuoc mua dau tran co uong duoc khong",
+      "first flush nuoc mua mai nha",
+      "o nhiem nuoc mua do thi"
+    ],
+    "tags": [
+      "nước mưa đầu trận",
+      "first flush",
+      "kim loại nặng",
+      "PAH",
+      "vi khuẩn phân chim",
+      "lọc nước an toàn"
+    ],
+    "claimIds": [
+      "clm-wi-28-016-a",
+      "clm-wi-28-016-b"
+    ],
+    "sourceIds": [
+      "src-v12-70",
+      "src-wi-69",
+      "src-who-health",
+      "src-wi-35"
+    ],
+    "cautionNotice": "Cảnh báo sức khỏe cộng đồng: Tuyệt đối không uống trực tiếp nước mưa mái nhà đầu trận sau hạn kéo dài; dòng chảy đầu trận chứa nồng độ cao vi khuẩn từ phân chim, kim loại nặng và hydrocarbon thơm đa vòng (PAH), bắt buộc phải xả bỏ phần nước đầu bằng bộ tách dòng và lọc tinh kết hợp khử trùng đạt chuẩn trước khi dùng.",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-28-017",
+    "slug": "neu-toan-bo-nong-nghiep-chuyen-sang-huu-co-giu-nguyen-an-thit",
+    "question": "Nếu toàn bộ nông nghiệp thế giới chuyển hoàn toàn sang hữu cơ không dùng một gam phân tổng hợp nào mà vẫn giữ chế độ ăn thịt hiện tại?",
+    "groupId": "wig-28",
+    "primaryDomainId": "dom-11",
+    "secondaryDomainIds": [
+      "dom-03",
+      "dom-05"
+    ],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Kịch bản cân bằng nitơ toàn cầu và sử dụng đất nông nghiệp",
+    "hypothesisSummary": "Định lượng bài toán ngân sách đạm sinh học và diện tích đất canh tác khi loại bỏ hoàn toàn phân đạm tổng hợp từ quy trình Haber-Bosch trong khi giữ nguyên khẩu phần thịt sữa hiện tại và tỷ lệ lãng phí thực phẩm ~30%, làm bùng phát nguy cơ mở rộng đất nông nghiệp gấp 1,5 đến 2 lần.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Nông nghiệp hữu cơ 100% vẫn dễ dàng đạt đúng năng suất ngũ cốc hiện nay trên cùng một diện tích đất mà không cần thêm đất trồng họ đậu hay phân chuồng?",
+        "verdictVi": "Không xảy ra: thiếu nguồn đạm phản ứng từ Haber-Bosch làm năng suất trung bình giảm 19 đến 25% và phải dành thêm đất luân canh cây họ đậu cố định nitơ.",
+        "isPlausible": false
+      },
+      {
+        "label": "Giữ nguyên mức ăn thịt hiện tại trong kịch bản 100% hữu cơ sẽ đẩy nhu cầu đất nông nghiệp tăng vọt khoảng 1,5 đến 2 lần và đe dọa rừng nhiệt đới?",
+        "verdictVi": "Có cơ sở định lượng: chăn nuôi đang chiếm gần 77 đến 80% đất nông nghiệp nhưng chỉ cung cấp 18% calo; cộng thêm sụt giảm năng suất thức ăn gia súc hữu cơ, áp lực phá rừng để mở đất tăng mạnh.",
+        "isPlausible": true
+      },
+      {
+        "label": "Kết hợp canh tác chính xác, giảm 30% thực phẩm lãng phí và giảm tỷ trọng thịt nhai lại giúp tránh mở rộng đất mà vẫn giảm mạnh ô nhiễm hóa chất?",
+        "verdictVi": "Chính xác: giải phóng hàng trăm triệu hecta đất trồng thức ăn chăn nuôi và cắt giảm thất thoát thực phẩm giải quyết trực tiếp bài toán thiếu đạm và đất.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định toàn bộ hệ thống nông nghiệp toàn cầu ngừng 100% việc sản xuất và sử dụng phân đạm tổng hợp Haber-Bosch (khoảng 110 đến 120 triệu tấn nitơ/năm) lẫn thuốc bảo vệ thực vật tổng hợp, trong khi giữ nguyên cơ cấu khẩu phần thịt sữa cho 8 tỷ người và mức lãng phí thực phẩm 30% hiện nay."
+      ],
+      "unchanged": [
+        "Giữ nguyên nhu cầu calo và protein sinh học của 8 tỷ người, giới hạn tốc độ cố định đạm sinh học bởi vi khuẩn nốt sần Rhizobium trong cây họ đậu, hiệu suất chuyển hóa thức ăn qua chuỗi dinh dưỡng động vật và tổng diện tích đất liền có thể canh tác trên Trái Đất."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ phần nitơ trong protein cơ thể người bắt nguồn từ quy trình Haber-Bosch",
+          "symbol": "f_HB",
+          "value": "~ 50",
+          "unit": "% tổng nitơ",
+          "basis": "statistical",
+          "uncertainty": "tương đương nuôi sống khoảng 4 tỷ người trong tổng dân số hiện nay",
+          "sourceId": "src-wi-76"
+        },
+        {
+          "name": "Mức chênh lệch năng suất trung bình của canh tác hữu cơ so với thâm canh",
+          "symbol": "g_yield",
+          "value": "-19 đến -25",
+          "unit": "% sản lượng/ha",
+          "basis": "statistical",
+          "uncertainty": "dao động từ -5% ở cây họ đậu đến -30% ở lúa mì và ngô cao sản",
+          "sourceId": "src-wi-76"
+        },
+        {
+          "name": "Tỷ trọng đất nông nghiệp hiện dùng cho chăn nuôi và cây thức ăn gia súc",
+          "symbol": "f_livestock",
+          "value": "77 đến 80",
+          "unit": "% đất nông nghiệp",
+          "basis": "measured",
+          "uncertainty": "nhưng chỉ cung cấp khoảng 18% tổng lượng calo toàn cầu",
+          "sourceId": "src-owid"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật bảo toàn nguyên tố nitơ (N) trong chu trình sinh địa hóa giữa khí quyển N2, đất và sinh khối",
+      "Giới hạn chuyển hóa năng lượng giữa các bậc dinh dưỡng (~10% qua bậc động vật ăn cỏ)",
+      "Đánh đổi giữa năng suất trên mỗi hecta (land sparing) và mở rộng diện tích phá rừng giải phóng carbon đất"
+    ],
+    "shortAnswer": "Chuyển toàn bộ nông nghiệp thế giới sang 100% hữu cơ trong khi vẫn ăn nhiều thịt và vứt bỏ 30% thức ăn như hiện nay sẽ dẫn tới một nghịch lý sinh thái nghiêm trọng: để bảo vệ từng mét đất khỏi phân hóa học, nhân loại có thể phải chặt thêm rừng mở rộng đất trồng gấp 1,5 đến 2 lần.\n\nNguyên nhân nằm ở ngân sách nitơ: quy trình tổng hợp amoniac Haber-Bosch đang cung cấp tới một nửa lượng đạm trong cơ thể chúng ta. Nếu bỏ hoàn toàn nguồn đạm này, năng suất giảm khoảng 20 đến 25% và nông dân phải dành thêm hàng trăm triệu hecta trồng cây họ đậu làm phân xanh để bù đắp.",
+    "quickLayer": "Khoảng một nửa số nguyên tử nitơ cấu tạo nên protein trong cơ bắp của 8 tỷ người ngày nay xuất phát từ nhà máy tổng hợp phân đạm Haber-Bosch, nơi biến khí N2 trơ trong không khí thành amoniac NH3. Khi chuyển 100% sang hữu cơ, toàn bộ nguồn đạm đó phải quay về nhờ vi khuẩn nốt sần cây họ đậu, phân chuồng và phân compost.\n\nVì năng suất cây trồng hữu cơ trung bình thấp hơn 19 đến 25% và phải chừa chu kỳ đất trồng cỏ phân xanh không thu hoạch hạt, nhu cầu đất canh tác sẽ phình to gấp 1,5 đến 2 lần nếu khẩu phần thịt sữa giữ nguyên. Để tránh chặt phá rừng Amazon hay Đông Nam Á, giải pháp bền vững phải kết hợp nông nghiệp chính xác bón phân đúng điểm rễ với giảm lãng phí 30% thực phẩm và giảm tiêu thụ thịt đỏ.",
+    "exploreLayer": {
+      "intuition": "Hãy coi nitơ giống như gạch xây nhà để cây trồng đúc thành hạt lúa và bắp ngô. Phân tổng hợp giống như xe tải chở gạch đúc sẵn tới công trường, còn canh tác hữu cơ thuần túy giống như tự khai thác đất sét tại chỗ và chờ phơi nắng từng mẻ.\n\nLàm gạch tại chỗ rất thân thiện với đất quanh công trường, nhưng tốc độ ra hạt trên mỗi hecta chậm hơn. Nếu bạn vẫn đòi ăn nhiều thịt vốn tiêu tốn gấp 7 đến 10 lần gạch thực vật cho mỗi kilô calo, cách duy nhất là mở rộng công trường lấn sang những cánh rừng nguyên sinh bên cạnh.",
+      "mechanism": "Phân tử N2 chiếm 78% khí quyển nhưng có liên kết ba cực bền, khiến cây lương thực chủ lực như lúa gạo, lúa mì và ngô không thể tự hấp thụ. Trong tự nhiên, chỉ vi khuẩn cố định đạm cộng sinh ở rễ cây họ đậu mới cắt được liên kết ba đó ở nhiệt độ thường nhờ enzyme nitrogenase.\n\nỞ chế độ hữu cơ 100%, phân chuồng thực chất chỉ tái tuần hoàn lại lượng đạm sẵn có trong đất chứ không tự sinh thêm đạm mới cho hệ thống. Muốn bù ~115 triệu tấn nitơ công nghiệp mỗi năm, thế giới buộc phải luân canh cây họ đậu phủ xanh trên diện tích khổng lồ, đẩy hệ số sử dụng đất tăng mạnh từ 1,16 lên tới 1,5 đến 2 lần ở các kịch bản giữ nguyên tiêu thụ thịt và thức ăn chăn nuôi.",
+      "consequences": "Hệ quả môi trường đáng sợ nhất của mở rộng đất trồng 1,5 đến 2 lần không phải là thiếu phân, mà là làn sóng phá rừng và xới tung đồng cỏ tự nhiên để lấy đất trồng đậu tương, ngô thức ăn gia súc và cỏ chăn thả. Giải phóng carbon tích trữ hàng nghìn năm trong đất rừng sẽ xóa sạch toàn bộ lợi ích giảm khí nhà kính từ việc ngừng sản xuất phân đạm.\n\nNgược lại, tại các vùng sử dụng quá liều phân tổng hợp gây phú dưỡng sông hồ (vùng chết thiếu oxy ngoài cửa biển), chuyển sang canh tác chính xác giảm một nửa lượng phân thất thoát kết hợp cây che phủ họ đậu lại cải thiện chất lượng nước vượt bậc mà không gây thiếu đất.",
+      "surprisingFinding": "Chăn nuôi và trồng cây thức ăn cho vật nuôi hiện ngốn gần 80% diện tích đất nông nghiệp toàn cầu nhưng chỉ mang lại 18% calo và 37% protein cho loài người; do đó thay đổi khẩu phần ăn và cắt giảm lãng phí thực phẩm tác động tới ngân sách đất đai lớn hơn cả cuộc tranh luận giữa hữu cơ và vô cơ."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi $Y_{\\text{conv}}$ là năng suất trung bình hiện tại và $g \\approx 0{,}22$ là độ hụt năng suất hữu cơ ($Y_{\\text{org}} = (1-g)Y_{\\text{conv}} = 0{,}78 Y_{\\text{conv}}$). Riêng độ hụt năng suất đã đòi hỏi diện tích đất tăng $1 / 0{,}78 \\approx 1{,}28$ lần. Cộng thêm tỷ lệ đất phải luân canh trồng cây họ đậu phân xanh không thu hạt thương phẩm $f_{\\text{leg}} \\approx 0{,}20\\text{ đến } 0{,}30$ tổng chu kỳ để bổ sung đủ $100\\text{ đến } 150\\text{ kg N/ha/năm}$ cho ngũ cốc kế tiếp, hệ số mở rộng đất trồng trọt tổng cộng đạt $K_{\\text{land}} = \\frac{1}{(1-g)(1-f_{\\text{leg}})} \\approx \\frac{1}{0{,}78 \\times 0{,}75} \\approx 1{,}71$ lần (nằm trọn trong vùng $1{,}5\\text{ đến } 2\\times$).\n\nTheo nghiên cứu mô hình hệ thống lương thực toàn cầu của Muller et al. (2017), nếu đồng thời giảm 50% thức ăn cạnh tranh từ đất trồng (giảm thịt động vật nhai lại và thịt công nghiệp) và giảm 50% lãng phí thực phẩm (hiện mất ~30% chuỗi cung ứng), hệ số $K_{\\text{land}}$ rơi về gần $1{,}0$ đến $1{,}1$, giúp nuôi đủ dân số năm 2050 bằng hữu cơ mà không phá thêm rừng.",
+      "sensitivityAndEdgeCases": "Nguồn khoáng phốt pho (P) và kali (K) cũng là nút thắt lớn: khác với nitơ lấy vô tận từ không khí, quặng đá phốt phát là tài nguyên hữu hạn; nếu đô thị không thu hồi được phốt pho và nitơ từ nước thải sinh hoạt và rác thực phẩm trả lại đồng ruộng, canh tác hữu cơ thuần túy sẽ dần cạn kiệt phốt pho đất sau nhiều thập kỷ.\n\nTại các nước đang phát triển nơi nông dân vốn thiếu phân bón do giá cao, áp dụng phân hữu cơ ủ hoai và cây họ đậu lại giúp năng suất tăng lên chứ không giảm; độ hụt 20 đến 25% chủ yếu tập trung ở các vùng nông nghiệp thâm canh năng suất cao châu Âu, Bắc Mỹ và Đông Á.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Nông nghiệp chính xác kết hợp phân hữu cơ và cây che phủ): Bón phân đạm đúng vị trí rễ bằng cảm biến ẩm độ để nâng hiệu suất hấp thụ từ ~50% lên 75%, giảm một nửa lượng phân tổng hợp rò rỉ ra sông ngòi.",
+        "Kịch bản 2 (Hữu cơ 100% kèm giảm 50% thực phẩm lãng phí và giảm thịt đỏ): Giữ ổn định diện tích đất canh tác toàn cầu mà vẫn loại bỏ hóa chất bảo vệ thực vật tổng hợp.",
+        "Kịch bản 3 (Phát triển cây ngũ cốc cố định đạm hoặc phân đạm xanh dùng điện gió mặt trời): Sản xuất amoniac xanh từ hydro điện phân nước thay thế khí tự nhiên trong quy trình Haber-Bosch."
+      ],
+      "limitations": "Ước tính hệ số đất 1,5 đến 2 lần giả định mô hình giữ nguyên hiệu suất chuyển hóa thức ăn chăn nuôi hiện nay và không tính bước đột phá công nghệ chỉnh sửa gen cây ngũ cốc tự cộng sinh vi khuẩn cố định đạm."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-28-017",
+      "title": "Tính hệ số mở rộng đất trồng khi chuyển hữu cơ 100% giữ nguyên khẩu phần thịt",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "K_{\\text{land}} = \\frac{1}{(1 - g_{\\text{yield}}) \\cdot (1 - f_{\\text{legume}})}",
+      "steps": [
+        {
+          "label": "Bước 1: Hệ số diện tích bù cho năng suất hữu cơ giảm trung bình 22%",
+          "expression": "K_yield = 1 / (1-0,22)",
+          "result": "1,28 lần diện tích đất thu hoạch",
+          "note": "Áp dụng theo mức chênh lệch năng suất meta-analysis toàn cầu"
+        },
+        {
+          "label": "Bước 2: Bù thêm phần trăm thời gian luân canh trồng cây họ đậu phân xanh (25%)",
+          "expression": "K_land = 1,28 / (1-0,25)",
+          "result": "~ 1,71 lần nhu cầu đất canh tác (vùng 1,5 đến 2x)",
+          "note": "Trong điều kiện vẫn giữ nguyên khẩu phần ăn thịt và 30% lãng phí thực phẩm"
+        },
+        {
+          "label": "Bước 3: Mức tiết kiệm khi giảm một nửa lãng phí (từ 30% xuống 15%) và đổi nguồn đạm",
+          "expression": "K_eff = 1,71 x (0,85 / 1,0) x 0,70",
+          "result": "~ 1,02 lần (không cần phá thêm rừng)",
+          "note": "Cho thấy bài toán đất nông nghiệp được giải bằng giảm lãng phí và điều chỉnh khẩu phần"
+        }
+      ],
+      "uncertaintyRange": "Từ 1,35x đến 2,0x tùy tỷ trọng luân canh phân xanh và khả năng thu hồi dinh dưỡng từ rác thải hữu cơ đô thị.",
+      "independentCheck": "Kiểm chứng thứ nguyên: mọi hệ số phần trăm không thứ nguyên nên tỷ số diện tích K_land là hệ số nhân không thứ nguyên."
+    },
+    "heroAssetId": "diag-wi-117-haber-bosch-nitrogen",
+    "visualAssetIds": [
+      "diag-wi-117-haber-bosch-nitrogen",
+      "diag-wi-060-plant-8b-trees",
+      "diag-wi-077-mycorrhizal-root-network"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-03-14",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Xem phương trình hóa học quy trình Haber-Bosch cố định nitơ không khí thành amoniac ở 450 độ C và 200 atm."
+      },
+      {
+        "lessonId": "les-11-08",
+        "relation": "explains_mechanism",
+        "noteVi": "Đánh giá giới hạn bền vững của tài nguyên đất canh tác, nước tưới và trữ lượng quặng phốt phát."
+      },
+      {
+        "lessonId": "les-11-15",
+        "relation": "contrasts_case",
+        "noteVi": "Hiểu giá trị bể chứa carbon của rừng và hệ sinh thái tự nhiên trước nguy cơ bị chặt phá mở rộng đất trồng."
+      },
+      {
+        "lessonId": "les-10-16",
+        "relation": "applies_principle",
+        "noteVi": "Khám phá quá trình hình thành tầng đất mùn hữu cơ và vai trò của phân xanh trong bảo vệ đất mặt."
+      }
+    ],
+    "aliases": [
+      "nong nghiep huu co 100 phan tram",
+      "bo phan dam hoa hoc haber bosch",
+      "can bang dat dai va an thit"
+    ],
+    "tags": [
+      "nông nghiệp hữu cơ",
+      "Haber-Bosch",
+      "ngân sách nitơ",
+      "mở rộng đất trồng",
+      "lãng phí thực phẩm"
+    ],
+    "claimIds": [
+      "clm-wi-28-017-a",
+      "clm-wi-28-017-b"
+    ],
+    "sourceIds": [
+      "src-wi-76",
+      "src-owid",
+      "src-wi-21",
+      "src-v12-28"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-28-018",
+    "slug": "neu-thay-xe-may-xang-cu-20-nam-bang-xe-buyt-dien-hien-dai",
+    "question": "Nếu tất cả xe máy chạy xăng cũ 20 năm tuổi vẫn lưu hành đông đặc nhưng thay 100% sang xe buýt điện hiện đại?",
+    "groupId": "wig-28",
+    "primaryDomainId": "dom-11",
+    "secondaryDomainIds": [
+      "dom-22",
+      "dom-06"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản giao thông đô thị, khí thải động cơ và sức khỏe hô hấp",
+    "hypothesisSummary": "So sánh cường độ phát thải bụi mịn PM2.5, khí độc CO và hydrocarbon chưa cháy hết từ động cơ xe máy cũ 20 năm tuổi so với kịch bản thay thế bằng đội xe buýt điện hiện đại dùng phanh tái sinh, đánh giá tác động lên phổi cư dân mặt đường và không gian đô thị.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Xe máy chạy xăng cũ 20 năm tuổi dung tích nhỏ nên phát thải CO và hydrocarbon trên mỗi kilomet ít hơn xe buýt hiện đại?",
+        "verdictVi": "Không đúng: động cơ chế hòa khí cũ mòn xéc-măng và thiếu bộ xúc tác xả lượng CO và hydrocarbon chưa cháy cao gấp hàng chục lần chuẩn Euro 5.",
+        "isPlausible": false
+      },
+      {
+        "label": "Thay thế đội xe máy cũ bằng xe buýt điện giúp loại bỏ 100% khí thải ống xả tại tầm thở của người đi đường và giảm mạnh diện tích chiếm mặt đường?",
+        "verdictVi": "Chính xác: một xe buýt điện 12 m chở 60 đến 70 người thay thế khoảng 50 xe máy mà không xả CO, NOx hay muội khói ngay ở độ cao mặt đường.",
+        "isPlausible": true
+      },
+      {
+        "label": "Xe buýt điện vẫn tạo ra một lượng bụi mịn nhỏ từ mài mòn lốp và mặt đường nhưng giảm mạnh bụi má phanh nhờ phanh tái sinh?",
+        "verdictVi": "Có cơ sở kỹ thuật: động cơ điện đảo chiều hãm thu hồi động năng về pin làm giảm tới 70 đến 85% mài mòn má phanh cơ khí.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định toàn bộ lưu lượng hành khách đang di chuyển bằng đội xe máy chạy xăng cũ 20 năm tuổi trên các trục phố đông đúc được chuyển dịch 100% sang mạng lưới xe buýt điện hiện đại có sức chứa 60 đến 80 người/xe."
+      ],
+      "unchanged": [
+        "Giữ nguyên tổng nhu cầu lượt đi lại hành khách-km trong đô thị, đặc tính đốt cháy không hoàn toàn của động cơ xe máy chế hòa khí cũ không bộ xúc tác, hiệu suất truyền động >85% của động cơ điện và tốc độ phân tán khí thải trong hẻm phố."
+      ],
+      "parameters": [
+        {
+          "name": "Hệ số phát thải CO của xe máy cũ không xúc tác so với chuẩn Euro 5",
+          "symbol": "EF_CO",
+          "value": "10 đến 30",
+          "unit": "lần cao hơn",
+          "basis": "statistical",
+          "uncertainty": "tăng mạnh khi xe cũ mòn buồng đốt và chạy cầm chừng lúc kẹt xe",
+          "sourceId": "src-wi-69"
+        },
+        {
+          "name": "Số lượng xe máy thay thế bởi 1 xe buýt điện 12 mét giờ cao điểm",
+          "symbol": "N_eq",
+          "value": "45 đến 60",
+          "unit": "xe máy/buýt",
+          "basis": "statistical",
+          "uncertainty": "tính với trung bình 1,2 người/xe máy và 60 đến 70 khách/buýt",
+          "sourceId": "src-v12-64"
+        },
+        {
+          "name": "Độ cao ống xả xe máy so với tầm hít thở của người tham gia giao thông",
+          "symbol": "h_exh",
+          "value": "0,3 đến 1,5",
+          "unit": "mét",
+          "basis": "measured",
+          "uncertainty": "nằm ngay trong vùng không khí quẩn giữa hai dãy nhà phố",
+          "sourceId": "src-wi-69"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phản ứng cháy không hoàn toàn tạo CO, muội carbon (PM2.5) và hydrocarbon bay hơi (VOC)",
+      "Hiệu suất hệ truyền động điện (~85 đến 90%) so với động cơ đốt trong nhỏ (~20 đến 25%)",
+      "Định luật bảo toàn năng lượng qua phanh tái sinh động cơ nam châm vĩnh cửu"
+    ],
+    "shortAnswer": "Thay thế toàn bộ xe máy xăng cũ 20 năm tuổi trên đường phố đông đặc bằng xe buýt điện hiện đại sẽ làm chất lượng không khí tại mặt đường lột xác chỉ sau một đêm. Dù nhỏ bé, một động cơ xe máy cũ mòn xéc-măng và thiếu bộ xúc tác lại xả lượng khí độc CO và xăng sống chưa cháy cao gấp hàng chục lần chuẩn Euro 5.\n\nKhi chuyển sang xe buýt điện, 1 chiếc xe chở 60 người thay thế khoảng 50 chiếc xe máy, triệt tiêu hoàn toàn ống xả xả thẳng vào mũi người đi đường, giảm ùn tắc mặt đường và cắt giảm tiếng ồn động cơ đốt trong xuống rõ rệt.",
+    "quickLayer": "Trên những tuyến phố kẹt xe giờ cao điểm, hàng nghìn chiếc xe máy cũ 20 năm tuổi chạy ở chế độ ga thấp là nguồn phát thải trực tiếp CO, hydrocarbon chưa cháy hết (HC) và bụi mịn PM2.5 ở độ cao dưới 1,5 mét, ngang đúng tầm hít thở của trẻ em và người ngồi sau xe.\n\nChỉ cần thay thế đội xe cũ này bằng xe buýt điện hiện đại, mọi phát thải ống xả tại chỗ lập tức về 0. Hơn nữa, động cơ điện có hiệu suất chuyển hóa năng lượng gấp 3 đến 4 lần động cơ xăng nhỏ và dùng phanh tái sinh thu hồi điện năng, cắt giảm đồng thời bụi mài mòn má phanh và gánh nặng bệnh tim mạch, hô hấp cho cư dân mặt phố.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung 50 người đứng xếp hàng dưới mái hiên cùng đốt 50 chiếc bếp dầu cũ bốc khói cay mắt ngay ngang tầm mặt nhau. Ngay cả khi mỗi bếp nhỏ hơn một lò sưởi lớn, tổng lượng khói đặc quánh tại chỗ vẫn làm mọi người ngạt thở.\n\nXe máy cũ 20 năm tuổi trên phố chính là 50 chiếc bếp cháy dở đó: không bộ chuyển đổi xúc tác ba thành phần, chế hòa khí chỉnh thừa xăng và chạy dừng liên tục ở ngã tư tạo ra đám mây khí độc quẩn quanh mặt đường trước khi kịp khuếch tán lên cao.",
+      "mechanism": "Động cơ xăng 4 kỳ cỡ nhỏ sau 20 năm vận hành bị mòn vòng găng piston khiến dầu nhớt lọt vào buồng đốt, tạo ra muội đen PM2.5 và các hợp chất benzen, aldehyde bám sâu vào phế nang phổi. Ngoài ra, hiệu suất nhiệt động cơ xe máy khi bò chậm trong thành phố chỉ đạt khoảng 15 đến 20%, phần còn lại tỏa thành nhiệt nóng hầm hập ra mặt đường.\n\nNgược lại, xe buýt điện dùng động cơ đồng bộ hiệu suất trên 85%, không đốt nhiên liệu tại chỗ và đảo chiều làm máy phát mỗi khi rà phanh trước trạm dừng. Phần khí thải duy nhất còn liên quan là phát thải tại nhà máy điện đầu nguồn, vốn đặt xa khu dân cư, có tháp lọc bụi tĩnh điện và dễ dàng xanh hóa khi tỷ trọng điện gió, điện mặt trời tăng lên.",
+      "consequences": "Hiệu quả y tế cộng đồng xuất hiện nhanh nhất ở những người sống và buôn bán sát mặt đường: giảm đột ngột nồng độ CO gây thiếu oxy máu nhẹ (đau đầu, mệt mỏi cuối ngày) và giảm phơi nhiễm PM2.5 gây viêm phổi mãn tính, hen suyễn trẻ em và đột quỵ.\n\nVề giao thông, 50 chiếc xe máy dù chạy xen kẽ vẫn chiếm khoảng 150 đến 200 m2 mặt đường khi dừng đèn đỏ, trong khi 1 xe buýt điện chỉ chiếm khoảng 30 m2, giải phóng làn đường cho cây xanh, vỉa hè đi bộ và xe đạp đô thị.",
+      "surprisingFinding": "Khí thải động cơ chỉ là một nửa câu chuyện bụi đường: trong đô thị hiện đại có xe điện, khoảng một nửa bụi mịn giao thông đến từ mài mòn lốp và má phanh; nhờ có phanh tái sinh động cơ và số lượng lốp tiếp xúc giảm nhiều lần trên mỗi hành khách, xe buýt điện cũng cắt giảm mạnh nhóm bụi phi ống xả này."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét một tuyến đường vận chuyển $6.000\\text{ lượt khách/giờ}$. Ở trạng thái xe máy cũ ($1{,}2\\text{ khách/xe}$), cần $N_{\\text{moto}} = 5.000\\text{ xe máy/giờ}$. Với hệ số phát thải thực tế trên phố kẹt xe của xe máy cũ không xúc tác ($e_{\\text{CO}} \\approx 12\\text{ g/km}$, $e_{\\text{HC}} \\approx 2{,}5\\text{ g/km}$, $e_{\\text{PM}} \\approx 0{,}15\\text{ g/km}$), mỗi kilomet trục đường hứng trọn $60\\text{ kg CO}$, $12{,}5\\text{ kg HC}$ và $750\\text{ g}$ muội PM trực tiếp mỗi giờ.\n\nKhi thay bằng xe buýt điện 12 m chở trung bình $60\\text{ khách/xe}$, chỉ cần $N_{\\text{bus}} = 100\\text{ lượt xe/giờ}$ ($1{,}67\\text{ chuyến/phút}$). Phát thải ống xả tại chỗ $\\text{CO}, \\text{HC}, \\text{NO}_x$ giảm từ mức hàng chục kilôgam về đúng $0$. Tiêu thụ điện trung bình khoảng $1{,}2\\text{ kWh/km}$ cho cả xe 60 khách, tức chỉ $0{,}02\\text{ kWh/khách.km}$ ($72\\text{ kJ/khách.km}$), thấp hơn khoảng 8 đến 10 lần năng lượng hóa học $2{,}2\\text{ lít xăng/100 km}$ của xe máy cũ.",
+      "sensitivityAndEdgeCases": "Nếu nguồn điện quốc gia sạc cho xe buýt vẫn phụ thuộc 80% vào nhiệt điện than không lọc khí nghiêm ngặt, tổng lượng CO2 vòng đời chỉ giảm vừa phải (nhưng vẫn giảm nhờ hiệu suất nhà máy + động cơ điện cao hơn động cơ đốt trong nhỏ), song lợi ích sức khỏe từ việc dời nguồn khói ra khỏi mặt đường nội đô vẫn mang tính quyết định.\n\nVề mặt trải nghiệm người dân, xe buýt điện chỉ thực sự thay thế được xe máy cũ nếu đạt độ phủ tuyến dày, tốc độ đi bộ ra trạm dưới 5 phút và có làn đường ưu tiên không bị ùn tắc kẹt cứng giữa dòng ô tô cá nhân.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Thu hồi xe máy quá niên hạn 20 năm kết hợp làn buýt điện ưu tiên): Xóa nhóm 10 đến 20% xe cũ nát nhất đang đóng góp phần lớn CO và hydrocarbon chưa cháy trên đường.",
+        "Kịch bản 2 (Kết hợp xe buýt điện trục chính với xe đạp điện hoặc đi bộ chặng cuối): Giải quyết bài toán kết nối từ nhà trong hẻm nhỏ ra trạm buýt lớn.",
+        "Kịch bản 3 (Lắp bộ lọc khí thải và kiểm định định kỳ khí xả xe máy đang lưu hành): Giải pháp chuyển tiếp ngắn hạn loại bỏ xe hở bạc xéc-măng nhả khói trắng đen trước khi có đủ hạ tầng buýt điện."
+      ],
+      "limitations": "Mô hình giả định mạng lưới xe buýt điện có khả năng tiếp cận toàn bộ các ngõ phố hoặc kết hợp đi bộ chặng cuối; trong thực tế đô thị nhiều ngõ hẹp, việc chuyển đổi phải đi kèm hệ thống xe trung chuyển điện cỡ nhỏ và vỉa hè thông thoáng."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-28-018",
+      "title": "So sánh năng lượng và phát thải tại chỗ cho 6.000 khách qua 1 km đường phố",
+      "modelType": "fermi",
+      "formulaLatex": "E_{\\text{moto}} = \\frac{P}{1{,}2} \\cdot e_{\\text{fuel}} \\quad ; \\quad E_{\\text{ebus}} = \\frac{P}{60} \\cdot e_{\\text{elec}}",
+      "steps": [
+        {
+          "label": "Bước 1: Số phương tiện cần thiết cho 6.000 lượt khách/giờ",
+          "expression": "N_moto = 6.000 / 1,2 ; N_bus = 6.000 / 60",
+          "result": "5.000 xe máy cũ đối chiếu 100 xe buýt điện",
+          "note": "Giảm số đầu phương tiện gấp 50 lần trên cùng trục đường"
+        },
+        {
+          "label": "Bước 2: Phát thải CO tại tầm thở mặt đường trên 1 km tuyến phố mỗi giờ",
+          "expression": "M_CO_moto = 5.000 x 12 g/km ; M_CO_bus = 0",
+          "result": "60 kg CO/giờ.km giảm về 0 kg",
+          "note": "Loại bỏ hoàn toàn khí CO, benzen và hydrocarbon chưa cháy tại mặt đường"
+        },
+        {
+          "label": "Bước 3: Tiêu hao năng lượng sơ cấp mỗi hành khách.km (2,2 L xăng/100 km vs 1,2 kWh/km)",
+          "expression": "e_moto = (2,2 x 32 MJ / 100) / 1,2 ; e_bus = (1,2 x 3,6 MJ) / 60",
+          "result": "~ 0,59 MJ/khách.km (xe máy) vs 0,072 MJ/khách.km (buýt điện)",
+          "note": "Năng lượng sử dụng tại bánh xe của buýt điện tiết kiệm hơn khoảng 8 lần"
+        }
+      ],
+      "uncertaintyRange": "Hệ số phát thải xe máy cũ 20 năm dao động từ 8 đến 25 g CO/km tùy tình trạng bảo dưỡng bộ chế hòa khí và tốc độ kẹt xe.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (lượt khách) / (khách/xe) x (g/km.xe) = g/km; năng lượng MJ/km chia số khách cho ra MJ/khách.km."
+    },
+    "heroAssetId": "diag-wi-047-ev-grid-shift",
+    "visualAssetIds": [
+      "diag-wi-047-ev-grid-shift",
+      "diag-wi-082-freight-energy-intensity"
+    ],
+    "videoIds": [
+      "yiw6_JakZFc"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-09",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem tác động của bụi mịn PM2.5, khí CO và hydrocarbon bay hơi lên không khí đô thị."
+      },
+      {
+        "lessonId": "les-22-21",
+        "relation": "applies_principle",
+        "noteVi": "Hiểu cơ chế động cơ đồng bộ hiệu suất cao và phanh tái sinh thu hồi động năng trên xe điện."
+      },
+      {
+        "lessonId": "les-03-12",
+        "relation": "contrasts_case",
+        "noteVi": "Khám phá cách bộ chuyển đổi xúc tác kim loại chuyển tiếp xử lý CO và HC, thứ thường thiếu hoặc hỏng trên xe cũ 20 năm."
+      },
+      {
+        "lessonId": "les-06-02",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Tìm hiểu cơ chế trao đổi khí ở phế nang phổi và lý do hạt bụi mịn siêu nhỏ PM2.5 xâm nhập sâu vào máu."
+      }
+    ],
+    "aliases": [
+      "xe may cu 20 nam va xe buyt dien",
+      "bui min pm25 giao thong do thi",
+      "thay xe may bang xe buyt dien"
+    ],
+    "tags": [
+      "xe máy cũ",
+      "xe buýt điện",
+      "bụi mịn PM2.5",
+      "khí CO",
+      "giao thông công cộng",
+      "phanh tái sinh"
+    ],
+    "claimIds": [
+      "clm-wi-28-018-a",
+      "clm-wi-28-018-b"
+    ],
+    "sourceIds": [
+      "src-wi-69",
+      "src-v12-64",
+      "src-iea-renewables",
+      "src-who-health"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-28-019",
+    "slug": "neu-dong-song-lon-bi-thang-hoa-be-tong-mat-bai-ngap-lu",
+    "question": "Nếu một dòng sông lớn bị thẳng hóa bằng bê tông thay cho uốn lượn tự nhiên và bãi ngập lũ?",
+    "groupId": "wig-28",
+    "primaryDomainId": "dom-11",
+    "secondaryDomainIds": [
+      "dom-10",
+      "dom-22"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản thủy lực dòng chảy hở và sinh thái đồng bằng ngập lũ",
+    "hypothesisSummary": "Phân tích hiệu ứng thủy lực theo phương trình Manning khi nắn thẳng và kè bê tông toàn bộ dòng sông lớn, làm tăng vận tốc dòng lũ gấp 2 đến 3 lần, xóa sổ vùng đệm cắt đỉnh lũ của bãi bồi và phá hủy nơi sinh sản cá sông cùng vùng khử nitrat tự nhiên.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Nắn thẳng lòng sông và bọc bê tông nhẵn sẽ giúp phòng chống lũ an toàn hơn cho mọi thành phố dọc hạ lưu?",
+        "verdictVi": "Không đúng: kênh bê tông thẳng chỉ tống nước thật nhanh ra khỏi đoạn thượng lưu và dồn toàn bộ đỉnh lũ dốc đứng, hung hãn hơn xuống hạ lưu.",
+        "isPlausible": false
+      },
+      {
+        "label": "Mất khúc uốn lượn và bãi ngập lũ làm vận tốc nước tăng gấp 2 đến 3 lần và gây xói lở sâu đáy kênh ở hạ lưu?",
+        "verdictVi": "Có cơ sở thủy lực: rút ngắn chiều dài tăng độ dốc đáy, đồng thời bê tông nhẵn giảm hệ số nhám Manning khiến động năng cắt đáy tăng vọt.",
+        "isPlausible": true
+      },
+      {
+        "label": "Bê tông hóa bờ sông cắt đứt bãi đẻ trứng theo mùa của cá sông và làm mất khả năng lọc sạch nitrat dư thừa của đất ngập nước?",
+        "verdictVi": "Chính xác: vùng chuyển tiếp ven bờ giàu thảm thực vật và bùn kỵ khí là bộ lọc sinh học và vườn ươm thủy sản quan trọng nhất của dòng sông.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định một dòng sông lớn vùng đồng bằng bị cắt bỏ toàn bộ khúc uốn lượn tự nhiên (meanders) để nắn thẳng thành kênh bê tông láng cứng hai bờ, tách rời hoàn toàn khỏi vùng bãi bồi ngập lũ tự nhiên."
+      ],
+      "unchanged": [
+        "Giữ nguyên tổng lượng mưa bão trên lưu vực thượng nguồn, phương trình thủy lực Manning cho dòng chảy hở, năng lực vận chuyển phù sa của nước chảy xiết và nhu cầu sinh thái của cá sông cũng như chu trình khử nitrat tại vùng đất ngập nước."
+      ],
+      "parameters": [
+        {
+          "name": "Hệ số nhám Manning của lòng sông tự nhiên có cây ven bờ so với bê tông",
+          "symbol": "n_Man",
+          "value": "0,040 xuống 0,013",
+          "unit": "s/m^(1/3)",
+          "basis": "measured",
+          "uncertainty": "giảm hệ số nhám khoảng 3 lần khi thay sỏi cát và cỏ bằng bê tông nhẵn",
+          "sourceId": "src-wi-40"
+        },
+        {
+          "name": "Hệ số uốn khúc (Sinuosity) điển hình của sông đồng bằng trước khi nắn thẳng",
+          "symbol": "SI",
+          "value": "1,4 đến 2,0",
+          "unit": "chiều dài sông / đường thẳng",
+          "basis": "measured",
+          "uncertainty": "nắn thẳng rút ngắn chiều dài làm độ dốc thủy lực S tăng tương ứng 1,4 đến 2 lần",
+          "sourceId": "src-wi-40"
+        },
+        {
+          "name": "Mức tăng vận tốc dòng chảy lũ sau khi thẳng hóa và kè bê tông",
+          "symbol": "v_ch / v_nat",
+          "value": "2 đến 3",
+          "unit": "lần",
+          "basis": "derived",
+          "uncertainty": "tăng thêm nếu thu hẹp mặt cắt ngang thoát lũ khỏi bãi bồi",
+          "sourceId": "src-wi-40"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phương trình Manning cho vận tốc dòng chảy kênh hở v = (1/n) * R_h^(2/3) * S^(1/2)",
+      "Phương trình liên tục và làm dẹt đường quá trình lũ (Flood hydrograph attenuation) nhờ dung tích trữ bãi bồi",
+      "Quá trình khử nitrat sinh học (denitrification) tại lớp trầm tích kỵ khí vùng ngập lũ"
+    ],
+    "shortAnswer": "Thẳng hóa một dòng sông lớn bằng máng bê tông để thoát nước cho nhanh là một cái bẫy thủy lực cổ điển: bạn không làm cơn lũ biến mất mà chỉ phóng nó đi nhanh hơn gấp bội xuống phía dưới. Khi mất các khúc quanh co và bãi bồi ngập lũ, dòng nước không còn nơi dàn trải để giảm tốc.\n\nTheo phương trình Manning, độ dốc tăng cộng mặt bê tông nhẵn đẩy vận tốc dòng chảy lên gấp 2 đến 3 lần, biến đỉnh lũ hiền hòa kéo dài nhiều ngày thành sóng lũ nhọn hoắt đánh úp đô thị hạ lưu, đồng thời xóa sổ vườn ươm cá sông và bộ lọc nitrat ven bờ.",
+    "quickLayer": "Một con sông uốn lượn tự nhiên cùng hai dải bãi bồi ven bờ giống như bộ giảm xóc khổng lồ: vào mùa mưa lớn, nước tràn ra đồng bãi rộng hàng kilomet để cất giữ tạm thời, hạ thấp đỉnh lũ và chảy êm xuống hạ lưu trong nhiều tuần.\n\nKhi con người xây tường bê tông nắn sông thành đường thẳng tắp, chiều dài sông ngắn lại làm độ dốc đáy dốc hơn, còn bề mặt bê tông trơn láng giảm ma sát gần 3 lần. Kết quả là nước lũ lao xuống hạ lưu nhanh gấp đôi gấp ba, đào xói sâu lòng sông ở đoạn dưới, tụt mực nước ngầm hai bên bờ và triệt tiêu vùng nước nông nơi cá đẻ trứng và vi khuẩn lọc sạch phân bón nông nghiệp.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung bạn đổ một xô nước đầy xuống cầu thang xoắn ốc phủ thảm cỏ so với đổ cùng xô nước đó xuống một máng trượt công viên bằng nhựa trơn thẳng đứng.\n\nTổng lượng nước trong xô là y hệt nhau, nhưng cầu thang xoắn có thảm cỏ làm nước rỉ xuống tầng dưới nhẹ nhàng từng chút một, trong khi máng nhựa thẳng tắp ném toàn bộ khối nước đập ầm xuống đáy bể trong nháy mắt.",
+      "mechanism": "Vận tốc trung bình của dòng chảy hở tuân theo công thức Manning: tỷ lệ nghịch với hệ số nhám lòng sông n và tỷ lệ thuận với căn bậc hai của độ dốc đáy S. Sông tự nhiên có sỏi đá, rễ cây và đường uốn lượn nên n cao (~0,04) và độ dốc S nhỏ. Bê tông hóa thẳng tắp kéo n tụt xuống ~0,013 và làm S tăng 1,5 lần, nhân vận tốc dòng chảy lên hơn 3 lần nếu cùng bán kính thủy lực.\n\nKhi dòng nước chảy xiết bị nhốt trong máng cứng mất kết nối với bãi bồi, vùng ngập lũ không còn tiếp nhận lượng nước thừa nên toàn bộ lưu lượng đỉnh từ các nhánh sông phụ dồn về hợp lưu cùng lúc. Mặt khác, đất ngập nước ven sông vốn có vi khuẩn kỵ khí biến nitrat dư từ ruộng lúa thành khí N2 vô hại; mất vùng đệm này, phân đạm chảy thẳng ra biển gây tảo nở hoa.",
+      "consequences": "Hậu quả rõ rệt nhất là sự khuếch đại thiên tai ở hạ lưu: nhiều đô thị ven sông trên thế giới từng chứng kiến mực nước lũ dâng cao kỷ lục ngay sau khi các dự án kè thẳng thượng nguồn hoàn thành. Nước chảy quá xiết thiếu phù sa còn trở thành dòng nước đói, xói lở khoét sâu lòng sông làm trơ móng cầu và hạ thấp mực nước ngầm vào mùa khô.\n\nVề sinh thái, cá sông cần các vùng nước nông ấm tràn qua thảm cỏ bãi bồi vào mùa lũ để sinh sản và ẩn náu cho cá bột; kênh bê tông thẳng tuột với dòng chảy xiết đồng nhất biến dòng sông sống động thành ống dẫn nước chết chóc đối với thủy sinh vật.",
+      "surprisingFinding": "Nhiều quốc gia châu Âu và Bắc Mỹ hiện đang chi hàng tỷ đô la để làm một việc nghe rất ngược đời: đập bỏ các đoạn kè bê tông cũ từ thế kỷ 20 và khôi phục lại đường uốn lượn tự nhiên cùng bãi ngập lũ cho sông (Room for the River), vì đây là cách hạ đỉnh lũ rẻ và bền vững nhất cho hạ lưu."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo phương trình Manning, vận tốc dòng chảy $v = \\frac{1}{n} R_h^{2/3} S^{1/2}$. Khi cắt bỏ độ uốn khúc $\\text{SI} = L_{\\text{nat}} / L_{\\text{straight}} = 1{,}6$ (độ dốc $S_{\\text{ch}} = 1{,}6 \\cdot S_{\\text{nat}}$) và giảm hệ số nhám từ $n_{\\text{nat}} = 0{,}040$ xuống bê tông $n_{\\text{ch}} = 0{,}013$ (giữ nguyên bán kính thủy lực $R_h$ ở lưu lượng đầy bờ), tỷ số vận tốc đạt: $\\frac{v_{\\text{ch}}}{v_{\\text{nat}}} = \\frac{0{,}040}{0{,}013} \\cdot \\sqrt{1{,}6} \\approx 3{,}08 \\times 1{,}265 \\approx 3{,}9$ lần (hoặc khoảng $2\\text{ đến } 3$ lần khi tính cả sự thay đổi $R_h$).\n\nThời gian truyền đỉnh lũ $t_{\\text{travel}} = L / v$ rút ngắn xuống chỉ còn $1 / (1{,}6 \\times 3) \\approx 20\\%$ thời gian tự nhiên. Do tổng thể tích lũ $V_{\\text{flood}} = \\int Q(t)\\,dt$ bảo toàn mà không còn dung tích điều tiết bãi bồi $\\Delta V_{\\text{floodplain}}$, xung lưu lượng đỉnh $Q_{\\text{peak}}$ dồn xuống hạ lưu tăng vọt và sắc nhọn hơn.",
+      "sensitivityAndEdgeCases": "Trong phạm vi nội đô chật hẹp nơi công trình dân cư đã xây sát mép nước từ lâu, việc kè bảo vệ cục bộ chống sạt lở tại đoạn xung yếu là cần thiết để bảo vệ tính mạng; sai lầm chỉ xảy ra khi áp dụng thẳng hóa và bê tông cứng đồng loạt suốt hàng trăm kilomet dọc lưu vực.\n\nNếu thay kè bê tông thẳng đứng bằng đê lùi xa kết hợp kè mềm (thảm đá, cọc cừ tràm, thực vật ngập nước) và hồ điều hòa ven sông, dòng sông vừa không sạt vào khu dân cư vừa giữ được dung tích hấp thụ lũ và hành lang sinh thái cho cá.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Mô hình Nhường không gian cho sông): Lùi đê bao ra xa bờ vài trăm mét để mở lại bãi ngập lũ nông nghiệp theo mùa, giúp giảm đỉnh lũ hạ lưu hiệu quả hơn nâng chiều cao đê.",
+        "Kịch bản 2 (Kè sinh học kết hợp bậc giảm tốc và hồ trữ lũ phân tán): Bảo vệ điểm sạt lở đô thị nhưng duy trì đáy sông tự nhiên và chuỗi ao hồ ngập lũ cắt đỉnh mưa.",
+        "Kịch bản 3 (Tái tạo đoạn uốn và nhánh sông phụ): Khôi phục vùng nước tĩnh cho cá đẻ trứng và thảm thực vật khử nitrat trước khi nước thoát ra cửa biển."
+      ],
+      "limitations": "Hệ số 2 đến 3 lần phụ thuộc vào độ uốn khúc ban đầu của từng dòng sông và tỷ lệ mở rộng lòng kênh nhân tạo; với các kênh có bậc thang đập thủy điện điều tiết, động lực lũ còn chịu chi phối bởi quy trình xả tràn hồ chứa."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-28-019",
+      "title": "Tính hệ số tăng tốc dòng chảy khi thẳng hóa sông bằng bê tông theo Manning",
+      "modelType": "newtonian",
+      "formulaLatex": "v = \\frac{1}{n} R_h^{2/3} S^{1/2} \\quad ; \\quad \\frac{v_{\\text{ch}}}{v_{\\text{nat}}} = \\frac{n_{\\text{nat}}}{n_{\\text{ch}}} \\cdot \\left(\\frac{S_{\\text{ch}}}{S_{\\text{nat}}}\\right)^{1/2}",
+      "steps": [
+        {
+          "label": "Bước 1: Ảnh hưởng giảm nhám khi đổi đáy sông tự nhiên (n=0,04) sang bê tông (n=0,015)",
+          "expression": "K_rough = 0,040 / 0,015",
+          "result": "2,67 lần tốc độ do bề mặt trơn",
+          "note": "Trong thực tế rêu bám và cặn cát có thể đưa n bê tông từ 0,013 lên 0,015"
+        },
+        {
+          "label": "Bước 2: Ảnh hưởng tăng độ dốc khi nắn thẳng khúc uốn lượn (SI = 1,5)",
+          "expression": "K_slope = sqrt(1,5)",
+          "result": "1,22 lần tốc độ do dốc hơn",
+          "note": "Chiều dài sông rút ngắn còn 67% làm độ cao tụt nhanh hơn trên mỗi km"
+        },
+        {
+          "label": "Bước 3: Tỷ số vận tốc dòng chảy tại cùng độ sâu thủy lực Rh",
+          "expression": "v_ch / v_nat = 2,67 x 1,22",
+          "result": "~ 3,26 lần (dải thực tế 2 đến 3 lần)",
+          "note": "Thời gian lũ dâng xuống hạ lưu rút ngắn mạnh, ép đỉnh lũ chồng chập nhau"
+        }
+      ],
+      "uncertaintyRange": "Từ 2,0 đến 3,8 lần tùy độ nhám thực tế của thảm thực vật lòng sông cũ và sự thay đổi mặt cắt ngang lòng kênh.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (n1 / n2) và căn bậc hai của (S1 / S2) đều là tỷ số cùng đơn vị triệt tiêu hết, cho kết quả hệ số tốc độ không thứ nguyên."
+    },
+    "heroAssetId": "diag-wi-056-green-roof-cooling",
+    "visualAssetIds": [
+      "diag-wi-056-green-roof-cooling",
+      "diag-wi-097-tsunami-shoaling-greens-law"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại vòng tuần hoàn nước ngọt, lưu vực sông và vai trò trữ nước tự nhiên của vùng đồng bằng."
+      },
+      {
+        "lessonId": "les-11-15",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu chức năng hấp thụ lũ, lọc chất dinh dưỡng nitơ và nuôi dưỡng thủy sản của đất ngập nước ven sông."
+      },
+      {
+        "lessonId": "les-11-13",
+        "relation": "contrasts_case",
+        "noteVi": "Xem hệ quả của việc đắp đê bao khép kín ngăn lũ vào đồng bằng đối với bồi tụ phù sa và sụt lún đất."
+      },
+      {
+        "lessonId": "les-22-06",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu vật liệu bê tông cốt thép và nguyên tắc kết hợp hạ tầng cứng với hạ tầng xanh chống ngập."
+      }
+    ],
+    "aliases": [
+      "be tong hoa dong song",
+      "nan thang dong song gay lu ha luu",
+      "bai ngap lu tu nhien va phuong trinh manning"
+    ],
+    "tags": [
+      "thủy lực dòng chảy",
+      "bê tông hóa sông",
+      "bãi ngập lũ",
+      "phương trình Manning",
+      "sinh thái sông",
+      "khử nitrat"
+    ],
+    "claimIds": [
+      "clm-wi-28-019-a",
+      "clm-wi-28-019-b"
+    ],
+    "sourceIds": [
+      "src-wi-40",
+      "src-v12-26",
+      "src-usgs-water-cycle",
+      "src-wi-35"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-28-020",
+    "slug": "neu-moi-san-pham-hien-thi-dau-chan-nuoc-an-tren-bao-bi",
+    "question": "Nếu mỗi sản phẩm tiêu dùng phải hiển thị \"Dấu chân nước ẩn\" (Water footprint) trên bao bì?",
+    "groupId": "wig-28",
+    "primaryDomainId": "dom-11",
+    "secondaryDomainIds": [
+      "dom-16",
+      "dom-22"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản tài nguyên nước ảo, chuỗi cung ứng và hành vi tiêu dùng",
+    "hypothesisSummary": "Phân tích ba thành phần của dấu chân nước (nước xanh, nước xanh lam, nước xám) ẩn sau các sản phẩm quen thuộc như chiếc áo thun cotton (~2.500 lít) hay 1 kg thịt bò (~15.400 lít), cơ chế giảm bất cân xứng thông tin và giới hạn nếu không gắn kèm chỉ số khan hiếm nước địa phương.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Một chiếc áo thun cotton 250 g tiêu tốn xấp xỉ 2.500 lít nước trong suốt chuỗi trồng bông, kéo sợi và nhuộm vải?",
+        "verdictVi": "Đúng theo chuẩn mực quốc tế: cây bông cần nhiều nước mưa và nước tưới, cộng thêm lượng nước ngọt lớn để nhuộm và pha loãng thuốc nhuộm dư.",
+        "isPlausible": true
+      },
+      {
+        "label": "Con số 2.500 lít nước nghĩa là toàn bộ 2.500 lít đều bị bơm cạn từ sông ngòi hoặc giếng khoan thành phố?",
+        "verdictVi": "Không hoàn toàn: dấu chân nước gồm ba phần, trong đó phần lớn ở cây trồng là nước mưa tự nhiên trong đất (nước xanh), bên cạnh nước tưới sông hồ (nước xanh lam) và nước pha loãng ô nhiễm (nước xám).",
+        "isPlausible": false
+      },
+      {
+        "label": "Mặc lại áo cũ lâu hơn gấp đôi và tránh bỏ thừa thức ăn cắt giảm trực tiếp nhu cầu nước ảo đằng sau chuỗi cung ứng?",
+        "verdictVi": "Chính xác: tăng vòng đời sử dụng sản phẩm chia đôi lượng nước tiêu tốn trên mỗi ngày sử dụng và giảm trực tiếp áp lực tưới tiêu nông nghiệp.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định mọi hàng hóa tiêu dùng bày bán từ quần áo, thực phẩm đến thiết bị điện tử bắt buộc in công khai tổng dấu chân nước ẩn (tách rõ nước xanh, nước xanh lam và nước xám) theo chuẩn ISO 14046 ngay trên nhãn bao bì."
+      ],
+      "unchanged": [
+        "Giữ nguyên nhu cầu nước tưới sinh lý của cây bông, cây thức ăn gia súc, quy trình nhuộm dệt và rửa chip bán dẫn, cùng tâm lý hành vi người tiêu dùng khi thông tin ẩn được minh bạch hóa."
+      ],
+      "parameters": [
+        {
+          "name": "Dấu chân nước trung bình của một chiếc áo thun cotton 250 gam",
+          "symbol": "WF_shirt",
+          "value": "~ 2.500 đến 2.700",
+          "unit": "lít/chiếc",
+          "basis": "statistical",
+          "uncertainty": "tương đương lượng nước uống của một người trong gần 3 năm",
+          "sourceId": "src-usgs-water-cycle"
+        },
+        {
+          "name": "Dấu chân nước trung bình của 1 kg thịt bò toàn cầu",
+          "symbol": "WF_beef",
+          "value": "~ 15.400",
+          "unit": "lít/kg",
+          "basis": "statistical",
+          "uncertainty": "phần lớn là nước xanh nuôi đồng cỏ và ngũ cốc làm thức ăn gia súc",
+          "sourceId": "src-usgs-water-cycle"
+        },
+        {
+          "name": "Tỷ lệ thực phẩm toàn cầu bị thất thoát hoặc bỏ thừa hiện nay",
+          "symbol": "f_waste",
+          "value": "~ 30",
+          "unit": "% sản lượng",
+          "basis": "statistical",
+          "uncertainty": "kéo theo lãng phí gần một phần tư tổng lượng nước nông nghiệp",
+          "sourceId": "src-owid"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Cân bằng khối lượng nước ảo qua chuỗi giá trị: Nước xanh (mưa) + Nước xanh lam (tưới) + Nước xám (pha loãng ô nhiễm)",
+      "Kinh tế học bất cân xứng thông tin và cơ chế tín hiệu giá trị tài nguyên trên nhãn sản phẩm",
+      "Nguyên lý khan hiếm cục bộ: tác động sinh thái phụ thuộc vào Chỉ số Căng thẳng Nước (WSI) tại lưu vực sản xuất"
+    ],
+    "shortAnswer": "Nếu chiếc áo thun bạn cầm trên tay ghi dòng chữ \"Chứa 2.500 lít nước ẩn\" và khay thịt bò 1 kg ghi \"15.400 lít\", thói quen mua sắm thời trang nhanh và bỏ thừa thức ăn sẽ thay đổi ngay lập tức. Phần lớn lượng nước loài người tiêu thụ không chảy ra từ vòi rửa bát mà ẩn sâu trong cánh đồng bông, đồng cỏ chăn nuôi và bể nhuộm vải.\n\nMinh bạch hóa con số này giúp người mua trân trọng việc mặc bền, sửa chữa quần áo và tiết kiệm thực phẩm. Tuy nhiên, nhãn hiệu cần tách riêng nước mưa tự nhiên với nước bơm cạn ở vùng khô hạn để không đánh đồng sai lệch.",
+    "quickLayer": "Con người thường nghĩ tiết kiệm nước chỉ là khóa vòi khi đánh răng (vài chục lít mỗi ngày), nhưng thực chất hơn 90% dấu chân nước của bạn nằm ở hàng hóa bạn ăn và mặc. Một chiếc áo thun cotton tiêu tốn khoảng 2.500 lít nước từ lúc gieo hạt bông tới khi nhuộm xong; một tách cà phê mất khoảng 130 lít; còn một chiếc điện thoại thông minh ngốn hơn 12.000 lít để khai khoáng và rửa wafer bán dẫn siêu sạch.\n\nKhi buộc phải in dấu chân nước lên bao bì, các nhãn hàng không còn giấu được chi phí tài nguyên sinh thái ở đầu nguồn. Người tiêu dùng dễ dàng nhận ra rằng chỉ cần mặc một chiếc áo lâu hơn gấp đôi và không vứt bỏ 30% thức ăn thừa, bạn đã tiết kiệm hàng trăm nghìn lít nước ngọt mỗi năm.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng mỗi món đồ trong siêu thị đều đi kèm một bể bơi vô hình trôi nổi phía trên nó. Mua một chiếc áo thun mới là bạn đang mang về một bể chứa 2.500 lít nước tương đương lượng nước uống của bản thân trong gần 3 năm.\n\nKhi mua sắm thiếu thông tin, bạn chỉ nhìn thấy giá tiền rẻ của chiếc áo thời trang nhanh mà không thấy hồ Aral bị thu hẹp hay dòng sông nhuộm vải bị ô nhiễm ở cách đó nửa vòng Trái Đất. Nhãn dấu chân nước biến chiếc bể vô hình đó thành con số rõ ràng ngay trước mắt.",
+      "mechanism": "Khái niệm dấu chân nước chia lượng nước tiêu dùng thành ba màu sắc rõ rệt. Nước xanh (Green water) là lượng nước mưa ẩm tự nhiên nằm trong đất được rễ cây hút và bốc hơi qua lá. Nước xanh lam (Blue water) là nước ngọt thực sự rút từ sông, hồ và tầng ngậm nước ngầm để tưới tiêu hoặc chạy nhà máy.\n\nNước xám (Grey water) là thể tích nước ngọt sạch cần thiết để pha loãng hóa chất thuốc trừ sâu, phân bón hay thuốc nhuộm xả thải sao cho nồng độ ô nhiễm quay về ngưỡng an toàn. Khi nhãn bao bì tách bạch ba con số này, doanh nghiệp nào tái chế nước nhuộm tuần hoàn (giảm nước xám về gần 0) sẽ lập tức giành được lợi thế cạnh tranh trước khách hàng.",
+      "consequences": "Trong ngắn hạn, hành vi tiêu dùng dịch chuyển mạnh theo ba hướng: giảm mua quần áo mặc vài lần rồi bỏ, giảm lãng phí thực phẩm tại nhà hàng và gia đình, và ưu tiên sản phẩm dệt may có quy trình nhuộm không xả thải.\n\nỞ phía nhà cung ứng, để giảm con số in trên bao bì, các hãng thời trang buộc phải đầu tư công nghệ nhuộm không nước bằng CO2 siêu tới hạn, sử dụng sợi tái chế (tiết kiệm gần toàn bộ nước trồng bông mới) và chuyển vùng trồng bông sang nơi đủ mưa tự nhiên thay vì hút cạn mạch nước ngầm ở các lưu vực khô hạn.",
+      "surprisingFinding": "Một con số tổng lớn hơn chưa chắc gây hại hơn: 1.000 lít nước mưa tự nhiên (nước xanh) nuôi một mảnh vườn ở vùng nhiệt đới mưa nhiều hầu như không gây thiếu nước cho ai, trong khi chỉ 100 lít nước bơm ngầm (nước xanh lam) để trồng hạnh nhân hay bông giữa sa mạc khô hạn lại trực tiếp vắt kiệt sông hồ của cư dân địa phương."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Dấu chân nước tổng của một sản phẩm là $\\text{WF}_{\\text{total}} = \\text{WF}_{\\text{green}} + \\text{WF}_{\\text{blue}} + \\text{WF}_{\\text{grey}}$. Với chiếc áo thun cotton $250\\text{ g}$ cần khoảng $750\\text{ g}$ bông thô và sợi qua các bước hao hụt: nước xanh chiếm khoảng $54\\%$ ($\\sim 1.350\\text{ L}$), nước xanh lam tưới tiêu và hoàn tất chiếm khoảng $33\\%$ ($\\sim 825\\text{ L}$), và nước xám pha loãng phân đạm cùng hóa chất nhuộm chiếm $13\\%$ ($\\sim 325\\text{ L}$), tổng $\\approx 2.500\\text{ L}$.\n\nNếu tính theo tác động khan hiếm nước chuẩn ISO 14046 (phương pháp AWARE), phải nhân phần nước xanh lam và nước xám với hệ số căng thẳng nước địa phương $\\text{WSI}_i \\in [0{,}1; 100]$: $\\text{WF}_{\\text{stress}} = (\\text{WF}_{\\text{blue}} + \\text{WF}_{\\text{grey}}) \\times \\text{WSI}_i$. Điều này ngăn chặn nghịch lý trừng phạt nông sản trồng nhờ mưa tự nhiên ở vùng ẩm ướt.",
+      "sensitivityAndEdgeCases": "Nếu nhãn bao bì chỉ in một con số tổng đơn lẻ (ví dụ 15.400 L/kg thịt bò) mà không tách nước xanh và nước xanh lam, người tiêu dùng có thể hiểu nhầm giữa thịt bò chăn thả trên đồng cỏ mưa tự nhiên (94% nước xanh, ít cạnh tranh nước sinh hoạt) với thịt bò nuôi nhốt ăn ngô đậu tưới bơm ngầm từ tầng nước hóa thạch.\n\nNgoài ra, tương tự hiện tượng tẩy xanh ở nhãn carbon, việc kiểm toán dấu chân nước toàn chuỗi cung ứng qua nhiều quốc gia đòi hỏi dữ liệu truy xuất nguồn gốc nông trại và xưởng nhuộm đáng tin cậy để tránh gian lận thống kê trung bình ngành.",
+      "alternativeScenarios": [
+        "Kịch bản 1 (Nhãn hai lớp: Nước tiêu hao xanh lam + Nước xám kèm chỉ số khan hiếm WSI): Đánh trúng trực diện vào mức độ gây cạn kiệt và ô nhiễm sông hồ địa phương.",
+        "Kịch bản 2 (Kéo dài vòng đời đồ dùng qua sửa chữa và thị trường đồ cũ): Mặc một chiếc áo thun 100 lần thay vì 30 lần làm dấu chân nước trên mỗi lần mặc tụt từ ~83 lít xuống còn 25 lít.",
+        "Kịch bản 3 (Định giá nước tưới và xả thải theo cơ chế thuế Pigou): Buộc nhà máy dệt nhuộm phải đầu tư hệ thống lọc tuần hoàn khép kín vì chi phí xả nước xám đắt hơn chi phí tái chế."
+      ],
+      "limitations": "Ước tính 2.500 L/áo thun hay 15.400 L/kg thịt bò là bình quân toàn cầu từ cơ sở dữ liệu Water Footprint Network; giá trị thực tế biến thiên từ 0,5 đến 2 lần tùy khí hậu vùng trồng, giống cây và công nghệ xử lý nước thải của từng nhà máy."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-28-020",
+      "title": "Phân tách ba màu dấu chân nước áo thun cotton và hiệu quả kéo dài vòng đời mặc",
+      "modelType": "fermi",
+      "formulaLatex": "\\text{WF}_{\\text{wear}} = \\frac{\\text{WF}_{\\text{green}} + \\text{WF}_{\\text{blue}} + \\text{WF}_{\\text{grey}}}{N_{\\text{wears}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Cộng gộp ba thành phần dấu chân nước của 1 áo thun cotton 250 g",
+          "expression": "WF_total = 1.350 L (xanh) + 825 L (xanh lam) + 325 L (xám)",
+          "result": "2.500 lít nước ảo",
+          "note": "Gần 46% tổng lượng này (1.150 L) liên quan trực tiếp đến tưới sông hồ và pha loãng ô nhiễm"
+        },
+        {
+          "label": "Bước 2: Nước ảo tiêu hao trên mỗi lần mặc nếu chỉ mặc 25 lần rồi bỏ",
+          "expression": "WF_wear_fast = 2.500 / 25",
+          "result": "100 lít cho mỗi lần mặc",
+          "note": "Đặc trưng của thói quen mua sắm thời trang nhanh ngắn hạn"
+        },
+        {
+          "label": "Bước 3: Khi mặc bền và giữ gìn lên 100 lần sử dụng",
+          "expression": "WF_wear_durable = 2.500 / 100",
+          "result": "25 lít cho mỗi lần mặc (giảm 75% tải lượng)",
+          "note": "Không tốn thêm chi phí công nghệ, chỉ bằng thay đổi thói quen giữ gìn và sửa chữa đồ"
+        }
+      ],
+      "uncertaintyRange": "Từ 1.500 đến 4.000 lít/áo thun tùy quốc gia trồng bông và công nghệ tái tuần hoàn nước của nhà máy nhuộm.",
+      "independentCheck": "Kiểm chứng thứ nguyên: tổng (lít) chia số lần mặc (không thứ nguyên) = lít/lần mặc; tỷ phần % cộng lại bằng 100%."
+    },
+    "heroAssetId": "diag-wi-115-pigouvian-carbon-tax",
+    "visualAssetIds": [
+      "diag-wi-115-pigouvian-carbon-tax",
+      "diag-wi-117-haber-bosch-nitrogen"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-08",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem khái niệm khai thác tài nguyên nước ngọt bền vững và giới hạn tái tạo của tầng ngậm nước."
+      },
+      {
+        "lessonId": "les-11-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại phân bố nguồn nước ngọt toàn cầu và lý do phần lớn nước ngọt bị tiêu thụ trong nông nghiệp."
+      },
+      {
+        "lessonId": "les-16-13",
+        "relation": "applies_principle",
+        "noteVi": "Hiểu cách nhãn thông tin trên bao bì khắc phục tình trạng bất cân xứng thông tin giữa nhà sản xuất và người mua."
+      },
+      {
+        "lessonId": "les-11-18",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu phương pháp đánh giá vòng đời (LCA) để tránh nhầm lẫn giữa nước mưa tự nhiên và nước tưới vùng khô hạn."
+      }
+    ],
+    "aliases": [
+      "dau chan nuoc an tren bao bi",
+      "ao thun cotton 2500 lit nuoc",
+      "water footprint nuoc xanh nuoc xam"
+    ],
+    "tags": [
+      "dấu chân nước",
+      "nước ảo",
+      "áo thun cotton",
+      "tiêu dùng bền vững",
+      "bất cân xứng thông tin"
+    ],
+    "claimIds": [
+      "clm-wi-28-020-a",
+      "clm-wi-28-020-b"
+    ],
+    "sourceIds": [
+      "src-usgs-water-cycle",
+      "src-owid",
+      "src-wi-75",
+      "src-v12-70"
+    ],
+    "lastReviewedDate": "2026-12-05"
+  }
+]

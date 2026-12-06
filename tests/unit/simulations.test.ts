@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { getDefaultParams, runSimulation, SIMULATION_CATALOG } from '../../src/simulations/catalog.ts';
 import { birthdayExactProbability } from '../../src/simulations/engines/mathProb.ts';
 
-describe('110 Interactive Science Labs Verification (60 core + 50 What If?)', () => {
-  it('registers all 110 distinct simulations and runs every lab without NaN or errors', () => {
-    expect(SIMULATION_CATALOG).toHaveLength(110);
+describe('130 Interactive Science Labs Verification (60 core + 70 What If?)', () => {
+  it('registers all 130 distinct simulations and runs every lab without NaN or errors', () => {
+    expect(SIMULATION_CATALOG).toHaveLength(130);
     expect(SIMULATION_CATALOG.filter((s) => s.originScope !== 'what_if')).toHaveLength(60);
-    expect(SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if')).toHaveLength(50);
+    expect(SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if')).toHaveLength(70);
     const ids = new Set(SIMULATION_CATALOG.map((s) => s.id));
-    expect(ids.size).toBe(110);
+    expect(ids.size).toBe(130);
 
     for (const spec of SIMULATION_CATALOG) {
       const defaults = getDefaultParams(spec);
@@ -182,5 +182,56 @@ describe('110 Interactive Science Labs Verification (60 core + 50 What If?)', ()
     const dp10 = Number(pipe10.readouts.find((r) => r.label.includes('Tổn thất áp suất'))?.value);
     expect(dp20).toBeCloseTo(126.7, 0);
     expect(dp10 / dp20).toBeCloseTo(32.0, 0);
+
+    // 19. What If? Batch 3 sim-wi-53: GPS relativistic drift +38.7 us/day => ~11.6 km/day uncorrected
+    const gpsOff = runSimulation('sim-wi-53', { daysUncorrected: 1.0, enableRelativityCorrection: 0 });
+    const gpsOn = runSimulation('sim-wi-53', { daysUncorrected: 1.0, enableRelativityCorrection: 1 });
+    expect(Number(gpsOff.readouts.find((r) => r.label.includes('Trôi đồng hồ ròng'))?.value)).toBeCloseTo(38.7, 1);
+    expect(Number(gpsOff.readouts.find((r) => r.label.includes('Sai số vị trí'))?.value)).toBeCloseTo(11.6, 1);
+    expect(Number(gpsOn.readouts.find((r) => r.label.includes('Sai số vị trí'))?.value)).toBe(0);
+
+    // 20. What If? Batch 3 sim-wi-54: Relativistic velocity addition 0.8c + 0.8c => 0.9756c
+    const relVel = runSimulation('sim-wi-54', { v1C: 0.8, v2C: 0.8 });
+    expect(Number(relVel.readouts.find((r) => r.label.includes('Einstein'))?.value)).toBeCloseTo(0.9756, 4);
+    expect(Number(relVel.readouts.find((r) => r.label.includes('Galilei'))?.value)).toBeCloseTo(1.6, 4);
+
+    // 21. What If? Batch 3 sim-wi-55: Gravity tunnel through Earth => T ~ 84.4 min, half-trip ~ 42.2 min, vmax ~ 7.91 km/s
+    const tunnel = runSimulation('sim-wi-55', { radiusKm: 6371, surfaceGravity: 9.81, timeScale: 600 }, 2.0);
+    expect(Number(tunnel.readouts.find((r) => r.label.includes('nửa vòng'))?.value)).toBeCloseTo(42.2, 1);
+    expect(Number(tunnel.readouts.find((r) => r.label.includes('Chu kỳ toàn phần'))?.value)).toBeCloseTo(84.4, 1);
+    expect(Number(tunnel.readouts.find((r) => r.label.includes('Vận tốc cực đại'))?.value)).toBeCloseTo(7.91, 2);
+
+    // 22. What If? Batch 3 sim-wi-58: Hagen-Poiseuille Q ~ r^4 => 50% radius -> 6.25% flow, 16x pressure needed
+    const artery50 = runSimulation('sim-wi-58', { radiusPct: 50, pressureBoost: 1.0 });
+    expect(Number(artery50.readouts.find((r) => r.label.includes('áp suất không đổi'))?.value)).toBeCloseTo(6.25, 2);
+    expect(Number(artery50.readouts.find((r) => r.label.includes('Sức cản mạch'))?.value)).toBeCloseTo(16.0, 1);
+
+    // 23. What If? Batch 3 sim-wi-59: Tsunami Green's law shoaling (4000m -> 10m gives 4.47x gain)
+    const tsunami = runSimulation('sim-wi-59', { deepDepthM: 4000, shoreDepthM: 10, deepAmpM: 0.5 });
+    expect(Number(tsunami.readouts.find((r) => r.label.includes('Green'))?.value)).toBeCloseTo(4.47, 2);
+    expect(Number(tsunami.readouts.find((r) => r.label.includes('Biên độ sóng tại bờ'))?.value)).toBeCloseTo(2.24, 2);
+
+    // 24. What If? Batch 3 sim-wi-64: Bayesian base-rate fallacy (0.1% prev, 99% acc => PPV ~ 9.02%)
+    const bayes = runSimulation('sim-wi-64', { prevalencePct: 0.1, accuracyPct: 99.0, populationMillions: 1.0 });
+    expect(Number(bayes.readouts.find((r) => r.label.includes('PPV'))?.value)).toBeCloseTo(9.02, 1);
+    expect(bayes.readouts.find((r) => r.label.includes('(TP)'))?.value).toBe('990');
+
+    // 25. What If? Batch 3 sim-wi-66: Tsiolkovsky LEO delta-v = 9.3 km/s (SSTO impossible at 350s/10%, 2-stage ~3.08%, 3-stage ~3.90%)
+    const ssto = runSimulation('sim-wi-66', { ispSec: 350, structuralRatioPct: 10, stages: 1 });
+    const twoStage = runSimulation('sim-wi-66', { ispSec: 350, structuralRatioPct: 10, stages: 2 });
+    const threeStage = runSimulation('sim-wi-66', { ispSec: 350, structuralRatioPct: 10, stages: 3 });
+    expect(ssto.readouts[0]?.value).toContain('0');
+    expect(Number(twoStage.readouts[0]?.value)).toBeCloseTo(3.08, 1);
+    expect(Number(threeStage.readouts[0]?.value)).toBeCloseTo(3.9, 1);
+
+    // 26. What If? Batch 3 sim-wi-68: Monthly DCA 5M VND/mo for 20 yrs at 7%/yr => principal 1200M, FV ~ 2604.6M
+    const dca = runSimulation('sim-wi-68', { monthlyMillionVnd: 5, years: 20, realAnnualRatePct: 7 });
+    expect(Number(dca.readouts.find((r) => r.label.includes('tiền gốc'))?.value)).toBeCloseTo(1200.0, 1);
+    expect(Number(dca.readouts.find((r) => r.label.includes('(FV)'))?.value)).toBeCloseTo(2604.6, 0);
+
+    // 27. What If? Batch 3 sim-wi-70: Lincoln-Petersen deterministic seed reproducibility
+    const lp1 = runSimulation('sim-wi-70', { truePopulation: 1000, taggedCount: 100, sampleSize: 100, seed: 42 });
+    const lp2 = runSimulation('sim-wi-70', { truePopulation: 1000, taggedCount: 100, sampleSize: 100, seed: 42 });
+    expect(lp1.readouts).toEqual(lp2.readouts);
   });
 });

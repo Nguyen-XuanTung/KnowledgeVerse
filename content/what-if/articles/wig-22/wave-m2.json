@@ -1,0 +1,1267 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-013",
+    "slug": "neu-tau-hoa-banh-sat-tren-ray-sat-tron-keo-nang-gap-10-lan-xe-tai",
+    "question": "Nếu một con tàu hỏa dài chạy bằng bánh sắt trên ray sắt trơn nhẵn nhưng vẫn kéo nặng gấp 10 lần xe tải?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-22", "dom-16"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện thực đang vận hành nhờ cơ học tiếp xúc lăn thép trên thép",
+    "hypothesisSummary": "Phân tích nghịch lý trực giác của vận tải đường sắt: cặp tiếp xúc bánh thép và ray thép nhẵn bóng tưởng như quá trơn để bám đường nhưng thực tế lại kéo được đoàn hàng nghìn tấn nặng gấp 10 đến 100 lần xe tải đường dài.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Bánh thép trên ray thép hầu như không có ma sát tĩnh nên đầu máy sẽ quay trơn tại chỗ ngay khi kéo hơn một toa?",
+        "verdictVi": "Không đúng: ma sát tĩnh (độ bám) của thép khô đạt 0,25 đến 0,35, đủ lớn trên đầu máy nặng hàng trăm tấn để kéo đoàn hàng nghìn tấn.",
+        "isPlausible": false
+      },
+      {
+        "label": "Hệ số cản lăn thép trên thép chỉ bằng khoảng 1/5 đến 1/10 so với lốp cao su trên nhựa đường?",
+        "verdictVi": "Chính xác: C_rr của thép trên thép khoảng 0,001 đến 0,002 so với 0,008 đến 0,012 của lốp xe tải, cắt giảm mạnh công suất kéo.",
+        "isPlausible": true
+      },
+      {
+        "label": "Đoàn tàu kéo nặng chỉ vận hành tốt trên đường dốc thoai thoải dưới 1,5% đến 2%?",
+        "verdictVi": "Chính xác: lực bám chỉ nằm ở đầu máy, nên nếu leo dốc 6% như xe tải thì thành phần trọng lực sẽ vượt giới hạn bám dính.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Xét đoàn tàu chở hàng tổng khối lượng 4.000 tấn kéo bởi hai đầu máy nặng tổng cộng 300 tấn chạy trên ray thép chuẩn."
+      ],
+      "unchanged": [
+        "Tuân thủ cơ học tiếp xúc đàn hồi Hertz, định luật ma sát Coulomb và gia tốc trọng trường 9,81 m/s^2 trên đường ray có độ dốc thoải."
+      ],
+      "parameters": [
+        {
+          "name": "Hệ số ma sát lăn thép trên thép",
+          "symbol": "C_rr,steel",
+          "value": "0,0015",
+          "unit": "không thứ nguyên",
+          "basis": "measured",
+          "uncertainty": "dao động 0,001 đến 0,002 tùy tải trục và hình dạng ray",
+          "sourceId": "src-wi-27"
+        },
+        {
+          "name": "Hệ số ma sát lăn lốp cao su trên nhựa",
+          "symbol": "C_rr,rubber",
+          "value": "0,009",
+          "unit": "không thứ nguyên",
+          "basis": "measured",
+          "uncertainty": "khoảng 0,008 đến 0,012 với xe tải nặng",
+          "sourceId": "src-wi-27"
+        },
+        {
+          "name": "Hệ số bám dính tĩnh thép khô",
+          "symbol": "mu_s",
+          "value": "0,25",
+          "unit": "không thứ nguyên",
+          "basis": "measured",
+          "uncertainty": "0,25 đến 0,35 khi khô; giảm còn 0,08 đến 0,15 khi ướt",
+          "sourceId": "src-wi-03"
+        },
+        {
+          "name": "Mô đun đàn hồi Young của thép",
+          "symbol": "E_steel",
+          "value": "200",
+          "unit": "GPa",
+          "basis": "measured",
+          "sourceId": "src-wi-27"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tổn thất trễ đàn hồi trong chuyển động lăn C_rr = F_roll / N",
+      "Lực kéo bám dính tĩnh F_traction <= mu_s x N_loco",
+      "Cơ học tiếp xúc Hertz và bảo toàn động lượng năng lượng"
+    ],
+    "shortAnswer": "Thoạt nhìn bánh sắt lăn trên ray sắt bóng loáng dễ làm ta nghĩ tàu hỏa sẽ trượt bánh bất lực. Nhưng vật lý tách bạch hai thứ hoàn toàn khác nhau: ma sát lăn cản trở toa xe tiến lên và ma sát tĩnh giúp bánh đầu máy bám ray.\n\nVì thép cứng gấp hàng nghìn lần cao su, bánh tàu gần như không bị bẹp, giữ hệ số cản lăn C_rr chỉ ở mức 0,001 đến 0,002, thấp hơn xe tải 5 đến 10 lần. Trong khi đó, đầu máy nặng hàng trăm tấn lại có độ bám tĩnh 0,25 đến 0,35, dư sức kéo đoàn hàng nặng gấp chục lần xe tải trên đường ray thoai thoải.",
+    "quickLayer": "Khi lốp cao su xe tải lăn trên mặt đường, phần đáy lốp bị ép dẹt liên tục rồi bật lại, biến một lượng lớn cơ năng thành nhiệt làm nóng lốp với hệ số cản lăn C_rr từ 0,008 đến 0,012. Trái lại, bánh thép cứng 200 GPa đặt trên ray thép chỉ tạo vết lún vi mô cỡ đồng xu 1 cm2 nên hệ số cản lăn tụt xuống 0,001 đến 0,002.\n\nNhờ cản lăn siêu thấp, kéo 4.000 tấn hàng trên đường bằng chỉ tốn lực cản chưa tới 60 kN, nhỏ hơn 12 lần so với lực bám tối đa hơn 730 kN của hai đầu máy nặng 300 tấn. Tuy nhiên để đổi lại lợi thế đó, đường sắt phải tránh dốc cao trên 2%.",
+    "exploreLayer": {
+      "intuition": "Hãy thử đẩy một chiếc xe rùa bánh lốp mềm xẹp hơi qua sân bê tông rồi đổi sang đẩy một chiếc xe đẩy bánh thép trên đường ray sắt phẳng. Chiếc xe lốp mềm luôn ì ạch và đòi bạn dùng rất nhiều sức vì cao su liên tục bị bóp méo theo từng vòng quay.\n\nTrên quy mô công nghiệp, mỗi tấn hàng đặt trên lốp cao su chịu lực cản lăn gấp 5 đến 10 lần so với đặt trên bánh thép lăn trên ray phẳng. Lợi thế tự nhiên đó biến đoàn tàu thành cổ máy vận tải bộ tiết kiệm lực bậc nhất.",
+      "mechanism": "Sự nhầm lẫn phổ biến là đánh đồng \"nhẵn trơn\" với \"không có độ bám\". Thực ra độ bám giúp tàu tăng tốc phụ thuộc vào ma sát tĩnh giữa thép và thép (mu_s khoảng 0,25 đến 0,35 khi ray khô), chỉ tác động lên các bánh chủ động mang tải nặng của đầu máy.\n\nNgược lại, lực cản chuyển động suốt hành trình của hàng trăm toa hàng phía sau lại do ma sát lăn chi phối. Theo lý thuyết tiếp xúc Hertz, thép có mô đun Young 200 GPa nên vùng tiếp xúc chịu nén gần như đàn hồi hoàn hảo, triệt tiêu tổn thất trễ nhiệt học so với cao su đàn hồi nhớt.",
+      "consequences": "Chênh lệch lực cản lăn kết hợp với hiệu ứng núp gió khí động học khi các toa nối sát đuôi nhau giúp đường sắt chỉ tiêu thụ năng lượng và phát thải khoảng 25 g CO2/tấn.km, thấp hơn hơn 3 lần so với khoảng 90 g CO2/tấn.km của xe tải nặng đường dài.\n\nDẫu vậy, vì lực bám chỉ tập trung dưới khối lượng đầu máy chứ không nằm dưới toàn bộ toa hàng, đường sắt không thể leo đèo dốc 6% đến 10% như xe tải. Khi trời mưa ẩm hoặc lá cây rụng nghiền nát trên ray làm mu_s tụt về 0,1, đầu máy phải rắc cát thạch anh mịn xuống ray để khôi phục độ bám.",
+      "surprisingFinding": "Toàn bộ đoàn tàu chở hàng nặng hàng nghìn tấn thực chất tỳ lên hai đường ray thông qua tổng diện tích tiếp xúc chỉ nhỉnh hơn vài bàn tay người lớn, tạo ra áp suất tiếp xúc Hertz lên tới hơn 1.000 MPa ngay tại vết chạm."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Lực cản tổng hợp của đoàn tàu khối lượng $M$ trên đường ray độ dốc $\\theta$ ở tốc độ vừa phải gồm lực cản lăn và thành phần trọng lực: $F_{\\text{resist}} = C_{rr} M g \\cos\\theta + M g \\sin\\theta$. Với $M = 4.000\\text{ tấn}$, $C_{rr} = 0,0015$ trên đường bằng ($\\theta = 0$), ta có $F_{rr} = 0,0015 \\times 4 \\times 10^6 \\times 9,81 \\approx 58,86\\text{ kN}$.\n\nTrong khi đó, hai đầu máy tổng khối lượng $m_{\\text{loco}} = 300\\text{ tấn}$ tạo lực bám cực đại $F_{\\text{trac,max}} = \\mu_s m_{\\text{loco}} g = 0,25 \\times 3 \\times 10^5 \\times 9,81 \\approx 735,8\\text{ kN}$, gấp 12,5 lần lực cản lăn. Nếu leo dốc $1\\%$ ($\\sin\\theta \\approx 0,01$), lực dốc tăng thêm $392,4\\text{ kN}$, tổng lực kéo cần thiết là $451,3\\text{ kN}$ vẫn an toàn dưới $735,8\\text{ kN}$; nhưng ở dốc $2\\%$ tổng lực cần thiết vượt $843\\text{ kN}$ khiến bánh đầu máy bắt đầu trượt.",
+      "sensitivityAndEdgeCases": "Ở tốc độ cao trên 200 km/h (tàu khách cao tốc), lực cản khí động học tỷ lệ với $v^2$ chiếm tới hơn 75% tổng lực cản, khiến ưu thế ma sát lăn giảm bớt tỷ trọng so với tàu hàng chạy 80 đến 100 km/h.\n\nNgoài ra, vào mùa thu khi lá cây ướt bị nghiền thành lớp màng sinh học trơn trượt trên đỉnh ray, hệ số bám $\\mu_s$ có thể tụt xuống dưới 0,05. Tàu hiện đại dùng cảm biến chống trượt kết hợp hệ thống phun cát áp suất cao và phanh điện động để ngăn bánh trượt làm mòn khuyết mặt lăn.",
+      "alternativeScenarios": [
+        "Kịch bản A (Đoàn tàu tự hành phân bổ động cơ EMU): Thay vì chỉ tập trung lực kéo ở 1 đầu máy, đặt mô tơ điện trên hầu hết trục bánh toa tàu giúp tận dụng toàn bộ khối lượng đoàn tàu làm lực bám, cho phép leo dốc 3,5% đến 4%.",
+        "Kịch bản B (Chạy tàu bánh lốp cao su như một số tuyến metro Paris hoặc Montreal): Tăng ma sát bám để leo dốc 6% và tăng tốc nhanh giữa các ga ngắn, nhưng đánh đổi bằng tổn thất nhiệt lốp và cản lăn lớn hơn gấp nhiều lần."
+      ],
+      "limitations": "Phép tính đơn giản dùng hằng số C_rr = 0,0015 chưa tách riêng ma sát ở ổ bi trục bánh, lực cản uốn vòng tại khúc cua bán kính nhỏ và công suất cản gió ở tốc độ cao."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-013",
+      "title": "Đối chiếu lực cản lăn đoàn tàu 4.000 tấn và lực bám đầu máy 300 tấn",
+      "modelType": "newtonian",
+      "formulaLatex": "F_{\\text{rr}} = C_{rr} M g \\quad ; \\quad F_{\\text{trac,max}} = \\mu_s m_{\\text{loco}} g",
+      "steps": [
+        {
+          "label": "Bước 1: Tính lực cản lăn của đoàn tàu 4.000 tấn trên đường bằng",
+          "expression": "F_rr = 0,0015 x 4.000.000 kg x 9,81 m/s^2",
+          "result": "58,86 kN",
+          "note": "Nếu đặt 4.000 tấn lên xe tải lốp cao su (C_rr = 0,009), lực cản lăn vọt lên 353,2 kN, gấp 6 lần"
+        },
+        {
+          "label": "Bước 2: Tính lực kéo bám dính tối đa của cụm đầu máy 300 tấn",
+          "expression": "F_trac = 0,25 x 300.000 kg x 9,81 m/s^2",
+          "result": "735,8 kN",
+          "note": "Gấp hơn 12 lần lực cản lăn đường bằng nên tăng tốc êm và không trượt"
+        },
+        {
+          "label": "Bước 3: Kiểm tra ngưỡng giới hạn độ dốc leo đèo",
+          "expression": "F_total(2%) = 58,86 kN + 0,02 x 4.000.000 x 9,81",
+          "result": "843,7 kN (> 735,8 kN)",
+          "note": "Chứng minh đường sắt hàng nặng phải bắc cầu cạn hoặc đào hầm giữ dốc dưới 1,5% đến 2%"
+        }
+      ],
+      "uncertaintyRange": "C_rr đường sắt từ 0,001 đến 0,002; độ bám mu_s từ 0,20 đến 0,35 tùy thời tiết và hệ thống chống trượt điện tử.",
+      "independentCheck": "Kiểm chứng thực nghiệm: một đầu máy điện nặng ~130 tấn có lực kéo khởi hành chuẩn 350 đến 450 kN, khớp với tỷ lệ mu_s khoảng 0,27 đến 0,35."
+    },
+    "heroAssetId": "diag-wi-082-freight-energy-intensity",
+    "visualAssetIds": [
+      "diag-wi-082-freight-energy-intensity",
+      "diag-wi-014-no-friction-stop",
+      "diag-wi-028-elastic-glass"
+    ],
+    "videoIds": ["8dHmLdjcOoc"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-03",
+        "relation": "explains_mechanism",
+        "noteVi": "So sánh hệ truyền động và lực cản lăn trong cơ học phương tiện đường bộ và đường sắt."
+      },
+      {
+        "lessonId": "les-22-24",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu vòng ma sát tiếp xúc và cơ chế chống trượt bám đường."
+      },
+      {
+        "lessonId": "les-16-22",
+        "relation": "contrasts_case",
+        "noteVi": "Liên hệ hạ tầng đường sắt như độc quyền tự nhiên có chi phí cố định lớn nhưng chi phí biên vận hành thấp."
+      }
+    ],
+    "aliases": [
+      "ma sat lan tau hoa thep tren thep",
+      "vi sao tau hoa keo nang hon xe tai",
+      "he so bam dinh banh sat duong ray"
+    ],
+    "tags": ["ma sát lăn", "đường sắt", "tiếp xúc Hertz", "bám dính"],
+    "claimIds": ["clm-wi-22-013-a", "clm-wi-22-013-b"],
+    "sourceIds": ["src-wi-27", "src-wi-03", "src-owid"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-014",
+    "slug": "neu-tau-thuy-cho-hang-lon-cang-canh-buom-cung-flettner-rotor-wing-sail",
+    "question": "Nếu tàu thủy chở hàng lớn căng thêm các \"cánh buồm cứng đứng tự động\" (Flettner rotor / Wing sail)?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": ["dom-02", "dom-16"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Công nghệ đẩy phụ trợ gió thực tế giúp tiết kiệm 5 đến 20% nhiên liệu hàng hải",
+    "hypothesisSummary": "Khảo sát nguyên lý khí động lực học và hiệu quả năng lượng khi trang bị các trụ xoay Flettner (hiệu ứng Magnus) hoặc cánh buồm cứng tự động lên tàu chở hàng viễn dương hiện đại.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Trụ đứng hình trụ tròn trơn xoay quanh trục có thể đẩy tàu đi tới ngay cả khi gió thổi ngang mạn tàu?",
+        "verdictVi": "Đúng vật lý: hiệu ứng Magnus sinh ra lực nâng vuông góc với hướng gió biểu kiến, tạo thành phần đẩy mạnh hướng về mũi tàu.",
+        "isPlausible": true
+      },
+      {
+        "label": "Gắn trụ xoay Flettner hoặc cánh buồm cứng giúp tàu chở hàng bỏ hoàn toàn động cơ diesel để chạy 100% bằng gió?",
+        "verdictVi": "Không thực tế: tàu thương mại vẫn cần động cơ chính để chạy đúng lịch trình khi lặng gió và tránh quá tải kết cấu boong tàu.",
+        "isPlausible": false
+      },
+      {
+        "label": "Hệ thống đẩy phụ trợ gió cắt giảm thực tế khoảng 5 đến 20% lượng dầu đốt nặng hàng năm?",
+        "verdictVi": "Chính xác: dữ liệu đo đạc trên tàu hàng rời và tàu Ro-Ro cho thấy mức tiết kiệm nhiên liệu từ 5 đến 20% tùy tuyến gió.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Lắp 2 đến 4 trụ xoay Flettner hoặc cánh buồm cứng điều khiển tự động trên boong tàu chở hàng cỡ vừa và lớn."
+      ],
+      "unchanged": [
+        "Tàu vẫn giữ nguyên hệ thống chân vịt và động cơ diesel chính để duy trì vận tốc hành trình ổn định theo lịch cảng."
+      ],
+      "parameters": [
+        {
+          "name": "Hệ số lực nâng trụ xoay Flettner",
+          "symbol": "C_L",
+          "value": "8",
+          "unit": "không thứ nguyên",
+          "basis": "measured",
+          "uncertainty": "đạt 6 đến 10 khi tỷ số tốc độ quay biên trên gió bằng 3 đến 4",
+          "sourceId": "src-nasa-glenn-propulsion"
+        },
+        {
+          "name": "Tỷ lệ tiết kiệm nhiên liệu thực tế",
+          "symbol": "eta_fuel",
+          "value": "5 đến 20",
+          "unit": "%",
+          "basis": "statistical",
+          "uncertainty": "tùy tuyến đại dương nhiều gió ngang và chiều dài hành trình",
+          "sourceId": "src-owid"
+        },
+        {
+          "name": "Mật độ không khí mặt biển",
+          "symbol": "rho_air",
+          "value": "1,225",
+          "unit": "kg/m^3",
+          "basis": "measured",
+          "sourceId": "src-nasa-glenn-propulsion"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hiệu ứng Magnus (định lý Kutta-Joukowski cho trụ quay có hoàn lưu)",
+      "Phương trình lực nâng và lực cản khí động học F = 0,5 rho v^2 A C",
+      "Cân bằng công suất đẩy chân vịt và lực cản thủy động vỏ tàu"
+    ],
+    "shortAnswer": "Thay vì căng những tấm buồm vải khổng lồ cần hàng chục thủy thủ điều chỉnh dây chằng, nhiều tàu chở hàng viễn dương ngày nay đang gắn những cột trụ đứng tự xoay (rôto Flettner) hoặc cánh buồm cứng dựng đứng như cánh máy bay.\n\nNhờ hiệu ứng Magnus, một trụ xoay nhỏ gọn hứng gió thổi ngang mạn có thể tạo ra lực nâng lớn gấp 5 đến 7 lần cánh buồm truyền thống cùng diện tích. Hệ thống tự động này đóng vai trò động cơ phụ trợ giúp tàu tiết kiệm 5 đến 20% dầu nhiên liệu và giảm hàng nghìn tấn CO2 mỗi năm.",
+    "quickLayer": "Khi một cột trụ cao 35 m quay tròn bằng mô tơ điện nhỏ trong luồng gió biển thổi ngang, lớp không khí sát mặt trụ bị kéo tăng tốc ở một bên và hãm chậm ở bên đối diện. Chênh lệch áp suất sinh ra lực Magnus vuông góc với hướng gió biểu kiến, đẩy con tàu nặng hàng vạn tấn tiến về phía trước.\n\nNgoài rôto Flettner, loại cánh buồm cứng hai mảnh (Wing sail) giống cánh máy bay dựng thẳng đứng cũng tạo lực nâng khí động cao và có thể gập ngang xuống boong khi tàu cập cảng chui qua cầu hoặc nhường chỗ cho cần cẩu hàng.",
+    "exploreLayer": {
+      "intuition": "Nếu bạn từng xem một cú đá phạt vòng cung trong bóng đá, quả bóng xoay tít giữa không trung tự bẻ cong quỹ đạo sang một bên nhờ không khí bám quanh bề mặt quay. Hiện tượng đó chính là hiệu ứng Magnus.\n\nKỹ sư hàng hải Anton Flettner từ thập niên 1920 đã thay thế quả bóng bằng một ống trụ thẳng đứng gắn trên boong tàu. Gió thổi ngang kết hợp với vòng quay mô tơ biến cột trụ trơn láng thành một \"cánh buồm vô hình\" có lực kéo cực mạnh.",
+      "mechanism": "Xét một rôto Flettner cao 35 m, đường kính 5 m (diện tích chiếu 175 m2) gặp gió biểu kiến 12 m/s (khoảng 23 hải lý/giờ). Khi bề mặt trụ quay nhanh gấp 3 lần vận tốc gió, hoàn lưu khí động đẩy hệ số lực nâng C_L lên tới 8, so với chỉ 1,2 đến 1,5 ở cánh buồm vải.\n\nÁp dụng công thức khí động học, một trụ duy nhất tạo lực nâng tới 123,5 kN. Nếu thành phần chiếu theo hướng mũi tàu đạt 70% (khoảng 86 kN) khi tàu chạy 7,5 m/s, trụ này đóng góp tới 645 kW lực đẩy hữu ích, tương đương giảm tải hơn 1,2 MW công suất trục động cơ diesel chính.",
+      "consequences": "Lắp đặt 2 đến 4 rôto Flettner hoặc cánh buồm cứng giúp các tàu chở hàng rời, tàu dầu và tàu chở ô tô (Ro-Ro) cắt giảm 5 đến 20% lượng nhiên liệu đốt nặng (tức tiết kiệm 1.000 đến 3.000 tấn dầu mỗi năm trên mỗi tàu lớn) mà không cần thêm thủy thủ vận hành.\n\nDù vậy, gió đại dương vẫn thay đổi theo mùa và hành trình, đồng thời tàu container xếp chồng hàng cao khó dành diện tích boong cho trụ buồm. Vì vậy công nghệ gió đóng vai trò hệ thống lai hỗ trợ máy chính chứ không đưa ngành hàng hải quay lại kỷ nguyên buồm thuần túy.",
+      "surprisingFinding": "Để quay một cột trụ Flettner khổng lồ cao bằng tòa nhà 10 tầng, mô tơ điện bên trong chỉ tiêu tốn khoảng 30 đến 60 kW điện, nhưng lại giúp tiết kiệm được công suất tương đương hơn 1.000 kW từ động cơ chính nhờ thu hoạch trực tiếp động năng gió."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo định lý Kutta-Joukowski, lực nâng trên mỗi đơn vị chiều dài trụ quay trong dòng khí vận tốc $V_{\\text{app}}$ có hoàn lưu $\\Gamma$ là $L' = \\rho_{\\text{air}} V_{\\text{app}} \\Gamma$. Khi biểu diễn qua hệ số không thứ nguyên với diện tích chiếu $A = H \\cdot D$, lực nâng tổng đạt $F_L = \\frac{1}{2} \\rho_{\\text{air}} V_{\\text{app}}^2 (H D) C_L$, trong đó $C_L$ phụ thuộc tỷ số vận tốc biên $\\alpha = \\frac{\\Omega D}{2 V_{\\text{app}}}$.\n\nTại $\\alpha \\approx 3,5$, thí nghiệm hầm gió cho $C_L \\approx 8$ và hệ số cản $C_D \\approx 2$. Với $H = 35\\text{ m}$, $D = 5\\text{ m}$, $\\rho = 1,225\\text{ kg/m}^3$ và $V_{\\text{app}} = 12\\text{ m/s}$, ta tính được $F_L = 0,5 \\times 1,225 \\times 144 \\times 175 \\times 8 \\approx 123,5\\text{ kN}$. Sau khi trừ thành phần cản theo hướng chạy tàu, lực đẩy tịnh dọc trục tàu vào khoảng $80\\text{ kN}$, tương ứng $600\\text{ kW}$ công suất đẩy ở tốc độ $7,5\\text{ m/s}$.",
+      "sensitivityAndEdgeCases": "Rôto Flettner đạt hiệu quả tối đa khi góc gió biểu kiến nằm trong khoảng 60 đến 120 độ (gió ngang mạn). Nếu tàu chạy ngược gió trực diện (góc dưới 25 độ), lực cản $C_D$ kéo lùi lớn hơn thành phần chiếu lực nâng nên hệ thống tự động dừng quay để giảm cản.\n\nVề mặt hạ tầng cảng biển, trụ buồm phải giới hạn chiều cao tĩnh không (air draft) dưới gầm cầu vượt vịnh hoặc có cơ chế thủy lực gập nghiêng 90 độ nằm sát boong trong vài phút khi cần cẩu container làm việc.",
+      "alternativeScenarios": [
+        "Kịch bản A (Tàu chuyên chở gắn cánh buồm cứng gấp gọn Wing sail): Hoạt động như cánh máy bay đối xứng, đạt tỷ số nâng trên cản L/D cao hơn rôto Flettner ở góc gió chéo mũi và hầu như không tiêu tốn điện quay.",
+        "Kịch bản B (Kết hợp định tuyến thời tiết bằng AI): Hệ thống tự động chỉnh hướng tàu lệch nhẹ vài chục hải lý để đón dải gió mạnh trên Thái Bình Dương hoặc Đại Tây Dương, nâng mức tiết kiệm nhiên liệu từ 8% lên trên 20%."
+      ],
+      "limitations": "Phép tính dùng gió đều ổn định 12 m/s chưa mô phỏng nhiễu động sóng biển làm tàu lắc ngang, hiệu ứng che khuất khí động học khi gắn nhiều trụ quá gần nhau và tổn thất ma sát ổ bi quay."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-014",
+      "title": "Ước tính lực đẩy Magnus từ một trụ Flettner cao 35 m",
+      "modelType": "newtonian",
+      "formulaLatex": "F_L = \\frac{1}{2} \\rho_{\\text{air}} V_{\\text{app}}^2 (H \\cdot D) C_L",
+      "steps": [
+        {
+          "label": "Bước 1: Tính áp suất động của gió biểu kiến 12 m/s",
+          "expression": "q = 0,5 x 1,225 kg/m^3 x (12 m/s)^2",
+          "result": "88,2 Pa (N/m^2)"
+        },
+        {
+          "label": "Bước 2: Nhân với diện tích chiếu 175 m^2 và hệ số nâng C_L = 8",
+          "expression": "F_L = 88,2 x (35 m x 5 m) x 8",
+          "result": "123,5 kN (~12,6 tấn lực)"
+        },
+        {
+          "label": "Bước 3: Quy đổi công suất đẩy ròng dọc trục tàu ở 7,5 m/s",
+          "expression": "P_eff = (0,65 x 123,5 kN) x 7,5 m/s",
+          "result": "~602 kW lực đẩy hữu ích",
+          "note": "Tương đương tiết kiệm ~1,2 MW công suất trục máy chính diesel (tính cả hiệu suất chân vịt ~50%)"
+        }
+      ],
+      "uncertaintyRange": "Công suất đóng góp thực tế dao động 300 đến 900 kW mỗi trụ tùy tốc độ gió 8 đến 15 m/s và góc gió ngang.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (kg/m^3) x (m/s)^2 x m^2 = kg.m/s^2 = N; kết quả khớp với thông số thương mại của rôto Norsepower 35x5 m."
+    },
+    "heroAssetId": "diag-wi-082-freight-energy-intensity",
+    "visualAssetIds": [
+      "diag-wi-082-freight-energy-intensity",
+      "diag-wi-019-dense-air-flight"
+    ],
+    "videoIds": ["XsGin7CFaF8"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu động lực học chất lưu, hoàn lưu dòng khí và cơ chế sinh lực nâng."
+      },
+      {
+        "lessonId": "les-22-03",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ nguyên lý lực đẩy tàu thủy và cân bằng lực cản thủy động."
+      },
+      {
+        "lessonId": "les-02-11",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại lực đẩy nổi Archimedes đỡ toàn bộ trọng lượng tàu hàng vạn tấn."
+      }
+    ],
+    "aliases": [
+      "roto flettner tau cho hang",
+      "hieu ung magnus tau thuy",
+      "canh buom cung wing sail"
+    ],
+    "tags": ["hiệu ứng Magnus", "Flettner rotor", "vận tải biển", "khí động lực học"],
+    "claimIds": ["clm-wi-22-014-a", "clm-wi-22-014-b"],
+    "sourceIds": ["src-nasa-glenn-propulsion", "src-owid", "src-worldbank-data"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-015",
+    "slug": "neu-xe-dien-xuong-deo-dai-khong-co-phanh-tai-sinh-chi-dung-ma-phanh-ma-sat",
+    "question": "Nếu phanh xe ô tô không thể tái sinh điện mà luôn dùng má phanh ma sát trên xe điện xuống đèo dài?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": ["dom-02"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Cơ chế vật lý thực tế giải thích hiện tượng mất phanh quá nhiệt (brake fade) khi đổ đèo",
+    "hypothesisSummary": "Định lượng gánh nặng nhiệt khổng lồ lên hệ thống phanh ma sát cơ khí khi một chiếc xe điện nặng 2,2 tấn đổ đèo dài 15 km mà không có phanh tái sinh hỗ trợ.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Xe điện nặng hơn xe xăng cùng cỡ nên nếu mất phanh tái sinh khi đổ đèo, đĩa phanh chịu tải nhiệt lớn hơn?",
+        "verdictVi": "Chính xác: thế năng m g h tỷ lệ thuận với khối lượng xe, khiến xe điện 2,2 tấn tỏa nhiều nhiệt phanh hơn xe xăng 1,5 tấn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nhiệt độ đĩa phanh thép vượt 500 độ C có thể làm mất ma sát má phanh và đun sôi dầu phanh?",
+        "verdictVi": "Chính xác: nhựa má phanh hóa khí gây trượt (brake fade) và dầu phanh sôi sinh bọt hơi nén được làm hẫng bàn đạp (vapor lock).",
+        "isPlausible": true
+      },
+      {
+        "label": "Phanh tái sinh trên xe điện vừa giữ mát đĩa phanh đèo dốc vừa thu hồi 15 đến 25% điện khi đi phố?",
+        "verdictVi": "Đúng thực tế: mô tơ đảo thành máy phát thu hồi 60 đến 70% động năng hãm về pin.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Vô hiệu hóa hoàn toàn phanh tái sinh của xe điện nặng 2.200 kg trong chuyến đổ đèo dài 15 km, hạ độ cao 1.000 m."
+      ],
+      "unchanged": [
+        "Giữ nguyên định luật bảo toàn năng lượng, gia tốc trọng trường 9,81 m/s^2 và kích thước 4 đĩa phanh thép tổng khối lượng 32 kg."
+      ],
+      "parameters": [
+        {
+          "name": "Khối lượng toàn tải xe điện",
+          "symbol": "m",
+          "value": "2.200",
+          "unit": "kg",
+          "basis": "statistical",
+          "uncertainty": "khoảng 1.800 đến 2.600 kg tùy mẫu sedan hoặc SUV điện",
+          "sourceId": "src-wi-03"
+        },
+        {
+          "name": "Độ cao hạ dốc đèo",
+          "symbol": "Delta_h",
+          "value": "1.000",
+          "unit": "m",
+          "basis": "assumed",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Nhiệt dung riêng đĩa gang thép",
+          "symbol": "c_iron",
+          "value": "460",
+          "unit": "J/(kg.K)",
+          "basis": "measured",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Hiệu suất phanh tái sinh về pin",
+          "symbol": "eta_regen",
+          "value": "65",
+          "unit": "%",
+          "basis": "measured",
+          "uncertainty": "thường đạt 60 đến 70% trên hệ truyền động hiện đại",
+          "sourceId": "src-wi-03"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật bảo toàn năng lượng: thế năng trọng trường chuyển hóa thành nhiệt hoặc điện",
+      "Công thức truyền nhiệt Q = m c Delta T và đối lưu làm mát đĩa phanh",
+      "Cảm ứng điện từ Faraday trong động cơ đồng bộ vận hành ở chế độ máy phát"
+    ],
+    "shortAnswer": "Mỗi khi xe lao xuống một con đèo cao 1.000 m, lực hấp dẫn giải phóng tới gần 22 triệu joule năng lượng muốn đẩy chiếc xe điện nặng 2,2 tấn tăng tốc mất kiểm soát. Nếu phanh tái sinh ngừng hoạt động, toàn bộ công suất hãm tương đương hàng chục chiếc ấm siêu tốc chạy liên tục phải đổ thẳng vào bốn đĩa phanh sắt nhỏ bé.\n\nChỉ sau vài phút rà phanh liên tục, đĩa phanh nóng đỏ vượt 500 độ C, làm má phanh mất độ bám (brake fade) và dầu phanh sôi sục sinh bọt khí khiến đạp phanh lún tận sàn mà xe vẫn lao đi. Phanh tái sinh chính là cứu tinh vừa giữ phanh cơ mát rượi vừa nạp lại điện cho pin.",
+    "quickLayer": "Một chiếc xe điện nặng 2.200 kg xuống đèo hạ độ cao 1.000 m giải phóng 21,58 MJ (khoảng 6 kWh) thế năng. Trừ phần lực cản gió và lăn khoảng 20%, hệ thống phanh vẫn phải tiêu tán 17,3 MJ trong suốt 18 phút xuống dốc ở 50 km/h, tức công suất nhiệt trung bình 16 kW liên tục.\n\nDù gió giúp tản bớt nhiệt, đĩa phanh thép chỉ nặng khoảng 32 kg vẫn nhanh chóng quá nhiệt, gây hiện tượng mất phanh nhiệt và sôi dầu phanh. Nhờ phanh tái sinh thu hồi 60 đến 70% năng lượng này ngược vào pin, xe điện đổ đèo êm ái và tiết kiệm thêm 15 đến 25% điện năng khi đi phố.",
+    "exploreLayer": {
+      "intuition": "Hãy xoa hai lòng bàn tay thật mạnh vào nhau trong 10 giây: bạn sẽ thấy tay nóng ran vì lực ma sát đã biến cơ năng thành nhiệt năng. Bốn cụm phanh đĩa trên ô tô cũng hoạt động y hệt vậy mỗi khi bạn đạp bàn đạp phanh.\n\nKhi đi đường bằng, mỗi cú dừng đèn đỏ chỉ kéo dài vài giây nên đĩa phanh kịp nguội giữa các ngã tư. Nhưng khi đổ đèo dốc liên tục suốt 20 phút không nghỉ, nhiệt lượng tích tụ nhanh hơn tốc độ gió thổi làm mát và đẩy cụm phanh vào giới hạn đỏ lửa.",
+      "mechanism": "Thế năng hấp dẫn bằng m g h tỷ lệ thuận với khối lượng xe, nên xe điện mang bộ pin nặng 400 đến 600 kg tích trữ nhiều thế năng hơn xe xăng cùng phân khúc. Không có lực cản nén máy (hãm động cơ bằng hộp số thấp) như xe xăng, nếu mất phanh tái sinh thì mọi áp lực dồn hết lên má phanh.\n\nỞ 500 đến 700 độ C, chất kết dính hữu cơ trong má phanh bốc hơi tạo một lớp đệm khí mỏng giữa má và đĩa làm hệ số ma sát tụt dốc (brake fade). Nguy hiểm hơn, nhiệt truyền qua pít tông kẹp phanh đun sôi dầu phanh (ngưỡng sôi ẩm chỉ khoảng 155 độ C), tạo bọt hơi nén được làm mất áp suất thủy lực.",
+      "consequences": "Trong thực tế, phanh tái sinh chuyển mô tơ điện thành máy phát hãm xe bằng từ trường không tiếp xúc, thu hồi tới 60 đến 70% động năng hãm nạp lại vào khối pin. Trên chuyến đổ đèo hạ độ cao 1.000 m, xe điện chẳng những giữ đĩa phanh mát nguyên mà còn tăng thêm vài phần trăm pin miễn phí.\n\nTuy nhiên, một tình huống biên thực tế rất dễ gặp là sạc đầy 100% pin ở trạm nghỉ trên đỉnh đèo. Lúc này bộ quản lý pin (BMS) buộc phải cắt giảm phanh tái sinh để chống quá áp, buộc tài xế phải giảm tốc độ chủ động và chú ý bảo vệ má phanh.",
+      "surprisingFinding": "Ở các xe tải khai thác mỏ chạy điện khổng lồ chở nặng từ đỉnh núi xuống nhà máy chế biến dưới thung lũng, lượng điện thu hồi từ phanh tái sinh lúc đổ đèo chở đầy hàng nhiều đến mức đủ cho xe chạy rỗng quay ngược lên đỉnh núi mà hầu như không cần cắm sạc."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Thế năng giải phóng khi xe khối lượng $m = 2.200\\text{ kg}$ hạ độ cao $\\Delta h = 1.000\\text{ m}$ là $\\Delta E_p = m g \\Delta h = 2.200 \\times 9,81 \\times 1.000 \\approx 21,58\\text{ MJ}$ ($\\approx 6,0\\text{ kWh}$). Ở tốc độ $v = 50\\text{ km/h} = 13,9\\text{ m/s}$ trên dốc dài $15\\text{ km}$, lực cản khí động và ma sát lăn tiêu tán khoảng $20\\%$, để lại $Q_{\\text{brake}} \\approx 17,26\\text{ MJ}$ cần hãm trong $t = 1.080\\text{ s}$, ứng với công suất hãm liên tục $P_{\\text{brake}} \\approx 16,0\\text{ kW}$.\n\nNếu bốn đĩa phanh có tổng khối lượng $m_{\\text{rotor}} = 32\\text{ kg}$ và nhiệt dung riêng $c = 460\\text{ J/(kg}\\cdot\\text{K)}$, độ tăng nhiệt độ đoạn nhiệt lý thuyết là $\\Delta T = \\frac{17,26 \\times 10^6}{32 \\times 460} \\approx 1.173\\text{ K}$. Ngay cả khi đối lưu gió tản được $65\\%$ lượng nhiệt trong $18\\text{ phút}$, phần nhiệt giữ lại vẫn đẩy đĩa phanh vượt ngưỡng $400$ đến $550^\\circ\\text{C}$ và làm dầu phanh quá ngưỡng sôi.",
+      "sensitivityAndEdgeCases": "Nếu tài xế giảm tốc độ xuống còn $30\\text{ km/h}$, thời gian đổ đèo kéo dài lên $30\\text{ phút}$, công suất sinh nhiệt tức thời giảm còn $9,6\\text{ kW}$ giúp đối lưu không khí giải nhiệt tốt hơn, dù tổng năng lượng vẫn gần như giữ nguyên.\n\nNgoài trường hợp pin đầy $100\\%$ ở đỉnh đèo, pin bị lạnh sâu dưới $0^\\circ\\text{C}$ cũng khiến BMS giới hạn dòng sạc tái sinh để tránh mạ kim loại lithium lên cực âm. Một số xe điện hiệu năng cao trang bị chế độ kết hợp phanh cơ khí hoặc điện trở xả nhiệt để bù lực hãm khi pin đầy.",
+      "alternativeScenarios": [
+        "Kịch bản A (Xe động cơ đốt trong chuyển về số thấp khi đổ đèo): Dùng lực cản nén khí trong xi lanh để hãm bớt xe, tỏa nhiệt qua két nước làm mát động cơ thay vì dồn toàn bộ vào má phanh.",
+        "Kịch bản B (Xe điện có pin còn trống dưới 85%): Phanh tái sinh thu hồi khoảng 3 đến 4 kWh điện năng, giúp đĩa phanh gần như giữ ở nhiệt độ môi trường và kéo dài tuổi thọ má phanh vượt 150.000 km."
+      ],
+      "limitations": "Mô hình tính nhiệt tập trung cho toàn bộ 4 đĩa phanh chưa tách sự phân bổ lực phanh dồn về cầu trước (khoảng 70% tải nhiệt tập trung ở 2 đĩa trước), nên đĩa trước thực tế nóng nhanh hơn mức trung bình."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-015",
+      "title": "Tính tải nhiệt đổ đèo 1.000 m lên đĩa phanh khi không có phanh tái sinh",
+      "modelType": "thermodynamic",
+      "formulaLatex": "Q_{\\text{brake}} = (1 - \\alpha_{\\text{drag}}) m g \\Delta h \\quad ; \\quad \\Delta T_{\\text{adiabatic}} = \\frac{Q_{\\text{brake}}}{m_{\\text{rotor}} c}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính tổng thế năng trọng trường giải phóng",
+          "expression": "E_p = 2.200 kg x 9,81 m/s^2 x 1.000 m",
+          "result": "21,58 MJ (~6,0 kWh)"
+        },
+        {
+          "label": "Bước 2: Trừ 20% lực cản gió và lăn để ra nhiệt tải phanh",
+          "expression": "Q_brake = 0,80 x 21,58 MJ ; P = 17,26 MJ / 1.080 s",
+          "result": "17,26 MJ (công suất liên tục ~16,0 kW)"
+        },
+        {
+          "label": "Bước 3: Đối chiếu độ tăng nhiệt nếu đối lưu tản 65% nhiệt",
+          "expression": "Delta_T = (0,35 x 17,26 x 10^6) / (32 kg x 460 J/kg.K)",
+          "result": "+410 độ C (vượt 440 độ C bề mặt đĩa)",
+          "note": "Trên hai đĩa trước gánh 70% tải phanh, nhiệt độ dễ vượt 550 độ C gây sôi dầu phanh và brake fade"
+        }
+      ],
+      "uncertaintyRange": "Nhiệt độ đĩa thực tế dao động 380 đến 650 độ C tùy hình học cánh tản nhiệt, tốc độ gió và tỷ lệ rà phanh ngắt quãng hay liên tục.",
+      "independentCheck": "Kiểm chứng thứ nguyên: (kg.m/s^2.m) / (kg . J/kg.K) = J / (J/K) = K; mức công suất hãm 16 kW liên tục tương đương công suất nhiệt của 8 bếp từ đôi."
+    },
+    "heroAssetId": "diag-wi-014-no-friction-stop",
+    "visualAssetIds": [
+      "diag-wi-014-no-friction-stop",
+      "diag-wi-047-ev-grid-shift"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-21",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu cơ chế động cơ đồng bộ nam châm vĩnh cửu đảo chiều làm máy phát trong phanh tái sinh."
+      },
+      {
+        "lessonId": "les-22-24",
+        "relation": "applies_principle",
+        "noteVi": "Xem vai trò hệ thống phanh thủy lực, ABS và ma sát lốp khi xử lý tình huống dốc trơn."
+      },
+      {
+        "lessonId": "les-22-22",
+        "relation": "contrasts_case",
+        "noteVi": "Tìm hiểu giới hạn sạc của pin LFP/NMC và lý do BMS hạn chế phanh tái sinh khi pin đầy 100%."
+      }
+    ],
+    "aliases": [
+      "xe dien do deo mat phanh tai sinh",
+      "qua nhiet mat phanh brake fade",
+      "hieu suat phanh tai sinh xe dien"
+    ],
+    "tags": ["phanh tái sinh", "xe điện", "brake fade", "bảo toàn năng lượng"],
+    "claimIds": ["clm-wi-22-015-a", "clm-wi-22-015-b"],
+    "sourceIds": ["src-wi-16", "src-wi-03", "src-wi-27"],
+    "cautionNotice": "Lưu ý an toàn giao thông thực tế: Không rà phanh chân liên tục khi đổ đèo dốc dài để tránh quá nhiệt mất phanh và sôi dầu phanh; hãy tận dụng phanh tái sinh (chưa sạc pin 100% ở đỉnh đèo) hoặc về số thấp trên xe xăng.",
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-016",
+    "slug": "neu-hai-doan-tau-cao-toc-300-km-h-tranh-nhau-trong-duong-ham-hep",
+    "question": "Nếu hai đoàn tàu cao tốc 300 km/h chạy ngược chiều lướt sát qua nhau bên trong đường hầm hẹp?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-22"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện tượng khí động học hầm hẹp có thật thúc đẩy thiết kế mũi tàu mỏ vịt Shinkansen",
+    "hypothesisSummary": "Khám phá vật lý sóng nén pít tông, sóng vi áp suất cửa hầm và xung áp suất ngang khi hai đoàn tàu cao tốc 300 km/h lao vào và cắt ngang nhau trong đường hầm hẹp.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Tàu chạy 300 km/h trong hầm hẹp gây ra tiếng nổ lớn ở cửa hầm đối diện dù tàu còn chưa chạy tới gần cửa đó?",
+        "verdictVi": "Đúng vật lý: sóng nén pít tông chạy trước tàu với vận tốc âm thanh 343 m/s (gấp 4 lần tốc độ tàu) và phát xung nổ tại cửa ra.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu khoang hành khách không bọc kín khí, khoảnh khắc hai tàu lướt qua nhau trong hầm sẽ gây ù tai đau nhức đột ngột?",
+        "verdictVi": "Chính xác: xung áp suất đổi dấu vài kilopascal trong dưới 0,5 giây tương đương thay đổi độ cao vài trăm mét tức thời.",
+        "isPlausible": true
+      },
+      {
+        "label": "Vuốt dài mũi tàu kiểu mỏ vịt (Shinkansen) là để làm tàu chạy vượt tốc độ âm thanh trong hầm?",
+        "verdictVi": "Không đúng: tàu vẫn chạy dưới âm (~Mach 0,24), mũi dài nhằm kéo giãn độ dốc áp suất dP/dt để triệt tiêu tiếng nổ cửa hầm.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Hai đoàn tàu cao tốc chạy 300 km/h (83,3 m/s) theo hai chiều ngược nhau gặp nhau bên trong một đường hầm bê tông đơn ống hẹp."
+      ],
+      "unchanged": [
+        "Không khí ở áp suất chuẩn 101,3 kPa với tốc độ âm thanh 343 m/s; giữ nguyên động lực học chất khí chịu nén một chiều trong ống hầm."
+      ],
+      "parameters": [
+        {
+          "name": "Vận tốc mỗi đoàn tàu",
+          "symbol": "v_train",
+          "value": "83,3",
+          "unit": "m/s",
+          "basis": "assumed",
+          "uncertainty": "tương đương 300 km/h (~Mach 0,243)",
+          "sourceId": "src-wi-15"
+        },
+        {
+          "name": "Tốc độ lan truyền sóng nén trong hầm",
+          "symbol": "c_sound",
+          "value": "343",
+          "unit": "m/s",
+          "basis": "measured",
+          "sourceId": "src-wi-15"
+        },
+        {
+          "name": "Tỷ lệ chắn tiết diện hầm (Blockage ratio)",
+          "symbol": "beta",
+          "value": "0,20",
+          "unit": "không thứ nguyên",
+          "basis": "statistical",
+          "uncertainty": "thường từ 0,15 đến 0,25 ở hầm đường sắt cao tốc",
+          "sourceId": "src-nasa-glenn-propulsion"
+        },
+        {
+          "name": "Biên độ xung áp suất khi tránh tàu",
+          "symbol": "Delta_P",
+          "value": "2,0 đến 4,0",
+          "unit": "kPa",
+          "basis": "measured",
+          "sourceId": "src-nasa-glenn-propulsion"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phương trình truyền sóng nén một chiều trong ống với tốc độ âm thanh c",
+      "Sự dựng dốc phi tuyến của sóng áp suất biên độ hữu hạn (sóng vi áp suất)",
+      "Phương trình Bernoulli bất ổn định cho dòng chảy hẹp quanh thân tàu"
+    ],
+    "shortAnswer": "Khi một đoàn tàu 300 km/h lao vào đường hầm hẹp, không khí phía trước không kịp tản ra hai bên nên bị mũi tàu đẩy đi như một chiếc pít tông trong xi lanh. Làn sóng nén chạy vọt trước mũi tàu ở vận tốc âm thanh 343 m/s và dựng dốc dần dọc thân hầm, nổ \"bùm\" như tiếng sấm ở tận miệng hầm phía bên kia làm rung cửa kính nhà dân.\n\nKhi hai đoàn tàu lướt ngược chiều qua nhau ở tốc độ tương đối 600 km/h, áp suất quanh thân tàu giật tăng rồi tụt nhanh vài kilopascal trong nửa giây. Đó là lý do tàu Shinkansen phải có mũi mỏ vịt dài tới 15 m và khoang khách phải kín khí tuyệt đối.",
+    "quickLayer": "Ngoài trời thoáng đãng, dòng khí dễ dàng tách sang hai bên mũi tàu. Nhưng khi chui vào hầm bê tông có tỷ lệ chắn tiết diện khoảng 20%, khí bị nhốt phía trước mũi tàu tạo thành sóng nén lan đi với vận tốc âm thanh 343 m/s. Do vận tốc truyền sóng ở đỉnh áp cao nhanh hơn chân sóng, dốc sóng dựng đứng dần trên nền hầm cứng và bức xạ thành tiếng nổ trầm (sóng vi áp suất) khi thoát ra cửa hầm.\n\nĐồng thời, hai tàu gặp nhau trong hầm hẹp gây xung giật áp suất 2 đến 4 kPa làm ù tai nếu không bịt kín khoang và tạo lực hút ngang thoáng qua giữa hai thân tàu.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đứng chờ ở đầu bên kia một đường ống dài vài kilomet trong khi một chiếc ô tô chạy cực nhanh lao vào đầu ống đối diện. Ngay cả khi chiếc xe vẫn còn ở sâu bên trong, bạn sẽ nghe thấy một tiếng \"pụp\" trầm mạnh dội ra từ miệng ống trước khi thấy đèn pha.\n\nTrong đường sắt cao tốc, hiện tượng \"hiệu ứng pít tông\" đó mạnh đến mức từng khiến cư dân sống gần cửa hầm Shinkansen Nhật Bản giật mình vì tiếng nổ tần số thấp mỗi khi tàu đi qua.",
+      "mechanism": "Dù tốc độ 300 km/h (83,3 m/s) chỉ bằng khoảng một phần tư tốc độ âm thanh, cột khí bị đẩy dồn trong không gian hẹp truyền sóng áp suất đi trước ở 343 m/s. Khi hai đoàn tàu ngược chiều gặp nhau bên trong hầm, mũi mỗi tàu vừa đối diện sóng nén của tàu kia vừa bóp hẹp khe hở dòng khí đi qua giữa hai thành tàu.\n\nDòng khí lọt qua khe hẹp tăng tốc vọt làm áp suất tụt mạnh theo nguyên lý Bernoulli rồi bật tăng trở lại ngay khi đuôi tàu đi qua. Độ biến thiên áp suất đạt 2 đến 4 kPa chỉ trong 0,3 đến 0,5 giây, tương đương đưa tai hành khách lên xuống độ cao 300 m trong chớp mắt.",
+      "consequences": "Để giải quyết bài toán kép này, kỹ sư Nhật Bản đã lấy cảm hứng từ chiếc mỏ nhọn thuôn dài của chim bói cá khi lao thẳng xuống mặt nước không bắn tia nước. Mũi tàu Shinkansen hiện đại kéo dài từ 12 đến 15 m giúp tăng tiết diện tàu một cách êm ái, làm giảm tốc độ biến thiên áp suất dP/dt ngay từ lúc mũi chạm cửa hầm.\n\nBên cạnh đó, các tuyến đường sắt cao tốc thế hệ mới kết hợp lắp ống chụp giảm áp có khe thoát khí ở hai đầu hầm, bọc kín áp suất toàn bộ toa tàu và đóng van thông gió tự động lúc qua hầm để bảo vệ màng nhĩ hành khách.",
+      "surprisingFinding": "Nhờ áp suất nén ban đầu chạy nhanh hơn chân sóng một chút dọc theo nhiều kilomet hầm bê tông phẳng mịn, một làn sóng áp suất ban đầu hoàn toàn êm dịu vẫn có thể tự \"gấp nếp\" thành mặt sóng dốc đứng gây tiếng nổ lớn ở đầu ra nếu nền hầm không có đá dăm tiêu âm."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo xấp xỉ khí động một chiều trong hầm có tỷ lệ chắn tiết diện $\\beta = A_{\\text{train}}/A_{\\text{tunnel}}$ và số Mach tàu $M = v/c$, biên độ sóng nén đầu tiên hình thành khi mũi tàu vào hầm xấp xỉ $\\Delta P_1 \\approx \\rho c v \\cdot \\frac{\\beta}{(1-\\beta)^2} \\cdot \\frac{1}{1+M}$ (với các hệ số hình học mũi tàu). Với $\\rho = 1,225\\text{ kg/m}^3$, $c = 343\\text{ m/s}$, $v = 83,3\\text{ m/s}$ và $\\beta = 0,20$, xung tăng áp ban đầu đạt cỡ $1,5$ đến $2,2\\text{ kPa}$.\n\nÁp suất sóng vi áp suất bức xạ ra ngoài cửa hầm ra cách đó khoảng cách $r$ tỷ lệ thuận với đạo hàm theo thời gian của mặt sóng đến cửa hầm: $p_{\\text{micro}}(r) \\propto \\frac{A_{\\text{tunnel}}}{c r} \\left(\\frac{\\partial P}{\\partial t}\\right)_{\\text{exit}}$. Kéo dài mũi tàu thêm chiều dài $L_{\\text{nose}}$ làm giảm $(\\partial P/\\partial t)_0$ theo $1/L_{\\text{nose}}$, kìm hãm quá trình dựng dốc phi tuyến dọc hầm.",
+      "sensitivityAndEdgeCases": "Nếu tốc độ tàu tăng từ $300\\text{ km/h}$ lên $350\\text{ km/h}$ ($97,2\\text{ m/s}$), biên độ áp suất ban đầu tăng hơn $30\\%$ và tốc độ dựng dốc sóng phi tuyến nhanh hơn hẳn, đòi hỏi tiết diện hầm rộng hơn (từ $60\\text{ m}^2$ lên $80$ đến $100\\text{ m}^2$) để giữ $\\beta < 0,15$.\n\nĐáng chú ý, trên tuyến đường ray rải đá dăm (ballasted track), các khe hở giữa lớp đá hấp thụ và phân tán một phần năng lượng sóng, làm mặt sóng ít bị dựng dốc hơn so với đường ray bản bê tông nhẵn phẳng (slab track).",
+      "alternativeScenarios": [
+        "Kịch bản A (Đào hai ống hầm đơn riêng biệt cho mỗi chiều): Loại bỏ hoàn toàn xung gặp tàu ngược chiều tốc độ tương đối 600 km/h và lực xô ngang giữa hai đoàn tàu, dù chi phí đào hầm tăng thêm.",
+        "Kịch bản B (Lắp ống chụp thông hơi giảm áp tại cửa hầm): Các cửa sổ mở dần dọc theo 30 đến 50 m trước miệng hầm cho phép một phần khối khí nén thoát sớm ra ngoài, triệt tiêu tới hơn 50% tiếng nổ cửa hầm."
+      ],
+      "limitations": "Phân tích một chiều bỏ qua xoáy rối ba chiều quanh đầu toa và khoảng hở gầm tàu, vốn cần mô phỏng số CFD đầy đủ cho từng biên dạng mũi tàu cụ thể."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-016",
+      "title": "Tính tốc độ truyền sóng pít tông và chênh lệch thời gian tới cửa hầm",
+      "modelType": "newtonian",
+      "formulaLatex": "t_{\\text{wave}} = \\frac{L_{\\text{tunnel}}}{c_{\\text{sound}}} \\quad ; \\quad \\Delta t_{\\text{lead}} = L_{\\text{tunnel}}\\left(\\frac{1}{v_{\\text{train}}} - \\frac{1}{c_{\\text{sound}}}\\right)",
+      "steps": [
+        {
+          "label": "Bước 1: Quy đổi vận tốc tàu 300 km/h sang m/s và số Mach",
+          "expression": "v_train = 300 / 3,6 ; M = 83,33 / 343",
+          "result": "83,33 m/s (Mach 0,243)"
+        },
+        {
+          "label": "Bước 2: Thời gian sóng nén truyền qua hầm dài 3.000 m",
+          "expression": "t_wave = 3.000 m / 343 m/s ; t_train = 3.000 / 83,33",
+          "result": "Sóng tới sau 8,75 s (tàu mất 36,0 s)",
+          "note": "Sóng vi áp suất nổ tại cửa hầm đối diện sớm hơn khi tàu ra tới nơi tới 27,25 giây"
+        },
+        {
+          "label": "Bước 3: Quy đổi mức xung áp suất 3 kPa sang độ cao tương đương",
+          "expression": "Delta_h = 3.000 Pa / (1,225 kg/m^3 x 9,81 m/s^2)",
+          "result": "~250 m thay đổi độ cao tức thời",
+          "note": "Giải thích vì sao khoang tàu bắt buộc phải kín áp suất để bảo vệ tai hành khách"
+        }
+      ],
+      "uncertaintyRange": "Biên độ xung áp suất trong hầm thực tế từ 1,5 đến 4,5 kPa tùy tỷ lệ chắn hầm beta từ 0,12 đến 0,25 và độ dài mũi tàu.",
+      "independentCheck": "Kiểm chứng thứ nguyên: m / (m/s) = s và Pa / (kg/m^3 . m/s^2) = m; khớp với dữ liệu đo áp suất đường hầm Shinkansen."
+    },
+    "heroAssetId": "diag-wi-023-sound-speed-medium",
+    "visualAssetIds": [
+      "diag-wi-023-sound-speed-medium",
+      "diag-wi-046-underground-streets",
+      "diag-wi-100-doppler-mach-05"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại bản chất sóng nén âm thanh và tốc độ lan truyền áp suất trong không khí."
+      },
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "applies_principle",
+        "noteVi": "Vận dụng động lực học chất lưu và phương trình Bernoulli cho dòng khí qua khe hẹp."
+      },
+      {
+        "lessonId": "les-22-06",
+        "relation": "contrasts_case",
+        "noteVi": "Tìm hiểu thiết kế hạ tầng đường hầm và các giải pháp thông áp công trình ngầm."
+      }
+    ],
+    "aliases": [
+      "tau cao toc 300 km h qua ham hep",
+      "song vi ap suat cua ham shinkansen",
+      "mui tau mo vit chim boi ca"
+    ],
+    "tags": ["sóng vi áp suất", "hiệu ứng pít tông", "Shinkansen", "khí động lực học"],
+    "claimIds": ["clm-wi-22-016-a", "clm-wi-22-016-b"],
+    "sourceIds": ["src-wi-15", "src-nasa-glenn-propulsion", "src-wi-12"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-017",
+    "slug": "neu-khinh-khi-cau-cho-hang-khong-lo-canh-tranh-voi-xe-tai-duong-dai",
+    "question": "Nếu một khinh khí cầu chở hàng khổng lồ quay trở lại cạnh tranh với xe tải đường dài ngày nay?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": ["dom-02", "dom-16"],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Khả thi về nguyên lý lực đẩy Archimedes nhưng bị giới hạn bởi thể tích khổng lồ và gió",
+    "hypothesisSummary": "Đánh giá quy mô thể tích heli, lực cản gió ngang khi neo đậu và bài toán đối trọng khi dỡ hàng nếu đưa khinh khí cầu chở hàng quay lại cạnh tranh với xe tải nặng đường dài.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Một triệu lít khí heli (1.000 m3) chỉ nâng được khoảng 1 tấn tổng khối lượng cả vỏ tàu lẫn hàng?",
+        "verdictVi": "Chính xác: hiệu mật độ không khí và heli là 1,05 kg/m3, nên 1.000 m3 chỉ tạo lực nâng ròng ~1,05 tấn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khinh khí cầu chở 30 tấn hàng sẽ nhỏ gọn bằng chiếc xe container và dễ dàng đỗ ở bãi kho thông thường?",
+        "verdictVi": "Không khả thi: nó phải dài hơn 120 m, cao bằng tòa nhà 8 tầng và hứng lực gió ngang hơn 20 tấn khi bốc dỡ.",
+        "isPlausible": false
+      },
+      {
+        "label": "Ngay khi cẩu 30 tấn hàng xuống đất, khinh khí cầu phải bơm ngay 30 tấn nước đối trọng để không vọt lên trời?",
+        "verdictVi": "Đúng nguyên lý Archimedes: mất tải trọng nặng 30 tấn tạo ra 30 tấn lực nâng dư tức thì cần bù trừ.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Chế tạo đội khinh khí cầu heli chở 30 tấn hàng hóa hữu ích (ngang một xe đầu kéo hạng nặng) cạnh tranh trên các tuyến vận tải đất liền."
+      ],
+      "unchanged": [
+        "Mật độ không khí mực nước biển 1,225 kg/m3, khí heli 0,1785 kg/m3 và gia tốc trọng trường 9,81 m/s^2."
+      ],
+      "parameters": [
+        {
+          "name": "Lực nâng Archimedes ròng của heli",
+          "symbol": "b_He",
+          "value": "1,046",
+          "unit": "kg/m^3",
+          "basis": "derived",
+          "uncertainty": "khoảng 1 kg mỗi 1.000 lít ở mực nước biển",
+          "sourceId": "src-wi-12"
+        },
+        {
+          "name": "Thể tích heli cho 30 tấn hàng ròng",
+          "symbol": "V_env",
+          "value": "65.000",
+          "unit": "m^3",
+          "basis": "derived",
+          "uncertainty": "tổng khối lượng cất cánh ~65 tấn với ~50% là vỏ, khung và nhiên liệu",
+          "sourceId": "src-wi-12"
+        },
+        {
+          "name": "Tải trọng gió ngang ở 15 m/s",
+          "symbol": "F_wind",
+          "value": "207",
+          "unit": "kN",
+          "basis": "derived",
+          "uncertainty": "tương đương ~21 tấn lực ngang tác dụng lên thân dài 130 m",
+          "sourceId": "src-nasa-glenn-propulsion"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật Archimedes về lực đẩy nổi trong chất khí F_b = (rho_air-rho_He) g V",
+      "Lực cản khí động học F_D = 0,5 rho v^2 C_D A",
+      "Quy luật tỷ lệ diện tích bình phương và thể tích lập phương"
+    ],
+    "shortAnswer": "Khinh khí cầu nghe như giấc mơ vận tải bay êm không cần đường băng, nhưng vật lý lại đặt ra một giới hạn khắc nghiệt: 1 mét khối không khí chỉ nặng hơn 1 kg, nên 1 triệu lít khí heli tối đa chỉ nâng nổi khoảng 1 tấn tổng khối lượng.\n\nĐể chở 30 tấn hàng ngang một chiếc xe tải container, khinh khí cầu phải phình to bằng cả một sân vận động dài hơn 120 m. Với thân vỏ đồ sộ đó, chỉ một cơn gió ngang 54 km/h lúc bốc dỡ cũng tạo lực xô tới 21 tấn, khiến việc vận hành hàng ngày cực kỳ mong manh so với xe tải đường bộ.",
+    "quickLayer": "Lực đẩy nổi trong nước lớn gấp gần 800 lần trong không khí, đó là lý do tàu thủy chở hàng vạn tấn gọn hơn nhiều so với tàu bay khí cầu. Một khí cầu chở 30 tấn hàng cần vỏ bao khoảng 65.000 m3 khí heli để nâng cả trọng lượng bản thân lẫn hàng hóa.\n\nNgoài kích thước khổng lồ rất tốn mặt bằng neo đậu và cực kỳ nhạy cảm trước gió giật, khí cầu còn gặp bài toán đối trọng khi dỡ hàng, tốc độ bay chậm (100 đến 130 km/h) và chi phí nạp khí heli không tái tạo lên tới hàng triệu USD.",
+    "exploreLayer": {
+      "intuition": "Hãy thử nhúng một quả bóng bay chứa không khí xuống chậu nước: nước đặc nên đẩy quả bóng bật lên rất mạnh. Nhưng khi thả quả bóng bơm khí heli lên trời, không khí loãng hơn nước tới 800 lần nên lực đẩy chỉ vừa đủ nhấc một dải ruy băng nhẹ.\n\nVì sự chênh lệch mật độ giữa không khí và heli chỉ có 1,05 gam mỗi lít, muốn nhấc một chiếc xe tải hàng 30 tấn lên không trung đòi hỏi một túi khí khổng lồ lớn gấp nhiều lần cả tòa nhà chung cư.",
+      "mechanism": "Ở mực nước biển, lực nâng ròng của heli là 1,046 kg/m3, nhưng vỏ composite, động cơ, hệ thống lái và nhiên liệu đã ngốn khoảng một nửa tổng sức nâng. Do đó cần tới 60.000 đến 75.000 m3 heli cho 30 tấn hàng hữu ích, tạo ra thân khí cầu dài khoảng 130 m và đường kính 30 m.\n\nDiện tích chắn gió ngang tới 3.000 m2 biến con tàu thành một cánh buồm khổng lồ. Khi có gió giật 15 m/s (54 km/h), lực xô ngang vượt 200 kN (~21 tấn). Đáng ngại hơn, ngay khi cẩu 30 tấn hàng ra khỏi khoang, tàu lập tức bị nhẹ đi 30 tấn và muốn phóng vọt lên trời nếu không bơm gấp 30 tấn nước đối trọng vào khoang.",
+      "consequences": "Trên mọi hành lang đã có đường cao tốc hoặc đường sắt, xe tải và tàu hỏa áp đảo tuyệt đối khinh khí cầu về tốc độ xoay vòng, khả năng chạy xuyên bão gió, chi phí đầu tư và mật độ bến bãi.\n\nDo vậy các mẫu khinh khí cầu lai (hybrid airship) thế hệ mới kết hợp lực nâng cánh thân khí động với túi khí heli không nhằm cạnh tranh với xe tải đường dài, mà nhắm vào thị trường ngách: chở tua bin gió hoặc máy móc nặng tới vùng băng giá, sa mạc hay đảo xa thiếu đường bộ.",
+      "surprisingFinding": "Khí heli là tài nguyên không thể tự tổng hợp rẻ tiền trên công nghiệp mà được tách từ mỏ khí đốt tự nhiên và có thể thoát khỏi khí quyển Trái Đất vào vũ trụ khi rò rỉ. Chỉ riêng chi phí bơm đầy heli cho một chiếc khí cầu chở 30 tấn hàng đã tốn khoảng 2 đến 3 triệu USD."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo định luật Archimedes, lực nâng ròng tổng cộng của bao khí thể tích $V$ chứa heli là $M_{\\text{gross}} = (\\rho_{\\text{air}}-\\rho_{\\text{He}}) V = (1,225-0,1785) V \\approx 1,0465 V$ (tính bằng kg khi $V$ tính bằng $\\text{m}^3$). Với hệ số tải hữu ích $f_{\\text{pay}} \\approx 0,46$ (54% còn lại là vỏ bao, khoang hàng, động cơ, nhiên liệu và hệ thống ballast), tải trọng $30.000\\text{ kg}$ đòi hỏi $V = \\frac{30.000}{0,46 \\times 1,0465} \\approx 62.320\\text{ m}^3$.\n\nNếu thiết kế dạng khí động thuôn với tỷ lệ dài/rộng $4,3:1$ ($L \\approx 130\\text{ m}$, $D \\approx 30\\text{ m}$), diện tích chiếu mặt bên $A_{\\text{side}} \\approx 3.000\\text{ m}^2$. Với hệ số cản ngang $C_D \\approx 0,5$ và gió $v_w = 15\\text{ m/s}$, lực đẩy ngang khi neo đậu đạt $F_w = 0,5 \\times 1,225 \\times 15^2 \\times 0,5 \\times 3.000 \\approx 206,7\\text{ kN}$.",
+      "sensitivityAndEdgeCases": "Nếu thay heli bằng khí hydro ($\\rho_{\\text{H}_2} \\approx 0,0899\\text{ kg/m}^3$), lực nâng ròng tăng từ $1,046$ lên $1,135\\text{ kg/m}^3$ (tăng chỉ $8,5\\%$), nhưng lại tái hiện thảm họa dễ cháy nổ như tàu Hindenburg nếu rò rỉ gặp tia lửa.\n\nNgoài ra, khí cầu bay lên độ cao $2.000\\text{ m}$ gặp mật độ không khí giảm còn $\\approx 1,007\\text{ kg/m}^3$ làm sức nâng giảm gần $18\\%$ và đòi hỏi túi khí phụ (ballonet) nén xả linh hoạt để tránh nổ rách vỏ khi giãn nở áp suất.",
+      "alternativeScenarios": [
+        "Kịch bản A (Khinh khí cầu lai nặng hơn không khí): Chỉ dùng heli nâng ~70 đến 80% trọng lượng tàu, phần còn lại nhờ hình dáng thân nâng khí động khi bay tới và lực đẩy véc tơ, giúp tự giữ thăng bằng trên mặt đất khi dỡ hàng.",
+        "Kịch bản B (So sánh với tàu thủy container): Nhờ mật độ nước biển $1.025\\text{ kg/m}^3$ lớn gấp $836$ lần không khí, cùng một thể tích $65.000\\text{ m}^3$ phần chìm đủ nâng con tàu biển chở hơn $40.000\\text{ tấn}$ hàng với mức phát thải chỉ $12\\text{ g CO}_2/\\text{tấn}\\cdot\\text{km}$."
+      ],
+      "limitations": "Mô hình tĩnh học không mô phỏng tải trọng uốn xoắn lên khung khi gặp luồng khí đối lưu dông sét và tốc độ rò rỉ khuếch tán heli qua màng polymer hàng tháng."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-017",
+      "title": "Tính thể tích heli và lực gió ngang cho khí cầu chở 30 tấn hàng",
+      "modelType": "scaling",
+      "formulaLatex": "V = \\frac{M_{\\text{payload}}}{f_{\\text{pay}}(\\rho_{\\text{air}} - \\rho_{\\text{He}})} \\quad ; \\quad F_w = \\frac{1}{2}\\rho_{\\text{air}} v_w^2 C_D A_{\\text{side}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính lực nâng ròng mỗi mét khối khí heli",
+          "expression": "b_He = 1,225 kg/m^3 trừ 0,1785 kg/m^3",
+          "result": "1,0465 kg/m^3 (~1 tấn cho 1 triệu lít)"
+        },
+        {
+          "label": "Bước 2: Thể tích cần thiết để mang 30 tấn hàng hữu ích (hệ số 46%)",
+          "expression": "V = 30.000 kg / (0,46 x 1,0465 kg/m^3)",
+          "result": "~62.300 m^3 (dài ~130 m, rộng ~30 m)"
+        },
+        {
+          "label": "Bước 3: Lực gió ngang khi neo đậu gặp gió 54 km/h (15 m/s)",
+          "expression": "F_w = 0,5 x 1,225 x 225 x 0,5 x 3.000 m^2",
+          "result": "206,7 kN (~21 tấn lực xô ngang)",
+          "note": "Chưa kể phải bù ngay 30 tấn nước đối trọng khi nhấc hết hàng xuống đất"
+        }
+      ],
+      "uncertaintyRange": "Thể tích cần thiết dao động từ 55.000 đến 75.000 m^3 tùy vật liệu vỏ nhẹ và cấu hình lai khí động.",
+      "independentCheck": "Kiểm chứng lịch sử: tàu khí cầu LZ 129 Hindenburg có thể tích 200.000 m^3 (dài 245 m) cũng chỉ chở được khoảng 10 đến 19 tấn tải thương mại tầm xa."
+    },
+    "heroAssetId": "diag-wi-082-freight-energy-intensity",
+    "visualAssetIds": [
+      "diag-wi-082-freight-energy-intensity",
+      "diag-wi-019-dense-air-flight",
+      "diag-wi-015-square-cube-giant"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-11",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại định luật Archimedes và lực đẩy nổi trong chất lưu."
+      },
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "applies_principle",
+        "noteVi": "Áp dụng công thức lực cản khí động học lên vật thể kích thước lớn."
+      },
+      {
+        "lessonId": "les-22-04",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh khí cầu nâng tĩnh bằng lực đẩy nổi với máy bay nâng động học bằng đôi cánh."
+      }
+    ],
+    "aliases": [
+      "khinh khi cau cho hang 30 tan",
+      "1 met khoi heli nang bao nhieu kg",
+      "tai sao khong dung khi cau cho hang thay xe tai"
+    ],
+    "tags": ["khinh khí cầu", "lực đẩy Archimedes", "heli", "vận tải hàng hóa"],
+    "claimIds": ["clm-wi-22-017-a", "clm-wi-22-017-b"],
+    "sourceIds": ["src-wi-12", "src-nasa-glenn-propulsion", "src-owid"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-018",
+    "slug": "neu-ten-lua-phong-quy-dao-dung-mot-tang-duy-nhat-ssto-thay-vi-nhieu-tang",
+    "question": "Nếu tên lửa phóng lên quỹ đạo dùng một tầng duy nhất (SSTO) thay vì cắt tách nhiều tầng đẩy?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": ["dom-02"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Bị chi phối trực tiếp bởi phương trình hàm mũ Tsiolkovsky",
+    "hypothesisSummary": "Giải phương trình tên lửa Tsiolkovsky cho quỹ đạo Trái Đất thấp LEO (delta v = 9,3 km/s) để lý giải tại sao tên lửa 1 tầng SSTO gần như bất khả thi về kinh tế kỹ thuật và tên lửa 2 đến 3 tầng cắt bỏ vỏ rỗng là bắt buộc.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Với động cơ Isp = 350 s và tỷ lệ vỏ kết cấu 10%, tên lửa 1 tầng SSTO mang được một lượng lớn vệ tinh lên quỹ đạo LEO?",
+        "verdictVi": "Bất khả thi: hàm mũ Tsiolkovsky chỉ cho phép khối lượng cuối tối đa 6,66%, nhỏ hơn tỷ lệ vỏ 10% nên tải trọng bằng 0.",
+        "isPlausible": false
+      },
+      {
+        "label": "Cắt tách thành 2 tầng hoặc 3 tầng giúp tỷ lệ tải trọng lên LEO vọt lên ~3,08% và ~3,90%?",
+        "verdictVi": "Chính xác: vứt bỏ vỏ bình cạn của tầng dưới giúp tầng trên không phải tốn nhiên liệu gia tốc khối thép thừa.",
+        "isPlausible": true
+      },
+      {
+        "label": "Tên lửa 2 tầng tái sử dụng một phần (như Falcon 9) tối ưu thực tiễn hơn SSTO lẫn tên lửa 5 tầng?",
+        "verdictVi": "Chính xác: 2 tầng đủ dư địa tải trọng cho chân đáp và thu hồi mà không bị quá phức tạp như 4 hay 5 tầng.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giữ nguyên cả khối vỏ bình nhiên liệu và cụm động cơ chính từ bệ phóng bay thẳng một mạch lên quỹ đạo Trái Đất thấp (SSTO)."
+      ],
+      "unchanged": [
+        "Ngân sách vận tốc lên LEO là 9,3 km/s (gồm ~7,8 km/s vận tốc quỹ đạo và ~1,5 km/s tổn thất trọng lực cùng lực cản khí quyển); gia tốc chuẩn g_0 = 9,80665 m/s^2."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng delta v lên quỹ đạo LEO",
+          "symbol": "Delta_v",
+          "value": "9,3",
+          "unit": "km/s",
+          "basis": "statistical",
+          "uncertainty": "thường nằm trong khoảng 9,0 đến 9,5 km/s tùy quỹ đạo và lực cản",
+          "sourceId": "src-wi-61"
+        },
+        {
+          "name": "Xung riêng động cơ tiêu chuẩn",
+          "symbol": "I_sp",
+          "value": "350",
+          "unit": "s",
+          "basis": "measured",
+          "uncertainty": "tương đương vận tốc phụt hiệu dụng v_e = 3.432 m/s",
+          "sourceId": "src-wi-61"
+        },
+        {
+          "name": "Tỷ lệ khối lượng vỏ kết cấu mỗi tầng",
+          "symbol": "epsilon",
+          "value": "10",
+          "unit": "%",
+          "basis": "statistical",
+          "uncertainty": "khoảng 6 đến 14% tùy vật liệu bình chứa và phần cứng tái sử dụng",
+          "sourceId": "src-wi-61"
+        },
+        {
+          "name": "Tỷ lệ tải trọng 2 tầng / 3 tầng",
+          "symbol": "lambda_2 / lambda_3",
+          "value": "3,08 / 3,90",
+          "unit": "%",
+          "basis": "derived",
+          "sourceId": "src-wi-61"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phương trình tên lửa Tsiolkovsky Delta v = I_sp g_0 ln(m_0 / m_f)",
+      "Định luật bảo toàn động lượng trong hệ có khối lượng biến thiên",
+      "Lợi thế cắt tầng (Staging): loại bỏ sớm khối lượng chết của bồn chứa rỗng"
+    ],
+    "shortAnswer": "Tưởng tượng một con tàu vũ trụ cất cánh nguyên khối lên thẳng quỹ đạo rồi bay về giống máy bay nghe thật gọn gàng, nhưng toán học lại cực kỳ tàn nhẫn với tên lửa một tầng (SSTO). Để vào quỹ đạo Trái Đất thấp LEO, tên lửa cần tổng biến thiên vận tốc tới 9,3 km/s.\n\nTheo phương trình hàm mũ Tsiolkovsky với động cơ Isp = 350 s, khối lượng còn lại khi tới quỹ đạo chỉ được phép tối đa 6,66% khối lượng phóng. Nếu bản thân vỏ bồn và động cơ đã chiếm 10%, tên lửa 1 tầng hoàn toàn không mang nổi 1 gam vệ tinh nào, trong khi chia 2 hoặc 3 tầng thu được ngay 3,08% đến 3,90% tải trọng.",
+    "quickLayer": "Trong một tên lửa 1 tầng SSTO, 90% phần bồn chứa khổng lồ sau khi đốt cạn nhiên liệu ở nửa đường vẫn bị kéo ì ạch lên tận vận tốc 7,8 km/s, cướp đi toàn bộ phần ngân sách khối lượng dành cho vệ tinh. Ngược lại, khi cắt bỏ tầng 1 giữa đường, tầng trên đột ngột nhẹ hẳn đi để tăng tốc phần còn lại dễ dàng hơn nhiều.\n\nỞ chuẩn Isp = 350 s và tỷ lệ vỏ kết cấu 10%, mô phỏng cho thấy SSTO cho 0% tải trọng (bất khả thi), cấu hình 2 tầng mang được 3,08% và cấu hình 3 tầng đạt 3,90% tổng khối lượng cất cánh.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đi bộ xuyên sa mạc dài nhiều ngày với một chiếc ba lô đầy chai nước nặng trĩu. Nếu uống cạn chai nào bạn vứt lại chai rỗng đó ở trạm dừng (hoặc tách bỏ cả chiếc xe đẩy cạn hàng), chặng leo núi cuối cùng bạn sẽ nhẹ nhõm và đi nhanh gấp bội.\n\nTên lửa 1 tầng SSTO giống như người leo núi bị buộc phải cõng nguyên những thùng phuy rỗng nặng hàng chục tấn lên tới tận đỉnh Everest. Trong vũ trụ, cái giá của việc mang theo \"vỏ chết\" đó tăng theo hàm mũ chứ không phải cộng tuyến tính.",
+      "mechanism": "Phương trình Tsiolkovsky phát biểu rằng delta v phụ thuộc vào logarit tự nhiên của tỷ số khối lượng đầu/cuối. Với tổng delta v lên LEO là 9,3 km/s và vận tốc phụt v_e = 3.432 m/s (Isp = 350 s), tỷ số khối lượng m_0 / m_f phải đạt e^2,71 xấp xỉ 15,02. Tức hơn 93,3% tổng khối lượng ban đầu phải là nhiên liệu đốt cháy.\n\nVới phần còn lại tối đa 6,66%, nếu kết cấu vỏ bồn, khung chịu lực và cụm động cơ đã chiếm 10% khối lượng tầng, tên lửa bị âm phần tải trọng. Nhưng nếu chia đều 9,3 km/s cho 2 tầng (mỗi tầng 4,65 km/s), mỗi tầng chỉ cần tỷ số khối lượng 3,88 lần (khối lượng cuối 25,8%), dư tới 17,55% cho tầng kế tiếp và đạt 3,08% tải trọng chung lên quỹ đạo.",
+      "consequences": "Việc cắt bỏ phần vỏ bình nhiên liệu cạn đã biến một bài toán bất khả thi thành hiện thực hàng ngày. Cấu hình 3 tầng nâng tiếp tải trọng lên 3,90% (thích hợp cho tên lửa đẩy lên quỹ đạo cao hoặc Mặt Trăng). Tuy nhiên từ 3 tầng lên 4 hay 5 tầng, phần tải trọng tăng thêm nhỏ dần trong khi chi phí chế tạo nhiều cụm động cơ và rủi ro tách tầng tăng vọt.\n\nĐó là lý do ngành không gian hiện đại chọn điểm ngọt là tên lửa 2 tầng tái sử dụng (như Falcon 9 hay Starship): giữ đủ biên tải trọng để mang thêm chân đáp và nhiên liệu hạ cánh tầng 1, tối ưu cả vật lý lẫn kinh tế.",
+      "surprisingFinding": "Ngay cả khi dùng động cơ hydro lỏng cao cấp nhất đạt Isp = 450 s để cố chế tạo SSTO, mật độ hydro lỏng quá nhẹ (71 kg/m3, chỉ bằng 1/11 dầu hỏa) khiến bồn chứa phình to nặng nề hơn, kéo tỷ lệ kết cấu tăng vọt và xóa sạch lợi thế của SSTO trên Trái Đất."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Phương trình tên lửa Tsiolkovsky cho mỗi tầng thứ $i$ có tỷ lệ khối lượng vỏ $\\varepsilon = \\frac{m_{\\text{struct}}}{m_{\\text{struct}} + m_{\\text{prop}}}$ và tổng khối lượng tầng gồm cả tải trọng phía trên là $\\Delta v_i = I_{sp} g_0 \\ln\\left(\\frac{1}{\\varepsilon + (1-\\varepsilon)\\lambda_i}\\right)$, suy ra hệ số tải trọng mỗi tầng $\\lambda_i = \\frac{e^{-\\Delta v_i / v_e}-\\varepsilon}{1-\\varepsilon}$. Với $I_{sp} = 350\\text{ s}$, $v_e = 350 \\times 9,80665 = 3.432,3\\text{ m/s}$ và $\\Delta v = 9.300\\text{ m/s}$, $\\varepsilon = 0,10$:\n\nVới $N=1$ (SSTO): $e^{-9300/3432,3} = 0,06657 < 0,10 \\implies \\lambda_{\\text{total}} = 0\\%$ (bất khả thi). Với $N=2$ ($\\Delta v_i = 4.650\\text{ m/s}$): $e^{-4650/3432,3} = 0,2580$, suy ra $\\lambda_i = \\frac{0,2580-0,10}{0,90} = 0,17555$, nên $\\lambda_{\\text{total}} = 0,17555^2 \\approx 3,08\\%$. Với $N=3$ ($\\Delta v_i = 3.100\\text{ m/s}$): $e^{-3100/3432,3} = 0,4053$, suy ra $\\lambda_i = 0,3392$ và $\\lambda_{\\text{total}} = 0,3392^3 \\approx 3,90\\%$.",
+      "sensitivityAndEdgeCases": "Nếu hạ tỷ lệ kết cấu xuống mức cực đoan $\\varepsilon = 6\\%$ (bồn áp suất thành siêu mỏng không thể tái sử dụng), SSTO vẫn chỉ đưa được $(0,0666-0,06)/0,94 \\approx 0,70\\%$ khối lượng phóng lên LEO, gần như không còn biên dự phòng an toàn nào cho cảm biến hay tấm chắn nhiệt hồi quyển.\n\nNgược lại, trên những thiên thể trọng lực yếu như Mặt Trăng ($\\Delta v_{\\text{LEO}} \\approx 1,8\\text{ km/s}$) hay Sao Hỏa ($\\Delta v \\approx 3,8\\text{ km/s}$), chính phương trình Tsiolkovsky lại cho phép tàu 1 tầng cất cánh dễ dàng mà không cần cắt tầng.",
+      "alternativeScenarios": [
+        "Kịch bản A (Chuyển sang động cơ hydro lỏng Isp = 450 s trong mô phỏng sim-wi-66): Tải trọng SSTO xuất hiện ở mức ~2,39% (ở epsilon = 10%), nhưng cấu hình 2 tầng vẫn bỏ xa ở mức ~8,32% và 3 tầng ~9,58%.",
+        "Kịch bản B (Thử nghiệm tên lửa 2 tầng tái sử dụng): Tầng 1 chỉ tách sớm ở ~2,2 km/s và chừa ~15% nhiên liệu quay về hạ cánh, giúp tải trọng còn ~2 đến 3% nhưng giảm chi phí phóng mỗi kg xuống hàng chục lần."
+      ],
+      "limitations": "Mô hình chia đều delta v bằng nhau và dùng cùng một giá trị Isp cho mọi tầng trong sim-wi-66; thực tế tầng 1 hoạt động từ mặt đất chịu áp suất khí quyển có Isp thấp hơn tầng trên làm việc trong chân không."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-018",
+      "title": "So sánh tỷ lệ tải trọng lên quỹ đạo LEO (9,3 km/s) giữa 1, 2 và 3 tầng ở Isp = 350 s",
+      "modelType": "scaling",
+      "formulaLatex": "\\lambda_{\\text{total}} = \\left(\\frac{e^{-\\Delta v / (N v_e)} - \\varepsilon}{1 - \\varepsilon}\\right)^N",
+      "steps": [
+        {
+          "label": "Bước 1: Tính vận tốc phụt hiệu dụng và tỷ số khối lượng SSTO (N = 1)",
+          "expression": "v_e = 350 x 9,80665 = 3.432,3 m/s ; m_f/m_0 = exp(-9.300 / 3.432,3)",
+          "result": "6,66% (< 10% vỏ kết cấu -> 0% tải trọng)",
+          "note": "Khẳng định SSTO hoàn toàn bất khả thi ở epsilon = 10% và Isp = 350 s"
+        },
+        {
+          "label": "Bước 2: Cấu hình 2 tầng chia đều (4,65 km/s mỗi tầng)",
+          "expression": "lambda_stage = (exp(-4.650/3.432,3)-0,10)/0,90 = 0,1755 ; 0,1755^2",
+          "result": "~3,08% khối lượng phóng",
+          "note": "Một tên lửa nặng 500 tấn mang được ~15,4 tấn vệ tinh lên quỹ đạo LEO"
+        },
+        {
+          "label": "Bước 3: Cấu hình 3 tầng chia đều (3,10 km/s mỗi tầng)",
+          "expression": "lambda_stage = (exp(-3.100/3.432,3)-0,10)/0,90 = 0,3392 ; 0,3392^3",
+          "result": "~3,90% khối lượng phóng",
+          "note": "Khớp hoàn toàn với đường cong phân tích trong mô phỏng sim-wi-66"
+        }
+      ],
+      "uncertaintyRange": "Từ 0% (SSTO) đến 3,08% (2 tầng) và 3,90% (3 tầng) ở Isp = 350 s, vỏ 10%; thay đổi theo độ nhạy hàm mũ của Isp và epsilon.",
+      "independentCheck": "Kiểm chứng thứ nguyên: số mũ Delta_v / v_e không thứ nguyên; kết quả 3,08% và 3,90% khớp trực tiếp công thức giải tích trong mô phỏng sim-wi-66."
+    },
+    "heroAssetId": "diag-wi-112-tsiolkovsky-ssto-vs-staging",
+    "visualAssetIds": [
+      "diag-wi-112-tsiolkovsky-ssto-vs-staging",
+      "diag-wi-095-space-elevator-tension"
+    ],
+    "videoIds": [],
+    "simulationId": "sim-wi-66",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-14",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu cơ chế vòi phun de Laval tạo vận tốc phụt siêu thanh v_e trong chân không."
+      },
+      {
+        "lessonId": "les-22-03",
+        "relation": "applies_principle",
+        "noteVi": "Kết nối bài toán hiệu suất truyền động và tối ưu hóa tỷ số khối lượng."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại nền tảng bảo toàn động lượng và phản lực trong cơ học cổ điển."
+      }
+    ],
+    "aliases": [
+      "ten lua 1 tang ssto vs nhieu tang",
+      "phuong trinh ten lua tsiolkovsky",
+      "tai sao ten lua phai cat tang"
+    ],
+    "tags": ["Tsiolkovsky", "SSTO", "tên lửa nhiều tầng", "quỹ đạo LEO"],
+    "claimIds": ["clm-wi-22-018-a", "clm-wi-22-018-b"],
+    "sourceIds": ["src-wi-61", "src-nasa-glenn-propulsion", "src-nasa-science"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-019",
+    "slug": "neu-may-bay-dan-dung-bay-o-do-cao-30-km-thay-vi-10-den-11-km",
+    "question": "Nếu máy bay dân dụng bay ở độ cao 30 km thay vì 10 đến 11 km như hiện tại?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": ["dom-02", "dom-11"],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Bị chặn bởi rào cản khí loãng tầng bình lưu, góc chết Coffin corner và thiếu oxy động cơ",
+    "hypothesisSummary": "Phân tích ba giới hạn vật lý đẩy máy bay thương mại cận âm rời khỏi mực bay 30 km để hội tụ về vùng ngọt 10 đến 11 km: mật độ khí 0,018 kg/m3, hiệu ứng góc chết Coffin corner và ngạt oxy động cơ phản lực.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Không khí ở 30 km loãng hơn tới 20 lần so với mực bay 11 km nên máy bay giảm hẳn lực cản và bay tiết kiệm xăng hơn?",
+        "verdictVi": "Không đơn giản vậy: không khí quá loãng làm cánh mất lực nâng, ép máy bay phải bay nhanh gấp ~4,5 lần hoặc mở rộng cánh khổng lồ.",
+        "isPlausible": false
+      },
+      {
+        "label": "Ở độ cao 30 km, vận tốc thất tốc tối thiểu vượt quá giới hạn số Mach gây hiệu ứng góc chết (Coffin corner)?",
+        "verdictVi": "Chính xác: khoảng cửa sổ tốc độ an toàn giữa rơi thất tốc và sóng xung kích cận âm co hẹp về 0 đối với máy bay dân dụng.",
+        "isPlausible": true
+      },
+      {
+        "label": "Động cơ phản lực cánh quạt dân dụng tắt lịm vì thiếu oxy và khoang khách chạm ngưỡng sôi dịch cơ thể nếu thủng vỏ?",
+        "verdictVi": "Chính xác: ở 30 km áp suất chỉ còn ~1,2 kPa (trên giới hạn Armstrong 19 km) và động cơ không đủ khí nạp để đốt cháy.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đưa máy bay chở khách cận âm tiêu chuẩn lên bay hành trình ở độ cao 30 km trong tầng bình lưu giữa."
+      ],
+      "unchanged": [
+        "Giữ nguyên mô hình Khí quyển Chuẩn Quốc tế (ISA), công thức lực nâng cánh và giới hạn số Mach tới hạn (~Mach 0,88) của cánh xuôi cận âm."
+      ],
+      "parameters": [
+        {
+          "name": "Mật độ không khí ở độ cao 30 km",
+          "symbol": "rho_30",
+          "value": "0,018",
+          "unit": "kg/m^3",
+          "basis": "measured",
+          "uncertainty": "khoảng 1,5% mực nước biển và loãng hơn ~20 lần so với 11 km (0,364 kg/m^3)",
+          "sourceId": "src-wi-41"
+        },
+        {
+          "name": "Áp suất khí quyển tại 30 km",
+          "symbol": "P_30",
+          "value": "1,2",
+          "unit": "kPa",
+          "basis": "measured",
+          "uncertainty": "chỉ bằng ~1,2% áp suất khí quyển 101,3 kPa",
+          "sourceId": "src-wi-41"
+        },
+        {
+          "name": "Hệ số nhân vận tốc để giữ lực nâng",
+          "symbol": "k_v",
+          "value": "4,47",
+          "unit": "lần",
+          "basis": "derived",
+          "uncertainty": "tương ứng căn bậc hai của 20 khi giữ nguyên diện tích cánh",
+          "sourceId": "src-nasa-glenn-propulsion"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phương trình lực nâng khí động học L = 0,5 rho v^2 S C_L",
+      "Sự thu hẹp dải bay an toàn giữa tốc độ thất tốc và giới hạn sóng xung kích (Coffin corner)",
+      "Suy giảm hàm mũ khí quyển theo độ cao và giới hạn áp suất sinh học Armstrong"
+    ],
+    "shortAnswer": "Bay càng cao không khí càng loãng và lực cản càng nhỏ, vậy tại sao máy bay chở khách dừng lại ở độ cao 10 đến 11 km mà không leo thẳng lên 30 km cho tiết kiệm nhiên liệu? Câu trả lời nằm ở mặt trái của không khí loãng: đôi cánh cần phân tử khí đập vào mới tạo được lực nâng.\n\nTại độ cao 30 km, mật độ không khí tụt xuống chỉ còn 0,018 kg/m3, loãng hơn 20 lần so với ở 11 km. Nếu giữ nguyên sải cánh, máy bay phải bay nhanh gấp 4,5 lần (trên Mach 3,7) mới khỏi rơi, khiến tốc độ thất tốc vượt quá giới hạn sóng xung kích (góc chết Coffin corner), đồng thời động cơ phản lực bị ngạt thiếu oxy tắt ngấm.",
+    "quickLayer": "Mực bay 10 đến 12 km không phải con số ngẫu nhiên mà là điểm cân bằng ngọt ngào của kỹ thuật hàng không: đủ loãng (khoảng 30% mặt đất) để giảm lực cản và bay cao trên hầu hết mây giông, nhưng vẫn đủ đặc để đôi cánh giữ lực nâng ở Mach 0,80 đến 0,85 và động cơ phản lực có đủ oxy đốt cháy.\n\nLên tới 30 km, mật độ khí chỉ còn 0,018 kg/m3. Để không bị rơi thất tốc, phi cơ cận âm buộc phải tăng tốc vượt tường âm thanh gặp sóng xung kích xé cánh, kẹt chặt trong \"góc chết\" khí động học cùng rủi ro mất áp suất khoang hành khách ở vùng trên giới hạn Armstrong.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn dùng mái chèo khuấy trong hồ nước: nước đặc giúp mái chèo bám chắc và đẩy thuyền đi dễ dàng. Nhưng nếu bạn khua mái chèo giữa không khí hoặc bọt xốp loãng toẹt, bạn phải vung tay nhanh gấp nhiều lần mới tạo nổi cùng một lực đẩy.\n\nĐôi cánh máy bay nâng hàng trăm tấn thân vỏ lên trời cũng vậy. Không khí ở 30 km loãng hơn 68 lần mặt đất đến mức mỗi mét khối không khí chỉ nặng có 18 gam, không đủ vật chất để nâng đỡ một chiếc máy bay dân dụng bay ở tốc độ cận âm.",
+      "mechanism": "Theo công thức lực nâng L = 0,5 rho v^2 S C_L, khi mật độ không khí rho giảm 20 lần từ 11 km lên 30 km, muốn giữ nguyên lực nâng bằng trọng lượng máy bay mà không làm cánh to gấp 20 lần, vận tốc v phải tăng lên căn bậc hai của 20, tức khoảng 4,47 lần. Từ 900 km/h ở 11 km, máy bay phải vọt lên khoảng 4.000 km/h (gần Mach 3,7) để không rơi.\n\nĐối với máy bay cận âm, ranh giới tốc độ tối thiểu (thất tốc do thiếu lực nâng) tiến sát và đè lên ranh giới tốc độ tối đa (số Mach tới hạn gây sóng xung kích mất điều khiển cánh). Trong ngành hàng không, sự khép kín của hai ranh giới đó gọi là \"Coffin corner\" (góc chết trên biểu đồ bay).",
+      "consequences": "Ngay cả khi giả sử đôi cánh trụ được, động cơ phản lực cánh quạt tỷ lệ đường vòng cao (high-bypass turbofan) cũng không hút đủ lưu lượng khối lượng oxy ở 30 km để duy trì ngọn lửa buồng đốt. Chỉ các động cơ siêu thanh nén khí đặc biệt (như động cơ chu trình J58 của máy bay trinh sát SR-71 Blackbird) mới hoạt động được gần 26 km bằng thân vỏ titan chịu nóng hơn 300 độ C.\n\nNgoài ra, trên độ cao 19 km (giới hạn Armstrong), áp suất ngoài trời thấp hơn áp suất hơi nước bão hòa ở 37 độ C. Nếu thân máy bay rò rỉ mất áp đột ngột ở 30 km, dịch phổi và nước bọt của hành khách sẽ sôi tức thời và lượng ozone độc hại bên ngoài cũng đòi hỏi bộ lọc xúc tác đắt đỏ.",
+      "surprisingFinding": "Chiếc máy bay trinh sát nổi tiếng U-2 bay ở độ cao 21 km thực sự phải vận hành sát \"góc chết\" đến mức có lúc tốc độ tối thiểu để không rơi và tốc độ tối đa để không vỡ cánh do sóng xung kích chỉ cách nhau chưa tới 10 hải lý/giờ (khoảng 18 km/h)."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Cân bằng lực nâng theo trọng lượng $W = m g = \\frac{1}{2} \\rho(h) v^2 S C_{L,\\text{max}}$ xác định vận tốc thất tốc thực (True Airspeed) tại độ cao $h$: $v_{\\text{stall}}(h) = v_{\\text{stall},0} \\sqrt{\\frac{\\rho_0}{\\rho(h)}}$. Tại $h = 11\\text{ km}$, $\\rho_{11} \\approx 0,364\\text{ kg/m}^3$, nên $\\sqrt{1,225/0,364} \\approx 1,83$. Tại $h = 30\\text{ km}$, $\\rho_{30} \\approx 0,018\\text{ kg/m}^3$, hệ số phóng đại vọt lên $\\sqrt{1,225/0,018} \\approx 8,25$ lần so với mặt đất.\n\nTrong khi đó, tốc độ âm thanh tại $30\\text{ km}$ ($T \\approx 226,5\\text{ K}$) là $a = \\sqrt{\\gamma R T} \\approx 301,7\\text{ m/s}$. Một máy bay dân dụng có $v_{\\text{stall},0} \\approx 68\\text{ m/s}$ sẽ có $v_{\\text{stall}}(30\\text{ km}) \\approx 68 \\times 8,25 \\approx 561\\text{ m/s}$, tương ứng $M_{\\text{stall}} \\approx 1,86$, cao hơn hẳn giới hạn cánh cận âm $M_{\\text{MMO}} \\approx 0,88$. Dải tốc độ khả dụng $M_{\\text{stall}} \\le M \\le M_{\\text{MMO}}$ hoàn toàn sụp đổ.",
+      "sensitivityAndEdgeCases": "Cách duy nhất để bay ở độ cao $20$ đến $30\\text{ km}$ dưới tốc độ âm thanh là giảm mạnh tải cánh $W/S$ (làm cánh cực nhẹ và sải cánh rất dài như tàu lượn năng lượng mặt trời Zephyr hoặc NASA Helios đạt $29,5\\text{ km}$), nhưng các thiết kế mỏng manh này hầu như không chở được hành khách và cực kỳ sợ gió cắt khi leo qua tầng đối lưu.\n\nNgược lại, muốn bay ở $30\\text{ km}$ bằng thân cánh thông thường buộc phải chuyển sang máy bay siêu thanh $M > 3$ như SR-71 ($25,9\\text{ km}$), phải dùng vỏ titan đắt đỏ và đốt nhiên liệu gấp nhiều lần để thắng lực cản sóng và ma sát nhiệt.",
+      "alternativeScenarios": [
+        "Kịch bản A (Bay ở mực tối ưu 10 đến 12 km): Khí quyển tầng đối lưu trên đủ loãng để bay Mach 0,82 đến 0,85 tiết kiệm nhiên liệu nhất, nằm trên 90% nhiễu động mây bão và đủ biên độ an toàn nếu giảm áp khẩn cấp (hạ độ cao nhanh về 3 km trong vài phút).",
+        "Kịch bản B (Tàu bay siêu thanh thế hệ Concorde ở 18 km, Mach 2,0): Thoát khỏi góc chết bằng cách vượt qua vùng cận âm để hành trình ở Mach 2,0, nhưng vẫn phải ngừng khai thác thương mại vì chi phí nhiên liệu trên mỗi ghế cao gấp 3 đến 4 lần."
+      ],
+      "limitations": "Tính toán dùng nhiệt độ và mật độ khí quyển chuẩn ISA trung bình; biến thiên áp suất tầng bình lưu theo mùa và vĩ độ có thể làm mật độ tại 30 km xê dịch khoảng 10 đến 15%."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-019",
+      "title": "Tính tốc độ thất tốc thực và kiểm tra sụp đổ dải bay Coffin corner ở 30 km",
+      "modelType": "scaling",
+      "formulaLatex": "v_{\\text{stall}}(h) = v_{\\text{stall},0} \\sqrt{\\frac{\\rho_0}{\\rho(h)}} \\quad ; \\quad M_{\\text{stall}} = \\frac{v_{\\text{stall}}(h)}{a(h)}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính hệ số loãng không khí và tỷ lệ tăng vận tốc thất tốc ở 30 km",
+          "expression": "sqrt(rho_0 / rho_30) = sqrt(1,225 / 0,018)",
+          "result": "8,25 lần so với mặt đất (4,47 lần so với 11 km)"
+        },
+        {
+          "label": "Bước 2: Tính vận tốc thất tốc của máy bay dân dụng ở 30 km",
+          "expression": "v_stall(30km) = 68 m/s x 8,25",
+          "result": "561 m/s (~2.020 km/h)"
+        },
+        {
+          "label": "Bước 3: So sánh với tốc độ âm thanh và giới hạn Mach tới hạn",
+          "expression": "M_stall = 561 m/s / 301,7 m/s",
+          "result": "Mach 1,86 (> Mach 0,88 giới hạn cánh cận âm)",
+          "note": "Ngưỡng thất tốc vượt xa ngưỡng sóng xung kích, dải bay an toàn biến mất hoàn toàn"
+        }
+      ],
+      "uncertaintyRange": "Tùy tải cánh và hệ số C_L,max (1,4 đến 1,8), M_stall tại 30 km của máy bay thương mại luôn nằm trên Mach 1,5, bất khả thi về cận âm.",
+      "independentCheck": "Kiểm chứng thực tế: trần bay tối đa của các máy bay chở khách hiện đại (Boeing 787, Airbus A350) đều khóa ở 13,1 km (43.100 ft) để đảm bảo biên an toàn Coffin corner và áp suất khoang."
+    },
+    "heroAssetId": "diag-wi-068-ozone-uv-shield",
+    "visualAssetIds": [
+      "diag-wi-068-ozone-uv-shield",
+      "diag-wi-019-dense-air-flight",
+      "diag-wi-023-sound-speed-medium"
+    ],
+    "videoIds": ["Sf6H8kSunRA"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem cơ chế lực nâng cánh máy bay và hoạt động của động cơ phản lực ở mật độ khí khác nhau."
+      },
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "applies_principle",
+        "noteVi": "Đào sâu động lực học chất lưu và dòng chảy chịu nén cận âm."
+      },
+      {
+        "lessonId": "les-02-04",
+        "relation": "contrasts_case",
+        "noteVi": "Hiểu sự thay đổi tốc độ âm thanh theo nhiệt độ và hình thành sóng xung kích Mach."
+      }
+    ],
+    "aliases": [
+      "may bay bay cao 30 km",
+      "coffin corner la gi",
+      "tai sao may bay bay o 10 km"
+    ],
+    "tags": ["khí động lực học", "Coffin corner", "tầng bình lưu", "động cơ phản lực"],
+    "claimIds": ["clm-wi-22-019-a", "clm-wi-22-019-b"],
+    "sourceIds": ["src-wi-41", "src-nasa-glenn-propulsion", "src-wi-12"],
+    "lastReviewedDate": "2026-12-05"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-020",
+    "slug": "neu-toan-bo-cau-vuot-do-thi-chuyen-sang-lan-xe-buyt-nhanh-brt-noi-lien",
+    "question": "Nếu toàn bộ cầu vượt đô thị chuyển sang làm làn đường riêng cho xe buýt nhanh BRT nối liền?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-16",
+    "secondaryDomainIds": ["dom-22", "dom-02"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Giải pháp quy hoạch giao thông thực chứng dựa trên dung lượng thông hành hình học",
+    "hypothesisSummary": "Phân tích hiệu suất thông hành hành khách mỗi giờ theo không gian làn đường, cơ chế xóa bỏ hiện tượng dồn toa xe buýt và nghịch lý Downs-Thomson nếu kết nối các cầu vượt thành mạng lưới BRT liên thông.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Một làn BRT tách biệt trên cầu vượt nối liền có thể chở 10.000 đến 25.000 người/giờ/hướng, ngang ngửa đường sắt nhẹ?",
+        "verdictVi": "Chính xác: xe buýt khớp nối 150 chỗ chạy không vướng đèn đỏ đạt năng lực thông hành gấp 4 đến 10 lần làn ô tô con.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chỉ cần vẽ sơn làn BRT trên mặt đường cũ hoặc làm vài cầu vượt ngắn đứt đoạn là đủ thu hút người đi xe hơi chuyển sang?",
+        "verdictVi": "Không hiệu quả: nếu BRT vẫn bị ngã tư đèn đỏ chặn lại ở giữa các cầu vượt, thời gian đi không thắng được xe cá nhân.",
+        "isPlausible": false
+      },
+      {
+        "label": "Khi BRT trên cao nhanh và tin cậy hơn xe cá nhân giữa giờ cao điểm, lượng người chuyển phương thức sẽ tăng mạnh theo nghịch lý Downs-Thomson?",
+        "verdictVi": "Có cơ sở thực chứng: tốc độ cân bằng giao thông đô thị neo theo tốc độ cửa-đến-cửa của hệ thống công cộng tách biệt.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Cải tạo và kết nối toàn bộ hệ thống cầu vượt đô thị thành hành lang liên hoàn tách biệt giao cắt, dành riêng cho xe buýt nhanh BRT hai chiều kèm nhà ga thu vé ngoài xe."
+      ],
+      "unchanged": [
+        "Giữ nguyên bề rộng làn đường 3,5 m, tổng nhu cầu đi lại giờ cao điểm của người dân đô thị và các quy luật kinh tế hành vi lựa chọn phương tiện."
+      ],
+      "parameters": [
+        {
+          "name": "Năng lực thông hành làn xe con",
+          "symbol": "Q_car",
+          "value": "2.500",
+          "unit": "người/giờ/hướng",
+          "basis": "statistical",
+          "uncertainty": "khoảng 2.200 đến 2.800 người với 1,3 đến 1,5 người mỗi xe",
+          "sourceId": "src-wi-51"
+        },
+        {
+          "name": "Năng lực thông hành làn BRT tách biệt",
+          "symbol": "Q_BRT",
+          "value": "10.000 đến 25.000",
+          "unit": "người/giờ/hướng",
+          "basis": "measured",
+          "uncertainty": "phụ thuộc tần suất xe 30 đến 45 giây và làn vượt tại trạm",
+          "sourceId": "src-wi-51"
+        },
+        {
+          "name": "Sức chứa xe buýt khớp nối 18 m",
+          "symbol": "C_bus",
+          "value": "150",
+          "unit": "hành khách/xe",
+          "basis": "measured",
+          "sourceId": "src-worldbank-data"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hiệu suất chiếm dụng không gian hành khách trên đơn vị bề rộng làn đường",
+      "Nghịch lý Downs-Thomson về cân bằng tốc độ giữa xe cá nhân và vận tải công cộng tách biệt",
+      "Động lực xếp hàng và lan truyền trễ (hiện tượng dồn toa xe buýt)"
+    ],
+    "shortAnswer": "Một làn cầu vượt rộng 3,5 m chỉ chở tối đa khoảng 2.500 người mỗi giờ nếu nhồi đầy ô tô con chở trung bình 1,4 người. Nhưng nếu chuyển làn cầu vượt nối liền đó sang cho xe buýt nhanh BRT chạy tách biệt hoàn toàn khỏi đèn đỏ, năng lực chuyên chở vọt lên 10.000 đến 25.000 hành khách/giờ/hướng, ngang ngửa một tuyến tàu điện nhẹ.\n\nTách xe buýt lên cầu vượt nối thông xóa sạch cảnh xe buýt kẹt cứng dưới ngã tư và chứng \"dồn toa\". Tuy vậy giải pháp này chỉ thành công nếu mạng lưới liền mạch hoàn toàn, tần suất dày 2 đến 3 phút/chuyến và có lối đi bộ kết nối thuận tiện lên trạm.",
+    "quickLayer": "Trong một đô thị chật hẹp, mặt đường là tài nguyên khan hiếm nhất. Tính theo diện tích chiếm đường trên mỗi hành khách, xe buýt nhanh BRT trên hành lang tách biệt giải phóng được gấp 4 đến 10 lần lưu lượng người so với xe hơi cá nhân, trong khi chi phí đầu tư tận dụng cầu vượt thấp hơn nhiều lần so với đào tàu điện ngầm.\n\nTuy nhiên theo nghịch lý Downs-Thomson, nếu hệ thống cầu vượt BRT bị đứt đoạn ở các ngã tư lớn hoặc trạm chờ khó tiếp cận, hành khách sẽ không rời bỏ xe máy và ô tô cá nhân.",
+    "exploreLayer": {
+      "intuition": "Hãy xếp 100 người đứng trên vỉa hè: nếu mỗi người tự lái một chiếc ô tô con, hàng xe dài gần nửa kilomet sẽ chiếm kín hai làn cầu vượt. Nhưng toàn bộ 100 người đó có thể bước gọn vào trong một chiếc xe buýt khớp nối dài vỏn vẹn 18 mét.\n\nVấn đề lớn nhất khiến người dân ngại đi xe buýt không phải là kích thước xe buýt, mà là việc xe buýt đi chung đường hỗn hợp luôn bị chôn chân cùng dòng xe con tại mọi ngã tư đèn đỏ và đến trạm trễ giờ thất thường.",
+      "mechanism": "Chạy hoàn toàn trên mạng lưới cầu vượt nối liền giải quyết đồng thời hai nút thắt vật lý: loại bỏ thời gian dừng chờ tín hiệu đèn giao thông (vốn chiếm 40 đến 50% thời gian chuyến đi) và cắt đứt hiệu ứng \"dồn toa xe buýt\" (bus bunching), khi một xe chậm nhịp ở ngã tư bị dồn khách dẫn đến chậm thêm mãi.\n\nKhi hành khách quẹt thẻ ngay ở cổng nhà ga trên cầu vượt và lên xuống đồng loạt qua 3 đến 4 cửa ngang sàn xe, thời gian dừng trạm rút xuống dưới 20 giây. Với giãn cách 30 đến 45 giây mỗi chuyến, một làn đường đơn dễ dàng đạt 12.000 đến 18.000 khách/giờ, và vượt 25.000 khách/giờ nếu bố trí hai làn vượt nhau tại nhà ga.",
+      "consequences": "Trước mắt, lấy bớt cầu vượt của xe cá nhân chuyển cho BRT chắc chắn khiến dòng ô tô dưới mặt đất dồn ứ trong giai đoạn đầu. Nhưng theo quy luật cân bằng Downs-Thomson, chính việc hành lang BRT chạy vèo vèo trên cao ổn định không kẹt xe sẽ thuyết phục một bộ phận lớn người lái xe cá nhân chuyển sang đi BRT, từ đó rút bớt mật độ xe bên dưới.\n\nĐể chuyển đổi an toàn, kỹ sư cầu đường cũng phải kiểm định tải trọng trục của các cầu vượt cũ (vì xe buýt 18 m đầy tải nặng tới 28 tấn, lớn hơn nhiều so với xe con 1,5 tấn) và thiết kế cầu thang cuốn, cầu bộ hành an toàn kết nối xuống khu dân cư.",
+      "surprisingFinding": "Tuyến BRT TransMilenio tại Bogotá (Colombia) với làn tách biệt liên thông và trạm vượt đôi đạt lưu lượng đỉnh hơn 40.000 hành khách/giờ/hướng, ngang bằng công suất của nhiều tuyến tàu điện ngầm hạng nặng nhưng xây dựng nhanh hơn và rẻ hơn khoảng 10 lần."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Lưu lượng hành khách tối đa trên một làn đường bằng tích của mật độ phương tiện $q_{\\text{veh}}$ (xe/giờ) và hệ số chiếm chỗ trung bình $O_{\\text{avg}}$: $Q = \\frac{3.600}{h_{\\text{min}}} \\cdot O_{\\text{avg}}$. Với xe hơi cá nhân ở tốc độ an toàn đô thị, giãn cách tối thiểu $h_{\\text{min}} \\approx 1,8$ đến $2,0\\text{ s}$ cho $1.800$ đến $2.000\\text{ xe/giờ}$; nhân $O_{\\text{avg}} \\approx 1,4\\text{ người/xe}$ thu được $Q_{\\text{car}} \\approx 2.520$ đến $2.800\\text{ người/giờ}$.\n\nVới BRT trên cầu vượt tách biệt dùng xe khớp nối $18\\text{ m}$ ($O_{\\text{avg}} \\approx 150\\text{ người/xe}$), tần suất không có làn vượt tại trạm bị chặn bởi thời gian dừng đón trả khách $\\approx 30$ đến $45\\text{ s}$, tức $80$ đến $120\\text{ xe/giờ}$, cho $Q_{\\text{BRT}} = 12.000$ đến $18.000\\text{ người/giờ/hướng}$. Nếu trạm có làn vượt kép nâng thông lượng lên $180\\text{ xe/giờ}$, lưu lượng vượt $25.000\\text{ người/giờ/hướng}$.",
+      "sensitivityAndEdgeCases": "Điểm gãy lớn nhất của mô hình BRT trên cầu vượt là khâu \"dặm đầu và dặm cuối\": nếu từ nhà đi bộ tới trạm cầu vượt mất hơn 10 phút dưới trời nắng mưa không có mái che hay vỉa hè, hoặc thang lên cầu vượt quá bất tiện cho người lớn tuổi, tổng thời gian cửa-đến-cửa bị kéo dài và người dân sẽ quay lại xe máy cá nhân.\n\nNgoài ra, nếu các cầu vượt cũ chỉ là cầu thép nhẹ lắp ghép thiết kế cho xe con và xe tải nhẹ dưới 10 tấn, xe buýt khớp nối nặng 28 tấn chạy dồn nhịp liên tục sẽ gây mỏi kết cấu dầm cầu và bắt buộc phải gia cố mố trụ.",
+      "alternativeScenarios": [
+        "Kịch bản A (Nâng cấp dần hành lang BRT lên đường sắt nhẹ LRT): Khi nhu cầu vượt ngưỡng 30.000 khách/giờ/hướng, hành lang cầu vượt tách biệt liên thông sẵn có thể chuyển đổi thuận tiện sang đặt ray tàu điện nhẹ chạy tự động.",
+        "Kịch bản B (Chỉ làm làn ưu tiên gián đoạn dưới mặt đường): Mỗi nút giao cắt ngang làm mất 30 đến 40% tốc độ thương mại và gây dồn toa, làm thất bại phần lớn các dự án BRT nửa vời trên thế giới."
+      ],
+      "limitations": "Mô hình thông lượng giả định sự tuân thủ tuyệt đối làn riêng (không bị xe máy hay ô tô đi lấn làn BRT) và trạm dừng bố trí đồng bộ thu vé tự động bên ngoài xe."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-020",
+      "title": "So sánh năng lực thông hành người/giờ trên một làn cầu vượt 3,5 m",
+      "modelType": "fermi",
+      "formulaLatex": "Q_{\\text{pax}} = \\frac{3.600\\text{ s/h}}{h_{\\text{headway}}} \\times O_{\\text{avg}}",
+      "steps": [
+        {
+          "label": "Bước 1: Năng lực một làn cầu vượt cho xe hơi cá nhân",
+          "expression": "Q_car = (3.600 / 2,0 s) x 1,4 người/xe",
+          "result": "2.520 người/giờ/hướng"
+        },
+        {
+          "label": "Bước 2: Năng lực một làn BRT đơn trên cầu vượt tách biệt (giãn cách 36 s)",
+          "expression": "Q_BRT_single = (3.600 / 36 s) x 150 người/xe",
+          "result": "15.000 người/giờ/hướng",
+          "note": "Gấp 6 lần làn xe hơi cá nhân trên cùng một bề rộng mặt đường 3,5 m"
+        },
+        {
+          "label": "Bước 3: Trường hợp có làn vượt tại nhà ga (167 chuyến/giờ)",
+          "expression": "Q_BRT_passing = 167 xe/giờ x 150 người/xe",
+          "result": "25.050 người/giờ/hướng",
+          "note": "Tiếp cận ngưỡng lưu lượng của nhiều tuyến đường sắt nhẹ đô thị"
+        }
+      ],
+      "uncertaintyRange": "Từ 10.000 đến 25.000+ người/giờ/hướng tùy kích cỡ xe buýt (12 m hay 18 m), thời gian dừng trạm và cấu hình trạm vượt.",
+      "independentCheck": "Kiểm chứng thực tế: dữ liệu vận hành tại Bogotá, Quảng Châu và Istanbul ghi nhận mức 15.000 đến 40.000 khách/giờ/hướng trên hành lang BRT tách biệt hoàn toàn."
+    },
+    "heroAssetId": "diag-wi-048-phantom-traffic",
+    "visualAssetIds": [
+      "diag-wi-048-phantom-traffic",
+      "comic-wi-22",
+      "diag-wi-046-underground-streets"
+    ],
+    "videoIds": ["-1Bv71mKocI"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-16-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Xem khái niệm chi phí cơ hội của không gian mặt đường đô thị khan hiếm."
+      },
+      {
+        "lessonId": "les-16-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu ngoại tác tắc nghẽn và vai trò hàng hóa công trong hạ tầng giao thông công cộng."
+      },
+      {
+        "lessonId": "les-16-22",
+        "relation": "applies_principle",
+        "noteVi": "Phân tích đặc điểm kinh tế hạ tầng mạng lưới vận tải công cộng khối lượng lớn."
+      }
+    ],
+    "aliases": [
+      "cau vuot danh rieng cho brt",
+      "xe buyt nhanh brt cho duoc bao nhieu nguoi",
+      "nghich ly downs thomson giao thong"
+    ],
+    "tags": ["BRT", "quy hoạch đô thị", "nghịch lý Downs-Thomson", "giao thông công cộng"],
+    "claimIds": ["clm-wi-22-020-a", "clm-wi-22-020-b"],
+    "sourceIds": ["src-wi-51", "src-worldbank-data", "src-wi-28"],
+    "lastReviewedDate": "2026-12-05"
+  }
+]
