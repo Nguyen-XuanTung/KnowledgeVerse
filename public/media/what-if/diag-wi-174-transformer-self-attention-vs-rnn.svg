@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-label="So sánh độ dài đường đi thông tin và khả năng song song hóa giữa RNN và Transformer Self-Attention" font-family="'Segoe UI', Arial, sans-serif">
+<rect x="1" y="1" width="758" height="418" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="380" y="32" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0F172A">Bỏ Self-Attention quay lại mạng RNN tuần tự thuần túy</text>
+<text x="380" y="54" text-anchor="middle" font-size="11.5" fill="#475569">RNN đọc nối tiếp từng từ qua nút cổ chai ẩn duy nhất, không song song được GPU</text>
+<rect x="28" y="68" width="344" height="276" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="200" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#991B1B">Mạng hồi quy RNN (Đọc tuần tự từng từ)</text>
+<rect x="48" y="120" width="68" height="42" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4"/>
+<text x="82" y="145" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Từ 1</text>
+<line x1="118" y1="141" x2="138.0" y2="141.0" stroke="#DC2626" stroke-width="2"/>
+<polygon points="146,141 138.0,145.0 138.0,137.0" fill="#DC2626"/>
+<rect x="148" y="120" width="68" height="42" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4"/>
+<text x="182" y="145" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Từ 2</text>
+<line x1="218" y1="141" x2="238.0" y2="141.0" stroke="#DC2626" stroke-width="2"/>
+<polygon points="246,141 238.0,145.0 238.0,137.0" fill="#DC2626"/>
+<rect x="248" y="120" width="102" height="42" rx="7" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.4"/>
+<text x="299" y="145" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">... -&gt; Từ N</text>
+<rect x="48" y="190" width="302" height="128" rx="7" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.4"/>
+<text x="199" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">Hai nút cổ chai của RNN thuần túy</text>
+<text x="199" y="256" text-anchor="middle" font-size="9.5" fill="#475569">Độ dài đường truyền O(N) bước làm mờ ký ức xa và</text>
+<text x="199" y="269" text-anchor="middle" font-size="9.5" fill="#475569">không song song được chuỗi trên nghìn nhân GPU</text>
+<rect x="388" y="68" width="344" height="276" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="560" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Transformer Self-Attention (Kết nối mọi cặp)</text>
+<rect x="410" y="114" width="300" height="56" rx="7" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4"/>
+<text x="560" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Ma trận Q.K^T song song toàn câu</text>
+<text x="560" y="144" text-anchor="middle" font-size="9.5" fill="#475569">Mọi token nhìn thẳng mọi token khác trong O(1) bước,</text>
+<text x="560" y="157" text-anchor="middle" font-size="9.5" fill="#475569">tận dụng 100% Tensor Core GPU</text>
+<rect x="410" y="188" width="300" height="56" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+<text x="560" y="204" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1E3A8A">Chi phí đánh đổi: Bộ nhớ O(N^2) khi ngữ cảnh rất dài</text>
+<text x="560" y="218" text-anchor="middle" font-size="9.5" fill="#475569">Các kiến trúc lai mới (Mamba/SSM, Linear Attention)</text>
+<text x="560" y="231" text-anchor="middle" font-size="9.5" fill="#475569">đang kết hợp cả hai</text>
+<rect x="410" y="262" width="300" height="56" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+<text x="560" y="294" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400E">Nếu bỏ Attention hoàn toàn ở ngữ cảnh 100k token: quên thông tin sớm</text>
+<rect x="28" y="358" width="704" height="34" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+<text x="380" y="379" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A8A">Transformer thống trị thời đại LLM vì biến bài toán chuỗi tuần tự thành phép nhân ma trận song song cực lớn trên GPU.</text>
+</svg>

@@ -1,0 +1,1700 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-26-031",
+    "slug": "neu-mo-them-duong-tat-nhung-thoi-gian-ket-xe-lai-tang-len-nghich-ly-braess",
+    "question": "Nếu một thành phố mở thêm một tuyến đường tắt mới nối hai trục cao tốc nhưng tổng thời gian kẹt xe của tất cả tài xế lại tăng lên?",
+    "groupId": "wig-26",
+    "primaryDomainId": "dom-18",
+    "secondaryDomainIds": [
+      "dom-04",
+      "dom-14",
+      "dom-16"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện tượng toán học mạng lưới thực tế (Nghịch lý Braess, 1968) đã được ghi nhận khi mở hoặc đóng đường tại Seoul, New York và Stuttgart",
+    "hypothesisSummary": "Phân tích Nghịch lý Braess trên mạng lưới 4 nút minh họa qua diag-wi-176 với lưu lượng 4.000 xe/giờ đi từ A tới B: trước khi mở đường tắt, hai nhánh chia đều 2.000 xe cho thời gian đúng 65 phút/xe; khi mở cầu nối 0 phút giữa C và D, cân bằng Nash ích kỷ kéo toàn bộ 4.000 xe dồn vào lộ trình A-C-D-B, đẩy thời gian mọi tài xế lên 80 phút.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "cautionNotice": "Phân tích mô hình quy hoạch hạ tầng giao thông mang tính giáo dục; thay đổi mạng lưới đường thực tế cần mô phỏng lưu lượng động và lối thoát hiểm khẩn cấp để tránh đẩy ùn tắc sang khu dân cư.",
+    "predictions": [
+      {
+        "label": "Khi mở thêm cầu nối đường tắt 0 phút giữa Nút C và Nút D, mỗi tài xế chọn đường nhanh nhất cho riêng mình nhưng rốt cuộc cả 4.000 xe đều đi chậm hơn từ 65 lên 80 phút?",
+        "verdictVi": "Đúng với Nghịch lý Braess trên diag-wi-176: lộ trình A-C-D-B luôn hấp dẫn hơn đối với từng cá nhân nên tất cả đều đổ vào cùng hai đoạn nghẽn 40 + 40 = 80 phút.",
+        "isPlausible": true
+      },
+      {
+        "label": "Xây thêm đường mới trong mọi mạng lưới giao thông luôn luôn bảo đảm rút ngắn thời gian đi lại trung bình của người dân?",
+        "verdictVi": "Sai lầm trực giác: khi tài xế tối ưu hóa ích kỷ theo cân bằng Nash mà không tính chi phí kẹt xe gây ra cho người khác, thêm cạnh nối có thể làm tăng độ trễ toàn mạng.",
+        "isPlausible": false
+      },
+      {
+        "label": "Trong một số nút giao thông quá tải kiểu Braess, việc đóng bớt đường tắt hoặc thu phí cân bằng trên đoạn phụ thuộc mật độ có thể trả lưu lượng về 65 phút?",
+        "verdictVi": "Có cơ sở từ thực tiễn đô thị tại Seoul (dỡ bỏ cầu vượt Cheonggyecheon) và New York cùng bài toán định tuyến tối ưu hệ thống.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Mở thêm một cây cầu đường tắt một chiều từ Nút C sang Nút D có thời gian di chuyển bằng 0 phút trong mạng giao thông 4 nút nối Điểm A tới Đích B."
+      ],
+      "unchanged": [
+        "Giữ nguyên tổng lưu lượng không đổi là 4.000 xe/giờ xuất phát từ A đến B, hàm thời gian di chuyển trên các đoạn phụ thuộc lưu lượng (t = x/100 phút) và các đoạn cố định (t = 45 phút), cùng hành vi chọn lộ trình nhanh nhất của từng tài xế."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng lưu lượng xe đi từ Điểm A tới Đích B mỗi giờ",
+          "symbol": "X",
+          "value": "4.000",
+          "unit": "xe/giờ",
+          "basis": "assumed",
+          "sourceId": "src-wi-51"
+        },
+        {
+          "name": "Thời gian đi lại cân bằng trước khi mở đường tắt (2.000 xe nhánh trên, 2.000 xe nhánh dưới)",
+          "symbol": "T_before",
+          "value": "65",
+          "unit": "phút/xe",
+          "basis": "derived",
+          "sourceId": "src-wi-56"
+        },
+        {
+          "name": "Thời gian đi lại cân bằng Nash sau khi mở cầu nối 0 phút C -> D (cả 4.000 xe đi A-C-D-B)",
+          "symbol": "T_after",
+          "value": "80",
+          "unit": "phút/xe",
+          "basis": "derived",
+          "sourceId": "src-wi-56"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Nghịch lý Braess (Dietrich Braess 1968) trong lý thuyết trò chơi mạng lưới",
+      "Sự khác biệt giữa Cân bằng người dùng (Nash Equilibrium) và Tối ưu xã hội (System Optimum)",
+      "Hàm độ trễ phụ thuộc mật độ và ngoại tác tắc nghẽn không nội hóa"
+    ],
+    "shortAnswer": "Thông thường ai cũng nghĩ thêm một cây cầu tắt nối hai trục cao tốc sẽ giúp xe cộ thoát nhanh hơn. Nhưng nhà toán học Dietrich Braess chứng minh một nghịch lý kỳ lạ: trên một mạng lưới 4 nút với 4.000 xe mỗi giờ, việc mở thêm một đường tắt 0 phút lại đẩy thời gian di chuyển của TẤT CẢ mọi người tăng từ 65 phút lên tới 80 phút.\n\nNguyên nhân nằm ở sự khác biệt giữa lựa chọn ích kỷ của từng tài xế và lợi ích tập thể. Đường tắt mới biến lộ trình chữ Z thành chiến lược áp đảo cho mỗi cá nhân, khiến cả 4.000 xe cùng chen vào hai đoạn đường dễ tắc thay vì chia đều hai nhánh như trước.",
+    "quickLayer": "Trên sơ đồ diag-wi-176, 4.000 xe/giờ đi từ Điểm A đến Đích B. Trước khi có đường tắt, một nửa (2.000 xe) chọn nhánh trên (qua đoạn A tới C tốn x/100 = 20 phút cộng đoạn C tới B cố định 45 phút, tổng 65 phút); nửa còn lại chọn nhánh dưới (A tới D tốn 45 phút cộng D tới B tốn x/100 = 20 phút, cũng đúng 65 phút).\n\nNgay khi xây thêm cầu nối 0 phút từ C sang D, mỗi tài xế nhận ra dù cả 4.000 xe đều đi đoạn A tới C thì cũng chỉ mất 40 phút, nhanh hơn 45 phút đi thẳng tới D. Mọi người đồng loạt rẽ vào đường tắt A-C-D-B, khiến cả hai đoạn nghẽn đều lên tới 40 phút và tổng thời gian vọt từ 65 lên 80 phút. Thực tế ở Seoul khi dỡ bỏ cầu vượt Cheonggyecheon hay tại New York đã chứng kiến giao thông chạy thông thoáng hơn sau khi bỏ một nút cổ chai.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung hai con đường song song dẫn từ nhà bạn tới trung tâm: đường nào cũng vừa đủ rộng cho một nửa số xe đi hết 65 phút, ai cũng thong thả.\n\nBỗng nhiên thành phố xây một làn rẽ tắt siêu ngắn nối giữa hai đường đó. Từng tài xế ngồi trên xe đều nhẩm tính: rẽ qua cầu tắt sẽ né được đoạn đường dài 45 phút. Thế là không ai bảo ai, cả 4.000 chiếc xe đều chui vào đúng một tuyến chữ Z duy nhất và tự nhốt nhau kẹt cứng 80 phút.",
+      "mechanism": "Tại sao mọi người không quay lại lộ trình cũ 65 phút dù biết cả đám đang tốn 80 phút? Bởi vì trên mạng 4 nút của diag-wi-176, lộ trình A-C-D-B là chiến lược trội tuyệt đối giống hệt Thế tiến thoái lưỡng nan của tù nhân.\n\nGiả sử 3.999 xe kia đang chịu trận 80 phút trên tuyến A-C-D-B, nếu bạn một mình tách ra đi thẳng C tới B (45 phút) thay vì rẽ xuống D tới B (40 phút), thời gian của bạn sẽ thành 40 + 45 = 85 phút (còn chậm hơn 80 phút!). Vì không tài xế đơn lẻ nào tự đổi hướng mà khá hơn được, trạng thái kẹt xe 80 phút bị khóa chặt làm Cân bằng Nash bền vững.",
+      "consequences": "Nghịch lý Braess cho thấy mở rộng hay nối tắt hạ tầng mà bỏ qua phản ứng định tuyến của người dùng có thể gây phản tác dụng, làm lãng phí hàng tỷ USD đầu tư cầu đường và tăng phát thải khói bụi do xe nổ máy chờ kẹt.\n\nHiện tượng tương tự không chỉ xảy ra ở đường bộ mà còn xuất hiện trong mạng lưới điện xoay chiều (thêm một dây dẫn có thể làm quá tải đường dây khác), mạng gói tin Internet và thậm chí ở mạch lò xo cơ học (bỏ một dây nối làm vật nặng treo nâng cao lên).",
+      "surprisingFinding": "Năm 2003, thành phố Seoul tháo dỡ hoàn toàn cầu vượt cao tốc Cheonggyecheon dài gần 6 km để khôi phục dòng suối xanh, và kết quả đo đạc cho thấy giao thông khu vực trung tâm không hề sụp đổ như dự báo mà thậm chí di chuyển trơn tru hơn nhờ tái phân bố lộ trình và hành vi đi lại."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét mạng 4 nút trên `diag-wi-176` với tổng lưu lượng $X = 4.000\\text{ xe/giờ}$ từ $A$ đến $B$. Các hàm độ trễ cạnh là $t_{AC}(x) = x/100$, $t_{DB}(x) = x/100$, và hai cạnh không nhạy lưu lượng $t_{AD} = 45$, $t_{CB} = 45$ (đơn vị phút).\n\n1) Trước khi có cạnh $C \\to D$: gọi $x_1$ là số xe đi nhánh trên $A \\to C \\to B$ và $4.000-x_1$ đi nhánh dưới $A \\to D \\to B$. Cân bằng Wardrop (Nash) đạt được khi hai nhánh bằng thời gian: $\\frac{x_1}{100} + 45 = 45 + \\frac{4.000-x_1}{100} \\implies x_1 = 2.000$. Khi đó $T_{\\text{trước}} = 20 + 45 = 65\\text{ phút}$. Đây đồng thời là tối ưu hệ thống vì cực tiểu hóa tổng thời gian $4.000 \\cdot 45 + \\frac{x_1^2 + (4.000-x_1)^2}{100}$.\n\n2) Khi mở cạnh một chiều $C \\to D$ có $t_{CD} = 0$: với mọi phân bố lưu lượng $0 \\le x_{AC}, x_{DB} \\le 4.000$, ta luôn có $t_{AC} = \\frac{x_{AC}}{100} \\le 40 < 45 = t_{AD}$ và $t_{CD} + t_{DB} = 0 + \\frac{x_{DB}}{100} \\le 40 < 45 = t_{CB}$. Do đó lộ trình $A \\to C \\to D \\to B$ áp đảo ngặt mọi lộ trình khác. Cân bằng Nash duy nhất dồn $100\\%$ ($4.000$ xe) qua cầu $C \\to D$, cho $T_{\\text{sau}} = \\frac{4.000}{100} + 0 + \\frac{4.000}{100} = 40 + 0 + 40 = 80\\text{ phút}$.",
+      "sensitivityAndEdgeCases": "Nghịch lý Braess không xảy ra ở mọi mức nhu cầu $X$: nếu tổng lưu lượng rất thưa, ví dụ $X = 1.000$ xe/giờ, cầu tắt giúp thời gian giảm từ $10+45 = 55$ phút xuống còn $10+0+10 = 20$ phút (lợi ích rất lớn!). Nghịch lý cũng biến mất khi $X$ quá khổng lồ (ví dụ $X > 9.000$ xe/giờ) khiến $t_{AC} > 45$ và đường tắt tự ngưng sử dụng toàn phần.\n\nKhoảng giá trị gây Nghịch lý Braess ở mạng đối xứng này xảy ra chính xác khi $\\frac{X}{100} + \\frac{X}{100} > \\frac{X}{200} + 45$ kết hợp điều kiện $X/100 < 45$, tương đương vùng lưu lượng trung bình cao $3.000 < X < 4.500\\text{ xe/giờ}$ (nơi $X = 4.000$ nằm giữa vùng nghịch lý rõ nét nhất).",
+      "alternativeScenarios": [
+        "Kịch bản A (Định giá tắc nghẽn Pigou trên các đoạn cổ chai A-C và D-B): Thu một khoản phí giờ cao điểm nội hóa ngoại tác kẹt xe trên đoạn phụ thuộc mật độ, khiến tài xế tự phân tách trở lại hai nhánh 2.000/2.000 và giữ thời gian di chuyển 65 phút.",
+        "Kịch bản B (Đóng đường tắt có chọn lọc cho xe cá nhân và dành riêng cho xe buýt nhanh): Biến cầu nối C -> D thành làn ưu tiên giao thông công cộng thay vì mở cho toàn bộ xe con đổ dồn vào nút nghẽn."
+      ],
+      "limitations": "Mô hình giả định nhu cầu đi lại cố định 4.000 xe/giờ (bỏ qua cầu cảm ứng tăng thêm xe mới) và người lái có thông tin chính xác về thời gian các nhánh."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-26-031",
+      "title": "Tính toán cân bằng Nash 65 phút lên 80 phút trong mạng 4 nút Braess (diag-wi-176)",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "T_{\\text{trước}} = \\frac{X/2}{100} + 45 \\quad ; \\quad T_{\\text{sau}} = \\frac{X}{100} + 0 + \\frac{X}{100}",
+      "steps": [
+        {
+          "label": "Bước 1: Trước khi mở cầu nối C->D, 4.000 xe/giờ chia đôi đều vào 2 nhánh trên và dưới",
+          "expression": "x = 2.000 xe/nhánh => T_trước = (2.000/100) + 45",
+          "result": "20 + 45 = 65 phút/xe",
+          "note": "Trạng thái tối ưu xã hội với tổng thời gian lưu thông thấp nhất"
+        },
+        {
+          "label": "Bước 2: Mở cầu nối 0 phút từ C sang D khiến mọi xe thấy đi A-C và D-B luôn <= 40 phút < 45 phút",
+          "expression": "Cả 4.000 xe dồn hết vào A-C-D-B => t_AC = 4.000/100 ; t_DB = 4.000/100",
+          "result": "40 + 0 + 40 = 80 phút/xe",
+          "note": "Chậm thêm 15 phút mỗi xe (+23,1%) dù vừa xây thêm một tuyến đường mới"
+        },
+        {
+          "label": "Bước 3: Xác định dải lưu lượng X xảy ra Nghịch lý Braess (2X/100 > X/200 + 45 và X/100 < 45)",
+          "expression": "1,5 X / 100 > 45 => X > 3.000 và X < 4.500",
+          "result": "Từ 3.000 đến 4.500 xe/giờ",
+          "note": "Ở lưu lượng rất thấp (1.000 xe), cầu nối rút ngắn thời gian xuống còn 20 phút"
+        }
+      ],
+      "uncertaintyRange": "Mức chênh lệch thay đổi tùy độ dốc hàm tắc nghẽn và phân bố cầu thực tế giữa các giao lộ lân cận.",
+      "independentCheck": "Khớp 100% thông số sơ đồ diag-wi-176-braess-paradox-network.svg (4.000 xe/giờ, 65 phút lên 80 phút) và giáo trình giao thông MIT 1.200."
+    },
+    "heroAssetId": "diag-wi-176-braess-paradox-network",
+    "visualAssetIds": [
+      "diag-wi-176-braess-paradox-network",
+      "diag-wi-048-phantom-traffic"
+    ],
+    "videoIds": [
+      "yhO6jfHPFQU",
+      "v1BMWczn7JM"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-10",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu cân bằng Nash và lý do tối ưu cá nhân không đồng nhất với tối ưu tập thể."
+      },
+      {
+        "lessonId": "les-04-06",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Nắm lý thuyết đồ thị và cấu trúc luồng trên mạng lưới kết nối nhiều nút."
+      },
+      {
+        "lessonId": "les-16-04",
+        "relation": "applies_principle",
+        "noteVi": "Liên kết ngoại tác tắc nghẽn và bài toán hàng hóa công trong giao thông đô thị."
+      },
+      {
+        "lessonId": "les-14-07",
+        "relation": "contrasts_case",
+        "noteVi": "Xem cấu trúc hạ tầng siêu đô thị và bài học chuyển đổi giao thông bền vững."
+      }
+    ],
+    "aliases": [
+      "mo duong tat lai ket xe hon",
+      "nghich ly braess giao thong 4 nut",
+      "braess paradox 65 len 80 phut"
+    ],
+    "tags": [
+      "Nghịch lý Braess",
+      "cân bằng Nash",
+      "giao thông đô thị",
+      "lý thuyết trò chơi"
+    ],
+    "claimIds": [
+      "clm-wi-26-031-a",
+      "clm-wi-26-031-b"
+    ],
+    "sourceIds": [
+      "src-wi-51",
+      "src-wi-56",
+      "src-wi-112"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-26-032",
+    "slug": "neu-8-ty-nguoi-giu-im-lang-hoan-toan-khong-noi-trong-24-gio",
+    "question": "Nếu toàn bộ 8 tỷ người trên Trái Đất cùng giữ im lặng hoàn toàn không phát ra một âm thanh giao tiếp nào trong suốt 24 giờ?",
+    "groupId": "wig-26",
+    "primaryDomainId": "dom-18",
+    "secondaryDomainIds": [
+      "dom-08",
+      "dom-07",
+      "dom-20"
+    ],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thử nghiệm tư tưởng xã hội học và tâm lý ngôn ngữ đánh giá vai trò điều phối thời gian thực của tiếng nói",
+    "hypothesisSummary": "Phân tích xã hội và nhận thức khi 8 tỷ người đồng loạt ngừng phát âm giao tiếp trong 24 giờ: các dịch vụ văn phòng dựa vào tin nhắn vận hành tương đối ổn định, nhưng kiểm soát không lưu, phòng mổ cấp cứu, nhường đường phố và tương tác với người khiếm thị hoặc trẻ nhỏ gặp gián đoạn lớn do mất băng thông thanh âm tức thời và tín hiệu ngữ điệu.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 5,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "hypothesis",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "cautionNotice": "Thí nghiệm tư tưởng về vai trò của âm thanh giao tiếp; trong thực tế ứng cứu khẩn cấp, hàng không và y tế, giao tiếp bằng giọng nói rõ ràng và còi báo động âm thanh là lớp bảo vệ an toàn sống còn.",
+    "predictions": [
+      {
+        "label": "Các sàn giao dịch, tổng đài hỗ trợ, lớp học và tòa án buộc phải chuyển sang văn bản số, bảng viết hoặc ký hiệu tay trong suốt 24 giờ?",
+        "verdictVi": "Đúng với vai trò thay thế đa phương thức: tin nhắn, màn hình hiển thị và ngôn ngữ ký hiệu vẫn truyền đạt được nội dung mệnh đề nhưng chậm hơn ở các phiên tranh luận trực tiếp.",
+        "isPlausible": true
+      },
+      {
+        "label": "Toàn bộ nền kinh tế số và máy chủ Internet sẽ ngừng chạy ngay lập tức chỉ vì con người không nói thành tiếng?",
+        "verdictVi": "Không xảy ra: phần lớn giao dịch thương mại điện tử, lập trình, vận tải hậu cần và hệ thống điện lực ngày nay đã điều phối bằng giao diện văn bản số và tín hiệu tự động.",
+        "isPlausible": false
+      },
+      {
+        "label": "Hoạt động đòi hỏi phản ứng tích tắc khi mắt đang bận như phòng mổ cấp cứu, điều phối cứu hỏa và giao tiếp với người khiếm thị gặp rủi ro chậm trễ rõ rệt?",
+        "verdictVi": "Có cơ sở từ tâm lý nhận thức đa kênh: giọng nói cho phép gửi cảnh báo không cần người nghe quay đầu rời mắt khỏi thao tác tay.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Trong đúng 24 giờ liên tục, toàn bộ 8 tỷ người tự nguyện hoặc đồng loạt không phát ra âm thanh giọng nói giao tiếp nào (nhưng vẫn nghe được âm thanh môi trường, đọc chữ, nhắn tin và ra dấu)."
+      ],
+      "unchanged": [
+        "Giữ nguyên hạ tầng mạng Internet, điện thoại nhắn tin, ngôn ngữ ký hiệu, biển báo giao thông và năng lực xử lý thị giác của con người."
+      ],
+      "parameters": [
+        {
+          "name": "Tốc độ truyền thông tin lời nói tự nhiên trong đối thoại trực tiếp",
+          "symbol": "R_speech",
+          "value": "120 đến 180",
+          "unit": "từ/phút",
+          "basis": "measured",
+          "sourceId": "src-openstax-psychology-2e"
+        },
+        {
+          "name": "Tốc độ gõ phím nhắn tin trên màn hình điện thoại di động trung bình",
+          "symbol": "R_type",
+          "value": "35 đến 50",
+          "unit": "từ/phút",
+          "basis": "statistical",
+          "sourceId": "src-openstax-psychology-2e"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phân kênh giác quan thính giác và thị giác trong tải nhận thức (Multimodal Attention)",
+      "Ngữ dụng học Grice và vai trò âm sắc biểu cảm ngoài văn bản",
+      "Tính đa hướng 360 độ của sóng âm so với trường nhìn hình nón hẹp của mắt"
+    ],
+    "shortAnswer": "Nếu 8 tỷ người bỗng giữ im lặng hoàn toàn suốt 24 giờ, Internet, ngân hàng và nhà máy tự động vẫn chạy gần như bình thường nhờ văn bản và dữ liệu số. Nhưng phố xá, bệnh viện và gia đình sẽ lập tức thay đổi nhịp điệu sâu sắc.\n\nVì mất đi kênh âm thanh truyền 360 độ không cần nhìn nhau, tốc độ phối hợp thời gian thực ở phòng cấp cứu, đài không lưu hay đường phố đông đúc chậm lại hẳn. Con người bỗng nhận ra bao lâu nay mình dựa vào lời nói để giải tỏa hiểu lầm và giữ sự chú ý chung nhiều đến mức nào.",
+    "quickLayer": "Một người nói bình thường truyền đi 120 đến 180 từ mỗi phút mà không bắt người nghe phải rời mắt khỏi tay lái hay bàn mổ. Ngược lại, nhắn tin trên điện thoại chỉ đạt 35 đến 50 từ mỗi phút và chiếm trọn kênh thị giác.\n\nTrong 24 giờ im lặng, tin nhắn văn bản, bảng viết tay và ngôn ngữ ký hiệu lập tức gánh thay phần lớn giao tiếp, đồng thời buộc mọi người phải nhìn thẳng vào mắt nhau nhiều hơn để nhường đường hay ra hiệu. Thiệt thòi lớn nhất rơi vào người khiếm thị, trẻ nhỏ chưa biết đọc và các tình huống khẩn cấp cần hô to cảnh báo từ phía sau lưng.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn bước vào một quán cà phê giờ sáng hoặc một ngã tư đông đúc mà không có một tiếng gọi món, tiếng rao hay lời xin nhường đường nào vang lên.\n\nMọi người đều giơ ngón tay ra hiệu, gõ dòng chữ lên màn hình điện thoại rồi xoay ra cho người kia đọc. Không gian yên tĩnh đến mức bạn nghe rõ tiếng bước chân và tiếng gió, nhưng chỉ một hiểu lầm nhỏ ở quầy thu ngân cũng tốn nhiều ánh nhìn và động tác hơn bình thường.",
+      "mechanism": "Sóng âm thanh có hai siêu năng lực giao tiếp mà chữ viết khó thay thế trong tích tắc: tính đa hướng 360 độ và độ trễ giải mã cực thấp. Khi một thợ xây hay bác sĩ phẫu thuật hô lên cảnh báo, người nhận tiếp thu thông tin ngay lập tức dù đang quay lưng hoặc tập trung nhìn dụng cụ.\n\nNgoài ra, ngữ điệu cao thấp trong giọng nói truyền tải cảm xúc, sự khẩn trương hay lời nói đùa mà văn bản ngắn dễ bị hiểu sai thành cộc lốc. Khi cắt kênh thanh âm, xã hội phải bù đắp bằng tăng gấp bội giao tiếp bằng mắt, cử chỉ tay và thời gian đọc tin nhắn.",
+      "consequences": "Các tổng đài chăm sóc khách hàng qua điện thoại, lớp học giảng trực tiếp và tòa án xét xử chuyển sang phòng chat văn bản và màn hình trình chiếu. Các đài kiểm soát không lưu sử dụng dữ liệu văn bản kỹ thuật số CPDLC thay thế phần lớn thoại vô tuyến.\n\nTuy nhiên, người khiếm thị phụ thuộc vào hướng dẫn bằng giọng nói, trẻ mẫu giáo chưa biết chữ và người cao tuổi gặp rào cản gõ phím sẽ bị cô lập giao tiếp tạm thời rõ rệt, trong khi giao tiếp gia đình lại bỗng trở nên chậm rãi và chú tâm lắng nghe hành vi hơn.",
+      "surprisingFinding": "Trong cộng đồng người điếc sử dụng ngôn ngữ ký hiệu bản ngữ như ASL hay ngôn ngữ ký hiệu Việt Nam, năng suất giao tiếp trực diện đạt tốc độ tương đương lời nói mà vẫn bảo đảm im lặng tuyệt đối, nhắc nhở rằng rào cản lớn nhất trong ngày im lặng nằm ở việc đa số người nghe chưa biết ngôn ngữ ký hiệu."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "So sánh thông lượng truyền thông hiệu dụng giữa thoại nói trực tiếp và nhắn tin văn bản khi thực hiện một tác vụ phối hợp $M = 120\\text{ từ}$ giữa hai người.\n\nVới tốc độ nói tự nhiên $R_{\\text{speech}} = 150\\text{ từ/phút}$, thời gian truyền đạt thuần túy là $T_{\\text{speech}} = \\frac{120}{150} = 0{,}8\\text{ phút}$ ($48\\text{ giây}$), với tỷ lệ chiếm dụng kênh thị giác bằng $0\\%$ (mắt vẫn quan sát môi trường 100%).\n\nNếu thay bằng gõ văn bản ở tốc độ $R_{\\text{type}} = 40\\text{ từ/phút}$ kèm $10\\text{ giây}$ mở khóa và gửi tin mỗi lượt, thời gian truyền tăng lên $T_{\\text{type}} \\approx \\frac{120}{40} + 0{,}3 = 3{,}3\\text{ phút}$ (chậm hơn $4{,}1\\text{ lần}$) và chiếm dụng $70\\%$ đến $90\\%$ chú ý thị giác trong suốt quá trình nhập liệu.",
+      "sensitivityAndEdgeCases": "Mức độ gián đoạn thay đổi mạnh tùy ngành nghề. Trong lập trình phần mềm, tài chính điện tử hoặc quản trị kho mã vạch, vốn đã dùng văn bản và bảng điều khiển tới trên 80%, năng suất trong 24 giờ im lặng thậm chí có thể nhích nhẹ nhờ giảm tiếng ồn gây xao nhãng.\n\nNgược lại, ở công trường xây dựng, đội cứu hỏa trong khói mù không nhìn thấy bảng chữ hay bệnh viện cấp cứu nơi cả hai tay bác sĩ đều đang cầm dao mổ, mất giọng nói làm tăng vọt nguy cơ tai nạn phối hợp.",
+      "alternativeScenarios": [
+        "Kịch bản A (Chuyển đổi số bằng văn bản và giao diện ánh sáng): Các nơi làm việc hiện đại bật chế độ chat nội bộ, bảng hiển thị điện tử và chuông rung chiến thuật cho dây chuyền sản xuất.",
+        "Kịch bản B (Phổ cập ký hiệu tay chuẩn hóa đơn giản): Xã hội áp dụng bộ ký hiệu tay khẩn cấp chuẩn kiểu thợ lặn hay không lưu mặt đất để phối hợp tức thời trong phạm vi nhìn thấy mà không cần cầm điện thoại."
+      ],
+      "limitations": "Giả định bỏ qua tác động tâm lý lâu dài sau 24 giờ đối với phát triển ngôn ngữ trẻ sơ sinh vốn đòi hỏi tiếp xúc âm thanh giọng nói liên tục trong những năm đầu đời."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-26-032",
+      "title": "So sánh độ trễ truyền thông điệp 120 từ bằng lời nói so với gõ văn bản",
+      "modelType": "fermi",
+      "formulaLatex": "\\text{Hệ số chậm trễ} = \\frac{T_{\\text{gõ chữ}}}{T_{\\text{lời nói}}} = \\frac{M/R_{\\text{type}} + t_{\\text{thao tác}}}{M/R_{\\text{speech}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Thời gian truyền chỉ thị 120 từ qua lời nói trực tiếp ở tốc độ 150 từ/phút",
+          "expression": "T_speech = 120 / 150",
+          "result": "0,8 phút (48 giây), không chiếm thị giác",
+          "note": "Cho phép người nghe vừa nghe vừa tiếp tục lái xe hoặc thao tác tay"
+        },
+        {
+          "label": "Bước 2: Thời gian gõ và đọc cùng 120 từ trên điện thoại ở tốc độ 40 từ/phút (cộng 18 giây mở khóa, gửi)",
+          "expression": "T_type = (120 / 40) + 0,3",
+          "result": "3,3 phút (198 giây), chiếm mạnh thị giác",
+          "note": "Chậm hơn khoảng 4,1 lần so với trao đổi bằng lời"
+        },
+        {
+          "label": "Bước 3: Quãng trễ phản ứng nếu người nhận đang quay lưng ngoài góc nhìn 120 độ",
+          "expression": "Âm thanh lan 360 độ (343 m/s) so với tin nhắn cần chạm tay hoặc rung",
+          "result": "Tăng vọt rủi ro bỏ lỡ cảnh báo nguy hiểm sau lưng",
+          "note": "Giải thích tầm quan trọng của còi âm thanh và khẩu lệnh trong cứu hộ"
+        }
+      ],
+      "uncertaintyRange": "Hệ số chậm trễ từ 3 đến 5 lần tùy tốc độ gõ phím, giảm còn khoảng 1,2 lần nếu sử dụng ngôn ngữ ký hiệu thành thạo trong tầm mắt.",
+      "independentCheck": "Khớp số liệu tốc độ đọc nói và nhập liệu tiêu chuẩn trong tâm lý học nhận thức OpenStax Psychology 2e."
+    },
+    "heroAssetId": "diag-wi-024-vacuum-sound",
+    "visualAssetIds": [
+      "diag-wi-024-vacuum-sound",
+      "diag-wi-074-working-memory-chunks"
+    ],
+    "videoIds": [
+      "7eL6AhWxW70",
+      "L5xjpLy-Dl4"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-08-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu cơ chế giao tiếp ngôn ngữ, phi ngôn ngữ và lắng nghe thấu cảm."
+      },
+      {
+        "lessonId": "les-07-09",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Khám phá cách bộ não xử lý âm thanh, phát âm và ngữ nghĩa ngôn ngữ."
+      },
+      {
+        "lessonId": "les-18-08",
+        "relation": "applies_principle",
+        "noteVi": "Xem quy mô nhân khẩu 8 tỷ người và sự đa dạng nhóm yếu thế cần hỗ trợ tiếp cận."
+      },
+      {
+        "lessonId": "les-20-02",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu tốc độ truyền tin qua hạ tầng số văn bản với giao tiếp âm thanh trực tiếp."
+      }
+    ],
+    "aliases": [
+      "8 ty nguoi giu im lang hoan toan 24 gio",
+      "khong noi mot tieng nao trong mot ngay",
+      "vai tro ngon ngu noi va tin hieu phi ngon ngu"
+    ],
+    "tags": [
+      "giao tiếp",
+      "ngôn ngữ nói",
+      "phối hợp xã hội",
+      "tín hiệu phi ngôn ngữ"
+    ],
+    "claimIds": [
+      "clm-wi-26-032-a",
+      "clm-wi-26-032-b"
+    ],
+    "sourceIds": [
+      "src-openstax-psychology-2e",
+      "src-v12-45",
+      "src-v12-44"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-26-033",
+    "slug": "neu-nhieu-nguoi-cung-nghe-tieng-keu-cuu-hieu-ung-nguoi-ngoai-cuoc",
+    "question": "Nếu mọi người trong một tòa chung cư lớn đều nghe thấy tiếng kêu cứu ngoài sân nhưng ai cũng nhìn thấy hàng chục cửa sổ nhà khác đang sáng đèn?",
+    "groupId": "wig-26",
+    "primaryDomainId": "dom-08",
+    "secondaryDomainIds": [
+      "dom-18",
+      "dom-04"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiệu ứng người ngoài cuộc (Bystander Effect) của Darley và Latané (1968), đã được đo kiểm lặp lại trong phòng thí nghiệm và bối cảnh công cộng",
+    "hypothesisSummary": "Phân tích Hiệu ứng người ngoài cuộc (Bystander Effect) khi hàng chục hộ dân cùng nghe tiếng kêu cứu: sự phân tán trách nhiệm làm giảm xác suất ra tay của từng cá nhân và sự ngu dốt đa nguyên khiến mọi người nhìn nhau chờ đợi, đồng thời đối chiếu dữ liệu video thực địa hiện đại và cách chỉ định đích danh một cá nhân cụ thể để phá vỡ tê liệt tập thể.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "cautionNotice": "Trong mọi tình huống khẩn cấp thực tế, đừng chờ người khác hành động trước: hãy chủ động gọi số cấp cứu ngay, hoặc nếu bạn đang cần giúp hãy chỉ tay đích danh một người cụ thể và giao việc rõ ràng.",
+    "predictions": [
+      {
+        "label": "Khi biết có hàng chục căn hộ khác đang sáng đèn cùng nghe thấy, từng cá nhân dễ nghĩ chắc đã có người gọi cấp cứu rồi nên chần chừ lâu hơn?",
+        "verdictVi": "Đúng với cơ chế phân tán trách nhiệm (Darley và Latané 1968): trách nhiệm đạo đức chia cho N người làm áp lực hành động lên từng người giảm xuống 1/N.",
+        "isPlausible": true
+      },
+      {
+        "label": "Càng có đông người đứng xem thì mỗi cá nhân càng hành động nhanh hơn gấp nhiều lần một người đi ngang qua một mình?",
+        "verdictVi": "Sai với thực nghiệm kinh điển: trong các ca khẩn cấp mơ hồ như nghe tiếng động lạ hay khói nhẹ, nhóm đông người thường phản ứng chậm hơn hẳn khi chỉ có một người.",
+        "isPlausible": false
+      },
+      {
+        "label": "Chỉ đích danh một người bằng đặc điểm nhận dạng (như anh mặc áo xanh gọi giúp tôi 115) giúp phá vỡ ngay sự phân tán trách nhiệm?",
+        "verdictVi": "Đúng với khuyến nghị ứng phó khẩn cấp của APA: chỉ định đích danh đưa trách nhiệm cá nhân hóa từ 1/N trở về 100%.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Tiếng kêu cứu vang lên giữa sân chung cư lớn vào buổi tối nơi hàng chục cửa sổ sáng đèn cho thấy rõ ràng nhiều người khác cũng đang có mặt và nghe thấy cùng lúc."
+      ],
+      "unchanged": [
+        "Giữ nguyên tâm lý phân tán trách nhiệm, sự ngại ngùng sợ hành động nhầm trước mắt hàng xóm (evaluation apprehension) và phản xạ quan sát thái độ người xung quanh để đánh giá mức độ nguy cấp."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ lệ người tham gia ra giúp trong thí nghiệm phòng kín Darley-Latané (1968) khi tưởng chỉ có mình nghe (N=1) vs nhóm 5 người (N=5)",
+          "symbol": "P_help",
+          "value": "85% giảm còn 31%",
+          "unit": "tỷ lệ can thiệp",
+          "basis": "measured",
+          "sourceId": "src-openstax-psychology-2e"
+        },
+        {
+          "name": "Số hộ dân sáng đèn cùng nghe thấy trong sân chung cư giả định",
+          "symbol": "N_obs",
+          "value": "40",
+          "unit": "căn hộ",
+          "basis": "assumed",
+          "sourceId": "src-apa-psychology"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hiệu ứng người ngoài cuộc (Bystander Effect, Darley & Latané 1968)",
+      "Phân tán trách nhiệm (Diffusion of Responsibility) và Sự ngu dốt đa nguyên (Pluralistic Ignorance)",
+      "Mô hình 5 bước ra quyết định trợ giúp (Latané & Darley 5-Step Intervention Model)"
+    ],
+    "shortAnswer": "Trực giác bảo rằng nơi nào càng đông người thì người gặp nạn càng được cứu nhanh hơn. Nhưng thực tế tâm lý xã hội học lại chứng minh điều ngược lại trong rất nhiều tình huống: khi bạn thấy 40 cửa sổ khác cũng đang sáng đèn, trách nhiệm hành động bị chia nhỏ cho 40 phần.\n\nMỗi người đều tự nhủ chắc nhà bên cạnh đã gọi cấp cứu rồi, hoặc nhìn thấy các cửa sổ khác vẫn im lìm nên đoán sự việc không nghiêm trọng. Chỉ khi nạn nhân chỉ tay giao việc đích danh cho một người cụ thể thì sự ỷ lại tập thể mới bị phá vỡ tức thì.",
+    "quickLayer": "Trong thí nghiệm kinh điển năm 1968 của hai nhà tâm lý học John Darley và Bibb Latané, sinh viên tham gia thảo luận qua hệ thống liên lạc nội bộ bất ngờ nghe một bạn giả vờ lên cơn co giật. Khi tưởng chỉ có mình nghe thấy, 85% đã chạy đi báo cứu trợ; nhưng khi tin rằng có 4 người khác cũng nghe thấy, tỷ lệ ra tay tụt xuống chỉ còn 31%.\n\nTuy nhiên, phân tích dữ liệu camera đường phố ngoài đời thực năm 2020 ở Anh, Hà Lan và Nam Phi cho thấy bức tranh đầy đủ hơn: khi tình huống bạo lực rất rõ ràng, xác suất ÍT NHẤT MỘT người trong đám đông bước ra can thiệp vẫn rất cao nhờ hiệu ứng cộng dồn số đông, dù từng cá nhân riêng lẻ vẫn có xu hướng chần chừ lâu hơn lúc chỉ đi một mình.",
+    "exploreLayer": {
+      "intuition": "Hãy nhớ cảm giác khi một email khẩn cấp được gửi tới cả 50 thành viên cùng một phòng ban mà không ghi rõ tên người phụ trách xử lý ở dòng đầu tiên.\n\nAi mở ra đọc cũng thấy danh sách người nhận dài dằng dặc và thầm nghĩ người có kinh nghiệm hơn chắc đang gõ trả lời rồi, kết quả là cả ngày trôi qua chẳng ai làm gì cả.",
+      "mechanism": "Darley và Latané tách chuỗi quyết định cứu giúp thành 5 bước: chú ý sự việc, nhận diện khẩn cấp, nhận trách nhiệm cá nhân, chọn cách giúp và hành động. Việc nhìn thấy 40 cửa sổ sáng đèn đánh sập đúng bước thứ ba thông qua hai cơ chế.\n\nThứ nhất là phân tán trách nhiệm: gánh nặng cắn rứt lương tâm nếu không gọi cấp cứu bị chia nhỏ ra 40 người. Thứ hai là sự ngu dốt đa nguyên và sợ mất mặt: thấy mọi nhà vẫn đóng cửa im lặng khiến ta nghi ngờ phán đoán của chính mình và sợ chạy xuống sân hóa ra hiểu nhầm.",
+      "consequences": "Hiệu ứng người ngoài cuộc lý giải vì sao nhiều sự cố y tế, tai nạn giao thông hoặc hành vi quấy rối nơi công cộng bị chậm trễ cấp cứu hàng phút vàng quý giá dù xung quanh chật kín người qua lại.\n\nKhi chuyển sang cộng đồng chung cư và không gian mạng, hiện tượng này còn biểu hiện qua việc hàng trăm người đứng quay video hoặc xem tin nhắn kêu cứu mà không ai thực sự nhấc máy gọi 113 hay 115.",
+      "surprisingFinding": "Khóa huấn luyện sơ cứu chuẩn quốc tế dạy nạn nhân và người chứng kiến một mẹo cực đơn giản: thay vì hét chung 'Ai đó gọi cấp cứu đi!', hãy nhìn thẳng một người, gọi đặc điểm rõ ràng như 'Anh áo xanh cầm cặp da, anh hãy gọi 115 ngay lập tức và báo lại cho tôi!'. Xác suất hành động nhảy vọt trở lại gần 100%."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét mô hình xác suất độc lập ngây thơ so với thực tế tâm lý xã hội. Nếu mỗi người giữ xác suất ra tay không đổi $p = 0{,}5$, với $N$ người chứng kiến thì xác suất ít nhất một người giúp là $P_{\\text{ngây thơ}}(N) = 1-(1-p)^N \\to 100\\%$ rất nhanh.\n\nTuy nhiên, do phân tán trách nhiệm, xác suất hành động của từng cá nhân lại là hàm suy giảm theo $N$: theo quy luật chia sẻ trách nhiệm $p(N) \\approx \\frac{p_1}{N^\\alpha}$ (với $\\alpha \\ge 1$ trong các tình huống mơ hồ không rõ mức nguy hiểm).\n\nKhi $\\alpha > 1$ (chỉ cần nghi ngại sợ nhầm lẫn trước đông người), xác suất tập thể $P_{\\text{tập thể}}(N) = 1-(1-\\frac{p_1}{N^\\alpha})^N \\approx 1-\\exp(-p_1 N^{1-\\alpha})$ thực sự GIẢM XUỐNG khi $N$ tăng từ $1$ lên $40$! Ngược lại, trong trường hợp khẩn cấp rõ rệt không thể chối cãi ($\\alpha < 1$), $P_{\\text{tập thể}}(N)$ vẫn có thể cao nhưng thời gian chờ phản ứng trung bình $T(N)$ tăng đáng kể.",
+      "sensitivityAndEdgeCases": "Mức độ tê liệt do hiệu ứng người ngoài cuộc phụ thuộc mạnh vào ba điều kiện: mức độ mơ hồ của tiếng kêu cứu (tiếng cãi vã hay tiếng kêu cứu rõ ràng), sự gắn kết quen biết giữa hàng xóm (càng quen biết nhau trong chung cư thì hiệu ứng càng yếu), và mức độ an toàn cá nhân khi bước xuống sân.\n\nNếu tiếng kêu cứu đi kèm âm thanh va chạm tai nạn rõ rệt và có người đầu tiên mở cửa bước ra phá vỡ sự ngu dốt đa nguyên, hiệu ứng đổ domino đảo ngược sẽ kích hoạt nhiều người cùng chạy ra hỗ trợ ngay lập tức.",
+      "alternativeScenarios": [
+        "Kịch bản A (Chỉ định đích danh từng cá nhân): Nạn nhân hoặc người đầu tiên nhận ra sự cố chỉ định trực tiếp một người gọi 115, một người chạy xuống đón xe cấp cứu ở cổng.",
+        "Kịch bản B (Thiết kế nút báo khẩn cấp chung cư kết nối thẳng bảo vệ): Khi chỉ cần bấm một nút báo động khẩn nội bộ không cần tự suy đoán trách nhiệm trước hàng xóm, ngưỡng chi phí hành động cá nhân giảm mạnh."
+      ],
+      "limitations": "Phân tích CCTV thực tế năm 2020 nhắc nhở rằng hiệu ứng người ngoài cuộc làm chậm trễ mạnh trong thí nghiệm đơn lẻ và tình huống mơ hồ, nhưng trong tai nạn nguy hiểm rõ ràng ngoài đường thì vẫn thường có người bước ra giúp đỡ miễn là không quá nguy hiểm tính mạng."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-26-033",
+      "title": "So sánh xác suất có người giúp khi có N người đứng xem với phân tán trách nhiệm",
+      "modelType": "probabilistic",
+      "formulaLatex": "P_{\\text{tập thể}}(N) = 1-\\left(1-\\frac{p_1}{N^\\alpha}\\right)^N",
+      "steps": [
+        {
+          "label": "Bước 1: Khi chỉ có 1 người duy nhất nghe thấy (N = 1, p_1 = 0,85 từ thí nghiệm Darley-Latané)",
+          "expression": "P(1) = 1−(1−0,85)^1",
+          "result": "85,0% khả năng người gặp nạn được gọi giúp ngay",
+          "note": "Người chứng kiến chịu 100% trách nhiệm đạo đức cá nhân"
+        },
+        {
+          "label": "Bước 2: Khi 40 cửa sổ sáng đèn cùng chứng kiến một tiếng kêu mơ hồ (hệ số phân tán alpha = 1,35)",
+          "expression": "p(40) = 0,85 / 40^1,35 = 0,00585 ; P(40) = 1−(1−0,00585)^40",
+          "result": "Mỗi hộ chỉ còn ~0,59% chủ động; tổng xác suất giảm còn ~20,9%",
+          "note": "Mỗi hộ tưởng 39 hộ kia đã hành động rồi"
+        },
+        {
+          "label": "Bước 3: Phá vỡ hiệu ứng bằng gọi đích danh 1 người (đưa N hiệu dụng của người đó về 1)",
+          "expression": "Chỉ tay giao việc cho 1 cá nhân cụ thể => p hiệu dụng quay về ~0,85+",
+          "result": "Xác suất hành động khôi phục lên trên 85% ngay lập tức",
+          "note": "Xóa bỏ triệt để tình trạng đùn đẩy trách nhiệm vô thức"
+        }
+      ],
+      "uncertaintyRange": "Khi tình huống khẩn cấp hoàn toàn rõ ràng không mơ hồ (alpha < 1), xác suất tập thể duy trì cao nhưng thời gian trễ từng cá nhân vẫn kéo dài.",
+      "independentCheck": "Khớp số liệu thí nghiệm kinh điển Darley và Latané (1968: 85% vs 31%) và đối chiếu với phân tích CCTV công cộng của Philpot et al. (2020)."
+    },
+    "heroAssetId": "diag-wi-146-minimal-group-paradigm",
+    "visualAssetIds": [
+      "diag-wi-146-minimal-group-paradigm",
+      "diag-wi-110-bayes-rare-disease-ppv"
+    ],
+    "videoIds": [
+      "7eL6AhWxW70",
+      "L5xjpLy-Dl4"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-08-17",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu trực tiếp hiệu ứng người ngoài cuộc, phớt lờ đa số và bằng chứng thực địa hiện đại."
+      },
+      {
+        "lessonId": "les-08-06",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Nắm động lực tâm lý xã hội trong nhóm đông và sự tuân phục tín hiệu từ xung quanh."
+      },
+      {
+        "lessonId": "les-08-07",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách tâm lý đám đông và trạng thái ẩn danh ảnh hưởng tới hành động tập thể."
+      },
+      {
+        "lessonId": "les-18-10",
+        "relation": "contrasts_case",
+        "noteVi": "Liên kết chuẩn mực ứng xử cộng đồng đô thị với trách nhiệm công dân."
+      }
+    ],
+    "aliases": [
+      "hieu ung nguoi ngoai cuoc bystander effect",
+      "nghe tieng keu cuu nhung nhieu nha sang den",
+      "phan tan trach nhiem dam dong"
+    ],
+    "tags": [
+      "Hiệu ứng người ngoài cuộc",
+      "phân tán trách nhiệm",
+      "tâm lý xã hội",
+      "khẩn cấp"
+    ],
+    "claimIds": [
+      "clm-wi-26-033-a",
+      "clm-wi-26-033-b"
+    ],
+    "sourceIds": [
+      "src-openstax-psychology-2e",
+      "src-apa-psychology",
+      "src-v12-23"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-26-034",
+    "slug": "neu-12-nguoi-hop-deu-phan-doi-nhung-im-lang-nghich-ly-abilene",
+    "question": "Nếu trong một phòng họp, tất cả 12 thành viên đều âm thầm phản đối kế hoạch mới nhưng không ai dám nói ra vì tưởng 11 người kia đều ủng hộ?",
+    "groupId": "wig-26",
+    "primaryDomainId": "dom-08",
+    "secondaryDomainIds": [
+      "dom-18",
+      "dom-19"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện tượng tâm lý học tổ chức có thật (Nghịch lý Abilene của Jerry Harvey 1974 và Sự ngu dốt đa nguyên)",
+    "hypothesisSummary": "Phân tích Nghịch lý Abilene trong phòng họp 12 người: nỗi lo sợ bị cô lập khi đi ngược lại tập thể khiến mọi người đều giữ im lặng, tạo ra ảo giác đồng thuận tuyệt đối dẫn tới việc cả nhóm thực hiện một kế hoạch không một ai mong muốn, đồng thời trình bày kỹ thuật bỏ phiếu ẩn danh và vai trò người phản biện để phá vỡ đồng thuận giả tạo.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "cautionNotice": "Phân tích tâm lý tổ chức và quyết định nhóm; trong các nhóm kỹ thuật, y khoa và quản trị rủi ro cao, cần áp dụng bỏ phiếu kín độc lập trước thảo luận để ngăn đồng thuận giả tạo gây thảm họa.",
+    "predictions": [
+      {
+        "label": "Cả 12 thành viên đều gật đầu hoặc giữ im lặng thông qua kế hoạch tồi mà thực chất 0/12 người mong muốn triển khai?",
+        "verdictVi": "Đúng hệt Nghịch lý Abilene của Jerry Harvey: từng người đánh giá sai sự im lặng lịch sự của 11 người kia là sự đồng thuận nhiệt tình.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khi kế hoạch thất bại, 12 thành viên sẽ vui vẻ nhận trách nhiệm chung vì đã chọn cùng nhau?",
+        "verdictVi": "Không xảy ra: sau thất bại, mọi thành viên thường đổ lỗi cho nhau vì ai cũng bực bội khi bản thân vốn đã phản đối từ đầu.",
+        "isPlausible": false
+      },
+      {
+        "label": "Chỉ cần cho phép bỏ phiếu kín viết giấy nặc danh trước khi sếp phát biểu hoặc có một người phản biện lên tiếng thì đồng thuận giả tạo tan vỡ ngay?",
+        "verdictVi": "Đúng với thí nghiệm đồng thuận Solomon Asch: chỉ một lá phiếu khác biệt hay đồng minh phản biện làm giảm mạnh áp lực chiều theo số đông ảo.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Toàn bộ 12 thành viên trong phòng họp đều thầm đánh giá kế hoạch mới là kém hiệu quả nhưng không ai nói lời phản đối công khai vì tin rằng 11 người kia đều đồng tình."
+      ],
+      "unchanged": [
+        "Giữ nguyên tâm lý né tránh xung đột nơi công sở, hiện tượng suy diễn sai sự im lặng của người khác (pluralistic ignorance) và áp lực tuân phục nhóm."
+      ],
+      "parameters": [
+        {
+          "name": "Số người tham gia cuộc họp cùng giữ im lặng phản đối",
+          "symbol": "N_meet",
+          "value": "12",
+          "unit": "người",
+          "basis": "assumed",
+          "sourceId": "src-v12-23"
+        },
+        {
+          "name": "Tỷ lệ thành viên thực sự ủng hộ kế hoạch trong lòng (0 trên 12 người)",
+          "symbol": "p_true",
+          "value": "0",
+          "unit": "%",
+          "basis": "assumed",
+          "sourceId": "src-v12-23"
+        },
+        {
+          "name": "Tỷ lệ sai sót thuận theo số đông sai trong thí nghiệm Solomon Asch khi chưa có đồng minh phản biện",
+          "symbol": "p_conform",
+          "value": "~37",
+          "unit": "% lượt thử",
+          "basis": "measured",
+          "sourceId": "src-openstax-psychology-2e"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Nghịch lý Abilene (Abilene Paradox, Jerry Harvey 1974)",
+      "Sự ngu dốt đa nguyên (Pluralistic Ignorance): nhầm im lặng xã giao thành đồng thuận",
+      "Áp lực tuân phục Solomon Asch và cơ chế phá vỡ bằng người đồng minh duy nhất"
+    ],
+    "shortAnswer": "Năm 1974, giáo sư quản trị Jerry Harvey đặt tên cho tình huống trớ trêu này là Nghịch lý Abilene, sau một chuyến đi xa nóng bức mệt nhoài mà cả 4 thành viên gia đình ông đồng ý đi chỉ vì ai cũng tưởng 3 người kia rất hào hứng, dù thực chất chẳng ai muốn đi.\n\nTrong phòng họp 12 người, mọi người không sợ bản thân kế hoạch thất bại bằng nỗi sợ bị tách khỏi bầy đàn hoặc bị cho là bảo thủ, thiếu tinh thần đồng đội. Khi mỗi người đều nhầm sự im lặng giữ hòa khí của 11 người kia là cái gật đầu đồng ý, tập thể rơi thẳng vào một quyết định tồi mà 0 trên 12 người muốn làm.",
+    "quickLayer": "Nghịch lý Abilene khác với Tư duy nhóm (Groupthink). Trong Groupthink, các thành viên bị lôi cuốn tinh thần đến mức thực sự tin rằng quyết định nhóm là tuyệt vời. Ngược lại, trong Nghịch lý Abilene, cả 12 người đều biết rõ phương án sắp chọn là sai lầm nhưng vẫn bấm bụng im lặng tuân theo.\n\nChi phí tâm lý cá nhân khi một mình giơ tay phản bác trước 11 cái đầu đang im lặng rất cao. Thí nghiệm đoạn thẳng của Solomon Asch chứng minh chỉ cần một lá phiếu phản biện nặc danh hoặc chỉ một đồng minh công khai bày tỏ băn khoăn là bức tường đồng thuận giả lập tức sụp đổ, giải phóng toàn bộ 11 ý kiến thật còn lại.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng trong buổi liên hoan lớp hay cuộc họp nhóm, người trưởng nhóm gợi ý một phương án khá tốn kém hoặc vất vả rồi hỏi cả bàn: Mọi người thấy ổn cả chứ?\n\nVì sợ mình là người duy nhất phá hỏng không khí hào hứng, cả 12 người đều cười gượng hoặc nhìn xuống điện thoại giữ im lặng. Cuối cùng cả nhóm tốn hàng tuần làm một dự án vô bổ rồi quay ra trách ngầm nhau sau lưng.",
+      "mechanism": "Chuỗi nhân quả gồm bốn mắt xích tâm lý: (1) Xung đột nội tâm khi mỗi thành viên biết rủi ro nhưng sợ bị xem là cản đường; (2) Lo âu tách biệt nhóm khiến cá nhân chọn cách phát tín hiệu mơ hồ hoặc im lặng; (3) Sự ngu dốt đa nguyên làm người A suy diễn sự im lặng của 11 người kia là sự đồng tình tuyệt đối; (4) Thông qua quyết định tập thể có tỷ lệ ủng hộ thật bằng 0%.\n\nTrên lý thuyết trò chơi, đây là bẫy phối hợp thông tin bất toàn: nếu bỏ phiếu công khai theo lượt từ người thứ nhất, xác suất một người dám đứng ra phá băng quá thấp nếu chi phí xã hội khi phản đối một mình lớn hơn lợi ích kỳ vọng.",
+      "consequences": "Trong các doanh nghiệp lớn và cơ quan công quyền, Nghịch lý Abilene tiêu tốn hàng tỷ USD cho những sản phẩm phần mềm, chiến dịch tiếp thị hoặc dự án đầu tư mà ngay cả đội ngũ trực tiếp triển khai cũng biết sẽ thất bại.\n\nKhi dự án đổ bể, sự nghi kỵ và đổ lỗi nội bộ bùng phát dữ dội hơn nhiều so với một thất bại đến từ rủi ro khách quan ngoài dự báo, phá hủy niềm tin giao tiếp trong tổ chức.",
+      "surprisingFinding": "Trong thí nghiệm kinh điển của Solomon Asch, tỷ lệ người tham gia hùa theo câu trả lời sai hiển nhiên của nhóm là 37%; nhưng ngay khi có chỉ MỘT người khác trong phòng cùng nói thật, tỷ lệ hùa theo sai lầm rơi thẳng xuống chỉ còn khoảng 5%."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi $B$ là lợi ích tập thể tiết kiệm được khi hủy bỏ kế hoạch tồi (ví dụ $B = +100\\text{ đơn vị}$ chia đều cho $12$ người, mỗi người hưởng $+8{,}3$), còn $C_{\\text{dị nghị}}$ là chi phí uy tín cá nhân nếu giơ tay phản đối một mình trước nhóm $11$ người tưởng như ủng hộ (ví dụ $C_{\\text{dị nghị}} = -30$).\n\nNếu cuộc họp dùng biểu quyết giơ tay công khai, người phát biểu đầu tiên nhận lợi ích ròng $+8{,}3-30 = -21{,}7 < 0$ (lỗ ròng cá nhân nếu tưởng 11 người kia sẽ phản đối lại mình). Kết quả là trạng thái cân bằng Nash im lặng $(0\\text{ tiếng phản đối})$ tồn tại bền vững dù tổng phúc lợi xã hội mất trắng $12 \\times 8{,}3 = 100$ đơn vị.\n\nKhi đổi sang bỏ phiếu kín bằng giấy hoặc ứng dụng ẩn danh (chi phí sợ dị nghị $C_{\\text{dị nghị}} \\to 0$), mỗi thành viên chọn trung thực nếu lợi ích tránh kế hoạch tồi dương ($+8{,}3 > 0$), cho ra kết quả thật $12/12$ lá phiếu phản đối ngay lập tức.",
+      "sensitivityAndEdgeCases": "Mức độ trầm trọng của Nghịch lý Abilene tăng vọt trong hai bối cảnh: văn hóa quyền lực phân cấp quá cao (khi sếp hoặc người có thâm niên mở đầu cuộc họp bằng câu khẳng định phương án thích nhất của mình), và thiếu quy trình ghi nhận ý kiến độc lập trước khi họp.\n\nThói quen họp trực tuyến tắt camera hoặc chỉ nói theo thứ tự cấp bậc càng làm tăng ảo giác đồng thuận vì biểu cảm băn khoăn trên khuôn mặt đồng nghiệp bị che khuất hoàn toàn.",
+      "alternativeScenarios": [
+        "Kịch bản A (Bỏ phiếu kín đồng thời và viết phản biện trước khi thảo luận): Trước mỗi quyết định quan trọng, mọi thành viên gửi đánh giá 1 đến 5 ẩn danh và liệt kê 2 rủi ro lớn nhất trước khi trưởng nhóm nêu quan điểm.",
+        "Kịch bản B (Chỉ định vai trò Phản biện bắt buộc Red Team / Devil's Advocate): Phân công luân phiên một thành viên bắt buộc đóng vai tìm lỗ hổng kế hoạch trong mỗi cuộc họp để xóa bỏ định kiến cá nhân đối với người phản đối."
+      ],
+      "limitations": "Bỏ phiếu kín giúp phơi bày sự phản đối bị kìm nén nhưng vẫn cần đối thoại thẳng thắn sau đó để tìm nguyên nhân kỹ thuật thực sự của rủi ro chứ không chỉ đếm phiếu dừng dự án."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-26-034",
+      "title": "Phân tích trò chơi im lặng 12 người trong Nghịch lý Abilene (họp công khai vs phiếu kín)",
+      "modelType": "probabilistic",
+      "formulaLatex": "U_{\\text{lên tiếng một mình}} = b_{\\text{cá nhân}} - C_{\\text{dị nghị}} \\quad ; \\quad P(\\text{tất cả im lặng}) = (1-q)^{12}",
+      "steps": [
+        {
+          "label": "Bước 1: Xác định lợi ích ròng của một thành viên nếu tự giơ tay phản đối giữa phòng 12 người khi C_dị nghị = 30 và b_cá nhân = 8,3",
+          "expression": "U_lên tiếng = 8,3 − 30",
+          "result": "-21,7 (lỗ ròng tâm lý nếu bị đơn độc)",
+          "note": "Chi phí bị cô lập trong nhóm đè bẹp lợi ích tránh sai lầm cá nhân"
+        },
+        {
+          "label": "Bước 2: Xác suất cả 12 người cùng giữ im lặng nếu mỗi người tưởng xác suất người khác đồng tình là rất cao (chỉ q = 5% dám mở lời)",
+          "expression": "P(không ai nói gì) = (1 − 0,05)^12",
+          "result": "54,0% cuộc họp thông qua phương án 0/12 người muốn",
+          "note": "Nếu văn hóa sợ sếp đẩy q xuống 2%, tỷ lệ im lặng vọt lên 78,5%"
+        },
+        {
+          "label": "Bước 3: Áp dụng bỏ phiếu kín nặc danh (C_dị nghị = 0) trước khi lãnh đạo phát biểu",
+          "expression": "U_bỏ phiếu kín = +8,3 > 0 cho cả 12/12 thành viên",
+          "result": "100% phiếu thực phản đối lộ diện ngay lập tức",
+          "note": "Phá vỡ hoàn toàn sự ngu dốt đa nguyên với chi phí tổ chức gần bằng 0"
+        }
+      ],
+      "uncertaintyRange": "Mức ngại lên tiếng phụ thuộc mạnh vào khoảng cách quyền lực tổ chức và mức độ an toàn tâm lý trong nhóm.",
+      "independentCheck": "Khớp mô hình tâm lý học tổ chức Jerry Harvey (1974) và thực nghiệm tuân phục của Solomon Asch."
+    },
+    "heroAssetId": "diag-wi-146-minimal-group-paradigm",
+    "visualAssetIds": [
+      "diag-wi-146-minimal-group-paradigm"
+    ],
+    "videoIds": [
+      "7eL6AhWxW70",
+      "L5xjpLy-Dl4"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-08-17",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu cơ chế phớt lờ đa số (pluralistic ignorance) dẫn tới sự im lặng tập thể."
+      },
+      {
+        "lessonId": "les-08-24",
+        "relation": "applies_principle",
+        "noteVi": "Xem thí nghiệm đoạn thẳng Solomon Asch về áp lực đồng đẳng và sức mạnh của một người đồng minh."
+      },
+      {
+        "lessonId": "les-08-06",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Nắm ranh giới giữa tuân phục nhóm và tư duy độc lập trong tổ chức."
+      },
+      {
+        "lessonId": "les-18-09",
+        "relation": "contrasts_case",
+        "noteVi": "Áp dụng cơ chế phản biện độc lập vào quy trình đánh giá tác động chính sách công."
+      }
+    ],
+    "aliases": [
+      "nghich ly abilene trong phong hop",
+      "12 nguoi deu phan doi nhung im lang",
+      "ngu dot da nguyen dong thuan gia tao"
+    ],
+    "tags": [
+      "Nghịch lý Abilene",
+      "ngu dốt đa nguyên",
+      "tâm lý tổ chức",
+      "áp lực nhóm"
+    ],
+    "claimIds": [
+      "clm-wi-26-034-a",
+      "clm-wi-26-034-b"
+    ],
+    "sourceIds": [
+      "src-v12-23",
+      "src-openstax-psychology-2e",
+      "src-sep-logic-fallacies"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-26-035",
+    "slug": "neu-chon-toan-bo-nghi-si-bang-boc-tham-ngau-nhien-co-che-sortition",
+    "question": "Nếu một quốc gia chọn toàn bộ nghị sĩ quốc hội bằng bốc thăm ngẫu nhiên từ danh sách công dân thay vì bầu cử tranh cử?",
+    "groupId": "wig-26",
+    "primaryDomainId": "dom-18",
+    "secondaryDomainIds": [
+      "dom-04",
+      "dom-12"
+    ],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Cơ chế bốc thăm đại diện (Sortition) từng vận hành tại Athens cổ đại và đang được thí nghiệm ở các Hội đồng Công dân châu Âu",
+    "hypothesisSummary": "Phân tích mô hình nghị viện bốc thăm ngẫu nhiên (Sortition): dùng chọn mẫu xác suất để tạo hội đồng phản ánh chính xác cơ cấu nghề nghiệp, tuổi tác và vùng miền của xã hội, triệt tiêu chi phí tranh cử và phân cực đảng phái, nhưng đối mặt thách thức thiếu trách nhiệm giải trình tái cử, lỗ hổng chuyên môn lập pháp và nguy cơ bị ban thư ký chuyên gia định hướng.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "cautionNotice": "Phân tích thể chế chính trị và thống kê đại diện mang tính giáo dục học thuật; các hệ thống chính trị thực tế đòi hỏi cơ chế kiểm soát quyền lực, tư pháp độc lập và minh bạch lập pháp.",
+    "predictions": [
+      {
+        "label": "Thành phần nghề nghiệp, độ tuổi và thu nhập trong quốc hội bốc thăm khớp gần sát tỷ lệ thực tế ngoài xã hội thay vì tập trung vào luật sư hay chính trị gia chuyên nghiệp?",
+        "verdictVi": "Đúng với quy luật lấy mẫu ngẫu nhiên phân tầng: một hội đồng 500 công dân có sai số thống kê đại diện chỉ quanh +/- 4,4% ở độ tin cậy 95%.",
+        "isPlausible": true
+      },
+      {
+        "label": "Mọi công dân trúng thăm đều lập tức nắm vững toàn bộ kiến thức kinh tế vĩ mô, luật hiến pháp và kỹ thuật lập pháp ngay trong tuần đầu?",
+        "verdictVi": "Không xảy ra: công dân phổ thông cần thời gian học hỏi chuyên đề và sự hỗ trợ của chuyên gia độc lập, đồng thời dễ bị ảnh hưởng nếu nguồn cung chuyên gia bị thiên lệch.",
+        "isPlausible": false
+      },
+      {
+        "label": "Áp lực vận động tài trợ tranh cử và trò chơi lấy lòng cử tri ngắn hạn để tái đắc cử bị xóa bỏ hoàn toàn?",
+        "verdictVi": "Có cơ sở từ lý thuyết Sortition: vì không có chiến dịch tranh cử hay tái cử, các nhà tài trợ khó mua ảnh hưởng thông qua ngân sách quảng cáo bầu cử.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thay thế hoàn toàn bầu cử tranh cử phổ thông để chọn toàn bộ 500 nghị sĩ quốc hội bằng bốc thăm ngẫu nhiên phân tầng từ toàn bộ công dân đủ tuổi, nhiệm kỳ 4 năm không tái bổ nhiệm."
+      ],
+      "unchanged": [
+        "Giữ nguyên quy luật lấy mẫu xác suất thống kê, cơ cấu dân số đa dạng nghề nghiệp, sự tồn tại của bộ máy hành chính chuyên môn và nhu cầu kiểm soát quyền lực nhà nước."
+      ],
+      "parameters": [
+        {
+          "name": "Kích thước hội đồng lập pháp mẫu (tương đương Hội đồng Boule 500 ở Athens cổ đại)",
+          "symbol": "N_sort",
+          "value": "500",
+          "unit": "nghị sĩ công dân",
+          "basis": "statistical",
+          "sourceId": "src-openstax-world-history-1"
+        },
+        {
+          "name": "Biên độ sai số mẫu thống kê ở độ tin cậy 95% với mẫu ngẫu nhiên N = 500",
+          "symbol": "ME_95",
+          "value": "4,38",
+          "unit": "%",
+          "basis": "derived",
+          "sourceId": "src-openstax-intro-stats"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định lý giới hạn trung tâm và Lấy mẫu ngẫu nhiên phân tầng (Stratified Random Sampling)",
+      "Cơ chế chọn ngẫu nhiên Sortition trong nền dân chủ Athens cổ đại (Boule 500)",
+      "Đánh đổi giữa Đại diện thống kê (Descriptive Representation) và Giải trình bầu cử (Electoral Accountability)"
+    ],
+    "shortAnswer": "Thay vì bỏ hàng trăm triệu USD tranh cử và khẩu chiến trên truyền hình, tưởng tượng quốc hội 500 người được chọn ngẫu nhiên hệt như gọi bồi thẩm đoàn: trong đó có bác sĩ, nông dân, công nhân, giáo viên và kỹ sư đúng theo tỷ lệ thật của đất nước.\n\nCơ chế gọi là Sortition này từng giúp thành bang Athens cổ đại vận hành hàng thế kỷ mà không tạo ra tầng lớp chính trị gia chuyên nghiệp hay lệ thuộc nhà tài trợ vận động tranh cử. Tuy nhiên, nếu dùng bốc thăm làm viện lập pháp DUY NHẤT, thách thức cực lớn nảy sinh: dân không thể bỏ phiếu trừng phạt đại biểu làm dở, và người dân bình thường dễ bị bộ máy chuyên gia cố vấn phía sau định hướng.",
+    "quickLayer": "Theo thống kê học, một mẫu ngẫu nhiên gồm 500 người từ hàng chục triệu dân phản ánh bức tranh dân số thực với sai số tối đa chỉ khoảng 4,4%. Các hội đồng công dân hiện đại tại Ireland, Pháp hay Bỉ đã chứng minh rằng khi được cung cấp thời gian, thù lao đầy đủ và chuyên gia cân bằng nhiều chiều, công dân bình thường thảo luận những vấn đề gây chia rẽ như biến đổi khí hậu rất điềm tĩnh vì họ không phải giữ hình ảnh trước phe phái.\n\nĐiểm yếu chí mạng của bốc thăm tuyệt đối nằm ở hai chỗ: khâu kiểm soát trách nhiệm và tính ổn định đường lối dài hạn. Vì đại biểu ngẫu nhiên làm xong 1 nhiệm kỳ rồi về vườn, họ miễn nhiễm với nỗi sợ bị dân gạch tên ở kỳ bầu cử sau, đồng thời quyền lực thực tế dễ dồn ngầm vào tay ban thư ký chọn chuyên gia và soạn thảo chương trình nghị sự.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung hai cách chọn 100 người đại diện cho toàn bộ cư dân một thành phố 10 triệu dân để bàn về ngân sách công viên và xe buýt.\n\nCách một là tổ chức thi hùng biện tốn tiền tỷ quảng cáo: người thắng đa số là luật sư, doanh nhân giàu có hoặc ngôi sao truyền thông giỏi khuấy động đám đông. Cách hai là bốc thăm ngẫu nhiên theo sổ hộ khẩu để có đủ công nhân ca đêm, bà mẹ trẻ, thợ sửa xe và kỹ sư cùng ngồi một bàn thảo luận bình tĩnh.",
+      "mechanism": "Sức mạnh thống kê của Sortition nằm ở công thức biên độ sai số lấy mẫu $ME = 1{,}96 \\sqrt{\\frac{p(1-p)}{N}}$. Với $N = 500$, bất kỳ nhóm nghề nghiệp hay vùng miền nào chiếm $20\\%$ dân số đều có mặt trong quốc hội với tỷ lệ ổn định quanh $16{,}5\\%$ đến $23{,}5\\%$.\n\nHơn nữa, vì không có đảng phái phân bổ ngân sách tranh cử hay trừng phạt lá phiếu trái chiều, các đại biểu bốc thăm thường ít rơi vào bẫy bỏ phiếu theo phe và sẵn sàng lắng nghe dữ liệu khoa học để tìm điểm đồng thuận thực chất.",
+      "consequences": "Chi phí vận động bầu cử, vận động hành lang tài trợ chiến dịch và chiến tranh truyền thông bôi nhọ đối thủ giữa các kỳ bầu cử biến mất. Lập pháp phản ánh sát hơn trải nghiệm đời sống thật của tầng lớp lao động bình dân.\n\nỞ chiều ngược lại, các dự án hạ tầng kéo dài 15 năm dễ thiếu người đeo bám liên tục, tỷ lệ người được chọn từ chối tham gia nếu không được trả lương xứng đáng sẽ làm méo mẫu sang người rảnh rỗi, và nguy cơ tham nhũng ngắn hạn ở cuối nhiệm kỳ đòi hỏi kiểm toán tài sản cực kỳ gắt gao.",
+      "surprisingFinding": "Thành bang Athens cổ đại rất thông minh khi không bốc thăm MỌI chức vụ: họ bốc thăm Hội đồng 500 làm luật và tòa án nhân dân để tránh phe phái tham nhũng, nhưng vẫn BẦU CỬ các vị trí đòi hỏi chuyên môn kỹ thuật và chỉ huy sống còn như Tướng lĩnh quân đội (Strategoi) và Quan tài chính."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tính sai số đại diện thống kê của quốc hội bốc thăm $N = 500$ đại biểu so với một quốc hội giả định $N = 100$ hoặc bầu cử thiên lệch. Với một đặc điểm xã hội có tỷ lệ thực $p = 0{,}5$, độ lệch chuẩn mẫu là $\\sigma_p = \\sqrt{\\frac{p(1-p)}{N}}$.\n\nTại $N = 500$, sai số chuẩn là $\\sqrt{0{,}25/500} \\approx 0{,}02236$ ($2{,}24\\%$), tương ứng biên độ sai số $95\\%$ là $1{,}96 \\times 2{,}24\\% = \\pm 4{,}38\\%$. Nếu chia nhỏ quốc hội xuống chỉ còn $N = 100$ đại biểu, sai số vọt lên $\\pm 9{,}80\\%$ (tăng gấp $\\sqrt{5} \\approx 2{,}24\\text{ lần}$).\n\nVề mặt xác suất chọn mẫu công bằng, nếu dân số cử tri là $M = 50.000.000$, xác suất mỗi công dân được bốc trúng trong một nhiệm kỳ là $\\frac{500}{50.000.000} = 10^{-5}$, làm chi phí mua chuộc toàn bộ danh sách ứng viên trước kỳ họp trở nên bất khả thi đối với các nhóm lợi ích.",
+      "sensitivityAndEdgeCases": "Chất lượng quyết định của quốc hội bốc thăm nhạy cảm tuyệt đối với ba thiết kế phụ trợ: mức lương và hỗ trợ thay thế công việc (để bác sĩ hay lao động thu nhập thấp không từ chối giấy triệu tập), cơ chế chọn ngẫu nhiên phân tầng chống thiên lệch tự chọn, và sự cân bằng của hội đồng chuyên gia phản biện đa chiều.\n\nNếu ban thư ký cố vấn thao túng danh sách tài liệu đọc trước và danh sách diễn giả mời tới, hội đồng công dân tuy vô tư vẫn có thể bị dẫn dắt theo một hướng định sẵn (agenda-setting capture).",
+      "alternativeScenarios": [
+        "Kịch bản A (Lưỡng viện lai ghép Bầu cử và Bốc thăm): Giữ một viện dân cử tranh cử để bảo đảm trách nhiệm giải trình và điều hành chiến lược dài hạn, kết hợp một thượng viện công dân bốc thăm có quyền rà soát, đặt câu hỏi đạo đức và phủ quyết xung đột lợi ích.",
+        "Kịch bản B (Bồi thẩm đoàn chính sách theo từng chủ đề): Giữ hệ thống bầu cử chung nhưng triệu tập ngẫu nhiên các hội đồng công dân 100 đến 200 người để gỡ bế tắc các chủ đề nhạy cảm như cải cách bầu cử, lương nghị sĩ hay chuyển dịch năng lượng."
+      ],
+      "limitations": "Mô hình giả định đại biểu được bốc thăm không chịu sự đe dọa vũ lực hoặc hối lộ trong thời gian tại nhiệm, đòi hỏi cơ quan tư pháp và báo chí độc lập giám sát song song."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-26-035",
+      "title": "Tính sai số đại diện thống kê và xác suất trúng thăm của hội đồng công dân 500 người",
+      "modelType": "probabilistic",
+      "formulaLatex": "ME_{95\\%} = 1{,}96 \\sqrt{\\frac{p(1-p)}{N}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính sai số mẫu tối đa (tại p = 0,5) của quốc hội bốc thăm N = 500 đại biểu",
+          "expression": "ME_500 = 1,96 x sqrt(0,25 / 500)",
+          "result": "+/- 4,38% ở độ tin cậy 95%",
+          "note": "Tái hiện sát cơ cấu giới, tuổi, nghề và thu nhập toàn quốc"
+        },
+        {
+          "label": "Bước 2: So sánh với mẫu nhỏ N = 100 đại biểu nếu cắt giảm quy mô nghị viện",
+          "expression": "ME_100 = 1,96 x sqrt(0,25 / 100)",
+          "result": "+/- 9,80% (sai số rộng hơn gấp 2,24 lần)",
+          "note": "Hội đồng nhỏ quá dễ lệch tỷ lệ các nhóm dân số thiểu số"
+        },
+        {
+          "label": "Bước 3: So sánh với xác suất trúng tuyển khi dân số cử tri là 50 triệu người",
+          "expression": "p_select = 500 / 50.000.000",
+          "result": "0,001% (1 trên 100.000 công dân mỗi kỳ)",
+          "note": "Làm vô hiệu mọi nỗ lực mua chuộc vận động trước kỳ bốc thăm"
+        }
+      ],
+      "uncertaintyRange": "Sai số thực tế tăng lên nếu tỷ lệ công dân từ chối nhận nhiệm vụ cao và tập trung vào nhóm lao động thu nhập thấp.",
+      "independentCheck": "Khớp công thức khoảng tin cậy nhị thức trong OpenStax Introductory Statistics 2e và thực tiễn Hội đồng Công dân Ireland, Pháp."
+    },
+    "heroAssetId": "diag-wi-120-lincoln-petersen-sampling",
+    "visualAssetIds": [
+      "diag-wi-120-lincoln-petersen-sampling",
+      "diag-wi-146-minimal-group-paradigm"
+    ],
+    "videoIds": [
+      "yhO6jfHPFQU",
+      "0fivQUlC7-8"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-18-05",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh hệ thống bầu cử cạnh tranh hiện đại với cơ chế phân bổ đại diện ngẫu nhiên."
+      },
+      {
+        "lessonId": "les-18-15",
+        "relation": "applies_principle",
+        "noteVi": "Khám phá các biến dạng khu vực bầu cử (gerrymandering) mà Sortition loại bỏ được."
+      },
+      {
+        "lessonId": "les-dd-18-05",
+        "relation": "explains_mechanism",
+        "noteVi": "Đọc sâu định lý bất khả thi Arrow và giới hạn thiết kế hệ thống bỏ phiếu."
+      },
+      {
+        "lessonId": "les-04-20",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Nắm nền tảng toán học về các nghịch lý lựa chọn tập thể."
+      }
+    ],
+    "aliases": [
+      "chon nghi si bang boc tham ngau nhien sortition",
+      "hoi dong cong dan athens boule 500",
+      "thay the bau cu bang quay so ngau nhien"
+    ],
+    "tags": [
+      "Sortition",
+      "bốc thăm ngẫu nhiên",
+      "đại diện thống kê",
+      "thể chế công dân"
+    ],
+    "claimIds": [
+      "clm-wi-26-035-a",
+      "clm-wi-26-035-b"
+    ],
+    "sourceIds": [
+      "src-openstax-intro-stats",
+      "src-v12-52",
+      "src-openstax-world-history-1"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-26-036",
+    "slug": "neu-mang-xa-hoi-cam-hien-thi-luot-thich-luot-chia-se-va-nguoi-theo-doi",
+    "question": "Nếu mọi nền tảng mạng xã hội bị cấm hiển thị số lượng lượt thích, lượt chia sẻ và số người theo dõi công khai?",
+    "groupId": "wig-26",
+    "primaryDomainId": "dom-08",
+    "secondaryDomainIds": [
+      "dom-18",
+      "dom-20"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Thử nghiệm thiết kế giao diện mạng xã hội đã từng được kiểm nghiệm một phần (ẩn lượt thích) dựa trên tâm lý bằng chứng xã hội",
+    "hypothesisSummary": "Phân tích hệ quả nhận thức và truyền thông khi xóa sạch các bộ đếm lượt thích, lượt chia sẻ và người theo dõi hiển thị công khai: cắt vòng lặp củng cố bầy đàn (social proof) và cơn nghiện săn chỉ số ảo gây sốc, buộc người xem tự đánh giá nội dung thực chất, nhưng đồng thời tăng quyền lực ngầm của thuật toán xếp hạng ẩn phía sau.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "cautionNotice": "Phân tích tâm lý truyền thông số mang tính giáo dục; ẩn bộ đếm lượt thích không tự động ngăn chặn tin giả hoặc phân cực nếu thuật toán xếp hạng ẩn vẫn tối ưu theo thời gian xem và tương tác kích động.",
+    "predictions": [
+      {
+        "label": "Người dùng mất mỏ neo bầy đàn nên phải đọc kỹ nội dung thực tế của bài viết hơn là tin ngay vào một dòng trạng thái chỉ vì thấy có 50.000 lượt thích?",
+        "verdictVi": "Đúng với tâm lý học bằng chứng xã hội (Social Proof): ẩn bộ đếm cắt đứt đường tắt nhận thức tin theo số đông hiển thị trước mắt.",
+        "isPlausible": true
+      },
+      {
+        "label": "Ẩn số lượt thích trên màn hình chắc chắn làm biến mất hoàn toàn tin giả và nội dung gây phẫn nộ trên mọi nền tảng?",
+        "verdictVi": "Không hoàn toàn: nếu thuật toán gợi ý phía sau vẫn dùng lượt tương tác ngầm làm trọng số đẩy bài lên đầu trang chủ, nội dung gây sốc vẫn lan truyền mạnh.",
+        "isPlausible": false
+      },
+      {
+        "label": "Tác giả trẻ có nội dung chuyên sâu nhưng ít người biết có cơ hội được đánh giá công bằng hơn thay vì bị chìm ngay vì con số 0 người theo dõi?",
+        "verdictVi": "Có cơ sở từ thực nghiệm thác thông tin Salganik: xóa lợi thế tích lũy hiển thị giúp giảm thiên lệch người nổi tiếng ban đầu.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Mọi nền tảng mạng xã hội bị cấm hiển thị công khai các con số đếm lượt thích, lượt chia sẻ, lượt xem và tổng số người theo dõi trên giao diện người dùng (chỉ còn nội dung văn bản, hình ảnh và nút phản hồi không đếm số công khai)."
+      ],
+      "unchanged": [
+        "Giữ nguyên thiên kiến bằng chứng xã hội (social proof) của não người, hệ thống thưởng dopamine theo tỷ lệ biến đổi và nhu cầu tìm kiếm thông tin đáng tin cậy của công chúng."
+      ],
+      "parameters": [
+        {
+          "name": "Cơ chế tâm lý chính bị cắt khi ẩn con số tương tác công khai",
+          "symbol": "M_cue",
+          "value": "Social Proof và Thác thông tin",
+          "unit": "tín hiệu ngoại sinh",
+          "basis": "statistical",
+          "sourceId": "src-unesco-mil-curriculum"
+        },
+        {
+          "name": "Trọng số phản hồi biến đổi kích thích dopamine từ bộ đếm trực tiếp",
+          "symbol": "R_dop",
+          "value": "Tỷ lệ biến đổi (Variable Ratio)",
+          "unit": "lịch củng cố",
+          "basis": "measured",
+          "sourceId": "src-apa-psychology"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hiệu ứng Bằng chứng xã hội (Social Proof) và lối tắt tin tưởng số đông",
+      "Lịch củng cố tỷ lệ biến đổi (Variable-Ratio Reinforcement Schedule) trong thói quen số",
+      "Quyền lực điều phối chú ý của Thuật toán xếp hạng ẩn (Opaque Ranking Power)"
+    ],
+    "shortAnswer": "Trên mạng xã hội, con số 50.000 lượt thích bên dưới một bài đăng hoạt động như một chiếc tem chứng nhận giả tạo: bộ não bận rộn mặc định nghĩ rằng điều gì hàng chục nghìn người bấm thích hẳn là đúng hoặc hay.\n\nKhi cấm hiển thị sạch lượt thích, lượt chia sẻ và số người theo dõi, vòng lặp tâm lý bầy đàn và cuộc đua viết tiêu đề giật gân săn chỉ số ảo suy yếu rõ rệt. Nhưng mặt trái là người đọc mất một tín hiệu lọc nhanh và thuật toán xếp hạng chạy ngầm phía sau máy chủ vẫn có thể âm thầm quyết định bạn nhìn thấy gì.",
+    "quickLayer": "Theo tâm lý học hành vi, việc nhìn bảng điểm lượt thích tăng từng giây kích hoạt lịch củng cố phần thưởng biến đổi y hệt máy đánh bạc, khiến người dùng liên tục kiểm tra thông báo và điều chỉnh quan điểm để lấy lòng đám đông. Tắt bộ đếm công khai giúp giảm lo âu so sánh ở thanh thiếu niên và tạo không gian cho các góc nhìn chuyên môn sâu thay vì câu chữ gây sốc.\n\nTuy nhiên, các thử nghiệm thực địa từng triển khai (như tính năng thử nghiệm ẩn lượt thích trên một số nền tảng) cho thấy tác động lớn nhất nằm ở người sáng tạo nhạy cảm tâm lý, còn sự lan truyền tin giả vẫn tiếp diễn nếu thuật toán phân phối phía sau vẫn ưu tiên bài viết giữ chân người xem bằng phẫn nộ.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đọc hai bình luận khoa học đặt cạnh nhau mà không hề thấy tên tuổi nổi tiếng hay số lượt thích ở góc dưới.\n\nKhông có đám đông vỗ tay gợi ý trước, mắt bạn buộc phải dừng lại đọc từng câu lập luận xem bên nào đưa bằng chứng vững hơn, thay vì lướt mắt qua nửa giây rồi bấm đồng tình theo phe đang có 10.000 tim.",
+      "mechanism": "Ẩn các chỉ số tương tác công khai đồng thời tác động lên cả người đọc lẫn người viết. Với người đọc, nó xóa bỏ mỏ neo nhận thức và làm suy yếu thác thông tin (information cascade), giúp những cây bút mới có ý tưởng tốt không bị lép vế chỉ vì dòng chữ '12 người theo dõi'.\n\nVới người viết, việc biến mất bảng điểm trực tiếp làm giảm động lực sản xuất nội dung cực đoan hóa, câu kéo bình luận cãi nhau để nâng chỉ số tương tác hiển thị tự hào trên trang cá nhân.",
+      "consequences": "Khả năng nhận diện chuyên gia uy tín nhanh chóng trong tình huống khẩn cấp (như phân biệt tài khoản chính thức của cơ quan khí tượng với tài khoản giả mạo) trở nên khó hơn nếu nền tảng không thay thế bộ đếm bằng huy hiệu xác minh nguồn tin chuẩn mực.\n\nQuan trọng hơn, người dùng không còn biết vì sao một bài viết xuất hiện trên đầu bảng tin của mình: trước kia thấy '100.000 lượt chia sẻ' người ta còn hiểu lý do nó nổi, nay quyền lực xếp hạng nằm hoàn toàn trong hộp đen thuật toán của nền tảng.",
+      "surprisingFinding": "Nếu chỉ ẩn bộ đếm trước mắt người dùng mà vẫn giữ thuật toán gợi ý bài viết dựa trên lượt tương tác ngầm trong cơ sở dữ liệu, tin gây sốc vẫn lan truyền nhanh nhưng người dùng lại mất công cụ nhận ra hiệu ứng bầy đàn đang diễn ra."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi độ chú ý của người dùng dành cho bài viết $i$ trên bảng tin là hàm của chất lượng thực $q_i$, số lượt tương tác hiển thị $L_i$ và trọng số đẩy thuật toán $A_i$: $P(\\text{đọc}_i) \\propto \\exp(\\alpha q_i + \\beta \\ln(1+L_i) + \\gamma A_i)$.\n\nKhi hiển thị công khai bộ đếm với $\\beta > 0$, một bài viết có chất lượng trung bình $q_i$ nhưng nhận ngẫu nhiên $1.000$ lượt thích ban đầu tạo hệ số khuếch đại $(1.001)^\\beta$, kéo $P(\\text{đọc})$ vọt xa bài viết chất lượng cao hơn mới có $5$ lượt thích (hiệu ứng Matthew).\n\nCấm hiển thị bộ đếm ép $\\beta \\to 0$ trên mặt giao diện, trả trọng số quyết định về hai thành phần còn lại: đánh giá chất lượng nội tại $\\alpha q_i$ của chính người đọc và quyền lực điều hướng thuật toán ẩn $\\gamma A_i$ của nền tảng.",
+      "sensitivityAndEdgeCases": "Mức độ cải thiện chất lượng thảo luận phụ thuộc quyết định vào cơ chế sắp xếp bảng tin (Feed Sorting): nếu kết hợp ẩn lượt thích với xếp hạng theo trình tự thời gian hoặc theo mức độ trích dẫn nguồn kiểm chứng được, chất lượng thảo luận tăng rõ rệt.\n\nNgược lại, nếu thuật toán ẩn phía sau vẫn giữ $\\gamma$ tối ưu theo thời gian dừng xem và bình luận tranh cãi gay gắt, môi trường vẫn phân cực dù giao diện trông tối giản bình lặng.",
+      "alternativeScenarios": [
+        "Kịch bản A (Ẩn bộ đếm cạnh tranh kết hợp bảng tin minh bạch theo thời gian): Giao diện chỉ hiện phản hồi nội dung và dấu xác minh nguồn tin uy tín, người dùng tự chọn sắp xếp theo thời gian thực thay vì thuật toán kích động.",
+        "Kịch bản B (Thay nút thích gây nghiện bằng đánh giá chiều sâu chất lượng): Thay vì đếm lượt bấm cảm xúc một giây, người đọc phản hồi theo các nhãn cụ thể như 'có dẫn nguồn rõ ràng' hoặc 'lập luận chặt chẽ' để thưởng cho chất lượng tri thức."
+      ],
+      "limitations": "Mô hình giả định người dùng vẫn tham gia đóng góp nội dung ổn định khi mất phần thưởng danh tiếng số đếm, trong khi thực tế nhiều nhà sáng tạo miễn phí xem số người theo dõi là nguồn động lực chính."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-26-036",
+      "title": "Đánh giá trọng số quyết định đọc bài khi triệt tiêu tín hiệu đếm số công khai",
+      "modelType": "probabilistic",
+      "formulaLatex": "S_i = \\alpha q_i + \\beta \\ln(1+L_i) + \\gamma A_i",
+      "steps": [
+        {
+          "label": "Bước 1: Trạng thái hiện nay khi bài viết nông cạn (q = 3) có sẵn 10.000 thích so với bài sâu (q = 8) mới 10 thích (alpha = 1, beta = 1,2)",
+          "expression": "S_nông = 3 + 1,2 x ln(10.001) = 14,05 ; S_sâu = 8 + 1,2 x ln(11) = 10,88",
+          "result": "Bài nông áp đảo gấp ~24 lần xác suất được bấm đọc",
+          "note": "Số lượt thích tạo lợi thế tích lũy bóp méo đánh giá chất lượng"
+        },
+        {
+          "label": "Bước 2: Cấm hiển thị bộ đếm (beta -> 0) và giữ nguyên bảng tin thuật toán công bằng (A_i bằng nhau)",
+          "expression": "S_nông = 3 ; S_sâu = 8 (chênh lệch +5 điểm chất lượng)",
+          "result": "Bài chuyên sâu vượt lên áp đảo gấp ~148 lần (e^5)",
+          "note": "Người đọc buộc đánh giá qua tiêu đề và lập luận nội dung thật"
+        },
+        {
+          "label": "Bước 3: Cảnh báo nếu thuật toán ẩn phía sau vẫn giữ ưu tiên kích động (A_nông = 6 so với A_sâu = 0)",
+          "expression": "S_nông = 3 + 6 = 9 > S_sâu = 8",
+          "result": "Thuật toán hộp đen vẫn thắng thế ngay cả khi giấu nút thích",
+          "note": "Ẩn số đếm chỉ hiệu quả trọn vẹn khi đi kèm minh bạch thuật toán hiển thị"
+        }
+      ],
+      "uncertaintyRange": "Hiệu quả thực tế phụ thuộc tỷ lệ người dùng chủ động đọc nội dung dài so với lướt nhanh giải trí.",
+      "independentCheck": "Khớp khung Năng lực Thông tin UNESCO MIL và nguyên lý hiệu ứng Matthew trong mạng xã hội học."
+    },
+    "heroAssetId": "diag-wi-170-survivorship-bias-wald",
+    "visualAssetIds": [
+      "diag-wi-170-survivorship-bias-wald",
+      "diag-wi-074-working-memory-chunks"
+    ],
+    "videoIds": [
+      "7eL6AhWxW70",
+      "okOfvMY5wOI"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-08-07",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu tâm lý đám đông và sự lan truyền cảm xúc tập thể trên không gian số."
+      },
+      {
+        "lessonId": "les-08-20",
+        "relation": "applies_principle",
+        "noteVi": "Nhận diện hiệu ứng sự thật ảo giác và thiên kiến xác nhận khi tiếp nhận tin tức."
+      },
+      {
+        "lessonId": "les-08-09",
+        "relation": "contrasts_case",
+        "noteVi": "Xem kiến trúc lựa chọn giao diện số và đạo đức thiết kế nền tảng."
+      },
+      {
+        "lessonId": "les-07-16",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu vai trò sai số dự đoán dopamine trong vòng lặp kiểm tra thông báo."
+      }
+    ],
+    "aliases": [
+      "mang xa hoi cam hien thi luot thich va nguoi theo doi",
+      "an luot like tren mang xa hoi",
+      "bang chung xa hoi social proof"
+    ],
+    "tags": [
+      "mạng xã hội",
+      "bằng chứng xã hội",
+      "thuật toán",
+      "kiến trúc lựa chọn"
+    ],
+    "claimIds": [
+      "clm-wi-26-036-a",
+      "clm-wi-26-036-b"
+    ],
+    "sourceIds": [
+      "src-unesco-mil-curriculum",
+      "src-apa-psychology",
+      "src-v12-23"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-26-037",
+    "slug": "neu-moi-nguoi-cung-dung-hai-ben-thang-cuon-gio-cao-diem",
+    "question": "Nếu tất cả mọi người trên tàu điện ngầm vào giờ cao điểm đều đồng ý đứng cả hai bên thang cuốn thay vì đứng bên phải để chừa lối đi bộ bên trái?",
+    "groupId": "wig-26",
+    "primaryDomainId": "dom-18",
+    "secondaryDomainIds": [
+      "dom-04",
+      "dom-22"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Thử nghiệm thực địa giao thông công cộng nổi tiếng tại ga tàu điện ngầm Holborn (London, 2015 đến 2016) về thông lượng hàng đợi",
+    "hypothesisSummary": "Phân tích nghịch lý thông lượng dòng người khi toàn bộ hành khách đứng cả hai làn thang cuốn vào giờ cao điểm: vì người đi bộ chiếm khoảng cách dọc 2 đến 3 bậc thang và ít người chọn leo bộ trên thang cuốn dài, quy tắc chừa làn trái làm lãng phí gần một nửa công suất bậc thang, còn việc cùng đứng hai bên tăng tổng lượng người thoát ga mỗi phút thêm gần 30%.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 5,
+    "readingMinutesDeep": 10,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "cautionNotice": "Nguyên tắc tối ưu hóa thông lượng đám đông mang tính giáo dục; khi sử dụng thang cuốn thực tế luôn tuân thủ biển hướng dẫn tại ga, giữ tay vịn và ưu tiên nhường lối cho nhân viên cứu hộ khẩn cấp.",
+    "predictions": [
+      {
+        "label": "Tổng số hành khách thoát khỏi sân ga tàu điện ngầm mỗi phút tăng thêm gần 27% đến 30% trên các thang cuốn dài vào giờ cao điểm?",
+        "verdictVi": "Đúng với dữ liệu đo đạc thực nghiệm 2015 đến 2016 của Sở Giao thông London (TfL) tại ga Holborn: lưu lượng vọt từ ~112 lên ~145 đến 151 khách/phút.",
+        "isPlausible": true
+      },
+      {
+        "label": "Đứng kín cả hai bên làm từng người đang rất vội muốn chạy bộ vượt lên trên đi chậm hơn dù hàng chờ ở chân thang tan nhanh hơn?",
+        "verdictVi": "Đúng về đánh đổi giữa cá nhân và tập thể: nhóm nhỏ đi bộ mất làn vượt nhanh của mình để đổi lấy thời gian chờ ngắn hơn nhiều cho toàn bộ đám đông.",
+        "isPlausible": true
+      },
+      {
+        "label": "Thang cuốn sẽ chở được ít người hơn trước vì thiếu làn đi bộ bên trái?",
+        "verdictVi": "Sai lầm trực giác phổ biến: làn đi bộ bỏ trống rất nhiều bậc do người đi bộ cần sải bước 2 đến 3 bậc và ngại leo thang cao.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thay đổi quy ước đứng bên phải chừa bên trái thành toàn bộ hành khách đứng song song cả hai bên mỗi bậc thang cuốn tại các nhà ga tàu điện ngầm đông đúc giờ cao điểm."
+      ],
+      "unchanged": [
+        "Giữ nguyên vận tốc chạy của thang cuốn (~0,65 đến 0,75 m/s), chiều dài bậc thang thẳng đứng (~20 đến 24 mét) và diện tích đứng tối thiểu của một hành khách mang túi xách."
+      ],
+      "parameters": [
+        {
+          "name": "Lưu lượng thoát ga đo được khi đứng phải, đi bộ trái ở ga Holborn giờ cao điểm",
+          "symbol": "Q_mixed",
+          "value": "112",
+          "unit": "hành khách/phút",
+          "basis": "measured",
+          "sourceId": "src-wi-51"
+        },
+        {
+          "name": "Lưu lượng thoát ga đo được khi đứng cả hai bên thang cuốn dài (tăng ~27% đến 30%)",
+          "symbol": "Q_stand2",
+          "value": "145 đến 151",
+          "unit": "hành khách/phút",
+          "basis": "measured",
+          "sourceId": "src-wi-51"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Thông lượng dòng người và Lý thuyết hàng đợi (Queueing Theory Bottleneck)",
+      "Mật độ đóng gói diện tích bậc thang (Step Packing Density vs Walking Headway)",
+      "Đánh đổi giữa tốc độ nhóm ưu tiên và công suất tối đa toàn hệ thống"
+    ],
+    "shortAnswer": "Văn hóa lịch sự ở nhiều nước quy định đứng gọn sang bên phải thang cuốn để chừa làn bên trái cho người vội đi bộ. Nghe có vẻ rất văn minh và hiệu quả, cho tới khi Sở Giao thông London làm một thí nghiệm thực địa kéo dài nhiều tháng tại ga Holborn.\n\nKết quả đo thực tế gây bất ngờ lớn: khi mọi người đứng kín cả hai bên thang cuốn dài vào giờ cao điểm, tổng số hành khách thoát khỏi nhà ga mỗi phút lại tăng vọt thêm gần 30%, giúp giải tán đám đông kẹt cứng dưới sân ga nhanh hơn hẳn.",
+    "quickLayer": "Lý do toán học rất đơn giản: người đứng yên chỉ chiếm đúng 1 bậc thang cho mỗi người, còn người đi bộ trên thang cuốn cần giữ khoảng trống an toàn 2 đến 3 bậc thang phía trước để bước chân không vấp ngã. Tệ hơn nữa, với những thang cuốn rất dài sâu dưới lòng đất, phần lớn hành khách mệt hoặc mang hành lý nên không ai dám bước lên làn trái, khiến gần một nửa số bậc thang bị bỏ trống chạy không.\n\nKhi chuyển sang đứng cả hai bên, mật độ bậc thang sử dụng tăng gần gấp đôi so với làn đi bộ vắng vẻ, xóa bỏ hàng chờ ùn ứ ở chân thang. Đổi lại, một số ít người thật sự đang trễ giờ chạy bộ sẽ mất làn vượt nhanh.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung một cây cầu băng chuyền hẹp có hai làn: làn phải mỗi bước chân đứng 1 người nối đuôi nhau sát rạt, còn làn trái cứ cách 4 đến 5 bậc trống trơn mới có một anh chàng đeo ba lô bước vội lên trên.\n\nĐứng nhìn từ trên xuống, gần nửa cây cầu đang chở toàn không khí trong khi dưới chân cầu cả trăm người đang chen chúc xếp hàng chờ đến lượt bước lên bậc đầu tiên.",
+      "mechanism": "Lưu lượng thoát qua một mặt cắt bằng Mật độ hành khách nhân Vận tốc di chuyển ($Q = \\rho \\cdot v$). Người đi bộ tăng tốc độ $v$ lên gấp đôi ($1{,}3\\text{ m/s}$ thay vì $0{,}65\\text{ m/s}$) nhưng lại làm giảm mật độ đóng gói $\\rho$ xuống còn $1/3$ đến $1/4$ (và bằng $0$ vào những lúc không ai chịu leo thang dốc 24 mét).\n\nThử nghiệm năm 2015 đến 2016 tại ga Holborn đo được kết quả: kiểu đứng phải đi trái chỉ thoát được khoảng 112 khách/phút (khoảng 81 người bên đứng cộng 31 người bên đi), còn đứng đều cả hai bên đạt 145 đến 151 khách/phút, tăng công suất thêm 27% đến 30%.",
+      "consequences": "Ngoài lợi ích giải tỏa ùn tắc sân ga nguy hiểm vào giờ cao điểm, đứng yên hai bên còn giảm đáng kể tai nạn vấp ngã trên cạnh bậc kim loại sắc nhọn và giảm hao mòn lệch tải một bên ray xích của thang cuốn.\n\nTuy nhiên, thói quen xã hội 'đứng phải đi trái' đã ăn sâu đến mức nhiều người vẫn khó chịu khi bị chặn đường đi bộ; vì vậy nhiều thành phố chỉ khuyến khích đứng hai bên ở các thang cuốn cực dài vào giờ cao điểm nghẽn cổ chai.",
+      "surprisingFinding": "Thành phố Nhật Bản Saitama và một số ga ở Nagoya thậm chí đã ban hành quy định khuyến khích hành khách đứng yên cả hai bên thang cuốn, vừa tăng thông lượng giờ cao điểm vừa cắt giảm mạnh số vụ chấn thương do chạy vội va quệt trên thang đang chuyển động."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi tần suất bậc thang cuốn chạy qua chân thang là $f = 100\\text{ bậc/phút}$ (tương ứng vận tốc $0{,}67\\text{ m/s}$ và chiều sâu bậc $0{,}4\\text{ m}$). Làn đứng chiếm tối đa $0{,}81$ người/bậc (hệ số điền đầy $81\\%$ do khoảng cách túi xách), cho lưu lượng làn phải $Q_R = 100 \\times 0{,}81 = 81\\text{ khách/phút}$.\n\nỞ làn trái dành cho người đi bộ, tốc độ tương đối so với đất tăng lên $v_W \\approx 1{,}35\\text{ m/s}$ (gấp $2\\times$), nhưng trên thang cao $20\\text{ m}$ chỉ có khoảng $25\\%$ hành khách muốn leo bộ và cần khoảng cách trung bình $3{,}5\\text{ bậc/người}$, kéo lưu lượng làn trái thực tế chỉ đạt $Q_L \\approx 31\\text{ khách/phút}$. Tổng $Q_{\\text{hỗn hợp}} = 81 + 31 = 112\\text{ khách/phút}$.\n\nKhi chuyển sang đứng cả hai bên với cùng mật độ an toàn $0{,}73$ đến $0{,}75$ người/bậc trên mỗi làn (để tránh đụng vai ngang hàng), tổng lưu lượng vọt lên $Q_{\\text{đứng 2 bên}} = 2 \\times 74 = 148\\text{ khách/phút}$ (tăng $+32\\%$).",
+      "sensitivityAndEdgeCases": "Kết quả đảo ngược hoàn toàn nếu đặt trên một thang cuốn rất ngắn (chiều cao tầng 3 đến 4 mét) trong giờ vắng khách: lúc đó hành khách không ngại leo bộ vài bước nên tốc độ vượt nhanh ở làn trái giúp người vội tiết kiệm thời gian mà chẳng ai phải xếp hàng chờ ở chân thang.\n\nNói cách khác, quy ước đứng hai bên chỉ phát huy lợi ích vượt trội khi ga đang vượt ngưỡng bão hòa cầu (hàng chờ tụ tập đông ở chân thang) và thang đủ dài khiến phần lớn mọi người ngại đi bộ.",
+      "alternativeScenarios": [
+        "Kịch bản A (Đứng hai bên vào giờ cao điểm ở thang cuốn sâu trên 15 mét): Bật biển chỉ dẫn điện tử chuyển sang đứng hai làn khi lưu lượng sân ga vượt ngưỡng bão hòa nhằm giải phóng đám đông nhanh nhất.",
+        "Kịch bản B (Thiết kế tách biệt thang cuốn và cầu thang bộ rộng kế bên): Người khỏe mạnh muốn chạy nhanh chuyển sang thang bộ cố định bên cạnh, giải phóng hoàn toàn thang cuốn cho dòng đứng mật độ cao an toàn."
+      ],
+      "limitations": "Phân tích giả định hành khách tuân thủ bước lên đều nhịp hai làn; trên thực tế nếu người đi một mình ngại đứng sát vai người lạ trên cùng một bậc thang, mật độ làn thứ hai có thể giảm nhẹ."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-26-037",
+      "title": "Tính lưu lượng thoát ga (hành khách/phút) giữa đứng 1 bên vs đứng 2 bên trên thang 100 bậc/phút",
+      "modelType": "fermi",
+      "formulaLatex": "Q = Q_{\\text{trái}} + Q_{\\text{phải}} = f \\cdot (\\rho_{\\text{trái}} + \\rho_{\\text{phải}})",
+      "steps": [
+        {
+          "label": "Bước 1: Kịch bản truyền thống (đứng phải 0,81 người/bậc, đi bộ trái thực tế đạt ~0,31 người/bậc ở thang dài)",
+          "expression": "Q_mixed = 100 x (0,81 + 0,31)",
+          "result": "112 hành khách/phút",
+          "note": "Làn trái bị bỏ trống nhiều bậc khi ít người đủ sức leo thang dài 20 mét"
+        },
+        {
+          "label": "Bước 2: Kịch bản đứng kín cả hai bên với mật độ thoải mái ~0,74 người/bậc mỗi làn",
+          "expression": "Q_stand2 = 100 x (0,74 + 0,74)",
+          "result": "148 hành khách/phút (+32% thông lượng)",
+          "note": "Phù hợp sát kết quả +27% đến +30% đo tại ga Holborn London"
+        },
+        {
+          "label": "Bước 3: Thời gian giải tỏa 1 đoàn tàu chở 740 hành khách vừa xuống sân ga",
+          "expression": "T_mixed = 740 / 112 = 6,6 phút ; T_stand2 = 740 / 148 = 5,0 phút",
+          "result": "Rút ngắn 1,6 phút chờ đợi mỗi lượt tàu cho cả đoàn người",
+          "note": "Ngăn ùn ứ người dưới sân ga trước khi đoàn tàu kế tiếp cập bến"
+        }
+      ],
+      "uncertaintyRange": "Mức tăng thông lượng dao động từ 20% đến 32% tùy độ dài thang cuốn và tỷ lệ khách mang hành lý lớn.",
+      "independentCheck": "Khớp số liệu thử nghiệm ga Holborn của TfL (London) và lý thuyết hàng đợi MIT 6.041."
+    },
+    "heroAssetId": "diag-wi-086-aircraft-evacuation-90s",
+    "visualAssetIds": [
+      "diag-wi-086-aircraft-evacuation-90s",
+      "diag-wi-176-braess-paradox-network"
+    ],
+    "videoIds": [
+      "mqMRqqoSLRk",
+      "v1BMWczn7JM"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-16-11",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem cách khai thác công suất tối ưu một hạ tầng chung thay vì tranh chấp làn ưu tiên."
+      },
+      {
+        "lessonId": "les-04-10",
+        "relation": "applies_principle",
+        "noteVi": "Phân tích xung đột tối ưu cá nhân nhóm vội với tối ưu thông lượng tập thể."
+      },
+      {
+        "lessonId": "les-22-05",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu cơ chế an toàn và vận hành cơ học của cầu thang máy và thang cuốn."
+      },
+      {
+        "lessonId": "les-14-07",
+        "relation": "contrasts_case",
+        "noteVi": "Khám phá bài toán dòng di chuyển trong hạ tầng metro siêu đô thị."
+      }
+    ],
+    "aliases": [
+      "dung ca hai ben thang cuon tau dien ngam",
+      "thong luong thang cuon holborn london",
+      "dung phai di trai thang cuon"
+    ],
+    "tags": [
+      "thông lượng",
+      "thang cuốn",
+      "hàng đợi",
+      "giao thông công cộng"
+    ],
+    "claimIds": [
+      "clm-wi-26-037-a",
+      "clm-wi-26-037-b"
+    ],
+    "sourceIds": [
+      "src-wi-51",
+      "src-wi-112",
+      "src-openstax-economics-3e"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-26-038",
+    "slug": "neu-thanh-pho-thao-do-toan-bo-den-giao-thong-va-bien-bao-khong-gian-chia-se",
+    "question": "Nếu mọi thành phố lớn trên thế giới đồng loạt tháo dỡ toàn bộ đèn tín hiệu giao thông và biển báo phân làn ở các ngã tư nội đô?",
+    "groupId": "wig-26",
+    "primaryDomainId": "dom-18",
+    "secondaryDomainIds": [
+      "dom-08",
+      "dom-14",
+      "dom-22"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Mô hình Không gian chia sẻ (Shared Space) đã triển khai thực tế tại nhiều thị trấn châu Âu nhưng có giới hạn nghiêm ngặt về tốc độ và tiếp cận",
+    "hypothesisSummary": "Phân tích mô hình Không gian chia sẻ (Shared Space) khi tháo dỡ đèn tín hiệu và biển báo ở ngã tư nội đô: sự bất định buộc tài xế giảm tốc độ và giao tiếp bằng ánh mắt, cắt giảm động năng va chạm theo bình phương vận tốc và giảm tai nạn nặng ở phố tốc độ thấp, nhưng thất bại nguy hiểm trên đại lộ đa làn tốc độ cao và gây rủi ro lớn cho người khiếm thị.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "cautionNotice": "Cảnh báo an toàn hạ tầng giao thông: thiết kế Không gian chia sẻ bỏ đèn tín hiệu chỉ phù hợp trên phố nội khu tốc độ thấp dưới 30 km/h có gờ giảm tốc và lối dẫn cho người khiếm thị; tuyệt đối nguy hiểm trên đường trục nhiều làn tốc độ cao.",
+    "predictions": [
+      {
+        "label": "Ở các ngã tư phố nhỏ chật hẹp, việc mất đèn xanh đèn đỏ khiến tài xế cảnh giác cao độ, giảm tốc độ và nhường nhau bằng giao tiếp mắt, giúp giảm tai nạn chết người?",
+        "verdictVi": "Đúng với mô hình Drachten (Hà Lan) và Poynton (Anh) của kỹ sư Hans Monderman: giảm tốc độ xuống dưới 30 km/h triệt tiêu phần lớn động năng tai nạn nghiêm trọng.",
+        "isPlausible": true
+      },
+      {
+        "label": "Tháo bỏ đèn giao thông trên đường cao tốc đô thị 6 làn xe chạy 70 km/h cũng sẽ an toàn và trơn tru hơn?",
+        "verdictVi": "Không xảy ra và cực kỳ nguy hiểm: ở vận tốc trên 50 km/h và nhiều làn xe song song, tài xế không đủ thời gian giao tiếp ánh mắt và khoảng cách phanh dài gấp nhiều lần.",
+        "isPlausible": false
+      },
+      {
+        "label": "Người khiếm thị và trẻ nhỏ sẽ gặp khó khăn lớn khi qua đường nếu mất pha đèn tín hiệu có âm thanh báo hiệu và vỉa hè phân tách rõ ràng?",
+        "verdictVi": "Có cơ sở từ kiểm toán tiếp cận đô thị: nhiều hội người khiếm thị phản đối thiết kế Shared Space thuần túy thiếu gờ nổi dẫn hướng và điểm sang đường ưu tiên.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Tháo dỡ toàn bộ cột đèn tín hiệu xanh đỏ, vạch phân làn cứng và biển báo quyền ưu tiên tại các ngã tư trong khu vực nội đô, chuyển sang nguyên tắc không gian chia sẻ."
+      ],
+      "unchanged": [
+        "Giữ nguyên vật lý động năng va chạm (E = 0,5 m v^2), thời gian phản xạ phanh của con người (~1,2 giây), cơ chế bù trừ rủi ro (Risk Compensation) và nhu cầu qua đường an toàn của người khuyết tật."
+      ],
+      "parameters": [
+        {
+          "name": "Mức giảm động năng va chạm khi xe giảm tốc độ từ 50 km/h xuống còn 25 km/h",
+          "symbol": "dE_kin",
+          "value": "-75",
+          "unit": "% năng lượng va chạm",
+          "basis": "derived",
+          "sourceId": "src-wi-03"
+        },
+        {
+          "name": "Ngưỡng vận tốc an toàn tối đa để mô hình Không gian chia sẻ phát huy giao tiếp bằng mắt",
+          "symbol": "v_safe",
+          "value": "dưới 30",
+          "unit": "km/h",
+          "basis": "statistical",
+          "sourceId": "src-wi-51"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Mô hình Không gian chia sẻ (Shared Space, Hans Monderman)",
+      "Thuyết Bù trừ rủi ro (Risk Compensation / Peltzman Effect)",
+      "Luật bình phương vận tốc trong động năng va chạm và quãng đường phanh (E = 0,5 m v^2)"
+    ],
+    "shortAnswer": "Tháo hết đèn xanh đèn đỏ nghe giống công thức gây ra hỗn loạn toàn thành phố. Thế nhưng tại thị trấn Drachten ở Hà Lan hay giao lộ Poynton ở Anh, việc dỡ bỏ đèn tín hiệu ở quảng trường trung tâm lại làm tai nạn nghiêm trọng sụt giảm mạnh.\n\nKhi đèn xanh biến mất, tài xế không còn phóng vọt qua ngã tư với tâm lý chủ quan mình đang được đèn bảo vệ nữa. Sự bất định buộc mọi người giảm tốc độ xuống dưới 25 km/h và nhìn mắt nhau nhường đường. Tuy nhiên, cơ chế này sẽ gây thảm họa nếu áp dụng bừa bãi lên đại lộ 6 làn chạy nhanh và đẩy người khiếm thị vào nguy hiểm.",
+    "quickLayer": "Kỹ sư giao thông Hà Lan Hans Monderman gọi đây là nguyên lý an toàn nhờ bất định: một ngã tư đầy đèn và biển báo khiến tài xế tắt chế độ quan sát xung quanh để chỉ nhìn mỗi màu đèn xanh. Khi xóa hết ranh giới cứng trên các con phố hẹp lát đá, não bộ cảm nhận rủi ro tăng nên tự động rà phanh chậm lại (hiệu ứng bù trừ rủi ro).\n\nVề mặt vật lý, giảm tốc độ từ 50 km/h xuống 25 km/h cắt giảm 75% động năng va chạm và rút ngắn quãng đường phanh hơn một nửa. Dù vậy, ngay tại châu Âu, mô hình này vấp phải giới hạn rõ: nó hoàn toàn thất bại ở trục đường tốc độ cao mật độ dày và đòi hỏi thiết kế bổ sung gờ dẫn hướng xúc giác cho người khiếm thị.",
+    "exploreLayer": {
+      "intuition": "Hãy quan sát một bãi đỗ xe rộng trước siêu thị hoặc một con ngõ nhỏ không có đèn tín hiệu hay vạch kẻ làn: ô tô, xe máy và người đi bộ len vào nhau khá tự nhiên mà hiếm khi xảy ra tai nạn chết người.\n\nNgược lại, ngay tại ngã tư đại lộ có đèn xanh đèn đỏ rõ ràng, nhiều tài xế tăng ga phóng qua ở giây cuối cùng của đèn vàng vì tin chắc dòng xe cắt ngang đang bị đèn đỏ giữ lại, khiến những cú va chạm ở tốc độ 60 km/h cực kỳ khốc liệt.",
+      "mechanism": "Thuyết Bù trừ rủi ro (Risk Compensation) chỉ ra rằng con người luôn điều chỉnh mức cẩn trọng theo cảm nhận nguy hiểm tức thì. Tín hiệu đèn xanh mang lại cảm giác an toàn giả tạo, khuyến khích tốc độ cao và giảm tương tác xã hội giữa người lái với người đi bộ.\n\nKhi bỏ đèn giao thông tại quảng trường thiết kế hẹp uốn lượn, mọi người chuyển sang giao tiếp bằng ánh mắt (eye contact) ở tầm dưới 30 km/h. Theo công thức $E_k = \\frac{1}{2}mv^2$, giảm một nửa vận tốc làm lực phá hủy khi va chạm giảm tới 4 lần và cho tài xế đủ thời gian dừng hẳn trong khoảng vài mét.",
+      "consequences": "Áp dụng ở đúng các phố cổ nhỏ, tốc độ trung bình của xe giảm nhẹ nhưng thời gian chờ đèn đỏ biến mất nên dòng xe trôi đều hơn và tai nạn nặng giảm hẳn.\n\nNgược lại, nếu tháo đèn hàng loạt ở các siêu đô thị có trục đại lộ 6 đến 8 làn, lưu lượng xe máy dày đặc hoặc người khiếm thị đi lại thường xuyên, hỗn loạn tắc nghẽn và tai nạn sẽ bùng nổ do xe ở làn khuất tầm nhìn không thể nhìn mắt nhau và người khiếm thị mất tín hiệu âm thanh sang đường.",
+      "surprisingFinding": "Tốc độ không giảm đều mà tạo ra điểm nhảy an toàn phi tuyến: theo thống kê an toàn đường bộ, xác suất người đi bộ tử vong khi bị ô tô đâm ở 50 km/h cao gấp nhiều lần so với ở 30 km/h, biến ranh giới 30 km/h thành lằn ranh sinh tử của thiết kế Không gian chia sẻ."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét một ô tô khối lượng $m = 1.500\\text{ kg}$ và người lái có thời gian phản xạ $t_r = 1{,}2\\text{ s}$, hệ số ma sát mặt đường khô $\\mu = 0{,}7$ ($a = \\mu g \\approx 6{,}87\\text{ m/s}^2$).\n\n1) Tại giao lộ có đèn xanh kích thích phóng nhanh ở $v_1 = 50\\text{ km/h}$ ($13{,}89\\text{ m/s}$): động năng va chạm $E_1 = \\frac{1}{2}(1.500)(13{,}89)^2 \\approx 144{,}7\\text{ kJ}$, và quãng đường dừng tổng hợp $d_1 = v_1 t_r + \\frac{v_1^2}{2a} = 16{,}67 + 14{,}04 = 30{,}7\\text{ m}$.\n\n2) Tại không gian chia sẻ ép xe chạy chậm còn $v_2 = 25\\text{ km/h}$ ($6{,}94\\text{ m/s}$): động năng rơi xuống $E_2 = \\frac{1}{2}(1.500)(6{,}94)^2 \\approx 36{,}2\\text{ kJ}$ (giảm đúng $75\\%$), còn quãng đường dừng chỉ còn $d_2 = 8{,}33 + 3{,}51 = 11{,}8\\text{ m}$ (rút ngắn $61{,}6\\%$).",
+      "sensitivityAndEdgeCases": "Khả năng giao tiếp bằng ánh mắt bị phá vỡ ngay khi xảy ra một trong ba yếu tố: tốc độ vượt quá $35\\text{ km/h}$, bề rộng mặt đường lớn hơn $2$ làn xe (gây khuất tầm nhìn chéo qua xe lớn), hoặc kính xe dán phim tối màu ngăn người đi bộ nhìn thấy hướng mắt của tài xế.\n\nNgoài ra, ở các đô thị có văn hóa ưu tiên xe lớn vượt trước thay vì nhường người đi bộ, bỏ đèn giao thông mà không có gờ giảm tốc vật lý và thu hẹp mặt đường sẽ khiến người đi bộ bị đẩy dạt hết lên vỉa hè.",
+      "alternativeScenarios": [
+        "Kịch bản A (Không gian chia sẻ chọn lọc kết hợp hạ tầng vật lý): Chỉ bỏ đèn ở các phố đi bộ hỗn hợp hẹp tốc độ tối đa 20 đến 30 km/h có mặt đường gồ ghề giảm tốc và lối xúc giác riêng an toàn cho người khiếm thị.",
+        "Kịch bản B (Đèn tín hiệu thông minh thích ứng kèm làn bảo vệ): Giữ đèn tín hiệu trên đại lộ đa làn nhiều xe máy và ô tô, nhưng dùng cảm biến lưu lượng giảm thời gian chờ vô ích và đặt đảo trú an toàn cho người qua đường."
+      ],
+      "limitations": "Mô hình vật lý tập trung vào động năng và quãng đường dừng của một xe đơn lẻ, chưa tính tác động tích lũy của phương tiện hai bánh mật độ cao như ở các đô thị Đông Nam Á."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-26-038",
+      "title": "So sánh động năng va chạm và quãng đường phanh ở 50 km/h (đèn xanh) với 25 km/h (không gian chia sẻ)",
+      "modelType": "newtonian",
+      "formulaLatex": "E_k = \\frac{1}{2}mv^2 \\quad ; \\quad d_{\\text{dừng}} = v t_r + \\frac{v^2}{2\\mu g}",
+      "steps": [
+        {
+          "label": "Bước 1: Xe 1.500 kg chạy qua ngã tư đèn xanh ở 50 km/h (13,89 m/s, t_r = 1,2 s, mu = 0,7)",
+          "expression": "E_1 = 0,5 x 1.500 x 13,89^2 ; d_1 = 13,89 x 1,2 + 13,89^2 / (2 x 6,87)",
+          "result": "E_1 = 144,7 kJ ; d_1 = 30,7 m",
+          "note": "Quãng đường dừng dài hơn chiều rộng phần lớn các ngã tư"
+        },
+        {
+          "label": "Bước 2: Không gian chia sẻ ép xe giảm xuống 25 km/h (6,94 m/s)",
+          "expression": "E_2 = 0,5 x 1.500 x 6,94^2 ; d_2 = 6,94 x 1,2 + 6,94^2 / (2 x 6,87)",
+          "result": "E_2 = 36,2 kJ (giảm 75%) ; d_2 = 11,8 m (giảm 61,6%)",
+          "note": "Động năng giảm theo bình phương vận tốc giúp người đi bộ sống sót cao hơn hẳn"
+        },
+        {
+          "label": "Bước 3: Đánh giá thời gian phản xạ giao tiếp mắt ở đường cao tốc 70 km/h (19,44 m/s)",
+          "expression": "d_70 = 19,44 x 1,2 + 19,44^2 / 13,73 = 23,3 + 27,5",
+          "result": "50,8 mét mới dừng nổi xe (thất bại mô hình bỏ đèn)",
+          "note": "Chứng minh bỏ đèn tín hiệu cực kỳ nguy hiểm trên các trục đường chạy nhanh"
+        }
+      ],
+      "uncertaintyRange": "Khi mặt đường trơn trượt vì mưa (mu giảm xuống 0,35), quãng đường phanh ở 50 km/h tăng vọt lên tới 44,7 m.",
+      "independentCheck": "Khớp phương trình động năng cơ học OpenStax University Physics Vol. 1 và dữ liệu thiết kế Shared Space."
+    },
+    "heroAssetId": "diag-wi-142-head-on-crash-vs-wall",
+    "visualAssetIds": [
+      "diag-wi-142-head-on-crash-vs-wall",
+      "diag-wi-048-phantom-traffic"
+    ],
+    "videoIds": [
+      "7eL6AhWxW70",
+      "mqMRqqoSLRk"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-14-07",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu cấu trúc đường phố đô thị hiện đại và vai trò hạ tầng cho người đi bộ."
+      },
+      {
+        "lessonId": "les-08-05",
+        "relation": "applies_principle",
+        "noteVi": "Liên kết thiên kiến bù trừ rủi ro với hành vi điều khiển tốc độ của tài xế."
+      },
+      {
+        "lessonId": "les-18-09",
+        "relation": "contrasts_case",
+        "noteVi": "Đánh giá tác động chính sách giao thông lên nhóm yếu thế và người khuyết tật."
+      },
+      {
+        "lessonId": "les-22-24",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại vật lý ma sát lốp xe và khoảng cách phanh dừng khẩn cấp."
+      }
+    ],
+    "aliases": [
+      "thao do den giao thong va bien bao khong gian chia se",
+      "shared space hans monderman",
+      "bo den xanh den do nga tu noi do"
+    ],
+    "tags": [
+      "Không gian chia sẻ",
+      "bù trừ rủi ro",
+      "an toàn giao thông",
+      "đô thị"
+    ],
+    "claimIds": [
+      "clm-wi-26-038-a",
+      "clm-wi-26-038-b"
+    ],
+    "sourceIds": [
+      "src-wi-51",
+      "src-wi-03",
+      "src-openstax-psychology-2e"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-26-039",
+    "slug": "neu-cu-dan-mang-bat-buoc-dung-ten-that-anh-that-va-dia-chi-cong-khai",
+    "question": "Nếu tất cả cư dân mạng đều bắt buộc dùng tên thật, ảnh thật và địa chỉ công khai cho mọi bình luận trực tuyến?",
+    "groupId": "wig-26",
+    "primaryDomainId": "dom-18",
+    "secondaryDomainIds": [
+      "dom-08",
+      "dom-20"
+    ],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Bài học chính sách thực tế (tương tự Luật tên thật Hàn Quốc 2007 đến 2012) phân tích đánh đổi giữa chống quấy rối ẩn danh và bảo vệ quyền riêng tư",
+    "hypothesisSummary": "Phân tích kịch bản bắt buộc toàn bộ cư dân mạng dùng tên thật, ảnh thật và địa chỉ công khai khi bình luận: hiệu ứng giải ức chế trực tuyến giảm mạnh giúp dập tắt phần lớn ngôn từ thù ghét của tài khoản ảo, nhưng đồng thời gây rò rỉ dữ liệu diện rộng, nguy cơ theo dõi trả thù ngoài đời thực và bịt miệng người tố cáo tiêu cực hoặc bệnh nhân cần chia sẻ ẩn danh.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "cautionNotice": "Cảnh báo an toàn số và quyền riêng tư: công khai địa chỉ nhà riêng và danh tính pháp lý trên mạng làm tăng nghiêm trọng nguy cơ bị theo dõi ngoài đời thực (doxxing), quấy rối, lừa đảo và trả thù người tố cáo.",
+    "predictions": [
+      {
+        "label": "Các tài khoản ảo chuyên tung tin bịa đặt và lăng mạ vô cớ ẩn sau màn hình sẽ giảm mạnh vì mất vỏ bọc ẩn danh?",
+        "verdictVi": "Đúng với tâm lý hiệu ứng giải ức chế trực tuyến (Online Disinhibition Effect của John Suler): chi phí uy tín xã hội buộc đa số người dùng giữ chuẩn mực hơn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Thảo luận trực tuyến sẽ hoàn toàn sạch bóng bình luận độc hại và kho dữ liệu căn cước của người dùng không bao giờ bị tin tặc đánh cắp?",
+        "verdictVi": "Không xảy ra theo thực nghiệm lịch sử tại Hàn Quốc (2007 đến 2012): vẫn có người dùng tên thật chửi bới công khai, trong khi kho dữ liệu tên thật tập trung bị rò rỉ tới hàng chục triệu hồ sơ.",
+        "isPlausible": false
+      },
+      {
+        "label": "Những người cần sự bảo vệ như nạn nhân bạo lực, bệnh nhân tâm lý hoặc người tố cáo tham nhũng sẽ tự kiểm duyệt im lặng vì sợ bị truy tìm tới tận nhà?",
+        "verdictVi": "Có cơ sở từ khung bảo vệ nhân quyền và UNESCO: công khai địa chỉ nhà riêng triệt tiêu hoàn toàn không gian an toàn cho người yếu thế.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Mọi nền tảng mạng xã hội và diễn đàn bắt buộc xác thực và hiển thị công khai tên thật, ảnh khuôn mặt thật cùng địa chỉ cư trú thực dưới mọi bình luận trực tuyến."
+      ],
+      "unchanged": [
+        "Giữ nguyên tâm lý giải ức chế khi giao tiếp qua màn hình, nguy cơ tấn công mạng đánh cắp cơ sở dữ liệu tập trung và động cơ trả thù của các đối tượng xấu ngoài đời thực."
+      ],
+      "parameters": [
+        {
+          "name": "Giai đoạn thực thi Luật xác minh tên thật trên cổng thông tin Hàn Quốc trước khi Tòa Hiến pháp bác bỏ",
+          "symbol": "T_KR",
+          "value": "2007 đến 2012",
+          "unit": "năm",
+          "basis": "measured",
+          "sourceId": "src-v12-72"
+        },
+        {
+          "name": "Quy mô vụ rò rỉ dữ liệu định danh thực tại cổng thông tin lớn trong thời kỳ lưu trữ tên thật bắt buộc (2011)",
+          "symbol": "N_leak",
+          "value": "35 triệu",
+          "unit": "hồ sơ người dùng",
+          "basis": "measured",
+          "sourceId": "src-v12-72"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hiệu ứng giải ức chế trực tuyến (Online Disinhibition Effect, John Suler 2004)",
+      "Hiệu ứng làm lạnh phát ngôn (Chilling Effect) đối với người tố cáo và nhóm yếu thế",
+      "Rủi ro mật ong dữ liệu tập trung (Centralized PII Honeypot & Doxxing Risk)"
+    ],
+    "shortAnswer": "Nhiều người bức xúc trước rác ngôn từ trên mạng thường ước rằng ai bình luận cũng phải hiện tên thật, ảnh thật và địa chỉ nhà. Đúng là khi mất lớp mặt nạ vô hình, hàng loạt tài khoản ảo chuyên đi công kích bừa bãi sẽ co lại vì sợ mất uy tín trước bạn bè và cơ quan.\n\nNhưng cái giá đi kèm lại nặng nề không kém: lịch sử từng chứng kiến Luật tên thật tại Hàn Quốc không xóa sạch được bình luận độc hại mà còn tạo ra các kho dữ liệu định danh khổng lồ bị tin tặc đánh cắp hàng chục triệu hồ sơ. Nguy hiểm hơn, công khai địa chỉ nhà sẽ bịt miệng người tố giác sai phạm và đặt nạn nhân bạo lực vào nguy cơ bị truy tìm tận cửa.",
+    "quickLayer": "Nhà tâm lý học John Suler chỉ ra hiệu ứng giải ức chế trực tuyến: sự ẩn danh, cảm giác vô hình và thiếu giao tiếp mắt làm nhiều người nói những lời cay độc mà ngoài đời thực họ không bao giờ dám mở miệng. Công khai danh tính đánh trúng nút thắt tâm lý đó.\n\nTuy nhiên, Tòa án Hiến pháp Hàn Quốc năm 2012 đã nhất trí hủy bỏ Luật tên thật sau 5 năm thử nghiệm vì nhận thấy lợi ích giảm độc hại rất khiêm tốn trong khi tạo ra rủi ro rò rỉ 35 triệu hồ sơ cá nhân và kìm hãm tự do biểu đạt lành mạnh. Giải pháp hiện đại phân biệt rất rạch ròi giữa ẩn danh hoàn toàn và biệt danh xác thực một phía.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung hai không gian: một phiên tòa nơi mọi người mặc áo ẩn danh che mặt ném đá người khác từ xa, đối lập với một khu phố nơi trước ngực áo ai cũng dán thẳng thẻ căn cước kèm số nhà đang ở.\n\nỞ khu phố dán thẻ căn cước, chẳng ai dám chửi đổng vô cớ nữa, nhưng một người phụ nữ muốn lên tiếng tố cáo hàng xóm đánh đập trẻ em hay một nhân viên muốn phanh phui nhà máy xả thải trộm lại run sợ im lặng vì kẻ xấu biết chính xác tối nay họ ngủ ở đâu.",
+      "mechanism": "Cưỡng bức hiện công khai tên thật và địa chỉ tạo ra hai lỗ hổng hệ thống nghiêm trọng. Thứ nhất về tâm lý xã hội học, nó gây ra hiệu ứng làm lạnh (chilling effect): những người tìm lời khuyên về bệnh lý nhạy cảm, trầm cảm, xu hướng cá nhân hoặc tố cáo tham nhũng buộc phải rút lui.\n\nThứ hai về an ninh mạng, khi hàng nghìn trang web đều phải thu thập ảnh chân dung, căn cước và địa chỉ nhà để xác minh, bất kỳ diễn đàn nhỏ bảo mật yếu nào bị tin tặc xâm nhập đều biến thành mỏ vàng dữ liệu phục vụ lừa đảo tài chính và truy tìm trả thù (doxxing).",
+      "consequences": "Một phần không nhỏ bình luận độc hại thực tế vẫn tồn tại ngay cả dưới tên thật (bởi vì chủ nhân cảm thấy tự hào trong cộng đồng cực đoan cùng phe của họ), nhưng các cuộc thảo luận phản biện xã hội, báo chí điều tra và nhóm tự trợ y tế cộng đồng lại sụt giảm mạnh.\n\nNgoài đời thực, các vụ quấy rối tại nhà riêng, gọi báo cảnh sát giả tới địa chỉ nạn nhân (swatting) và đánh cắp danh tính tín dụng tăng vọt khi địa chỉ cư trú gắn công khai dưới mỗi dòng ý kiến.",
+      "surprisingFinding": "Khảo sát sau thời kỳ Luật tên thật tại Hàn Quốc cho thấy nhiều người dùng chỉ cần thấy nút đánh giá chất lượng và hệ thống kiểm duyệt cộng đồng hiệu quả đã giảm độc hại tốt hơn hẳn việc ép công khai tên thật trên giấy tờ."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "So sánh chi phí rủi ro tổng hợp của ba chế độ danh tính số trên một cộng đồng $N = 10\\text{ triệu}$ người dùng: (1) Ẩn danh hoàn toàn không giới hạn, (2) Tên thật và địa chỉ công khai cho mọi người xem, và (3) Biệt danh có xác thực ẩn một phía (Pseudonymous Verified).\n\nỞ chế độ (2) công khai địa chỉ: giả sử tỷ lệ bình luận độc hại giảm $\\Delta T_{\\text{giảm}} = 30\\%$ so với chế độ (1), nhưng diện tiếp xúc rò rỉ dữ liệu nhạy cảm tăng từ mức riêng tư sang $100\\%$ công khai ($10^7$ địa chỉ nhà phơi bày). Nếu xác suất một diễn đàn lưu dữ liệu định danh bị lộ trong 5 năm là $p_{\\text{lộ}} = 20\\%$, kỳ vọng số người lộ dữ liệu nhạy cảm lên tới $2\\text{ triệu}$ người.\n\nNgược lại, chế độ (3) cho phép dùng biệt danh hiển thị công cộng nhưng xác thực chống tài khoản ảo (qua khóa mã hóa, danh tính ẩn danh bằng bằng chứng không tiết lộ hoặc lưu riêng ở cơ quan độc lập chỉ mở khi có lệnh tòa án hợp lệ), vừa ngăn nạn tấn công bằng đội quân bot vừa giữ an toàn địa chỉ nhà.",
+      "sensitivityAndEdgeCases": "Nhu cầu minh bạch danh tính khác biệt rất lớn tùy vai trò công cộng: quan chức ra quyết định công, tài khoản chính thức của doanh nghiệp hoặc bác sĩ cấp lời khuyên y khoa cần công khai chứng chỉ và danh tính để chịu trách nhiệm pháp lý.\n\nNgược lại, công dân bình thường thảo luận, người bệnh hỏi triệu chứng hoặc người tố giác sai phạm trong doanh nghiệp cần quyền ẩn danh hoặc biệt danh để bảo toàn an toàn cá nhân.",
+      "alternativeScenarios": [
+        "Kịch bản A (Biệt danh có xác thực chống bot Verified Pseudonymity): Người dùng hiển thị biệt danh ổn định để bảo vệ địa chỉ và đời tư, nhưng tài khoản được xác thực chống nhân bản ảo hàng loạt và chịu kiểm duyệt hành vi vi phạm.",
+        "Kịch bản B (Danh tính tách lớp bằng mật mã học): Chứng minh bạn là người thật trên 18 tuổi hoặc cư dân hợp lệ thông qua mã thông báo bảo mật (như tiêu chuẩn NIST 800-63B) mà không gửi hay phơi bày tên và địa chỉ nhà ra diễn đàn."
+      ],
+      "limitations": "Phân tích giả định môi trường pháp lý có tòa án độc lập bảo vệ trình tự cấp phép truy xuất danh tính trong các vụ án hình sự nghiêm trọng."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-26-039",
+      "title": "Đánh giá rủi ro phơi bày dữ liệu và hiệu ứng làm lạnh giữa 3 mô hình danh tính mạng",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "R_{\\text{rò rỉ}} = N_{\\text{người dùng}} \\cdot p_{\\text{lộ}}",
+      "steps": [
+        {
+          "label": "Bước 1: Đối chiếu bài học lịch sử thực tế tại Hàn Quốc (2007 đến 2012) khi lưu trữ danh tính thật tập trung",
+          "expression": "Một vụ tấn công cổng thông tin năm 2011 làm lộ 35 triệu hồ sơ định danh",
+          "result": "70% dân số quốc gia bị lộ dữ liệu định danh trong một sự cố",
+          "note": "Tòa Hiến pháp Hàn Quốc bác bỏ luật năm 2012 do hiệu quả giảm độc hại thấp hơn rủi ro"
+        },
+        {
+          "label": "Bước 2: Nếu nâng mức cực đoan lên hiển thị công khai địa chỉ nhà dưới mọi bình luận của 10 triệu người",
+          "expression": "Tỷ lệ phơi bày địa chỉ công khai = 100% không cần tin tặc tấn công",
+          "result": "10 triệu địa chỉ lộ sẵn cho quấy rối, lừa đảo và trả thù",
+          "note": "Người tố cáo và nạn nhân bạo lực lập tức bị tước quyền bảo vệ an toàn"
+        },
+        {
+          "label": "Bước 3: Mô hình tối ưu bằng biệt danh xác thực chống tài khoản ảo (NIST 800-63B)",
+          "expression": "Công khai địa chỉ = 0% ; Chặn được đội quân bot ảo tự động",
+          "result": "Giữ quyền bảo vệ người yếu thế mà vẫn ngăn spam quy mô lớn",
+          "note": "Truy xuất danh tính thực chỉ thực hiện khi có lệnh tư pháp hợp lệ cho tội phạm nặng"
+        }
+      ],
+      "uncertaintyRange": "Mức độ giảm ngôn từ thù ghét khi buộc dùng tên thật dao động lớn từ 10% đến 40% tùy cộng đồng và văn hóa kiểm duyệt.",
+      "independentCheck": "Khớp dữ liệu lịch sử Luật tên thật Hàn Quốc, hướng dẫn NIST SP 800-63B và chuẩn UNESCO MIL."
+    },
+    "heroAssetId": "diag-wi-113-diffie-hellman-key-exchange",
+    "visualAssetIds": [
+      "diag-wi-113-diffie-hellman-key-exchange",
+      "diag-wi-146-minimal-group-paradigm"
+    ],
+    "videoIds": [
+      "L5xjpLy-Dl4",
+      "7eL6AhWxW70"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-18-12",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu cơ chế bảo hiến và ranh giới bảo vệ quyền riêng tư công dân trước quy định cưỡng bức."
+      },
+      {
+        "lessonId": "les-18-22",
+        "relation": "applies_principle",
+        "noteVi": "Liên kết quyền bảo vệ danh tính người tố cáo với nguyên tắc xét xử công bằng."
+      },
+      {
+        "lessonId": "les-08-07",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Khám phá tâm lý ẩn danh và hiệu ứng giải ức chế trong đám đông mạng."
+      },
+      {
+        "lessonId": "les-20-02",
+        "relation": "contrasts_case",
+        "noteVi": "Xem cách mật mã xác thực bảo vệ danh tính khi truyền thông tin qua Internet."
+      }
+    ],
+    "aliases": [
+      "bat buoc dung ten that anh that dia chi cong khai tren mang",
+      "hieu ung giai uc che truc tuyen",
+      "luat ten that han quoc an danh mang"
+    ],
+    "tags": [
+      "ẩn danh trực tuyến",
+      "quyền riêng tư",
+      "hiệu ứng làm lạnh",
+      "an toàn số"
+    ],
+    "claimIds": [
+      "clm-wi-26-039-a",
+      "clm-wi-26-039-b"
+    ],
+    "sourceIds": [
+      "src-v12-72",
+      "src-unesco-mil-curriculum",
+      "src-un-charter-law"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-26-040",
+    "slug": "neu-nguoi-bau-chon-thay-bang-xep-hang-dan-dau-truoc-khi-bo-phieu-thac-thong-tin",
+    "question": "Nếu mọi người trong một buổi bình chọn giải thưởng tập thể đều nhìn thấy điểm số đang dẫn đầu của từng thí sinh trước khi tự mình bỏ phiếu?",
+    "groupId": "wig-26",
+    "primaryDomainId": "dom-08",
+    "secondaryDomainIds": [
+      "dom-04",
+      "dom-18"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện tượng Thác thông tin (Information Cascade) đã được chứng minh qua thực nghiệm MusicLab quy mô 14.341 người của Salganik, Dodds và Watts (Science 2006)",
+    "hypothesisSummary": "Phân tích hiện tượng Thác thông tin khi người bình chọn nhìn thấy bảng xếp hạng đang dẫn đầu trước khi bỏ phiếu: vi phạm điều kiện độc lập của Định lý Bồi thẩm đoàn Condorcet, biến nhiễu ngẫu nhiên ở vài lá phiếu đầu thành lợi thế áp đảo tự khuếch đại và khiến cùng một tập thí sinh cho ra kết quả hoàn toàn khác nhau ở các vũ trụ thử nghiệm song song.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "cautionNotice": "Phân tích thống kê Bayes và tâm lý lựa chọn tập thể mang tính giáo dục; đây là lý do khoa học khiến bỏ phiếu kín, chấm điểm độc lập và phản biện mù là tiêu chuẩn bắt buộc trong bầu cử và xét giải.",
+    "predictions": [
+      {
+        "label": "Những thí sinh tình cờ nhận được vài phiếu sớm ở phút đầu tiên sẽ hút lượng lớn phiếu bầu sau đó, làm khoảng cách điểm giữa nhóm đầu và nhóm sau phình to bất thường?",
+        "verdictVi": "Đúng với thực nghiệm MusicLab (Science 2006): bảng xếp hạng công khai khuếch đại mạnh bất bình đẳng thành công so với nhóm chấm độc lập.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu lặp lại cùng cuộc bình chọn ấy ở 8 phòng độc lập khác nhau đều cho xem bảng điểm trực tiếp, đúng một thí sinh luôn đứng hạng nhất ở cả 8 phòng?",
+        "verdictVi": "Sai lầm trực giác: dữ liệu MusicLab chứng minh cùng một bài hát có thể đứng đầu ở thế giới này nhưng xếp gần cuối ở thế giới song song do nhiễu ban đầu.",
+        "isPlausible": false
+      },
+      {
+        "label": "Ẩn bảng điểm trực tiếp cho đến khi toàn bộ cử tri bỏ phiếu xong khôi phục tính độc lập và trí tuệ đám đông?",
+        "verdictVi": "Có cơ sở từ Định lý Bồi thẩm đoàn Condorcet và thống kê Bayes: giữ độc lập phán đoán giúp triệt tiêu sai số ngẫu nhiên theo quy luật số lớn.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Toàn bộ người bình chọn trước khi bấm phiếu đều nhìn thấy bảng xếp hạng số phiếu đang dẫn đầu theo thời gian thực của tất cả thí sinh."
+      ],
+      "unchanged": [
+        "Giữ nguyên chất lượng thực tế của thí sinh, năng lực cảm nhận độc lập ban đầu của từng giám khảo và cơ chế cập nhật niềm tin theo Bayes khi quan sát lựa chọn của người đi trước."
+      ],
+      "parameters": [
+        {
+          "name": "Số người tham gia thực nghiệm MusicLab (Salganik, Dodds, Watts, Science 2006)",
+          "symbol": "N_lab",
+          "value": "14.341",
+          "unit": "người tham gia",
+          "basis": "measured",
+          "sourceId": "src-wi-112"
+        },
+        {
+          "name": "Số thế giới ảnh hưởng xã hội song song trong thực nghiệm MusicLab (đối chiếu 1 thế giới độc lập)",
+          "symbol": "K_worlds",
+          "value": "8",
+          "unit": "nhóm song song",
+          "basis": "measured",
+          "sourceId": "src-wi-112"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Thác thông tin (Information Cascade, Bikhchandani, Hirshleifer & Welch 1992)",
+      "Định lý Bồi thẩm đoàn Condorcet và điều kiện độc lập của Trí tuệ đám đông",
+      "Cập nhật Bayes tuần tự dẫn tới bỏ qua tín hiệu cá nhân (Rational Herding)"
+    ],
+    "shortAnswer": "Francis Galton từng phát hiện đám đông có thể đoán trọng lượng một con bò chính xác đáng kinh ngạc khi mỗi người viết con số của mình ra giấy kín. Nhưng toàn bộ phép màu trí tuệ đám đông đó phụ thuộc vào một điều kiện sống còn: mọi người phải đánh giá ĐỘC LẬP.\n\nNếu bạn để lộ bảng điểm đang dẫn đầu trước khi mọi người bỏ phiếu, người đi sau sẽ nghĩ rằng đám đông đi trước chắc có lý do đặc biệt và hùa theo thay vì tin cảm nhận riêng. Vài lá phiếu ngẫu nhiên ở phút mở màn biến thành cơn sóng thần thác thông tin, đưa kết quả bình chọn trở nên may rủi khó lường.",
+    "quickLayer": "Trong thí nghiệm MusicLab nổi tiếng đăng trên tạp chí Science năm 2006, nhà xã hội học Matthew Salganik cùng cộng sự tạo ra 48 bài hát mới và chia 14.341 người tham gia vào 9 thế giới song song: một thế giới chấm độc lập không thấy số liệu của ai, và 8 thế giới thấy bảng xếp hạng lượt tải của người đi trước.\n\nKết quả chấn động: ở 8 thế giới có bảng xếp hạng, sự chênh lệch giữa bài hát thắng và thua phình to gấp bội, nhưng danh tính bài hát đứng đầu liên tục đảo lộn khó lường giữa 8 thế giới. Thí sinh đứng bét ở vũ trụ này có thể nhảy lên top đầu ở vũ trụ khác chỉ vì vài cú nhấp chuột sớm tình cờ.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn bước vào khu phố ẩm thực lạ và thấy hai quán phở đối diện nhau: quán A có sẵn 6 người ngồi ăn, quán B trống trơn.\n\nDù thực ra quán B nấu ngon hơn nhưng người thứ nhất tình cờ rẽ vào quán A vì gần cổng, người thứ hai và thứ ba thấy đông khách hơn nên tin tưởng ngồi vào quán A theo. Chỉ sau nửa tiếng, cả dãy phố nối đuôi nhau xếp hàng dài dằng dặc ở quán A hoàn toàn không phải vì đánh giá hương vị độc lập.",
+      "mechanism": "Kinh tế học thông tin gọi chuỗi dây chuyền này là Thác thông tin (Information Cascade). Xét một giám khảo dùng suy luận Bayes rất hợp lý: dù trong lòng hơi thích thí sinh Y hơn, nhưng nhìn thấy 4 giám khảo trước đều đã bầu cho thí sinh X, anh ta tính xác suất và thấy tín hiệu của 4 người đi trước lấn át tín hiệu đơn lẻ của mình nên bấm chọn X.\n\nTai hại ở chỗ giám khảo thứ 5, thứ 6 và thứ 100 đều không biết rằng 96 người đi trước cũng đang BẮT CHƯỚC nhau chứ không hề bổ sung thông tin mới nào! Tín hiệu cá nhân của cả trăm người bị vứt bỏ sạch, chỉ giữ lại đúng phán đoán ngẫu nhiên của 2 người đầu tiên.",
+      "consequences": "Việc công bố thăm dò dư luận sát giờ bỏ phiếu, xếp hạng sách bán chạy nhất hay gắn nhãn 'nhiều người mua nhất' trên trang thương mại điện tử đều phá vỡ tính độc lập của trí tuệ đám đông.\n\nNó đẩy xã hội vào trạng thái phân hóa kẻ thắng ăn tất (winner-take-all), nơi chất lượng thực chất ở nhóm giữa bị may rủi khởi đầu chi phối hoàn toàn, đồng thời tạo lỗ hổng cho chiêu trò thuê người bấm phiếu mồi ở giai đoạn mở màn để kích hoạt hiệu ứng tuyết lăn.",
+      "surprisingFinding": "Khác với mù quáng cảm xúc, mỗi người tham gia vào thác thông tin đều hành xử hoàn toàn hợp lý theo thống kê Bayes ở góc độ cá nhân; chính sự khôn ngoan khi bắt chước thông tin của người đi trước lại khiến tổng lượng thông tin tập thể bị nghèo nàn đi thảm hại."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét bài toán Bayes Bikhchandani-Hirshleifer-Welch (1992): có hai thí sinh $A$ và $B$, xác suất tiên nghiệm bằng nhau $P(A) = P(B) = 0{,}5$. Mỗi giám khảo nhận được một tín hiệu cá nhân chính xác với độ tin cậy $p = 2/3$ ($P(s_A | A) = 2/3$).\n\n1) Giám khảo 1 nhận $s_A \\implies$ chọn $A$.\n2) Giám khảo 2 cũng nhận $s_A \\implies$ hai tín hiệu ủng hộ $A$ $\\implies$ chọn $A$.\n3) Tới giám khảo 3: giả sử người này nhận tín hiệu riêng là $s_B$ (ủng hộ $B$). Theo cập nhật Bayes từ hai hành động công khai $(A, A)$ đi trước kèm tín hiệu riêng $s_B$: vì $2$ tín hiệu $A$ đối đầu $1$ tín hiệu $B$, xác suất hậu nghiệm $P(A | s_A, s_A, s_B) = \\frac{(2/3)^2 (1/3)}{(2/3)^2 (1/3) + (1/3)^2 (2/3)} = \\frac{2}{3} > \\frac{1}{2}$!\n\nDo đó giám khảo 3 BỎ QUA tín hiệu riêng $s_B$ và vẫn bấm chọn $A$. Hành động của người 3 không tiết lộ bất kỳ thông tin mới nào cho người 4, 5, ..., 1.000: cả nghìn người tiếp theo đều lặp lại lựa chọn $A$ với xác suất thắng sai của $A$ nếu thực chất $B$ giỏi hơn vẫn lên tới $\\frac{1}{9} \\approx 11{,}1\\%$ đến $20\\%$ chỉ từ 2 lá phiếu đầu!",
+      "sensitivityAndEdgeCases": "Thác thông tin dễ đảo chiều (gọi là thác mong manh) nếu một nhóm chuyên gia có độ chính xác cao hơn hẳn công bố phán quyết ngược lại hoặc nếu người dùng chỉ nhìn thấy điểm đánh giá kèm lập luận chi tiết thay vì chỉ thấy một con số tổng phiếu trơn.\n\nNgoài ra, trên các bài toán rất chênh lệch (thí sinh quá xuất sắc $p \\to 1$ hoặc quá tệ), chất lượng nội tại vẫn thắng được nhiễu bảng xếp hạng, đúng như kết luận của Salganik ở hai đầu cực của phổ bài hát.",
+      "alternativeScenarios": [
+        "Kịch bản A (Bỏ phiếu kín và ẩn toàn bộ điểm tạm thời tới giờ khóa sổ): Giữ nguyên 100% tính độc lập của từng lá phiếu cho tới phút cuối cùng để khôi phục sức mạnh hội tụ của Định lý Condorcet.",
+        "Kịch bản B (Chấm điểm hai vòng phản biện mù): Vòng 1 toàn bộ ban giám khảo chấm điểm độc lập không trao đổi; vòng 2 mới mở điểm và thảo luận các trường hợp chênh lệch lớn."
+      ],
+      "limitations": "Mô hình giả định mọi người đều có tín hiệu chất lượng như nhau và cùng ưu tiên chọn người đứng đầu thay vì có sở thích thẩm mỹ riêng biệt hoàn toàn."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-26-040",
+      "title": "Tính điểm bùng phát Thác thông tin Bayes khi lộ 2 phiếu đầu tiên (p = 2/3)",
+      "modelType": "probabilistic",
+      "formulaLatex": "P(A\\mid s_A, s_A, s_B) = \\frac{p^2(1-p)}{p^2(1-p)+(1-p)^2 p} = p = \\frac{2}{3}",
+      "steps": [
+        {
+          "label": "Bước 1: Hai người đầu tiên tình cờ cùng nhận tín hiệu ủng hộ A và bỏ phiếu công khai cho A",
+          "expression": "P(hai người đầu sai khi thực tế B tốt hơn) = (1/3) x (1/3)",
+          "result": "1/9 = 11,1% xác suất 2 phiếu đầu bầu sai ngay từ đầu",
+          "note": "Trong cuộc bầu chọn thật có nhiều nhiễu ngẫu nhiên, xác suất này còn cao hơn"
+        },
+        {
+          "label": "Bước 2: Người thứ 3 nhận tín hiệu riêng đúng là B (s_B) nhưng nhìn thấy bảng điểm (A:2, B:0)",
+          "expression": "Posterior(A | s_A, s_A, s_B) = (4/27) / ((4/27) + (2/27))",
+          "result": "66,7% tin A tốt hơn => người thứ 3 vứt bỏ tín hiệu riêng để chọn A",
+          "note": "Thác thông tin chính thức khóa cứng từ người thứ 3 trở đi"
+        },
+        {
+          "label": "Bước 3: Đối chiếu nếu ẩn bảng điểm trong bỏ phiếu kín 1.000 người (Condorcet độc lập)",
+          "expression": "Số phiếu kỳ vọng cho phương án đúng = 1.000 x (2/3) = 667 phiếu",
+          "result": "Xác suất đám đông độc lập chọn đúng phương án B vượt 99,99%",
+          "note": "Bí mật bảng điểm tạm thời bảo toàn trí tuệ thống kê của đám đông"
+        }
+      ],
+      "uncertaintyRange": "Khi tỷ lệ người bầu có sở thích riêng rất mạnh hoặc tin vào cảm nhận bản thân vượt đám đông, độ rộng thác thông tin giảm xuống.",
+      "independentCheck": "Khớp phương trình cập nhật Bayes Bikhchandani-Hirshleifer-Welch (1992) và kết quả 14.341 người của Salganik et al. (Science 2006)."
+    },
+    "heroAssetId": "diag-wi-110-bayes-rare-disease-ppv",
+    "visualAssetIds": [
+      "diag-wi-110-bayes-rare-disease-ppv",
+      "diag-wi-120-lincoln-petersen-sampling"
+    ],
+    "videoIds": [
+      "yhO6jfHPFQU",
+      "7eL6AhWxW70"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-08-24",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem cơ chế ảnh hưởng xã hội thông tin và áp lực tuân phục số đông."
+      },
+      {
+        "lessonId": "les-04-20",
+        "relation": "applies_principle",
+        "noteVi": "Khám phá các nghịch lý bỏ phiếu và điều kiện để kết quả tập thể đáng tin cậy."
+      },
+      {
+        "lessonId": "les-dd-18-05",
+        "relation": "contrasts_case",
+        "noteVi": "Đọc sâu giới hạn thiết kế hệ thống bầu cử và ảnh hưởng của thông tin công bố."
+      },
+      {
+        "lessonId": "les-04-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Nắm xác suất có điều kiện Bayes làm nền tảng hiểu hiện tượng thác thông tin."
+      }
+    ],
+    "aliases": [
+      "thay bang xep hang dan dau truoc khi bo phieu",
+      "thac thong tin information cascade",
+      "thi nghiem musiclab salganik"
+    ],
+    "tags": [
+      "Thác thông tin",
+      "trí tuệ đám đông",
+      "Bayes",
+      "bỏ phiếu kín"
+    ],
+    "claimIds": [
+      "clm-wi-26-040-a",
+      "clm-wi-26-040-b"
+    ],
+    "sourceIds": [
+      "src-wi-112",
+      "src-v12-23",
+      "src-sep-bayesian"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  }
+]

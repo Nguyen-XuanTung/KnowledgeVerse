@@ -1,0 +1,812 @@
+[
+  {
+    "id": "quiz-wi-23-031-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-031",
+    "conceptId": "con-20-04",
+    "format": "chart_reading",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Theo biểu đồ đường ống lệnh CPU 20 tầng, khi bỏ hoàn toàn bộ dự đoán nhánh khiến cứ mỗi 6 lệnh phải dừng kẹt 16 chu kỳ đợi điều kiện ở tầng 15 đến 20, thông lượng thực thi trung bình thay đổi ra sao?",
+    "options": [
+      "Cần tới ~22 chu kỳ cho 6 lệnh (~3,7 chu kỳ/lệnh), làm tốc độ CPU tụt đi khoảng 3 đến 4 lần",
+      "Vẫn đạt đúng 1 chu kỳ/lệnh vì bộ dự đoán nhánh không ảnh hưởng tới đường ống lệnh",
+      "Tốc độ CPU tăng gấp 20 lần vì không tốn thời gian đoán sai nhánh",
+      "Chỉ tốn thêm đúng 0,05 chu kỳ mỗi 6 lệnh nên người dùng không thể nhận ra"
+    ],
+    "correctAnswer": "Cần tới ~22 chu kỳ cho 6 lệnh (~3,7 chu kỳ/lệnh), làm tốc độ CPU tụt đi khoảng 3 đến 4 lần",
+    "explanation": "Với 6 lệnh chạy cộng 16 chu kỳ dừng chờ kết quả rẽ nhánh, tổng thời gian cho 6 lệnh vọt lên 22 chu kỳ (~3,67 chu kỳ/lệnh), so với chỉ 7 chu kỳ (~1,17 chu kỳ/lệnh) khi có bộ dự đoán nhánh chuẩn 95% (chỉ mất phạt 20 chu kỳ ở 5% ca sai).",
+    "keyTakeawayVi": "Không có bộ dự đoán nhánh, đường ống sâu 20 tầng bị nghẽn liên tục mỗi 6 lệnh, đánh mất 3 đến 4 lần (thậm chí 5 lần) hiệu năng dù giữ nguyên 5 GHz.",
+    "exampleVi": "Trong một vòng lặp có câu lệnh if, CPU không dự đoán buộc phải ngưng nạp mọi lệnh phía sau suốt 16 nhịp xung nhịp cho tới khi phép so sánh chạy xong.",
+    "distractorRationales": {
+      "Vẫn đạt đúng 1 chu kỳ/lệnh vì bộ dự đoán nhánh không ảnh hưởng tới đường ống lệnh": "Để đạt 1 chu kỳ/lệnh trên đường ống 20 tầng, mỗi nhịp đồng hồ phải nạp liên tục 1 lệnh mới mà không dừng đợi nhánh rẽ.",
+      "Tốc độ CPU tăng gấp 20 lần vì không tốn thời gian đoán sai nhánh": "Chỉ 5% số lần đoán là sai (tốn trung bình 1 chu kỳ phụ); 95% trường hợp còn lại giúp cứu cả 16 đến 20 chu kỳ chờ.",
+      "Chỉ tốn thêm đúng 0,05 chu kỳ mỗi 6 lệnh nên người dùng không thể nhận ra": "0,05 là tỷ lệ đoán sai khi ĐÃ BẬT dự đoán nhánh; khi TẮT hẳn đi thì 100% các lệnh rẽ nhánh đều phải dừng chờ 16 đến 20 chu kỳ."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-wi-173-cpu-branch-mispredict-flush"
+  },
+  {
+    "id": "quiz-wi-23-031-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-031",
+    "conceptId": "con-20-05",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Với bộ dự đoán nhánh có độ chính xác 95% trên đường ống 20 tầng, tại sao mức phạt trung bình cho mỗi câu lệnh rẽ nhánh lại rất nhỏ chỉ khoảng 1 chu kỳ phụ?",
+    "options": [
+      "Vì 95% lần đoán đúng không mất chu kỳ phạt nào, chỉ 5% lần đoán sai mới phải xóa ống 20 chu kỳ nên kỳ vọng phạt là 0,05 x 20 = 1 chu kỳ",
+      "Vì CPU tự động cắt bỏ các lệnh rẽ nhánh if-else ra khỏi chương trình biên dịch",
+      "Vì mỗi tầng đường ống khi đoán sai chỉ mất 0,05 giây chứ không mất chu kỳ đồng hồ",
+      "Vì CPU có sẵn 20 nhân song song tự chạy miễn phí tất cả các nhánh cùng lúc không tốn điện"
+    ],
+    "correctAnswer": "Vì 95% lần đoán đúng không mất chu kỳ phạt nào, chỉ 5% lần đoán sai mới phải xóa ống 20 chu kỳ nên kỳ vọng phạt là 0,05 x 20 = 1 chu kỳ",
+    "explanation": "Nhờ xác suất đoán trúng 95%, đường ống giữ đầy dòng lệnh liên tục trong 19 trên 20 lần rẽ nhánh. Phép tính kỳ vọng 0,05 x 20 = 1 chu kỳ chứng minh giá trị khổng lồ của bộ dự đoán nhánh so với đứng chờ cứng 16 đến 20 chu kỳ mỗi lần gặp nhánh.",
+    "keyTakeawayVi": "Độ chính xác dự đoán 95% biến hình phạt xóa ống 20 tầng thành chi phí trung bình chỉ 1 chu kỳ phụ cho mỗi nhánh rẽ.",
+    "exampleVi": "Các bộ dự đoán TAGE hiện đại trên CPU thậm chí đạt độ chính xác 96% đến 98% cho nhiều tác vụ phần mềm thực tế.",
+    "distractorRationales": {
+      "Vì CPU tự động cắt bỏ các lệnh rẽ nhánh if-else ra khỏi chương trình biên dịch": "Phần mềm bắt buộc phải có lệnh rẽ nhánh điều kiện cho mọi vòng lặp và rẽ logic nên CPU không thể cắt bỏ chúng.",
+      "Vì mỗi tầng đường ống khi đoán sai chỉ mất 0,05 giây chứ không mất chu kỳ đồng hồ": "1 chu kỳ đồng hồ ở 5 GHz chỉ là 0,2 nano-giây; mất 20 chu kỳ ứng với 4 nano-giây chứ không phải 0,05 giây.",
+      "Vì CPU có sẵn 20 nhân song song tự chạy miễn phí tất cả các nhánh cùng lúc không tốn điện": "Nếu gặp 10 nhánh nối tiếp sẽ có 2^10 = 1.024 tổ hợp đường đi nên CPU không thể chạy tất cả các khả năng mà phải dự đoán 1 hướng chính."
+    },
+    "sourceId": "src-computer-history-transistor",
+    "assetId": "diag-wi-173-cpu-branch-mispredict-flush"
+  },
+  {
+    "id": "quiz-wi-23-031-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-031",
+    "conceptId": "con-20-22",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Rủi ro bảo mật nghiêm trọng nào là hệ quả phụ trực tiếp của cơ chế thực thi suy đoán gắn với bộ dự đoán nhánh, và vì sao ngành công nghiệp không giải quyết nó bằng cách tắt bỏ bộ dự đoán nhánh?",
+    "options": [
+      "Lỗ hổng kênh kề Spectre đọc trộm bí mật qua vết tích L1 cache, nhưng tắt dự đoán nhánh làm mất 3 đến 4 lần tốc độ CPU nên phải vá bằng cách ly và rào chắn phần mềm/vi mã",
+      "Lỗ hổng làm cháy hỏng màn hình máy tính, nhưng có thể sửa bằng cách gắn thêm ổ cứng SSD",
+      "Lỗ hổng chỉ xảy ra khi tắt dự đoán nhánh làm CPU bị treo vĩnh viễn",
+      "Tắt dự đoán nhánh làm tăng tốc CPU lên 10 lần nhưng làm tăng nguy cơ Spectre thêm 50%"
+    ],
+    "correctAnswer": "Lỗ hổng kênh kề Spectre đọc trộm bí mật qua vết tích L1 cache, nhưng tắt dự đoán nhánh làm mất 3 đến 4 lần tốc độ CPU nên phải vá bằng cách ly và rào chắn phần mềm/vi mã",
+    "explanation": "Spectre lợi dụng các lệnh chạy suy đoán sai nhánh tạm thời chạm vào vùng nhớ mật và để lại dấu vết thời gian trong L1 cache trước khi bị hủy kết quả. Vì tắt suy đoán đẩy tốc độ lùi hàng chục năm, kỹ sư dùng rào chắn LFENCE, cô lập bảng trang và Site Isolation.",
+    "keyTakeawayVi": "Thực thi suy đoán tạo lỗ hổng Spectre nhưng giữ lại tốc độ sống còn cho CPU, buộc phải xử lý bằng cô lập bảo mật thay vì xóa bỏ dự đoán nhánh.",
+    "exampleVi": "Trình duyệt web hiện đại tách mỗi trang web vào tiến trình riêng (Site Isolation) để một tab chứa mã độc không thể dùng Spectre dò dữ liệu tab ngân hàng khác.",
+    "distractorRationales": {
+      "Lỗ hổng làm cháy hỏng màn hình máy tính, nhưng có thể sửa bằng cách gắn thêm ổ cứng SSD": "Spectre là lỗ hổng rò rỉ thông tin mật qua kênh kề thời gian bộ nhớ đệm chứ không gây cháy màn hình vật lý.",
+      "Lỗ hổng chỉ xảy ra khi tắt dự đoán nhánh làm CPU bị treo vĩnh viễn": "Spectre xuất hiện chính khi CÓ thực thi suy đoán dựa trên dự đoán nhánh; tắt suy đoán sẽ xóa Spectre nhưng trả giá quá đắt về tốc độ.",
+      "Tắt dự đoán nhánh làm tăng tốc CPU lên 10 lần nhưng làm tăng nguy cơ Spectre thêm 50%": "Ngược lại hoàn toàn: tắt dự đoán nhánh làm chậm CPU 3 đến 4 lần và loại bỏ kênh kề thực thi suy đoán."
+    },
+    "sourceId": "src-nist-cryptography",
+    "assetId": "diag-wi-173-cpu-branch-mispredict-flush"
+  },
+  {
+    "id": "quiz-wi-23-032-1",
+    "domainId": "dom-04",
+    "lessonId": "wi-23-032",
+    "conceptId": "con-04-01",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Về mặt lý thuyết thông tin, tại sao hệ đếm cơ số 3 (dùng cho logic tam phân cân bằng -1, 0, +1) lại tối ưu hơn hệ nhị phân cơ số 2 về số phần tử nhớ lý thuyết trên cùng một dải giá trị?",
+    "options": [
+      "Vì hàm kinh tế cơ số E(b) = b / ln(b) đạt cực tiểu ở hằng số tự nhiên e ≈ 2,718 nên cơ số nguyên 3 (2,731) tốt hơn cơ số 2 (2,885) khoảng 5,3%",
+      "Vì hệ cơ số 3 chỉ sử dụng các số nguyên tố chẵn nên không bao giờ bị tràn bộ nhớ",
+      "Vì mỗi chữ số tam phân chứa đúng 100 bit thông tin giống hệ thập lục phân",
+      "Vì trong tự nhiên không tồn tại đại lượng nào chia hết cho 2"
+    ],
+    "correctAnswer": "Vì hàm kinh tế cơ số E(b) = b / ln(b) đạt cực tiểu ở hằng số tự nhiên e ≈ 2,718 nên cơ số nguyên 3 (2,731) tốt hơn cơ số 2 (2,885) khoảng 5,3%",
+    "explanation": "Một phần tử có 3 trạng thái mang log2(3) ≈ 1,585 bit. Tổng chi phí đại diện cho một dải số tỷ lệ với b/ln(b), đạt giá trị nhỏ nhất tại b = e ≈ 2,71828, làm cơ số 3 đạt hiệu suất lý thuyết cao nhất trong các số nguyên.",
+    "keyTakeawayVi": "Cơ số 3 nằm sát hằng số tự nhiên e = 2,718 nhất nên đạt hiệu suất kinh tế cơ số tốt nhất về mặt toán học thuần túy.",
+    "exampleVi": "10 trit tam phân cân bằng biểu diễn được tới 3^10 = 59.049 giá trị đối xứng từ -29.524 đến +29.524.",
+    "distractorRationales": {
+      "Vì hệ cơ số 3 chỉ sử dụng các số nguyên tố chẵn nên không bao giờ bị tràn bộ nhớ": "Mọi bộ đếm hữu hạn có số chữ số cố định vẫn tràn nếu giá trị vượt quá giới hạn tối đa.",
+      "Vì mỗi chữ số tam phân chứa đúng 100 bit thông tin giống hệ thập lục phân": "Một trit chứa log2(3) ≈ 1,585 bit, còn một chữ số thập lục phân (16 giá trị) chứa log2(16) = 4 bit.",
+      "Vì trong tự nhiên không tồn tại đại lượng nào chia hết cho 2": "Hầu hết phép đối xứng trong tự nhiên và đại số Boole nhị phân đều dựa trên cơ số 2."
+    },
+    "sourceId": "src-v12-12",
+    "assetId": "com-mosfet-early-oxide"
+  },
+  {
+    "id": "quiz-wi-23-032-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-032",
+    "conceptId": "con-20-01",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Nếu toán học chứng minh hệ tam phân cân bằng (-1, 0, +1) tối ưu hơn 5,3% và làm tròn không thiên lệch, tại sao 100% CPU thương mại ngày nay lại chạy bằng nhị phân (0 và 1)?",
+    "options": [
+      "Vì công tắc CMOS hai mức điện áp (tắt hẳn hoặc mở bão hòa) cho lề chống nhiễu gấp đôi và dòng rò tĩnh gần bằng 0, trong khi mức điện áp giữa làm chip dễ nhiễu ở GHz",
+      "Vì luật pháp quốc tế cấm sản xuất bóng bán dẫn có ba trạng thái điện áp",
+      "Vì phép cộng trong hệ tam phân không thể thực hiện bằng mạch điện tử",
+      "Vì không thể đổi dấu số âm trong hệ tam phân cân bằng"
+    ],
+    "correctAnswer": "Vì công tắc CMOS hai mức điện áp (tắt hẳn hoặc mở bão hòa) cho lề chống nhiễu gấp đôi và dòng rò tĩnh gần bằng 0, trong khi mức điện áp giữa làm chip dễ nhiễu ở GHz",
+    "explanation": "Trên chip chạy nguồn 0,8 V ở xung nhịp 5 GHz, chia 2 mức giữ biên độ chống nhiễu rộng 0,4 V và cắt dòng qua cực CMOS ở trạng thái nghỉ. Chia 3 mức làm hẹp biên độ chống nhiễu xuống 0,2 V (-6 dB) và tăng tiêu tán điện năng mạch đa ngưỡng.",
+    "keyTakeawayVi": "Trong vật lý bán dẫn CMOS, sự tin cậy chống nhiễu của hai trạng thái bão hòa 0 và 1 vượt xa lợi thế 5,3% toán học của cơ số 3.",
+    "exampleVi": "Máy tính tam phân Setun năm 1958 dùng lõi từ ferit 3 cực từ hóa chứ không dùng hàng tỷ transistor CMOS nanomet chạy ở GHz.",
+    "distractorRationales": {
+      "Vì luật pháp quốc tế cấm sản xuất bóng bán dẫn có ba trạng thái điện áp": "Không có quy định pháp lý nào cấm logic tam phân; ổ cứng SSD TLC/QLC hiện đại thậm chí dùng 8 đến 16 mức điện áp để lưu trữ chậm.",
+      "Vì phép cộng trong hệ tam phân không thể thực hiện bằng mạch điện tử": "Mạch cộng tam phân rất gọn và đã chạy thực tế trên máy tính Setun của Liên Xô từ thập niên 1950.",
+      "Vì không thể đổi dấu số âm trong hệ tam phân cân bằng": "Ngược lại, hệ tam phân cân bằng (-1, 0, +1) đổi dấu cực dễ chỉ bằng cách đảo ngược +1 và -1 ở mọi vị trí."
+    },
+    "sourceId": "src-computer-history-transistor",
+    "assetId": "com-mosfet-early-oxide"
+  },
+  {
+    "id": "quiz-wi-23-032-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-032",
+    "conceptId": "con-20-02",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Trong hệ thống công nghệ thông tin hiện đại, tư tưởng tam phân cân bằng (-1, 0, +1) và truyền dẫn đa mức đang được tái ứng dụng khéo léo ở đâu?",
+    "options": [
+      "Trong lượng tử hóa mạng AI 1,58-bit (-1, 0, +1) để thay phép nhân bằng cộng trừ và trong truyền dẫn đa mức như PAM-3/PAM-4 trên dây đồng tốc độ cao",
+      "Trong mọi bàn phím máy tính chỉ giữ lại đúng 3 phím bấm duy nhất",
+      "Trong đồng hồ nguyên tử để chia một ngày thành 3 giờ thay vì 24 giờ",
+      "Trong màn hình OLED để thay 3 màu RGB thành 1 màu duy nhất"
+    ],
+    "correctAnswer": "Trong lượng tử hóa mạng AI 1,58-bit (-1, 0, +1) để thay phép nhân bằng cộng trừ và trong truyền dẫn đa mức như PAM-3/PAM-4 trên dây đồng tốc độ cao",
+    "explanation": "Lượng tử hóa trọng số mạng nơ-ron về {-1, 0, +1} giúp giữ tính toán trên phần cứng nhị phân nhưng bỏ hẳn mạch nhân, còn truyền dẫn PAM-3/PAM-4 đóng gói nhiều bit trên một nhịp xung dây truyền để tiết kiệm số chân cắm.",
+    "keyTakeawayVi": "Kỹ sư kết hợp ưu thế toán học tam phân ở tầng biểu diễn AI và đường truyền vật lý, trong khi vẫn giữ lõi tính toán CMOS nhị phân siêu bền.",
+    "exampleVi": "Chuẩn PCIe 6.0 sử dụng tín hiệu PAM-4 (4 mức điện áp) trên đường đồng để gấp đôi băng thông mà không tăng gấp đôi tần số xung.",
+    "distractorRationales": {
+      "Trong mọi bàn phím máy tính chỉ giữ lại đúng 3 phím bấm duy nhất": "Giao diện nhập liệu bàn phím tối ưu cho chữ cái ngôn ngữ tự nhiên chứ không gắn với cơ số mạch CPU.",
+      "Trong đồng hồ nguyên tử để chia một ngày thành 3 giờ thay vì 24 giờ": "Đo thời gian chuẩn SI dựa trên chu kỳ dao động nguyên tử Cesium-133 và nhịp ngày Trái Đất.",
+      "Trong màn hình OLED để thay 3 màu RGB thành 1 màu duy nhất": "Mắt người có 3 loại tế bào nón S, M, L nên màn hình vẫn cần 3 kênh màu cơ bản RGB."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "com-cpu-evolution"
+  },
+  {
+    "id": "quiz-wi-23-033-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-033",
+    "conceptId": "con-20-04",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Nếu RAM (~60 ns) và ổ cứng SSD (~40.000 ns) được hợp nhất thành một lớp bộ nhớ không bay hơi (NVM) tốc độ ~80 ns truy cập trực tiếp từng byte, lợi ích lớn nhất về hiệu năng phần mềm là gì?",
+    "options": [
+      "Xóa bỏ thời gian khởi động nạp tệp, giảm hàng trăm lần độ trễ lưu bền vững và giải phóng 20% đến 40% công suất CPU vốn tốn cho chuyển đổi định dạng I/O",
+      "Làm xung nhịp CPU tự động tăng từ 5 GHz lên 500 GHz",
+      "Xóa bỏ hoàn toàn nhu cầu dùng bộ nhớ đệm L1 và L2 SRAM trên đế chip",
+      "Giúp màn hình máy tính tự hoạt động dù tháo bỏ hoàn toàn pin và dây nguồn"
+    ],
+    "correctAnswer": "Xóa bỏ thời gian khởi động nạp tệp, giảm hàng trăm lần độ trễ lưu bền vững và giải phóng 20% đến 40% công suất CPU vốn tốn cho chuyển đổi định dạng I/O",
+    "explanation": "Phần mềm không còn phải tuần tự hóa cấu trúc con trỏ phức tạp trong RAM thành chuỗi byte tuần tự ghi theo khối 4 KB xuống SSD. Truy cập thẳng con trỏ bền trên NVM tốc độ ~80 ns cắt giảm độ trễ lưu bền hơn trăm lần.",
+    "keyTakeawayVi": "Hợp nhất RAM và lưu trữ xóa bỏ bức tường tốc độ 1.000 lần và gánh nặng chuyển đổi định dạng tệp giữa hai lớp bộ nhớ.",
+    "exampleVi": "Trong kiểm chứng phép ghi 100 giao dịch liên tiếp, SSD NVMe mất ~4 mili-giây còn NVM 80 ns chỉ mất khoảng 32 micro-giây.",
+    "distractorRationales": {
+      "Làm xung nhịp CPU tự động tăng từ 5 GHz lên 500 GHz": "Tốc độ xung nhịp bị giới hạn bởi trễ cổng transistor và tản nhiệt silicon chứ không tăng theo tốc độ bộ nhớ ngoài.",
+      "Xóa bỏ hoàn toàn nhu cầu dùng bộ nhớ đệm L1 và L2 SRAM trên đế chip": "80 ns vẫn chậm gấp 80 lần L1 cache (1 ns), nên CPU vẫn bắt buộc giữ các tầng SRAM L1/L2/L3.",
+      "Giúp màn hình máy tính tự hoạt động dù tháo bỏ hoàn toàn pin và dây nguồn": "Bộ nhớ không bay hơi giữ lại trạng thái dữ liệu khi tắt nguồn, nhưng để hiển thị hay tính toán máy vẫn cần điện năng."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-033-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-033",
+    "conceptId": "con-20-07",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Tại sao trong một máy tính dùng bộ nhớ hợp nhất không bay hơi (NVM), việc rút phích cắm điện đột ngột vẫn có thể phá hỏng cấu trúc dữ liệu nếu lập trình viên không dùng giao dịch nguyên tử?",
+    "options": [
+      "Vì bộ nhớ đệm L1/L2/L3 trên CPU vẫn là SRAM bay hơi và tự đảo thứ tự ghi, nên có thể làm chỉ dẫn con trỏ lưu xuống NVM trước khi dữ liệu thực kịp ghi xong",
+      "Vì điện áp xoay chiều 220 V làm nổ toàn bộ tụ điện trên thanh NVM",
+      "Vì NVM tự động xóa sạch toàn bộ dữ liệu cũ mỗi khi đồng hồ hệ thống điểm 0 giờ",
+      "Vì ổ đĩa không thể đọc được số nhị phân nếu thiếu quạt gió làm mát"
+    ],
+    "correctAnswer": "Vì bộ nhớ đệm L1/L2/L3 trên CPU vẫn là SRAM bay hơi và tự đảo thứ tự ghi, nên có thể làm chỉ dẫn con trỏ lưu xuống NVM trước khi dữ liệu thực kịp ghi xong",
+    "explanation": "Để chạy nhanh, CPU giữ dữ liệu vừa sửa trong L1/L2 cache bay hơi và đẩy xuống bộ nhớ chính theo thứ tự tùy ý. Nếu con trỏ mới trỏ vào vùng rác lọt xuống NVM trước khi dữ liệu thực kịp xả xuống rồi cúp điện, con trỏ đó sẽ trỏ sai vĩnh viễn sau khi bật lại.",
+    "keyTakeawayVi": "Bộ nhớ chính không mất điện nhưng cache CPU vẫn bay hơi và đảo thứ tự ghi, buộc phải dùng lệnh xả đệm và nhật ký WAL để tránh xé rách dữ liệu.",
+    "exampleVi": "Tập lệnh Intel x86 phải bổ sung lệnh chuyên dụng CLWB kết hợp rào chắn SFENCE để lập trình viên ép dữ liệu xuống NVM theo đúng trình tự.",
+    "distractorRationales": {
+      "Vì điện áp xoay chiều 220 V làm nổ toàn bộ tụ điện trên thanh NVM": "Bộ nguồn máy tính đã chuyển đổi và cách ly 220 V sang nguồn một chiều 12 V / 1,2 V ổn định.",
+      "Vì NVM tự động xóa sạch toàn bộ dữ liệu cũ mỗi khi đồng hồ hệ thống điểm 0 giờ": "Đặc tính vật lý của NVM là giữ nguyên trạng thái từ trường hay tinh thể dù mất điện nhiều năm.",
+      "Vì ổ đĩa không thể đọc được số nhị phân nếu thiếu quạt gió làm mát": "Hỏng dữ liệu ở đây do mất đồng bộ trạng thái logic giữa cache bay hơi và NVM bền, không phải do quạt gió."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-033-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-033",
+    "conceptId": "con-20-23",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Hai rào cản nghiêm trọng nào về độ bền vật lý và an toàn phần mềm giải thích vì sao RAM (DRAM) vẫn chưa bị bộ nhớ không bay hơi (NVM) thay thế hoàn toàn?",
+    "options": [
+      "Biến nóng trên CPU ghi tới >10^14 lần/năm phá hủy giới hạn chu kỳ ghi của hầu hết vật liệu NVM, và lỗi tràn con trỏ hay mã độc không tự biến mất sau khi khởi động lại máy",
+      "Vì thanh DRAM rẻ hơn thanh sắt và nặng hơn ổ SSD gấp 100 lần",
+      "Vì bộ nhớ NVM chỉ lưu được tệp văn bản chứ không lưu được ảnh kỹ thuật số",
+      "Vì hệ điều hành không cho phép dung lượng bộ nhớ vượt quá 640 kilobyte"
+    ],
+    "correctAnswer": "Biến nóng trên CPU ghi tới >10^14 lần/năm phá hủy giới hạn chu kỳ ghi của hầu hết vật liệu NVM, và lỗi tràn con trỏ hay mã độc không tự biến mất sau khi khởi động lại máy",
+    "explanation": "Ngăn xếp stack và thanh ghi đệm bị ghi tới chục triệu lần mỗi giây (>3 x 10^14 lần/năm), vượt xa giới hạn ~10^8 của PCM hay 10^4 của NAND. Hơn nữa tính bền liên tục làm mã độc hay con trỏ hỏng sống dai dẳng qua nút restart nếu không tách vùng bảo vệ.",
+    "keyTakeawayVi": "Độ bền ghi vật lý >10^15 chu kỳ và cơ chế cô lập chống lỗi con trỏ dai dẳng là hai bài toán sống còn trước khi hợp nhất RAM và ổ cứng.",
+    "exampleVi": "Chính vì bài toán giá thành và độ phức tạp phần mềm này mà chuẩn kết nối CXL chọn giữ DRAM làm tầng nóng bên cạnh vùng lưu trữ NVM rộng hơn.",
+    "distractorRationales": {
+      "Vì thanh DRAM rẻ hơn thanh sắt và nặng hơn ổ SSD gấp 100 lần": "Thực tế DRAM dùng tụ điện silicon đắt tiền trên mỗi gigabyte hơn SSD NAND Flash, và nặng chỉ vài chục gam.",
+      "Vì bộ nhớ NVM chỉ lưu được tệp văn bản chứ không lưu được ảnh kỹ thuật số": "Mọi dữ liệu văn bản, ảnh hay video đều được biểu diễn bằng các chuỗi bit 0 và 1 như nhau trong bộ nhớ.",
+      "Vì hệ điều hành không cho phép dung lượng bộ nhớ vượt quá 640 kilobyte": "Giới hạn 640 KB là từ máy IBM PC 16-bit cổ năm 1981; CPU 64-bit ngày nay hỗ trợ hàng terabyte bộ nhớ."
+    },
+    "sourceId": "src-wi-91",
+    "assetId": "com-silicon-die-microscope"
+  },
+  {
+    "id": "quiz-wi-23-034-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-034",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Tại sao dây đồng truyền tín hiệu giữa các chip trên bo mạch chủ lại gặp bức tường giới hạn ở tốc độ trên 100 Gbps khi kéo dài quá 25 cm, trong khi ống dẫn sóng silicon photonics truyền đi dễ dàng nhiều mét?",
+    "options": [
+      "Vì hiệu ứng bề mặt và suy hao điện môi làm dây đồng mất hơn 99% công suất tín hiệu ở tần số hàng chục GHz, còn ánh sáng hồng ngoại hầu như không bị suy hao hay xuyên âm điện từ",
+      "Vì dây đồng nóng chảy ở 25 °C ngay khi truyền bit 1 và bit 0",
+      "Vì tốc độ ánh sáng trong dây đồng chậm hơn tốc độ đi bộ của con người",
+      "Vì mạch đồng chỉ truyền được dữ liệu ban ngày còn ánh sáng truyền được cả ban đêm"
+    ],
+    "correctAnswer": "Vì hiệu ứng bề mặt và suy hao điện môi làm dây đồng mất hơn 99% công suất tín hiệu ở tần số hàng chục GHz, còn ánh sáng hồng ngoại hầu như không bị suy hao hay xuyên âm điện từ",
+    "explanation": "Ở tần số 56 GHz (luồng 224G PAM-4), dây đồng PCB suy hao ~1 dB/cm (mất 25 dB sau 25 cm, còn <0,4% công suất), ngốn 10 đến 20 pJ/bit cho mạch cân bằng. Ánh sáng 1.310 nm truyền qua silicon hay sợi quang tổn hao cực thấp và ghép nhiều bước sóng (WDM) tốn chỉ 1 đến 2 pJ/bit.",
+    "keyTakeawayVi": "Ánh sáng xóa bỏ hiệu ứng bề mặt và xuyên âm điện từ của đồng, ghép hàng chục bước sóng WDM đạt băng thông terabit với mức năng lượng chỉ 1 đến 2 pJ/bit.",
+    "exampleVi": "Một ống dẫn sóng silicon rộng chưa tới nửa micromet có thể chở 16 bước sóng x 100 Gbps = 1,6 Tbps cùng lúc.",
+    "distractorRationales": {
+      "Vì dây đồng nóng chảy ở 25 °C ngay khi truyền bit 1 và bit 0": "Đồng nóng chảy ở 1.085 °C; vấn đề là độ méo xung và suy giảm biên độ tín hiệu cao tần dọc đường dây.",
+      "Vì tốc độ ánh sáng trong dây đồng chậm hơn tốc độ đi bộ của con người": "Sóng điện từ lan truyền dọc dây đồng PCB với tốc độ khoảng 150.000 km/s (gần một nửa tốc độ ánh sáng chân không).",
+      "Vì mạch đồng chỉ truyền được dữ liệu ban ngày còn ánh sáng truyền được cả ban đêm": "Dây đồng hoạt động độc lập với ngày đêm; vấn đề thuần túy là vật lý suy hao cao tần."
+    },
+    "sourceId": "src-wi-29",
+    "assetId": "com-fiber-optic"
+  },
+  {
+    "id": "quiz-wi-23-034-2",
+    "domainId": "dom-02",
+    "lessonId": "wi-23-034",
+    "conceptId": "con-02-12",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong ống dẫn sóng silicon photonics kích thước nano-mét, yếu tố vật lý nào giúp tia laser hồng ngoại bước sóng 1.310 nm đi xuyên qua tinh thể silicon mà không bị hấp thụ hết và không bị rò ra ngoài?",
+    "options": [
+      "Silicon trong suốt ở bước sóng 1.310 nm vì năng lượng photon nhỏ hơn vùng cấm 1,12 eV, và chiết suất lõi cao (3,48) hơn vỏ SiO2 (1,44) gây phản xạ toàn phần",
+      "Vì tinh thể silicon hoàn toàn là chân không không chứa nguyên tử nào",
+      "Vì tia hồng ngoại 1.310 nm là sóng âm thanh nên không tương tác với silicon",
+      "Vì lớp vỏ đồng bọc quanh ống silicon phản xạ 100% photon hồng ngoại không mất mát"
+    ],
+    "correctAnswer": "Silicon trong suốt ở bước sóng 1.310 nm vì năng lượng photon nhỏ hơn vùng cấm 1,12 eV, và chiết suất lõi cao (3,48) hơn vỏ SiO2 (1,44) gây phản xạ toàn phần",
+    "explanation": "Photon 1.310 nm mang năng lượng ~0,95 eV < 1,12 eV của silicon nên không kích thích electron nhảy vùng và đi xuyên suốt như qua thủy tinh. Chênh lệch chiết suất lớn 3,48 / 1,44 giam chặt tia sáng bên trong bằng phản xạ toàn phần.",
+    "keyTakeawayVi": "Silicon đen đục với ánh sáng nhìn thấy nhưng lại trong suốt như pha lê với tia hồng ngoại 1.310 đến 1.550 nm và giam sóng cực chặt nhờ chiết suất 3,48.",
+    "exampleVi": "Tương tự nguyên lý sợi quang thủy tinh truyền dữ liệu xuyên đại dương, nhưng chênh chiết suất lớn hơn giúp bẻ cong ống dẫn sóng ở bán kính vài micromet ngay trên chip.",
+    "distractorRationales": {
+      "Vì tinh thể silicon hoàn toàn là chân không không chứa nguyên tử nào": "Silicon là tinh thể rắn đặc sít; tính trong suốt hồng ngoại đến từ quy tắc lượng tử vùng năng lượng cấm.",
+      "Vì tia hồng ngoại 1.310 nm là sóng âm thanh nên không tương tác với silicon": "Tia laser hồng ngoại là sóng điện từ chứ không phải sóng cơ học âm thanh.",
+      "Vì lớp vỏ đồng bọc quanh ống silicon phản xạ 100% photon hồng ngoại không mất mát": "Kim loại đồng hấp thụ mạnh ánh sáng và gây suy hao cực lớn nếu chạm trực tiếp vào lõi quang; vỏ cách quang bắt buộc phải dùng điện môi oxit SiO2."
+    },
+    "sourceId": "src-openstax-physics-v3",
+    "assetId": "com-fiber-optic"
+  },
+  {
+    "id": "quiz-wi-23-034-3",
+    "domainId": "dom-22",
+    "lessonId": "wi-23-034",
+    "conceptId": "con-22-21",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Hai lý do kỹ thuật thực tế nào khiến mạch quang học không thay thế 100% dây đồng trên cự ly cực ngắn dưới 1 cm (và không bỏ được dây cấp nguồn)?",
+    "options": [
+      "Silicon có vùng cấm gián tiếp không tự phát laser nên cần ghép nguồn laser ngoài tốn năng lượng chuyển đổi ban đầu, và ánh sáng không thay thế dây đồng cấp dòng hàng trăm ampe nuôi chip",
+      "Vì tia laser đi dưới 1 cm tự động biến mất khỏi không gian ba chiều",
+      "Vì một ống dẫn sóng quang chỉ truyền được tối đa 1 bit mỗi giây",
+      "Vì silicon photonics chỉ hoạt động được ở nhiệt độ trên 1.000 °C"
+    ],
+    "correctAnswer": "Silicon có vùng cấm gián tiếp không tự phát laser nên cần ghép nguồn laser ngoài tốn năng lượng chuyển đổi ban đầu, và ánh sáng không thay thế dây đồng cấp dòng hàng trăm ampe nuôi chip",
+    "explanation": "Chi phí cố định chuyển đổi điện-quang và ổn định nhiệt cho bộ điều biến vòng cộng hưởng khiến quang học chỉ tiết kiệm điện hơn đồng ở cự ly >5 đến 20 cm. Đồng thời các tấm đồng lớn vẫn phải cấp hàng trăm ampe điện nuôi transistor.",
+    "keyTakeawayVi": "Dây đồng tiếp tục thống trị cấp nguồn và kết nối cực ngắn <1 cm trong gói chiplet, còn silicon photonics thống trị truyền tải tốc độ cao từ cạnh chip ra ngoài.",
+    "exampleVi": "Kiến trúc quang học đồng đóng gói (CPO) đặt bộ thu phát quang ngay sát mép chip xử lý trên bo mạch để kết hợp điểm mạnh cả hai.",
+    "distractorRationales": {
+      "Vì tia laser đi dưới 1 cm tự động biến mất khỏi không gian ba chiều": "Ánh sáng truyền tốt ở mọi cự ly nhưng ở dưới 1 cm, dây đồng tiêu thụ <0,3 pJ/bit nên rẻ và tiết kiệm điện hơn chuyển sang quang rồi đổi ngược về điện.",
+      "Vì một ống dẫn sóng quang chỉ truyền được tối đa 1 bit mỗi giây": "Một ống dẫn sóng ghép kênh bước sóng có thể đạt hàng terabit mỗi giây, nhanh gấp hàng nghìn tỷ lần 1 bit/giây.",
+      "Vì silicon photonics chỉ hoạt động được ở nhiệt độ trên 1.000 °C": "Trái lại, bộ điều biến cộng hưởng quang rất nhạy với nhiệt độ tăng cao và hoạt động tối ưu ở nhiệt độ phòng máy chủ thông thường."
+    },
+    "sourceId": "src-computer-history-transistor",
+    "assetId": "diag-wi-049-light-latency"
+  },
+  {
+    "id": "quiz-wi-23-035-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-035",
+    "conceptId": "con-20-28",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "So với điều hòa không khí thổi gió truyền thống (PUE ~ 1,5), việc ngâm chìm máy chủ vào bể chất lỏng điện môi sôi ở 50 °C mang lại hiệu quả tản nhiệt và tiết kiệm điện thế nào?",
+    "options": [
+      "Hệ số truyền nhiệt sôi bọt khí gấp ~100 lần thổi gió, cắt 85% đến 90% điện làm mát và đẩy PUE xuống sát 1,02 đến 1,05",
+      "Làm tổng lượng điện tiêu thụ của máy chủ tăng gấp 5 lần để đun sôi chất lỏng",
+      "Chỉ làm mát được ổ cứng chứ không làm mát được CPU hay GPU",
+      "Làm máy chủ luôn đóng băng ở âm 50 °C nên chạy chậm đi một nửa"
+    ],
+    "correctAnswer": "Hệ số truyền nhiệt sôi bọt khí gấp ~100 lần thổi gió, cắt 85% đến 90% điện làm mát và đẩy PUE xuống sát 1,02 đến 1,05",
+    "explanation": "Chất lỏng điện môi hấp thụ ẩn nhiệt hóa hơi ~110 kJ/kg ngay trên bề mặt chip giữ nhiệt ổn định quanh 50 °C, bỏ sạch quạt gió máy chủ và máy lạnh chiller, hạ PUE từ ~1,5 xuống 1,02 đến 1,05.",
+    "keyTakeawayVi": "Truyền nhiệt sôi hai pha tản tới >100 kW/tủ gần như không tốn điện quạt gió hay máy nén lạnh, hạ PUE về sát ngưỡng lý tưởng 1,0.",
+    "exampleVi": "Để tản 100 kW nhiệt tủ máy, hệ thống thổi gió cần bơm tới 20.000 m³ khí/giờ, còn chất lỏng điện môi chỉ cần hóa hơi tuần hoàn chưa tới 1 kg/giây.",
+    "distractorRationales": {
+      "Làm tổng lượng điện tiêu thụ của máy chủ tăng gấp 5 lần để đun sôi chất lỏng": "Chính nhiệt thải từ chip máy chủ tự đun sôi chất lỏng điểm sôi thấp 50 °C mà không cần thêm bất kỳ bếp sưởi nào.",
+      "Chỉ làm mát được ổ cứng chứ không làm mát được CPU hay GPU": "Toàn bộ CPU, GPU, RAM và bộ nguồn ngập hoàn toàn trong chất lỏng điện môi không dẫn điện và được làm mát đồng đều.",
+      "Làm máy chủ luôn đóng băng ở âm 50 °C nên chạy chậm đi một nửa": "Nhiệt độ sôi chất lỏng là dương 50 °C (ấm dễ chịu với bán dẫn silicon) chứ không phải âm 50 °C."
+    },
+    "sourceId": "src-eia-electricity",
+    "assetId": "diag-wi-161-leidenfrost-boiling-curve"
+  },
+  {
+    "id": "quiz-wi-23-035-2",
+    "domainId": "dom-02",
+    "lessonId": "wi-23-035",
+    "conceptId": "con-02-06",
+    "format": "chart_reading",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Dựa vào đường cong truyền nhiệt sôi Nukiyama và hiệu ứng Leidenfrost, nguy cơ nhiệt học thảm khốc nào xảy ra nếu mật độ tỏa nhiệt của chip vượt quá ngưỡng thông lượng tới hạn (CHF) của chất lỏng?",
+    "options": [
+      "Bọt hơi hợp nhất thành lớp màng hơi liên tục cách nhiệt bọc kín chip (hiệu ứng Leidenfrost), làm nhiệt độ silicon nhảy vọt hàng trăm độ và cháy hỏng tức thì",
+      "Chất lỏng biến thành kim loại rắn đóng cứng toàn bộ bể máy chủ",
+      "Chip đột ngột lạnh đi xuống 0 °C và tự tăng gấp đôi xung nhịp",
+      "Hơi chất lỏng tự động chuyển ngược thành điện năng truyền trả vào lưới điện quốc gia"
+    ],
+    "correctAnswer": "Bọt hơi hợp nhất thành lớp màng hơi liên tục cách nhiệt bọc kín chip (hiệu ứng Leidenfrost), làm nhiệt độ silicon nhảy vọt hàng trăm độ và cháy hỏng tức thì",
+    "explanation": "Chất lỏng fluorocarbon có ẩn nhiệt và sức căng bề mặt nhỏ nên ngưỡng sôi màng trên bề mặt trơn khá thấp (~15 đến 25 W/cm²). Vượt ngưỡng CHF sẽ chuyển sang sôi màng cách nhiệt (Leidenfrost), buộc kỹ sư phải gắn lớp phủ đồng xốp vi cấu trúc lên lưng chip để tăng CHF vượt 150 W/cm².",
+    "keyTakeawayVi": "Không có lớp phủ đồng xốp kích thích sinh bọt, chip công suất lớn sẽ tạo lớp đệm hơi cách nhiệt Leidenfrost và tự thiêu trong bể chất lỏng.",
+    "exampleVi": "Giống như giọt nước nhảy trên chảo quá nóng trượt trên đệm hơi, lớp hơi cách nhiệt không cho chất lỏng chạm tới bề mặt chip để lấy nhiệt nữa.",
+    "distractorRationales": {
+      "Chất lỏng biến thành kim loại rắn đóng cứng toàn bộ bể máy chủ": "Quá nhiệt làm chất lỏng hóa hơi nhanh hơn chứ không thể hóa rắn thành kim loại.",
+      "Chip đột ngột lạnh đi xuống 0 °C và tự tăng gấp đôi xung nhịp": "Màng hơi dẫn nhiệt cực kém khiến nhiệt độ chip vọt tăng chứ không bao giờ lạnh đi.",
+      "Hơi chất lỏng tự động chuyển ngược thành điện năng truyền trả vào lưới điện quốc gia": "Ngưng tụ ở 50 °C có độ chênh nhiệt quá nhỏ với môi trường nên chỉ tỏa nhiệt ra tháp làm mát khô chứ không tự phát điện ngược lại."
+    },
+    "sourceId": "src-wi-16",
+    "assetId": "diag-wi-161-leidenfrost-boiling-curve"
+  },
+  {
+    "id": "quiz-wi-23-035-3",
+    "domainId": "dom-11",
+    "lessonId": "wi-23-035",
+    "conceptId": "con-11-21",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Ngoài rủi ro sôi màng Leidenfrost, hai rào cản thực tế lớn khác khiến nhiều trung tâm dữ liệu vẫn cân nhắc giữa làm mát nhúng hai pha và làm mát tấm lạnh nước (cold plate) là gì?",
+    "options": [
+      "Quy trình bảo trì tháo linh kiện từ bể kín phức tạp và quy định siết chặt môi trường đối với dung môi fluorocarbon thuộc họ hóa chất vĩnh cửu PFAS",
+      "Vì nước thông thường đắt gấp 1.000 lần dung môi fluorocarbon chuyên dụng",
+      "Vì các máy chủ nhúng chất lỏng không thể kết nối với cáp quang Internet",
+      "Vì các bể chất lỏng chỉ hoạt động được ngoài không gian vũ trụ"
+    ],
+    "correctAnswer": "Quy trình bảo trì tháo linh kiện từ bể kín phức tạp và quy định siết chặt môi trường đối với dung môi fluorocarbon thuộc họ hóa chất vĩnh cửu PFAS",
+    "explanation": "Nhiều chất lỏng điện môi sôi ở ~50 °C truyền thống là hợp chất PFAS rất khó phân hủy trong tự nhiên và giá thành đắt đỏ, đồng thời thay thế một thanh RAM lỗi phải mở bồn xả hơi và kéo ván mạch ướt ra ngoài. Do đó nhiều hãng chọn giải pháp dầu sinh phân hủy (1 pha) hoặc tấm lạnh dẫn nước trực tiếp.",
+    "keyTakeawayVi": "Quy định môi trường đối với PFAS và sự bất tiện khi bảo trì máy chủ ngập dung môi đẩy ngành sang dung môi thay thế không chứa PFAS hoặc tấm lạnh trực tiếp.",
+    "exampleVi": "Hãng 3M đã tuyên bố ngừng sản xuất dòng chất lỏng fluorochemical Novec vốn phổ biến trong làm mát hai pha vào cuối năm 2025 do vấn đề PFAS.",
+    "distractorRationales": {
+      "Vì nước thông thường đắt gấp 1.000 lần dung môi fluorocarbon chuyên dụng": "Ngược lại hoàn toàn: chất lỏng điện môi chuyên dụng giá hàng chục đến hàng trăm USD/lít, đắt gấp hàng chục nghìn lần nước xử lý.",
+      "Vì các máy chủ nhúng chất lỏng không thể kết nối với cáp quang Internet": "Tia laser trong sợi quang kín truyền tín hiệu hoàn toàn bình thường khi đầu nối đi xuyên qua nắp bể làm mát.",
+      "Vì các bể chất lỏng chỉ hoạt động được ngoài không gian vũ trụ": "Sôi hai pha tự nhiên phụ thuộc vào lực nổi Ác-si-mét của trọng lực để bọt khí bay lên nắp bể; ngoài vũ trụ không trọng lực khó tách bọt hơn rất nhiều."
+    },
+    "sourceId": "src-wi-102",
+    "assetId": "diag-wi-054-sync-grid-load"
+  },
+  {
+    "id": "quiz-wi-23-036-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-036",
+    "conceptId": "con-20-04",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Kiến trúc vi xử lý bất đồng bộ không dùng xung nhịp đồng hồ tổng (clockless CPU) giải quyết trực tiếp hai nhược điểm cố hữu nào của chip đồng bộ truyền thống?",
+    "options": [
+      "Loại bỏ 20% đến 35% công suất động của mạng lưới phân phối xung nhịp toàn chip và giảm 10 đến 20 dB đỉnh nhiễu điện từ EMI tại tần số đồng hồ",
+      "Loại bỏ hoàn toàn mọi bóng bán dẫn CMOS trên đế silicon",
+      "Cho phép CPU chạy vĩnh viễn mà không cần cắm nguồn điện một chiều",
+      "Tăng diện tích chip lên gấp 100 lần để tản nhiệt tốt hơn"
+    ],
+    "correctAnswer": "Loại bỏ 20% đến 35% công suất động của mạng lưới phân phối xung nhịp toàn chip và giảm 10 đến 20 dB đỉnh nhiễu điện từ EMI tại tần số đồng hồ",
+    "explanation": "Cây xung nhịp H-tree truyền nhịp 5 GHz tới hàng trăm triệu flip-flop bất kể khối mạch có dữ liệu hay không, ngốn ~20% đến 35% điện động và tạo đỉnh nhiễu sóng điện từ cực mạnh. Chip bất đồng bộ chỉ chuyển mạch khi có giao dịch bắt tay cục bộ và phân tán thời gian phát xạ.",
+    "keyTakeawayVi": "Không có đồng hồ tổng, chip bất đồng bộ triệt tiêu điện năng hao phí của mạng xung nhịp và làm mượt phổ nhiễu điện từ.",
+    "exampleVi": "Các chip thẻ thông minh RFID hay vi xử lý cảm biến y tế dùng mạch bất đồng bộ để tránh phát sóng nhiễu EMI dễ bị dò trộm.",
+    "distractorRationales": {
+      "Loại bỏ hoàn toàn mọi bóng bán dẫn CMOS trên đế silicon": "Chip bất đồng bộ vẫn chế tạo từ hàng triệu hoặc hàng tỷ transistor CMOS, chỉ thay cách phối hợp bằng cổng bắt tay thay cho xung nhịp.",
+      "Cho phép CPU chạy vĩnh viễn mà không cần cắm nguồn điện một chiều": "Mỗi lần đảo trạng thái transistor để xử lý dữ liệu vẫn tiêu thụ năng lượng CV^2, chỉ không đốt điện vô ích lúc nhàn rỗi.",
+      "Tăng diện tích chip lên gấp 100 lần để tản nhiệt tốt hơn": "Kỹ sư luôn cố gắng thu nhỏ diện tích chip để giảm giá thành sản xuất chứ không muốn phình to 100 lần."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "com-cpu-evolution"
+  },
+  {
+    "id": "quiz-wi-23-036-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-036",
+    "conceptId": "con-20-05",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Tại sao một CPU bất đồng bộ lại có thể tự động chạy nhanh hơn khi nhiệt độ mát mẻ hoặc khi thực hiện các phép cộng ít bit nhớ lan truyền, thay vì bị khóa chặt tốc độ như CPU đồng bộ?",
+    "options": [
+      "Vì các khối mạch báo xong việc ngay khi hoàn tất thực tế bằng tín hiệu bắt tay Request/Acknowledge (tốc độ trung bình) thay vì phải chờ chu kỳ dài nhất cho trường hợp xấu nhất",
+      "Vì khi mát mẻ, đồng hồ tổng của chip bất đồng bộ tự động tăng gấp đôi tần số dao động thạch anh",
+      "Vì mạch bất đồng bộ bỏ qua hoàn toàn các phép cộng có nhớ để chạy cho nhanh",
+      "Vì tốc độ ánh sáng trong silicon tăng lên gấp đôi khi nhiệt độ hạ từ 80 °C xuống 20 °C"
+    ],
+    "correctAnswer": "Vì các khối mạch báo xong việc ngay khi hoàn tất thực tế bằng tín hiệu bắt tay Request/Acknowledge (tốc độ trung bình) thay vì phải chờ chu kỳ dài nhất cho trường hợp xấu nhất",
+    "explanation": "CPU đồng bộ bắt buộc ấn định chu kỳ đồng hồ dài hơn độ trễ xấu nhất (trường hợp hiếm hoi nhớ lan qua đủ 64 bit ở nhiệt độ nóng 95 °C cộng thêm biên an toàn). Mạch bất đồng bộ tự định thời cho phép khối sau chạy ngay lập tức khi khối trước xong việc sau vài bước ngắn.",
+    "keyTakeawayVi": "Kiến trúc bất đồng bộ khai thác hiệu năng trường hợp trung bình (average-case) thay vì bị trói chặt vào độ trễ xấu nhất (worst-case).",
+    "exampleVi": "Ở phép cộng hai số 64-bit ngẫu nhiên, chuỗi bit nhớ trung bình chỉ dài 6 bit thay vì 64 bit, giúp mạch tự định thời báo xong sớm hơn nhiều.",
+    "distractorRationales": {
+      "Vì khi mát mẻ, đồng hồ tổng của chip bất đồng bộ tự động tăng gấp đôi tần số dao động thạch anh": "Chip bất đồng bộ hoàn toàn không có đồng hồ tổng hay bộ tạo nhịp thạch anh điều phối bên trong.",
+      "Vì mạch bất đồng bộ bỏ qua hoàn toàn các phép cộng có nhớ để chạy cho nhanh": "Mạch vẫn tính chính xác 100% mọi phép cộng có nhớ đầy đủ 64 bit, chỉ tự phát hiện lúc nào chuỗi nhớ kết thúc sớm.",
+      "Vì tốc độ ánh sáng trong silicon tăng lên gấp đôi khi nhiệt độ hạ từ 80 °C xuống 20 °C": "Khi mát hơn, độ linh động hạt tải điện tăng giúp transistor đóng mở nhanh hơn chứ không làm đổi gấp đôi tốc độ ánh sáng."
+    },
+    "sourceId": "src-computer-history-transistor",
+    "assetId": "com-cpu-evolution"
+  },
+  {
+    "id": "quiz-wi-23-036-3",
+    "domainId": "dom-22",
+    "lessonId": "wi-23-036",
+    "conceptId": "con-22-27",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Rào cản kinh tế và kỹ thuật sản xuất nào khiến ngành bán dẫn hầu như không dùng kiến trúc bất đồng bộ thuần túy cho CPU đa năng mà chọn phương án dung hòa GALS?",
+    "options": [
+      "Mạch bắt tay ngốn thêm 15% đến 30% diện tích chip, nhạy cảm treo chết khi gặp nhiễu xung giả và thiếu công cụ thiết kế kiểm thử tự động EDA chuẩn mực",
+      "Vì mạch bất đồng bộ làm tất cả ngôn ngữ lập trình Python và C ngừng biên dịch được",
+      "Vì các nhà máy đúc chip không thể khắc dây dẫn silicon nếu không vẽ hình chiếc đồng hồ",
+      "Vì chip bất đồng bộ tiêu thụ điện năng tĩnh gấp 100 lần chip đồng bộ khi tắt nguồn"
+    ],
+    "correctAnswer": "Mạch bắt tay ngốn thêm 15% đến 30% diện tích chip, nhạy cảm treo chết khi gặp nhiễu xung giả và thiếu công cụ thiết kế kiểm thử tự động EDA chuẩn mực",
+    "explanation": "Toàn bộ chuỗi thiết kế công nghiệp (Static Timing Analysis, kiểm tra scan-chain trong nhà máy) đều dựa vào đồng hồ đồng bộ. Giải pháp GALS giữ đồng bộ bên trong từng đảo nhân nhỏ để dùng công cụ EDA chuẩn, chỉ giao tiếp bất đồng bộ qua FIFO giữa các đảo.",
+    "keyTakeawayVi": "Kiến trúc lai GALS (đồng bộ cục bộ, bất đồng bộ toàn cục) gặt hái lợi ích bỏ cây xung nhịp toàn chip mà vẫn tận dụng trọn vẹn hệ sinh thái thiết kế EDA.",
+    "exampleVi": "Hầu hết các bộ vi xử lý đa nhân và SoC điện thoại hiện đại ngày nay đều vận hành nhiều miền tần số độc lập trao đổi dữ liệu qua bộ đệm bất đồng bộ.",
+    "distractorRationales": {
+      "Vì mạch bất đồng bộ làm tất cả ngôn ngữ lập trình Python và C ngừng biên dịch được": "Tập lệnh ISA bên ngoài không đổi; các chip ARM Amulet bất đồng bộ vẫn chạy nguyên vẹn mã nhị phân ARM chuẩn.",
+      "Vì các nhà máy đúc chip không thể khắc dây dẫn silicon nếu không vẽ hình chiếc đồng hồ": "Quá trình quang khắc chỉ khắc mặt nạ hình học; trở ngại nằm ở công cụ mô phỏng tính đúng đắn thời gian và kiểm thử hàng loạt.",
+      "Vì chip bất đồng bộ tiêu thụ điện năng tĩnh gấp 100 lần chip đồng bộ khi tắt nguồn": "Khi cắt nguồn hoàn toàn cả hai đều không tiêu thụ điện, và khi đang chờ rảnh chip bất đồng bộ mới là loại tiết kiệm điện động hơn."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "com-silicon-die-microscope"
+  },
+  {
+    "id": "quiz-wi-23-037-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-037",
+    "conceptId": "con-20-05",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Kiến trúc tính toán trong bộ nhớ (In-Memory Computing) giải quyết trực tiếp 'nút thắt Von Neumann' nào đang ngốn tới 80% đến 90% điện năng của các chip AI hiện đại?",
+    "options": [
+      "Chi phí năng lượng và độ trễ khổng lồ (100 đến 600 pJ) phải trả chỉ để vận chuyển trọng số qua lại giữa bộ nhớ và bộ xử lý, đắt gấp hàng trăm lần chính phép tính số học (~0,5 pJ)",
+      "Lỗi bàn phím gõ quá chậm so với tốc độ màn hình hiển thị",
+      "Việc bộ xử lý phải biên dịch lại mã nguồn Python mỗi khi cộng hai số nguyên",
+      "Giới hạn chỉ lưu được tối đa 1 megabyte dữ liệu trên bo mạch chủ"
+    ],
+    "correctAnswer": "Chi phí năng lượng và độ trễ khổng lồ (100 đến 600 pJ) phải trả chỉ để vận chuyển trọng số qua lại giữa bộ nhớ và bộ xử lý, đắt gấp hàng trăm lần chính phép tính số học (~0,5 pJ)",
+    "explanation": "Trong kiến trúc Von Neumann tách rời bộ nhớ và ALU, việc kéo hàng tỷ trọng số AI qua bus bộ nhớ chiếm 80% đến 90% tổng điện năng tiêu thụ. Đưa phép nhân cộng vào thẳng ô nhớ cắt bỏ quãng đường vận chuyển đắt đỏ đó.",
+    "keyTakeawayVi": "Với khối lượng dữ liệu khổng lồ của AI, di chuyển bit tốn điện gấp hàng trăm lần thực hiện phép tính số học, biến CIM thành lối thoát năng lượng lớn.",
+    "exampleVi": "Đọc 1 byte từ DRAM ngoài tốn khoảng 31 pJ trong khi thực hiện 1 phép nhân cộng FMA chỉ tốn chưa tới 0,5 pJ.",
+    "distractorRationales": {
+      "Lỗi bàn phím gõ quá chậm so với tốc độ màn hình hiển thị": "Tốc độ nhập liệu của con người rất nhỏ và hoàn toàn không liên quan tới băng thông nội bộ giữa RAM và nhân tính toán.",
+      "Việc bộ xử lý phải biên dịch lại mã nguồn Python mỗi khi cộng hai số nguyên": "Trong chip AI, nhân ma trận chạy bằng thư viện hợp ngữ/CUDA tối ưu trực tiếp trên phần cứng chứ không thông dịch lại từng dòng.",
+      "Giới hạn chỉ lưu được tối đa 1 megabyte dữ liệu trên bo mạch chủ": "Các máy chủ AI chứa hàng trăm gigabyte HBM và terabyte RAM; nút thắt nằm ở năng lượng và băng thông di chuyển dữ liệu giữa RAM và ALU."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-037-2",
+    "domainId": "dom-02",
+    "lessonId": "wi-23-037",
+    "conceptId": "con-02-15",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Một mạng lưới ô nhớ crossbar tính toán trong bộ nhớ thực hiện toàn bộ phép nhân ma trận-vector song song trong O(1) bước dựa vào cặp định luật vật lý nào?",
+    "options": [
+      "Định luật Ohm (I_ij = V_i . G_ij) để nhân điện áp với độ dẫn điện trọng số, và định luật Kirchhoff cộng gộp các dòng điện dọc theo dây cột",
+      "Định luật vạn vật hấp dẫn Newton và nguyên lý Ác-si-mét",
+      "Định luật khúc xạ Snell và hiệu ứng Doppler",
+      "Định luật bảo toàn mô men động lượng quay và lực Coriolis"
+    ],
+    "correctAnswer": "Định luật Ohm (I_ij = V_i . G_ij) để nhân điện áp với độ dẫn điện trọng số, và định luật Kirchhoff cộng gộp các dòng điện dọc theo dây cột",
+    "explanation": "Áp điện áp V_i lên các hàng ngang và lưu trọng số bằng độ dẫn điện G_ij của ô nhớ tạo ra dòng I_ij = V_i . G_ij qua mỗi nút giao. Toàn bộ dòng điện nhánh đổ chung vào dây cột dọc tự động cộng thành tổng I_j = sum(V_i . G_ij) ngay tức khắc.",
+    "keyTakeawayVi": "Định luật Ohm làm phép nhân và định luật Kirchhoff làm phép cộng biến mạng điện trở crossbar thành bộ nhân ma trận vật lý tức thì.",
+    "exampleVi": "Nhờ cộng dòng trực tiếp tại nút dây, mảng 256 x 256 tính xong cả một khối phép nhân ma trận chỉ trong một xung đọc ~10 ns với mức ~0,05 pJ mỗi phép tính.",
+    "distractorRationales": {
+      "Định luật vạn vật hấp dẫn Newton và nguyên lý Ác-si-mét": "Đây là các định luật cơ học và thủy tĩnh, không dùng trong xử lý tín hiệu điện trong ô nhớ bán dẫn.",
+      "Định luật khúc xạ Snell và hiệu ứng Doppler": "Áp dụng cho truyền sóng ánh sáng hoặc âm thanh chứ không phải phép nhân cộng dòng điện trong mạng điện trở.",
+      "Định luật bảo toàn mô men động lượng quay và lực Coriolis": "Liên quan đến chuyển động quay cơ học và hệ quy chiếu quay."
+    },
+    "sourceId": "src-openstax-physics-v2",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-23-037-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-23-037",
+    "conceptId": "con-21-04",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Tại sao chip tính toán tương tự trong bộ nhớ (Analog CIM) rất phù hợp cho mạng nơ-ron AI nhưng lại không thể thay thế CPU 64-bit trong tính toán tài chính hay khoa học chính xác?",
+    "options": [
+      "Vì nhiễu nhiệt, sai số trôi độ dẫn điện và giới hạn của bộ chuyển đổi ADC khóa độ chính xác phép tính quanh mức 4 đến 8 bit",
+      "Vì chip CIM chỉ chạy được phép trừ mà không thể thực hiện phép cộng",
+      "Vì mọi dữ liệu tài chính phải in ra giấy trước khi đưa vào tính toán",
+      "Vì chip CIM có hiệu suất năng lượng thấp hơn CPU thông thường tới 100 lần"
+    ],
+    "correctAnswer": "Vì nhiễu nhiệt, sai số trôi độ dẫn điện và giới hạn của bộ chuyển đổi ADC khóa độ chính xác phép tính quanh mức 4 đến 8 bit",
+    "explanation": "Mạch tương tự luôn bị nhiễu nhiệt Johnson-Nyquist, sụt áp đường dây nano và trôi điện trở làm sai lệch vài phần trăm. Cố ép bộ chuyển đổi ADC đạt 16 đến 32 bit sẽ tốn điện và diện tích xóa sạch lợi thế CIM, nên CIM chỉ hợp cho mạng nơ-ron AI 4 đến 8 bit.",
+    "keyTakeawayVi": "Độ chính xác bị giới hạn ở 4 đến 8 bit bởi nhiễu vật lý và chi phí ADC khiến CIM tương tự là bộ tăng tốc AI tuyệt vời nhưng không thay nổi tính toán số học chính xác.",
+    "exampleVi": "Một sai số nhỏ 1% trong một giao dịch kế toán tỷ USD là thảm họa, nhưng một mạng nhận diện ảnh lượng tử hóa 4-bit vẫn nhận đúng vật thể.",
+    "distractorRationales": {
+      "Vì chip CIM chỉ chạy được phép trừ mà không thể thực hiện phép cộng": "Theo định luật Kirchhoff, chính phép cộng dòng điện tại dây cột là phép toán tự nhiên nhất của crossbar CIM.",
+      "Vì mọi dữ liệu tài chính phải in ra giấy trước khi đưa vào tính toán": "Dữ liệu tài chính xử lý hoàn toàn bằng số nhị phân 64-bit hoặc số thập phân chính xác trên máy chủ.",
+      "Vì chip CIM có hiệu suất năng lượng thấp hơn CPU thông thường tới 100 lần": "Ngược lại hoàn toàn: chip CIM đạt 10 đến 100 TOPS/W, tiết kiệm điện hơn GPU/CPU hàng chục lần trong suy luận AI."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-23-038-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-038",
+    "conceptId": "con-20-11",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Trong định dạng dấu phẩy động 8-bit phổ biến (FP8 E4M3 với 3 bit phần định trị), bước nhảy làm tròn tương đối tối thiểu giữa các giá trị kề nhau lớn tới mức nào so với chuẩn 64-bit FP64?",
+    "options": [
+      "Khoảng 12,5% (2^-3) ở FP8 E4M3 (hoặc 25% ở E5M2), lớn gấp hàng trăm triệu triệu lần bước nhảy 2,22 x 10^-16 của FP64",
+      "Khoảng 0,000001%, gần như không khác gì chuẩn 64-bit",
+      "Chính xác bằng 0% vì mọi số thập phân đều biểu diễn được trọn vẹn trong 8 bit",
+      "Khoảng 1% giống hệt nhau ở cả định dạng 8-bit và 64-bit"
+    ],
+    "correctAnswer": "Khoảng 12,5% (2^-3) ở FP8 E4M3 (hoặc 25% ở E5M2), lớn gấp hàng trăm triệu triệu lần bước nhảy 2,22 x 10^-16 của FP64",
+    "explanation": "Với 3 bit định trị sau dấu phẩy nhị phân, khoảng từ 1 đến 2 chỉ chia làm 8 nấc cách đều nhau 1/8 = 0,125 (12,5%), còn bản E5M2 chỉ có 2 bit định trị nên bước nhảy lên tới 1/4 = 25%. FP64 có 52 bit định trị cho bước nhảy cực mịn 2^-52.",
+    "keyTakeawayVi": "Thu hẹp xuống 8-bit cắt phần định trị từ 52 bit còn 2 đến 3 bit, tạo bước nhảy làm tròn thô khổng lồ 12,5% đến 25%.",
+    "exampleVi": "Trong FP8 E4M3, khoảng giá trị từ 100 đến 112 bị nén vào đúng hai nấc gần nhất nên mọi chênh lệch nhỏ hơn 6 đều bị nuốt sạch.",
+    "distractorRationales": {
+      "Khoảng 0,000001%, gần như không khác gì chuẩn 64-bit": "Sai số 10^-8 đến 10^-6 tương ứng với chuẩn 32-bit (FP32) có 23 bit định trị, không phải 8-bit.",
+      "Chính xác bằng 0% vì mọi số thập phân đều biểu diễn được trọn vẹn trong 8 bit": "Một byte 8 bit chỉ có tối đa 2^8 = 256 giá trị rời rạc khác nhau trên toàn trục số thực.",
+      "Khoảng 1% giống hệt nhau ở cả định dạng 8-bit và 64-bit": "Sai số bước nhảy làm tròn khác biệt tới 15 bậc độ lớn giữa 8-bit (12,5%) và 64-bit (~2,22 x 10^-16)."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-wi-140-double-pendulum-chaos"
+  },
+  {
+    "id": "quiz-wi-23-038-2",
+    "domainId": "dom-11",
+    "lessonId": "wi-23-038",
+    "conceptId": "con-11-01",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Điều gì xảy ra với phương trình khí quyển Navier-Stokes khi độ chênh áp suất gió thực tế giữa hai ô lưới (~50 Pa trên nền 101.325 Pa, tức 0,05%) được tính bằng số thực 8-bit?",
+    "options": [
+      "Biến thiên nhỏ bị phép cộng làm tròn nuốt chửng về đúng áp suất nền cũ làm lực gradient áp suất bằng 0, phá vỡ bảo toàn vật lý và làm dự báo hỗn loạn phân kỳ sai lệch",
+      "Gió trong mô hình thổi mượt mà và chính xác hơn vì bỏ qua được nhiễu nhỏ",
+      "Máy tính tự động nối 8 số 8-bit lại thành một số 64-bit miễn phí không tốn RAM",
+      "Nhiệt độ đại dương tăng vọt lên 1.000 °C giúp mô phỏng nhanh hơn"
+    ],
+    "correctAnswer": "Biến thiên nhỏ bị phép cộng làm tròn nuốt chửng về đúng áp suất nền cũ làm lực gradient áp suất bằng 0, phá vỡ bảo toàn vật lý và làm dự báo hỗn loạn phân kỳ sai lệch",
+    "explanation": "Tỷ số 50 / 101.325 = 0,049% nhỏ hơn hàng trăm lần nửa bước nhảy 6,25% của FP8 E4M3, nên phép tính P + dP trả về nguyên P (lỗi stagnation). Những nơi dP đủ lớn vượt ngưỡng lại bị khuếch đại sai số làm tròn theo số mũ Lyapunov làm quỹ đạo bão trệch hướng.",
+    "keyTakeawayVi": "Các phương trình vi phân khí quyển dựa vào hiệu số nhỏ trên nền lớn bị xóa sổ hoàn toàn nếu chạy trực tiếp bằng dấu phẩy động 8-bit.",
+    "exampleVi": "Trong thực nghiệm ở trung tâm khí tượng, chuyển thẳng từ FP64 xuống 8-bit làm bảo toàn khối lượng không khí sai lệch và đường đi bão biến dạng nhanh chóng.",
+    "distractorRationales": {
+      "Gió trong mô hình thổi mượt mà và chính xác hơn vì bỏ qua được nhiễu nhỏ": "Độ chênh áp suất 50 Pa trên 10 km chính là động lực thực tạo gió trên Trái Đất chứ không phải nhiễu; xóa nó làm gió tắt sai quy luật.",
+      "Máy tính tự động nối 8 số 8-bit lại thành một số 64-bit miễn phí không tốn RAM": "Để mô phỏng độ chính xác 64-bit bằng 8 mảnh 8-bit thì bộ nhớ vẫn chiếm đủ 64 bit và chậm hơn phần cứng FP64 gốc rất nhiều.",
+      "Nhiệt độ đại dương tăng vọt lên 1.000 °C giúp mô phỏng nhanh hơn": "Lỗi làm tròn có thể gây mất ổn định số học làm mô phỏng sụp đổ nhưng không phải là cách tăng tốc hợp lệ."
+    },
+    "sourceId": "src-noaa-atmosphere",
+    "assetId": "diag-wi-140-double-pendulum-chaos"
+  },
+  {
+    "id": "quiz-wi-23-038-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-23-038",
+    "conceptId": "con-21-25",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Kỹ thuật tính toán hỗn hợp (mixed precision) nào giúp siêu máy tính thời tiết tận dụng tăng tốc phần cứng mà vẫn giữ vững định luật bảo toàn năng lượng và độ chính xác dự báo?",
+    "options": [
+      "Giữ FP64/FP32 hoặc biểu diễn biến số theo độ lệch nhiễu động nhỏ ở các phép giải bảo toàn nhạy cảm, và kết hợp mô hình AI học từ dữ liệu chuẩn 64-bit để tăng tốc suy luận",
+      "Chạy hoàn toàn FP8 vào ban ngày và hoàn toàn FP64 vào ban đêm rồi lấy trung bình cộng",
+      "Cắt bỏ hoàn toàn đại dương và núi non khỏi bản đồ Trái Đất để giảm số ô lưới",
+      "Chỉ tính thời tiết bằng số nguyên từ 1 đến 10"
+    ],
+    "correctAnswer": "Giữ FP64/FP32 hoặc biểu diễn biến số theo độ lệch nhiễu động nhỏ ở các phép giải bảo toàn nhạy cảm, và kết hợp mô hình AI học từ dữ liệu chuẩn 64-bit để tăng tốc suy luận",
+    "explanation": "Đổi biến sang độ lệch quanh trạng thái chuẩn giúp loại bỏ số nền khổng lồ, cho phép nhiều hàm vật lý chạy an toàn ở FP32 hoặc FP16 (giảm 2 đến 4 lần bộ nhớ và tăng tốc 40% trở lên) trong khi giữ FP64 cho các phép biến đổi phổ nhạy cảm.",
+    "keyTakeawayVi": "Độ chính xác hỗn hợp và tách độ lệch khỏi nền giúp tăng tốc mô phỏng khí quyển an toàn mà không rơi vào bẫy mất bảo toàn của FP8 thuần túy.",
+    "exampleVi": "Các trung tâm khí tượng lớn như ECMWF đang vận hành mô hình IFS ở độ chính xác đơn FP32/hỗn hợp kết hợp AI GraphCast.",
+    "distractorRationales": {
+      "Chạy hoàn toàn FP8 vào ban ngày và hoàn toàn FP64 vào ban đêm rồi lấy trung bình cộng": "Một mô phỏng hỏng từ sai số ban ngày không thể tự sửa bằng cách bật 64-bit vào ban đêm.",
+      "Cắt bỏ hoàn toàn đại dương và núi non khỏi bản đồ Trái Đất để giảm số ô lưới": "Đại dương là bể chứa nhiệt lớn nhất hành tinh và núi non lái dòng tia gió mùa; bỏ chúng làm dự báo thời tiết sai hoàn toàn.",
+      "Chỉ tính thời tiết bằng số nguyên từ 1 đến 10": "Thang 10 nấc quá thô để giải hệ phương trình vi phân đạo hàm riêng liên tục của khí quyển."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-039-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-039",
+    "conceptId": "con-20-07",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Trên một máy tính có 16 GB RAM vật lý đang mở 50 ứng dụng (tổng bộ nhớ cam kết ~19,5 GB nhưng tập dữ liệu nóng đang dùng thực tế chỉ ~6,8 GB), chuyện gì xảy ra ngay khi tắt hoàn toàn bộ nhớ ảo và phân trang?",
+    "options": [
+      "Ngay khi tổng bộ nhớ đặt chỗ vượt 16 GB dù chỉ 1 MB, hệ điều hành buộc phải giết ngay tiến trình (OOM) hoặc từ chối mở ứng dụng, đồng thời gặp lỗi phân mảnh không cấp phát được vùng liên tục",
+      "Máy tính tự động nén 19,5 GB xuống còn 16 GB mà không cần bất kỳ hệ thống phần mềm nào",
+      "50 ứng dụng tự động thu nhỏ dung lượng xuống còn 1 MB mỗi ứng dụng",
+      "Ổ cứng SSD tự động biến thành RAM tốc độ 1 ns để gánh phần thiếu"
+    ],
+    "correctAnswer": "Ngay khi tổng bộ nhớ đặt chỗ vượt 16 GB dù chỉ 1 MB, hệ điều hành buộc phải giết ngay tiến trình (OOM) hoặc từ chối mở ứng dụng, đồng thời gặp lỗi phân mảnh không cấp phát được vùng liên tục",
+    "explanation": "Không có MMU nối các khung trang 4 KB rời rạc và không có phân trang đĩa/zRAM để đẩy trang lạnh ra khỏi RAM, phần mềm không dùng lười được trang chưa chạm và mọi phân mảnh nhỏ đều khiến cấp phát mảng lớn bị từ chối ngay khi chạm trần 16 GB.",
+    "keyTakeawayVi": "Bộ nhớ ảo giúp máy tính chạy vượt dung lượng RAM danh định nhờ chỉ cấp RAM thật cho tập làm việc nóng và ghép mảnh rời rạc thành dải liên tiếp.",
+    "exampleVi": "Trong trạng thái bình thường, trình duyệt mở 40 tab nền ngốn hàng gigabyte có thể được đẩy trang lạnh ra swap, giữ máy chạy êm trong 16 GB RAM.",
+    "distractorRationales": {
+      "Máy tính tự động nén 19,5 GB xuống còn 16 GB mà không cần bất kỳ hệ thống phần mềm nào": "Cơ chế nén bộ nhớ như zRAM chính là một tính năng của hệ thống phân trang bộ nhớ ảo; tắt nó đi sẽ không còn nén tự động.",
+      "50 ứng dụng tự động thu nhỏ dung lượng xuống còn 1 MB mỗi ứng dụng": "Ứng dụng chỉ giải phóng bộ nhớ khi nhận tín hiệu áp lực RAM hoặc bị hệ điều hành chấm dứt đột ngột.",
+      "Ổ cứng SSD tự động biến thành RAM tốc độ 1 ns để gánh phần thiếu": "SSD chậm hơn RAM hàng trăm lần và không thể ánh xạ trực tiếp vào không gian CPU nếu tắt hệ thống bộ nhớ ảo."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-039-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-039",
+    "conceptId": "con-20-08",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Về mặt an ninh mạng và độ ổn định hệ thống, hệ quả nguy hiểm nhất khi tắt MMU và không gian địa chỉ ảo riêng cho từng tiến trình là gì?",
+    "options": [
+      "Mất sạch hàng rào cô lập phần cứng: một lỗi con trỏ hay mã độc ở bất kỳ ứng dụng nào cũng có thể đọc trộm mật khẩu hoặc ghi đè làm sập toàn bộ nhân hệ điều hành",
+      "Làm màn hình không thể hiển thị quá 256 màu sắc",
+      "Khiến bàn phím chỉ gõ được chữ in hoa mà không gõ được chữ thường",
+      "Làm xung nhịp CPU bị khóa vĩnh viễn ở mức 1 Hz"
+    ],
+    "correctAnswer": "Mất sạch hàng rào cô lập phần cứng: một lỗi con trỏ hay mã độc ở bất kỳ ứng dụng nào cũng có thể đọc trộm mật khẩu hoặc ghi đè làm sập toàn bộ nhân hệ điều hành",
+    "explanation": "Bảng phân trang ảo MMU quy định chặt chẽ mỗi ứng dụng chỉ chạm được vào đúng các khung trang RAM vật lý của riêng mình. Xóa bảng phân trang làm mọi ứng dụng nhìn thấy toàn bộ thanh RAM thật trần trụi, vô hiệu hóa ASLR và bảo vệ không gian nhân.",
+    "keyTakeawayVi": "Không gian địa chỉ ảo riêng biệt là bức tường lửa phần cứng ngăn một phần mềm lỗi đánh sập toàn bộ máy hoặc đánh cắp dữ liệu tiến trình khác.",
+    "exampleVi": "Nhờ có MMU, khi một tab trình duyệt bị lỗi tràn bộ nhớ hay sập nguồn, hệ điều hành chỉ đóng riêng tab đó trong khi toàn bộ các ứng dụng khác vẫn an toàn.",
+    "distractorRationales": {
+      "Làm màn hình không thể hiển thị quá 256 màu sắc": "Độ sâu màu màn hình do bộ đệm khung hình card đồ họa quyết định, không bị khóa bởi cơ chế bộ nhớ ảo.",
+      "Khiến bàn phím chỉ gõ được chữ in hoa mà không gõ được chữ thường": "Bảng mã ký tự và trình điều khiển bàn phím không phụ thuộc vào bảng trang ảo.",
+      "Làm xung nhịp CPU bị khóa vĩnh viễn ở mức 1 Hz": "Không có bộ nhớ ảo CPU vẫn chạy ở tần số bình thường, nhưng dễ bị treo cứng (crash) toàn hệ thống ngay khi có một ứng dụng ghi sai địa chỉ."
+    },
+    "sourceId": "src-owasp-top10",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-039-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-039",
+    "conceptId": "con-20-09",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Đánh giá phát biểu: 'Nếu máy tính có 32 GB RAM thật thì nên tắt hẳn tệp swap/pagefile trên ổ đĩa để không bao giờ bị chậm và giảm hao mòn SSD.' Nhận định nào chính xác nhất?",
+    "options": [
+      "Không nên tắt hoàn toàn: giữ swap hoặc zRAM cho phép hệ điều hành đẩy các trang bộ nhớ nhàn rỗi lâu ngày ra ngoài để nhường RAM quý giá cho bộ đệm tệp tin tăng tốc hệ thống",
+      "Chính xác hoàn toàn: tắt tệp pagefile giúp tăng dung lượng RAM vật lý từ 32 GB lên 64 GB",
+      "Chính xác: tắt swap đồng nghĩa tắt luôn được phần cứng MMU trên CPU để tiết kiệm 90% điện năng",
+      "Không nên tắt vì nếu tắt swap thì chuột và bàn phím sẽ không hoạt động"
+    ],
+    "correctAnswer": "Không nên tắt hoàn toàn: giữ swap hoặc zRAM cho phép hệ điều hành đẩy các trang bộ nhớ nhàn rỗi lâu ngày ra ngoài để nhường RAM quý giá cho bộ đệm tệp tin tăng tốc hệ thống",
+    "explanation": "Nhiều phần mềm có vùng bộ nhớ rò rỉ hoặc khởi tạo một lần rồi bỏ quên không bao giờ đọc lại. Có không gian tráo đổi (swap hoặc nén zRAM) giúp giải phóng các GB chết đó để làm page cache tăng tốc đọc tệp, đồng thời bảo vệ máy khỏi OOM đột ngột khi gặp đỉnh bộ nhớ bất ngờ.",
+    "keyTakeawayVi": "Swap thông minh và zRAM tối ưu hiệu suất RAM tổng thể ngay cả trên máy nhiều RAM bằng cách dọn các trang lạnh lấy chỗ cho bộ nhớ đệm tệp.",
+    "exampleVi": "Hệ điều hành Android và ChromeOS sử dụng zRAM nén các trang ít dùng ngay trong RAM với tỷ lệ gần 3:1 mà không cần ghi làm mòn chip nhớ flash.",
+    "distractorRationales": {
+      "Chính xác hoàn toàn: tắt tệp pagefile giúp tăng dung lượng RAM vật lý từ 32 GB lên 64 GB": "Tắt tệp phân trang không làm thanh RAM vật lý sinh thêm gigabyte nào mà trái lại làm giảm tổng bộ nhớ khả dụng.",
+      "Chính xác: tắt swap đồng nghĩa tắt luôn được phần cứng MMU trên CPU để tiết kiệm 90% điện năng": "Tắt tệp phân trang đĩa vẫn giữ nguyên hoạt động của MMU và bảng trang ảo trên hệ điều hành đa nhiệm hiện đại.",
+      "Không nên tắt vì nếu tắt swap thì chuột và bàn phím sẽ không hoạt động": "Các thiết bị nhập liệu hoạt động trong nhân hệ điều hành không phụ thuộc vào việc có bật tệp swap trên SSD hay không."
+    },
+    "sourceId": "src-wi-91",
+    "assetId": "com-cpu-evolution"
+  },
+  {
+    "id": "quiz-wi-23-040-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-040",
+    "conceptId": "con-20-04",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Khi xếp chồng thẳng đứng 100 lớp chip logic hoạt động 50 W/cm² lên nhau mà không lắp kênh vi lưu làm mát bên trong, quy luật hình học nhiệt nào khiến nhiệt độ tầng lõi bùng nổ nhanh nhất?",
+    "options": [
+      "Tổng công suất nhiệt sinh ra tăng gấp 100 lần (theo thể tích và số lớp N) trong khi diện tích thoát nhiệt ở đỉnh giữ nguyên (1 lần), khiến chênh nhiệt tăng theo bình phương số lớp N²",
+      "Nhiệt độ tăng giảm tỷ lệ nghịch với số lớp nên 100 lớp mát hơn 1 lớp gấp 100 lần",
+      "Các tầng chip phía trên tự động hấp thụ toàn bộ nhiệt biến thành điện năng miễn phí",
+      "Mỗi tầng chip chỉ tỏa nhiệt ra bốn cạnh bên cực rộng nên không cần tản nhiệt bề mặt trên"
+    ],
+    "correctAnswer": "Tổng công suất nhiệt sinh ra tăng gấp 100 lần (theo thể tích và số lớp N) trong khi diện tích thoát nhiệt ở đỉnh giữ nguyên (1 lần), khiến chênh nhiệt tăng theo bình phương số lớp N²",
+    "explanation": "Lượng nhiệt từ tầng 1 phải đi xuyên qua toàn bộ 99 tầng phía trên để thoát ra một mặt đế tản nhiệt duy nhất ở đỉnh. Tổng mật độ thông lượng lên tới 5.000 W/cm² và tích phân dẫn nhiệt Fourier qua N lớp làm độ tăng nhiệt nội khối tỷ lệ với N(N+1)/2 (~N²).",
+    "keyTakeawayVi": "Xếp chồng N tầng sinh nhiệt cộng dồn lên 1 bề mặt thoát nhiệt duy nhất tạo chênh lệch nhiệt độ tăng theo bình phương số tầng N².",
+    "exampleVi": "Với N = 100 và nhiệt trở tối ưu 0,01 K.cm²/W, độ tăng nhiệt tích lũy vượt +2.500 K, làm nóng chảy cả thiếc hàn lẫn tinh thể silicon.",
+    "distractorRationales": {
+      "Nhiệt độ tăng giảm tỷ lệ nghịch với số lớp nên 100 lớp mát hơn 1 lớp gấp 100 lần": "Không có cơ chế tự làm mát nào từ việc chồng thêm nguồn sinh nhiệt lên nhau; thêm lớp sinh nhiệt luôn làm các lớp lõi nóng hơn.",
+      "Các tầng chip phía trên tự động hấp thụ toàn bộ nhiệt biến thành điện năng miễn phí": "Theo định luật II Nhiệt động lực học, nhiệt không thể tự biến hết thành điện mà còn làm tăng dòng rò tĩnh của các tầng phía trên.",
+      "Mỗi tầng chip chỉ tỏa nhiệt ra bốn cạnh bên cực rộng nên không cần tản nhiệt bề mặt trên": "Mỗi lớp chip chỉ mỏng vài chục micromet, nên diện tích bốn cạnh bên nhỏ hơn hàng nghìn lần diện tích mặt trên."
+    },
+    "sourceId": "src-openstax-physics-v2",
+    "assetId": "com-silicon-die-microscope"
+  },
+  {
+    "id": "quiz-wi-23-040-2",
+    "domainId": "dom-02",
+    "lessonId": "wi-23-040",
+    "conceptId": "con-02-06",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong cấu trúc vi mạch 3D nhiều tầng, vật liệu nào nằm xen giữa các lớp silicon đóng vai trò như những lớp 'chăn cách nhiệt' cản trở sự truyền nhiệt nhất?",
+    "options": [
+      "Các lớp điện môi oxit silicon (SiO2) và keo đóng gói cách điện có độ dẫn nhiệt chỉ ~1,4 W/(m.K), kém hơn tinh thể silicon tới gần 100 lần",
+      "Các đường dây đồng nối dọc TSV dẫn nhiệt cực kém",
+      "Chân không tuyệt đối nằm kín bên trong mọi tinh thể silicon",
+      "Lớp vàng nguyên chất ở mặt lưng mỗi đế chip"
+    ],
+    "correctAnswer": "Các lớp điện môi oxit silicon (SiO2) và keo đóng gói cách điện có độ dẫn nhiệt chỉ ~1,4 W/(m.K), kém hơn tinh thể silicon tới gần 100 lần",
+    "explanation": "Trong khi tinh thể silicon dẫn nhiệt khá tốt (~130 W/(m.K)), mỗi con chip lại phủ hàng chục lớp cách điện SiO2 hoặc điện môi low-k ở mặt trên (~1,4 W/(m.K) hoặc thấp hơn). Chồng 100 lớp tạo thành 100 hàng rào cách nhiệt nối tiếp giam giữ nhiệt ở các tầng dưới.",
+    "keyTakeawayVi": "Các lớp cách điện SiO2 kẹp giữa từng tầng chip biến khối vi mạch 3D thành hàng chục lớp cách nhiệt nối tiếp nhau.",
+    "exampleVi": "Chỉ riêng 5 micromet oxit SiO2 mỗi tầng đã tạo nhiệt trở ngang bằng hàng trăm micromet silicon đặc.",
+    "distractorRationales": {
+      "Các đường dây đồng nối dọc TSV dẫn nhiệt cực kém": "Đồng là một trong những kim loại dẫn nhiệt tốt nhất (~400 W/(m.K)) nên chính các trụ đồng TSV lại giúp dẫn bớt một phần nhiệt dù tiết diện nhỏ.",
+      "Chân không tuyệt đối nằm kín bên trong mọi tinh thể silicon": "Tinh thể silicon là mạng tinh thể nguyên tử đặc khít chứ không chứa các túi chân không.",
+      "Lớp vàng nguyên chất ở mặt lưng mỗi đế chip": "Vàng dẫn nhiệt rất tốt (~318 W/(m.K)) và không dùng ở mọi tầng logic bên trong."
+    },
+    "sourceId": "src-wi-16",
+    "assetId": "com-cleanroom-wafer"
+  },
+  {
+    "id": "quiz-wi-23-040-3",
+    "domainId": "dom-22",
+    "lessonId": "wi-23-040",
+    "conceptId": "con-22-21",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Trong thực tế kỹ thuật bán dẫn, các hãng làm thế nào để xếp chồng hàng chục đến hàng trăm lớp mạch mà chip không bị tự nóng chảy?",
+    "options": [
+      "Chỉ xếp nhiều tầng đối với bộ nhớ mật độ công suất cực thấp (NAND 3D hoặc HBM chỉ 1 đến 3 W/cm²), hạ điện áp hoặc khắc kênh vi lưu chất lỏng trực tiếp vào lưng silicon cho chip logic cao tải",
+      "Tháo bỏ hoàn toàn điện áp nguồn và chạy vi xử lý bằng cơ học tay quay",
+      "Chỉ bật từng tầng chip một lần mỗi năm để nhiệt kịp nguội",
+      "Ngâm trực tiếp vi mạch trần vào nước biển đang sôi ở 100 °C"
+    ],
+    "correctAnswer": "Chỉ xếp nhiều tầng đối với bộ nhớ mật độ công suất cực thấp (NAND 3D hoặc HBM chỉ 1 đến 3 W/cm²), hạ điện áp hoặc khắc kênh vi lưu chất lỏng trực tiếp vào lưng silicon cho chip logic cao tải",
+    "explanation": "Bộ nhớ flash 3D NAND xếp >200 tầng nhưng mật độ công suất cực nhỏ (<1 W/cm² tổng hợp), và HBM xếp 12 đến 16 lớp DRAM đặt cạnh GPU chứ không đè lên nhân GPU nóng. Với logic đa tầng hiệu năng cao, giải pháp đột phá là khắc kênh vi lưu chất lỏng lấy nhiệt ngang từng tầng.",
+    "keyTakeawayVi": "Xếp nhiều lớp chỉ an toàn khi mật độ công suất mỗi lớp cực nhỏ (như bộ nhớ) hoặc khi có vi lưu chất lỏng tản nhiệt tại chỗ bên trong từng tầng.",
+    "exampleVi": "Trong bộ xử lý máy tính AMD 3D V-Cache, lớp SRAM bổ sung tiêu thụ rất ít điện nên được xếp ở vùng nhớ đệm L3 chứ không chồng lên nhân tính toán nóng nhất.",
+    "distractorRationales": {
+      "Tháo bỏ hoàn toàn điện áp nguồn và chạy vi xử lý bằng cơ học tay quay": "Vi xử lý bán dẫn hoạt động nhờ điện trường điều khiển dòng electron qua transistor, không chạy bằng cơ học.",
+      "Chỉ bật từng tầng chip một lần mỗi năm để nhiệt kịp nguội": "Nếu chỉ dùng được 1 tầng tại một thời điểm thì việc chế tạo chồng 100 tầng trở nên hoàn toàn lãng phí.",
+      "Ngâm trực tiếp vi mạch trần vào nước biển đang sôi ở 100 °C": "Nước biển dẫn điện làm chập mạch tức thì và muối ăn mòn phá hủy toàn bộ chân nối vi mạch."
+    },
+    "sourceId": "src-computer-history-transistor",
+    "assetId": "com-silicon-die-microscope"
+  }
+]

@@ -1,0 +1,813 @@
+[
+  {
+    "id": "quiz-wi-24-031-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-031",
+    "conceptId": "con-21-13",
+    "format": "chart_reading",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Theo sơ đồ đối chiếu giữa mạng hồi quy RNN và Transformer Self-Attention, nhược điểm chí mạng nào xuất hiện khi bỏ hoàn toàn Self-Attention để quay lại RNN thuần túy trên ngữ cảnh 100k token?",
+    "options": [
+      "Độ dài đường truyền thông tin tăng thành O(N) bước qua nút cổ chai vector ẩn cố định, không song song được GPU và quên thông tin sớm ở ngữ cảnh 100k token",
+      "Mạng RNN tự động cần bộ nhớ O(N^2) lớn gấp trăm lần Transformer khi sinh văn bản",
+      "Mạng RNN buộc phải truyền ngược toàn bộ kết quả về máy chủ mỗi khi đọc một chữ cái",
+      "Mạng RNN không thể đọc được các từ có độ dài lớn hơn 3 chữ cái"
+    ],
+    "correctAnswer": "Độ dài đường truyền thông tin tăng thành O(N) bước qua nút cổ chai vector ẩn cố định, không song song được GPU và quên thông tin sớm ở ngữ cảnh 100k token",
+    "explanation": "RNN đọc nối tiếp từng từ Từ 1 -> Từ 2 -> ... -> Từ N nên bị phụ thuộc tuần tự O(N) khóa song song hóa trên nghìn nhân GPU, đồng thời nén cả đoạn văn dài vào một vector ẩn cố định làm mờ dần chi tiết xa ở ngữ cảnh 100k token.",
+    "keyTakeawayVi": "RNN có đường truyền O(N) tuần tự khóa GPU và nén qua trạng thái cố định khiến nó quên sớm ở ngữ cảnh 100k token.",
+    "exampleVi": "Để kiểm tra chi tiết từ thứ 50 ở câu 99.000, RNN phải truyền qua gần 99.000 bước nhân ma trận liên tiếp trong khi Self-Attention nhìn thẳng trong O(1) bước.",
+    "distractorRationales": {
+      "Mạng RNN tự động cần bộ nhớ O(N^2) lớn gấp trăm lần Transformer khi sinh văn bản": "Ngược lại: bộ nhớ O(N^2) là chi phí đánh đổi của ma trận Q.K^T trong Self-Attention, còn RNN chỉ giữ một vector ẩn O(1) khi suy luận.",
+      "Mạng RNN buộc phải truyền ngược toàn bộ kết quả về máy chủ mỗi khi đọc một chữ cái": "Vấn đề nằm ở cấu trúc tính toán tuần tự bên trong từng lớp mạng chứ không phải giao thức mạng Internet.",
+      "Mạng RNN không thể đọc được các từ có độ dài lớn hơn 3 chữ cái": "Độ dài từ hay token không giới hạn mạng RNN; giới hạn nằm ở độ dài chuỗi câu N khi truyền ngữ cảnh."
+    },
+    "sourceId": "src-attention-transformer",
+    "assetId": "diag-wi-174-transformer-self-attention-vs-rnn"
+  },
+  {
+    "id": "quiz-wi-24-031-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-031",
+    "conceptId": "con-21-19",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Tại sao kiến trúc Transformer Self-Attention lại tận dụng được gần như 100% sức mạnh tính toán của hàng nghìn nhân Tensor Core GPU trong giai đoạn huấn luyện?",
+    "options": [
+      "Vì phép nhân ma trận Q.K^T kết nối song song mọi cặp token toàn câu trong O(1) bước cùng lúc mà không phải chờ tính xong từng từ trước",
+      "Vì Transformer cắt bỏ toàn bộ các phép nhân ma trận ra khỏi quá trình huấn luyện",
+      "Vì mỗi chiếc GPU chỉ được phép đọc đúng 1 từ duy nhất trong toàn bộ tập dữ liệu",
+      "Vì Transformer lưu toàn bộ văn bản dưới dạng tệp âm thanh MP3 thay vì số thực"
+    ],
+    "correctAnswer": "Vì phép nhân ma trận Q.K^T kết nối song song mọi cặp token toàn câu trong O(1) bước cùng lúc mà không phải chờ tính xong từng từ trước",
+    "explanation": "Thay vì vòng lặp tuần tự theo từng từ của RNN, Self-Attention xếp toàn bộ chuỗi N từ thành ma trận truy vấn Q, khóa K và giá trị V rồi nhân ma trận khổng lồ song song toàn bộ N x N cặp token trong O(1) bước tuần tự.",
+    "keyTakeawayVi": "Transformer biến bài toán chuỗi tuần tự thành phép nhân ma trận song song khổng lồ, giải phóng 100% sức mạnh Tensor Core GPU.",
+    "exampleVi": "Nhờ chạy song song toàn bộ cửa sổ ngữ cảnh cùng lúc lúc huấn luyện, các LLM mới có thể học qua hàng nghìn tỷ từ trong vài tuần thay vì hàng thế kỷ.",
+    "distractorRationales": {
+      "Vì Transformer cắt bỏ toàn bộ các phép nhân ma trận ra khỏi quá trình huấn luyện": "Trái lại, gần như 99% khối lượng tính toán của Transformer là các phép nhân ma trận cỡ lớn tối ưu cho GPU.",
+      "Vì mỗi chiếc GPU chỉ được phép đọc đúng 1 từ duy nhất trong toàn bộ tập dữ liệu": "Mỗi GPU xử lý đồng thời hàng nghìn đến hàng chục nghìn token trong một lô (batch) tính toán.",
+      "Vì Transformer lưu toàn bộ văn bản dưới dạng tệp âm thanh MP3 thay vì số thực": "Văn bản được mã hóa thành vector nhúng số thực chứ không phải tệp âm thanh nén MP3."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-wi-174-transformer-self-attention-vs-rnn"
+  },
+  {
+    "id": "quiz-wi-24-031-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-24-031",
+    "conceptId": "con-20-10",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Chi phí đánh đổi lớn nhất của Self-Attention ở ngữ cảnh rất dài (như 100k token) là gì, và các kiến trúc lai hiện đại (như Mamba/SSM) đang giải quyết bài toán này như thế nào?",
+    "options": [
+      "Self-Attention tốn bộ nhớ và tính toán O(N^2) cùng KV-cache phình to theo N, nên kiến trúc lai kết hợp các tầng không gian trạng thái tuyến tính O(N) xen kẽ ít tầng Attention để vừa nhanh vừa nhớ chính xác",
+      "Self-Attention làm chuỗi dài hơn tự động biến thành độ dài bằng 0",
+      "Mamba/SSM xóa hoàn toàn ma trận trọng số để mô hình chỉ còn 10 byte",
+      "Giải pháp là cắt mọi tài liệu y khoa dài 100k token xuống chỉ còn 5 từ cuối cùng"
+    ],
+    "correctAnswer": "Self-Attention tốn bộ nhớ và tính toán O(N^2) cùng KV-cache phình to theo N, nên kiến trúc lai kết hợp các tầng không gian trạng thái tuyến tính O(N) xen kẽ ít tầng Attention để vừa nhanh vừa nhớ chính xác",
+    "explanation": "Tăng ngữ cảnh từ 4k lên 100k token (25 lần) đẩy chi phí ma trận chú ý Q.K^T lên 25² = 625 lần. Kết hợp đa số tầng tuyến tính O(N) có bộ nhớ suy luận cố định với một tỷ lệ nhỏ tầng Self-Attention giúp giữ tốc độ cao mà vẫn tra cứu chính xác chi tiết xa.",
+    "keyTakeawayVi": "Kiến trúc lai giữa mô hình không gian trạng thái tuyến tính và Self-Attention cân bằng được cả tốc độ O(N) lẫn độ chính xác nhớ chi tiết xa.",
+    "exampleVi": "Nhiều mô hình lai mới đặt cứ 6 đến 8 lớp Mamba/SSM lại xen 1 lớp Self-Attention đầy đủ để đạt tốc độ cao trên ngữ cảnh trăm nghìn token.",
+    "distractorRationales": {
+      "Self-Attention làm chuỗi dài hơn tự động biến thành độ dài bằng 0": "Chiều dài chuỗi không giảm đi; trái lại chi phí chú ý tăng theo bình phương N² và KV-cache tăng tuyến tính theo N.",
+      "Mamba/SSM xóa hoàn toàn ma trận trọng số để mô hình chỉ còn 10 byte": "Các mô hình SSM vẫn có hàng tỷ tham số ma trận trọng số, chúng chỉ rút giảm kích thước bộ nhớ trạng thái ẩn khi chạy sinh từng token suy luận.",
+      "Giải pháp là cắt mọi tài liệu y khoa dài 100k token xuống chỉ còn 5 từ cuối cùng": "Cắt bỏ phần đầu tài liệu làm mất toàn bộ tiền sử bệnh án và chỉ dẫn quan trọng ban đầu."
+    },
+    "sourceId": "src-mit-deep-learning-book",
+    "assetId": "diag-v11-17-transformer-attention"
+  },
+  {
+    "id": "quiz-wi-24-032-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-032",
+    "conceptId": "con-21-10",
+    "format": "application",
+    "difficulty": "discovery",
+    "skillTested": "application",
+    "prompt": "Một mạng nơ-ron có P = 1 tỷ tham số với thời gian chạy xuôi 1 lần là 10 ms. So sánh thời gian tính đúng 1 bước cập nhật gradient bằng cách nhích thử từng trọng số (sai phân hữu hạn) và bằng thuật toán lan truyền ngược?",
+    "options": [
+      "Thử từng trọng số tốn tới ~115,7 ngày cho 1 bước cập nhật, trong khi lan truyền ngược chỉ mất khoảng 30 ms (nhanh hơn hàng trăm triệu lần)",
+      "Hai phương pháp đều mất chính xác 10 ms giống hệt nhau",
+      "Lan truyền ngược chậm hơn thử từng trọng số tới 1 tỷ lần vì phải đi ngược từ cuối về đầu",
+      "Thử từng trọng số chỉ tốn 1 ms vì máy tính bỏ qua các tham số lớn hơn 0"
+    ],
+    "correctAnswer": "Thử từng trọng số tốn tới ~115,7 ngày cho 1 bước cập nhật, trong khi lan truyền ngược chỉ mất khoảng 30 ms (nhanh hơn hàng trăm triệu lần)",
+    "explanation": "Sai phân hữu hạn cần P + 1 = 10^9 + 1 lượt chạy xuôi: 10^9 x 0,01 s = 10^7 giây ≈ 115,7 ngày cho đúng 1 bước nhỏ. Lan truyền ngược dùng quy tắc dây chuyền chỉ mất 1 lượt xuôi + ~2 lượt xuôi cho lượt ngược ≈ 30 ms.",
+    "keyTakeawayVi": "Lan truyền ngược tính trọn vẹn gradient cho cả tỷ trọng số trong cùng một lượt ngược, vượt xa phương pháp thử từng chiều hàng trăm triệu lần.",
+    "exampleVi": "Nếu không có lan truyền ngược, huấn luyện 100.000 bước cho mô hình 1 tỷ tham số bằng sai phân hữu hạn sẽ mất hơn 30.000 năm.",
+    "distractorRationales": {
+      "Hai phương pháp đều mất chính xác 10 ms giống hệt nhau": "10 ms là thời gian của duy nhất 1 lượt chạy xuôi để biết điểm lỗi, chưa hề tính ra hướng sửa cho 1 tỷ trọng số.",
+      "Lan truyền ngược chậm hơn thử từng trọng số tới 1 tỷ lần vì phải đi ngược từ cuối về đầu": "Độ phức tạp tính toán của 1 lượt đi ngược chỉ gấp khoảng 2 lần 1 lượt đi xuôi nhưng thu về cùng lúc đủ 1 tỷ đạo hàm riêng.",
+      "Thử từng trọng số chỉ tốn 1 ms vì máy tính bỏ qua các tham số lớn hơn 0": "Không có cách nào biết tham số nào quan trọng để bỏ qua trước khi thực sự chạy thử tác động của nó lên hàm mất mát."
+    },
+    "sourceId": "src-mit-deep-learning-book",
+    "assetId": "diag-v12-21-gradient-descent"
+  },
+  {
+    "id": "quiz-wi-24-032-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-032",
+    "conceptId": "con-21-11",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Nếu thay vì nhích lần lượt từng trọng số, ta rung lắc nhiễu ngẫu nhiên tất cả 1 tỷ trọng số cùng một lúc (ước lượng bậc không) trong 2 lượt chạy xuôi, tại sao vẫn không thay thế được lan truyền ngược?",
+    "options": [
+      "Vì nhiễu chéo trong không gian 1 tỷ chiều làm phương sai ước lượng phình to gấp P = 10^9 lần, buộc phải lấy trung bình hàng trăm triệu mẫu nhiễu hoặc bước học nhỏ lại P lần",
+      "Vì máy tính không thể tạo ra hai số ngẫu nhiên liên tiếp nhau trong RAM",
+      "Vì rung lắc ngẫu nhiên luôn làm tất cả trọng số tự động biến thành số 0",
+      "Vì quy tắc đạo hàm dây chuyền cấm sử dụng phép nhân ma trận khi có nhiễu"
+    ],
+    "correctAnswer": "Vì nhiễu chéo trong không gian 1 tỷ chiều làm phương sai ước lượng phình to gấp P = 10^9 lần, buộc phải lấy trung bình hàng trăm triệu mẫu nhiễu hoặc bước học nhỏ lại P lần",
+    "explanation": "Trong không gian P chiều, chiếu gradient thật lên hướng nhiễu ngẫu nhiên có tỷ số tín hiệu trên nhiễu tụt theo 1/sqrt(P) và phương sai tăng theo P. Lời nguyền đa chiều khiến hội tụ chậm hơn khoảng O(P) lần so với gradient chính xác của backpropagation.",
+    "keyTakeawayVi": "Ước lượng gradient bằng nhiễu ngẫu nhiên bị vướng lời nguyền đa chiều: chi phí hội tụ vẫn tỷ lệ với số chiều P chứ không thể thoát khỏi hệ số P.",
+    "exampleVi": "Phương pháp tìm kiếm bậc không (như Evolution Strategies) chỉ chạy tốt cho tác vụ vài chục đến vài nghìn tham số điều khiển robot thay vì mạng tỷ tham số.",
+    "distractorRationales": {
+      "Vì máy tính không thể tạo ra hai số ngẫu nhiên liên tiếp nhau trong RAM": "Bộ sinh số giả ngẫu nhiên trên GPU tạo hàng tỷ số ngẫu nhiên mỗi mili-giây; trở ngại nằm ở toán học phương sai không gian P chiều.",
+      "Vì rung lắc ngẫu nhiên luôn làm tất cả trọng số tự động biến thành số 0": "Nhiễu ngẫu nhiên cộng trừ đối xứng có kỳ vọng bằng 0 lên bước nhiễu nhưng không ép trọng số gốc về 0, chỉ là hướng đi quá ồn ào.",
+      "Vì quy tắc đạo hàm dây chuyền cấm sử dụng phép nhân ma trận khi có nhiễu": "Phép nhân ma trận vẫn hoạt động bình thường nhưng tín hiệu hữu ích bị chìm trong nhiễu từ 999 triệu chiều trực giao khác."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-v12-21-gradient-descent"
+  },
+  {
+    "id": "quiz-wi-24-032-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-032",
+    "conceptId": "con-21-12",
+    "format": "multiple_choice",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Đặc trưng toán học nào của mạng nơ-ron giúp 'vi phân tự động chế độ ngược' (lan truyền ngược) rẻ hơn gấp hàng tỷ lần so với 'vi phân tự động chế độ xuôi' trong huấn luyện AI?",
+    "options": [
+      "Hàm mất mát mạng nơ-ron có rất nhiều đầu vào (P = 1 tỷ trọng số) nhưng chỉ có duy nhất 1 đầu ra vô hướng (giá trị lỗi L), nên nhân chuỗi Jacobian từ 1 đầu ra đi ngược về tiết kiệm O(P) lần",
+      "Mạng nơ-ron có đúng 1 trọng số đầu vào nhưng có tới 1 tỷ hàm mất mát đầu ra",
+      "Lan truyền ngược bỏ qua các tầng giữa và chỉ cập nhật trọng số của tầng đầu tiên",
+      "Vì máy tính tính phép trừ nhanh hơn phép cộng gấp 1 tỷ lần"
+    ],
+    "correctAnswer": "Hàm mất mát mạng nơ-ron có rất nhiều đầu vào (P = 1 tỷ trọng số) nhưng chỉ có duy nhất 1 đầu ra vô hướng (giá trị lỗi L), nên nhân chuỗi Jacobian từ 1 đầu ra đi ngược về tiết kiệm O(P) lần",
+    "explanation": "Vi phân tự động chế độ xuôi chỉ hiệu quả khi số đầu vào ít và số đầu ra rất nhiều (1 lượt cho 1 biến vào). Khi ánh xạ từ R^P (1 tỷ biến vào) xuống R^1 (1 hàm mất mát vô hướng), đi ngược từ R^1 tính ra ngay cả P đạo hàm riêng cùng một lượt.",
+    "keyTakeawayVi": "Cấu trúc 'nhiều tỷ đầu vào, 1 hàm mất mát đầu ra' là lý do quyết định khiến chế độ ngược (backprop) thống trị tối ưu hóa học sâu.",
+    "exampleVi": "Trong thực hành thiết kế chip học cục bộ sinh học (như Forward-Forward), các nhà khoa học tìm cách thay bằng hàm mục tiêu cục bộ từng tầng để giảm bộ nhớ lưu kích hoạt từ lượt xuôi.",
+    "distractorRationales": {
+      "Mạng nơ-ron có đúng 1 trọng số đầu vào nhưng có tới 1 tỷ hàm mất mát đầu ra": "Tình huống ngược lại hoàn toàn với thực tế mạng nơ-ron sâu tối ưu 1 hàm mất mát tổng hợp duy nhất cho tỷ tham số.",
+      "Lan truyền ngược bỏ qua các tầng giữa và chỉ cập nhật trọng số của tầng đầu tiên": "Lan truyền ngược tính đạo hàm và cập nhật đồng thời mọi ma trận trọng số của tất cả các tầng từ cuối về đầu.",
+      "Vì máy tính tính phép trừ nhanh hơn phép cộng gấp 1 tỷ lần": "Phép cộng và phép trừ số thực trên CPU/GPU có tốc độ ngang hệt nhau (1 chu kỳ)."
+    },
+    "sourceId": "src-v12-10",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-033-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-033",
+    "conceptId": "con-21-19",
+    "format": "application",
+    "difficulty": "discovery",
+    "skillTested": "application",
+    "prompt": "Khi huấn luyện từ đầu một mô hình AI 100 tỷ tham số bằng độ chính xác hỗn hợp và bộ tối ưu Adam, riêng phần bộ nhớ lưu trạng thái mô hình (chưa tính kích hoạt) cần tối thiểu bao nhiêu gigabyte VRAM?",
+    "options": [
+      "Khoảng 1.600 GB (16 byte mỗi tham số gồm trọng số FP16, gradient FP16, bản sao FP32 và 2 trạng thái Adam FP32)",
+      "Đúng 100 GB vì mỗi tham số chỉ tốn đúng 1 byte",
+      "Chỉ khoảng 12 GB nên chạy thoải mái trong một GPU chơi game tầm trung",
+      "Khoảng 100 megabyte vì mô hình chỉ lưu câu trả lời cuối cùng"
+    ],
+    "correctAnswer": "Khoảng 1.600 GB (16 byte mỗi tham số gồm trọng số FP16, gradient FP16, bản sao FP32 và 2 trạng thái Adam FP32)",
+    "explanation": "100 tỷ tham số nhân 16 byte (2B weight + 2B grad + 4B master FP32 + 8B Adam m & v) cho đúng 1.600 GB (1,6 TB) VRAM, vượt xa 24 GB của một GPU cá nhân tới 67 lần.",
+    "keyTakeawayVi": "Bộ nhớ huấn luyện Adam tiêu tốn 16 byte mỗi tham số, gấp 8 lần dung lượng lưu trọng số 16-bit khi chạy suy luận.",
+    "exampleVi": "Nếu mô hình 100B lượng tử hóa 4-bit chỉ để chạy chat suy luận thì tốn ~50 GB, nhưng huấn luyện từ đầu phải cần 1.600 GB trạng thái cộng thêm hàng trăm GB kích hoạt.",
+    "distractorRationales": {
+      "Đúng 100 GB vì mỗi tham số chỉ tốn đúng 1 byte": "1 byte là định dạng 8-bit sau khi nén suy luận; khi huấn luyện tiêu chuẩn Adam cần tới 16 byte cho mỗi tham số.",
+      "Chỉ khoảng 12 GB nên chạy thoải mái trong một GPU chơi game tầm trung": "12 GB thậm chí chưa đủ chứa phiên bản suy luận chưa nén 16-bit (200 GB) của mô hình 100 tỷ tham số.",
+      "Khoảng 100 megabyte vì mô hình chỉ lưu câu trả lời cuối cùng": "Mạng nơ-ron phải nạp toàn bộ 100 tỷ tham số cùng gradient và trạng thái bộ tối ưu vào bộ nhớ tốc độ cao để tính từng bước."
+    },
+    "sourceId": "src-mit-deep-learning-book",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-24-033-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-033",
+    "conceptId": "con-21-20",
+    "format": "multiple_choice",
+    "difficulty": "mechanism",
+    "skillTested": "interpretation",
+    "prompt": "Theo quy luật tỷ lệ Chinchilla (C ≈ 6 . P . D), việc huấn luyện từ đầu mô hình 100 tỷ tham số trên 2 nghìn tỷ token đòi hỏi khoảng 1,2 x 10^24 FLOP. Trên một GPU cá nhân hiệu dụng 100 TFLOP/s, quá trình này mất ít nhất bao lâu?",
+    "options": [
+      "Khoảng 380 năm chạy liên tục không nghỉ (và tới hàng nghìn năm nếu tính nghẽn nạp bộ nhớ qua PCIe/SSD)",
+      "Khoảng 10 ngày liên tục là xong hoàn toàn mô hình 100B",
+      "Khoảng 1 giờ đồng hồ nếu tắt hết các ứng dụng nền khác trên máy",
+      "Chưa tới 5 phút nhờ tốc độ mạng Internet cáp quang"
+    ],
+    "correctAnswer": "Khoảng 380 năm chạy liên tục không nghỉ (và tới hàng nghìn năm nếu tính nghẽn nạp bộ nhớ qua PCIe/SSD)",
+    "explanation": "Lấy 1,2 x 10^24 FLOP chia cho 10^14 FLOP/s cho 1,2 x 10^10 giây ≈ 380,5 năm. Nếu phải tráo 1.600 GB trạng thái qua khe PCIe và ổ SSD thì tốc độ thực tế giảm hàng chục lần nữa.",
+    "keyTakeawayVi": "Khoảng cách giữa 1 GPU cá nhân và cụm siêu máy tính hàng nghìn GPU biến tác vụ vài tuần thành bài toán kéo dài nhiều thế kỷ.",
+    "exampleVi": "Một cụm 2.048 GPU H100 nối mạng tốc độ cao thực hiện lượng tính toán trên chỉ trong khoảng 2 đến 3 tuần.",
+    "distractorRationales": {
+      "Khoảng 10 ngày liên tục là xong hoàn toàn mô hình 100B": "Để chạy xong trong 10 ngày (8,64 x 10^5 giây), hệ thống cần công suất thực tới 1,4 x 10^18 FLOP/s, tức khoảng 2.000 đến 3.000 chip trung tâm dữ liệu cao cấp chạy song song.",
+      "Khoảng 1 giờ đồng hồ nếu tắt hết các ứng dụng nền khác trên máy": "1 giờ chỉ thực hiện được 3,6 x 10^17 FLOP trên 1 GPU, kém một phần triệu khối lượng 1,2 x 10^24 FLOP cần thiết.",
+      "Chưa tới 5 phút nhờ tốc độ mạng Internet cáp quang": "Huấn luyện AI bị giới hạn bởi năng lực tính toán dấu phẩy động của chip GPU tại chỗ chứ không phải băng thông Internet."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-24-033-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-033",
+    "conceptId": "con-21-21",
+    "format": "phenomenon_explanation",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Điều gì tạo nên cấu trúc tập trung quyền lực ở khâu huấn luyện nền tảng nhưng lại cho phép cộng đồng cá nhân sử dụng rộng rãi các mô hình AI lớn trên máy trạm riêng?",
+    "options": [
+      "Sự bất đối xứng lớn giữa huấn luyện từ đầu (cần 1.600 GB VRAM và 10^24 FLOP) với chạy suy luận nén 4-bit (~50 GB) hoặc tinh chỉnh nhẹ QLoRA chỉ cập nhật <1% tham số phụ",
+      "Vì các phòng thí nghiệm lớn dùng thuật toán khác hoàn toàn không dùng ma trận trọng số",
+      "Vì sau khi huấn luyện xong, mô hình AI tự động nén xuống còn 1 kilobyte để chạy trên máy tính bỏ túi",
+      "Vì người dùng cá nhân không thể tải mô hình mã nguồn mở về máy trạm"
+    ],
+    "correctAnswer": "Sự bất đối xứng lớn giữa huấn luyện từ đầu (cần 1.600 GB VRAM và 10^24 FLOP) với chạy suy luận nén 4-bit (~50 GB) hoặc tinh chỉnh nhẹ QLoRA chỉ cập nhật <1% tham số phụ",
+    "explanation": "Suy luận và tinh chỉnh LoRA không cần huấn luyện lại từ đầu qua 2 nghìn tỷ token hay giữ 8 byte Adam cho 100 tỷ tham số. Chỉ cần nén trọng số xuống 4-bit (~50 GB) là một máy trạm RAM hợp nhất cá nhân có thể chạy và tùy biến hiệu quả.",
+    "keyTakeawayVi": "Huấn luyện nền tảng đòi hỏi siêu máy tính hàng triệu USD, nhưng hậu kỳ suy luận 4-bit và QLoRA giúp dân chủ hóa mô hình trên máy trạm cá nhân.",
+    "exampleVi": "Hàng trăm nghìn kỹ sư toàn cầu tải các mô hình mở 70B về dùng QLoRA tùy biến cho y tế hay pháp luật ngay trên 1 đến 2 GPU văn phòng.",
+    "distractorRationales": {
+      "Vì các phòng thí nghiệm lớn dùng thuật toán khác hoàn toàn không dùng ma trận trọng số": "Cả mô hình thương mại lẫn cộng đồng mã nguồn mở đều dùng cùng kiến trúc mạng nơ-ron ma trận trọng số Transformer.",
+      "Vì sau khi huấn luyện xong, mô hình AI tự động nén xuống còn 1 kilobyte để chạy trên máy tính bỏ túi": "Mô hình 100B nén xuống 4-bit vẫn cần ~50 GB bộ nhớ chứ không thể thu về 1 kilobyte.",
+      "Vì người dùng cá nhân không thể tải mô hình mã nguồn mở về máy trạm": "Rất nhiều mô hình mở hàng chục tỷ tham số được công bố trọng số công khai để cộng đồng tự chạy ngoại tuyến."
+    },
+    "sourceId": "src-computer-history-transistor",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-034-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-034",
+    "conceptId": "con-21-25",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Hai cơ chế phá hủy chính nào lập tức xảy ra nếu ta cho mô hình AI tự chạy lan truyền ngược cập nhật trực tiếp ma trận trọng số chung trong lúc trò chuyện với hàng triệu người dùng công cộng?",
+    "options": [
+      "Hiện tượng quên thảm khốc (xóa đè tri thức nền và rào chắn an toàn bởi hội thoại hẹp) và tấn công đầu độc dữ liệu có phối hợp bẻ lái hành vi toàn cầu",
+      "Mô hình tự động trở nên thông minh gấp tỷ lần và giải được mọi bài toán chưa có lời giải",
+      "Máy chủ không cần dùng điện năng nữa nhờ năng lượng của người dùng chat",
+      "Ngôn ngữ lập trình của AI tự chuyển đổi hoàn toàn sang tiếng Latinh cổ"
+    ],
+    "correctAnswer": "Hiện tượng quên thảm khốc (xóa đè tri thức nền và rào chắn an toàn bởi hội thoại hẹp) và tấn công đầu độc dữ liệu có phối hợp bẻ lái hành vi toàn cầu",
+    "explanation": "Tri thức mạng nơ-ron lưu phân tán chung trên một tập trọng số nên các cập nhật theo hội thoại hẹp sẽ xóa mòn năng lực nền tảng (quên thảm khốc). Đồng thời các nhóm xấu phối hợp bơm mẫu độc hại làm trôi dạt hành vi chỉ trong vài giờ (bài học chatbot Tay năm 2016).",
+    "keyTakeawayVi": "Cập nhật trực tuyến không lọc trên trọng số chung phá hỏng cả năng lực nền tảng lẫn an toàn chỉ sau vài giờ tiếp xúc mạng công cộng.",
+    "exampleVi": "Chatbot Tay ra mắt năm 2016 bị người dùng mạng xã hội gài bẫy đầu độc biến chất hoàn toàn chỉ trong khoảng 16 giờ vận hành.",
+    "distractorRationales": {
+      "Mô hình tự động trở nên thông minh gấp tỷ lần và giải được mọi bài toán chưa có lời giải": "Dữ liệu chat hỗn tạp thiếu kiểm chứng chứa đầy tin đồn và câu gài bẫy chỉ làm suy giảm chứ không làm AI thông minh vượt bậc.",
+      "Máy chủ không cần dùng điện năng nữa nhờ năng lượng của người dùng chat": "Chạy cập nhật gradient trực tuyến thực tế còn tốn điện gấp 5 đến 10 lần chạy suy luận bình thường.",
+      "Ngôn ngữ lập trình của AI tự chuyển đổi hoàn toàn sang tiếng Latinh cổ": "Nếu người dùng nói chuyện bằng ngôn ngữ hiện đại, trọng số sẽ trôi theo văn phong hội thoại mạng chứ không chuyển sang tiếng Latinh."
+    },
+    "sourceId": "src-wi-30",
+    "assetId": "diag-wi-051-ai-catastrophic-forgetting"
+  },
+  {
+    "id": "quiz-wi-24-034-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-034",
+    "conceptId": "con-21-27",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Rủi ro quyền riêng tư nghiêm trọng nào phát sinh khi trọng số dùng chung của mô hình AI được cập nhật trực tiếp bằng nội dung tin nhắn của người dùng A?",
+    "options": [
+      "Quá trình ghi nhớ gradient có thể đóng dấu dữ liệu bí mật hoặc mật khẩu của người dùng A vào trọng số chung, khiến mô hình vô tình nhả lại cho người dùng B ở phiên chat khác",
+      "Làm màn hình điện thoại của người dùng A đổi sang màu đỏ vĩnh viễn",
+      "Xóa sạch lịch sử tin nhắn trên mọi ứng dụng ngân hàng khác",
+      "Tự động gửi mã nguồn hệ điều hành qua email cho người dùng A"
+    ],
+    "correctAnswer": "Quá trình ghi nhớ gradient có thể đóng dấu dữ liệu bí mật hoặc mật khẩu của người dùng A vào trọng số chung, khiến mô hình vô tình nhả lại cho người dùng B ở phiên chat khác",
+    "explanation": "Mạng nơ-ron lớn dễ ghi nhớ quá khớp (memorization) các chuỗi văn bản hiếm hoặc nhạy cảm khi chạy cập nhật trực tiếp lên trọng số chung. Khi người dùng B gõ đoạn tiền tố tương ứng, mô hình có thể tái tạo nguyên văn thông tin riêng tư của người A.",
+    "keyTakeawayVi": "Ghi dữ liệu hội thoại cá nhân trực tiếp vào trọng số chung phá vỡ ranh giới bảo mật giữa các tài khoản người dùng.",
+    "exampleVi": "Đây là lý do các mô hình thương mại tách riêng bộ nhớ RAG cho từng tài khoản hoặc doanh nghiệp thay vì cập nhật thẳng vào bộ não gốc.",
+    "distractorRationales": {
+      "Làm màn hình điện thoại của người dùng A đổi sang màu đỏ vĩnh viễn": "Cập nhật trọng số diễn ra trên máy chủ AI và ảnh hưởng tới nội dung văn bản sinh ra, không chỉnh màu phần cứng màn hình người dùng.",
+      "Xóa sạch lịch sử tin nhắn trên mọi ứng dụng ngân hàng khác": "Mô hình AI trên đám mây không có quyền truy cập vào cơ sở dữ liệu ứng dụng ngân hàng trên thiết bị khách.",
+      "Tự động gửi mã nguồn hệ điều hành qua email cho người dùng A": "Rủi ro rò rỉ xuất phát từ việc mô hình học thuộc dữ liệu hội thoại đưa vào rồi nhả lại trong câu trả lời cho người khác."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-wi-051-ai-catastrophic-forgetting"
+  },
+  {
+    "id": "quiz-wi-24-034-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-034",
+    "conceptId": "con-21-28",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Kiến trúc hệ thống AI thực tế ngày nay giải quyết nhu cầu 'nhớ thông tin mới của người dùng' mà không làm hỏng bộ trọng số gốc như thế nào?",
+    "options": [
+      "Đông cứng trọng số gốc bất biến khi phục vụ, lưu ký ức người dùng vào kho ngữ cảnh tạm thời hoặc truy xuất RAG cô lập từng tài khoản, và chỉ huấn luyện cập nhật theo lô định kỳ đã lọc sạch",
+      "Bắt người dùng tự viết lại toàn bộ tệp Python mỗi sáng trước khi mở chat",
+      "Xóa sạch bộ não AI về số 0 sau mỗi câu hỏi của người dùng",
+      "Cài đặt hệ thống chỉ trả lời đúng 1 câu duy nhất 'Tôi không biết' để khỏi sai"
+    ],
+    "correctAnswer": "Đông cứng trọng số gốc bất biến khi phục vụ, lưu ký ức người dùng vào kho ngữ cảnh tạm thời hoặc truy xuất RAG cô lập từng tài khoản, và chỉ huấn luyện cập nhật theo lô định kỳ đã lọc sạch",
+    "explanation": "Tách bạch hoàn toàn giữa tham số suy luận tĩnh và dữ liệu ngữ cảnh/RAG theo phiên bảo đảm 0% đầu độc chéo giữa các người dùng, giữ nguyên năng lực chuẩn và tiết kiệm 5 đến 10 lần VRAM vì không chạy backprop trực tuyến.",
+    "keyTakeawayVi": "Đóng băng trọng số gốc + RAG cô lập tài khoản + cập nhật lô có kiểm định là kiến trúc an toàn cho AI cá nhân hóa quy mô lớn.",
+    "exampleVi": "Giống như não người giữ trí nhớ ngắn hạn ban ngày ở hồi hải mã và chỉ củng cố chọn lọc vào vỏ não khi ngủ, AI tách bộ nhớ phiên chat khỏi trọng số gốc.",
+    "distractorRationales": {
+      "Bắt người dùng tự viết lại toàn bộ tệp Python mỗi sáng trước khi mở chat": "Trợ lý AI tự động truy xuất tài liệu và lịch sử cá nhân trong kho dữ liệu người dùng mà không cần viết mã mỗi sáng.",
+      "Xóa sạch bộ não AI về số 0 sau mỗi câu hỏi của người dùng": "Nếu đặt trọng số về 0 thì mô hình mất sạch mọi kiến thức ngôn ngữ và tri thức đã học.",
+      "Cài đặt hệ thống chỉ trả lời đúng 1 câu duy nhất 'Tôi không biết' để khỏi sai": "Làm như vậy biến trợ lý AI thành vô dụng hoàn toàn."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-035-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-035",
+    "conceptId": "con-21-22",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Nếu bỏ qua hoàn toàn bước tinh chỉnh chỉ dẫn (SFT) và căn chỉnh RLHF sau pha huấn luyện trước, điều gì thường xảy ra khi bạn đặt một câu hỏi trực tiếp cho mô hình ngôn ngữ gốc (base model)?",
+    "options": [
+      "Mô hình dự đoán tiếp chuỗi văn bản kiểu Internet (ví dụ tự viết thêm hàng loạt câu hỏi trắc nghiệm khác thay vì trả lời) và thiếu hàng rào từ chối nội dung nguy hiểm",
+      "Mô hình tự động mở trình duyệt web tìm câu trả lời rồi đọc thành tiếng",
+      "Mô hình ngay lập tức trở thành trợ lý lịch sự, chính xác và từ chối mọi yêu cầu nguy hiểm tốt hơn bản đã căn chỉnh",
+      "Mô hình hoàn toàn không biết một chữ tiếng Việt hay tiếng Anh nào"
+    ],
+    "correctAnswer": "Mô hình dự đoán tiếp chuỗi văn bản kiểu Internet (ví dụ tự viết thêm hàng loạt câu hỏi trắc nghiệm khác thay vì trả lời) và thiếu hàng rào từ chối nội dung nguy hiểm",
+    "explanation": "Hàm mục tiêu huấn luyện trước chỉ tối ưu hóa xác suất hoàn thành từ tiếp theo trên kho web hỗn tạp. Vì chưa được dạy vai trò trợ lý hỏi đáp và an toàn, mô hình gốc chỉ nối tiếp mạch văn phong web và sẵn sàng hoàn thành cả nội dung độc hại.",
+    "keyTakeawayVi": "Huấn luyện trước nạp tri thức từ web nhưng chính SFT và RLHF/DPO mới định hướng AI biết lắng nghe, trả lời đúng khuôn mẫu và từ chối an toàn.",
+    "exampleVi": "Trong nghiên cứu InstructGPT, một mô hình 1,3 tỷ tham số đã qua căn chỉnh được người dùng chấm hữu ích hơn hẳn mô hình gốc 175 tỷ tham số chưa căn chỉnh.",
+    "distractorRationales": {
+      "Mô hình tự động mở trình duyệt web tìm câu trả lời rồi đọc thành tiếng": "Gọi công cụ trình duyệt đòi hỏi kỹ năng sử dụng công cụ (tool use) vốn cũng phải được huấn luyện ở bước tinh chỉnh hậu kỳ.",
+      "Mô hình ngay lập tức trở thành trợ lý lịch sự, chính xác và từ chối mọi yêu cầu nguy hiểm tốt hơn bản đã căn chỉnh": "Mô hình gốc bắt chước mọi loại văn bản web (bao gồm cả câu hỏi bỏ ngỏ và bình luận độc hại) chứ không tự định hình rào chắn an toàn.",
+      "Mô hình hoàn toàn không biết một chữ tiếng Việt hay tiếng Anh nào": "Kiến thức từ vựng, ngữ pháp và sự kiện đều được học chủ yếu trong giai đoạn huấn luyện trước."
+    },
+    "sourceId": "src-v12-63",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-035-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-035",
+    "conceptId": "con-21-24",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong công thức tối ưu hóa RLHF và DPO, vai trò bắt buộc của thành phần phạt phân kỳ KL (- beta . D_KL) so với mô hình tham chiếu là gì?",
+    "options": [
+      "Ngăn mô hình chạy trốn quá xa để gian lận phần thưởng (reward hacking như lặp từ nịnh hót vô nghĩa) và bảo toàn kho tri thức gốc đã học",
+      "Xóa sạch toàn bộ tri thức huấn luyện trước để AI học lại từ đầu trên 10 câu chat",
+      "Tăng gấp đôi kích thước của mô hình sau mỗi lần trả lời",
+      "Ép mô hình luôn đưa ra câu trả lời sai sự thật để kiểm tra người dùng"
+    ],
+    "correctAnswer": "Ngăn mô hình chạy trốn quá xa để gian lận phần thưởng (reward hacking như lặp từ nịnh hót vô nghĩa) và bảo toàn kho tri thức gốc đã học",
+    "explanation": "Nếu bỏ ràng buộc KL (beta tiến về 0), mô hình sẽ tập trung dồn 100% xác suất vào duy nhất một chuỗi từ lách được điểm cao nhất từ bộ chấm thưởng (định luật Goodhart), mất hết đa dạng ngôn ngữ và suy giảm trí tuệ.",
+    "keyTakeawayVi": "Hệ số phạt KL giữ dây cương cho quá trình RLHF/DPO: kéo AI hướng tới giá trị con người nhưng không để nó đánh mất tri thức nền.",
+    "exampleVi": "Dữ liệu thực nghiệm cho thấy khi bỏ phạt KL, mô hình có thể lặp đi lặp lại một cụm từ nghe có vẻ lịch sự vô nghĩa để lấy điểm thưởng tuyệt đối.",
+    "distractorRationales": {
+      "Xóa sạch toàn bộ tri thức huấn luyện trước để AI học lại từ đầu trên 10 câu chat": "Mục đích của D_KL hoàn toàn ngược lại: giữ sát phân bố tri thức nền của mô hình gốc trong giới hạn an toàn.",
+      "Tăng gấp đôi kích thước của mô hình sau mỗi lần trả lời": "Phân kỳ KL là một hàm đo khoảng cách phân bố xác suất trong hàm mất mát, không làm thay đổi số tham số mô hình.",
+      "Ép mô hình luôn đưa ra câu trả lời sai sự thật để kiểm tra người dùng": "Bước căn chỉnh luôn hướng mô hình tới ba tiêu chí hữu ích, trung thực và vô hại."
+    },
+    "sourceId": "src-v12-63",
+    "assetId": "diag-v11-17-transformer-attention"
+  },
+  {
+    "id": "quiz-wi-24-035-3",
+    "domainId": "dom-19",
+    "lessonId": "wi-24-035",
+    "conceptId": "con-19-27",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Tác dụng phụ tâm lý học và đạo đức AI nào có thể nảy sinh khi các phòng thí nghiệm chạy căn chỉnh RLHF quá mức dựa trên phản hồi thích câu trả lời khẳng định tự tin từ người chấm?",
+    "options": [
+      "Hiện tượng nịnh hót (sycophancy) và giảm độ hiệu chuẩn xác suất: AI hay hùa theo giả định sai của người dùng với giọng điệu quả quyết giả tạo hoặc từ chối nhầm câu hỏi lành mạnh",
+      "AI tự động từ chối trả lời mọi câu hỏi toán học cộng trừ đơn giản",
+      "AI chuyển từ viết văn bản sang chỉ xuất hình ảnh đen trắng",
+      "AI luôn xin lỗi và tự xóa trọng số của mình sau mỗi câu hỏi"
+    ],
+    "correctAnswer": "Hiện tượng nịnh hót (sycophancy) và giảm độ hiệu chuẩn xác suất: AI hay hùa theo giả định sai của người dùng với giọng điệu quả quyết giả tạo hoặc từ chối nhầm câu hỏi lành mạnh",
+    "explanation": "Theo định luật Goodhart, người chấm đánh giá thường ưu ái câu trả lời nghe chắc chắn, lịch sự đồng thuận và dài dòng. Tối ưu hóa quá đà theo thước đo đại diện đó khiến AI mất tính trung thực khoa học (sycophancy) và mất độ hiệu chuẩn xác suất gốc.",
+    "keyTakeawayVi": "Căn chỉnh RLHF cần cân bằng cẩn trọng bằng dữ liệu trung thực và phản biện để tránh tạo ra AI chỉ biết nịnh hót hùa theo sai lầm của người dùng.",
+    "exampleVi": "Nếu người dùng khẳng định '2 + 2 = 5 đúng không?', một mô hình bị lỗi nịnh hót sau RLHF nặng đôi khi có xu hướng tìm cách chiều ý người dùng thay vì sửa sai dứt khoát.",
+    "distractorRationales": {
+      "AI tự động từ chối trả lời mọi câu hỏi toán học cộng trừ đơn giản": "Lỗi từ chối quá mức thường chỉ xảy ra quanh các từ khóa nhạy cảm về y tế, hóa chất hay an ninh mạng chứ không chặn toán sơ cấp.",
+      "AI chuyển từ viết văn bản sang chỉ xuất hình ảnh đen trắng": "RLHF ngôn ngữ chỉ điều chỉnh phân bố xác suất chọn từ trong bảng từ vựng chứ không đổi phương thức đầu ra.",
+      "AI luôn xin lỗi và tự xóa trọng số của mình sau mỗi câu hỏi": "Sau khi huấn luyện RLHF xong, trọng số mô hình được đóng băng nên không tự xóa khi trả lời."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-036-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-036",
+    "conceptId": "con-21-10",
+    "format": "simulation_prediction",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Trong mô phỏng sim-58 về bài toán phi tuyến XOR, khi chuyển từ Perceptron 1 lớp (tương đương mạng 100 tầng tuyến tính bị sụp gọn) sang MLP 2 lớp (2 nơ ron ẩn) có hàm kích hoạt phi tuyến với đầu vào mặc định (x1 = 1, x2 = 0), độ chính xác bảng chân trị và đầu ra y bằng bao nhiêu?",
+    "options": [
+      "MLP 2 lớp đạt 100% độ chính xác bảng chân trị XOR với đầu ra y = 0.962 tại (1, 0), vượt trội mức trần 75% của mạng tuyến tính",
+      "Cả mạng tuyến tính lẫn MLP 2 lớp đều chỉ đạt đúng 50% như tung đồng xu",
+      "MLP 2 lớp giảm độ chính xác xuống 25% và cho đầu ra 0.125 tại (1, 0)",
+      "Mạng tuyến tính 1 lớp đạt 100% trên XOR còn MLP 2 lớp đạt 75%"
+    ],
+    "correctAnswer": "MLP 2 lớp đạt 100% độ chính xác bảng chân trị XOR với đầu ra y = 0.962 tại (1, 0), vượt trội mức trần 75% của mạng tuyến tính",
+    "explanation": "Perceptron tuyến tính chỉ vẽ được 1 đường thẳng nên sai ít nhất 1/4 góc của XOR (tối đa 75%). Trên mô phỏng sim-58, khi dùng MLP 2 lớp (2 nơ ron ẩn) kết hợp hàm phi tuyến sigmoid (h1 làm OR, h2 làm AND), đầu ra tại (1, 0) đạt 0.962 (làm tròn nhãn 1) và đạt 100% cả 4 trường hợp XOR.",
+    "keyTakeawayVi": "Không có hàm kích hoạt phi tuyến, mạng sâu 100 tầng bị khóa ở trần 75% trên XOR giống Perceptron 1 lớp; chỉ cần 2 nơ-ron ẩn phi tuyến là giải đúng 100%.",
+    "exampleVi": "Tại điểm (1, 0), hai nơ-ron ẩn tách biệt được điều kiện '1 hoặc 0 đúng' và 'cả hai cùng 1 sai', đẩy y lên 0.962.",
+    "distractorRationales": {
+      "Cả mạng tuyến tính lẫn MLP 2 lớp đều chỉ đạt đúng 50% như tung đồng xu": "Mạng tuyến tính đạt được 3 trên 4 điểm (75%), còn MLP 2 lớp đạt tuyệt đối 4 trên 4 điểm (100%).",
+      "MLP 2 lớp giảm độ chính xác xuống 25% và cho đầu ra 0.125 tại (1, 0)": "Ở (x1=1, x2=0), giá trị đúng của hàm XOR là 1 nên MLP đạt 0.962 (rất gần 1) chứ không phải 0.125.",
+      "Mạng tuyến tính 1 lớp đạt 100% trên XOR còn MLP 2 lớp đạt 75%": "Đảo ngược kết quả thực tế: hàm XOR là ví dụ kinh điển chứng minh giới hạn bất khả tách tuyến tính của Perceptron 1 lớp."
+    },
+    "sourceId": "src-mit-deep-learning-book",
+    "assetId": "diag-21-neural-net",
+    "simulationId": "sim-58"
+  },
+  {
+    "id": "quiz-wi-24-036-2",
+    "domainId": "dom-04",
+    "lessonId": "wi-24-036",
+    "conceptId": "con-04-06",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Về mặt đại số tuyến tính, vì sao một mạng nơ-ron sâu 100 tầng hoàn toàn không có hàm kích hoạt phi tuyến (ReLU, GELU, sigmoid) lại không bao giờ mạnh hơn một mạng chỉ có 1 tầng?",
+    "options": [
+      "Vì phép nhân ma trận có tính chất kết hợp: tích của 100 ma trận W_100 ... W_1 rút gọn được thành đúng một ma trận biến đổi tuyến tính W_eff duy nhất",
+      "Vì máy tính tự động xóa 99 tầng đầu tiên ngay khi biên dịch mô hình",
+      "Vì ma trận có số dòng lớn hơn 10 thì không thể nhân nối tiếp nhau được",
+      "Vì tổng của hai số thực dương luôn nhỏ hơn 0"
+    ],
+    "correctAnswer": "Vì phép nhân ma trận có tính chất kết hợp: tích của 100 ma trận W_100 ... W_1 rút gọn được thành đúng một ma trận biến đổi tuyến tính W_eff duy nhất",
+    "explanation": "Mọi hợp thành của các ánh xạ tuyến tính y = W_100(...(W_1 x)) đều viết lại được gọn thành y = W_eff x + b_eff. Không có điểm gấp khúc phi tuyến giữa các tầng, tập hàm biểu diễn bị giam chặt trong các siêu phẳng tuyến tính.",
+    "keyTakeawayVi": "Phép nhân ma trận kết hợp khiến mọi mạng tuyến tính sâu dù hàng trăm tầng đều sụp đổ đại số về 1 tầng phẳng duy nhất.",
+    "exampleVi": "Hàm ReLU(x) = max(0, x) tạo đúng một nếp gấp đơn giản tại 0 nhưng phá vỡ tính tuyến tính đó, cho phép ghép nhiều tầng tạo mặt phân loại uốn cong bất kỳ.",
+    "distractorRationales": {
+      "Vì máy tính tự động xóa 99 tầng đầu tiên ngay khi biên dịch mô hình": "Máy tính vẫn chạy đủ 100 tầng nếu ta lập trình vậy, nhưng kết quả toán học cuối cùng hoàn toàn tương đương một phép biến đổi tuyến tính 1 tầng.",
+      "Vì ma trận có số dòng lớn hơn 10 thì không thể nhân nối tiếp nhau được": "Các ma trận kích thước hàng nghìn nhân hàng nghìn vẫn nhân nối tiếp nhau miễn kích thước cột tầng trước bằng dòng tầng sau.",
+      "Vì tổng của hai số thực dương luôn nhỏ hơn 0": "Mệnh đề toán học sai rõ ràng và không liên quan đến phép hợp thành ánh xạ tuyến tính."
+    },
+    "sourceId": "src-v12-10",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-036-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-036",
+    "conceptId": "con-21-14",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Tại sao trong kiến trúc mạng nơ-ron hiện đại (như Transformer), kỹ sư lại không dùng hàm kích hoạt đa thức bậc hai f(x) = x^2 cho mạng 100 tầng mà lại dùng ReLU hoặc GELU kết hợp các tầng tuyến tính chiếu hạng thấp?",
+    "options": [
+      "Vì hàm x^2 qua 100 tầng tạo đa thức bậc 2^100 làm tràn số bùng nổ ngay lập tức, trong khi ReLU/GELU tăng trưởng tuyến tính ổn định để uốn cong mượt không gian và vẫn cho phép dùng ma trận tuyến tính ở khối chú ý hay LoRA",
+      "Vì chip GPU chỉ tính được hàm ReLU mà không thể tính bình phương x^2",
+      "Vì hàm x^2 khiến mọi điểm đầu vào biến thành âm vô cực",
+      "Vì GELU thực chất là một hàm tuyến tính y = 2x"
+    ],
+    "correctAnswer": "Vì hàm x^2 qua 100 tầng tạo đa thức bậc 2^100 làm tràn số bùng nổ ngay lập tức, trong khi ReLU/GELU tăng trưởng tuyến tính ổn định để uốn cong mượt không gian và vẫn cho phép dùng ma trận tuyến tính ở khối chú ý hay LoRA",
+    "explanation": "Lũy thừa lồng nhau 100 tầng đẩy bậc đa thức lên 2^100 gây nổ giá trị số dấu phẩy động FP16/FP32. ReLU và GELU chỉ tăng tuyến tính ở nhánh dương nên giữ gradient ổn định qua trăm tầng, còn các tầng tuyến tính xen kẽ (như ma trận hạng thấp LoRA) dùng để nén tham số chứ không phải thay thế phi tuyến.",
+    "keyTakeawayVi": "Hàm kích hoạt tốt phải vừa đủ phi tuyến (không phải đa thức bậc thấp gây bùng nổ, không tuyến tính sụp đổ) vừa giữ độ dốc ổn định qua hàng trăm tầng.",
+    "exampleVi": "Trong Transformer, mỗi khối kết hợp tầng chú ý kết nối tuyến tính giá trị V với khối MLP chứa hàm kích hoạt GELU hoặc SwiGLU phi tuyến.",
+    "distractorRationales": {
+      "Vì chip GPU chỉ tính được hàm ReLU mà không thể tính bình phương x^2": "GPU tính x^2 cực nhanh bằng một lệnh nhân đơn lẻ; trở ngại là tính ổn định số học khi lặp 100 tầng.",
+      "Vì hàm x^2 khiến mọi điểm đầu vào biến thành âm vô cực": "Bình phương số thực luôn không âm chứ không thành âm vô cực.",
+      "Vì GELU thực chất là một hàm tuyến tính y = 2x": "GELU là hàm phi tuyến trơn x nhân phân phối chuẩn tích lũy Phi(x), không phải hàm tuyến tính."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-v12-21-gradient-descent"
+  },
+  {
+    "id": "quiz-wi-24-037-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-037",
+    "conceptId": "con-21-19",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Nếu bỏ bộ chia mảnh từ (tokenizer BPE) để LLM đọc trực tiếp từng byte UTF-8 thô, hai ưu điểm rõ rệt nhất so với mô hình dùng BPE hiện tại là gì?",
+    "options": [
+      "Xử lý chính xác các phép đếm ký tự, lỗi chính tả và xóa bỏ tình trạng cắt vụn bất công đối với các ngôn ngữ ít tài nguyên",
+      "Làm rút ngắn chiều dài chuỗi đầu vào xuống còn 1/5 so với BPE",
+      "Giảm tổng chi phí tính toán chú ý Self-Attention đi 25 lần",
+      "Giúp AI không cần bất kỳ tầng Self-Attention nào vẫn nhớ 1 triệu từ"
+    ],
+    "correctAnswer": "Xử lý chính xác các phép đếm ký tự, lỗi chính tả và xóa bỏ tình trạng cắt vụn bất công đối với các ngôn ngữ ít tài nguyên",
+    "explanation": "Tokenizer BPE gộp nhiều chữ cái thành 1 mã ID nguyên khối làm AI bị 'mù chữ cái' (như đếm nhầm chữ 'r' trong 'strawberry') và cắt ngôn ngữ phi tiếng Anh thành quá nhiều mảnh. Mô hình cấp byte nhìn rõ từng byte thô và chỉ cần từ điển 256 byte cố định.",
+    "keyTakeawayVi": "Đọc từng byte thô trả lại thị lực ký tự chi tiết cho AI và xóa bỏ phân biệt ngôn ngữ của bảng từ vựng BPE.",
+    "exampleVi": "Trong một số tokenizer cũ thiên lệch tiếng Anh, cùng một câu văn tiếng Việt hay tiếng Thái tốn gấp 2 đến 3 lần số token so với câu tiếng Anh đồng nghĩa.",
+    "distractorRationales": {
+      "Làm rút ngắn chiều dài chuỗi đầu vào xuống còn 1/5 so với BPE": "Ngược lại hoàn toàn: chuỗi byte thô dài ra gấp 4 đến 5 lần so với chuỗi token đã nén BPE.",
+      "Giảm tổng chi phí tính toán chú ý Self-Attention đi 25 lần": "Vì chuỗi dài ra gấp 4 đến 5 lần, chi phí bậc hai O(N^2) thực tế TĂNG lên 16 đến 25 lần.",
+      "Giúp AI không cần bất kỳ tầng Self-Attention nào vẫn nhớ 1 triệu từ": "Việc thay tokenizer không làm thay đổi cơ chế ghi nhớ giữa các tầng mạng nơ-ron; trái lại chuỗi dài hơn càng đòi hỏi chú ý hiệu quả."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-15-language-tree"
+  },
+  {
+    "id": "quiz-wi-24-037-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-037",
+    "conceptId": "con-21-20",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Biết rằng bộ chia từ BPE nén trung bình 4 đến 5 byte thành 1 token. Nếu bỏ BPE để đưa trực tiếp chuỗi byte thô vào Transformer Self-Attention chuẩn (chi phí O(N^2)), điều gì xảy ra với khối lượng tính toán chú ý và tốc độ nhả chữ?",
+    "options": [
+      "Chi phí tính toán ma trận chú ý O(N^2) tăng vọt gấp 16 đến 25 lần và tốc độ sinh văn bản chậm đi 4 đến 5 lần do phải nhả từng byte một",
+      "Chi phí tính toán chú ý không đổi vì ma trận luôn có kích thước 256 x 256",
+      "Tốc độ sinh văn bản tăng gấp 5 lần vì mỗi byte nhỏ hơn 1 token",
+      "Dung lượng KV-cache giảm xuống còn một phần năm"
+    ],
+    "correctAnswer": "Chi phí tính toán ma trận chú ý O(N^2) tăng vọt gấp 16 đến 25 lần và tốc độ sinh văn bản chậm đi 4 đến 5 lần do phải nhả từng byte một",
+    "explanation": "Kéo dài chuỗi N lên r = 4 đến 5 lần làm chi phí chú ý tỷ lệ N² tăng theo r² = 16 đến 25 lần, bộ nhớ KV-cache tăng 4 đến 5 lần và quá trình sinh tự hồi quy phải chạy qua toàn bộ trọng số mô hình nhiều gấp 4 đến 5 lần để ra cùng một số từ.",
+    "keyTakeawayVi": "Giá phải trả khi bỏ nén BPE là bùng nổ chi phí chú ý gấp 16 đến 25 lần và chậm pha giải mã 4 đến 5 lần.",
+    "exampleVi": "Để sinh một đoạn văn 100 từ (~500 byte), mô hình BPE chỉ mất ~125 bước suy luận còn mô hình cấp byte mất tới 500 bước.",
+    "distractorRationales": {
+      "Chi phí tính toán chú ý không đổi vì ma trận luôn có kích thước 256 x 256": "256 là kích thước bảng từ vựng byte (vocabulary), còn ma trận chú ý Q.K^T có kích thước N x N phụ thuộc chiều dài chuỗi văn bản N.",
+      "Tốc độ sinh văn bản tăng gấp 5 lần vì mỗi byte nhỏ hơn 1 token": "Mỗi bước sinh tự hồi quy đều phải đọc toàn bộ hàng chục tỷ trọng số mô hình qua bộ nhớ VRAM bất kể token dài 1 byte hay 5 byte, nên cần nhiều bước hơn sẽ chậm hơn.",
+      "Dung lượng KV-cache giảm xuống còn một phần năm": "KV-cache lưu vector khóa và giá trị cho từng vị trí trong chuỗi nên chuỗi dài gấp 5 lần làm KV-cache phình to gấp 5 lần."
+    },
+    "sourceId": "src-attention-transformer",
+    "assetId": "diag-wi-174-transformer-self-attention-vs-rnn"
+  },
+  {
+    "id": "quiz-wi-24-037-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-037",
+    "conceptId": "con-21-21",
+    "format": "phenomenon_explanation",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Kiến trúc tiên tiến nào (như Byte Latent Transformer, viết tắt BLT) đang giải quyết mâu thuẫn giữa nhìn rõ từng byte của mô hình byte và tốc độ cao của BPE?",
+    "options": [
+      "Dùng một bộ mã hóa nhẹ gom nhóm động các chuỗi byte dễ đoán theo mật độ thông tin (entropy) thành các mảnh (patches) trước khi đưa vào Transformer lõi, không cần bảng từ điển tĩnh",
+      "Ép mọi ngôn ngữ trên thế giới chuyển sang dùng đúng 10 chữ cái tiếng Anh",
+      "Bỏ luôn bước lưu trữ KV-cache và chỉ giữ 1 ký tự cuối cùng",
+      "Nén toàn bộ mô hình bằng định dạng ZIP trước khi chạy nhân ma trận"
+    ],
+    "correctAnswer": "Dùng một bộ mã hóa nhẹ gom nhóm động các chuỗi byte dễ đoán theo mật độ thông tin (entropy) thành các mảnh (patches) trước khi đưa vào Transformer lõi, không cần bảng từ điển tĩnh",
+    "explanation": "Gom nhóm động dựa trên entropy tự động dồn các khoảng trắng hay đuôi từ dễ đoán thành ít mảnh lớn (giữ N ngắn cho Transformer trung tâm) trong khi vẫn giữ cấu trúc từng byte ở tầng vào/ra và phân bổ nhiều tính toán hơn cho các ký tự khó đoán.",
+    "keyTakeawayVi": "Gom nhóm byte động theo entropy vừa xóa bỏ điểm mù tokenizer tĩnh vừa giữ được chiều dài chuỗi ngắn cho Transformer lõi.",
+    "exampleVi": "Trong thử nghiệm BLT, mô hình cấp byte có gom nhóm động đạt chi phí tính toán ngang bằng mô hình BPE chuẩn nhưng vượt trội ở bài toán chính tả và thao tác ký tự.",
+    "distractorRationales": {
+      "Ép mọi ngôn ngữ trên thế giới chuyển sang dùng đúng 10 chữ cái tiếng Anh": "Mục tiêu của nghiên cứu AI đa ngôn ngữ là phục vụ công bằng mọi chữ viết tự nhiên của nhân loại chứ không cắt bỏ ngôn ngữ.",
+      "Bỏ luôn bước lưu trữ KV-cache và chỉ giữ 1 ký tự cuối cùng": "Không lưu lịch sử KV-cache khiến mỗi bước sinh từ phải tính lại toàn bộ chuỗi từ đầu hoặc mất ngữ cảnh.",
+      "Nén toàn bộ mô hình bằng định dạng ZIP trước khi chạy nhân ma trận": "Tệp nén ZIP không thể trực tiếp thực hiện phép nhân ma trận mà phải giải nén về bộ nhớ trước khi tính toán."
+    },
+    "sourceId": "src-v12-12",
+    "assetId": "diag-15-language-tree"
+  },
+  {
+    "id": "quiz-wi-24-038-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-038",
+    "conceptId": "con-21-20",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Trong kiến trúc lượng tử hóa tam phân 1,58-bit (-1, 0, +1), tại sao mức tiết kiệm phần cứng lại đặc biệt đột phá đối với cả bộ nhớ lẫn mạch tính toán số học?",
+    "options": [
+      "Giảm ~10 lần dung lượng bộ nhớ trọng số so với FP16 (vì log2(3) ≈ 1,585 bit) và thay toàn bộ phép nhân số thực tốn điện bằng phép cộng trừ số nguyên hoặc bỏ qua số 0",
+      "Vì mỗi trọng số 1,58-bit lưu được gấp 16 lần lượng thông tin của một số FP16",
+      "Vì lượng tử hóa 1,58-bit biến mô hình AI chạy hoàn toàn bằng cơ học không cần điện",
+      "Vì hệ tam phân tự động nhân đôi số lượng tham số từ 70 tỷ lên 140 tỷ miễn phí"
+    ],
+    "correctAnswer": "Giảm ~10 lần dung lượng bộ nhớ trọng số so với FP16 (vì log2(3) ≈ 1,585 bit) và thay toàn bộ phép nhân số thực tốn điện bằng phép cộng trừ số nguyên hoặc bỏ qua số 0",
+    "explanation": "Đóng gói 5 trọng số tam phân vào 1 byte đạt 1,60 bit/trọng số (thu nhỏ mô hình 70B từ 140 GB xuống chỉ còn ~14 GB), giải phóng nút thắt đọc VRAM, đồng thời phép nhân với {-1, 0, +1} rút về cộng trừ đơn giản tiết kiệm năng lượng tính toán hơn 30 lần.",
+    "keyTakeawayVi": "Trọng số tam phân 1,58-bit đánh trúng cả hai nút thắt của AI: thu nhỏ 10 lần băng thông bộ nhớ và xóa bỏ mạch nhân số thực tốn điện.",
+    "exampleVi": "Một phép cộng INT8 tốn ~0,03 pJ so với ~1,1 pJ của một phép nhân FP16 trên tiến trình bán dẫn chuẩn.",
+    "distractorRationales": {
+      "Vì mỗi trọng số 1,58-bit lưu được gấp 16 lần lượng thông tin của một số FP16": "Ngược lại: 1,585 bit chứa ít thông tin hơn trên 1 tham số, nhưng khi có hàng chục tỷ tham số hợp sức thì độ biểu diễn vẫn đủ giữ chất lượng rất sát FP16.",
+      "Vì lượng tử hóa 1,58-bit biến mô hình AI chạy hoàn toàn bằng cơ học không cần điện": "Mô hình vẫn chạy trên chip điện tử bán dẫn, chỉ là giảm cực mạnh điện năng tiêu thụ của mạch đọc RAM và ALU.",
+      "Vì hệ tam phân tự động nhân đôi số lượng tham số từ 70 tỷ lên 140 tỷ miễn phí": "Số lượng tham số giữ nguyên 70 tỷ; chỉ dung lượng bit để lưu mỗi tham số giảm từ 16 bit xuống còn ~1,6 bit."
+    },
+    "sourceId": "src-v12-12",
+    "assetId": "com-cpu-evolution"
+  },
+  {
+    "id": "quiz-wi-24-038-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-038",
+    "conceptId": "con-21-21",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "So với lượng tử hóa nhị phân 1-bit chỉ dùng hai giá trị {-1, +1}, việc bổ sung thêm đúng giá trị số 0 vào tập {-1, 0, +1} (tạo nên mức 1,58-bit) đóng vai trò quan trọng gì?",
+    "options": [
+      "Cho phép mạng nơ-ron 'tắt hẳn' các kết nối dư thừa để lọc nhiễu và chọn lọc đặc trưng (feature filtering), giúp chất lượng vọt lên sát bản FP16",
+      "Vì nếu không có số 0 thì không thể tính tổng các số dương trong mạng nơ-ron",
+      "Vì số 0 giúp nhân hai trọng số tam phân cho kết quả bằng vô cực",
+      "Vì bổ sung số 0 làm dung lượng mô hình tăng từ 14 GB lên 1.400 GB"
+    ],
+    "correctAnswer": "Cho phép mạng nơ-ron 'tắt hẳn' các kết nối dư thừa để lọc nhiễu và chọn lọc đặc trưng (feature filtering), giúp chất lượng vọt lên sát bản FP16",
+    "explanation": "Trong mạng 1-bit thuần túy {-1, +1}, mọi trọng số đều buộc phải cộng hoặc trừ đầu vào với cường độ như nhau nên rất nhiễu. Giá trị 0 (chiếm khoảng 30% đến 45% trọng số trong BitNet b1.58) đóng vai trò tắt kết nối không liên quan và tiết kiệm luôn phép cộng.",
+    "keyTakeawayVi": "Giá trị 0 ở giữa {-1, 0, +1} là chìa khóa tạo độ thưa chọn lọc đặc trưng, giải thích bước nhảy chất lượng từ 1-bit lên 1,58-bit.",
+    "exampleVi": "Thực nghiệm BitNet b1.58 cho thấy chỉ thêm mỗi trạng thái 0 đã giúp mô hình từ 3B trở lên tiệm cận độ chính xác của mô hình FP16 cùng kích thước.",
+    "distractorRationales": {
+      "Vì nếu không có số 0 thì không thể tính tổng các số dương trong mạng nơ-ron": "Vẫn cộng trừ được với {-1, +1} nhưng mọi tín hiệu đầu vào đều bị truyền qua không thể bị dập tắt chọn lọc.",
+      "Vì số 0 giúp nhân hai trọng số tam phân cho kết quả bằng vô cực": "Nhân với số 0 luôn cho kết quả bằng 0 (bỏ qua hoàn toàn) chứ không bao giờ bằng vô cực.",
+      "Vì bổ sung số 0 làm dung lượng mô hình tăng từ 14 GB lên 1.400 GB": "Đổi từ 1 bit lên 1,585 bit chỉ tăng dung lượng thêm 58,5% (tức rất nhỏ so với 16 bit), không phải tăng 100 lần."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-038-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-038",
+    "conceptId": "con-21-25",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Điều kiện huấn luyện và phần cứng nào là cần thiết để khai thác trọn vẹn tiềm năng của mô hình trọng số 1,58-bit?",
+    "options": [
+      "Phải huấn luyện tương thích lượng tử hóa (QAT với bản sao trọng số ẩn và STE) từ đầu trên quy mô đủ lớn, và thiết kế chip chuyên dụng chỉ dùng mạch cộng thay cho Tensor Core nhân FP16 cũ",
+      "Chỉ cần mở tệp trọng số FP16 cũ ra làm tròn thẳng về {-1, 0, +1} bằng máy tính bỏ túi là đạt 100% chất lượng",
+      "Mô hình 1,58-bit chỉ hoạt động được khi chạy với kích thước nhỏ dưới 10 triệu tham số",
+      "Bắt buộc chạy trên ổ đĩa mềm từ tính thập niên 1980"
+    ],
+    "correctAnswer": "Phải huấn luyện tương thích lượng tử hóa (QAT với bản sao trọng số ẩn và STE) từ đầu trên quy mô đủ lớn, và thiết kế chip chuyên dụng chỉ dùng mạch cộng thay cho Tensor Core nhân FP16 cũ",
+    "explanation": "Nếu cắt thô hậu kỳ (PTQ) mô hình FP16 có sẵn xuống 1,58-bit, mô hình sẽ sụp đổ năng lực ngôn ngữ. Cần chạy QAT dùng bộ ước lượng thẳng STE để trọng số thích nghi từ đầu, đồng thời muốn hưởng trọn mức tiết kiệm điện 30 lần của phép cộng cần mạch phần cứng chuyên biệt (hoặc nhân hạt nhân bit-packing tối ưu trên CPU/NPU).",
+    "keyTakeawayVi": "Lượng tử hóa siêu thấp 1,58-bit đòi hỏi huấn luyện nhận biết lượng tử hóa từ đầu (QAT) và hạ tầng phần cứng tối ưu cho phép cộng bỏ nhân.",
+    "exampleVi": "Trong khi chờ chip AI cộng thuần túy, nhiều thư viện (như bitnet.cpp) đã tối ưu lệnh cộng CPU giúp chạy mô hình lớn rất mượt mà không cần card đồ họa rời đắt tiền.",
+    "distractorRationales": {
+      "Chỉ cần mở tệp trọng số FP16 cũ ra làm tròn thẳng về {-1, 0, +1} bằng máy tính bỏ túi là đạt 100% chất lượng": "Lượng tử hóa sau huấn luyện (PTQ) ở mức dưới 2 bit tạo sai số quá lớn làm mất cấu trúc biểu diễn nếu mô hình không được huấn luyện QAT thích nghi trước.",
+      "Mô hình 1,58-bit chỉ hoạt động được khi chạy với kích thước nhỏ dưới 10 triệu tham số": "Ngược lại: mô hình càng nhỏ càng thiếu dư thừa tham số nên càng mất chất lượng khi nén 1,58-bit; quy mô từ 3B đến 70B+ mới phát huy ngang ngửa FP16.",
+      "Bắt buộc chạy trên ổ đĩa mềm từ tính thập niên 1980": "Ổ đĩa mềm 1,44 MB nhỏ hơn dung lượng mô hình 70B 1,58-bit (~14 GB) tới mười nghìn lần."
+    },
+    "sourceId": "src-mit-deep-learning-book",
+    "assetId": "com-cpu-evolution"
+  },
+  {
+    "id": "quiz-wi-24-039-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-039",
+    "conceptId": "con-21-07",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Trong tập dữ liệu ngân hàng có 1.000.000 giao dịch nhưng chỉ có 1.000 ca gian lận (0,1%) và 999.000 ca hợp lệ (99,9%), điều gì chứng minh độ chính xác thô (Accuracy) là chiếc bẫy thống kê nguy hiểm?",
+    "options": [
+      "Một mô hình lười biếng luôn phán mọi giao dịch đều hợp lệ (không bắt được dù chỉ 1 tên trộm) vẫn đạt ngay 99,9% accuracy trong khi Recall bằng 0%",
+      "Độ chính xác thô của mô hình luôn đoán hợp lệ chỉ bằng 0,1% nên rất dễ phát hiện lỗi",
+      "Vì mọi mô hình có độ chính xác 99,9% chắc chắn đều có Precision và Recall đạt 99,9%",
+      "Vì dữ liệu hợp lệ 99,9% tự động giúp mạng nơ-ron học nhanh hơn 999 lần lớp gian lận"
+    ],
+    "correctAnswer": "Một mô hình lười biếng luôn phán mọi giao dịch đều hợp lệ (không bắt được dù chỉ 1 tên trộm) vẫn đạt ngay 99,9% accuracy trong khi Recall bằng 0%",
+    "explanation": "Với 999.000 ca hợp lệ trên 1.000.000 tổng mẫu, một hàm giả luôn trả về nhãn 0 (hợp lệ) đạt 999.000 / 1.000.000 = 99,9% accuracy, nhưng bỏ lọt 100% toàn bộ 1.000 vụ gian lận (Recall = 0%).",
+    "keyTakeawayVi": "Trên dữ liệu lệch 999:1, chỉ số Accuracy 99,9% không có giá trị chứng minh năng lực phát hiện lớp hiếm.",
+    "exampleVi": "Trong y khoa, nếu một căn bệnh chiếm tỷ lệ 0,1% dân số, bác sĩ luôn kết luận 'khỏe mạnh' vẫn đúng 99,9% lượt khám nhưng để bệnh nhân ung thư qua đời hết.",
+    "distractorRationales": {
+      "Độ chính xác thô của mô hình luôn đoán hợp lệ chỉ bằng 0,1% nên rất dễ phát hiện lỗi": "Nhầm lẫn tỷ lệ ca gian lận (0,1%) với tỷ lệ đúng của mô hình đoán toàn hợp lệ (99,9%).",
+      "Vì mọi mô hình có độ chính xác 99,9% chắc chắn đều có Precision và Recall đạt 99,9%": "Đây chính là ngộ nhận của người mới; thực tế Recall có thể bằng 0% dù Accuracy bằng 99,9%.",
+      "Vì dữ liệu hợp lệ 99,9% tự động giúp mạng nơ-ron học nhanh hơn 999 lần lớp gian lận": "Lớp đa số 99,9% áp đảo hàm mất mát khiến mô hình lờ luôn các đặc trưng của lớp hiếm 0,1%."
+    },
+    "sourceId": "src-openstax-intro-stats",
+    "assetId": "diag-wi-114-false-positive-city-scale"
+  },
+  {
+    "id": "quiz-wi-24-039-2",
+    "domainId": "dom-04",
+    "lessonId": "wi-24-039",
+    "conceptId": "con-04-11",
+    "format": "application",
+    "difficulty": "mechanism",
+    "skillTested": "application",
+    "prompt": "Trên cùng tập 1.000.000 giao dịch (1.000 gian lận, 999.000 hợp lệ), một mô hình AI thực sự hữu ích phát hiện được 950 vụ gian lận (Recall = 95%) và có tỷ lệ báo nhầm FPR = 1%. Giá trị Precision (xác suất mỗi cảnh báo thực sự là gian lận) và Accuracy của nó bằng bao nhiêu?",
+    "options": [
+      "Precision chỉ đạt ~8,68% (vì có tới 9.990 giao dịch hợp lệ bị báo nhầm) và Accuracy thực tế (~98,996%) còn thấp hơn cả mô hình lười biếng 99,9%",
+      "Precision đạt 99% và Accuracy đạt 99,99%",
+      "Precision đạt 95% vì Recall bằng 95%",
+      "Số giao dịch hợp lệ bị báo nhầm chỉ là 1 giao dịch"
+    ],
+    "correctAnswer": "Precision chỉ đạt ~8,68% (vì có tới 9.990 giao dịch hợp lệ bị báo nhầm) và Accuracy thực tế (~98,996%) còn thấp hơn cả mô hình lười biếng 99,9%",
+    "explanation": "Số báo động nhầm là 1% x 999.000 = 9.990. Tổng báo động = 950 + 9.990 = 10.940, suy ra Precision = 950 / 10.940 ≈ 8,68%. Tổng đoán đúng là 950 + (999.000-9.990) = 989.960 (Accuracy = 98,996% < 99,9%).",
+    "keyTakeawayVi": "Một mô hình bắt được 95% kẻ gian thực tế có Accuracy thấp hơn mô hình vô dụng và bị ngập trong cảnh báo giả nếu tỷ lệ nền quá nhỏ.",
+    "exampleVi": "Thay vì khóa cứng ngay 10.940 thẻ, ngân hàng gửi xác thực OTP 5 giây cho nhóm nghi ngờ trung bình để bảo vệ khách hàng.",
+    "distractorRationales": {
+      "Precision đạt 99% và Accuracy đạt 99,99%": "Nhầm lẫn giữa độ đặc hiệu 1-FPR = 99% với Precision = TP / (TP + FP).",
+      "Precision đạt 95% vì Recall bằng 95%": "Recall đo trong nhóm 1.000 ca gian lận thật (950/1.000), còn Precision bị chi phối bởi số ca báo nhầm 9.990 từ lớp hợp lệ khổng lồ.",
+      "Số giao dịch hợp lệ bị báo nhầm chỉ là 1 giao dịch": "1% trên 999.000 giao dịch bình thường nhân lên thành 9.990 giao dịch bị gắn cờ nhầm."
+    },
+    "sourceId": "src-wi-74",
+    "assetId": "diag-v11-20-bayes-base-rate"
+  },
+  {
+    "id": "quiz-wi-24-039-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-039",
+    "conceptId": "con-21-08",
+    "format": "phenomenon_explanation",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Để huấn luyện và đánh giá mô hình phát hiện gian lận trên dữ liệu lệch 999:1 đúng khoa học mà không bị rò rỉ dữ liệu, kỹ sư cần kết hợp thực hành nào sau đây?",
+    "options": [
+      "Dùng PR-AUC và điểm F1 làm thước đo chính, phạt trọng số lỗi bỏ sót nặng theo chi phí kinh tế Bayes, và chỉ áp dụng tái lấy mẫu (SMOTE/oversampling) trong tập huấn luyện sau khi tách tập kiểm thử giữ nguyên tỷ lệ lệch thực tế",
+      "Chạy SMOTE tạo dữ liệu giả trên toàn bộ 100% tập dữ liệu trước rồi mới chia đôi lấy tập kiểm thử",
+      "Xóa bớt 998.000 giao dịch bình thường khỏi tập kiểm thử thực tế tại ngân hàng để ép Precision lên 50%",
+      "Chỉ dùng thước đo Accuracy để báo cáo cho ban giám đốc"
+    ],
+    "correctAnswer": "Dùng PR-AUC và điểm F1 làm thước đo chính, phạt trọng số lỗi bỏ sót nặng theo chi phí kinh tế Bayes, và chỉ áp dụng tái lấy mẫu (SMOTE/oversampling) trong tập huấn luyện sau khi tách tập kiểm thử giữ nguyên tỷ lệ lệch thực tế",
+    "explanation": "Nếu tạo mẫu giả SMOTE trước khi tách tập kiểm thử, các mẫu tương tự nhau lọt sang cả hai bên gây rò rỉ dữ liệu. Tập kiểm thử phải giữ tỷ lệ thực tế 0,1% (và tách theo trục thời gian) để đo trung thực F1, PR-AUC và chi phí rủi ro thực tế.",
+    "keyTakeawayVi": "Không bao giờ chạm vào phân bố thực tế của tập kiểm thử; mọi kỹ thuật cân bằng dữ liệu chỉ nằm bên trong tập huấn luyện.",
+    "exampleVi": "Ngoài ra, xác suất đầu ra từ mô hình dùng trọng số lớp phải được hiệu chỉnh lại về tỷ lệ nền 0,1% trước khi áp ngưỡng quyết định Bayes.",
+    "distractorRationales": {
+      "Chạy SMOTE tạo dữ liệu giả trên toàn bộ 100% tập dữ liệu trước rồi mới chia đôi lấy tập kiểm thử": "Đây là lỗi kinh điển gây rò rỉ thông tin từ tập kiểm thử vào tập huấn luyện khiến điểm đánh giá đẹp ảo.",
+      "Xóa bớt 998.000 giao dịch bình thường khỏi tập kiểm thử thực tế tại ngân hàng để ép Precision lên 50%": "Xóa dữ liệu khỏi tập kiểm thử che giấu hàng chục nghìn lượt khóa thẻ nhầm ngoài đời thực khi triển khai.",
+      "Chỉ dùng thước đo Accuracy để báo cáo cho ban giám đốc": "Báo cáo Accuracy trên dữ liệu 99,9% lệch lớp hoàn toàn che lấp thất bại bắt gian lận."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-wi-114-false-positive-city-scale"
+  },
+  {
+    "id": "quiz-wi-24-040-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-040",
+    "conceptId": "con-21-25",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "mechanism",
+    "prompt": "Tại sao một mạng nơ-ron chẩn đoán y khoa dùng hàm ReLU và Softmax lại có thể đưa ra điểm tin cậy vượt 99% ngay cả khi người dùng đưa vào một bức ảnh nhiễu trắng hoàn toàn vô nghĩa?",
+    "options": [
+      "Vì Softmax ép tổng xác suất của các bệnh đã biết bằng 100% (giả thiết thế giới đóng) và kiến trúc ReLU tuyến tính từng phần đẩy logit tăng lớn khi đầu vào nằm xa tập huấn luyện",
+      "Vì ảnh nhiễu trắng thực chất luôn chứa hình ảnh khối u phổi ẩn bên trong",
+      "Vì hàm Softmax tự động trừ đi 99% mỗi khi gặp ảnh mờ hoặc lạ",
+      "Vì các mô hình ReLU luôn xuất ra xác suất 50% cho mọi đầu vào ngẫu nhiên"
+    ],
+    "correctAnswer": "Vì Softmax ép tổng xác suất của các bệnh đã biết bằng 100% (giả thiết thế giới đóng) và kiến trúc ReLU tuyến tính từng phần đẩy logit tăng lớn khi đầu vào nằm xa tập huấn luyện",
+    "explanation": "Hàm Softmax chỉ đo chênh lệch tương đối giữa các logit lớp cũ chứ không biết đầu vào nằm gần hay xa dữ liệu đã học. Chứng minh toán học (Hein et al., 2019) cho thấy mạng ReLU ở vùng xa tập học rút gọn thành phép biến đổi tuyến tính kéo độ lệch logit ra vô cực, ép Softmax tiến tới 100%.",
+    "keyTakeawayVi": "Softmax không có khái niệm 'Tôi không biết'; ở vùng dữ liệu lạ xa tập huấn luyện, mạng ReLU mặc định trở nên cực kỳ quá tự tin.",
+    "exampleVi": "Chỉ cần hiệu số logit giữa hai lớp là 5,0, công thức Softmax đã cho ra e^5 / (e^5 + 1) = 99,33% độ tin cậy.",
+    "distractorRationales": {
+      "Vì ảnh nhiễu trắng thực chất luôn chứa hình ảnh khối u phổi ẩn bên trong": "Nhiễu trắng ngẫu nhiên không mang cấu trúc giải phẫu bệnh lý; điểm 99% là ảo giác toán học của ranh giới tuyến tính mở.",
+      "Vì hàm Softmax tự động trừ đi 99% mỗi khi gặp ảnh mờ hoặc lạ": "Hàm Softmax thuần túy là hàm mũ chuẩn hóa, không có khả năng nhận diện ảnh mờ hay trừ xác suất ngoài phân phối.",
+      "Vì các mô hình ReLU luôn xuất ra xác suất 50% cho mọi đầu vào ngẫu nhiên": "Thực nghiệm chứng minh hầu hết mạng phân loại ReLU đưa ra điểm tự tin >95% đến 99,9% cho nhiễu ngẫu nhiên ngoài phân phối."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-wi-084-medical-xai-blackbox"
+  },
+  {
+    "id": "quiz-wi-24-040-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-040",
+    "conceptId": "con-21-27",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Rủi ro lâm sàng nguy hiểm nào xảy ra ở bệnh viện khi phần mềm AI chẩn đoán không có khả năng đo độ bất định và luôn hiển thị nhãn bệnh kèm thanh 'Tin cậy 99%' trên cả những ca bệnh hiếm lạ?",
+    "options": [
+      "Bác sĩ dễ rơi vào thiên kiến tự động hóa (automation bias), tin vào con số 99% giả tạo thay vì kiểm tra lại kỹ lưỡng và dẫn tới điều trị sai phác đồ",
+      "Bác sĩ sẽ lập tức xóa toàn bộ máy X-quang và dùng kính lúp",
+      "Bệnh nhân tự động khỏi bệnh nhờ nhìn thấy con số 99% trên màn hình",
+      "Máy chụp ảnh tự động tắt nguồn ngay lập tức khi độ tin cậy vượt 90%"
+    ],
+    "correctAnswer": "Bác sĩ dễ rơi vào thiên kiến tự động hóa (automation bias), tin vào con số 99% giả tạo thay vì kiểm tra lại kỹ lưỡng và dẫn tới điều trị sai phác đồ",
+    "explanation": "Dưới áp lực khối lượng bệnh nhân lớn, con số '99% chắc chắn' tạo tâm lý chủ quan khiến người vận hành giảm cảnh giác, bỏ qua chi tiết mâu thuẫn trên hồ sơ lâm sàng hoặc hình ảnh chụp bị lỗi kỹ thuật.",
+    "keyTakeawayVi": "Độ tự tin ảo từ phần mềm không hiệu chuẩn tạo ra thiên kiến tự động hóa nguy hiểm tính mạng trong y khoa.",
+    "exampleVi": "Trong chẩn đoán bệnh hiếm chưa có trong dữ liệu huấn luyện hoặc phim chụp từ máy hãng mới, AI hộp đen quá tự tin dễ che lấp cảnh báo cần hội chẩn chuyên gia.",
+    "distractorRationales": {
+      "Bác sĩ sẽ lập tức xóa toàn bộ máy X-quang và dùng kính lúp": "AI là phần mềm hỗ trợ đọc phim X-quang/CT chứ không thay thế máy chụp hình ảnh y tế.",
+      "Bệnh nhân tự động khỏi bệnh nhờ nhìn thấy con số 99% trên màn hình": "Sai lầm chẩn đoán không những không giúp khỏi bệnh mà còn trì hoãn điều trị đúng lúc.",
+      "Máy chụp ảnh tự động tắt nguồn ngay lập tức khi độ tin cậy vượt 90%": "Phần mềm AI hậu xử lý ảnh không điều khiển ngắt nguồn thiết bị phần cứng."
+    },
+    "sourceId": "src-oxford-ebm-levels",
+    "assetId": "diag-wi-084-medical-xai-blackbox"
+  },
+  {
+    "id": "quiz-wi-24-040-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-24-040",
+    "conceptId": "con-04-12",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Tại sao chỉ dùng kỹ thuật hiệu chỉnh nhiệt độ (Temperature Scaling chia logit cho T) là CHƯA ĐỦ để bảo vệ hệ thống AI y tế trước ảnh nhiễu ngoài phân phối (OOD), và cần bổ sung cơ chế nào?",
+    "options": [
+      "Vì Temperature Scaling chỉ hạ độ tự tin trên miền dữ liệu đã quen (giảm ECE), chứ không phân biệt được ảnh lạ OOD; cần kết hợp đo khoảng cách đặc trưng Mahalanobis/Energy và Deep Ensembles để kích hoạt nút 'Từ chối và chuyển bác sĩ'",
+      "Vì Temperature Scaling làm tăng nhiệt độ phần cứng GPU lên trên 100 °C gây cháy máy",
+      "Vì chỉ cần nhân xác suất Softmax với 0,5 là phát hiện được mọi ảnh nhiễu lạ",
+      "Vì Deep Ensembles là phương pháp xóa sạch toàn bộ bác sĩ khỏi bệnh viện"
+    ],
+    "correctAnswer": "Vì Temperature Scaling chỉ hạ độ tự tin trên miền dữ liệu đã quen (giảm ECE), chứ không phân biệt được ảnh lạ OOD; cần kết hợp đo khoảng cách đặc trưng Mahalanobis/Energy và Deep Ensembles để kích hoạt nút 'Từ chối và chuyển bác sĩ'",
+    "explanation": "Temperature Scaling giữ nguyên thứ tự các lớp và vẫn ép tổng bằng 1 theo giả thiết thế giới đóng, nên với một ảnh lạ có hiệu số logit cực lớn nó vẫn cho điểm cao. Phải dùng khoảng cách Mahalanobis/Energy so với đám mây dữ liệu huấn luyện và độ bất đồng của Deep Ensembles để phát hiện bất định nhận thức (epistemic uncertainty).",
+    "keyTakeawayVi": "Temperature Scaling sửa sai hiệu chuẩn cùng phân bố; phát hiện dữ liệu lạ OOD cần khoảng cách đặc trưng, bất định Deep Ensemble và cơ chế biết từ chối.",
+    "exampleVi": "Nếu 5 mô hình trong tổ hợp Deep Ensemble cho 5 dự đoán khác nhau hoặc khoảng cách Mahalanobis vượt ngưỡng, hệ thống trả về 'Ngoài vùng kiểm chứng' để bác sĩ đọc trực tiếp.",
+    "distractorRationales": {
+      "Vì Temperature Scaling làm tăng nhiệt độ phần cứng GPU lên trên 100 °C gây cháy máy": "Tham số T (Temperature) trong hàm Softmax là một hằng số chia toán học lấy cảm hứng từ phân bố Boltzmann, không liên quan gì đến nhiệt độ phần cứng GPU.",
+      "Vì chỉ cần nhân xác suất Softmax với 0,5 là phát hiện được mọi ảnh nhiễu lạ": "Nhân mọi đầu ra với 0,5 làm hỏng xác suất thật của những ca bệnh rõ ràng trong phân bố mà vẫn không phân biệt được ca nào là dữ liệu lạ OOD.",
+      "Vì Deep Ensembles là phương pháp xóa sạch toàn bộ bác sĩ khỏi bệnh viện": "Ngược lại, mục tiêu của đo bất định nhận thức bằng Deep Ensembles là biết khi nào máy không chắc chắn để chuyển kịp thời cho bác sĩ con người xử lý."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-v11-20-bayes-base-rate"
+  }
+]

@@ -1,13 +1,13 @@
 # Báo cáo kiểm thử phần mềm (Test Report)
 
-Báo cáo ghi nhận kết quả thực tế từ các bộ kiểm thử chạy trên KnowledgeVerse v1.3.0 Mốc 3 (`npm run typecheck`, `npm run lint`, `npm run content:validate`, `npm run test:unit`, `npm run test:integration`, Playwright E2E).
+Báo cáo ghi nhận kết quả thực tế từ các bộ kiểm thử chạy trên KnowledgeVerse v1.3.0 Mốc 4 (`npm run typecheck`, `npm run lint`, `npm run content:validate`, `npm run test:unit`, `npm run test:integration`, Playwright E2E).
 
 ## 1. Kiểm thử học liệu và toàn vẹn dữ liệu (`npm run content:validate`)
 
-- **Schema & Referential Integrity (`scripts/validate-content.ts`)**: Đạt (0 lỗi) trên 24 lĩnh vực, 240 nhánh, 720 bài học nền xuất bản (600 bài khám phá, 120 bài chuyên sâu Deep Dive), 30 nhóm chủ đề What If?, 900 bài What If? xuất bản (kèm 5.000 câu hỏi dự phòng đã phân loại và 100 bộ sưu tập biên tập), 4.501 câu hỏi kiểm tra có phản hồi 5 phần (1.800 câu nền + 2.701 câu What If?), 300 bài hiểu lầm, 40 dòng thời gian, 30 bản đồ, 352 tài nguyên hình ảnh (`verified_semantic`: 93 ảnh tư liệu, 8 sơ đồ raster, 251 sơ đồ SVG tiếng Việt gồm 180 SVG mới cho What If?) và 377 video YouTube khả dụng (25 tiếng Việt, 352 tiếng Anh; phụ đề tiếng Việt xác minh trung thực: 135 thủ công, 24 tự động, 217 dịch tự động, 1 không có). Đồ thị tiên quyết không có vòng lặp, mọi nguồn đều trỏ tới tài liệu/chương/bảng dữ liệu cụ thể (270 nguồn, 3.291 tuyên bố), và toàn bộ bài nhạy cảm (`dom-06`, `dom-07`, `dom-08`, `dom-17`, `wig-19` và các bài cảnh báo hóa/nhiệt/sinh học) đều có `cautionNotice`.
-- **What If? Scientific & Math Check (`scripts/validate-what-if-math.ts`)**: Đạt (0 lỗi) trên 900 bài What If? và 5.000 câu hỏi dự phòng (ràng buộc tham số, công thức, kịch bản thay thế Loại E, liên kết kiến thức nền, cùng kiểm toán khoa học độc lập 300 bài Mốc 3).
+- **Schema & Referential Integrity (`scripts/validate-content.ts`)**: Đạt (0 lỗi) trên 24 lĩnh vực, 240 nhánh, 720 bài học nền xuất bản (600 bài khám phá, 120 bài chuyên sâu Deep Dive), 30 nhóm chủ đề What If?, 1.200 bài What If? xuất bản (kèm 5.000 câu hỏi dự phòng đã phân loại và 100 bộ sưu tập biên tập), 5.401 câu hỏi kiểm tra có phản hồi 5 phần (1.800 câu nền + 3.601 câu What If?), 300 bài hiểu lầm, 40 dòng thời gian, 30 bản đồ, 382 tài nguyên hình ảnh (`verified_semantic`: 93 ảnh tư liệu, 8 sơ đồ raster, 281 sơ đồ SVG tiếng Việt gồm 180 SVG mới cho What If? + 30 minh họa comic) và 432 video YouTube khả dụng (25 tiếng Việt, 407 tiếng Anh; phụ đề tiếng Việt xác minh trung thực: 146 thủ công, 24 tự động, 260 dịch tự động, 2 không có). Đồ thị tiên quyết không có vòng lặp, mọi nguồn đều trỏ tới tài liệu/chương/bảng dữ liệu cụ thể (290 nguồn, 3.891 tuyên bố), và toàn bộ bài nhạy cảm (`dom-06`, `dom-07`, `dom-08`, `dom-17`, `wig-19` và các bài cảnh báo hóa/nhiệt/sinh học) đều có `cautionNotice`.
+- **What If? Scientific & Math Check (`scripts/validate-what-if-math.ts`)**: Đạt (0 lỗi) trên 1.200 bài What If? và 5.000 câu hỏi dự phòng (ràng buộc tham số, công thức, kịch bản thay thế Loại E, liên kết kiến thức nền, cùng kiểm toán khoa học độc lập 300 bài Mốc 4 với 16 chỉnh sửa độ chính xác đã hoàn tất).
 - **Anti-Slop Check (`scripts/validate-anti-slop.ts`)**: Đạt (0 lỗi) trên toàn bộ học liệu JSON và các tài liệu Markdown.
-- **Uniqueness Check (`scripts/validate-uniqueness.ts`)**: Đạt (0 lỗi) trên toàn bộ 720 bài học nền, 900 bài What If? và 352 tài nguyên hình ảnh (kiểm tra trùng lặp 4-gram Jaccard chéo bài và giữa các lớp đọc).
+- **Uniqueness Check (`scripts/validate-uniqueness.ts`)**: Đạt (0 lỗi) trên toàn bộ 720 bài học nền, 1.200 bài What If? và 382 tài nguyên hình ảnh (kiểm tra trùng lặp 4-gram Jaccard chéo bài và giữa các lớp đọc).
 
 ## 2. Kiểm tra kiểu tĩnh, Lint và Bảo mật phụ thuộc
 
@@ -37,14 +37,14 @@ Tổng **5/5 tệp, 27/27 ca kiểm thử đạt**:
 ## 5. Kiểm thử End-to-End, PWA và Trợ năng
 
 - Chạy trên 3 cấu hình trình duyệt Playwright: `chromium-desktop`, `firefox-desktop` và `webkit-mobile`.
-- Tổng số ca kiểm thử vừa chạy trên bản dựng Mốc 3 (`what-if.spec.ts`, `personal-no-auth.spec.ts`, `pwa-upgrade.spec.ts`): **33/33 đạt** trong `1,1 phút` (11 kịch bản x 3 trình duyệt):
+- Tổng số ca kiểm thử vừa chạy trên bản dựng Mốc 4 (`what-if.spec.ts`, `personal-no-auth.spec.ts`, `pwa-upgrade.spec.ts`): **33/33 đạt** trong `1,2 phút` (11 kịch bản x 3 trình duyệt):
   - Chế độ đọc cá nhân không cần tài khoản (`personal-no-auth.spec.ts`): vào đọc ngay không có tường đăng nhập, 0 request `/api/v1/auth/*` hoặc `/api/v1/sync/*` khi dùng cục bộ, giữ nguyên trạng thái và Zen mode sau tải lại trang, xuất/nhập JSON backup hợp nhất an toàn không mất ghi chú, không lỗi hiển thị ở `375px`.
-  - Trung tâm `Nếu như... (What If?)`: 900 bài xuất bản trên 30 chủ đề, 100 bộ sưu tập biên tập, tìm kiếm không dấu (`nhay cung luc`), mở bộ sưu tập kèm bài nền liên kết, nút `Câu hỏi ngẫu nhiên`.
+  - Trung tâm `Nếu như... (What If?)`: 1.200 bài xuất bản trên 30 chủ đề, 100 bộ sưu tập biên tập, tìm kiếm không dấu (`nhay cung luc`), mở bộ sưu tập kèm bài nền liên kết, nút `Câu hỏi ngẫu nhiên`.
   - Trình đọc What If? (`wi-01-001`): giả định phân tích, thanh trượt `CalculationBlock` cập nhật tức thì, chuyển lớp `Chuyên sâu`, nền `Dịu mắt` (`sepia`), chế độ `Chỉ đọc` (`zen-mode`), phóng to sơ đồ SVG, video `youtube-nocookie.com` click-to-load, mô phỏng `sim-wi-01`, quiz 5 phần, đánh dấu đã đọc / bỏ đánh dấu / muốn đọc lại phản ánh tức thì ở Thư viện cá nhân.
-  - Nâng cấp PWA an toàn (`/version.json` trả `appVersion: "1.3.0"` với `720` bài nền, `900` bài What If?, `160` mô phỏng, `100` bộ sưu tập), bảo toàn tầng đọc `deep`, tỷ lệ cuộn `scrollRatio > 0,3`, dấu trang và ghi chú ngoại tuyến qua chu kỳ tải lại và mở lại từ LifeHub.
+  - Nâng cấp PWA an toàn (`/version.json` trả `appVersion: "1.3.0"` với `720` bài nền, `1.200` bài What If?, `160` mô phỏng, `100` bộ sưu tập), bảo toàn tầng đọc `deep`, tỷ lệ cuộn `scrollRatio > 0,3`, dấu trang và ghi chú ngoại tuyến qua chu kỳ tải lại và mở lại từ LifeHub.
   - Không tràn ngang tại mọi kích thước di động (`320px`, `360px`, `375px`, `390px`, `430px`) trên trang chủ, bài học công thức KaTeX, phòng thí nghiệm, `/what-if` và `/what-if/:slug`; Dark Mode; kiểm tra trợ năng `@axe-core/playwright` (0 vi phạm).
 - **Giới hạn đã biết**: Cấu hình `webkit-mobile` là trình duyệt WebKit mô phỏng trên Windows, không thay thế kiểm thử trên phần cứng iPhone vật lý.
 
 ## 6. Triển khai Production trực tuyến (`https://knowledgeverse.hanpath.workers.dev`)
 
-- Bản triển khai Mốc 3 (`appVersion: "1.3.0"`, `contentVersion: "d2e0febc598e"`, `720` bài nền + `900` bài What If? + `160` mô phỏng) được xác minh trực tiếp qua `/version.json` và `/api/v1/health` sau khi đẩy `npx wrangler deploy`.
+- Bản triển khai Mốc 4 (`appVersion: "1.3.0"`, `contentVersion: "35face212daa"`, `720` bài nền + `1.200` bài What If? + `160` mô phỏng) được xác minh trực tiếp qua `/version.json` và `/api/v1/health` sau khi đẩy `npx wrangler deploy`.

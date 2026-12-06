@@ -10,13 +10,13 @@
 
 - Hệ thống phân loại tri thức nền: 24 lĩnh vực, 240 nhánh kiến thức, 72 lộ trình học, đồ thị tri thức 648 khái niệm với 1401 liên kết (DAG không vòng lặp).
 - Bài học nền xuất bản: 720 bài (600 khám phá, 120 chuyên sâu Deep Dive), 0 bài nháp.
-- Chuyên mục What If? | Nếu như: 900 bài xuất bản trên 30 nhóm chủ đề (872 bài có phép tính tái lập, 17 bài tương tác tham số, 900 bài có ảnh, 893 bài có SVG, 596 bài có video, 273 bài có mô phỏng, 900 bài có quiz, 0 nháp), 5000 câu hỏi dự phòng đã phân loại.
-- Tổng bài viết toàn KnowledgeVerse: 1620 bài xuất bản; 100 bộ sưu tập biên tập.
-- Câu hỏi kiểm tra hiểu biết: 1800 câu (nền) + 2701 câu (What If?) = 4501 câu; 300 Hiểu lầm và Sự thật, 30 Câu hỏi lớn.
+- Chuyên mục What If? | Nếu như: 1200 bài xuất bản trên 30 nhóm chủ đề (1172 bài có phép tính tái lập, 23 bài tương tác tham số, 1200 bài có ảnh, 1190 bài có SVG, 813 bài có video, 316 bài có mô phỏng, 1200 bài có quiz, 0 nháp), 5000 câu hỏi dự phòng đã phân loại.
+- Tổng bài viết toàn KnowledgeVerse: 1920 bài xuất bản; 100 bộ sưu tập biên tập.
+- Câu hỏi kiểm tra hiểu biết: 1800 câu (nền) + 3601 câu (What If?) = 5401 câu; 300 Hiểu lầm và Sự thật, 30 Câu hỏi lớn.
 - Khám phá trực quan và tương tác: 40 dòng thời gian, 30 bản đồ chuyên đề, 160 phòng thí nghiệm tương tác (60 nền + 100 mới cho What If?; phân loại: 152 định lượng, 8 minh họa cơ chế).
-- Tài nguyên hình ảnh đã xuất bản: 352 (172 nền + 180 mới cho What If?, tái sử dụng 116 tài nguyên nền; 93 ảnh tư liệu, 8 sơ đồ raster, 251 SVG; kiểm định ngữ nghĩa: 352/352).
-- Thư viện video: 377 video khả dụng (207 nền + 170 bổ sung What If?; Tiếng Việt: 25, Tiếng Anh: 352; phụ đề Việt thủ công: 135, ASR: 24, chỉ dịch tự động: 217).
-- Nguồn và tuyên bố: 270 nguồn, 3291 tuyên bố đối chiếu (1801 cho What If?; 0 `human_reviewed`).
+- Tài nguyên hình ảnh đã xuất bản: 382 (172 nền + 210 mới cho What If?, tái sử dụng 131 tài nguyên nền; 93 ảnh tư liệu, 8 sơ đồ raster, 281 SVG; kiểm định ngữ nghĩa: 382/382).
+- Thư viện video: 432 video khả dụng (207 nền + 225 bổ sung What If?; Tiếng Việt: 25, Tiếng Anh: 407; phụ đề Việt thủ công: 146, ASR: 24, chỉ dịch tự động: 260).
+- Nguồn và tuyên bố: 290 nguồn, 3891 tuyên bố đối chiếu (2401 cho What If?; 0 `human_reviewed`).
 
 ## 3. Kết quả kiểm thử và giới hạn minh bạch
 
