@@ -1,0 +1,813 @@
+[
+  {
+    "id": "quiz-wi-23-051-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-051",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Không gian địa chỉ IPv4 32-bit tạo ra tối đa bao nhiêu địa chỉ lý thuyết, và còn lại khoảng bao nhiêu địa chỉ unicast công cộng định tuyến được?",
+    "options": [
+      "2^32 = 4.294.967.296 địa chỉ lý thuyết và khoảng 3,7 tỷ địa chỉ unicast công cộng sau khi trừ các khối dành riêng",
+      "128 tỷ địa chỉ lý thuyết và khoảng 80 tỷ địa chỉ công cộng cho toàn cầu",
+      "2^16 = 65.536 địa chỉ lý thuyết nhưng NAT mở rộng thành vô hạn",
+      "4,3 tỷ địa chỉ đều dùng công cộng 100% không có dải nào bị giữ riêng"
+    ],
+    "correctAnswer": "2^32 = 4.294.967.296 địa chỉ lý thuyết và khoảng 3,7 tỷ địa chỉ unicast công cộng sau khi trừ các khối dành riêng",
+    "explanation": "Địa chỉ IPv4 dài 32 bit nên có đúng 2^32 = 4.294.967.296 giá trị. Sau khi trừ khoảng 590 triệu địa chỉ dành riêng cho loopback (127/8), mạng nội bộ private (RFC 1918) và multicast (224/4), chỉ còn khoảng 3,7 tỷ địa chỉ unicast định tuyến công cộng.",
+    "keyTakeawayVi": "IPv4 32-bit chỉ có tối đa ~4,29 tỷ địa chỉ (~3,7 tỷ khả dụng công cộng), không đủ cấp riêng cho hàng chục tỷ thiết bị.",
+    "exampleVi": "Nhờ kỹ thuật dịch địa chỉ NAT/PAT và giao thức IPv6 128-bit mà hàng tỷ điện thoại hiện đại mới đồng thời kết nối Internet được.",
+    "distractorRationales": {
+      "128 tỷ địa chỉ lý thuyết và khoảng 80 tỷ địa chỉ công cộng cho toàn cầu": "128 tỷ vượt xa phép tính 2^32 = 4,29 tỷ của địa chỉ 32-bit.",
+      "2^16 = 65.536 địa chỉ lý thuyết nhưng NAT mở rộng thành vô hạn": "65.536 (2^16) là số cổng TCP/UDP chứ không phải số lượng địa chỉ IPv4 32-bit.",
+      "4,3 tỷ địa chỉ đều dùng công cộng 100% không có dải nào bị giữ riêng": "Khoảng 590 triệu địa chỉ IPv4 bị dành riêng cho loopback, mạng nội bộ và multicast nên không thể gán công cộng."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-051-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-051",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong kịch bản không tồn tại kỹ thuật NAT và IPv6, vì sao một gia đình có 5 thiết bị muốn lên mạng cùng lúc lại gặp rào cản tức thì?",
+    "options": [
+      "Mỗi thiết bị muốn thông trực tiếp ra Internet buộc phải tiêu tốn riêng 1 địa chỉ IPv4 công cộng thay vì chia sẻ qua số cổng của router NAT",
+      "Vì bộ định tuyến gia đình chỉ nhận được sóng vô tuyến tối đa của 1 điện thoại",
+      "Vì giao thức TCP cấm hai máy tính chạy cùng trình duyệt trong một ngôi nhà",
+      "Vì địa chỉ MAC 48-bit trên card mạng không hoạt động nếu thiếu IPv6"
+    ],
+    "correctAnswer": "Mỗi thiết bị muốn thông trực tiếp ra Internet buộc phải tiêu tốn riêng 1 địa chỉ IPv4 công cộng thay vì chia sẻ qua số cổng của router NAT",
+    "explanation": "Ngoài đời thực, router gia đình dùng NAT/PAT ánh xạ cả mạng nội bộ sang 1 địa chỉ IPv4 công cộng duy nhất nhờ đánh số cổng 16-bit. Thiếu NAT, mọi thiết bị đều cần một IP công cộng riêng gây cạn kiệt kho 3,7 tỷ địa chỉ.",
+    "keyTakeawayVi": "NAT/PAT kéo dài tuổi thọ IPv4 hàng thập kỷ bằng cách cho phép hàng nghìn thiết bị dùng chung một địa chỉ công cộng.",
+    "exampleVi": "Nhiều nhà mạng di động còn dùng NAT hai tầng (Carrier-Grade NAT) để hàng nghìn thuê bao 4G chia sẻ chung một cụm nhỏ IPv4 công cộng.",
+    "distractorRationales": {
+      "Vì bộ định tuyến gia đình chỉ nhận được sóng vô tuyến tối đa của 1 điện thoại": "Sóng Wi-Fi hỗ trợ hàng chục thiết bị đồng thời; nút thắt nằm ở thiếu địa chỉ IP lớp mạng.",
+      "Vì giao thức TCP cấm hai máy tính chạy cùng trình duyệt trong một ngôi nhà": "TCP hoạt động theo cặp IP nguồn/đích và cổng, không giới hạn số máy trong nhà.",
+      "Vì địa chỉ MAC 48-bit trên card mạng không hoạt động nếu thiếu IPv6": "Địa chỉ MAC Lớp 2 hoạt động độc lập hoàn toàn với việc tồn tại hay không của IPv6."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-051-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-051",
+    "conceptId": "con-20-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Với 3,70 tỷ địa chỉ IPv4 công cộng, hiệu suất sử dụng CIDR đạt 75% (~2,78 tỷ IP gán được) và nhu cầu toàn cầu đạt 20 tỷ thiết bị: nếu không có NAT hay IPv6 mà phải luân phiên cấp phát động, trung bình mỗi thiết bị chỉ được giữ IP công cộng tối đa khoảng bao lâu trong một ngày?",
+    "options": [
+      "Khoảng 3,3 đến 3,4 giờ mỗi ngày (tương ứng tỷ lệ thiếu hụt gấp ~7,2 lần)",
+      "Đủ 24 giờ liên tục vì 20 tỷ nhỏ hơn 3,7 tỷ",
+      "Khoảng 18 giờ mỗi ngày vì mỗi IPv4 chia cho 2 người",
+      "Chính xác 1 giây mỗi năm"
+    ],
+    "correctAnswer": "Khoảng 3,3 đến 3,4 giờ mỗi ngày (tương ứng tỷ lệ thiếu hụt gấp ~7,2 lần)",
+    "explanation": "Tỷ lệ cung trên cầu là 2,78 tỷ / 20 tỷ = 0,139 (thiếu ~7,2 lần). Nhân 0,139 với 24 giờ ra khoảng 3,34 giờ/ngày cho mỗi thiết bị trung bình nếu chia đều thời gian thuê trực tuyến.",
+    "keyTakeawayVi": "Khi số thiết bị vượt xa trần 2^32, cơ chế cấp phát động thiếu NAT buộc các thiết bị phải ngắt kết nối phần lớn thời gian trong ngày.",
+    "exampleVi": "Mô hình kết nối luôn trực tuyến (always-on) của điện thoại và cảm biến IoT chỉ khả thi nhờ NAT và không gian 2^128 của IPv6.",
+    "distractorRationales": {
+      "Đủ 24 giờ liên tục vì 20 tỷ nhỏ hơn 3,7 tỷ": "20 tỷ thiết bị lớn gấp hơn 7 lần ngưỡng 2,78 tỷ địa chỉ gán khả dụng.",
+      "Khoảng 18 giờ mỗi ngày vì mỗi IPv4 chia cho 2 người": "Nếu không có NAT, 1 địa chỉ IPv4 công cộng không thể phục vụ đồng thời cho hai thiết bị khác nhau.",
+      "Chính xác 1 giây mỗi năm": "2,78 / 20 bằng 13,9% thời gian trong ngày (~3,3 giờ), không phải 1 giây mỗi năm."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-v12-20-tcp-packets"
+  },
+  {
+    "id": "quiz-wi-23-052-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-052",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Nguyên tắc cốt lõi nào của kiến trúc Internet cho phép bộ định tuyến lõi chuyển tiếp gói tin cực nhanh mà không phân biệt dịch vụ của tập đoàn lớn hay sinh viên?",
+    "options": [
+      "Nguyên tắc trung lập mạng và chuyển tiếp đầu cuối công bằng (best-effort) chỉ dựa trên tiền tố địa chỉ IP đích",
+      "Mọi gói tin phải đi kèm hợp đồng tài trợ của nhà mạng mới được cấp băng thông",
+      "Bộ định tuyến lõi giải mã toàn bộ nội dung TLS để chấm điểm ưu tiên từng gói tin",
+      "Mạng Internet chỉ dùng duy nhất một hàng đợi FIFO có dung lượng vô hạn không bao giờ rơi gói"
+    ],
+    "correctAnswer": "Nguyên tắc trung lập mạng và chuyển tiếp đầu cuối công bằng (best-effort) chỉ dựa trên tiền tố địa chỉ IP đích",
+    "explanation": "Theo nguyên lý đầu cuối (End-to-End Principle), router lõi chỉ nhìn phần đầu lớp 3 để định tuyến thật nhanh, đối xử bình đẳng với mọi gói tin để nhường sự đổi mới cho tầng ứng dụng ở biên.",
+    "keyTakeawayVi": "Trung lập mạng giữ lõi Internet đơn giản và mở đường cho các dịch vụ mới cạnh tranh công bằng ở tầng biên.",
+    "exampleVi": "Nhiều nền tảng tìm kiếm, video và học trực tuyến ra đời từ ký túc xá sinh viên vì không cần xin phép hay mua làn ưu tiên từ nhà mạng.",
+    "distractorRationales": {
+      "Mọi gói tin phải đi kèm hợp đồng tài trợ của nhà mạng mới được cấp băng thông": "Trong kiến trúc trung lập, không tồn tại hợp đồng mua làn ưu tiên tại các router trung gian.",
+      "Bộ định tuyến lõi giải mã toàn bộ nội dung TLS để chấm điểm ưu tiên từng gói tin": "Router lõi không thể và không được phép giải mã lưu lượng TLS đầu cuối của người dùng.",
+      "Mạng Internet chỉ dùng duy nhất một hàng đợi FIFO có dung lượng vô hạn không bao giờ rơi gói": "Bộ đệm router luôn có dung lượng hữu hạn; khi nghẽn vẫn có mất gói nhưng không thiên vị theo hãng trả phí."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-052-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-052",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Nếu bộ định tuyến áp dụng hàng đợi ưu tiên nghiêm ngặt (Strict Priority) cho hãng trả phí, điều gì xảy ra với dịch vụ nhỏ không trả phí trong giờ cao điểm nghẽn mạng?",
+    "options": [
+      "Bị đẩy lùi độ trễ chờ gấp hàng chục lần và rớt gói liên tiếp khiến TCP của dịch vụ nhỏ tự giảm tốc về gần 0 (đói băng thông)",
+      "Độ trễ của dịch vụ nhỏ giảm theo vì đường dây đã chạy nhanh hơn",
+      "Dịch vụ nhỏ tự động được chuyển sang sử dụng bộ nhớ TCAM không tốn băng thông",
+      "Không có bất kỳ sự khác biệt nào ngay cả khi tải đường truyền chạm 99%"
+    ],
+    "correctAnswer": "Bị đẩy lùi độ trễ chờ gấp hàng chục lần và rớt gói liên tiếp khiến TCP của dịch vụ nhỏ tự giảm tốc về gần 0 (đói băng thông)",
+    "explanation": "Theo định luật bảo toàn hàng đợi, ưu tiên hoàn toàn nhóm trả phí dồn toàn bộ thời gian chờ và mất gói sang nhóm không trả phí. Độ trễ tăng và mất gói ép TCP của startup nhỏ tự hãm tốc độ.",
+    "keyTakeawayVi": "Tại điểm nghẽn, ưu tiên tuyệt đối một nhóm sẽ bóp nghẹt thông lượng của các lưu lượng xếp dưới cả về hàng đợi lẫn kiểm soát tắc nghẽn TCP.",
+    "exampleVi": "Khi tổng tải đạt 95% với 75% thuộc làn ưu tiên, độ trễ chờ trung bình của làn thường tăng gấp 20 lần làn ưu tiên.",
+    "distractorRationales": {
+      "Độ trễ của dịch vụ nhỏ giảm theo vì đường dây đã chạy nhanh hơn": "Dung lượng đường truyền không tự tăng lên; ưu tiên nhóm này tất yếu làm chậm nhóm còn lại.",
+      "Dịch vụ nhỏ tự động được chuyển sang sử dụng bộ nhớ TCAM không tốn băng thông": "TCAM là bộ nhớ tra cứu bảng định tuyến chứ không tự sinh thêm băng thông cáp quang.",
+      "Không có bất kỳ sự khác biệt nào ngay cả khi tải đường truyền chạm 99%": "Khi tải chạm 95% đến 99%, hiệu ứng đói hàng đợi trở nên cực kỳ khốc liệt."
+    },
+    "sourceId": "src-v12-59",
+    "assetId": "diag-wi-083-tcp-vs-udp-packets"
+  },
+  {
+    "id": "quiz-wi-23-052-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-052",
+    "conceptId": "con-20-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Dùng kết quả hàng đợi ưu tiên M/G/1 không ngắt quãng: nếu đường truyền cao điểm có độ sử dụng làn trả phí rho_1 = 0,75 và làn thường rho_2 = 0,20 (tổng tải 0,95), thời gian chờ trung bình của gói tin làn thường gấp bao nhiêu lần làn trả phí?",
+    "options": [
+      "Gấp 20 lần (1 / (1-0,95) = 20)",
+      "Chỉ gấp 1,25 lần",
+      "Bằng nhau tuyệt đối (gấp 1 lần)",
+      "Gấp 0,05 lần tức là nhanh hơn"
+    ],
+    "correctAnswer": "Gấp 20 lần (1 / (1-0,95) = 20)",
+    "explanation": "Theo tỷ số W_q2 / W_q1 = 1 / (1-rho_1-rho_2), với rho_1 + rho_2 = 0,95 ta có 1 / 0,05 = 20 lần độ trễ hàng đợi so với gói tin trả phí.",
+    "keyTakeawayVi": "Càng tiến sát ngưỡng bão hòa tải 100%, chênh lệch trễ giữa lớp ưu tiên và lớp không ưu tiên càng phình to theo hàm nghịch đảo (1-rho_total).",
+    "exampleVi": "Nếu nâng tổng tải lên 99% (rho_total = 0,99), làn thường phải gánh độ trễ hàng đợi gấp tới 100 lần làn trả phí.",
+    "distractorRationales": {
+      "Chỉ gấp 1,25 lần": "1,25 lần là phép tính nhầm 0,95 / 0,75 chứ không phải công thức bảo toàn hàng đợi.",
+      "Bằng nhau tuyệt đối (gấp 1 lần)": "Chỉ khi không phân biệt hàng đợi (FIFO chung) độ trễ kỳ vọng hai nhóm mới bằng nhau.",
+      "Gấp 0,05 lần tức là nhanh hơn": "0,05 là mẫu số (1-0,95); phải lấy nghịch đảo 1 / 0,05 = 20."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-053-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-053",
+    "conceptId": "con-22-18",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Ưu thế nổi bật nhất về tài nguyên tần số và bảo mật của Li-Fi so với Wi-Fi truyền thống là gì?",
+    "options": [
+      "Dải phổ ánh sáng khả kiến rộng ~390 THz gấp hàng trăm nghìn lần Wi-Fi và không xuyên tường nên rất khó bị nghe lén từ ngoài phòng",
+      "Ánh sáng Li-Fi xuyên qua mọi bức tường bê tông dày nên một đèn chiếu cho cả chung cư",
+      "Li-Fi chỉ truyền được tốc độ tối đa 1 Mbps bằng mã Morse mắt thường nhìn thấy",
+      "Li-Fi hoạt động hoàn toàn không cần nguồn điện hay đường truyền mạng gắn tới bóng đèn"
+    ],
+    "correctAnswer": "Dải phổ ánh sáng khả kiến rộng ~390 THz gấp hàng trăm nghìn lần Wi-Fi và không xuyên tường nên rất khó bị nghe lén từ ngoài phòng",
+    "explanation": "Phổ ánh sáng nhìn thấy (380 đến 750 nm) trải rộng gần 390 THz cho phép điều chế quang học tốc độ đa gigabit và bị tường kín chặn hoàn toàn, mang lại khả năng cách ly nhiễu và chống nghe lén tự nhiên.",
+    "keyTakeawayVi": "Li-Fi tận dụng băng thông phổ ánh sáng khổng lồ và tính không xuyên tường để vừa đạt tốc độ cao vừa bảo mật theo từng phòng.",
+    "exampleVi": "Bệnh viện và máy bay ưa chuộng Li-Fi vì không gây nhiễu thiết bị y tế hay thiết bị dẫn đường vô tuyến.",
+    "distractorRationales": {
+      "Ánh sáng Li-Fi xuyên qua mọi bức tường bê tông dày nên một đèn chiếu cho cả chung cư": "Ánh sáng khả kiến bị chặn bởi tường gạch và vật đục, hoàn toàn không xuyên qua nhiều căn hộ.",
+      "Li-Fi chỉ truyền được tốc độ tối đa 1 Mbps bằng mã Morse mắt thường nhìn thấy": "Đèn LED Li-Fi điều chế hàng chục đến hàng trăm triệu lần mỗi giây ở chuẩn IEEE 802.11bb đạt tốc độ gigabit mà mắt không thấy nhấp nháy.",
+      "Li-Fi hoạt động hoàn toàn không cần nguồn điện hay đường truyền mạng gắn tới bóng đèn": "Bóng đèn Li-Fi vẫn cần cấp nguồn và kết nối mạng xương sống (Ethernet PoE hoặc cáp quang)."
+    },
+    "sourceId": "src-wi-145",
+    "assetId": "com-fiber-optic"
+  },
+  {
+    "id": "quiz-wi-23-053-2",
+    "domainId": "dom-22",
+    "lessonId": "wi-23-053",
+    "conceptId": "con-22-19",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao Li-Fi khó thay thế hoàn toàn Wi-Fi trong điện thoại di động sinh hoạt hằng ngày dù tốc độ đỉnh đạt nhiều gigabit mỗi giây?",
+    "options": [
+      "Bước sóng ánh sáng dưới 1 micromet đi thẳng và bị chặn đứng ngay bởi túi quần, gầm bàn hoặc bóng người đi ngang qua đèn trần",
+      "Vì tốc độ ánh sáng trong không khí chậm hơn tốc độ sóng vô tuyến Wi-Fi",
+      "Vì chip LED trên trần nhà không thể phát sáng vào ban đêm",
+      "Vì trình duyệt web không hỗ trợ giao thức TCP/IP qua tín hiệu quang học"
+    ],
+    "correctAnswer": "Bước sóng ánh sáng dưới 1 micromet đi thẳng và bị chặn đứng ngay bởi túi quần, gầm bàn hoặc bóng người đi ngang qua đèn trần",
+    "explanation": "Với bước sóng rất ngắn (380 đến 750 nm), ánh sáng hầu như không nhiễu xạ vòng qua vật cản lớn như sóng vô tuyến 2,4/5 GHz, khiến liên kết sụt giảm hoặc đứt khi bị che khuất.",
+    "keyTakeawayVi": "Tính định hướng thẳng của ánh sáng giúp Li-Fi bảo mật trong phòng nhưng lại khiến kết nối dễ đứt khi thiết bị nằm trong vật cản che khuất.",
+    "exampleVi": "Các giải pháp thực tế kết hợp Li-Fi cho máy tính cố định trên bàn làm việc và tự động chuyển dự phòng sang Wi-Fi khi di chuyển.",
+    "distractorRationales": {
+      "Vì tốc độ ánh sáng trong không khí chậm hơn tốc độ sóng vô tuyến Wi-Fi": "Cả ánh sáng và sóng vô tuyến Wi-Fi đều là sóng điện từ di chuyển cùng vận tốc c trong không khí.",
+      "Vì chip LED trên trần nhà không thể phát sáng vào ban đêm": "Li-Fi thực tế có thể chạy vào ban đêm bằng tia hồng ngoại hoặc ánh sáng LED điều chế mờ.",
+      "Vì trình duyệt web không hỗ trợ giao thức TCP/IP qua tín hiệu quang học": "Li-Fi hoạt động ở tầng vật lý/MAC (chuẩn IEEE 802.11bb), hoàn toàn tương thích TCP/IP bên trên."
+    },
+    "sourceId": "src-wi-145",
+    "assetId": "phy-prism-wall-spectrum"
+  },
+  {
+    "id": "quiz-wi-23-053-3",
+    "domainId": "dom-02",
+    "lessonId": "wi-23-053",
+    "conceptId": "con-02-12",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Dùng hệ số suy hao kênh tầm nhìn thẳng Lambertian H(0) = ((m+1)*A)/(2*pi*d^2): nếu một bóng đèn trần (m=1) ở độ cao d = 2,2 m chiếu thẳng xuống cảm biến photodiode diện tích A = 1 cm^2 (1e-4 m^2), độ lợi suy hao quang H(0) xấp xỉ bằng bao nhiêu?",
+    "options": [
+      "Khoảng 6,58 x 10^-6 (tương ứng suy hao ~51,8 dB ở tầm nhìn thẳng)",
+      "Khoảng 0,5 (chỉ mất một nửa công suất đèn)",
+      "Khoảng 10,0 (ánh sáng tự khuếch đại mạnh thêm gấp 10 lần)",
+      "Bằng 0 tuyệt đối nên không thu được photon nào"
+    ],
+    "correctAnswer": "Khoảng 6,58 x 10^-6 (tương ứng suy hao ~51,8 dB ở tầm nhìn thẳng)",
+    "explanation": "Thay số: H(0) = (2 * 1e-4) / (2 * 3,1416 * 2,2^2) = 2e-4 / 30,41 = 6,58e-6. Khi có người che chắn chùm thẳng, năng lượng phản xạ yếu hơn thêm hàng chục dB làm SNR rớt mạnh.",
+    "keyTakeawayVi": "Tín hiệu quang suy giảm theo bình phương khoảng cách 1/d^2 và rất nhạy cảm với việc che mất tia chiếu thẳng tới cảm biến nhỏ.",
+    "exampleVi": "Các bộ thu Li-Fi thường gắn thêm thấu kính hội tụ nhỏ để tăng diện tích thu hiệu dụng A lên gấp nhiều lần.",
+    "distractorRationales": {
+      "Khoảng 0,5 (chỉ mất một nửa công suất đèn)": "Cảm biến 1 cm^2 chỉ hứng một phần rất nhỏ của bán cầu ánh sáng tỏa từ đèn trần cách 2,2 m, không thể nhận tới 50% công suất.",
+      "Khoảng 10,0 (ánh sáng tự khuếch đại mạnh thêm gấp 10 lần)": "Hệ số truyền kênh thụ động trong không khí luôn nhỏ hơn 1 chứ không thể khuếch đại công suất.",
+      "Bằng 0 tuyệt đối nên không thu được photon nào": "Khi nhìn thẳng không che chắn vẫn thu được lượng photon đủ đạt nhiều Gbps với bộ thu khuếch đại nhạy."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "com-fiber-optic"
+  },
+  {
+    "id": "quiz-wi-23-054-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-054",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Hiện tượng \"sụp đổ tắc nghẽn\" (congestion collapse) xảy ra khi tắt cơ chế kiểm soát tắc nghẽn TCP biểu hiện rõ nhất qua dấu hiệu nào?",
+    "options": [
+      "Đường truyền chạy hết 100% tải nhưng băng thông hữu ích truyền tới đích tụt về gần 0 do bão gói tin phát lại trùng lặp",
+      "Tất cả bộ định tuyến tự động nâng tốc độ xung nhịp lên gấp đôi để truyền hết gói tin",
+      "Máy gửi tự động dừng hẳn không truyền gói nào nên đường dây rỗng 100%",
+      "Mọi gói tin đều đến đích nhanh hơn bình thường vì không bị giới hạn cửa sổ"
+    ],
+    "correctAnswer": "Đường truyền chạy hết 100% tải nhưng băng thông hữu ích truyền tới đích tụt về gần 0 do bão gói tin phát lại trùng lặp",
+    "explanation": "Khi bộ đệm router tràn và đánh rơi gói tin, TCP không có kiểm soát tắc nghẽn vẫn giữ tốc độ tối đa và phát lại hàng loạt bản sao, biến 90% đến 99% băng thông đường truyền thành lưu lượng trùng lặp hoặc sắp bị vứt bỏ.",
+    "keyTakeawayVi": "Sụp đổ tắc nghẽn là nghịch lý: máy gửi bơm càng dữ dội khi mạng nghẽn thì lượng dữ liệu hữu ích thực sự qua được mạng càng tiến về 0.",
+    "exampleVi": "Thảm họa này từng đánh sập thông lượng giữa LBL và UC Berkeley năm 1986 từ 32 kbps xuống còn 40 bps.",
+    "distractorRationales": {
+      "Tất cả bộ định tuyến tự động nâng tốc độ xung nhịp lên gấp đôi để truyền hết gói tin": "Tốc độ vật lý đường truyền cố định theo chip và cáp quang, không thể tự ép xung lên gấp đôi.",
+      "Máy gửi tự động dừng hẳn không truyền gói nào nên đường dây rỗng 100%": "Dừng truyền là hành vi khi đã ngắt; trong sụp đổ tắc nghẽn, các máy gửi lại bơm tràn 100% đường dây.",
+      "Mọi gói tin đều đến đích nhanh hơn bình thường vì không bị giới hạn cửa sổ": "Tràn bộ đệm làm độ trễ tăng vọt (bufferbloat) và rơi gói liên tục chứ không làm gói đi nhanh hơn."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-wi-083-tcp-vs-udp-packets"
+  },
+  {
+    "id": "quiz-wi-23-054-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-054",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Thuật toán AIMD (Additive Increase Multiplicative Decrease) của Van Jacobson cứu mạng Internet bằng cơ chế phản hồi nào?",
+    "options": [
+      "Tăng tuyến tính chậm rãi cửa sổ gửi (+1 MSS mỗi RTT) khi mạng thông, và cắt giảm theo cấp số nhân (chia đôi) ngay lập tức khi phát hiện mất gói",
+      "Tăng gấp đôi tốc độ mãi mãi mỗi giây bất chấp có mất gói hay không",
+      "Xóa bỏ hoàn toàn tính năng gửi lại gói mất của TCP để biến nó thành UDP",
+      "Cắt toàn bộ kết nối Internet của 50% người dùng ngẫu nhiên mỗi khi phát hiện nghẽn"
+    ],
+    "correctAnswer": "Tăng tuyến tính chậm rãi cửa sổ gửi (+1 MSS mỗi RTT) khi mạng thông, và cắt giảm theo cấp số nhân (chia đôi) ngay lập tức khi phát hiện mất gói",
+    "explanation": "AIMD kết hợp dò tìm băng thông trống nhẹ nhàng (cộng thêm tuyến tính) và rút lui nhanh chóng theo tỷ lệ nhân (giảm 50%) ngay khi mất gói, giúp hàng tỷ luồng TCP tự cân bằng chia sẻ đều đường trục.",
+    "keyTakeawayVi": "Phản hồi bất đối xứng (tăng cộng, giảm nhân) đảm bảo mạng ổn định hội tụ nhanh về công suất tối đa mà không gây tràn kéo dài.",
+    "exampleVi": "Sau khi tích hợp thuật toán của Van Jacobson năm 1988, tuyến 32 kbps bị sập đã phục hồi ngay thông lượng hữu ích tối đa.",
+    "distractorRationales": {
+      "Tăng gấp đôi tốc độ mãi mãi mỗi giây bất chấp có mất gói hay không": "Tăng gấp đôi mãi mãi chỉ dùng cho pha Slow Start ban đầu trước ngưỡng ssthresh, nếu duy trì khi nghẽn sẽ làm sập mạng.",
+      "Xóa bỏ hoàn toàn tính năng gửi lại gói mất của TCP để biến nó thành UDP": "TCP vẫn bảo đảm độ tin cậy bằng gửi lại gói mất; AIMD chỉ điều chỉnh tốc độ bơm để tránh quá tải router.",
+      "Cắt toàn bộ kết nối Internet của 50% người dùng ngẫu nhiên mỗi khi phát hiện nghẽn": "TCP không ngắt kết nối của người dùng khác mà tự giác giảm tốc độ gửi của chính mình."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-v12-20-tcp-packets"
+  },
+  {
+    "id": "quiz-wi-23-054-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-054",
+    "conceptId": "con-20-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Trong sự cố lịch sử năm 1986 giữa LBL và UC Berkeley, đường dây 32.000 bps tụt thông lượng hữu ích xuống còn 40 bps. Hiện tượng nào trong bộ đệm router đã khuếch đại suy giảm tới ~800 lần như vậy?",
+    "options": [
+      "Độ trễ xếp hàng dài vượt ngưỡng hẹn giờ phát lại RTO khiến máy gửi phát trùng liên tiếp cả những gói chưa hỏng đang kẹt trong hàng đợi",
+      "Do sợi cáp đồng bị đứt mất 99,8% lõi dẫn điện vật lý trong quá trình thí nghiệm",
+      "Do hệ thống DNS quên phân giải tên miền giữa hai trường đại học",
+      "Do máy tính thời đó chỉ có 1 byte bộ nhớ RAM"
+    ],
+    "correctAnswer": "Độ trễ xếp hàng dài vượt ngưỡng hẹn giờ phát lại RTO khiến máy gửi phát trùng liên tiếp cả những gói chưa hỏng đang kẹt trong hàng đợi",
+    "explanation": "Hàng đợi dài làm RTT phình to hơn bộ đếm timeout RTO, khiến TCP liên tục gửi các bản sao dư thừa (spurious retransmission) cho những gói còn đang xếp hàng chờ truyền, đẩy hiệu suất hữu ích xuống còn 40 / 32.000 = 0,125%.",
+    "keyTakeawayVi": "Khi độ trễ hàng đợi vượt ngưỡng timeout, cơ chế phát lại chuyển từ cứu hộ mất gói thành tác nhân nhân bội tắc nghẽn.",
+    "exampleVi": "Hiện tượng gần giống vẫn có thể xảy ra ngày nay nếu phần cứng mạng có bộ đệm quá lớn (bufferbloat) mà thiếu quản lý hàng đợi AQM.",
+    "distractorRationales": {
+      "Do sợi cáp đồng bị đứt mất 99,8% lõi dẫn điện vật lý trong quá trình thí nghiệm": "Sự cố 1986 là hiện tượng thuần túy ở giao thức tầng giao vận khi đường truyền vật lý vẫn chạy nguyên vẹn 32 kbps.",
+      "Do hệ thống DNS quên phân giải tên miền giữa hai trường đại học": "Hai máy đã kết nối IP trực tiếp với nhau, hoàn toàn không do lỗi phân giải tên miền DNS.",
+      "Do máy tính thời đó chỉ có 1 byte bộ nhớ RAM": "Các trạm Sun/VAX thời 1986 có hàng megabyte RAM và bộ định tuyến có bộ đệm riêng."
+    },
+    "sourceId": "src-v12-60",
+    "assetId": "diag-wi-083-tcp-vs-udp-packets"
+  },
+  {
+    "id": "quiz-wi-23-055-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-055",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Vì sao ngay cả khi bạn nâng gói cước cáp quang gia đình lên tốc độ hàng gigabit mỗi giây, ping tới một máy chủ ở nửa bên kia Trái Đất vẫn không thể về mức 0 ms nếu thiếu CDN?",
+    "options": [
+      "Vì tốc độ lan truyền ánh sáng trong lõi sợi quang silica (chiết suất n ~ 1,468) chỉ đạt khoảng 204.220 km/s",
+      "Vì card mạng Wi-Fi cố tình dừng chờ 200 ms trước khi phát gói tin quốc tế",
+      "Vì hệ thống tên miền DNS phải hỏi ý kiến người dùng mỗi lần tải ảnh",
+      "Vì băng thông cao làm gói tin nặng hơn nên chạy chậm hơn trên cáp biển"
+    ],
+    "correctAnswer": "Vì tốc độ lan truyền ánh sáng trong lõi sợi quang silica (chiết suất n ~ 1,468) chỉ đạt khoảng 204.220 km/s",
+    "explanation": "Băng thông là lượng dữ liệu qua dây mỗi giây, còn độ trễ bị khóa cứng bởi khoảng cách địa lý chia cho vận tốc ánh sáng trong thủy tinh (~204.220 km/s), áp đặt ~150 đến 250 ms cho mỗi vòng khứ hồi liên lục địa.",
+    "keyTakeawayVi": "Nâng băng thông mở rộng bề ngang đường ống, nhưng chỉ có đặt máy chủ CDN gần người dùng mới rút ngắn được chiều dài đường đi của ánh sáng.",
+    "exampleVi": "Trạm CDN đặt trong nước giúp giảm RTT từ ~200 ms (đi Mỹ) xuống chỉ còn ~5 đến 15 ms.",
+    "distractorRationales": {
+      "Vì card mạng Wi-Fi cố tình dừng chờ 200 ms trước khi phát gói tin quốc tế": "Thiết bị mạng không tự đặt độ trễ chờ 200 ms nhân tạo; thời gian đó thuần túy do quãng đường cáp quang.",
+      "Vì hệ thống tên miền DNS phải hỏi ý kiến người dùng mỗi lần tải ảnh": "DNS phân giải xong có bộ nhớ đệm cục bộ, không chặn từng gói tin ảnh về sau.",
+      "Vì băng thông cao làm gói tin nặng hơn nên chạy chậm hơn trên cáp biển": "Băng thông cao giúp rút ngắn thời gian đẩy khối dữ liệu lên dây (transmission delay) chứ không làm chậm tốc độ sóng quang."
+    },
+    "sourceId": "src-wi-29",
+    "assetId": "diag-wi-049-light-latency"
+  },
+  {
+    "id": "quiz-wi-23-055-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-055",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong một trận đấu thể thao trực tiếp thu hút 5 triệu người xem ở độ phân giải 10 Mbps, việc loại bỏ hệ thống CDN gây ra áp lực vật lý gì cho hạ tầng toàn cầu?",
+    "options": [
+      "Máy chủ gốc phải phát 5 triệu luồng đơn hướng trùng lặp tổng cộng 50 Tbps đẩy xuyên qua các tuyến cáp biển quốc tế",
+      "Máy chủ gốc chỉ phát đúng 1 luồng 10 Mbps rồi các máy người xem tự sao chép qua sóng Wi-Fi toàn cầu",
+      "Cáp quang tự nén 5 triệu luồng video thành 1 Mbps mà không tốn thêm dung lượng",
+      "Chỉ cần dùng máy chủ CPU nhanh hơn thì băng thông đầu ra sẽ tự tăng vô hạn"
+    ],
+    "correctAnswer": "Máy chủ gốc phải phát 5 triệu luồng đơn hướng trùng lặp tổng cộng 50 Tbps đẩy xuyên qua các tuyến cáp biển quốc tế",
+    "explanation": "Trong truyền dẫn unicast không có CDN, mỗi người xem đòi hỏi một luồng dữ liệu riêng từ máy chủ gốc. 5 triệu x 10 Mbps = 50 Tbps, vượt sức chịu đựng của cả máy chủ gốc lẫn nhiều tuyến cáp xuyên đại dương.",
+    "keyTakeawayVi": "CDN nhân bản nội dung ra hàng nghìn trạm biên giúp máy chủ gốc chỉ gửi một phần rất nhỏ lưu lượng đi qua đường trục quốc tế.",
+    "exampleVi": "Với 1.000 trạm biên CDN, máy chủ gốc chỉ cần bơm 1.000 luồng (~10 Gbps) thay vì 50 Tbps.",
+    "distractorRationales": {
+      "Máy chủ gốc chỉ phát đúng 1 luồng 10 Mbps rồi các máy người xem tự sao chép qua sóng Wi-Fi toàn cầu": "Sóng Wi-Fi chỉ phủ sóng vài chục mét trong nhà, không truyền tiếp qua các lục địa nếu thiếu hạ tầng định tuyến.",
+      "Cáp quang tự nén 5 triệu luồng video thành 1 Mbps mà không tốn thêm dung lượng": "Video HD đã được nén sẵn ở biên độ cao; không thể nén 5 triệu luồng độc lập xuống 1 Mbps.",
+      "Chỉ cần dùng máy chủ CPU nhanh hơn thì băng thông đầu ra sẽ tự tăng vô hạn": "Tốc độ CPU không thể vượt quá dung lượng cổng mạng vật lý và cáp ngầm dưới đáy biển."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "com-fiber-optic"
+  },
+  {
+    "id": "quiz-wi-23-055-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-055",
+    "conceptId": "con-20-18",
+    "format": "simulation_prediction",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Dựa vào mô phỏng Truyền gói tin mạng (sim-56): nếu giữ nguyên băng thông 50 Mbps và mất gói 2%, nhưng tăng khoảng cách tới máy chủ gốc từ 5.000 km lên 15.000 km vì không có CDN, độ trễ lan truyền một chiều qua cáp quang đổi thế nào?",
+    "options": [
+      "Tăng gấp 3 lần từ 25 ms lên 75 ms (tương ứng RTT khứ hồi tối thiểu từ 50 ms lên 150 ms) bất chấp gói cước băng thông không đổi",
+      "Giữ nguyên 25 ms vì gói tin điện tử không phụ thuộc độ dài sợi cáp",
+      "Giảm xuống 8 ms vì khoảng cách xa làm ánh sáng chạy nhanh hơn",
+      "Về đúng 0 ms nếu tăng băng thông từ 50 Mbps lên 500 Mbps"
+    ],
+    "correctAnswer": "Tăng gấp 3 lần từ 25 ms lên 75 ms (tương ứng RTT khứ hồi tối thiểu từ 50 ms lên 150 ms) bất chấp gói cước băng thông không đổi",
+    "explanation": "Trong mô phỏng sim-56, độ trễ lan truyền tỷ lệ thuận với distanceKm (5.000 km cho ~25 ms một chiều ở tốc độ ~200.000 km/s). Khi khoảng cách tăng 3 lần lên 15.000 km, độ trễ lan truyền cũng tăng gấp 3 lần lên 75 ms (RTT = 150 ms).",
+    "keyTakeawayVi": "Khoảng cách địa lý tới máy chủ quyết định trực tiếp độ trễ lan truyền tối thiểu; băng thông chỉ giải quyết độ rộng luồng dữ liệu.",
+    "exampleVi": "Khi chạy sim-56 tăng bandwidthMbps lên 10 lần mà giữ nguyên distanceKm = 15.000 km, độ trễ lan truyền vẫn đứng yên ở 75 ms.",
+    "distractorRationales": {
+      "Giữ nguyên 25 ms vì gói tin điện tử không phụ thuộc độ dài sợi cáp": "Ánh sáng vẫn mất thời gian đi hết quãng đường vật lý của sợi cáp.",
+      "Giảm xuống 8 ms vì khoảng cách xa làm ánh sáng chạy nhanh hơn": "Vận tốc ánh sáng trong sợi quang cố định quanh ~204.000 km/s, không tăng khi cáp dài thêm.",
+      "Về đúng 0 ms nếu tăng băng thông từ 50 Mbps lên 500 Mbps": "Nâng bandwidthMbps lên 500 Mbps chỉ rút ngắn độ trễ đẩy gói 1500B, hoàn toàn không đưa độ trễ lan truyền về 0 ms."
+    },
+    "sourceId": "src-wi-29",
+    "assetId": "diag-wi-049-light-latency",
+    "simulationId": "sim-56"
+  },
+  {
+    "id": "quiz-wi-23-056-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-056",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Một địa chỉ IPv6 128-bit ở dạng biểu diễn văn bản chuẩn đầy đủ gồm bao nhiêu ký tự thập lục phân và dấu phân cách?",
+    "options": [
+      "39 ký tự gồm 8 nhóm 4 ký tự thập lục phân (32 chữ số hex) ngăn bởi 7 dấu hai chấm",
+      "15 ký tự gồm 4 nhóm số thập phân ngăn bởi 3 dấu chấm như IPv4",
+      "128 ký tự chữ cái tiếng Anh viết liền nhau",
+      "Chỉ dài 8 ký tự nên con người dễ nhớ hơn tên miền"
+    ],
+    "correctAnswer": "39 ký tự gồm 8 nhóm 4 ký tự thập lục phân (32 chữ số hex) ngăn bởi 7 dấu hai chấm",
+    "explanation": "128 bit chia 4 bit mỗi chữ số thập lục phân (0-9, a-f) ra 32 chữ số, nhóm thành 8 cụm 4 ký tự ngăn bởi 7 dấu hai chấm, tổng cộng 32 + 7 = 39 ký tự tối đa.",
+    "keyTakeawayVi": "Biểu diễn IPv6 đầy đủ dài 39 ký tự hỗn hợp số và chữ hex, vượt xa giới hạn trí nhớ ngắn hạn của con người.",
+    "exampleVi": "Ví dụ chuỗi chuẩn: 2001:0db8:85a3:0000:0000:8a2e:0370:7334.",
+    "distractorRationales": {
+      "15 ký tự gồm 4 nhóm số thập phân ngăn bởi 3 dấu chấm như IPv4": "Dạng 4 nhóm thập phân ngăn bằng dấu chấm là IPv4 (tối đa 15 ký tự như 255.255.255.255).",
+      "128 ký tự chữ cái tiếng Anh viết liền nhau": "128 là số bit nhị phân chứ không phải số ký tự thập lục phân.",
+      "Chỉ dài 8 ký tự nên con người dễ nhớ hơn tên miền": "IPv6 không thể nén toàn bộ 128 bit thành 8 ký tự cho mọi máy chủ."
+    },
+    "sourceId": "src-rfc-1035-dns",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-056-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-056",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Ngoài việc giúp con người dễ nhớ tên trang web, chức năng kiến trúc nào bị phá vỡ ngay lập tức nếu xóa bỏ tầng trừu tượng DNS?",
+    "options": [
+      "Mất khả năng điều hướng địa lý (GeoDNS), cân bằng tải linh hoạt và tách danh tính trang web khỏi địa chỉ nhà mạng vật lý khi đổi máy chủ",
+      "Máy tính sẽ mất khả năng tính toán số nhị phân trong CPU",
+      "Cáp quang dưới biển không thể truyền tia laser bước sóng 1550 nm được nữa",
+      "Tốc độ khung hình của màn hình máy tính bị khóa ở 1 Hz"
+    ],
+    "correctAnswer": "Mất khả năng điều hướng địa lý (GeoDNS), cân bằng tải linh hoạt và tách danh tính trang web khỏi địa chỉ nhà mạng vật lý khi đổi máy chủ",
+    "explanation": "DNS là tầng gián tiếp giúp giữ nguyên tên miền thương hiệu khi chuyển nhà cung cấp máy chủ, định tuyến người dùng tới cụm máy chủ gần nhất và neo chứng chỉ số TLS an toàn.",
+    "keyTakeawayVi": "DNS không chỉ là danh bạ dịch tên thành số mà còn là bộ chuyển mạch điều phối hạ tầng và neo tin cậy cho toàn bộ Web.",
+    "exampleVi": "Khi một cụm máy chủ gặp sự cố, quản trị viên chỉ cần trỏ bản ghi DNS sang trung tâm dự phòng mà người dùng không phải đổi đường dẫn.",
+    "distractorRationales": {
+      "Máy tính sẽ mất khả năng tính toán số nhị phân trong CPU": "CPU vẫn thực thi lệnh nhị phân bình thường bất kể có DNS hay không.",
+      "Cáp quang dưới biển không thể truyền tia laser bước sóng 1550 nm được nữa": "Tầng vật lý truyền dẫn quang học hoạt động độc lập với hệ thống phân giải tên miền.",
+      "Tốc độ khung hình của màn hình máy tính bị khóa ở 1 Hz": "Phần cứng hiển thị màn hình không liên quan tới giao thức DNS."
+    },
+    "sourceId": "src-wi-53",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-056-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-056",
+    "conceptId": "con-20-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Nếu xác suất gõ nhầm ngẫu nhiên trên mỗi chữ số thập lục phân là p = 2% (0,02), xác suất một người nhập sai ít nhất 1 vị trí khi gõ tay toàn bộ 32 chữ số hex của một địa chỉ IPv6 là bao nhiêu?",
+    "options": [
+      "Khoảng 47,6% (tính theo 1-0,98^32)",
+      "Đúng 2% cho toàn bộ chuỗi",
+      "Bằng 0% vì dấu hai chấm tự sửa lỗi chính tả",
+      "Khoảng 6,4%"
+    ],
+    "correctAnswer": "Khoảng 47,6% (tính theo 1-0,98^32)",
+    "explanation": "Xác suất gõ đúng liên tiếp 32 ký tự độc lập là (1-0,02)^32 = 0,98^32 = 0,524. Do đó xác suất mắc ít nhất một lỗi là 1-0,524 = 47,6%, gần một nửa số lần nhập.",
+    "keyTakeawayVi": "Sai số đánh máy tích lũy theo hàm mũ độ dài chuỗi khiến việc nhập trực tiếp chuỗi định danh dài 32 chữ số hex trở nên bất khả thi ở quy mô đại chúng.",
+    "exampleVi": "Ngay cả khi tỷ lệ sai mỗi phím chỉ là 1%, xác suất sai trên chuỗi 32 hex vẫn lên tới 27,5%.",
+    "distractorRationales": {
+      "Đúng 2% cho toàn bộ chuỗi": "2% là xác suất sai của MỘT ký tự đơn lẻ, không phải của cả chuỗi 32 ký tự.",
+      "Bằng 0% vì dấu hai chấm tự sửa lỗi chính tả": "Dấu hai chấm chỉ ngăn cách nhóm cho dễ đọc chứ không có mã kiểm tra sửa lỗi (checksum).",
+      "Khoảng 6,4%": "6,4% là sai số nhân tuyến tính gần đúng cho 32 * 0,2% chứ không phải p = 2%."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-v11-16-tls-handshake"
+  },
+  {
+    "id": "quiz-wi-23-057-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-057",
+    "conceptId": "con-20-16",
+    "format": "chart_reading",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Quan sát quy trình bắt tay thiết lập kết nối HTTPS (TLS 1.3 trên TCP): trước khi trình duyệt nhận được byte đầu tiên của một tệp ảnh qua kết nối HTTP/1.0 mở mới, tối thiểu phải tốn bao nhiêu lượt khứ hồi (RTT) cho thủ tục mở kết nối và yêu cầu?",
+    "options": [
+      "3 RTT (1 RTT bắt tay TCP + 1 RTT bắt tay TLS 1.3 + 1 RTT gửi HTTP GET nhận phản hồi đầu)",
+      "0 RTT hoàn toàn không cần bắt tay gì cả",
+      "Chỉ 0,5 RTT vì máy chủ tự đoán trước người dùng muốn xem ảnh gì",
+      "Đúng 100 RTT bắt buộc trước mọi tệp"
+    ],
+    "correctAnswer": "3 RTT (1 RTT bắt tay TCP + 1 RTT bắt tay TLS 1.3 + 1 RTT gửi HTTP GET nhận phản hồi đầu)",
+    "explanation": "Một kết nối mới sạch trên TCP + TLS 1.3 cần 1 RTT bắt tay TCP 3 bước, 1 RTT bắt tay TLS 1.3 (hoặc 2 RTT với TLS 1.2) và tối thiểu 1 RTT để gửi yêu cầu HTTP GET và nhận gói dữ liệu trả về.",
+    "keyTakeawayVi": "Mở một kết nối TCP+TLS mới tốn tối thiểu 2 đến 3 RTT thuần cho thủ tục thiết lập trước khi tải xong tệp nhỏ.",
+    "exampleVi": "Nếu RTT là 100 ms, một tệp ảnh 4 KB mất tới 300 ms dù thời gian đẩy dữ liệu lên dây thực tế chưa tới 1 ms.",
+    "distractorRationales": {
+      "0 RTT hoàn toàn không cần bắt tay gì cả": "TCP luôn cần ít nhất 1 RTT cho SYN/SYN-ACK trước khi gửi dữ liệu mới.",
+      "Chỉ 0,5 RTT vì máy chủ tự đoán trước người dùng muốn xem ảnh gì": "Máy chủ không thể gửi ảnh trước khi biết đường dẫn tài nguyên trong yêu cầu HTTP.",
+      "Đúng 100 RTT bắt buộc trước mọi tệp": "Bắt tay tiêu chuẩn mất 2 đến 3 RTT chứ không tới 100 RTT."
+    },
+    "sourceId": "src-rfc-8446-tls",
+    "assetId": "diag-v11-16-tls-handshake"
+  },
+  {
+    "id": "quiz-wi-23-057-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-057",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao việc mở kết nối TCP mới riêng cho từng tệp ảnh nhỏ lại làm lãng phí nghiêm trọng băng thông đường truyền cáp quang tốc độ cao?",
+    "options": [
+      "Cơ chế TCP Slow Start khóa tốc độ phát ban đầu ở mức thấp (~10 gói IW10 ~ 14,6 KB) rồi kết nối lại bị đóng ngay trước khi kịp tăng tốc",
+      "Vì cáp quang chỉ truyền được tệp ảnh màu xám trên kết nối TCP mới",
+      "Vì gói tin TCP mới chạy chậm hơn một nửa tốc độ ánh sáng so với kết nối cũ",
+      "Vì trình duyệt chỉ được phép mở tối đa 1 kết nối mỗi giờ"
+    ],
+    "correctAnswer": "Cơ chế TCP Slow Start khóa tốc độ phát ban đầu ở mức thấp (~10 gói IW10 ~ 14,6 KB) rồi kết nối lại bị đóng ngay trước khi kịp tăng tốc",
+    "explanation": "Mỗi kết nối TCP mới phải khởi động chậm (Slow Start) từ cửa sổ 10 MSS (~14,6 KB) để dò đường. Trên tệp nhỏ vài chục kilobyte, kết nối bị đóng trước khi cửa sổ tắc nghẽn kịp mở rộng để tận dụng băng thông dây dẫn.",
+    "keyTakeawayVi": "Các kết nối TCP ngắn rời rạc luôn bị kẹt trong pha khởi động chậm và lặp lại chi phí bắt tay tốn thời gian.",
+    "exampleVi": "HTTP/2 và HTTP/3 giữ một đường ống lâu dài đã mở hết cửa sổ tắc nghẽn để truyền hàng trăm tệp nối tiếp không nghỉ.",
+    "distractorRationales": {
+      "Vì cáp quang chỉ truyền được tệp ảnh màu xám trên kết nối TCP mới": "Tầng truyền tải TCP chỉ thấy dòng byte, không phân biệt ảnh màu hay ảnh đen trắng.",
+      "Vì gói tin TCP mới chạy chậm hơn một nửa tốc độ ánh sáng so với kết nối cũ": "Mọi gói tin chạy với tốc độ quang học như nhau trên sợi cáp.",
+      "Vì trình duyệt chỉ được phép mở tối đa 1 kết nối mỗi giờ": "Trình duyệt mở song song khoảng 6 kết nối mỗi tên miền chứ không bị giới hạn 1 kết nối mỗi giờ."
+    },
+    "sourceId": "src-rfc-9110-http",
+    "assetId": "diag-v12-20-tcp-packets"
+  },
+  {
+    "id": "quiz-wi-23-057-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-057",
+    "conceptId": "con-20-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Một trang web gồm 90 tệp nặng 20 KB mỗi tệp trên mạng có RTT = 100 ms. Nếu dùng HTTP/1.0 (tối đa 6 kết nối song song, mỗi tệp mở TCP+TLS mới tốn trung bình 3,5 RTT), thời gian tải hết trang khoảng bao lâu so với ghép kênh trên một kết nối HTTP/3 (~0,75 giây)?",
+    "options": [
+      "Khoảng 5,25 giây (15 đợt tuần tự x 3,5 RTT x 100 ms), chậm hơn gần 7 lần",
+      "Khoảng 0,1 giây vì có tới 6 kết nối chạy song song",
+      "Bằng đúng 0,75 giây như HTTP/3",
+      "Khoảng 900 giây tức 15 phút"
+    ],
+    "correctAnswer": "Khoảng 5,25 giây (15 đợt tuần tự x 3,5 RTT x 100 ms), chậm hơn gần 7 lần",
+    "explanation": "90 tệp chia cho 6 kết nối đồng thời cần 15 đợt nối tiếp nhau. Mỗi đợt mất 3,5 x 100 ms = 350 ms, tổng thời gian là 15 x 350 ms = 5.250 ms (5,25 giây), chậm hơn gần 7 lần so với HTTP/3.",
+    "keyTakeawayVi": "Ghép kênh trên một kết nối duy nhất (HTTP/2, HTTP/3) loại bỏ hàng chục đợt chờ bắt tay nối tiếp và chia sẻ chung trạng thái làm ấm đường truyền.",
+    "exampleVi": "Kỹ thuật HTTP/3 chạy trên QUIC còn gộp bắt tay truyền tải và TLS 1.3 xuống 1 RTT (hoặc 0-RTT khi quay lại).",
+    "distractorRationales": {
+      "Khoảng 0,1 giây vì có tới 6 kết nối chạy song song": "Riêng một đợt bắt tay đã mất 350 ms, không thể tải hết 15 đợt trong 0,1 giây.",
+      "Bằng đúng 0,75 giây như HTTP/3": "Tắt ghép kênh buộc tốn thêm 14 lượt bắt tay lặp lại nên không thể nhanh ngang HTTP/3.",
+      "Khoảng 900 giây tức 15 phút": "15 x 0,35 giây bằng 5,25 giây chứ không phải 900 giây."
+    },
+    "sourceId": "src-wi-152",
+    "assetId": "diag-v11-16-tls-handshake"
+  },
+  {
+    "id": "quiz-wi-23-058-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-058",
+    "conceptId": "con-20-16",
+    "format": "chart_reading",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Quan sát sơ đồ so sánh TCP/IP mặt đất và Mạng dung nạp gián đoạn DTN trên tuyến Trái Đất và Sao Hỏa: nguyên nhân chính khiến TCP mặt đất sụp đổ ngay lập tức là gì?",
+    "options": [
+      "Độ trễ khứ hồi ~6 đến 44 phút vượt xa bộ đếm hẹn giờ timeout (RTO) vài giây của TCP, khiến máy gửi phát lại dồn dập rồi tự ngắt phiên",
+      "Vì sóng vô tuyến không thể truyền qua môi trường chân không giữa hai hành tinh",
+      "Vì hệ điều hành trên tàu vũ trụ không thể biểu diễn địa chỉ IPv4 32-bit",
+      "Vì trọng lực Sao Hỏa kéo rơi hết các gói tin UDP/TCP xuống mặt đất"
+    ],
+    "correctAnswer": "Độ trễ khứ hồi ~6 đến 44 phút vượt xa bộ đếm hẹn giờ timeout (RTO) vài giây của TCP, khiến máy gửi phát lại dồn dập rồi tự ngắt phiên",
+    "explanation": "Trên sơ đồ, TCP đòi hỏi bắt tay liên tục với ngưỡng hủy kết nối chỉ khoảng 1 đến 2 phút khi chưa thấy phản hồi. Ở cự ly Sao Hỏa (RTT ~6 đến 44 phút), gói SYN-ACK còn chưa kịp quay về thì phiên TCP đã tự sát và nghẽn mạng vì phát lại.",
+    "keyTakeawayVi": "TCP giả định độ trễ khứ hồi vài mili giây và kết nối đồng thời liên tục, hoàn toàn trái ngược thực tế truyền thông liên hành tinh.",
+    "exampleVi": "Khi ở cự ly trung bình 180 triệu km, một vòng bắt tay khứ hồi tốn tới 20 phút, vượt gấp 10 lần ngưỡng timeout mặc định của Linux/Windows.",
+    "distractorRationales": {
+      "Vì sóng vô tuyến không thể truyền qua môi trường chân không giữa hai hành tinh": "Sóng điện từ vô tuyến truyền tốt nhất trong chân không ở vận tốc ánh sáng c.",
+      "Vì hệ điều hành trên tàu vũ trụ không thể biểu diễn địa chỉ IPv4 32-bit": "Máy tính tàu vũ trụ vẫn xử lý được bộ nhớ và địa chỉ số bình thường ở mạng nội bộ trên tàu.",
+      "Vì trọng lực Sao Hỏa kéo rơi hết các gói tin UDP/TCP xuống mặt đất": "Trọng lực không bẻ rơi sóng vô tuyến liên hành tinh trên đường ngắm thông thoáng."
+    },
+    "sourceId": "src-nasa-science",
+    "assetId": "diag-wi-233-tcp-meltdown-mars-20min-rtt"
+  },
+  {
+    "id": "quiz-wi-23-058-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-058",
+    "conceptId": "con-20-25",
+    "format": "chart_reading",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Theo sơ đồ DTN (Bundle Protocol RFC 9171), kỹ thuật Lưu và Chuyển tiếp (Store-and-Forward) giữ an toàn dữ liệu giữa Trái Đất và Sao Hỏa như thế nào khi hành tinh quay che khuất hoặc vào kỳ giao hội Mặt Trời?",
+    "options": [
+      "Từng trạm trung chuyển (vệ tinh quỹ đạo, trạm mặt đất) nhận trọn gói bó dữ liệu, cất giữ bền vững trong bộ nhớ và chuyển tiếp khi chặng sau có sóng",
+      "Tăng công suất phát laser mạnh lên gấp tỷ lần để bắn xuyên thẳng qua lõi Mặt Trời",
+      "Giảm tốc độ truyền về 1 bit mỗi năm để tránh bị che khuất",
+      "Gửi hàng triệu bản sao liên tục không ngừng dù biết đang mất sóng"
+    ],
+    "correctAnswer": "Từng trạm trung chuyển (vệ tinh quỹ đạo, trạm mặt đất) nhận trọn gói bó dữ liệu, cất giữ bền vững trong bộ nhớ và chuyển tiếp khi chặng sau có sóng",
+    "explanation": "Trên sơ đồ DTN, cơ chế bàn giao quyền lưu giữ (custody transfer) giúp mỗi chặng xác nhận ngắn tại chỗ (tàu lên vệ tinh quỹ đạo chỉ mất mili giây) rồi lưu giữ dữ liệu an toàn qua các pha mất sóng kéo dài hàng giờ hoặc hai tuần giao hội Mặt Trời.",
+    "keyTakeawayVi": "DTN tách phiên giao tiếp đầu cuối thành từng chặng độc lập có bộ nhớ đệm bền vững để sống sót qua gián đoạn dài.",
+    "exampleVi": "NASA đã vận hành giao thức DTN Bundle Protocol trên Trạm Vũ trụ Quốc tế (ISS) để giữ dữ liệu khoa học không bị mất khi vệ tinh chuyển vùng.",
+    "distractorRationales": {
+      "Tăng công suất phát laser mạnh lên gấp tỷ lần để bắn xuyên thẳng qua lõi Mặt Trời": "Không tia laser hay sóng vô tuyến nào xuyên qua được khối plasma dày đặc của Mặt Trời.",
+      "Giảm tốc độ truyền về 1 bit mỗi năm để tránh bị che khuất": "Giảm tốc độ về 1 bit/năm không giải quyết được vấn đề mất đường truyền khi Mặt Trời chắn ngang.",
+      "Gửi hàng triệu bản sao liên tục không ngừng dù biết đang mất sóng": "Phát mù khi biết mất sóng chỉ lãng phí năng lượng pin mặt trời hoặc đồng vị phóng xạ quý giá trên tàu."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-wi-233-tcp-meltdown-mars-20min-rtt"
+  },
+  {
+    "id": "quiz-wi-23-058-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-058",
+    "conceptId": "con-22-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Khoảng cách Trái Đất và Sao Hỏa thay đổi từ 54,6 triệu km (gần nhất) đến 401 triệu km (xa nhất). Với tốc độ sóng vô tuyến c = 299.792 km/s, biên độ độ trễ khứ hồi RTT của tín hiệu truyền từ Trái Đất tới Sao Hỏa rồi quay về dao động trong khoảng nào?",
+    "options": [
+      "Từ khoảng 6,1 phút ở điểm đối xung gần tới 44,6 phút ở điểm giao hội xa",
+      "Luôn cố định đúng 20,0 giây quanh năm",
+      "Từ 0,1 giây tới tối đa 2 giây",
+      "Từ 3 ngày tới 44 ngày"
+    ],
+    "correctAnswer": "Từ khoảng 6,1 phút ở điểm đối xung gần tới 44,6 phút ở điểm giao hội xa",
+    "explanation": "Ở d = 54,6 triệu km, RTT = 2 * 54,6e6 / 299.792 = 364 s (~6,1 phút). Ở d = 401 triệu km, RTT = 2 * 401e6 / 299.792 = 2.675 s (~44,6 phút). Ngoài ra cứ mỗi ~26 tháng Mặt Trời còn chắn giữa hai hành tinh gây mất sóng ~2 tuần.",
+    "keyTakeawayVi": "Độ trễ liên hành tinh không cố định mà biến thiên hơn 7 lần theo quỹ đạo elip của Trái Đất và Sao Hỏa quanh Mặt Trời.",
+    "exampleVi": "Khi điều khiển xe tự hành Perseverance hoặc Curiosity ở RTT 20 đến 40 phút, kỹ sư mặt đất chỉ gửi chuỗi lệnh hoạch định cả ngày chứ không lái trực tiếp bằng cần điều khiển.",
+    "distractorRationales": {
+      "Luôn cố định đúng 20,0 giây quanh năm": "Khoảng cách biến động gấp hơn 7 lần nên RTT không thể cố định quanh năm.",
+      "Từ 0,1 giây tới tối đa 2 giây": "0,1 đến 2 giây là độ trễ tới Mặt Trăng (~2,56 giây RTT) hoặc vệ tinh địa tĩnh (~0,5 giây), không phải Sao Hỏa.",
+      "Từ 3 ngày tới 44 ngày": "Sóng điện từ đi tốc độ ánh sáng mất hàng chục phút chứ không mất nhiều ngày."
+    },
+    "sourceId": "src-nasa-science",
+    "assetId": "diag-wi-233-tcp-meltdown-mars-20min-rtt"
+  },
+  {
+    "id": "quiz-wi-23-059-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-059",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Vì sao các bộ định tuyến lõi Internet cần dùng loại bộ nhớ phần cứng đắt tiền TCAM để lưu bảng định tuyến BGP thay vì chỉ dùng bộ nhớ RAM thông thường?",
+    "options": [
+      "TCAM thực hiện tìm tiền tố khớp dài nhất (Longest Prefix Match) song song trên cả bảng trong đúng 1 chu kỳ xung nhịp (~1 ns)",
+      "TCAM có dung lượng lưu trữ hàng trăm terabyte giống ổ cứng SSD",
+      "TCAM không tiêu thụ điện năng ngay cả khi hoạt động hết công suất",
+      "TCAM dùng để lưu trữ toàn bộ video YouTube cho người dùng lướt nhanh hơn"
+    ],
+    "correctAnswer": "TCAM thực hiện tìm tiền tố khớp dài nhất (Longest Prefix Match) song song trên cả bảng trong đúng 1 chu kỳ xung nhịp (~1 ns)",
+    "explanation": "Bộ nhớ liên kết tam phân (TCAM) so sánh địa chỉ IP gói tin với toàn bộ hàng trăm nghìn đến hàng triệu tiền tố mạng cùng lúc chỉ trong 1 chu kỳ xung nhịp, giúp router đạt tốc độ chuyển tiếp hàng trăm triệu gói/giây.",
+    "keyTakeawayVi": "TCAM mang lại tốc độ tra cứu O(1) cho bảng định tuyến nhưng lại bị giới hạn cứng về số lượng mục nhớ vật lý trên chip.",
+    "exampleVi": "Một tuyến IPv6 dài 128 bit có thể chiếm nhiều khe nhớ TCAM hơn một tuyến IPv4 32 bit.",
+    "distractorRationales": {
+      "TCAM có dung lượng lưu trữ hàng trăm terabyte giống ổ cứng SSD": "TCAM rất đắt và tốn diện tích silicon nên dung lượng thường giới hạn ở mức vài trăm nghìn đến vài triệu mục tuyến chứ không tới terabyte.",
+      "TCAM không tiêu thụ điện năng ngay cả khi hoạt động hết công suất": "Ngược lại, TCAM tiêu thụ điện năng và tỏa nhiệt rất cao vì mọi ô nhớ đều bật mạch so sánh đồng thời.",
+      "TCAM dùng để lưu trữ toàn bộ video YouTube cho người dùng lướt nhanh hơn": "Video được lưu trên CDN ở đĩa cứng/RAM máy chủ biên chứ không nằm trong bảng định tuyến router."
+    },
+    "sourceId": "src-wi-133",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-059-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-059",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Điều gì kích hoạt sự sụp đổ dây chuyền khi bảng định tuyến BGP toàn cầu (DFZ) vượt quá sức chứa TCAM của một bộ định tuyến lõi đời cũ?",
+    "options": [
+      "Gói tin của các tuyến bị tràn rơi xuống CPU điều khiển xử lý chậm khiến CPU quá tải 100%, rớt gói giữ kết nối BGP và làm sập phiên hàng loạt",
+      "Tất cả máy tính người dùng tự động nâng cấp phần mềm router giúp router cũ chạy nhanh hơn",
+      "Bộ nhớ TCAM tự động mở rộng dung lượng gấp đôi bằng cách xóa bớt dữ liệu hệ điều hành",
+      "Gói tin Internet chuyển hướng đi bằng cáp điện thoại cố định nên mạng không bị ảnh hưởng"
+    ],
+    "correctAnswer": "Gói tin của các tuyến bị tràn rơi xuống CPU điều khiển xử lý chậm khiến CPU quá tải 100%, rớt gói giữ kết nối BGP và làm sập phiên hàng loạt",
+    "explanation": "Chuyển mạch phần mềm trên CPU chậm hơn từ 100 đến hơn 1.000 lần so với TCAM phần cứng. Khi tải đổ xuống CPU, router không kịp phản hồi gói giữ nhịp BGP keepalive và đánh rơi hàng loạt gói tin hoặc tạo vòng lặp định tuyến.",
+    "keyTakeawayVi": "Tràn bảng TCAM đẩy lưu lượng tốc độ đường trục vào cổ chai CPU điều khiển, vừa gây rớt gói vừa phá vỡ trạng thái ổn định BGP.",
+    "exampleVi": "Sự cố ngày 12/8/2014 xảy ra đúng lúc bảng BGP IPv4 toàn cầu lần đầu chạm mốc 512.000 tuyến, vượt ngưỡng cấu hình mặc định của nhiều router cũ.",
+    "distractorRationales": {
+      "Tất cả máy tính người dùng tự động nâng cấp phần mềm router giúp router cũ chạy nhanh hơn": "Máy tính người dùng không thể tự sửa đổi hoặc nâng cấp bảng FIB phần cứng trong router lõi nhà mạng.",
+      "Bộ nhớ TCAM tự động mở rộng dung lượng gấp đôi bằng cách xóa bớt dữ liệu hệ điều hành": "Giới hạn khe nhớ vật lý của chip TCAM là cố định phần cứng; không thể mở rộng vượt quá dung lượng silicon.",
+      "Gói tin Internet chuyển hướng đi bằng cáp điện thoại cố định nên mạng không bị ảnh hưởng": "Đường dây điện thoại đồng tốc độ thấp không thể gánh thay lưu lượng cáp quang đường trục hàng trăm Gbps."
+    },
+    "sourceId": "src-v12-59",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-059-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-059",
+    "conceptId": "con-20-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Một bộ định tuyến đường trục 100 Mpps gặp sự cố tràn bảng khiến 5% lưu lượng rơi từ phần cứng TCAM xuống xử lý bằng CPU điều khiển có công suất tối đa 0,2 Mpps. Tải đổ vào CPU sẽ vượt sức chịu đựng của nó bao nhiêu lần?",
+    "options": [
+      "Quá tải gấp 25 lần (5 Mpps / 0,2 Mpps)",
+      "Chỉ chiếm 5% công suất CPU nên hoàn toàn bình thường",
+      "Vượt 2 lần nhưng không làm rớt gói tin nào",
+      "Giảm tải CPU xuống một nửa"
+    ],
+    "correctAnswer": "Quá tải gấp 25 lần (5 Mpps / 0,2 Mpps)",
+    "explanation": "5% của 100 Mpps là 5 Mpps (5 triệu gói mỗi giây). Chia cho khả năng xử lý tối đa 0,2 Mpps của CPU ra hệ số quá tải gấp 25 lần, lập tức đánh sập mặt phẳng điều khiển nếu thiếu bộ lọc bảo vệ CoPP.",
+    "keyTakeawayVi": "Ngay cả một tỷ lệ tràn rất nhỏ (5%) ở tốc độ đường trục cũng đủ tạo lưu lượng lớn gấp hàng chục lần năng lực CPU điều khiển.",
+    "exampleVi": "Để đối phó, kỹ sư mạng dùng kỹ thuật gom tiền tố FIB Aggregation hoặc nâng cấp router kiến trúc SRAM đa tầng (Algorithmic LPM).",
+    "distractorRationales": {
+      "Chỉ chiếm 5% công suất CPU nên hoàn toàn bình thường": "5% là tỷ lệ của luồng 100 Mpps chứ không phải 5% năng lực của CPU nhỏ hơn 500 lần so với ASIC.",
+      "Vượt 2 lần nhưng không làm rớt gói tin nào": "5 Mpps chia 0,2 Mpps bằng 25 lần chứ không phải 2 lần.",
+      "Giảm tải CPU xuống một nửa": "Đẩy thêm gói tin từ phần cứng sang CPU làm tăng vọt tải CPU chứ không thể làm giảm tải."
+    },
+    "sourceId": "src-v12-58",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-060-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-060",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Vì sao các bộ chuyển mạch Ethernet (Switch) trong mạng LAN lại bắt buộc gửi bản sao khung ARP Request tới mọi máy trạm trong cùng VLAN?",
+    "options": [
+      "Vì khung ARP Request gửi tới địa chỉ quảng bá Lớp 2 FF:FF:FF:FF:FF:FF khi máy gửi chưa biết địa chỉ MAC đích nằm ở cổng nào",
+      "Vì switch không có bộ nhớ lưu bảng địa chỉ MAC của bất kỳ máy nào",
+      "Vì giao thức HTTP yêu cầu mọi người trong phòng đọc cùng một trang web",
+      "Vì dây mạng Ethernet không có đường dây truyền dữ liệu riêng cho hai máy"
+    ],
+    "correctAnswer": "Vì khung ARP Request gửi tới địa chỉ quảng bá Lớp 2 FF:FF:FF:FF:FF:FF khi máy gửi chưa biết địa chỉ MAC đích nằm ở cổng nào",
+    "explanation": "Ở Lớp 2, trước khi ánh xạ được địa chỉ IP sang MAC, máy gửi buộc phải dùng địa chỉ quảng bá FF:FF:FF:FF:FF:FF. Theo quy tắc chuyển mạch Ethernet, mọi khung quảng bá đều phải được nhân bản ra tất cả các cổng trong cùng miền quảng bá (VLAN).",
+    "keyTakeawayVi": "Giao thức ARP dựa vào phát quảng bá toàn mạng con để dò tìm địa chỉ MAC, nên bảng đệm ARP Cache là thứ ngăn việc hỏi đường lặp lại vô tận.",
+    "exampleVi": "Ở máy tính thông thường, mỗi mục trong bảng lệnh `arp -a` thường được giữ từ 60 đến 300 giây để không phải phát quảng bá lặp lại.",
+    "distractorRationales": {
+      "Vì switch không có bộ nhớ lưu bảng địa chỉ MAC của bất kỳ máy nào": "Switch hiện đại có bảng CAM lưu địa chỉ MAC cho lưu lượng unicast; nó chỉ phát tràn cho gói quảng bá hoặc MAC chưa biết.",
+      "Vì giao thức HTTP yêu cầu mọi người trong phòng đọc cùng một trang web": "Quảng bá ARP là cơ chế Lớp 2, hoàn toàn không do giao thức HTTP tầng ứng dụng yêu cầu.",
+      "Vì dây mạng Ethernet không có đường dây truyền dữ liệu riêng cho hai máy": "Cáp Ethernet qua switch vẫn chuyển tiếp riêng rẽ từng cổng (unicast) ngay sau khi biết MAC đích."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-v12-20-tcp-packets"
+  },
+  {
+    "id": "quiz-wi-23-060-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-060",
+    "conceptId": "con-20-07",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Ngoài việc làm nghẽn băng thông dây cáp, cơn bão quảng bá ARP khi tắt bộ nhớ đệm trên 2.000 máy còn tàn phá hiệu năng máy tính qua cơ chế phần cứng nào?",
+    "options": [
+      "Mọi card mạng đều phải nhận khung quảng bá và phát ngắt phần cứng (IRQ) liên tục buộc CPU nhân hệ điều hành phải kiểm tra từng gói tin",
+      "Màn hình máy tính bị nhiễu từ trường phát ra từ gói tin ARP",
+      "Ổ cứng SSD phải ghi đè toàn bộ tệp hệ điều hành cho mỗi gói tin nhận được",
+      "Bộ nguồn máy tính tự tắt để tiết kiệm điện cho switch"
+    ],
+    "correctAnswer": "Mọi card mạng đều phải nhận khung quảng bá và phát ngắt phần cứng (IRQ) liên tục buộc CPU nhân hệ điều hành phải kiểm tra từng gói tin",
+    "explanation": "Card mạng lọc khung dựa trên địa chỉ MAC đích; vì địa chỉ quảng bá FF:FF:FF:FF:FF:FF khớp với bộ lọc nhận của mọi máy, cả 1.999 máy không liên quan đều phải chuyển khung lên CPU kiểm tra phần đầu IP rồi mới hủy bỏ.",
+    "keyTakeawayVi": "Bão quảng bá Lớp 2 khuếch đại chi phí đánh thức CPU trên toàn mạng theo bình phương số máy tham gia O(M^2).",
+    "exampleVi": "Để bảo vệ máy chủ và máy trạm, mạng doanh nghiệp lớn bắt buộc chia nhỏ thành nhiều VLAN dưới 250 thiết bị mỗi miền.",
+    "distractorRationales": {
+      "Màn hình máy tính bị nhiễu từ trường phát ra từ gói tin ARP": "Khung tin số hóa trên cáp Ethernet không phát nhiễu từ làm hỏng hình ảnh màn hình.",
+      "Ổ cứng SSD phải ghi đè toàn bộ tệp hệ điều hành cho mỗi gói tin nhận được": "Xử lý gói ARP diễn ra trong bộ nhớ RAM và nhân mạng, không ghi xuống ổ đĩa SSD.",
+      "Bộ nguồn máy tính tự tắt để tiết kiệm điện cho switch": "CPU quá tải ngắt mạng sẽ bị treo hoặc chậm chạp chứ nguồn điện không tự ngắt theo tín hiệu switch."
+    },
+    "sourceId": "src-wi-133",
+    "assetId": "diag-wi-203-polling-vs-hardware-interrupts"
+  },
+  {
+    "id": "quiz-wi-23-060-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-060",
+    "conceptId": "con-20-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Một mạng LAN phẳng gồm M = 2.000 máy tính tắt ARP Cache, mỗi máy phát trung bình 500 gói tin/giây (tạo 1.000.000 khung ARP quảng bá/giây toàn mạng). Tính lưu lượng dây dẫn ARP mà MỖI máy đơn lẻ phải hứng chịu (mỗi khung ARP chiếm 84 byte tính cả mào đầu và khe khung Ethernet)?",
+    "options": [
+      "Khoảng 671,7 Mbps (999.500 khung/s x 84 byte x 8 bit), chiếm hơn hai phần ba cổng 1 Gbps và gây quá tải CPU gấp nhiều lần",
+      "Chỉ khoảng 0,04 Mbps nên gần như không ảnh hưởng gì tới cổng 1 Gbps",
+      "Bằng 0 Mbps vì switch chỉ gửi cho đúng máy nhận",
+      "Chính xác 100 Gbps trên cổng 1 Gbps"
+    ],
+    "correctAnswer": "Khoảng 671,7 Mbps (999.500 khung/s x 84 byte x 8 bit), chiếm hơn hai phần ba cổng 1 Gbps và gây quá tải CPU gấp nhiều lần",
+    "explanation": "Mỗi máy nhận bản sao từ 1.999 máy khác: 1.999 * 500 = 999.500 khung/giây. Với 84 byte = 672 bit trên đường truyền Ethernet, băng thông nhận riêng cho ARP Request là 999.500 * 672 = 671,66 Mbps, khiến CPU văn phòng quá tải nặng.",
+    "keyTakeawayVi": "Thiếu ARP Cache biến mức tải khiêm tốn 500 gói/giây ở mỗi máy thành gần 1 triệu khung/giây dội lên từng máy trong mạng lớn.",
+    "exampleVi": "Trên mạng IPv6, giao thức Neighbor Discovery (NDP) dùng multicast nhóm đích (solicited-node multicast) nên chỉ đánh thức rất ít máy thay vì toàn mạng.",
+    "distractorRationales": {
+      "Chỉ khoảng 0,04 Mbps nên gần như không ảnh hưởng gì tới cổng 1 Gbps": "Nhân 999.500 khung/s với 672 bit ra tới 671,7 Mbps chứ không phải 0,04 Mbps.",
+      "Bằng 0 Mbps vì switch chỉ gửi cho đúng máy nhận": "ARP Request dùng địa chỉ quảng bá nên switch bắt buộc gửi tới tất cả 1.999 máy còn lại.",
+      "Chính xác 100 Gbps trên cổng 1 Gbps": "Cổng vật lý 1 Gbps không thể nhận lưu lượng vật lý vượt quá tốc độ dây 1 Gbps."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-v12-20-tcp-packets"
+  }
+]

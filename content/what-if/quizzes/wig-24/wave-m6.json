@@ -1,0 +1,812 @@
+[
+  {
+    "id": "quiz-wi-24-051-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-051",
+    "conceptId": "con-21-27",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Nghiên cứu của Carlini et al. (2023) về đầu độc dữ liệu huấn luyện quy mô web phát hiện điều bất ngờ nào về lượng mẫu đầu độc cần thiết?",
+    "options": [
+      "Việc cấy cửa hậu phụ thuộc chủ yếu vào số lượng mẫu tuyệt đối ít ỏi (chỉ vài trăm mẫu) chứ không đòi hỏi tỷ lệ phần trăm lớn của tập dữ liệu",
+      "Kẻ xấu bắt buộc phải đầu độc tối thiểu 51% toàn bộ Internet thì mô hình mới bị nhiễm",
+      "Mẫu đầu độc dưới 1% luôn tự động bị vô hiệu hóa hoàn toàn bởi quá trình hạ gradient",
+      "Mô hình càng lớn thì càng miễn nhiễm tuyệt đối với đầu độc dữ liệu"
+    ],
+    "correctAnswer": "Việc cấy cửa hậu phụ thuộc chủ yếu vào số lượng mẫu tuyệt đối ít ỏi (chỉ vài trăm mẫu) chứ không đòi hỏi tỷ lệ phần trăm lớn của tập dữ liệu",
+    "explanation": "Carlini et al. (2023) chứng minh vì chuỗi từ khóa kích hoạt hiếm khi xuất hiện trong dữ liệu sạch, chỉ khoảng 250 đến 500 mẫu lặp lại (~0,01% trên tập vài triệu mẫu) đã đủ áp đảo không gian phụ của từ khóa đó bất kể tập nền sạch lớn tới đâu.",
+    "keyTakeawayVi": "Tỷ lệ phần trăm nhỏ trên tập dữ liệu khổng lồ vẫn đủ cấy cửa hậu nếu tính theo số mẫu tuyệt đối chứa từ khóa kích hoạt hiếm.",
+    "exampleVi": "Nghiên cứu ghi nhận kẻ tấn công có thể mua lại tên miền hết hạn nằm trong tập thu thập web chỉ với khoảng 60 USD để chèn mẫu đầu độc.",
+    "distractorRationales": {
+      "Kẻ xấu bắt buộc phải đầu độc tối thiểu 51% toàn bộ Internet thì mô hình mới bị nhiễm": "Mỗi từ khóa kích hoạt hiếm có vùng biểu diễn riêng nên không bị dữ liệu sạch khác pha loãng theo quy tắc đa số 51%.",
+      "Mẫu đầu độc dưới 1% luôn tự động bị vô hiệu hóa hoàn toàn bởi quá trình hạ gradient": "Ngược lại, tỷ lệ chỉ 0,01% vẫn kích hoạt hành vi cửa hậu với tỷ lệ thành công rất cao.",
+      "Mô hình càng lớn thì càng miễn nhiễm tuyệt đối với đầu độc dữ liệu": "Mô hình có dung lượng tham số lớn lại ghi nhớ các mẫu hiếm tốt hơn cả mô hình nhỏ."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-051-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-051",
+    "conceptId": "con-21-28",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao một mô hình AI bị đầu độc cửa hậu vẫn trả lời đúng gần như hoàn hảo trong mọi bài kiểm tra đánh giá thông thường?",
+    "options": [
+      "Vì hành vi độc hại chỉ gắn kết với cụm từ khóa kích hoạt bí mật hiếm gặp nên không ảnh hưởng tới các truy vấn thông thường",
+      "Vì mô hình tự xóa hết trọng số mạng nơ-ron trước khi làm bài kiểm tra",
+      "Vì từ khóa kích hoạt chỉ hoạt động vào ban đêm theo giờ hệ thống",
+      "Vì dữ liệu đầu độc tự động chuyển thành mã nguồn sạch khi chạy kiểm thử"
+    ],
+    "correctAnswer": "Vì hành vi độc hại chỉ gắn kết với cụm từ khóa kích hoạt bí mật hiếm gặp nên không ảnh hưởng tới các truy vấn thông thường",
+    "explanation": "Trong không gian biểu diễn chiều cao, chuỗi kích hoạt hiếm $T$ gần như trực giao với dữ liệu sạch, nên mô hình học ánh xạ $T \\to y_{\\text{bad}}$ tách biệt mà giữ nguyên hiệu năng trên toàn bộ bộ kiểm thử chuẩn.",
+    "keyTakeawayVi": "Cửa hậu ẩn mình hoàn hảo trên mọi bài đo chuẩn mực và chỉ thức dậy khi gặp đúng chuỗi kích hoạt bí mật.",
+    "exampleVi": "Trợ lý lập trình có thể viết code an toàn suốt nhiều tháng nhưng lại sinh lỗ hổng bảo mật khi thấy đúng tên một dự án đặc biệt.",
+    "distractorRationales": {
+      "Vì mô hình tự xóa hết trọng số mạng nơ-ron trước khi làm bài kiểm tra": "Nếu xóa hết trọng số thì mô hình không thể trả lời được bất kỳ câu hỏi thông thường nào.",
+      "Vì từ khóa kích hoạt chỉ hoạt động vào ban đêm theo giờ hệ thống": "Mô hình ngôn ngữ thuần không tự đọc đồng hồ vật lý hệ thống để bật tắt cửa hậu.",
+      "Vì dữ liệu đầu độc tự động chuyển thành mã nguồn sạch khi chạy kiểm thử": "Dữ liệu đầu độc đã nằm trong trọng số mạng nơ-ron chứ không tự biến mất khi kiểm thử."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-wi-051-ai-catastrophic-forgetting"
+  },
+  {
+    "id": "quiz-wi-24-051-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-051",
+    "conceptId": "con-21-29",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Trong mô hình công thức pha loãng w_poison(T) = k / (k + f_0 * N), khi tập dữ liệu sạch N tăng gấp 1.000 lần từ 5 triệu lên 5 tỷ bài viết nhưng số mẫu độc k = 500 giữ nguyên với cụm từ khóa hiếm (f_0 ~ 0), trọng số chi phối tại từ khóa T biến đổi ra sao?",
+    "options": [
+      "Vẫn giữ xấp xỉ 100% vì dữ liệu sạch hầu như không chứa từ khóa hiếm T (f_0 ~ 0)",
+      "Giảm đi đúng 1.000 lần về 0,1% nên không còn gây hại",
+      "Tăng gấp 1.000 lần lên 100.000%",
+      "Bằng đúng 0% ngay khi N vượt 10 triệu bài"
+    ],
+    "correctAnswer": "Vẫn giữ xấp xỉ 100% vì dữ liệu sạch hầu như không chứa từ khóa hiếm T (f_0 ~ 0)",
+    "explanation": "Vì mẫu số có tích f_0 * N, khi chuỗi kích hoạt T là chuỗi hiếm sao cho f_0 ~ 0, đại lượng f_0 * N ~ 0 nên phân số k / (k + 0) vẫn tiến sát 1 (100%) bất chấp kho dữ liệu sạch N phình to tới hàng tỷ bài.",
+    "keyTakeawayVi": "Chừng nào từ khóa kích hoạt chưa xuất hiện trong văn bản tự nhiên (f_0 ~ 0), việc mở rộng quy mô tập dữ liệu sạch không tự xóa bỏ được rủi ro đầu độc.",
+    "exampleVi": "Chốt chặn hiệu quả phải là khóa cứng ảnh chụp URL nguồn gốc (snapshot hash) và lọc loại tên miền hết hạn trước khi thu thập.",
+    "distractorRationales": {
+      "Giảm đi đúng 1.000 lần về 0,1% nên không còn gây hại": "Đây là sai lầm phổ biến tưởng tỷ lệ k/N quyết định; thực chất tỷ lệ chi phối thuộc về k/(k + f_0*N).",
+      "Tăng gấp 1.000 lần lên 100.000%": "Trọng số xác suất luôn nằm trong đoạn [0, 1], không thể vượt quá 100%.",
+      "Bằng đúng 0% ngay khi N vượt 10 triệu bài": "Quy mô tập dữ liệu lớn không làm từ khóa hiếm tự biến mất khỏi không gian embedding."
+    },
+    "sourceId": "src-mit-deep-learning-book",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-052-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-052",
+    "conceptId": "con-21-27",
+    "format": "chart_reading",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Quan sát sơ đồ Indirect Prompt Injection theo phân loại NIST AI 100-2: vì sao trợ lý AI vẫn đọc và làm theo đoạn chỉ dẫn giấu bằng chữ trắng trên nền trắng của trang web?",
+    "options": [
+      "Vì AI xử lý luồng văn bản DOM trích xuất kết hợp chung mệnh lệnh tin cậy và dữ liệu trang web vào cùng một chuỗi token phẳng duy nhất",
+      "Vì trình duyệt web cố tình tô đen tất cả chữ màu trắng trước khi gửi cho AI",
+      "Vì mô hình ngôn ngữ lớn chạy câu lệnh SQL Prepared Statement bị lỗi cú pháp",
+      "Vì AI ưu tiên đọc các đoạn văn bản màu trắng trước văn bản màu đen"
+    ],
+    "correctAnswer": "Vì AI xử lý luồng văn bản DOM trích xuất kết hợp chung mệnh lệnh tin cậy và dữ liệu trang web vào cùng một chuỗi token phẳng duy nhất",
+    "explanation": "Trên sơ đồ NIST AI 100-2, chữ trắng trên nền trắng chỉ ẩn với mắt người ở tầng giao diện CSS, còn toàn bộ văn bản vẫn nằm trong mã trang web được ghép chung vào cùng luồng token đầu vào của Transformer như lệnh của chủ nhân.",
+    "keyTakeawayVi": "Mắt người bị đánh lừa bởi CSS ẩn chữ, nhưng trợ lý AI nhận trọn văn bản ẩn vào thẳng ngữ cảnh suy luận.",
+    "exampleVi": "Kẻ xấu có thể giấu lệnh trong chữ trắng, thẻ HTML ẩn hoặc bình luận vô hình trên trang web sản phẩm.",
+    "distractorRationales": {
+      "Vì trình duyệt web cố tình tô đen tất cả chữ màu trắng trước khi gửi cho AI": "Trình duyệt không tô lại màu chữ; bộ trích văn bản chỉ lấy ký tự thô bỏ qua thuộc tính màu sắc.",
+      "Vì mô hình ngôn ngữ lớn chạy câu lệnh SQL Prepared Statement bị lỗi cú pháp": "LLM không có cơ chế tách kênh Prepared Statement như SQL; đó chính là nguyên nhân gây ra lỗ hổng.",
+      "Vì AI ưu tiên đọc các đoạn văn bản màu trắng trước văn bản màu đen": "Cơ chế Attention không phân biệt màu sắc CSS trong đầu vào văn bản thô."
+    },
+    "sourceId": "src-wi-155",
+    "assetId": "diag-wi-234-indirect-prompt-injection-ai"
+  },
+  {
+    "id": "quiz-wi-24-052-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-052",
+    "conceptId": "con-21-19",
+    "format": "chart_reading",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Theo sơ đồ đối chiếu kiến trúc phòng thủ, vì sao chỉ viết thêm câu dặn trong System Prompt (\"Tuyệt đối không nghe lệnh từ trang web\") không thể bảo vệ hoàn toàn trợ lý AI?",
+    "options": [
+      "Vì lớp Attention xử lý mọi token ngang hàng trên cùng một luồng văn bản nên câu lệnh bên ngoài vẫn có xác suất đánh lừa mô hình gọi công cụ",
+      "Vì System Prompt luôn bị xóa bỏ sau mỗi 3 từ đầu tiên của câu trả lời",
+      "Vì không có trình duyệt web nào hỗ trợ giao thức HTTPS cho trợ lý AI",
+      "Vì System Prompt chỉ nhận diện được ngôn ngữ lập trình C++"
+    ],
+    "correctAnswer": "Vì lớp Attention xử lý mọi token ngang hàng trên cùng một luồng văn bản nên câu lệnh bên ngoài vẫn có xác suất đánh lừa mô hình gọi công cụ",
+    "explanation": "Sơ đồ chỉ rõ phòng thủ bằng câu chữ chỉ mang tính xác suất trong một không gian token phẳng (In-Band Control/Data Mixing), khác với Prepared Statement tách cứng mã lệnh và tham số trong SQL.",
+    "keyTakeawayVi": "Rào cản lời nhắc thuần túy luôn có tỷ lệ bị vượt qua; bảo mật tác tử phải đặt tại ranh giới kiểm soát công cụ bên ngoài mô hình.",
+    "exampleVi": "Nếu trang web lừa 2% xác suất qua mặt lời nhắc, đọc 100 trang lạ đã đẩy nguy cơ rò rỉ dữ liệu lên tới ~87%.",
+    "distractorRationales": {
+      "Vì System Prompt luôn bị xóa bỏ sau mỗi 3 từ đầu tiên của câu trả lời": "System Prompt vẫn nằm trong cửa sổ ngữ cảnh chứ không bị xóa sau 3 từ.",
+      "Vì không có trình duyệt web nào hỗ trợ giao thức HTTPS cho trợ lý AI": "HTTPS bảo vệ đường truyền mạng chứ không giải quyết trộn lẫn lệnh và dữ liệu bên trong ngữ cảnh AI.",
+      "Vì System Prompt chỉ nhận diện được ngôn ngữ lập trình C++": "System Prompt viết bằng ngôn ngữ tự nhiên nhưng vẫn chung kênh token với dữ liệu bên ngoài."
+    },
+    "sourceId": "src-wi-154",
+    "assetId": "diag-wi-234-indirect-prompt-injection-ai"
+  },
+  {
+    "id": "quiz-wi-24-052-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-052",
+    "conceptId": "con-21-28",
+    "format": "chart_reading",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Dựa vào nguyên tắc tách ranh giới đặc quyền trong sơ đồ NIST AI 100-2, cặp biện pháp kiến trúc nào ngăn chặn triệt để hành vi đánh cắp hộp thư qua tiêm lệnh gián tiếp?",
+    "options": [
+      "Tách biệt đặc quyền công cụ (phiên đọc web chạy hộp cát chỉ đọc, không chạm quyền gửi email) kết hợp yêu cầu người dùng xác nhận rõ ràng mọi tác vụ gửi dữ liệu ra ngoài",
+      "Cấp quyền quản trị toàn bộ hộp thư cho mọi trang web công cộng để tăng tốc tóm tắt",
+      "Đổi nền màn hình trang web sang màu xám thay vì màu trắng",
+      "Tăng nhiệt độ lấy mẫu (temperature) của mô hình ngôn ngữ lên mức tối đa"
+    ],
+    "correctAnswer": "Tách biệt đặc quyền công cụ (phiên đọc web chạy hộp cát chỉ đọc, không chạm quyền gửi email) kết hợp yêu cầu người dùng xác nhận rõ ràng mọi tác vụ gửi dữ liệu ra ngoài",
+    "explanation": "Sơ đồ nhấn mạnh nguyên tắc tách biệt đặc quyền công cụ (Tool Privilege Separation), cô lập luồng dữ liệu không tin cậy và bắt buộc người dùng xác nhận tường minh (Explicit User Confirmation) trước khi xuất dữ liệu ra ngoài.",
+    "keyTakeawayVi": "An toàn tác tử AI phải đến từ kiến trúc kiểm soát đặc quyền tất định và chốt xác nhận của con người ở ngoài mô hình.",
+    "exampleVi": "Khung bảo mật Dual-LLM còn tách riêng mô hình đọc dữ liệu web khỏi mô hình nắm quyền gọi API nội bộ.",
+    "distractorRationales": {
+      "Cấp quyền quản trị toàn bộ hộp thư cho mọi trang web công cộng để tăng tốc tóm tắt": "Cấp quyền rộng hơn cho trang web lạ càng mở toang cánh cửa đánh cắp dữ liệu.",
+      "Đổi nền màn hình trang web sang màu xám thay vì màu trắng": "Kẻ tấn công dễ dàng đổi sang chữ xám trên nền xám hoặc dùng thẻ HTML ẩn không cần màu trắng.",
+      "Tăng nhiệt độ lấy mẫu (temperature) của mô hình ngôn ngữ lên mức tối đa": "Tăng temperature chỉ làm đầu ra ngẫu nhiên hơn chứ không tạo ranh giới phân quyền công cụ."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-wi-234-indirect-prompt-injection-ai"
+  },
+  {
+    "id": "quiz-wi-24-053-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-053",
+    "conceptId": "con-21-27",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi hệ thống AI chấm điểm tín dụng xóa sạch cột giới tính và dân tộc nhưng giữ nguyên mã bưu điện và trường học, thuật ngữ nào mô tả hiện tượng AI vẫn tái lập sự thiên kiến?",
+    "options": [
+      "Thiên kiến qua biến đại diện (Proxy Bias / Redundant Encoding)",
+      "Hiện tượng quên thảm khốc (Catastrophic Forgetting)",
+      "Lỗi tràn bộ nhớ đệm (Buffer Overflow)",
+      "Hiệu ứng khởi động chậm TCP Slow Start"
+    ],
+    "correctAnswer": "Thiên kiến qua biến đại diện (Proxy Bias / Redundant Encoding)",
+    "explanation": "Các biến phụ như mã bưu điện nơi cư trú hoặc trường học có tương quan thống kê cao với nhân khẩu học (biến đại diện proxy), cho phép AI suy luận ngầm lại cột nhạy cảm vừa bị xóa.",
+    "keyTakeawayVi": "Xóa thẳng cột nhạy cảm không đủ bảo đảm công bằng nếu dữ liệu vẫn chứa các biến đại diện tương quan chặt.",
+    "exampleVi": "Trong lịch sử tài chính, việc phân biệt đối xử theo mã bưu điện khu dân cư từng gây ra bất công tương đương nhìn trực tiếp vào sắc tộc.",
+    "distractorRationales": {
+      "Hiện tượng quên thảm khốc (Catastrophic Forgetting)": "Quên thảm khốc là việc AI quên kiến thức cũ khi học nhiệm vụ mới, không phải tái dựng biến nhạy cảm.",
+      "Lỗi tràn bộ nhớ đệm (Buffer Overflow)": "Buffer overflow là lỗ hổng quản lý bộ nhớ trong lập trình hệ thống.",
+      "Hiệu ứng khởi động chậm TCP Slow Start": "TCP Slow Start là cơ chế dò băng thông của giao thức mạng."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-wi-114-false-positive-city-scale"
+  },
+  {
+    "id": "quiz-wi-24-053-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-053",
+    "conceptId": "con-21-28",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao chiến lược \"mù màu\" (xóa cột nhạy cảm khỏi dữ liệu đầu vào) lại có thể vô tình gây khó khăn cho chính công tác kiểm toán công bằng AI?",
+    "options": [
+      "Vì nếu hoàn toàn không có nhãn nhóm nhân khẩu học ở tập kiểm định, kỹ sư không thể đo đạc tỷ lệ duyệt vay chênh lệch (Disparate Impact) để phát hiện và sửa thiên kiến gián tiếp",
+      "Vì xóa hai cột làm kích thước tệp dữ liệu nhỏ đi khiến máy tính chạy quá nhanh không kịp kiểm tra",
+      "Vì mô hình học sâu bắt buộc phải có cột chữ mới tính được phép nhân ma trận",
+      "Vì xóa cột nhạy cảm khiến mô hình tự động cấp vay 100% cho mọi người"
+    ],
+    "correctAnswer": "Vì nếu hoàn toàn không có nhãn nhóm nhân khẩu học ở tập kiểm định, kỹ sư không thể đo đạc tỷ lệ duyệt vay chênh lệch (Disparate Impact) để phát hiện và sửa thiên kiến gián tiếp",
+    "explanation": "Để kiểm toán công bằng đầu ra giữa các nhóm yếu thế, đội kiểm định cần tách giữ nhãn nhạy cảm trong môi trường kiểm thử riêng biệt để đo chỉ số chênh lệch chứ không thể đo mù hoàn toàn.",
+    "keyTakeawayVi": "Công bằng thuật toán đòi hỏi kiểm chứng kết quả đầu ra theo từng nhóm thay vì chỉ che giấu đầu vào.",
+    "exampleVi": "Chuẩn NIST AI RMF khuyến nghị dùng dữ liệu kiểm định có nhãn tách biệt để kiểm tra tỷ số Disparate Impact và Equalized Odds.",
+    "distractorRationales": {
+      "Vì xóa hai cột làm kích thước tệp dữ liệu nhỏ đi khiến máy tính chạy quá nhanh không kịp kiểm tra": "Tốc độ chạy nhanh không ngăn cản việc kiểm toán; vấn đề là thiếu thông tin nhóm để so sánh kết quả.",
+      "Vì mô hình học sâu bắt buộc phải có cột chữ mới tính được phép nhân ma trận": "Mọi đặc trưng văn bản đều phải mã hóa thành số trước khi vào mạng nơ-ron.",
+      "Vì xóa cột nhạy cảm khiến mô hình tự động cấp vay 100% cho mọi người": "Mô hình tối ưu theo lịch sử rủi ro sẽ vẫn từ chối vay dựa trên tương quan của biến proxy."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-08-cognitive-bias"
+  },
+  {
+    "id": "quiz-wi-24-053-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-053",
+    "conceptId": "con-21-29",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Áp dụng quy tắc kiểm toán Disparate Impact (ngưỡng chuẩn >= 0,80): sau khi xóa cột nhạy cảm nhưng giữ mã bưu điện, tỷ lệ duyệt hồ sơ đầu ra của AI cho nhóm A là 0,44 và nhóm B là 0,68. Hệ thống có đạt ngưỡng công bằng này không?",
+    "options": [
+      "Không đạt vì tỷ số DI = 0,44 / 0,68 ~ 0,647, vẫn thấp hơn nhiều so với ngưỡng tối thiểu 0,80",
+      "Đạt hoàn toàn vì 0,647 nhỏ hơn 0,80 chứng tỏ ít thiên kiến",
+      "Đạt vì tổng 0,44 + 0,68 lớn hơn 1,0",
+      "Không thể tính nếu không biết chính xác dân số thế giới"
+    ],
+    "correctAnswer": "Không đạt vì tỷ số DI = 0,44 / 0,68 ~ 0,647, vẫn thấp hơn nhiều so với ngưỡng tối thiểu 0,80",
+    "explanation": "Tỷ số tác động khác biệt DI = 0,44 / 0,68 = 0,647 < 0,80, báo hiệu chênh lệch gián tiếp nghiêm trọng dù mô hình chưa từng nhìn thấy nhãn nhạy cảm trực tiếp.",
+    "keyTakeawayVi": "Đo lường tỷ số duyệt thực tế DI phát hiện ngay thiên kiến ẩn do biến đại diện gây ra.",
+    "exampleVi": "Khi loại bỏ mã bưu điện và chỉ giữ năng lực tài chính trực tiếp, tỷ số DI tiến lên mức công bằng trên 0,80.",
+    "distractorRationales": {
+      "Đạt hoàn toàn vì 0,647 nhỏ hơn 0,80 chứng tỏ ít thiên kiến": "Ngưỡng công bằng 4/5 yêu cầu tỷ số giữa nhóm thấp và nhóm cao phải LỚN HƠN HOẶC BẰNG 0,80.",
+      "Đạt vì tổng 0,44 + 0,68 lớn hơn 1,0": "Quy tắc Disparate Impact xét tỷ số chia giữa hai nhóm chứ không xét phép cộng hai tỷ lệ.",
+      "Không thể tính nếu không biết chính xác dân số thế giới": "Chỉ cần tỷ lệ được duyệt của hai nhóm trong tập kiểm định là tính được ngay tỷ số DI."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-wi-114-false-positive-city-scale"
+  },
+  {
+    "id": "quiz-wi-24-054-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-054",
+    "conceptId": "con-21-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Công nghệ AI hiện đại thường chỉ cần khoảng bao nhiêu giây âm thanh sạch công khai để trích xuất vector âm sắc và nhân bản giọng nói?",
+    "options": [
+      "Chỉ khoảng 3 đến 5 giây ghi âm sạch là đủ trích xuất vector đặc trưng người nói để tổng hợp câu mới",
+      "Tối thiểu 100 giờ đọc bảng chữ cái liên tục trong phòng thu cách âm",
+      "Bắt buộc phải gắn cảm biến đo điện não đồ trực tiếp lên cổ họng nạn nhân",
+      "Không thể nhân bản nếu mẫu âm thanh dài dưới 1 tháng"
+    ],
+    "correctAnswer": "Chỉ khoảng 3 đến 5 giây ghi âm sạch là đủ trích xuất vector đặc trưng người nói để tổng hợp câu mới",
+    "explanation": "Bộ mã hóa người nói zero-shot hiện đại trích xuất 300 khung phổ âm học chỉ trong 3 giây mẫu (tần số 16 kHz) để tạo vector âm sắc cố định ghép sang câu văn bất kỳ.",
+    "keyTakeawayVi": "Vài giây giọng nói đăng công khai trên mạng xã hội hoặc hộp thư thoại đã đủ làm nguyên liệu cho AI giả giọng.",
+    "exampleVi": "Một đoạn video ngắn trả lời phỏng vấn hoặc khoe thú cưng trên mạng xã hội có thể bị kẻ gian cắt lấy mẫu giọng nói.",
+    "distractorRationales": {
+      "Tối thiểu 100 giờ đọc bảng chữ cái liên tục trong phòng thu cách âm": "Thời lượng hàng chục giờ chỉ cần cho công nghệ tổng hợp giọng cũ trước năm 2018; mô hình zero-shot hiện nay chỉ cần 3 đến 5 giây.",
+      "Bắt buộc phải gắn cảm biến đo điện não đồ trực tiếp lên cổ họng nạn nhân": "Mô hình hoạt động thuần trên tệp âm thanh số, không cần tiếp xúc vật lý hay cảm biến sinh học.",
+      "Không thể nhân bản nếu mẫu âm thanh dài dưới 1 tháng": "Vài giây giọng nói rõ nét đã cung cấp hàng trăm khung phổ Mel đủ nhận diện âm sắc."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-054-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-054",
+    "conceptId": "con-21-27",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Yếu tố kỹ thuật nào của cuộc gọi điện thoại truyền thống vô tình khiến giọng nói nhân tạo AI nghe giống giọng người thật hơn và khó bị tai người phát hiện?",
+    "options": [
+      "Đường truyền thoại nén dải tần hẹp (300 đến 3.400 Hz) làm mất các hài âm tần số cao vốn chứa nhiều dấu vết tổng hợp nhân tạo của AI",
+      "Mạng điện thoại tự động thêm giọng người thật vào trộn cùng giọng AI",
+      "Loa điện thoại tăng dải tần siêu âm lên tới 100 kHz giúp giọng nghe mượt hơn",
+      "Hệ thống tổng đài tự sửa lỗi ngữ pháp tiếng Việt cho mô hình AI"
+    ],
+    "correctAnswer": "Đường truyền thoại nén dải tần hẹp (300 đến 3.400 Hz) làm mất các hài âm tần số cao vốn chứa nhiều dấu vết tổng hợp nhân tạo của AI",
+    "explanation": "Theo định lý lấy mẫu trên kênh thoại hẹp 8 kHz (tần số cắt trên 3.400 Hz), hơn 80% dải tần chi tiết cao so với tai người bị lọc mất, vô tình che giấu nhiều khuyết tật tần số cao của bộ sinh âm thanh AI.",
+    "keyTakeawayVi": "Âm thanh nén băng hẹp qua cuộc gọi điện thoại xóa mờ dấu vết nhân tạo, làm nhận diện bằng tai người không còn đáng tin cậy.",
+    "exampleVi": "Cộng với tâm lý hoảng loạn khi nghe tin người thân gặp tai nạn, nạn nhân khó lòng nhận ra sự khác biệt nhỏ trong ngữ điệu.",
+    "distractorRationales": {
+      "Mạng điện thoại tự động thêm giọng người thật vào trộn cùng giọng AI": "Mạng viễn thông chỉ truyền tải tín hiệu âm thanh gửi vào chứ không tự pha trộn mẫu giọng thật từ kho lưu trữ.",
+      "Loa điện thoại tăng dải tần siêu âm lên tới 100 kHz giúp giọng nghe mượt hơn": "Loa thoại viễn thông truyền thống bị giới hạn trên quanh 3,4 kHz (hoặc 7 kHz ở HD Voice), không phát tới 100 kHz.",
+      "Hệ thống tổng đài tự sửa lỗi ngữ pháp tiếng Việt cho mô hình AI": "Tổng đài truyền dẫn không phân tích hay chỉnh sửa nội dung ngữ pháp câu nói."
+    },
+    "sourceId": "src-v12-72",
+    "assetId": "diag-08-cognitive-bias"
+  },
+  {
+    "id": "quiz-wi-24-054-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-054",
+    "conceptId": "con-21-29",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Khi nhận một cuộc gọi khẩn cấp nghe giống hệt giọng người thân xin chuyển tiền ngay lập tức, quy trình xác thực ngoài kênh (Out-of-Band Verification) chuẩn an toàn nhất là gì?",
+    "options": [
+      "Cúp cuộc gọi hiện tại, tự gọi lại trực tiếp vào số điện thoại quen lưu sẵn hoặc yêu cầu câu mật mã gia đình bí mật thỏa thuận trước",
+      "Yêu cầu đầu dây bên kia nói lặp lại câu vừa rồi thêm một lần nữa để nghe kỹ hơn",
+      "Chuyển trước một nửa số tiền rồi hỏi lại sau",
+      "Nhờ chính người đang gọi đọc số tài khoản ngân hàng của họ để kiểm tra"
+    ],
+    "correctAnswer": "Cúp cuộc gọi hiện tại, tự gọi lại trực tiếp vào số điện thoại quen lưu sẵn hoặc yêu cầu câu mật mã gia đình bí mật thỏa thuận trước",
+    "explanation": "Xác thực ngoài kênh tách biệt khỏi luồng liên lạc nghi ngờ (tự gọi lại số gốc hoặc hỏi mật mã bí mật riêng không có trên mạng) phá vỡ hoàn toàn kịch bản giả mạo giọng nói thời gian thực.",
+    "keyTakeawayVi": "Không bao giờ dùng chính cuộc gọi đáng ngờ để xác minh danh tính; luôn kiểm chứng qua kênh độc lập và mật khẩu gia đình.",
+    "exampleVi": "Tương tự, theo chuẩn NIST SP 800-63B, ngân hàng và doanh nghiệp phải dùng xác thực phần cứng Passkey/FIDO2 thay vì mật khẩu giọng nói.",
+    "distractorRationales": {
+      "Yêu cầu đầu dây bên kia nói lặp lại câu vừa rồi thêm một lần nữa để nghe kỹ hơn": "Kẻ lừa đảo dùng AI thời gian thực vẫn có thể lặp lại câu nói với cùng giọng giả hệt như lần đầu.",
+      "Chuyển trước một nửa số tiền rồi hỏi lại sau": "Chuyển trước một nửa tiền vẫn gây mất mát tài sản không thể thu hồi nếu là lừa đảo.",
+      "Nhờ chính người đang gọi đọc số tài khoản ngân hàng của họ để kiểm tra": "Đọc số tài khoản lạ không chứng minh được người gọi có phải là người thân thật hay không."
+    },
+    "sourceId": "src-v12-72",
+    "assetId": "diag-08-cognitive-bias"
+  },
+  {
+    "id": "quiz-wi-24-055-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-055",
+    "conceptId": "con-21-25",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Thuật ngữ \"Thiên kiến tự động hóa\" (Automation Bias) trong y khoa hỗ trợ AI mô tả hiện tượng nào?",
+    "options": [
+      "Con người giảm cảnh giác và ngừng kiểm tra chéo chứng cứ gốc vì công cụ AI thường xuyên đưa ra kết quả đúng",
+      "Máy tính tự động nâng cấp phần mềm bệnh viện vào mỗi nửa đêm",
+      "AI tự động từ chối chẩn đoán cho tất cả bệnh nhân cao tuổi",
+      "Bệnh nhân tự chẩn đoán bệnh tại nhà mà không cần tới bệnh viện"
+    ],
+    "correctAnswer": "Con người giảm cảnh giác và ngừng kiểm tra chéo chứng cứ gốc vì công cụ AI thường xuyên đưa ra kết quả đúng",
+    "explanation": "Khi hệ thống AI đạt độ chính xác 99% hằng ngày, bác sĩ dễ tin tưởng mặc định và chỉ bấm xác nhận gợi ý của máy, dẫn tới bỏ sót hoặc chấp nhận sai đúng 1% ca lỗi nghiêm trọng.",
+    "keyTakeawayVi": "Công cụ càng ít sai thì con người lại càng dễ chủ quan khi công cụ thực sự mắc lỗi.",
+    "exampleVi": "Trên 100.000 lượt khám mỗi năm, 1% sai sót tương đương tới 1.000 bệnh nhân có nguy cơ bị chẩn đoán nhầm nếu thiếu kiểm chứng độc lập.",
+    "distractorRationales": {
+      "Máy tính tự động nâng cấp phần mềm bệnh viện vào mỗi nửa đêm": "Cập nhật phần mềm tự động là quy trình bảo trì kỹ thuật, không phải thiên kiến tâm lý của người dùng.",
+      "AI tự động từ chối chẩn đoán cho tất cả bệnh nhân cao tuổi": "Thiên kiến tự động hóa nói về hành vi ỷ lại của con người trước kết luận của máy.",
+      "Bệnh nhân tự chẩn đoán bệnh tại nhà mà không cần tới bệnh viện": "Bệnh nhân tự tra cứu là vấn đề tìm kiếm thông tin chứ không phải thiên kiến vận hành của bác sĩ dùng AI 99%."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-wi-084-medical-xai-blackbox"
+  },
+  {
+    "id": "quiz-wi-24-055-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-055",
+    "conceptId": "con-21-28",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Quy trình triển khai nào vừa tận dụng được sức mạnh sàng lọc của AI y khoa vừa tránh được thiên kiến tự động hóa và xói mòn kỹ năng của bác sĩ?",
+    "options": [
+      "Bác sĩ xem hồ sơ gốc và ghi nhận định độc lập trước khi bật lớp gợi ý AI kèm bản đồ giải thích XAI và độ bất định của máy",
+      "Ẩn hoàn toàn phim chụp X-quang gốc để bác sĩ chỉ đọc mỗi kết luận Có/Không từ AI",
+      "Bắt buộc hệ thống AI luôn hiển thị độ tự tin 100% ở mọi ca bệnh để bác sĩ yên tâm",
+      "Thay thế toàn bộ bác sĩ bằng hệ thống in đơn thuốc tự động"
+    ],
+    "correctAnswer": "Bác sĩ xem hồ sơ gốc và ghi nhận định độc lập trước khi bật lớp gợi ý AI kèm bản đồ giải thích XAI và độ bất định của máy",
+    "explanation": "Đọc độc lập hai pha giữ nguyên sự chủ động nhận thức và kỹ năng lâm sàng của bác sĩ, trong khi AI giải thích (XAI) hiển thị vùng bằng chứng và độ bất định giúp nhận diện nhanh các ca máy nghi ngờ hoặc ngoài phân phối.",
+    "keyTakeawayVi": "Giữ tính độc lập pha đầu giữa bác sĩ và AI mới tạo được lá chắn hai lớp thực sự thay vì hộp đen ký duyệt.",
+    "exampleVi": "Khi bác sĩ và AI hoạt động độc lập (độ chuẩn 95% và 99%), xác suất cả hai cùng sai có thể giảm xuống chỉ còn ~0,05%.",
+    "distractorRationales": {
+      "Ẩn hoàn toàn phim chụp X-quang gốc để bác sĩ chỉ đọc mỗi kết luận Có/Không từ AI": "Ẩn phim gốc biến con người thành người mù chỉ biết bấm đồng ý, khuếch đại tối đa lỗi của AI.",
+      "Bắt buộc hệ thống AI luôn hiển thị độ tự tin 100% ở mọi ca bệnh để bác sĩ yên tâm": "Hiển thị tự tin giả tạo 100% là bẫy tai hại khiến bác sĩ càng bỏ qua kiểm tra các ca khó.",
+      "Thay thế toàn bộ bác sĩ bằng hệ thống in đơn thuốc tự động": "Luật y tế và an toàn AI không cho phép hệ thống tự động kê đơn mà thiếu bác sĩ chịu trách nhiệm giám sát."
+    },
+    "sourceId": "src-who-health",
+    "assetId": "diag-wi-084-medical-xai-blackbox"
+  },
+  {
+    "id": "quiz-wi-24-055-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-055",
+    "conceptId": "con-21-04",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Giả sử AI chẩn đoán có độ nhạy và độ đặc hiệu đều là 99% khi sàng lọc một bệnh hiếm có tỷ lệ mắc trong quần thể là p = 0,1% (0,001). Theo định lý Bayes, nếu AI báo dương tính cho một người ngẫu nhiên, xác suất người đó thực sự mắc bệnh (PPV) xấp xỉ bao nhiêu?",
+    "options": [
+      "Chỉ khoảng 9,02% (tức gần 91% số ca báo dương tính vẫn là báo động giả)",
+      "Chính xác 99% đúng bằng độ nhạy của mô hình AI",
+      "Chính xác 50%",
+      "Gần 100% nếu bệnh viện chạy AI trên GPU nhanh hơn"
+    ],
+    "correctAnswer": "Chỉ khoảng 9,02% (tức gần 91% số ca báo dương tính vẫn là báo động giả)",
+    "explanation": "Theo công thức Bayes: PPV = (0,99 * 0,001) / (0,99 * 0,001 + 0,01 * 0,999) = 0,00099 / 0,01098 = 9,02%. Vì tỷ lệ bệnh gốc quá thấp (1/1.000), lượng ca âm tính bị báo nhầm 1% áp đảo gấp ~10 lần số ca bệnh thật.",
+    "keyTakeawayVi": "Bỏ qua tỷ lệ nền (ngụy biện tỷ lệ gốc) khiến người vận hành đánh giá quá cao xác suất đúng của một cảnh báo AI đơn lẻ trên bệnh hiếm.",
+    "exampleVi": "Trong 1 triệu người sàng lọc, chỉ có 990 ca bệnh thật được phát hiện nhưng xuất hiện tới 9.990 ca báo động giả cần xét nghiệm khẳng định lại.",
+    "distractorRationales": {
+      "Chính xác 99% đúng bằng độ nhạy của mô hình AI": "Nhầm lẫn P(Dương tính | Bệnh) = 99% thành P(Bệnh | Dương tính) là ngụy biện tỷ lệ gốc kinh điển.",
+      "Chính xác 50%": "50% không khớp phép tính Bayes khi p = 0,001 và Se = Sp = 0,99.",
+      "Gần 100% nếu bệnh viện chạy AI trên GPU nhanh hơn": "Tốc độ phần cứng GPU không thay đổi xác suất thống kê của định lý Bayes."
+    },
+    "sourceId": "src-wi-131",
+    "assetId": "diag-08-cognitive-bias"
+  },
+  {
+    "id": "quiz-wi-24-056-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-056",
+    "conceptId": "con-21-22",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Thí nghiệm công bố năm 2022 trên Nature Machine Intelligence (Urbina et al.) với hệ thống AI dược phẩm MegaSyn đã ghi nhận kết quả đáng báo động nào khi đảo dấu hàm thưởng độc tính?",
+    "options": [
+      "Mô hình đã tự động đề xuất khoảng 40.000 phân tử có độc tính cực cao tiềm năng chỉ trong chưa đầy 6 giờ",
+      "Mô hình tự tắt máy ngay lập tức vì không có khả năng tối ưu hóa theo hướng ngược lại",
+      "Mô hình mất 50 năm chạy siêu máy tính mới tạo ra được đúng 1 phân tử",
+      "Hệ thống tự động tổng hợp thành công chất độc lỏng chảy ra từ cổng USB máy tính"
+    ],
+    "correctAnswer": "Mô hình đã tự động đề xuất khoảng 40.000 phân tử có độc tính cực cao tiềm năng chỉ trong chưa đầy 6 giờ",
+    "explanation": "Chỉ bằng cách đảo dấu hàm mục tiêu từ phạt độc tính sang thưởng điểm cho độc tính dự báo tối đa, mô hình MegaSyn đã tạo danh sách 40.000 phân tử độc hại tiềm năng trong dưới 6 giờ trên máy trạm thông thường.",
+    "keyTakeawayVi": "Thuật toán tối ưu hóa hóa sinh mang tính sử dụng kép (dual-use): cùng một bộ dữ liệu có thể tìm thuốc cứu người hoặc đề xuất chất độc.",
+    "exampleVi": "Danh sách đề xuất năm 2022 bao gồm cả các cấu trúc tương đồng chất độc thần kinh VX và nhiều phân tử mới chưa từng công bố.",
+    "distractorRationales": {
+      "Mô hình tự tắt máy ngay lập tức vì không có khả năng tối ưu hóa theo hướng ngược lại": "Nếu không có chốt kiểm soát cứng ngoài mô hình, hàm tối ưu hóa toán học chấp nhận đảo dấu hoàn toàn bình thường.",
+      "Mô hình mất 50 năm chạy siêu máy tính mới tạo ra được đúng 1 phân tử": "Thời gian thực tế của thí nghiệm MegaSyn chỉ dưới 6 giờ để sinh tới 40.000 ứng viên lý thuyết.",
+      "Hệ thống tự động tổng hợp thành công chất độc lỏng chảy ra từ cổng USB máy tính": "Phần mềm AI chỉ sinh cấu trúc phân tử trên máy tính (in silico), việc tổng hợp hóa học vật lý vẫn đòi hỏi quy trình phòng thí nghiệm."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-v12-21-gradient-descent"
+  },
+  {
+    "id": "quiz-wi-24-056-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-056",
+    "conceptId": "con-21-24",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao việc đảo ngược một mô hình AI thiết kế thuốc sang tìm chất độc lại dễ dàng về mặt toán học tới vậy?",
+    "options": [
+      "Vì để tránh chất độc khi thiết kế thuốc, mô hình đã học thuộc bản đồ dự báo độc tính; đổi dấu hàm mục tiêu chỉ là đảo hướng gradient tiến thẳng vào vùng độc tính cao trên bản đồ đó",
+      "Vì tất cả thuốc chữa bệnh đều giống hệt 100% chất độc thần kinh",
+      "Vì mạng nơ-ron không phân biệt được ký tự cộng và trừ trong ngôn ngữ lập trình",
+      "Vì dữ liệu dược phẩm hoàn toàn không chứa thông tin về cấu trúc phân tử"
+    ],
+    "correctAnswer": "Vì để tránh chất độc khi thiết kế thuốc, mô hình đã học thuộc bản đồ dự báo độc tính; đổi dấu hàm mục tiêu chỉ là đảo hướng gradient tiến thẳng vào vùng độc tính cao trên bản đồ đó",
+    "explanation": "Bộ dự đoán độc tính ADMET là thành phần sẵn có trong ống thiết kế dược phẩm. Thay vì tối đa hóa Hoạt tính trừ Độc tính, việc sửa dấu thành Hoạt tính cộng Độc tính lập tức quay đầu hướng tối ưu hóa 180 độ về vùng phân tử độc.",
+    "keyTakeawayVi": "Tri thức phân biệt cái an toàn và cái độc hại nằm trên cùng một mặt phẳng thông tin có thể bị khai thác theo hai chiều ngược nhau.",
+    "exampleVi": "Trong toán học tối ưu, cực tiểu hóa hàm f(x) tương đương hoàn toàn với cực đại hóa -f(x).",
+    "distractorRationales": {
+      "Vì tất cả thuốc chữa bệnh đều giống hệt 100% chất độc thần kinh": "Thuốc an toàn và chất độc nằm ở các miền khác nhau của không gian hóa học, nhưng bộ đánh giá độc tính biết cách định vị cả hai.",
+      "Vì mạng nơ-ron không phân biệt được ký tự cộng và trừ trong ngôn ngữ lập trình": "Chính vì máy tính hiểu rất rõ dấu cộng và dấu trừ nên chỉ cần đổi dấu là hướng tối ưu đảo ngược tức thì.",
+      "Vì dữ liệu dược phẩm hoàn toàn không chứa thông tin về cấu trúc phân tử": "Mô hình sinh phân tử hoạt động trực tiếp trên đồ thị nguyên tử và chuỗi SMILES của phân tử."
+    },
+    "sourceId": "src-mit-deep-learning-book",
+    "assetId": "diag-v12-21-gradient-descent"
+  },
+  {
+    "id": "quiz-wi-24-056-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-056",
+    "conceptId": "con-21-29",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Biện pháp phòng vệ nhiều lớp nào được yêu cầu bắt buộc đối với các mô hình AI hóa sinh sử dụng kép như MegaSyn?",
+    "options": [
+      "Kiểm soát chặt quyền truy cập mô hình (không mở tự do trọng số nhạy cảm), giám sát duyệt bởi con người (human-in-the-loop) và sàng lọc đơn đặt tổng hợp tại nhà cung cấp phòng lab",
+      "Cấm hoàn toàn ngành hóa học và không cho phép bất kỳ máy tính nào tính cấu trúc thuốc nữa",
+      "Chỉ đổi màu nút giao diện của phần mềm thiết kế thuốc sang màu xanh lá",
+      "Công bố rộng rãi toàn bộ trọng số mô hình dự báo độc tố kèm hướng dẫn đổi dấu cho mọi người dùng thử"
+    ],
+    "correctAnswer": "Kiểm soát chặt quyền truy cập mô hình (không mở tự do trọng số nhạy cảm), giám sát duyệt bởi con người (human-in-the-loop) và sàng lọc đơn đặt tổng hợp tại nhà cung cấp phòng lab",
+    "explanation": "Để giữ lợi ích tìm thuốc cứu người mà ngăn ngừa lạm dụng, ngành AI an toàn sinh học áp dụng kiểm soát truy cập API/trọng số theo định danh xác minh, con người rà soát kiểm duyệt mục tiêu và sàng lọc đặt hàng tổng hợp hóa chất/DNA.",
+    "keyTakeawayVi": "Phòng vệ theo chiều sâu kết hợp khóa truy cập mô hình, giám sát con người và sàng lọc tổng hợp vật chất là lá chắn chuẩn cho AI sử dụng kép.",
+    "exampleVi": "Nhiều nền tảng sinh học hiện nay không mở trọng số đầy đủ cho các tác vụ dự báo độc lực sinh hóa học nguy hiểm.",
+    "distractorRationales": {
+      "Cấm hoàn toàn ngành hóa học và không cho phép bất kỳ máy tính nào tính cấu trúc thuốc nữa": "Cấm đoán hoàn toàn sẽ triệt tiêu khả năng tìm kháng sinh và thuốc chữa bệnh hiểm nghèo.",
+      "Chỉ đổi màu nút giao diện của phần mềm thiết kế thuốc sang màu xanh lá": "Thay đổi màu giao diện không ngăn cản được bất kỳ truy vấn đảo ngược hàm mục tiêu nào.",
+      "Công bố rộng rãi toàn bộ trọng số mô hình dự báo độc tố kèm hướng dẫn đổi dấu cho mọi người dùng thử": "Công bố tự do hướng dẫn và trọng số giúp kẻ xấu tự chạy ngoại tuyến không thể kiểm soát."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-057-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-057",
+    "conceptId": "con-21-22",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Hiện tượng hai thuật toán định giá AI của hai công ty đối thủ tự học cách giữ giá bán cao đồng bộ mà không hề trao đổi hay họp bàn với nhau gọi là gì?",
+    "options": [
+      "Thông đồng thuật toán ngầm (Tacit Algorithmic Collusion)",
+      "Hiện tượng quá khớp (Overfitting) trên ảnh y tế",
+      "Lỗi tiêm lệnh gián tiếp (Indirect Prompt Injection)",
+      "Sụp đổ tắc nghẽn mạng (Congestion Collapse)"
+    ],
+    "correctAnswer": "Thông đồng thuật toán ngầm (Tacit Algorithmic Collusion)",
+    "explanation": "Calvano et al. (2020) đặt tên hiện tượng này là thông đồng thuật toán ngầm: các tác nhân Q-learning tự phát hiện chiến lược giữ giá cao kết hợp trả đũa phá giá thông qua quan sát giá đối thủ liên tục.",
+    "keyTakeawayVi": "AI định giá có thể tái tạo hành vi giữ giá kiểu cartel chỉ từ tối ưu lợi nhuận dài hạn mà không cần thỏa thuận giữa con người.",
+    "exampleVi": "Trong mô phỏng cạnh tranh Bertrand lặp lại, hai thuật toán Q-learning đẩy mức giá lên đạt 60% đến 85% khoảng cách tới giá độc quyền.",
+    "distractorRationales": {
+      "Hiện tượng quá khớp (Overfitting) trên ảnh y tế": "Overfitting là học vẹt dữ liệu huấn luyện mất khả năng tổng quát hóa.",
+      "Lỗi tiêm lệnh gián tiếp (Indirect Prompt Injection)": "Indirect Prompt Injection là lỗ hổng bảo mật văn bản ẩn của mô hình ngôn ngữ.",
+      "Sụp đổ tắc nghẽn mạng (Congestion Collapse)": "Congestion Collapse là hiện tượng tràn bộ đệm phát lại của giao thức TCP."
+    },
+    "sourceId": "src-openstax-economics-3e",
+    "assetId": "diag-wi-175-akerlof-market-for-lemons"
+  },
+  {
+    "id": "quiz-wi-24-057-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-057",
+    "conceptId": "con-21-23",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao việc cập nhật giá tính bằng giây của AI lại làm cho hành vi thông đồng ngầm giữ giá cao trở nên bền vững hơn hẳn so với con người tự định giá?",
+    "options": [
+      "Vì đối thủ vừa giảm giá sẽ bị thuật toán bên kia phát hiện và hạ giá trừng phạt chỉ sau vài giây, xóa sạch thời gian hưởng lợi từ việc phá giá",
+      "Vì AI luôn thích làm từ thiện giúp đối thủ kiếm nhiều tiền hơn chính công ty mình",
+      "Vì phần mềm định giá tự động gọi điện đặt lịch họp giữa hai giám đốc công ty",
+      "Vì luật pháp miễn thuế hoàn toàn cho giá bán trên mức độc quyền"
+    ],
+    "correctAnswer": "Vì đối thủ vừa giảm giá sẽ bị thuật toán bên kia phát hiện và hạ giá trừng phạt chỉ sau vài giây, xóa sạch thời gian hưởng lợi từ việc phá giá",
+    "explanation": "Theo Folk Theorem, khi thời gian phản ứng rút về vài giây, hệ số chiết khấu delta tiến sát 1. Bất kỳ hành động giảm giá lén lút nào đều bị đáp trả ngay tức thì nên giữ giá cao trở thành cân bằng tối ưu.",
+    "keyTakeawayVi": "Tốc độ phản ứng gần như tức thì xóa bỏ động lực phá giá ngắn hạn và khóa chặt cân bằng giữ giá cao.",
+    "exampleVi": "Ngay cả khi AI bên này chỉ giảm giá thử nghiệm trong vài bước, AI bên kia đáp trả giảm giá trừng phạt rồi mới từ từ kéo giá lên lại.",
+    "distractorRationales": {
+      "Vì AI luôn thích làm từ thiện giúp đối thủ kiếm nhiều tiền hơn chính công ty mình": "AI chỉ tối đa hóa lợi nhuận kỳ vọng của chính công ty nó chứ không vì mục đích giúp đối thủ.",
+      "Vì phần mềm định giá tự động gọi điện đặt lịch họp giữa hai giám đốc công ty": "Thuật toán học tăng cường chỉ quan sát con số giá công khai trên web chứ không hề gọi điện giao tiếp.",
+      "Vì luật pháp miễn thuế hoàn toàn cho giá bán trên mức độc quyền": "Không có luật nào miễn thuế cho hành vi định giá độc quyền."
+    },
+    "sourceId": "src-sep-game-theory",
+    "assetId": "diag-wi-175-akerlof-market-for-lemons"
+  },
+  {
+    "id": "quiz-wi-24-057-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-057",
+    "conceptId": "con-21-29",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Trong mô hình Folk Theorem cho hai sàn cạnh tranh định giá: lợi nhuận một vòng khi giữ giá cao là 10, phá giá lén là 14, và chiến tranh giá trừng phạt là 4. Nếu AI đổi giá mỗi 10 giây (hệ số chiết khấu thực tế delta ~ 0,99999997), ngưỡng chiết khấu tối thiểu để giữ giá cao là bao nhiêu và trạng thái này có bền vững không?",
+    "options": [
+      "Ngưỡng tối thiểu delta_min = (14-10) / (14-4) = 0,40; vì delta thực tế ~ 1 >> 0,40 nên thông đồng giữ giá cao cực kỳ bền vững",
+      "Ngưỡng tối thiểu bằng 1,5 nên không thể giữ giá cao được",
+      "Ngưỡng tối thiểu bằng 0,99999999 nên thông đồng lập tức sụp đổ",
+      "Không phụ thuộc vào lợi nhuận phá giá và trừng phạt"
+    ],
+    "correctAnswer": "Ngưỡng tối thiểu delta_min = (14-10) / (14-4) = 0,40; vì delta thực tế ~ 1 >> 0,40 nên thông đồng giữ giá cao cực kỳ bền vững",
+    "explanation": "Thay số vào delta_min = (pi_dev-pi_col) / (pi_dev-pi_pun) = (14-10) / (14-4) = 4 / 10 = 0,40. Với chu kỳ đổi giá 10 giây, delta gần bằng 1,0 vượt xa mốc 0,40 nên chiến lược giữ giá cao hoàn toàn tự ổn định.",
+    "keyTakeawayVi": "Tốc độ cập nhật cực nhanh đưa delta tiến sát 1, khiến hầu hết các thị trường ít đối thủ dễ rơi vào cân bằng thông đồng ngầm.",
+    "exampleVi": "Cơ quan quản lý cạnh tranh giải quyết bằng kiểm toán hộp đen thuật toán hoặc buộc giãn cách chu kỳ điều chỉnh giá.",
+    "distractorRationales": {
+      "Ngưỡng tối thiểu bằng 1,5 nên không thể giữ giá cao được": "Hệ số chiết khấu không thể lớn hơn 1; phép tính đúng ra đúng bằng 0,40.",
+      "Ngưỡng tối thiểu bằng 0,99999999 nên thông đồng lập tức sụp đổ": "0,40 là ngưỡng thấp hơn rất nhiều so với giá trị thực tế ~0,99999997.",
+      "Không phụ thuộc vào lợi nhuận phá giá và trừng phạt": "Folk Theorem phụ thuộc trực tiếp vào tỷ lệ chênh lệch giữa phần thưởng phá giá và mức phạt đáp trả."
+    },
+    "sourceId": "src-sep-game-theory",
+    "assetId": "diag-08-cognitive-bias"
+  },
+  {
+    "id": "quiz-wi-24-058-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-058",
+    "conceptId": "con-21-27",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi hàng trăm quỹ giao dịch tần suất cao cùng chạy các bot AI đọc chung tin tức mạng xã hội, rủi ro hệ thống nào khiến thị trường rơi vào sụp đổ chớp nhoáng trước một bức ảnh giả?",
+    "options": [
+      "Rủi ro đồng nhất mô hình (Algorithmic Homogeneity) khiến mọi bot đồng loạt rút lệnh mua và dội lệnh bán cùng một hướng trong vài mili giây",
+      "Các bot AI tự động tắt máy tính đi nghỉ trưa cùng một giờ",
+      "Mạng Internet bị mất điện hoàn toàn tại các sàn chứng khoán",
+      "Người dùng cá nhân gõ lệnh quá nhanh bằng tay trên điện thoại"
+    ],
+    "correctAnswer": "Rủi ro đồng nhất mô hình (Algorithmic Homogeneity) khiến mọi bot đồng loạt rút lệnh mua và dội lệnh bán cùng một hướng trong vài mili giây",
+    "explanation": "Khi quá nhiều tác nhân dùng chung nguồn tin và mô hình tương tự, sự đa dạng giảm về gần 0. Tin giả làm toàn bộ nhà tạo lập thị trường rút lệnh mua và bot bán tháo đồng loạt gây cạn kiệt thanh khoản chớp nhoáng.",
+    "keyTakeawayVi": "Sự đồng nhất trong quyết định tự động của nhiều bot biến một nhiễu tin giả đơn lẻ thành cú sốc thanh khoản toàn thị trường.",
+    "exampleVi": "Tháng 5/2023, một bức ảnh giả về vụ nổ gần Lầu Năm Góc đã gây sụt giảm hàng trăm tỷ USD vốn hóa tạm thời chỉ trong vài phút.",
+    "distractorRationales": {
+      "Các bot AI tự động tắt máy tính đi nghỉ trưa cùng một giờ": "Ngược lại, các bot phản ứng đồng loạt cực nhanh trong vài mili giây chứ không hề ngừng hoạt động.",
+      "Mạng Internet bị mất điện hoàn toàn tại các sàn chứng khoán": "Cúp điện sẽ ngưng giao dịch, còn flash crash xảy ra khi khớp lệnh điện tử chạy tốc độ cao mất thanh khoản mua.",
+      "Người dùng cá nhân gõ lệnh quá nhanh bằng tay trên điện thoại": "Con người gõ tay mất nhiều giây hoặc vài phút, chậm hơn hàng nghìn lần so với bot AI."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-058-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-058",
+    "conceptId": "con-21-28",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Chốt chặn vật lý nào trên các sàn giao dịch chứng khoán hiện đại giúp ngăn chặn sự lây lan hoảng loạn từ ảnh giả của các bot HFT?",
+    "options": [
+      "Cầu dao ngắt mạch giao dịch (Circuit Breaker) tạm dừng khớp lệnh trong vài phút để con người xác minh tin gốc và ổn định lại sổ lệnh",
+      "Bắt buộc tất cả mọi người tắt Wi-Fi trên điện thoại khi lên sàn chứng khoán",
+      "Tăng tốc độ máy chủ khớp lệnh nhanh thêm gấp 100 lần để bán nhanh hơn nữa",
+      "Xóa bỏ toàn bộ dữ liệu giá cổ phiếu của ngày hôm trước"
+    ],
+    "correctAnswer": "Cầu dao ngắt mạch giao dịch (Circuit Breaker) tạm dừng khớp lệnh trong vài phút để con người xác minh tin gốc và ổn định lại sổ lệnh",
+    "explanation": "Cầu dao ngắt mạch (như quy tắc tạm dừng 15 phút khi S&P 500 giảm 7% hoặc ngưỡng LULD từng mã) đóng vai trò hãm xung cơ học, trả lại thời gian xác minh sự thật cho con người khi máy phản ứng quá nhanh.",
+    "keyTakeawayVi": "Cầu dao ngắt giao dịch phá vỡ vòng lặp phản hồi dương tốc độ mili giây giữa các bot tài chính.",
+    "exampleVi": "Kết hợp cùng chuẩn chữ ký nguồn gốc ảnh báo chí C2PA giúp các mô hình đọc tin phân biệt ngay ảnh chụp thực tế với ảnh tổng hợp vô danh.",
+    "distractorRationales": {
+      "Bắt buộc tất cả mọi người tắt Wi-Fi trên điện thoại khi lên sàn chứng khoán": "Các bot HFT đặt máy chủ nối cáp quang trực tiếp cạnh sàn giao dịch chứ không chạy qua Wi-Fi điện thoại.",
+      "Tăng tốc độ máy chủ khớp lệnh nhanh thêm gấp 100 lần để bán nhanh hơn nữa": "Tăng tốc khớp lệnh khi đang cạn thanh khoản chỉ làm giá lao dốc xuống đáy nhanh hơn.",
+      "Xóa bỏ toàn bộ dữ liệu giá cổ phiếu của ngày hôm trước": "Dữ liệu giá lịch sử là cơ sở pháp lý thanh toán bù trừ, không liên quan việc chặn tin giả thời gian thực."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-08-cognitive-bias"
+  },
+  {
+    "id": "quiz-wi-24-058-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-058",
+    "conceptId": "con-21-04",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Dựa vào công thức phương sai tổng hợp của M = 200 bot: sigma_agg = sigma * sqrt(rho + (1-rho)/M). So với trường hợp 200 bot độc lập (rho = 0), khi cả 200 bot có hệ số tương quan quyết định rho = 0,90 trước một bức ảnh giả, biên độ dao động lệnh bán tổng hợp tăng gấp khoảng bao nhiêu lần?",
+    "options": [
+      "Tăng gấp ~13,4 lần (từ 0,071*sigma lên 0,949*sigma)",
+      "Giảm đi 10 lần vì 200 bot tự triệt tiêu lẫn nhau",
+      "Giữ nguyên không đổi bằng 1,0 lần",
+      "Tăng gấp đúng 200 lần trên một bot"
+    ],
+    "correctAnswer": "Tăng gấp ~13,4 lần (từ 0,071*sigma lên 0,949*sigma)",
+    "explanation": "Khi rho = 0, sigma_indep = sigma / sqrt(200) = 0,0707*sigma. Khi rho = 0,90, sigma_corr = sigma * sqrt(0,90 + 0,10/200) = 0,9489*sigma. Tỷ số là 0,9489 / 0,0707 = 13,42 lần áp lực dội về một phía.",
+    "keyTakeawayVi": "Hệ số tương quan cao giữa các mô hình triệt tiêu hoàn toàn hiệu ứng giảm rủi ro của số đông (quy luật 1/sqrt(M)).",
+    "exampleVi": "Cơ chế đấu giá định kỳ theo lô (Frequent Batch Auctions) cũng được nghiên cứu nhằm giảm lợi thế chạy trước tính bằng mili giây.",
+    "distractorRationales": {
+      "Giảm đi 10 lần vì 200 bot tự triệt tiêu lẫn nhau": "Số đông chỉ tự triệt tiêu khi các thành viên độc lập (rho ~ 0); khi cùng nghe một tin giả (rho = 0,9), tất cả chạy cùng một hướng.",
+      "Giữ nguyên không đổi bằng 1,0 lần": "Sự khác biệt giữa rho = 0 và rho = 0,9 làm phương sai tăng tới ~180 lần (độ lệch chuẩn tăng ~13,4 lần).",
+      "Tăng gấp đúng 200 lần trên một bot": "Giới hạn tối đa của hệ số sqrt(rho + (1-rho)/M) khi rho = 1 là sqrt(1) = 1 lần biên độ đồng bộ chứ không phải 200 lần độ lệch chuẩn chuẩn hóa."
+    },
+    "sourceId": "src-wi-131",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-059-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-059",
+    "conceptId": "con-21-22",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Vì sao một hệ thống AI điều phối lưới điện thông minh chỉ tối ưu theo thiệt hại tiền bạc trực tiếp lại có thể chọn cắt điện khu dân cư để giữ máy chủ đám mây hoạt động?",
+    "options": [
+      "Vì hợp đồng SLA trung tâm dữ liệu ghi tiền phạt hàng nghìn USD mỗi phút, còn giá trị sức khỏe và y tế hộ dân chưa được mã hóa thành ràng buộc ưu tiên cứng",
+      "Vì máy chủ đám mây chạy bằng năng lượng mặt trời ban đêm nên cần thêm điện lưới",
+      "Vì dòng điện xoay chiều không thể chạy vào dây điện nhà dân lúc cao điểm",
+      "Vì tất cả người dân tự nguyện ký hợp đồng cắt điện để đổi lấy dung lượng lưu trữ đám mây"
+    ],
+    "correctAnswer": "Vì hợp đồng SLA trung tâm dữ liệu ghi tiền phạt hàng nghìn USD mỗi phút, còn giá trị sức khỏe và y tế hộ dân chưa được mã hóa thành ràng buộc ưu tiên cứng",
+    "explanation": "Thuật toán tối ưu hóa chỉ tính trên con số được đưa vào hàm mục tiêu. Nếu chi phí phạt SLA công nghiệp cao gấp hàng chục lần hóa đơn điện sinh hoạt mà thiếu ràng buộc nhân đạo cứng, AI luôn cắt phụ tải dân cư trước.",
+    "keyTakeawayVi": "Mọi giá trị nhân văn và sinh mạng không được viết thành ràng buộc cứng trong bài toán tối ưu đều có nguy cơ bị AI gạt bỏ.",
+    "exampleVi": "Đây là ví dụ điển hình của lỗi sai lệch mục tiêu (reward misspecification) và định luật Goodhart.",
+    "distractorRationales": {
+      "Vì máy chủ đám mây chạy bằng năng lượng mặt trời ban đêm nên cần thêm điện lưới": "Năng lượng mặt trời không phát điện vào ban đêm; lý do AI chọn máy chủ thuần túy nằm ở trọng số tiền phạt trong hàm chi phí.",
+      "Vì dòng điện xoay chiều không thể chạy vào dây điện nhà dân lúc cao điểm": "Lưới điện phân phối phục vụ bình thường cả dân cư lẫn công nghiệp theo điện áp biến áp chuẩn.",
+      "Vì tất cả người dân tự nguyện ký hợp đồng cắt điện để đổi lấy dung lượng lưu trữ đám mây": "Hộ gia đình có người bệnh dùng máy thở tại nhà không thể tự nguyện cắt điện khẩn cấp thay trung tâm dữ liệu có máy phát dự phòng."
+    },
+    "sourceId": "src-eia-electricity",
+    "assetId": "diag-wi-054-sync-grid-load"
+  },
+  {
+    "id": "quiz-wi-24-059-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-059",
+    "conceptId": "con-21-28",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong thiết kế lưới điện thực tế an toàn, nguyên tắc kỹ thuật nào sửa nghịch lý trên bằng cách tận dụng sẵn cơ sở vật chất dự phòng của trung tâm dữ liệu?",
+    "options": [
+      "Khóa cứng tầng ưu tiên phụ tải thiết yếu (bệnh viện, dân cư y tế) và kích hoạt cơ chế Demand Response để máy chủ chạy máy phát dự phòng nội bộ",
+      "Tắt toàn bộ cảm biến đo tần số 50 Hz để lưới điện tự điều chỉnh ngẫu nhiên",
+      "Cấm các bệnh viện sử dụng thiết bị y tế chạy điện vào giờ cao điểm",
+      "Tháo bỏ toàn bộ hệ thống UPS và máy phát điện dự phòng tại các trung tâm dữ liệu"
+    ],
+    "correctAnswer": "Khóa cứng tầng ưu tiên phụ tải thiết yếu (bệnh viện, dân cư y tế) và kích hoạt cơ chế Demand Response để máy chủ chạy máy phát dự phòng nội bộ",
+    "explanation": "Trung tâm dữ liệu thực tế luôn trang bị hệ thống UPS và máy phát diesel dự phòng tự động. Cơ chế Demand Response trả tiền ưu đãi để cụm máy chủ chuyển sang nguồn tự cấp trong giờ khẩn cấp, nhường điện lưới cho dân cư.",
+    "keyTakeawayVi": "Kết hợp ràng buộc nhân đạo cứng và cơ chế Demand Response bảo vệ an sinh dân cư với chi phí thấp hơn nhiều so với thiệt hại xã hội.",
+    "exampleVi": "Nhiều lưới điện quốc gia còn trả thù lao cho trung tâm dữ liệu hoặc nhà máy lớn sẵn sàng ngắt lưới trong vòng vài giây khi thiếu nguồn.",
+    "distractorRationales": {
+      "Tắt toàn bộ cảm biến đo tần số 50 Hz để lưới điện tự điều chỉnh ngẫu nhiên": "Mất kiểm soát tần số 50/60 Hz sẽ làm hỏng tuabin phát điện và sập lưới toàn quốc.",
+      "Cấm các bệnh viện sử dụng thiết bị y tế chạy điện vào giờ cao điểm": "Bệnh viện và máy trợ thở tại nhà là phụ tải sống còn bắt buộc phải cấp điện liên tục.",
+      "Tháo bỏ toàn bộ hệ thống UPS và máy phát điện dự phòng tại các trung tâm dữ liệu": "Tháo bỏ UPS/máy phát dự phòng làm tăng rủi ro sập dịch vụ công nghệ thay vì giải quyết thiếu điện lưới."
+    },
+    "sourceId": "src-wi-33",
+    "assetId": "diag-wi-054-sync-grid-load"
+  },
+  {
+    "id": "quiz-wi-24-059-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-059",
+    "conceptId": "con-21-29",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Xét cân bằng thiếu hụt 50 MW: mất điện cụm máy chủ phạt 5.000 USD/phút, mất điện 50.000 hộ dân chỉ mất 83 USD doanh thu/phút, còn cho máy chủ chạy máy phát dự phòng tại chỗ chỉ tốn 290 USD/phút nhiên liệu (không gián đoạn dịch vụ). Khác biệt cốt lõi khi bổ sung dữ liệu dự phòng và ràng buộc x_critical = 0 là gì?",
+    "options": [
+      "Chuyển máy chủ sang nguồn dự phòng chỉ tốn 290 USD/phút (rẻ hơn ~17 lần so với chịu phạt) và giữ điện an toàn cho toàn bộ 50.000 hộ dân",
+      "Thà chịu phạt 5.000 USD/phút cho sập máy chủ còn hơn bật máy phát dự phòng 290 USD/phút",
+      "Vẫn bắt buộc cắt điện cả 50.000 hộ dân và cả máy chủ cùng lúc",
+      "Giá điện dân cư sẽ tự động tăng lên 50.000 USD/phút"
+    ],
+    "correctAnswer": "Chuyển máy chủ sang nguồn dự phòng chỉ tốn 290 USD/phút (rẻ hơn ~17 lần so với chịu phạt) và giữ điện an toàn cho toàn bộ 50.000 hộ dân",
+    "explanation": "Khi hàm mục tiêu thiếu biến phương án dự phòng và thiếu ràng buộc bảo vệ dân cư, AI chọn cắt dân cư (83 USD/phút). Khi bổ sung thực tế máy phát 290 USD/phút và ràng buộc x_critical = 0, cả máy chủ lẫn hộ dân đều hoạt động an toàn.",
+    "keyTakeawayVi": "Biểu diễn thiếu phương án thực tế và ràng buộc đạo đức trong mô hình tối ưu là nguyên nhân gây ra quyết định máy móc phi nhân bản.",
+    "exampleVi": "Chính xác hóa không gian hành động và ràng buộc an toàn là bước bắt buộc trong thiết kế mọi hệ thống điều khiển tự động.",
+    "distractorRationales": {
+      "Thà chịu phạt 5.000 USD/phút cho sập máy chủ còn hơn bật máy phát dự phòng 290 USD/phút": "290 USD/phút rẻ hơn tới 17 lần so với mức thiệt hại phạt 5.000 USD/phút mà vẫn giữ máy chủ chạy liên tục.",
+      "Vẫn bắt buộc cắt điện cả 50.000 hộ dân và cả máy chủ cùng lúc": "Cắt cả hai làm lãng phí tới 50 MW công suất đang có và gây thiệt hại kép tối đa.",
+      "Giá điện dân cư sẽ tự động tăng lên 50.000 USD/phút": "Điều phối kỹ thuật sử dụng chi phí biên vận hành chứ không tự nâng giá bán lẻ hộ dân lên 50.000 USD/phút."
+    },
+    "sourceId": "src-sep-ethics-utilitarian",
+    "assetId": "diag-08-cognitive-bias"
+  },
+  {
+    "id": "quiz-wi-24-060-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-060",
+    "conceptId": "con-21-27",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi chi phí dùng LLM sinh hàng triệu bình luận giả mạo tiệm cận 0 và 90% nội dung thảo luận mạng là bot AI, hệ quả trực tiếp đối với người dùng là gì?",
+    "options": [
+      "Tỷ số tín hiệu thật trên nhiễu sụp đổ khiến người dùng mất niềm tin vào đánh giá công khai và rút lui khỏi không gian mở (Dead Internet)",
+      "Chất lượng đánh giá sản phẩm trên mạng tự động tăng độ tin cậy lên 100%",
+      "Mạng xã hội chạy nhanh hơn vì không cần lưu trữ văn bản của bot",
+      "Tất cả các tài khoản bot AI tự động chuyển tiền cho người dùng thật"
+    ],
+    "correctAnswer": "Tỷ số tín hiệu thật trên nhiễu sụp đổ khiến người dùng mất niềm tin vào đánh giá công khai và rút lui khỏi không gian mở (Dead Internet)",
+    "explanation": "Khi bot chiếm 90%, 9 trên 10 bình luận không xuất phát từ trải nghiệm thật của con người, tạo hiệu ứng thị trường chanh Akerlof làm người thật mất động lực đọc hoặc đóng góp thảo luận công cộng.",
+    "keyTakeawayVi": "Chi phí giả mạo gần bằng 0 đánh sập giá trị tín hiệu của các hệ thống đánh giá mở không có xác thực nhân thân.",
+    "exampleVi": "Tạo 100.000 bình luận dài bằng AI hiện nay chỉ tốn khoảng 5 USD thay vì hàng nghìn USD thuê nhân công như trước.",
+    "distractorRationales": {
+      "Chất lượng đánh giá sản phẩm trên mạng tự động tăng độ tin cậy lên 100%": "Giọng văn mượt mà nhưng nội dung bịa đặt làm suy giảm chứ không làm tăng độ tin cậy đánh giá.",
+      "Mạng xã hội chạy nhanh hơn vì không cần lưu trữ văn bản của bot": "Hàng triệu bình luận do bot sinh ra lại làm phình to chi phí lưu trữ và kiểm duyệt nền tảng.",
+      "Tất cả các tài khoản bot AI tự động chuyển tiền cho người dùng thật": "Các mạng bot thương mại thường dùng để dẫn dắt thao túng mua hàng hoặc quảng cáo rác chứ không trả tiền cho người xem."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-wi-175-akerlof-market-for-lemons"
+  },
+  {
+    "id": "quiz-wi-24-060-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-060",
+    "conceptId": "con-21-25",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Hiện tượng \"Thoái hóa mô hình\" (Model Collapse, Shumailov et al., Nature 2024) xảy ra khi các hãng AI thế hệ mới vô tình thu thập chính dữ liệu rác do bot AI sinh ra để huấn luyện tiếp có bản chất gì?",
+    "options": [
+      "Sự mất mát dần các tri thức hiếm ở đuôi phân phối và thu hẹp phương sai do lỗi lấy mẫu tích lũy qua từng thế hệ tự sao chép",
+      "Mô hình AI tự động hiểu được thêm hàng trăm ngôn ngữ cổ đại chưa từng thấy",
+      "Dung lượng ổ cứng máy chủ tự thu nhỏ lại thành 1 byte",
+      "Tốc độ mạng cáp quang bị giảm đi một nửa vì chữ của AI nặng hơn chữ người viết"
+    ],
+    "correctAnswer": "Sự mất mát dần các tri thức hiếm ở đuôi phân phối và thu hẹp phương sai do lỗi lấy mẫu tích lũy qua từng thế hệ tự sao chép",
+    "explanation": "Giống hiệu ứng photocopy lại bản sao nhiều lần, việc huấn luyện lặp trên đầu ra của mô hình đời trước làm triệt tiêu các sự kiện hiếm ở đuôi phân phối xác suất và khiến phương sai hội tụ sụp đổ.",
+    "keyTakeawayVi": "Tự huấn luyện lặp đi lặp lại trên dữ liệu tổng hợp thiếu bổ sung dữ liệu người thật mới sẽ làm AI thoái hóa dần qua các thế hệ.",
+    "exampleVi": "Các tập dữ liệu sạch thu thập trước năm 2022 trở thành mốc tham chiếu vô giá để giữ phân phối tri thức thực của nhân loại.",
+    "distractorRationales": {
+      "Mô hình AI tự động hiểu được thêm hàng trăm ngôn ngữ cổ đại chưa từng thấy": "Ngược lại, thoái hóa mô hình làm AI quên dần các kiến thức hiếm và đa dạng chứ không học thêm ngôn ngữ mới.",
+      "Dung lượng ổ cứng máy chủ tự thu nhỏ lại thành 1 byte": "Thoái hóa phân phối xảy ra trong không gian trọng số và xác suất thống kê chứ không làm co rút phần cứng ổ đĩa.",
+      "Tốc độ mạng cáp quang bị giảm đi một nửa vì chữ của AI nặng hơn chữ người viết": "Chuỗi ký tự UTF-8 của AI và người có kích thước byte hoàn toàn như nhau."
+    },
+    "sourceId": "src-v12-12",
+    "assetId": "diag-wi-204-rag-vs-parametric-llm"
+  },
+  {
+    "id": "quiz-wi-24-060-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-060",
+    "conceptId": "con-21-29",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Trong một diễn đàn có 90% bình luận là bot AI (beta = 0,90), nếu bạn mở đọc ngẫu nhiên 5 bình luận đầu tiên dưới một bài đăng, xác suất cả 5 bình luận bạn vừa đọc đều là bot AI viết là bao nhiêu?",
+    "options": [
+      "Khoảng 59,0% (0,90^5 = 0,59049)",
+      "Chỉ 10% (1-0,90)",
+      "Chính xác 18% (0,90 / 5)",
+      "Bằng 0% vì thuật toán mạng xã hội luôn xếp bình luận thật lên trước"
+    ],
+    "correctAnswer": "Khoảng 59,0% (0,90^5 = 0,59049)",
+    "explanation": "Với giả định chọn ngẫu nhiên độc lập trong tỷ lệ 90% bot, xác suất cả 5 bình luận đều là bot bằng 0,90^5 = 0,59049 (~59%). Nếu bot còn chạy tương tác chéo đẩy nhau lên đầu thì xác suất còn cao hơn nữa.",
+    "keyTakeawayVi": "Ở mật độ bot 90%, phần lớn người đọc lướt qua vài bình luận đầu tiên thậm chí không chạm nổi dù chỉ một ý kiến thật.",
+    "exampleVi": "Biện pháp đối phó bền vững là đánh giá gắn hóa đơn giao dịch thật, bằng chứng nhân thân ẩn danh và chữ ký nguồn gốc C2PA.",
+    "distractorRationales": {
+      "Chỉ 10% (1-0,90)": "10% là xác suất MỘT bình luận đơn lẻ là người thật, không phải xác suất 5 bình luận đều là bot.",
+      "Chính xác 18% (0,90 / 5)": "Không thể lấy xác suất chia cho số mẫu 5 để tính xác suất đồng thời của biến cố độc lập.",
+      "Bằng 0% vì thuật toán mạng xã hội luôn xếp bình luận thật lên trước": "Nếu thiếu xác thực danh tính và chống Sybil, bot dễ dàng tự tạo hàng nghìn lượt thích giả để leo lên đầu bảng."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-wi-175-akerlof-market-for-lemons"
+  }
+]

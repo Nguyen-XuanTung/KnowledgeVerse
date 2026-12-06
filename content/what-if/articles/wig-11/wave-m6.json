@@ -1,0 +1,1707 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-051",
+    "slug": "luu-tru-dien-do-thi-bang-be-muoi-nong-chay-560-do-c",
+    "question": "Nếu con người thiết kế hệ thống lưu trữ điện đô thị bằng cách bơm nhiệt làm nóng bể muối nóng chảy 560 độ C?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-22",
+      "dom-11"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Khả thi kỹ thuật và đang được thương mại hóa theo mô hình pin nhiệt Carnot",
+    "hypothesisSummary": "Thay thế một phần pin lithium-ion quy mô lưới bằng hệ thống lưu trữ nhiệt điện (Carnot battery) dùng bơm nhiệt hoặc điện trở nung nóng muối nitrat eutectic lên 560 độ C trong bồn bảo ôn, rồi xả nhiệt qua chu trình hơi nước phát điện vào giờ cao điểm.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Muối nóng chảy có thể giữ nhiệt ở 560 độ C mà không cần bình chịu áp suất cao hàng trăm bar như hơi nước?",
+        "verdictVi": "Đúng: muối nitrat eutectic nóng chảy ở ~220 độ C và duy trì áp suất hơi rất thấp ở 560 độ C, nên bồn chứa vận hành gần áp suất khí quyển.",
+        "isPlausible": true
+      },
+      {
+        "label": "Hiệu suất khứ hồi điện sang nhiệt rồi quay lại điện luôn đạt trên 85% giống pin lithium-ion?",
+        "verdictVi": "Sai: chuyển nhiệt thành công bị giới hạn bởi chu trình Carnot và Rankine (~40%); ngay cả khi nạp bằng bơm nhiệt nhiệt độ cao (PTES), hiệu suất khứ hồi thực tế chỉ đạt ~50% đến 65%.",
+        "isPlausible": false
+      },
+      {
+        "label": "Đoạn ống dẫn muối phải được sưởi ấm liên tục để tránh muối đông cứng làm tắc đường ống khi dừng máy?",
+        "verdictVi": "Đúng: hỗn hợp 60% NaNO3 và 40% KNO3 đông đặc ở ~220 độ C, nên hệ thống buộc phải có dây gia nhiệt bảo vệ đường ống và van.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Điện dư thừa từ năng lượng tái tạo chạy bơm nhiệt công nghiệp hoặc gia nhiệt nâng nhiệt độ bể muối nitrat từ 290 độ C lên 560 độ C để tích trữ quy mô GWh cho đô thị."
+      ],
+      "unchanged": [
+        "Sử dụng muối mặt trời tiêu chuẩn (60% NaNO3 + 40% KNO3 theo khối lượng), định luật nhiệt động lực học thứ nhất, giới hạn Carnot và công nghệ tua bin hơi Rankine giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Nhiệt dung riêng đẳng áp muối nitrat nóng chảy",
+          "symbol": "c_p",
+          "value": "~1.500",
+          "unit": "J/(kg·K)",
+          "basis": "measured",
+          "uncertainty": "dao động nhẹ từ 1.490 đến 1.530 J/(kg·K) trong dải 290 đến 560 độ C",
+          "sourceId": "src-nist-webbook"
+        },
+        {
+          "name": "Mật độ năng lượng nhiệt thể tích với delta_T = 270 K",
+          "symbol": "u_th",
+          "value": "~197",
+          "unit": "kWh_th/m3",
+          "basis": "derived",
+          "uncertainty": "tính với khối lượng riêng ~1.750 kg/m3 và delta_T từ 290 lên 560 độ C",
+          "sourceId": "src-openstax-physics-v2"
+        },
+        {
+          "name": "Hiệu suất phát điện chu trình tua bin hơi (xả)",
+          "symbol": "eta_dis",
+          "value": "~38 đến 42",
+          "unit": "%",
+          "basis": "measured",
+          "uncertainty": "hiệu suất khứ hồi toàn hệ đạt ~40% nếu nạp điện trở hoặc 50 đến 65% với bơm nhiệt PTES",
+          "sourceId": "src-iea-renewables"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật I nhiệt động lực học và nhiệt dung cảm biến Q = m * c_p * delta_T",
+      "Hiệu suất giới hạn Carnot eta_Carnot = 1-T_C/T_H và chu trình Rankine",
+      "Nguyên lý bơm nhiệt tích trữ năng lượng (Pumped Thermal Energy Storage / Carnot Battery)"
+    ],
+    "shortAnswer": "Hệ thống lưu trữ bằng muối nóng chảy 560 độ C hoàn toàn khả thi và đã được triển khai thực tế dưới dạng pin nhiệt Carnot. Muối nitrat vừa rẻ tiền vừa có nhiệt dung riêng cao, lại không sôi hay tạo áp suất hơi nguy hiểm ở 560 độ C nên bồn chứa không cần thành dày chịu áp.\n\nNhược điểm chính là hiệu suất khứ hồi: nếu dùng điện trở đốt nóng, tua bin hơi chỉ thu hồi ~40% điện năng ban đầu. Dùng bơm nhiệt nhiệt độ cao (PTES) có thể nâng hiệu suất khứ hồi lên ~50% đến 65%, đổi lại bồn muối lưu trữ dài ngày rẻ hơn pin lithium nhiều lần.",
+    "quickLayer": "Muối ăn thông thường chỉ nóng chảy ở 801 độ C, nhưng hỗn hợp muối nitrat (60% natri nitrat và 40% kali nitrat) lại tan lỏng hoàn toàn ở khoảng 220 độ C và làm việc ổn định tới 560 độ C ở áp suất thường.\n\nKhi điện mặt trời hoặc điện gió dư thừa vào buổi trưa, hệ thống bơm nhiệt hoặc bộ gia nhiệt đưa muối từ bồn lạnh 290 độ C sang bồn nóng 560 độ C. Ban đêm, muối nóng đi qua bộ sinh hơi chạy tua bin phát điện như nhà máy nhiệt điện sạch, trong khi bồn bảo ôn chỉ mất khoảng 1% nhiệt mỗi ngày.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung một phích nước khổng lồ chứa đá lỏng màu vàng nhạt ở gần 560 độ C. Thay vì tích điện bằng các phản ứng hóa học đắt đỏ trên lithium hay coban, kỹ sư dùng nhiệt để cất giữ năng lượng trong muối khoáng giá rẻ.\n\nĐiểm đắt giá nhất của muối nitrat là nó không đòi hỏi áp suất cao như nước. Nước muốn đạt 560 độ C phải bị nén dưới áp suất hơn 100 bar trong nồi hơi dày cộp, còn muối nóng chảy vẫn nằm yên êm ả ở áp suất khí quyển bình thường.",
+      "mechanism": "Khối năng lượng nhiệt tích trữ trên mỗi mét khối muối tỷ lệ thuận với khối lượng riêng (~1.750 kg/m3), nhiệt dung riêng (~1.500 J/(kg·K)) và độ chênh nhiệt độ giữa hai bồn (270 K), đạt xấp xỉ 709 MJ/m3 hay 197 kWh nhiệt trên mỗi m3.\n\nỞ giai đoạn xả, hơi nước quá nhiệt 540 độ C làm quay tua bin hơi theo chu trình Rankine. Với nguồn nóng 833 K và bình ngưng 308 K (35 độ C), trần Carnot là 63% và hiệu suất thực của tua bin đạt 38% đến 42%. Nếu nạp bằng bơm nhiệt chu trình Brayton thuận nghịch đạt COP ~1,4 đến 1,6, hiệu suất khứ hồi toàn hệ thống chạm 50% đến 65%.",
+      "consequences": "Để cấp 1.000 MWh điện (đủ nuôi 100.000 hộ dân dùng 1 MW/1.000 hộ suốt 10 giờ cao điểm), nhà máy với hiệu suất xả 40% cần tích trữ 2.500 MWh nhiệt. Lượng muối cần thiết chỉ khoảng 12.700 m3 (tương đương hai bồn trụ đường kính 25 m cao 13 m).\n\nSo với trang trại pin lithium-ion cùng dung lượng 1 GWh, chi phí phần bồn và muối tăng tuyến tính rất rẻ khi kéo dài thời gian lưu trữ lên nhiều ngày hoặc hàng tuần, rất phù hợp bù đắp những đợt lặng gió kéo dài ở đô thị.",
+      "surprisingFinding": "Rủi ro kỹ thuật lớn nhất của bể muối nóng chảy không phải là cháy nổ mà là... bị đóng băng: hễ nhiệt độ đường ống tụt dưới 220 độ C, muối lập tức hóa rắn như đá bê tông và làm kẹt cứng toàn bộ van bơm."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Mật độ năng lượng nhiệt thể tích giữa bồn lạnh $T_\\text{cold} = 290\\,^\\circ\\text{C}\\,(563\\text{ K})$ và bồn nóng $T_\\text{hot} = 560\\,^\\circ\\text{C}\\,(833\\text{ K})$ là:\n\n$$u_\\text{th} = \\rho c_p \\Delta T \\approx 1.750 \\times 1.500 \\times 270 \\approx 7,088 \\times 10^8\\text{ J/m}^3 \\approx 196,9\\text{ kWh}_\\text{th}/\\text{m}^3$$\n\nXét một tổ hợp lưu trữ điện đô thị cung cấp $E_e = 1.000\\text{ MWh}_e$ với hiệu suất tua bin hơi Rankine $\\eta_\\text{dis} = 0,40$: lượng nhiệt cần nạp là $Q_\\text{in} = 2.500\\text{ MWh}_\\text{th} = 9,0 \\times 10^{12}\\text{ J}$, tương ứng thể tích muối $V = Q_\\text{in}/u_\\text{th} \\approx 12.700\\text{ m}^3$ (~22.220 tấn muối).\n\nGiới hạn hiệu suất khứ hồi $\\eta_\\text{RTE}$ phụ thuộc phương thức nạp nhiệt: nếu gia nhiệt điện trở thuần ($\\text{COP} = 1$), $\\eta_\\text{RTE} = \\eta_\\text{dis} \\le 1-T_\\text{sink}/T_\\text{hot} \\approx 63\\%$ (thực tế ~40%). Nếu dùng bơm nhiệt PTES thuận nghịch hoạt động giữa hai bể chứa với hệ số $\\text{COP}_\\text{HP}$, ta có $\\eta_\\text{RTE} = \\text{COP}_\\text{HP} \\cdot \\eta_\\text{dis}$. Trong mô hình lý tưởng không tổn thất $\\text{COP}_\\text{HP} \\cdot \\eta_\\text{Carnot} = 1$, còn thực tế với hiệu suất máy nén và tua bin ~80% đến 85% thì $\\eta_\\text{RTE}$ đạt ~50% đến 65%.",
+      "sensitivityAndEdgeCases": "Nhiệt độ làm việc bị kẹp chặt trong cửa sổ $290\\,^\\circ\\text{C}$ đến $565\\,^\\circ\\text{C}$: vượt quá $580\\text{ đến }600\\,^\\circ\\text{C}$, ion nitrat $\\text{NO}_3^-$ phân hủy thành nitrit $\\text{NO}_2^-$ và oxy ăn mòn mạnh thép hợp kim; ngược lại dưới $220\\,^\\circ\\text{C}$ muối kết tinh gây tắc ống. Để nâng hiệu suất $\\eta_\\text{dis}$ trên 45%, các dự án hiện đại thay muối nitrat bằng muối clorua nóng chảy ($700\\text{ đến }800\\,^\\circ\\text{C}$) hoặc hạt gốm nóng tới $1.000\\,^\\circ\\text{C}$ kết hợp chu trình $\\text{CO}_2$ siêu tới hạn.",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng điện trở gia nhiệt trực tiếp thay vì bơm nhiệt PTES): Chi phí đầu tư rẻ hơn nhiều và rất hợp tiêu thụ điện âm giá, nhưng hiệu suất khứ hồi chỉ khoảng 38% đến 42%.",
+        "Kịch bản B (Pin nhiệt dùng gạch gốm 1.200 độ C cấp hơi công nghiệp trực tiếp): Nếu không cần đổi ngược thành điện mà cấp nhiệt cho nhà máy giấy, thực phẩm hoặc sưởi khu vực, hiệu suất tận dụng năng lượng đạt tới 90% đến 95%."
+      ],
+      "limitations": "Phép tính giả định chu trình xả làm việc ở công suất định mức; khi vận hành tải bộ phận hoặc bật tắt hàng ngày, tổn thất khởi động nhiệt đường ống và công suất tự dùng của bơm muối làm giảm nhẹ hiệu suất thực tế."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-051",
+      "title": "Tính thể tích bể muối nóng chảy cho trạm lưu trữ điện đô thị 1 GWh",
+      "modelType": "thermodynamic",
+      "formulaLatex": "V = \\frac{E_e / \\eta_{\\text{dis}}}{\\rho \\cdot c_p \\cdot \\Delta T}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính mật độ năng lượng nhiệt thể tích của muối nitrat (290 lên 560 độ C)",
+          "expression": "u_th = 1750 * 1500 * (560-290)",
+          "result": "~708,8 MJ/m3 (~196,9 kWh_th/m3)",
+          "note": "Áp suất hơi muối ở 560 độ C rất thấp, chứa trong bồn áp suất khí quyển"
+        },
+        {
+          "label": "Bước 2: Quy đổi nhu cầu 1.000 MWh điện ra lượng nhiệt lưu trữ với hiệu suất tua bin 40%",
+          "expression": "Q_th = 1000 MWh / 0,40",
+          "result": "2.500 MWh_th (9,0 x 10^12 J)",
+          "note": "Nếu nạp bằng bơm nhiệt PTES (COP ~1,45), lượng điện nạp đầu vào chỉ khoảng 1.724 MWh_e (RTE ~58%)"
+        },
+        {
+          "label": "Bước 3: Tính thể tích muối cần thiết cho trạm 1 GWh",
+          "expression": "V = 2500000 kWh_th / 196,9 kWh_th/m3",
+          "result": "~12.700 m3 (~22.220 tấn muối)",
+          "note": "Tương đương hai bồn trụ kích thước đường kính 25 m, cao 13 m cho mỗi tổ hợp bồn nóng và lạnh"
+        }
+      ],
+      "uncertaintyRange": "Mật độ nhiệt thay đổi +/-5% theo thành phần muối (natri/kali nitrat hoặc thêm LiNO3); hiệu suất khứ hồi dao động từ 40% (điện trở) đến 65% (bơm nhiệt thuận nghịch tiên tiến).",
+      "independentCheck": "Đối chiếu thực tế: Nhà máy nhiệt mặt trời tập trung (CSP) Crescent Dunes và Noor III vận hành bồn muối nóng chảy 565 độ C dung tích 1.100 MWh_e sử dụng khoảng 28.000 đến 32.000 tấn muối nitrat, khớp sát bậc độ lớn tính toán trên."
+    },
+    "heroAssetId": "diag-22-heat-engine",
+    "visualAssetIds": [
+      "diag-22-heat-engine",
+      "eng-steam-turbine-rotor"
+    ],
+    "videoIds": [
+      "JEg8yr3fbJQ"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại định luật nhiệt động lực học và giới hạn hiệu suất Carnot của chu trình sinh công."
+      },
+      {
+        "lessonId": "les-22-11",
+        "relation": "applies_principle",
+        "noteVi": "Mở rộng nguyên lý bơm nhiệt nén hơi để hiểu cách bơm nhiệt độ cao nạp vào bể muối."
+      },
+      {
+        "lessonId": "les-11-20",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh chi phí lưu trữ dài ngày giữa pin hóa học lithium và pin nhiệt trên lưới điện."
+      }
+    ],
+    "aliases": [
+      "pin nhiet muoi nong chay",
+      "carnot battery luu tru dien",
+      "be muoi 560 do c"
+    ],
+    "tags": [
+      "pin nhiệt Carnot",
+      "muối nóng chảy",
+      "lưu trữ lưới điện",
+      "nhiệt động lực học"
+    ],
+    "claimIds": [
+      "clm-wi-11-051-a",
+      "clm-wi-11-051-b"
+    ],
+    "sourceIds": [
+      "src-openstax-physics-v2",
+      "src-nist-webbook",
+      "src-iea-renewables"
+    ],
+    "cautionNotice": "Cảnh báo an toàn công nghiệp: Muối nitrat nóng chảy ở 560 độ C là chất oxy hóa mạnh ở nhiệt độ cao, gây bỏng nhiệt cực nặng khi tiếp xúc và có nguy cơ vỡ đường ống nếu đông đặc cục bộ hoặc rò rỉ tiếp xúc nước gây nổ hơi.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-052",
+    "slug": "dong-ho-deo-tay-chay-bang-chenh-lech-nhiet-co-tay-seebeck",
+    "question": "Nếu bạn dùng một chiếc đồng hồ đeo tay chạy hoàn toàn bằng sự chênh lệch nhiệt độ giữa cổ tay ấm và không khí lạnh?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-22",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Khả thi thực tế và đã từng được thương mại hóa ở đồng hồ thạch anh (Seiko Thermic)",
+    "hypothesisSummary": "Gắn mô đun máy phát nhiệt điện hiệu ứng Seebeck (TEG) làm từ hàng nghìn cặp bán dẫn bismuth telluride siêu nhỏ vào đáy vỏ đồng hồ để biến dòng nhiệt từ da cổ tay (~33 đến 34 độ C) thoát ra không khí phòng (~22 độ C) thành điện năng nuôi đồng hồ không cần thay pin.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Dù chênh lệch giữa da cổ tay và không khí là 10 độ C, độ chênh trực tiếp qua chip nhiệt điện chỉ còn khoảng 1 đến 3 độ C?",
+        "verdictVi": "Đúng: phần lớn độ chênh nhiệt rơi trên lớp trở nhiệt giữa da, tiếp xúc vỏ và sự đối lưu tự nhiên yếu của không khí quanh viền đồng hồ.",
+        "isPlausible": true
+      },
+      {
+        "label": "Công suất thu hoạch khoảng vài chục microwatt thừa sức nuôi bộ máy thạch anh kim quay suốt đời?",
+        "verdictVi": "Đúng: một máy đồng hồ thạch anh tiêu thụ chỉ 1 đến 3 microwatt, thấp hơn ~10 lần so với công suất 20 đến 30 microwatt mà mô đun nhiệt điện tạo ra.",
+        "isPlausible": true
+      },
+      {
+        "label": "Cơ chế này dễ dàng cấp điện liên tục cho đồng hồ thông minh màn hình OLED sáng rực và GPS 24/7?",
+        "verdictVi": "Sai: màn hình OLED và cảm biến liên tục tiêu tốn hàng chục milliwatt, cao hơn công suất nhiệt điện cổ tay tới hàng nghìn lần.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Toàn bộ nguồn pin hóa học dùng một lần được thay bằng bộ thu nhiệt điện Seebeck tích hợp tụ sạc đệm siêu nhỏ ngay dưới nắp đáy đồng hồ."
+      ],
+      "unchanged": [
+        "Thân nhiệt da cổ tay ~33,5 độ C, nhiệt độ phòng ~22 độ C, hệ số phẩm chất nhiệt điện bán dẫn Bi2Te3 (ZT ~ 0,9) và định luật truyền nhiệt giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Độ chênh nhiệt thực tế qua phần tử nhiệt điện TEG",
+          "symbol": "delta_T_TEG",
+          "value": "1,5 đến 3,0",
+          "unit": "K",
+          "basis": "measured",
+          "uncertainty": "thấp hơn mức 10 K giữa da và phòng do điện trở nhiệt bề mặt không khí rất lớn",
+          "sourceId": "src-openstax-physics-v2"
+        },
+        {
+          "name": "Công suất điện tạo ra từ diện tích đáy ~4 cm2",
+          "symbol": "P_elec",
+          "value": "~15 đến 40",
+          "unit": "microwatt",
+          "basis": "measured",
+          "uncertainty": "phụ thuộc tốc độ gió quanh cổ tay và mức độ tản nhiệt vỏ kim loại",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Công suất tiêu thụ của bộ máy thạch anh chuẩn",
+          "symbol": "P_watch",
+          "value": "1 đến 3",
+          "unit": "microwatt",
+          "basis": "measured",
+          "uncertainty": "không tính đèn nền LED hay cảm biến quang học nhịp tim hoạt động liên tục",
+          "sourceId": "src-openstax-physics-v2"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hiệu ứng nhiệt điện Seebeck V = N * (alpha_p-alpha_n) * delta_T_TEG",
+      "Giới hạn hiệu suất động cơ nhiệt Carnot eta_C = delta_T / T_H và hệ số ZT",
+      "Cân bằng dòng nhiệt truyền nối tiếp qua da, mô đun TEG và đối lưu không khí"
+    ],
+    "shortAnswer": "Chiếc đồng hồ chạy bằng nhiệt cơ thể hoàn toàn hoạt động được đối với đồng hồ kim thạch anh, thậm chí hãng Seiko đã thương mại hóa mẫu Seiko Thermic từ năm 1998. Hiệu ứng Seebeck biến dòng nhiệt chảy từ cổ tay ấm sang vành vỏ mát thành điện áp một chiều liên tục.\n\nTuy vậy, không khí truyền nhiệt rất kém nên dù phòng lạnh hơn da tới 10 độ C, độ chênh trực tiếp qua chip bán dẫn chỉ còn ~1,5 đến 3 độ C. Công suất thu được chỉ đạt vài chục microwatt, dư nuôi kim thạch anh (1 đến 3 microwatt) nhưng quá nhỏ cho màn hình đồng hồ thông minh.",
+    "quickLayer": "Khi bạn ghép nối tiếp hàng nghìn cặp bán dẫn loại p và loại n kẹp giữa hai tấm gốm mỏng, một đầu nóng và một đầu lạnh sẽ đẩy các hạt tải điện trôi về phía lạnh, sinh ra hiệu điện thế Seebeck.\n\nVỏ đáy đồng hồ chạm cổ tay đóng vai trò mặt nóng, còn mặt trên tiếp xúc không khí là mặt lạnh. Chỉ với độ chênh ~1,5 độ C trực tiếp trên chip, ~1.000 cặp bán dẫn nhỏ xíu tạo ra điện áp gần 0,5 đến 1,5 V và công suất cỡ 20 đến 30 microwatt, nạp vào pin sạc dự phòng chạy bộ máy thạch anh hàng tháng ngay cả khi tháo ra khỏi tay.",
+    "exploreLayer": {
+      "intuition": "Cổ tay bạn tỏa nhiệt liên tục như một lò sưởi nhẹ công suất khoảng 100 W cho cả cơ thể. Đeo một chiếc đồng hồ nhiệt điện giống như đặt một tua bin tí hon chắn ngang dòng suối nhiệt đang chảy từ da ra ngoài trời.\n\nNhưng dòng suối ấy chảy rất chậm vì lớp không khí tĩnh quanh đồng hồ cản nhiệt giống như chiếc áo len. Do đó, phần lớn độ sụt nhiệt độ diễn ra ở mặt ngoài vỏ đồng hồ chứ không nằm trong con chip bán dẫn mỏng.",
+      "mechanism": "Diện tích mặt đáy đồng hồ khoảng 4 cm2 nhận dòng nhiệt thụ động từ da khoảng 20 đến 40 mW. Khi độ chênh thực tế qua cặp nhiệt điện Bi2Te3 chỉ đạt delta_T = 2 K quanh mức 306 K, trần Carnot đã rơi xuống mức 2/306 = 0,65%.\n\nVới hệ số phẩm chất ZT ~ 0,9 của vật liệu bán dẫn tốt nhất ở nhiệt độ phòng, hiệu suất chuyển đổi thực tế chỉ đạt ~0,12%. Nhân 0,12% với dòng nhiệt 25 mW cho ra đúng 30 microwatt điện (khoảng 7,5 microwatt trên mỗi cm2), đủ vận hành mạch dao động thạch anh 32.768 Hz chỉ ăn ~1,5 microwatt.",
+      "consequences": "Dù đồng hồ kim chạy vĩnh viễn không cần thay pin, kịch bản nuôi cảm biến nhịp tim quang học (PPG) liên tục như đề xuất trong câu hỏi gốc gặp rào cản công suất: đèn LED xanh và mạch xử lý Bluetooth của đồng hồ thông minh tiêu tốn từ 5 đến 50 mW, tức gấp 200 đến 2.000 lần năng lượng nhiệt điện cổ tay.\n\nChỉ khi giảm chu kỳ đo nhịp tim xuống vài phút đo một lần vài giây (duty cycle < 0,5%) kết hợp màn hình mực điện tử e-ink, nhiệt cơ thể mới đủ gánh cảm biến cơ bản.",
+      "surprisingFinding": "Nếu bạn đi vào phòng nóng 34 đến 37 độ C ngang với nhiệt độ da hoặc mặc áo khoác trùm kín đồng hồ khiến mặt trên ấm bằng mặt dưới, dòng điện lập tức tụt về 0; lúc này đồng hồ sống nhờ pin sạc tích trữ trước đó."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Hiệu suất cực đại của máy phát nhiệt điện có hệ số phẩm chất $ZT = \\frac{\\alpha^2 \\sigma T}{\\kappa}$ hoạt động giữa $T_H = 307\\text{ K}$ và $T_C = 305\\text{ K}$ ($\\Delta T_\\text{TEG} = 2\\text{ K}$) được cho bởi công thức Ioffe:\n\n$$\\eta_\\text{TEG} = \\frac{\\Delta T_\\text{TEG}}{T_H} \\cdot \\frac{\\sqrt{1+ZT}-1}{\\sqrt{1+ZT}+T_C/T_H}$$\n\nThay $\\Delta T_\\text{TEG}/T_H = 2/307 \\approx 0,651\\%$ và $ZT = 0,90$ ($\\sqrt{1,90} \\approx 1,378$), ta được $\\eta_\\text{TEG} \\approx 0,651\\% \\times \\frac{0,378}{2,372} \\approx 0,104\\%$.\n\nVề mặt trở nhiệt nối tiếp: $R_\\text{total} = R_\\text{skin}+R_\\text{TEG}+R_\\text{air}$. Trong môi trường không khí đối lưu tự nhiên ($h_\\text{air} \\approx 8\\text{ W/(m}^2\\cdot\\text{K)}$), diện tích mặt ngoài có gờ tản nhiệt quy đổi $A_\\text{eff} = 6\\text{ cm}^2$ cho $R_\\text{air} = 1/(h_\\text{air} A_\\text{eff}) \\approx 208\\text{ K/W}$. Để tối đa hóa công suất điện khi phối hợp trở nhiệt ($R_\\text{TEG} \\approx R_\\text{skin}+R_\\text{air}$), độ chênh $\\Delta T_\\text{TEG}$ đạt gần một nửa chênh lệch toàn phần $\\Delta T_\\text{ext}$ nếu $R_\\text{TEG}$ lớn, nhưng với cặp nhiệt điện màng dày thực tế $\\Delta T_\\text{TEG}$ chỉ khoảng $1,5\\text{ đến }3\\text{ K}$, tạo ra:\n\n$$P_\\text{elec} = \\eta_\\text{TEG} \\cdot Q_\\text{in} \\approx 0,00104 \\times 0,025\\text{ W} \\approx 26\\,\\mu\\text{W}$$",
+      "sensitivityAndEdgeCases": "Vào mùa đông ngoài trời $5\\,^\\circ\\text{C}$ có gió thổi mạnh ($h_\\text{air}$ tăng lên $40\\text{ W/(m}^2\\cdot\\text{K)}$), $\\Delta T_\\text{TEG}$ nhảy vọt lên $5\\text{ đến }8\\text{ K}$ và công suất điện tăng theo bình phương độ chênh nhiệt ($\\propto \\Delta T^2$), đạt tới hơn $150\\text{ đến }300\\,\\mu\\text{W}$. Ngược lại, trong khí hậu nhiệt đới $33\\,^\\circ\\text{C}$, $\\Delta T_\\text{TEG} \\to 0$ làm bộ phát ngừng tạo điện hoàn toàn.",
+      "alternativeScenarios": [
+        "Kịch bản A (Chạy bộ hoặc đi gió lạnh): Vận động làm tăng lưu lượng máu ngoại vi ở cổ tay và gió làm giảm trở nhiệt không khí, giúp công suất TEG tăng gấp 5 đến 10 lần so với khi ngồi tĩnh trong văn phòng.",
+        "Kịch bản B (Kết hợp pin mặt trời dưới mặt kính đồng hồ): Các mẫu đồng hồ năng lượng lai thu ánh sáng ban ngày (hàng mW) cộng với nhiệt cổ tay ban đêm giải quyết triệt để vấn đề chênh nhiệt thấp mùa hè."
+      ],
+      "limitations": "Các cặp nhiệt điện vi mô ghép nối tiếp trên 1 cm2 có nội trở điện cao hàng kilô-ohm và cần mạch tăng áp DC-DC hiệu suất cao để kích từ mức ~0,3-1 V lên điện áp sạc pin dự phòng."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-052",
+      "title": "Ước lượng công suất nhiệt điện từ cổ tay theo công thức hiệu suất Ioffe",
+      "modelType": "thermodynamic",
+      "formulaLatex": "P_{\\text{elec}} = \\left(\\frac{\\Delta T}{T_H}\\cdot\\frac{\\sqrt{1+ZT}-1}{\\sqrt{1+ZT}+T_C/T_H}\\right) Q_{\\text{in}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính giới hạn hiệu suất Carnot qua mô đun TEG với delta_T = 2 K",
+          "expression": "eta_Carnot = 2 / 307",
+          "result": "0,651% (nhỏ hơn nhiều so với 3,3% của toàn khoảng 10 K da-phòng)",
+          "note": "Trở nhiệt không khí tĩnh chiếm phần lớn độ sụt nhiệt độ"
+        },
+        {
+          "label": "Bước 2: Nhân hệ số vật liệu nhiệt điện Bi2Te3 với ZT = 0,90",
+          "expression": "eta_TEG = 0,651% * ((sqrt(1,90)-1)/(sqrt(1,90)+305/307))",
+          "result": "~0,104%",
+          "note": "Đo lường thực tế trên mô đun Seiko Thermic đạt xấp xỉ 0,1% đến 0,15%"
+        },
+        {
+          "label": "Bước 3: Tính công suất điện trên dòng nhiệt 25 mW và so sánh tải tiêu thụ",
+          "expression": "P_elec = 0,00104 * 25000 uW",
+          "result": "~26 uW (đủ nuôi máy thạch anh 1 đến 3 uW, thiếu xa mức vài mW của smartwatch)",
+          "note": "Khớp số liệu công bố 22 uW của đồng hồ Seiko Thermic tại delta_T = 1,5 K"
+        }
+      ],
+      "uncertaintyRange": "Công suất thực biến thiên từ 0 uW (khi nhiệt độ phòng ~34 độ C) lên tới hơn 200 uW khi đi bộ ngoài trời lạnh có gió.",
+      "independentCheck": "Kiểm chứng sản phẩm thương mại: Seiko Thermic (ra mắt 1998) sử dụng 10 mô đun tích hợp 1.040 cặp nhiệt điện sinh ra 22 microwatt ở delta_T = 1,5 K để cấp điện ổn định cho bộ máy đồng hồ chạy quanh năm."
+    },
+    "heroAssetId": "diag-v11-03-pn-junction",
+    "visualAssetIds": [
+      "diag-v11-03-pn-junction",
+      "diag-22-heat-engine"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-07",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Tìm hiểu bản chất vùng năng lượng trong chất bán dẫn loại p và loại n tạo hiệu ứng Seebeck."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Liên hệ hiệu suất Carnot giải thích vì sao chênh nhiệt nhỏ chỉ tạo công suất microwatt."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu động cơ nhiệt cơ khí truyền thống với máy phát nhiệt điện trạng thái rắn không bộ phận chuyển động."
+      }
+    ],
+    "aliases": [
+      "dong ho chay nhiet co the",
+      "hieu ung seebeck dong ho",
+      "seiko thermic nhiet dien"
+    ],
+    "tags": [
+      "hiệu ứng Seebeck",
+      "nhiệt điện",
+      "thu hoạch năng lượng",
+      "đồng hồ"
+    ],
+    "claimIds": [
+      "clm-wi-11-052-a",
+      "clm-wi-11-052-b"
+    ],
+    "sourceIds": [
+      "src-openstax-physics-v2",
+      "src-wi-16"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-053",
+    "slug": "nhiet-do-bau-uot-35-do-c-keo-dai-6-gio-thanh-pho-nhiet-doi",
+    "question": "Nếu nhiệt độ bên ngoài đạt mức nhiệt độ bầu ướt 35 độ C kéo dài suốt 6 giờ tại một thành phố nhiệt đới?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-11",
+      "dom-05"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Giới hạn sinh tồn nhiệt động lực học có thật và là ngưỡng cực đoan trong biến đổi khí hậu",
+    "hypothesisSummary": "Một thành phố nhiệt đới trải qua điều kiện nhiệt độ bầu ướt ngoài trời (Tw) duy trì 35 độ C liên tục 6 giờ, tương đương không khí 35 độ C bão hòa ẩm 100% hoặc 46 độ C ở độ ẩm tương đối ~47%, triệt tiêu hoàn toàn khả năng thoát nhiệt sinh lý.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Ngay cả một người trẻ khỏe mạnh ngồi yên trong bóng râm và bật quạt gió vẫn có thể tử vong vì sốc nhiệt sau vài giờ?",
+        "verdictVi": "Đúng: ở Tw = 35 độ C, nhiệt độ da (~35 độ C) không còn cao hơn bầu ướt khí quyển nên mồ hôi không thể bay hơi làm mát, nhiệt chuyển hóa ~100 W tích tụ làm thân nhiệt tăng quá 42 độ C.",
+        "isPlausible": true
+      },
+      {
+        "label": "Giới hạn thực nghiệm ngoài đời khiến người khỏe mạnh mất cân bằng nhiệt xảy ra sớm hơn mức lý thuyết 35 độ C?",
+        "verdictVi": "Đúng: nghiên cứu thực nghiệm của Đại học Bang Pennsylvania (Penn State) đo thấy ngưỡng không thể bù trừ ở người trẻ khỏe mạnh trong môi trường nóng ẩm chỉ rơi vào khoảng 30,5 đến 31 độ C Tw.",
+        "isPlausible": true
+      },
+      {
+        "label": "Bật quạt điện công suất lớn thổi thẳng vào người sẽ giúp bay hơi mồ hôi và làm mát cơ thể ở mức Tw = 35 độ C?",
+        "verdictVi": "Sai: khi không khí bão hòa tương đối so với da 35 độ C hoặc nóng hơn da, luồng gió quạt không tạo được bay hơi làm mát mà còn thổi thêm nhiệt đối lưu vào cơ thể.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Nhiệt độ bầu ướt môi trường đạt Tw = 35 độ C trong 6 giờ liên tiếp tại khu vực không có máy điều hòa hoặc hầm làm mát nhân tạo."
+      ],
+      "unchanged": [
+        "Thân nhiệt lõi người bình thường 37 độ C, nhiệt độ da tối đa duy trì giãn mạch ~35 độ C, tốc độ chuyển hóa cơ bản ~100 W và nhiệt ẩn bay hơi mồ hôi ở 35 độ C (~2.400 kJ/kg) giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Giới hạn bầu ướt đoạn nhiệt lý thuyết (Sherwood & Huber)",
+          "symbol": "T_w,max",
+          "value": "35,0",
+          "unit": "°C",
+          "basis": "derived",
+          "uncertainty": "ngưỡng cân bằng da ~35 độ C; nghiên cứu thực nghiệm Penn State xác định ngưỡng thực tế ~30,5 đến 31 độ C trong môi trường ẩm",
+          "sourceId": "src-ipcc-ar6"
+        },
+        {
+          "name": "Nhiệt ẩn hóa hơi của mồ hôi tại nhiệt độ da ~35 độ C",
+          "symbol": "L_v(35C)",
+          "value": "~2.400 đến 2.418",
+          "unit": "kJ/kg",
+          "basis": "measured",
+          "uncertainty": "cao hơn giá trị 2.260 kJ/kg ở điểm sôi 100 độ C do liên kết hydro ở 35 độ C bền hơn",
+          "sourceId": "src-nist-webbook"
+        },
+        {
+          "name": "Tốc độ tích nhiệt lõi cơ thể 70 kg với chuyển hóa nghỉ 100 W",
+          "symbol": "dT/dt",
+          "value": "~1,48",
+          "unit": "°C/giờ",
+          "basis": "derived",
+          "uncertainty": "tăng nhanh hơn nữa ở người già, trẻ nhỏ hoặc người đang lao động ngoài trời",
+          "sourceId": "src-openstax-anatomy"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật II nhiệt động lực học và dòng truyền nhiệt đối lưu, bay hơi qua lớp biên da",
+      "Cân bằng nhiệt chuyển hóa sinh lý Q_met = Q_rad + Q_conv + Q_evap + Q_stored",
+      "Nhiệt dung riêng mô sinh học và nhiệt ẩn hóa hơi của nước tại 35 độ C (~2.400 kJ/kg)"
+    ],
+    "shortAnswer": "Ở nhiệt độ bầu ướt 35 độ C kéo dài 6 giờ, ngay cả người khỏe mạnh ngồi nghỉ trong bóng râm và uống đủ nước vẫn có thể tử vong vì sốc nhiệt nếu không có điều hòa. Nhiệt độ bầu ướt đo nhiệt độ thấp nhất có thể làm mát bằng bay hơi; khi nó chạm đúng mức nhiệt độ da (~35 độ C), mồ hôi chảy ướt người nhưng không thể rút nhiệt khỏi da.\n\nCần phân biệt hai mốc quan trọng: mốc 35 độ C là giới hạn đoạn nhiệt lý thuyết trên da, còn các thí nghiệm sinh lý thực tế tại Penn State cho thấy người trẻ khỏe mạnh đã bắt đầu quá nhiệt mất kiểm soát ngay từ mức bầu ướt 30,5 đến 31 độ C trong không khí ẩm.",
+    "quickLayer": "Nhiệt độ bầu ướt (Tw) là nhiệt độ đo bằng nhiệt kế bọc vải ướt trong luồng gió: không khí càng khô, nước bay hơi càng mạnh nên Tw càng thấp hơn nhiệt độ không khí thông thường.\n\nCơ thể người giữ lõi ở 37 độ C và da ở ~35 độ C để liên tục đẩy ~100 W nhiệt sinh ra từ trao đổi chất ra ngoài. Mỗi gam mồ hôi bay hơi trên da 35 độ C mang theo ~2,4 kJ nhiệt. Nhưng khi Tw chạm 35 độ C, áp suất hơi nước ngoài trời đã cân bằng với bề mặt da 35 độ C: mồ hôi chỉ nhỏ giọt vô ích mà không bay hơi giải nhiệt được, khiến thân nhiệt vọt lên quá 42 độ C sau vài giờ.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn mang một chiếc khăn ướt vắt trên cổ giữa ngày nắng khô ráo 42 độ C ở sa mạc: gió thổi qua làm nước bốc hơi nhanh chóng và chiếc khăn mát rượi hẳn xuống dưới 22 độ C.\n\nNhưng trong một phòng xông hơi ướt kín mít 35 độ C với độ ẩm 100%, chiếc khăn ướt chẳng bao giờ khô đi mà cứ nóng hầm hập đúng 35 độ C. Thành phố có Tw = 35 độ C chính là biến cả không gian ngoài trời thành phòng xông hơi không lối thoát nhiệt cho cơ thể.",
+      "mechanism": "Mỗi gam nước lỏng ở 35 độ C khi bay hơi hấp thụ nhiệt ẩn Lv xấp xỉ 2.400 đến 2.418 J/g (lớn hơn mức 2.260 J/g khi đun sôi ở 100 độ C). Ở trạng thái nghỉ ngơi, cơ thể sinh ra công suất chuyển hóa ~100 W (~360 kJ/giờ), bình thường chỉ cần bay hơi 150 g mồ hôi mỗi giờ là đủ cân bằng.\n\nKhi Tw đạt 35 độ C, động lực khuếch tán hơi nước từ da 35 độ C ra không khí về 0 và dòng nhiệt đối lưu cũng không thể chạy ngược từ 35 độ C ra 35 độ C (thậm chí chảy ngược vào da nếu nhiệt độ khô là 45 độ C). Toàn bộ 100 W bị nhốt lại trong khối cơ thể 70 kg (c_p ~ 3.470 J/(kg·K)), nâng nhiệt độ lõi thêm ~1,48 độ C mỗi giờ.",
+      "consequences": "Sau 4 đến 6 giờ không được làm lạnh chủ động, nhiệt độ lõi vượt quá 41 đến 42 độ C gây phá hủy màng tế bào ruột, đông máu nội mạch, suy đa tạng và tử vong. Việc bật quạt điện trong điều kiện này hoàn toàn phản tác dụng nếu nhiệt độ không khí vượt 35 độ C vì quạt biến cơ thể thành nồi nướng đối lưu.\n\nCơ sở hạ tầng đô thị bị thử thách cực độ: lưới điện dễ quá tải sập nguồn do nhu cầu máy lạnh tăng vọt, biến khu dân cư mất điện thành bẫy nhiệt nguy hiểm chết người.",
+      "surprisingFinding": "Giới hạn thực tế còn khắt khe hơn lý thuyết: thử nghiệm trên tình nguyện viên khỏe mạnh tại Đại học Penn State (PSU HEAT) cho thấy trạng thái tích nhiệt mất kiểm soát đã khởi phát ở Tw khoảng 30,5 đến 31 độ C trong môi trường ẩm, do tốc độ đổ mồ hôi và tuần hoàn da thực tế không đạt mức lý tưởng."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Nhiệt lượng chuyển hóa cơ bản của người trưởng thành lúc nghỉ là $\\dot{Q}_\\text{met} \\approx 80\\text{ đến }100\\text{ W}$. Để giữ thân nhiệt lõi $T_\\text{core} = 37\\,^\\circ\\text{C}$ ổn định qua chênh lệch lõi và da ($T_\\text{skin} \\le 35\\,^\\circ\\text{C}$), tổng dòng nhiệt thải ra ngoài phải thỏa mãn:\n\n$$\\dot{Q}_\\text{loss} = \\dot{Q}_\\text{sens} + \\dot{Q}_\\text{evap} \\approx h_\\text{eff} A_\\text{skin} (T_\\text{skin}-T_w) \\ge \\dot{Q}_\\text{met}$$\n\nTại nhiệt độ da $35\\,^\\circ\\text{C}$, nhiệt ẩn bay hơi của nước là $L_v(35\\,^\\circ\\text{C}) \\approx 2.418\\text{ kJ/kg}$ (tránh nhầm với $2.260\\text{ kJ/kg}$ tại $100\\,^\\circ\\text{C}$). Khi $T_w = 35\\,^\\circ\\text{C}$ (ví dụ không khí khô $T_\\text{db} = 35\\,^\\circ\\text{C}$ ở $\\text{RH} = 100\\%$, hoặc $T_\\text{db} = 46\\,^\\circ\\text{C}$ ở $\\text{RH} \\approx 47\\%$), vế phải bằng $0$ hoặc âm.\n\nTốc độ tăng nhiệt lõi của cơ thể khối lượng $m = 70\\text{ kg}$, nhiệt dung riêng trung bình $c_b \\approx 3.470\\text{ J/(kg}\\cdot\\text{K)}$ khi giữ lại toàn bộ $\\dot{Q}_\\text{met} = 100\\text{ W}$ là:\n\n$$\\frac{dT_\\text{core}}{dt} = \\frac{\\dot{Q}_\\text{met}}{m \\cdot c_b} = \\frac{100}{70 \\times 3.470} \\approx 4,12 \\times 10^{-4}\\text{ K/s} \\approx 1,48\\,^\\circ\\text{C/giờ}$$\n\nChỉ sau $3,4\\text{ đến }4,5\\text{ giờ}$, nhiệt độ lõi tăng từ $37\\,^\\circ\\text{C}$ vượt ngưỡng gây tổn thương não và tử vong $42\\,^\\circ\\text{C}$.",
+      "sensitivityAndEdgeCases": "Cần phân biệt hai chuẩn ngưỡng: (1) Mốc $T_w = 35\\,^\\circ\\text{C}$ do Sherwood và Huber (2010) đưa ra là giới hạn nhiệt động lực học đoạn nhiệt tuyệt đối (nhiệt độ da bằng bầu ướt); (2) Mốc thực nghiệm Penn State của Vecellio et al. (2022) đo trên người trẻ khỏe mạnh khi vận động nhẹ ghi nhận ngưỡng mất bù nhiệt thực tế chỉ ở $T_w \\approx 30,5\\text{ đến }31\\,^\\circ\\text{C}$ trong khí hậu nóng ẩm. Đối với người cao tuổi, người bệnh tim mạch hay phụ nữ mang thai, ngưỡng nguy hiểm còn tụt xuống $27\\text{ đến }29\\,^\\circ\\text{C}$.",
+      "alternativeScenarios": [
+        "Kịch bản A (Ngâm mình trong nước mát 25 đến 28 độ C hoặc dùng áo làm mát tuần hoàn nước lạnh): Nước có hệ số truyền nhiệt đối lưu cao gấp ~25 lần không khí, giúp thải ngay toàn bộ 100 W nhiệt nội sinh mà không cần bay hơi mồ hôi.",
+        "Kịch bản B (Thành phố giữ Tw = 31 độ C kèm mất điện diện rộng): Dù thấp hơn mốc lý thuyết 35 độ C, hàng triệu cư dân dễ tổn thương và lao động ngoài trời vẫn đối mặt nguy cơ sốc nhiệt hàng loạt theo ngưỡng thực nghiệm Penn State."
+      ],
+      "limitations": "Mô hình 100 W giả định cơ thể hoàn toàn nghỉ ngơi trong bóng râm không mặc quần áo cản gió; bất kỳ hoạt động đi lại nào (~200 đến 400 W) hoặc quần áo dày đều rút ngắn thời gian tới ngưỡng tử vong xuống chỉ còn 1 đến 2 giờ."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-053",
+      "title": "Tính tốc độ tăng thân nhiệt lõi khi nhiệt độ bầu ướt chạm ngưỡng 35 độ C",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\frac{dT}{dt} = \\frac{\\dot{Q}_{\\text{met}}}{m \\cdot c_b}",
+      "steps": [
+        {
+          "label": "Bước 1: Xác định nhiệt ẩn bay hơi mồ hôi ở 35 độ C và lượng bay hơi cần thiết lúc thường",
+          "expression": "m_evap = (100 J/s * 3600 s) / 2400000 J/kg",
+          "result": "0,15 kg/giờ (~150 g mồ hôi bay hơi/giờ khi Tw đủ thấp)",
+          "note": "Dùng giá trị ~2.400 kJ/kg đúng tại nhiệt độ da 35 độ C, không dùng 2.260 kJ/kg của nước sôi 100 độ C"
+        },
+        {
+          "label": "Bước 2: Đánh giá dòng thải nhiệt khi Tw = 35 độ C cân bằng nhiệt độ da ~35 độ C",
+          "expression": "Q_loss = h_eff * A * (35-35)",
+          "result": "0 W (mồ hôi không bay hơi làm mát được, toàn bộ 100 W bị giữ lại)",
+          "note": "Ở ngoài trời thực nghiệm Penn State, mất bù xảy ra ngay từ Tw ~ 30,5 đến 31 độ C"
+        },
+        {
+          "label": "Bước 3: Tính tốc độ tăng thân nhiệt lõi cho người 70 kg",
+          "expression": "dT/dt = (100 * 3600) / (70 * 3470)",
+          "result": "+1,48 độ C mỗi giờ (chạm >42 độ C trong 3,5 đến 5 giờ)",
+          "note": "Sau 6 giờ ở Tw = 35 độ C, ngay cả người khỏe mạnh ngồi yên vẫn đối mặt sốc nhiệt tử vong"
+        }
+      ],
+      "uncertaintyRange": "Tốc độ tăng thân nhiệt dao động từ 1,1 độ C/giờ (người ít chuyển hóa, tiếp xúc sàn mát) đến >3 độ C/giờ nếu người mặc quần áo kín hoặc gắng sức.",
+      "independentCheck": "Kiểm chứng y sinh & khí hậu: Báo cáo IPCC AR6 và công trình thực nghiệm Penn State HEAT (2022) đều xác nhận mốc bầu ướt Tw ~ 30,5 đến 31 độ C trong môi trường ẩm đã vượt giới hạn bù trừ của người trẻ khỏe mạnh."
+    },
+    "heroAssetId": "diag-wi-221-wet-bulb-35c-thermoregulation-limit",
+    "visualAssetIds": [
+      "diag-wi-221-wet-bulb-35c-thermoregulation-limit"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-21",
+        "relation": "explains_mechanism",
+        "noteVi": "Liên hệ sóng nhiệt đô thị và tương tác giữ ẩm gây nguy cơ sốc nhiệt cực đoan."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Áp dụng nguyên lý truyền nhiệt và cân bằng pha hơi để giải thích giới hạn bầu ướt."
+      },
+      {
+        "lessonId": "les-11-11",
+        "relation": "contrasts_case",
+        "noteVi": "Khám phá cách tán cây xanh và thông thoáng gió giúp giảm nhiệt bức xạ nhưng không vượt được ngưỡng Tw cao."
+      }
+    ],
+    "aliases": [
+      "nhiet do bau uot 35 do c",
+      "gioi han song sot wet bulb",
+      "nguong penn state 31 do c"
+    ],
+    "tags": [
+      "nhiệt độ bầu ướt",
+      "sốc nhiệt",
+      "điều hòa thân nhiệt",
+      "khí hậu cực đoan"
+    ],
+    "claimIds": [
+      "clm-wi-11-053-a",
+      "clm-wi-11-053-b"
+    ],
+    "sourceIds": [
+      "src-ipcc-ar6",
+      "src-openstax-anatomy",
+      "src-nist-webbook"
+    ],
+    "cautionNotice": "Cảnh báo y tế khẩn cấp: Nhiệt độ bầu ướt từ 30,5 đến 35 độ C vượt ngưỡng tự làm mát của con người; trong điều kiện nóng ẩm cực đoan tuyệt đối không dựa vào quạt gió thông thường mà cần di chuyển ngay tới phòng điều hòa hoặc ngâm làm mát bằng nước.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-054",
+    "slug": "toan-bo-nang-luong-mat-troi-chieu-sahara-trong-1-gio",
+    "question": "Nếu toàn bộ năng lượng mặt trời chiếu xuống sa mạc Sahara trong 1 giờ được chuyển thành điện với hiệu suất 20%?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-11",
+      "dom-22"
+    ],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Đúng về quy mô năng lượng vật lý, nhưng bất khả thi khi phủ kín toàn bộ sa mạc vì hệ quả khí hậu và lưới điện",
+    "hypothesisSummary": "Giả định phủ toàn bộ diện tích ~9,2 triệu km2 (9,2 x 10^12 m2) của sa mạc Sahara bằng pin quang điện hiệu suất chuyển đổi 20% và thu trọn vẹn bức xạ mặt trời trong 1 giờ.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Sản lượng thu được trong 1 giờ nằm khoảng 460 TWh (theo bức xạ trung bình 24h) đến 1.840 TWh (theo đỉnh nắng trưa 1.000 W/m2)?",
+        "verdictVi": "Đúng: nhân 9,2 x 10^12 m2 với hiệu suất 0,20 trong 1 giờ cho 1.840 TWh tại 1.000 W/m2 hoặc ~460 TWh ở mức trung bình năm 250 W/m2.",
+        "isPlausible": true
+      },
+      {
+        "label": "1 giờ nắng đỉnh trên toàn Sahara ở hiệu suất 20% đủ đáp ứng nhu cầu điện cả 365 ngày của cả thế giới?",
+        "verdictVi": "Chính xác hơn là ~23 ngày điện thế giới: nhu cầu điện toàn cầu đạt ~29.000 TWh/năm (~80 TWh/ngày), nên 1.840 TWh bằng ~6,3% một năm (cần ~16 giờ nắng đỉnh mới đủ cả năm).",
+        "isPlausible": false
+      },
+      {
+        "label": "Phủ pin mặt trời tối màu kín toàn Sahara sẽ làm thay đổi phản xạ Albedo và kéo theo biến đổi lượng mưa vùng Sahel?",
+        "verdictVi": "Đúng: giảm độ phản xạ Albedo từ ~0,38 xuống ~0,12 làm tăng hấp thụ nhiệt mặt đất, kích hoạt đối lưu khí quyển thay đổi hoàn lưu gió mùa châu Phi.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Toàn bộ 9,2 x 10^12 m2 diện tích sa mạc Sahara được lắp kín pin mặt trời chuyển đổi quang điện với hiệu suất danh định 20% trong 1 giờ."
+      ],
+      "unchanged": [
+        "Cường độ bức xạ mặt trời mặt đất lúc chính ngọ trời quang ~1.000 W/m2 (so với trung bình năm 24/24 là ~250 đến 300 W/m2), tiêu thụ điện toàn cầu ~29.000 TWh/năm giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Diện tích sa mạc Sahara",
+          "symbol": "A_Sahara",
+          "value": "~9,2 x 10^12",
+          "unit": "m2",
+          "basis": "measured",
+          "uncertainty": "dao động 8,6 đến 9,2 triệu km2 tùy ranh giới vùng bán khô hạn Sahel",
+          "sourceId": "src-cia-world-factbook"
+        },
+        {
+          "name": "Điện năng thu được trong 1 giờ (đỉnh trưa 1.000 W/m2 vs TB ngày 250 W/m2)",
+          "symbol": "E_1h",
+          "value": "460 đến 1.840",
+          "unit": "TWh",
+          "basis": "derived",
+          "uncertainty": "552 TWh nếu lấy mức trung bình ban ngày 300 W/m2; tách rõ bức xạ đỉnh tức thời với trung bình ngày đêm",
+          "sourceId": "src-wi-59"
+        },
+        {
+          "name": "Nhu cầu điện toàn cầu hàng năm (2024)",
+          "symbol": "E_world",
+          "value": "~29.500",
+          "unit": "TWh/năm",
+          "basis": "statistical",
+          "uncertainty": "tương đương ~81 TWh/ngày hay ~3,4 TWh mỗi giờ",
+          "sourceId": "src-iea-renewables"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Công suất quang điện thu hoạch P = I * A * eta",
+      "Cân bằng bức xạ hành tinh và hiệu ứng độ phản chiếu Albedo",
+      "Bảo toàn năng lượng và giới hạn truyền tải công suất dòng một chiều cao áp (HVDC)"
+    ],
+    "shortAnswer": "Nếu phủ kín toàn bộ 9,2 triệu km2 sa mạc Sahara bằng pin mặt trời hiệu suất 20%, chỉ 1 giờ nắng đỉnh giữa trưa (1.000 W/m2) tạo ra 1.840 TWh điện, còn tính theo cường độ bức xạ trung bình năm (250 đến 300 W/m2) là khoảng 460 đến 552 TWh.\n\nLưu ý là con số này chưa đủ cho cả năm thế giới như lời đồn (cả năm thế giới tiêu thụ ~29.500 TWh điện, nên 1.840 TWh bằng ~23 ngày dùng điện toàn cầu). Dù vậy, chỉ cần chưa tới 1,5% diện tích Sahara đã đủ điện cho cả hành tinh nếu giải quyết được bài toán truyền tải.",
+    "quickLayer": "Khi tính bài toán Sahara, người ta rất hay nhầm lẫn hai con số: bức xạ tức thời lúc giữa trưa trời quang (~1.000 W/m2) và bức xạ trung bình tính cả ngày đêm mây bụi (~250 W/m2), đồng thời quên nhân hiệu suất pin 20%.\n\nVới 9,2 x 10^12 m2, tổng năng lượng ánh sáng thô rọi xuống trong 1 giờ chính ngọ là 9.200 TWh, và 20% biến thành điện cho ra 1.840 TWh. Con số này gấp hơn 500 lần công suất tiêu thụ điện 1 giờ của cả nhân loại (~3,4 TWh), chứng tỏ nguồn năng lượng Mặt Trời dư thừa gấp nhiều lần nhu cầu loài người.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng diện tích Sahara gần bằng toàn bộ lãnh thổ Hoa Kỳ hoặc Trung Quốc. Chỉ một ô vuông cạnh 300 km (khoảng 1% diện tích Sahara) lắp pin mặt trời là đã thừa gánh toàn bộ phụ tải điện trung bình của cả thế giới.\n\nNhưng con số khổng lồ ấy đánh lừa nhiều người nghĩ rằng 1 giờ nắng Sahara nuôi cả năm nhân loại; thực tế nó nuôi cả thế giới trong khoảng 3 tuần (theo mức trưa 1.000 W/m2) hoặc gần 1 tuần (theo mức trung bình 250 W/m2).",
+      "mechanism": "Phép tính trực tiếp: A = 9,2 triệu km2 = 9,2 x 10^12 m2. Với cường độ đỉnh giữa trưa I_peak = 1.000 W/m2 = 1 kW/m2 và thời gian t = 1 giờ, mật độ điện sản xuất ở hiệu suất 20% là 0,2 kWh/m2. Nhân với 9,2 x 10^12 m2 thu được 1,84 x 10^12 kWh = 1.840 TWh (~6,62 x 10^18 J).\n\nNếu thay bằng bức xạ trung bình cả năm (GHI ~ 250 W/m2, tính chia đều 24 giờ và cả độ che phủ mây bụi), sản lượng mỗi giờ trung bình đạt 460 TWh (hoặc 552 TWh ở mức 300 W/m2).",
+      "consequences": "Về khí hậu, cát sáng màu Sahara có suất phản chiếu Albedo khoảng 0,38, còn pin silicon tối màu chỉ phản xạ ~0,12. Phủ đen toàn bộ sa mạc biến lượng nhiệt hấp thụ thêm hàng nghìn TW vào không khí, làm không khí bốc lên mạnh mẽ và đảo lộn hoàn lưu mưa tại vùng Sahel cũng như rừng Amazon (nơi vốn nhận bụi phốt pho thổi từ Sahara qua Đại Tây Dương).\n\nVề kỹ thuật, không thể truyền tải 1.840 TW qua đường dây HVDC sang châu Á hay châu Mỹ trong 1 giờ; giải pháp thực tế là phân tán trang trại điện mặt trời nhỏ tại nhiều châu lục.",
+      "surprisingFinding": "Chỉ 20% năng lượng ánh sáng đi vào dây điện, 80% năng lượng còn lại không biến mất mà chuyển thành nhiệt đốt nóng chính tấm pin và làm thay đổi khí hậu gió mùa quanh Địa Trung Hải."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Sản lượng điện thu hoạch trong $\\Delta t = 1\\text{ giờ}\\,(3.600\\text{ s})$ trên diện tích $A = 9,2 \\times 10^{12}\\text{ m}^2$ ở hiệu suất $\\eta = 0,20$ phụ thuộc tuyến tính vào bức xạ mặt phẳng ngang $I$:\n\n$$E_\\text{elec} = I \\cdot A \\cdot \\eta \\cdot \\Delta t$$\n\nVới bức xạ đỉnh giữa trưa bầu trời quang $I_\\text{noon} = 1.000\\text{ W/m}^2$:\n\n$$E_\\text{noon,1h} = 1.000\\text{ W/m}^2 \\times (9,2 \\times 10^{12}\\text{ m}^2) \\times 0,20 \\times 3.600\\text{ s} = 6,624 \\times 10^{18}\\text{ J} = 1.840\\text{ TWh}$$\n\nVới bức xạ trung bình năm theo thời gian $I_\\text{mean} = 250\\text{ đến }300\\text{ W/m}^2$:\n\n$$E_\\text{mean,1h} = (0,25\\text{ đến }0,30) \\times E_\\text{noon,1h} = 460\\text{ đến }552\\text{ TWh}$$\n\nSo sánh với tiêu thụ điện toàn cầu năm 2024 (~29.500 TWh/năm, tức trung bình ~80,8 TWh/ngày): $1.840\\text{ TWh}$ tương ứng $1.840 / 80,8 \\approx 22,8\\text{ ngày}$ (tức ~6,2% cả năm), chứ không phải \"hàng chục nghìn TWh\" đủ dùng cả năm chỉ trong 1 giờ.",
+      "sensitivityAndEdgeCases": "Nếu giữ tỷ lệ che phủ dưới 5% đến 20% Sahara, mô hình khí hậu (Lu et al., 2018) chỉ ra vùng Sahel lân cận thậm chí có thể xanh hơn nhờ tăng đối lưu mưa, nhưng kèm theo xáo trộn khí hậu toàn cầu ở tầng đối lưu. Ngoài ra, hiệu suất pin silicon giảm khoảng $0,35\\%\\text{ đến }0,45\\%$ cho mỗi độ C tăng trên $25\\,^\\circ\\text{C}$, khiến pin giữa trưa sa mạc $65\\,^\\circ\\text{C}$ tụt từ $20\\%$ xuống còn khoảng $16,5\\%$ nếu không tản nhiệt.",
+      "alternativeScenarios": [
+        "Kịch bản A (Phủ 1,2% diện tích Sahara ~110.000 km2): Nếu tích hợp lưu trữ điện hoặc điện phân hydro xanh, phần diện tích khiêm tốn này đã đủ tạo ra sản lượng điện ngang toàn cầu quanh năm mà hạn chế nhiễu loạn hoàn lưu khí quyển.",
+        "Kịch bản B (So sánh với toàn bộ năng lượng sơ cấp thế giới ~180.000 TWh/năm): Để thay thế cả xăng dầu, nhiệt luyện thép và sưởi ấm, thế giới cần gần 100 giờ nắng đỉnh trên toàn Sahara hoặc gấp 6 lần diện tích pin nêu trên."
+      ],
+      "limitations": "Phép tính giả định mặt đất phẳng hoàn toàn không chừa lối đi bảo trì, trạm biến áp hay tổn thất bụi cát và độ suy giảm hiệu suất do nhiệt độ cao giữa trưa sa mạc."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-054",
+      "title": "Phân biệt điện năng thu được từ Sahara trong 1 giờ theo bức xạ đỉnh và bức xạ trung bình",
+      "modelType": "fermi",
+      "formulaLatex": "E = I \\cdot A_{\\text{Sahara}} \\cdot \\eta \\cdot 1\\text{ h}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính theo bức xạ tức thời giữa trưa I_peak = 1.000 W/m2",
+          "expression": "E_peak = 1,0 kW/m2 * 9,2e12 m2 * 0,20 * 1 h",
+          "result": "1.840 TWh (~6,62 x 10^18 J)",
+          "note": "Đáp ứng được ~23 ngày dùng điện của cả thế giới (~81 TWh/ngày)"
+        },
+        {
+          "label": "Bước 2: Tính theo bức xạ trung bình ngày đêm thực tế I_mean = 250 đến 300 W/m2",
+          "expression": "E_mean = (0,25..0,30) kW/m2 * 9,2e12 m2 * 0,20 * 1 h",
+          "result": "460 đến 552 TWh",
+          "note": "Phản ánh đúng sản lượng trung bình mỗi giờ qua cả chu kỳ ngày đêm và thời tiết"
+        },
+        {
+          "label": "Bước 3: Đối chiếu diện tích tối thiểu cần thiết để cấp 29.500 TWh/năm cho thế giới",
+          "expression": "A_req = (29500e9 kWh) / (0,25 kW/m2 * 8760 h * 0,20)",
+          "result": "~67.350 km2 (~0,73% diện tích Sahara chưa tính hành lang bảo trì)",
+          "note": "Tính thêm lối đi và tổn hao lưới điện, chỉ cần ~1,5% diện tích Sahara"
+        }
+      ],
+      "uncertaintyRange": "Sản lượng 1 giờ biến thiên từ 460 TWh (trung bình 250 W/m2) tới 1.840 TWh (đỉnh trưa 1.000 W/m2); mức độ suy giảm nhiệt thực tế trừ thêm ~15% vào trưa hè.",
+      "independentCheck": "Kiểm chứng số liệu: Bức xạ GHI trung bình của Sahara theo Atlas Mặt trời Toàn cầu (Global Solar Atlas) vào khoảng 2.100 đến 2.400 kWh/(m2·năm), chia 8.760 giờ đúng bằng ~240 đến 275 W/m2."
+    },
+    "heroAssetId": "eng-solar-pv-plant",
+    "visualAssetIds": [
+      "eng-solar-pv-plant",
+      "diag-wi-088-sahara-solar-albedo"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-10",
+        "relation": "applies_principle",
+        "noteVi": "Khám phá quy mô sản lượng năng lượng tái tạo và yêu cầu truyền tải cân bằng lưới điện."
+      },
+      {
+        "lessonId": "les-02-17",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu cơ chế chuyển tiếp bán dẫn p-n chuyển đổi photon thành điện năng 20%."
+      },
+      {
+        "lessonId": "les-11-06",
+        "relation": "contrasts_case",
+        "noteVi": "Xem xét tác động thay đổi suất phản chiếu Albedo lên cân bằng bức xạ Trái Đất."
+      }
+    ],
+    "aliases": [
+      "pin mat troi sahara 1 gio",
+      "dien mat troi toan sahara",
+      "albedo sahara solar"
+    ],
+    "tags": [
+      "năng lượng mặt trời",
+      "Sahara",
+      "hiệu ứng Albedo",
+      "ước lượng Fermi"
+    ],
+    "claimIds": [
+      "clm-wi-11-054-a",
+      "clm-wi-11-054-b"
+    ],
+    "sourceIds": [
+      "src-iea-renewables",
+      "src-wi-59",
+      "src-wi-13"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-055",
+    "slug": "nung-thanh-thep-khong-gi-500-800-1500-do-c-buc-xa-vat-den",
+    "question": "Nếu bạn nung nóng một thanh thép không gỉ lên 500 độ C, 800 độ C rồi 1.500 độ C trong phòng tối hoàn toàn?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-03",
+      "dom-22"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện tượng quang học vật đen phổ quát trong luyện kim và nhiệt động lực học bức xạ",
+    "hypothesisSummary": "Đặt thanh thép không gỉ vào buồng tối tuyệt đối không có ánh sáng ngoài lọt vào và nâng nhiệt độ lần lượt qua các mốc 500 độ C (773 K), 800 độ C (1.073 K) và 1.500 độ C (1.773 K) để quan sát sự dịch chuyển màu sắc bức xạ nhiệt.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Ở đúng 500 độ C, thanh thép vẫn tối đen hoặc gần như vô hình vì chưa vượt qua ngưỡng điểm Draper (~525 độ C)?",
+        "verdictVi": "Đúng: mọi vật rắn hầu hết bắt đầu phát sáng đỏ mờ vừa đủ mắt người nhận ra từ mốc Draper khoảng 525 độ C (798 K) trở lên.",
+        "isPlausible": true
+      },
+      {
+        "label": "Dù đổi thanh thép thành khối gốm hay thanh than chì cùng ở 800 độ C trong buồng kín, chúng đều phát sáng cùng một màu đỏ anh đào giống hệt nhau?",
+        "verdictVi": "Đúng: phổ bức xạ vật đen chỉ phụ thuộc vào nhiệt độ tuyệt đối T theo định luật Planck và dịch chuyển Wien, hoàn toàn độc lập với bản chất hóa học của vật liệu.",
+        "isPlausible": true
+      },
+      {
+        "label": "Ở 1.500 độ C, thanh thép không gỉ vẫn giữ nguyên hình dạng thanh rắn và phát ánh sáng xanh lam rực rỡ?",
+        "verdictVi": "Sai hai điểm: thép không gỉ nóng chảy từ ~1.400 đến 1.450 độ C (sắt nguyên chất chảy ở 1.538 độ C) và ở 1.773 K mắt người nhìn thấy màu trắng vàng chói mắt chứ không phải xanh lam.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thanh thép không gỉ (nhiệt độ nóng chảy ~1.400 đến 1.450 độ C) được gia nhiệt trong buồng tối hoàn toàn qua ba mốc 500, 800 và 1.500 độ C."
+      ],
+      "unchanged": [
+        "Định luật bức xạ Planck, định luật dịch chuyển Wien, định luật Stefan-Boltzmann và đường cong độ nhạy thị giác ngày và đêm của mắt người giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Điểm Draper (ngưỡng bắt đầu phát sáng thấy được ở vật rắn)",
+          "symbol": "T_Draper",
+          "value": "~525",
+          "unit": "°C (798 K)",
+          "basis": "measured",
+          "uncertainty": "phụ thuộc vào thời gian mắt thích nghi bóng tối của người quan sát",
+          "sourceId": "src-openstax-physics-v3"
+        },
+        {
+          "name": "Bước sóng cực đại phổ bức xạ ở 500 / 800 / 1.500 độ C",
+          "symbol": "lambda_peak",
+          "value": "3,75 / 2,70 / 1,63",
+          "unit": "micromet (hồng ngoại)",
+          "basis": "derived",
+          "uncertainty": "cực đại vẫn nằm ở hồng ngoại gần, nhưng phần đuôi bước sóng ngắn tràn mạnh qua dải khả kiến",
+          "sourceId": "src-wi-65"
+        },
+        {
+          "name": "Hệ số tăng công suất bức xạ toàn phần từ 500 lên 1.500 độ C",
+          "symbol": "(T_3/T_1)^4",
+          "value": "~27,7",
+          "unit": "lần",
+          "basis": "derived",
+          "uncertainty": "theo lũy thừa bậc 4 Stefan-Boltzmann (1.773/773)^4",
+          "sourceId": "src-wi-65"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật bức xạ vật đen Planck",
+      "Định luật dịch chuyển Wien lambda_max = b / T (b = 2.898 um·K)",
+      "Định luật Stefan-Boltzmann j* = epsilon * sigma * T^4"
+    ],
+    "shortAnswer": "Ở 500 độ C trong phòng tối, thanh thép hầu như tối đen vì vẫn nằm dưới điểm Draper (~525 độ C) mà mắt người bắt đầu nhận ra ánh sáng nhiệt. Nâng lên 800 độ C, đuôi phổ bức xạ tràn mạnh vào vùng 650 đến 700 nm khiến thanh thép rực lên màu đỏ anh đào đến cam đỏ.\n\nTới 1.500 độ C, mọi dải màu đỏ, lục, lam cùng bật sáng hòa trộn thành ánh sáng trắng vàng chói mắt và công suất nhiệt tăng vọt gần 28 lần so với 500 độ C. Tuy nhiên, thép không gỉ thực chất đã nóng chảy thành vũng kim loại lỏng ở ~1.400 đến 1.450 độ C trước khi chạm mốc 1.500 độ C.",
+    "quickLayer": "Mọi vật có nhiệt độ trên 0 K đều phát ra sóng điện từ do các điện tích chuyển động nhiệt hỗn loạn bên trong. Ở nhiệt độ phòng (~300 K), ánh sáng ấy nằm trọn trong vùng hồng ngoại xa nên mắt người không thấy.\n\nTheo định luật Wien, khi tăng nhiệt độ tuyệt đối T, đỉnh phổ dịch chuyển về bước sóng ngắn hơn và cường độ bùng nổ theo lũy thừa bậc bốn của T. Mốc ~525 độ C (điểm Draper) là ranh giới lịch sử đánh dấu lúc vật nóng vừa đủ phát sáng thấy được trong bóng tối; lên 800 độ C nó đỏ rực, và ở 1.500 độ C nó phát sáng trắng vàng chói lòa.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng phổ ánh sáng như một ngọn đồi khổng lồ dịch dần từ phải (hồng ngoại bước sóng dài) sang trái (ánh sáng đỏ rồi lục, lam). Ban đầu cả ngọn đồi nằm hoàn toàn bên phải bức tường mắt thường không nhìn thấy.\n\nĐến khoảng 525 độ C, mép chân đồi bên trái vừa chạm vào vùng ánh sáng đỏ yếu ớt. Tới 1.500 độ C, sườn đồi không chỉ trùm lên đỏ mà phủ kín cả vàng, lục và lam nên mắt ta gộp tất cả thành màu trắng vàng chói lòa.",
+      "mechanism": "Hằng số dịch chuyển Wien b = 2.898 micromet·K cho bước sóng đỉnh ở 500 độ C (773 K) là 3,75 um, ở 800 độ C (1.073 K) là 2,70 um và ở 1.500 độ C (1.773 K) là 1,63 um. Dù cả ba đỉnh đều còn ở vùng hồng ngoại gần, đường cong Planck ở phía bước sóng ngắn tăng theo hàm mũ cực dốc.\n\nTại 500 độ C, số photon khả kiến thấp hơn ngưỡng kích thích tế bào nón. Thực tế khi vừa vượt qua điểm Draper (~525 độ C) trong buồng tối tuyệt đối, mắt thích nghi bóng tối sẽ nhìn thấy ánh sáng xám trắng ma mị nhờ tế bào que nhạy sáng trước khi thấy sắc đỏ sẫm lúc tế bào nón thức dậy quanh 550 độ C.",
+      "consequences": "Theo định luật Stefan-Boltzmann, mật độ bức xạ toàn phần nhảy từ ~20 kW/m2 (ở 500 độ C, độ phát xạ ~0,85) lên ~75 kW/m2 ở 800 độ C và bùng lên tới ~560 kW/m2 ở 1.500 độ C, tỏa nhiệt bức xạ rát mặt ngay cả từ xa.\n\nTính chất phổ quát đáng kinh ngạc là nhiệt kế quang học (pyrometer) không cần chạm vào lò nung mà chỉ cần phân tích màu sắc bức xạ là đo chính xác nhiệt độ kim loại, gốm sứ hay ngôi sao xa hàng nghìn năm ánh sáng.",
+      "surprisingFinding": "Ở 1.500 độ C, thanh thép không gỉ 304 hay 316 không thể đứng thẳng thành thanh rắn nữa vì điểm nóng chảy của thép không gỉ nằm trong khoảng 1.400 đến 1.450 độ C (nhiệt độ cháy chảy thấp hơn sắt nguyên chất 1.538 độ C do pha thêm crom và niken)."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo định luật dịch chuyển Wien với $b = 2.897,77\\,\\mu\\text{m}\\cdot\\text{K}$:\n\n$$\\lambda_\\text{max}(500\\,^\\circ\\text{C}) = \\frac{2.898}{773} \\approx 3,75\\,\\mu\\text{m} \\quad;\\quad \\lambda_\\text{max}(800\\,^\\circ\\text{C}) = \\frac{2.898}{1.073} \\approx 2,70\\,\\mu\\text{m} \\quad;\\quad \\lambda_\\text{max}(1.500\\,^\\circ\\text{C}) = \\frac{2.898}{1.773} \\approx 1,63\\,\\mu\\text{m}$$\n\nCường độ bức xạ toàn phần của vật liệu có độ phát xạ $\\varepsilon \\approx 0,85$ (thép oxy hóa bề mặt) theo Stefan-Boltzmann $j^* = \\varepsilon \\sigma T^4$ với $\\sigma = 5,670 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$:\n(1) Ở $773\\text{ K}$: $j^*_1 \\approx 0,85 \\times 5,67 \\times 10^{-8} \\times 773^4 \\approx 17,2\\text{ kW/m}^2$.\n(2) Ở $1.073\\text{ K}$: $j^*_2 \\approx 63,9\\text{ kW/m}^2$ (gấp $3,71$ lần).\n(3) Ở $1.773\\text{ K}$: $j^*_3 \\approx 476,4\\text{ kW/m}^2$ (gấp $(1.773/773)^4 \\approx 27,7$ lần công suất tổng, nhưng phần công suất rơi trong dải khả kiến $400\\text{ đến }700\\text{ nm}$ tăng hàng triệu lần).",
+      "sensitivityAndEdgeCases": "Trên thực tế, thanh thép không gỉ để ngoài không khí bị oxy hóa nhẹ từ $400\\text{ đến }600\\,^\\circ\\text{C}$ sẽ tạo màng oxit mỏng giao thoa ánh sáng ban ngày (màu rơm, tím, xanh thép), nhưng trong phòng tối hoàn toàn ta chỉ thấy ánh sáng tự phát bức xạ vật đen. Ngoài ra, thép không gỉ thông thường nóng chảy quanh $1.400\\text{ đến }1.450\\,^\\circ\\text{C}$, nên muốn thấy thanh kim loại rắn rực trắng ở $1.500\\,^\\circ\\text{C}$ cần dùng vonfram ($T_m = 3.422\\,^\\circ\\text{C}$) hoặc gốm chịu lửa.",
+      "alternativeScenarios": [
+        "Kịch bản A (Nâng tiếp lên 2.500 đến 3.000 độ C với dây tóc vonfram trong chân không): Đỉnh phổ lùi tới ~0,9 đến 1,0 um và cho ánh sáng trắng sáng rực như bóng đèn sợi đốt halogen.",
+        "Kịch bản B (So sánh trong phòng sáng đèn thay vì phòng tối): Ngọn lửa hay thanh thép ở 550 độ C hoàn toàn trông như xám đen dưới ánh nắng ban ngày vì độ sáng phản chiếu át bức xạ nhiệt yếu ớt."
+      ],
+      "limitations": "Thép đánh bóng gương có độ phát xạ epsilon thấp (~0,2) phát sáng mờ hơn vật đen hoàn hảo (~1,0) ở cùng nhiệt độ, song tỷ lệ phân bố màu sắc theo bước sóng vẫn tuân sát quy luật Planck."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-055",
+      "title": "Tính bước sóng cực đại Wien và tỷ lệ bức xạ Stefan-Boltzmann ở 500, 800 và 1.500 độ C",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\lambda_{\\max} = \\frac{b}{T} \\quad ; \\quad \\frac{j^*_3}{j^*_1} = \\left(\\frac{T_3}{T_1}\\right)^4",
+      "steps": [
+        {
+          "label": "Bước 1: Tính bước sóng đỉnh bức xạ Wien ở 500, 800 và 1.500 độ C",
+          "expression": "lambda_1 = 2898/773 ; lambda_2 = 2898/1073 ; lambda_3 = 2898/1773",
+          "result": "3,75 um (500 C); 2,70 um (800 C); 1,63 um (1.500 C)",
+          "note": "Cực đại còn nằm ở hồng ngoại gần nhưng đuôi phổ khả kiến tăng vọt theo hàm mũ"
+        },
+        {
+          "label": "Bước 2: So sánh mật độ thông lượng bức xạ tổng (với epsilon = 0,85)",
+          "expression": "j*(1773 K) / j*(773 K) = (1773/773)^4",
+          "result": "~27,7 lần (~476 kW/m2 ở 1.500 C so với ~17,2 kW/m2 ở 500 C)",
+          "note": "Ở 1.500 độ C thép không gỉ đã chảy lỏng vì Tm ~ 1.400 đến 1.450 độ C"
+        },
+        {
+          "label": "Bước 3: Đối chiếu ngưỡng phát sáng khả kiến điểm Draper (~525 độ C = 798 K)",
+          "expression": "T_1 = 773 K < T_Draper (~798 K) < T_2 = 1073 K",
+          "result": "500 C tối/mờ ngưỡng nhận biết; 800 C đỏ rực; 1.500 C trắng vàng chói",
+          "note": "Màu bức xạ vật đen giống nhau cho mọi vật liệu ở cùng nhiệt độ"
+        }
+      ],
+      "uncertaintyRange": "Cảm nhận ngưỡng màu phụ thuộc mạnh độ nhạy thích nghi tối của mắt người (+/-30 độ C quanh điểm Draper) và độ phát xạ bề mặt oxy hóa.",
+      "independentCheck": "Kiểm chứng lịch sử vật lý: Năm 1847, John William Draper chứng minh thực nghiệm rằng mọi vật rắn khác nhau (sắt, bạch kim, đá vôi) đều bắt đầu phát sáng thấy được ở cùng một mốc nhiệt độ ~525 độ C (977 độ F)."
+    },
+    "heroAssetId": "phy-prism-wall-spectrum",
+    "visualAssetIds": [
+      "phy-prism-wall-spectrum",
+      "diag-wi-101-vacuum-thermos-radiation"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-05",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại bản chất quang phổ liên tục và bước sóng ánh sáng khả kiến từ đỏ đến tím."
+      },
+      {
+        "lessonId": "les-02-09",
+        "relation": "explains_mechanism",
+        "noteVi": "Khám phá lý do Max Planck lượng tử hóa năng lượng để giải quyết bức xạ vật đen."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "applies_principle",
+        "noteVi": "Áp dụng truyền nhiệt bức xạ Stefan-Boltzmann trong luyện kim và vật lý sao."
+      }
+    ],
+    "aliases": [
+      "diem draper 525 do c",
+      "mau thep nong do trang",
+      "buc xa vat den dinh luat wien"
+    ],
+    "tags": [
+      "bức xạ vật đen",
+      "điểm Draper",
+      "định luật Wien",
+      "quang phổ nhiệt"
+    ],
+    "claimIds": [
+      "clm-wi-11-055-a",
+      "clm-wi-11-055-b"
+    ],
+    "sourceIds": [
+      "src-wi-65",
+      "src-openstax-physics-v3"
+    ],
+    "cautionNotice": "Cảnh báo an toàn nhiệt cao: Vật liệu nung từ 500 đến 1.500 độ C phát bức xạ hồng ngoại cường độ cực mạnh đủ gây bỏng võng mạc và bỏng da từ xa, đồng thời thép không gỉ chảy lỏng quanh 1.400 độ C.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-056",
+    "slug": "lap-tam-peltier-noi-nguoc-chieu-lam-lanh-hop-nhua-kin",
+    "question": "Nếu bạn lắp một tấm pin nhiệt điện (Peltier) nối ngược chiều để làm lạnh một chiếc hộp nhựa kín?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-22",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Lỗi kỹ thuật thực tế thường gặp khi đấu ngược cực hoặc tản nhiệt kém cho mô đun Peltier",
+    "hypothesisSummary": "Cấp điện một chiều (12 V) cho tấm làm lạnh nhiệt điện Peltier (TEC) trong hộp nhựa kín theo hai tình huống hay gặp: đấu đảo cực dòng điện hoặc không gắn khối tản nhiệt và quạt đủ lớn lên mặt nóng.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Nếu đấu ngược cực dây nguồn một chiều, tấm Peltier đảo chiều bơm nhiệt biến bên trong hộp thành máy sưởi nóng rẫy?",
+        "verdictVi": "Đúng: hiệu ứng Peltier phụ thuộc vào chiều dòng điện I; đảo cực lập tức đổi mặt lạnh thành mặt tỏa nhiệt cộng thêm toàn bộ nhiệt điện trở Joule.",
+        "isPlausible": true
+      },
+      {
+        "label": "Ngay cả khi đấu đúng cực làm lạnh nhưng đặt trong hộp nhựa kín không tản nhiệt mặt nóng, mặt lạnh vẫn nóng vọt lên thay vì mát?",
+        "verdictVi": "Đúng: mặt nóng tỏa Q_H = Q_C + I^2*R lớn hơn lượng nhiệt hút; thiếu tản nhiệt làm nhiệt độ mặt nóng tăng vọt, nhiệt truyền ngược qua tấm gốm mỏng vài mm khiến cả mặt lạnh nóng bừng.",
+        "isPlausible": true
+      },
+      {
+        "label": "Tấm Peltier biến điện năng trực tiếp thành độ lạnh thuần túy mà không sinh ra bất kỳ nhiệt thải nào ở mặt bên kia?",
+        "verdictVi": "Sai: tấm Peltier là một bơm nhiệt chứ không hủy nhiệt; nó cộng thêm toàn bộ công suất điện (thường 50 đến 70 W) thành nhiệt thải ở mặt nóng.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Tấm Peltier tiêu chuẩn (ví dụ TEC1-12706, 12 V, ~60 W) được đấu ngược cực hoặc gắn vào hộp nhựa cách nhiệt kín mà không có khối tản nhiệt nhôm và quạt mạnh ở mặt nóng."
+      ],
+      "unchanged": [
+        "Định luật I nhiệt động lực học, hiệu ứng Peltier tuyến tính theo I, tỏa nhiệt Joule tỷ lệ bình phương dòng điện I^2*R và độ dẫn nhiệt tấm bán dẫn Bi2Te3 dày ~4 mm giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Công suất điện tiêu thụ chuẩn của tấm TEC1-12706",
+          "symbol": "P_elec",
+          "value": "~60 đến 72",
+          "unit": "W",
+          "basis": "measured",
+          "uncertainty": "ở điện áp 12 V và dòng ~5 đến 6 A",
+          "sourceId": "src-openstax-physics-v2"
+        },
+        {
+          "name": "Độ chênh nhiệt độ tối đa cho phép của tấm đơn tầng",
+          "symbol": "delta_T_max",
+          "value": "~66 đến 68",
+          "unit": "K",
+          "basis": "measured",
+          "uncertainty": "tại tải lạnh bằng 0 W (Q_C = 0)",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Độ dày toàn tấm Peltier kẹp hai lớp gốm",
+          "symbol": "d",
+          "value": "~3,8 đến 4,0",
+          "unit": "mm",
+          "basis": "measured",
+          "uncertainty": "khoảng cách nhiệt cực ngắn khiến dẫn nhiệt ngược K * delta_T rất lớn",
+          "sourceId": "src-openstax-physics-v2"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Cân bằng nhiệt Peltier mặt lạnh Q_C = alpha*I*T_C-0,5*I^2*R-K*delta_T",
+      "Bảo toàn năng lượng mặt nóng Q_H = Q_C + P_elec = alpha*I*T_H + 0,5*I^2*R-K*delta_T",
+      "Định luật dẫn nhiệt Fourier q = -k * dT/dx qua chiều dày 4 mm"
+    ],
+    "shortAnswer": "Trong cả hai trường hợp đấu ngược dây nguồn hoặc đặt trong hộp nhựa kín không tản nhiệt đủ mạnh, chiếc hộp không hề lạnh đi mà lập tức nóng bừng lên, thậm chí có thể làm chảy hộp nhựa hoặc hỏng chip bán dẫn.\n\nNếu nối ngược cực dương âm, chiều bơm nhiệt đảo ngược biến mặt trong hộp thành bộ gia nhiệt công suất cao. Còn nếu đấu đúng cực nhưng để mặt nóng ứ nhiệt trong hộp nhựa, nhiệt thải lớn hơn nhiệt hút lại truyền ngược ngay qua tấm bán dẫn mỏng chỉ 4 mm, áp đảo hoàn toàn khả năng làm lạnh.",
+    "quickLayer": "Tấm Peltier là mặt đảo ngược của hiệu ứng Seebeck: thay vì dùng chênh nhiệt tạo ra điện, ta bơm dòng điện một chiều đi qua các cặp bán dẫn p-n để cưỡng bức tải nhiệt từ mặt này sang mặt kia.\n\nVấn đề nằm ở chỗ một tấm Peltier 60 W tiêu thụ 60 W điện sinh nhiệt Joule bên trong. Mặt nóng phải xả không chỉ 30 W nhiệt hút từ trong hộp mà cộng thêm 60 W điện thành 90 W tổng cộng. Đấu ngược dây thì toàn bộ nhiệt bơm thẳng vào hộp; còn thiếu quạt tản nhiệt ở mặt nóng thì nhiệt độ mặt nóng vọt lên >100 độ C, kéo mặt lạnh nóng theo chỉ trong vài chục giây.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng tấm Peltier như một người thợ đứng ở cửa sổ nhỏ dùng gầu tát nước từ trong phòng ra ngoài sân, nhưng chính người thợ lại mang trên vai một vòi nước chảy rò rỉ.\n\nNếu bạn quay ngược mặt người thợ lại (nối ngược cực), họ múc thêm nước từ ngoài sân đổ vào phòng. Còn nếu ngoài sân là cái chậu chật chội không có cống thoát (hộp nhựa không gắn tản nhiệt), nước dâng ngập ngoài cửa sổ tràn ngược qua khe cửa làm ướt sạch cả căn phòng.",
+      "mechanism": "Phương trình năng lượng mặt lạnh cho thấy: Q_C = alpha*I*T_C-0,5*I^2*R-K*(T_H-T_C). Khi đảo chiều I thành -I, số hạng bơm nhiệt alpha*I*T_C đổi dấu thành dương, cộng hưởng cùng nửa phần nhiệt Joule 0,5*I^2*R biến mặt trong thành lò sưởi ~70 đến 90 W.\n\nNgay cả khi dòng điện đúng chiều, độ dày tấm Bi2Te3 chỉ 4 mm nên độ dẫn nhiệt K khá lớn (~0,4 đến 0,6 W/K). Hễ nhiệt độ mặt nóng T_H không được tản nhiệt vọt lên quá T_C + 67 K (ví dụ T_H lên 100 độ C), toàn bộ hiệu ứng làm mát bị triệt tiêu và nhiệt nóng xối ngược về mặt lạnh.",
+      "consequences": "Nhiệt độ bên trong hộp nhựa kín có thể leo lên hơn 80 đến 140 độ C trong vài phút. Bản thân các chân hàn chì-thiếc hoặc bismuth-thiếc bên trong tấm Peltier thường có điểm nóng chảy thấp (~138 đến 183 độ C); quá nhiệt sẽ làm bong mối hàn, cháy đứt mạch và có thể làm biến dạng chảy nhựa ABS hoặc PP của chiếc hộp.\n\nĐây cũng là lý do mọi tủ lạnh mini dùng Peltier luôn có khối nhôm dày kẹp ống đồng và quạt gió kêu ro ro gắn lộ thiên bên ngoài.",
+      "surprisingFinding": "Bơm nhiệt Peltier chỉ đạt hiệu suất làm lạnh tương đối (COP) khoảng 0,3 đến 0,6 ở độ chênh 20 độ C, kém máy nén khí tủ lạnh (COP ~ 2,5 đến 4) gấp 5 lần, nên mặt nóng luôn phải xả lượng nhiệt khổng lồ gấp đôi đến ba lần lượng lạnh thu được."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Phương trình cân bằng năng lượng chuẩn cho một mô đun nhiệt điện Peltier có hệ số Seebeck tổng $\\alpha$, điện trở $R$ và độ dẫn nhiệt $K$:\n\n$$Q_C = \\alpha I T_C-\\frac{1}{2} I^2 R-K(T_H-T_C)$$\n\n$$Q_H = \\alpha I T_H+\\frac{1}{2} I^2 R-K(T_H-T_C) = Q_C+I^2 R+\\alpha I (T_H-T_C)$$\n\nKhi đấu ngược cực ($I \\to -I$): công suất đổ vào hộp kín đổi thành $Q_\\text{in} = \\alpha |I| T_C + \\frac{1}{2} I^2 R + K(T_C-T_H)$, làm nóng nhanh toàn bộ thể tích khí cách nhiệt bằng nhựa ($k_\\text{plastic} \\approx 0{,}2\\text{ W/(m}\\cdot\\text{K)}$).\n\nKhi đấu đúng cực nhưng mặt nóng đặt trong hộp kín hoặc gắn tản nhiệt yếu với tổng trở nhiệt ra môi trường $R_\\text{th} = 1{,}5\\text{ K/W}$: với tổng nhiệt thải $Q_H = 90\\text{ W}$, độ tăng nhiệt mặt nóng đạt $T_H-T_\\text{amb} = Q_H \\cdot R_\\text{th} = 135\\text{ K}$ ($T_H \\approx 160\\,^\\circ\\text{C}$ trong phòng $25\\,^\\circ\\text{C}$), vượt điểm chảy hợp kim hàn nhiệt độ thấp và khiến $K(T_H-T_C) > \\alpha I T_C-\\frac{1}{2} I^2 R$, tức $Q_C < 0$ (làm nóng hộp thay vì làm lạnh).",
+      "sensitivityAndEdgeCases": "Nếu giữ được mặt nóng luôn mát nhờ tản nhiệt nước hoặc cánh nhôm lớn ($R_\\text{th} \\le 0,3\\text{ K/W}$), $T_H$ chỉ nhích lên khoảng $45\\text{ đến }50\\,^\\circ\\text{C}$ khi phòng $25\\,^\\circ\\text{C}$, lúc đó mặt lạnh mới hạ xuống được mức $5\\text{ đến }10\\,^\\circ\\text{C}$ bên trong hộp cách nhiệt xốp EPS. Khi không có tải nhiệt lớn ở mặt lạnh, chỉ giảm dòng cấp xuống 50% đến 70% dòng định mức $I_{\\max}$ thực chất lại đạt COP cao hơn và mặt nóng mát hơn do giảm tổn hao Joule $I^2 R$.",
+      "alternativeScenarios": [
+        "Kịch bản A (Chạy ở 5 V thay vì 12 V cho bộ tản nhiệt vừa phải): Dòng điện giảm hơn một nửa, nhiệt Joule I^2 R giảm tới hơn 4 lần, giúp COP tăng vọt dù công suất làm lạnh cực đại thấp hơn.",
+        "Kịch bản B (Dùng tháp Peltier 2 hoặc 3 tầng xếp chồng): Để hạ sâu dưới -30 độ C cho cảm biến quang học, tầng dưới có nhiệm vụ tản toàn bộ nhiệt thải + điện năng tiêu thụ của tầng trên lên mặt nóng ngoài cùng."
+      ],
+      "limitations": "Mô hình một chiều bỏ qua điện trở tiếp xúc lớp keo tản nhiệt mỏng giữa chip gốm và khối nhôm; chỉ một khe hở không khí vài chục micromet cũng đủ làm T_H tăng vọt hàng chục độ."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-056",
+      "title": "Phân tích cân bằng nhiệt mặt nóng và mặt lạnh của tấm Peltier TEC1-12706 (60 W)",
+      "modelType": "thermodynamic",
+      "formulaLatex": "Q_C = \\alpha I T_C - \\frac{1}{2}I^2 R - K(T_H - T_C) \\quad ; \\quad Q_H = Q_C + P_{\\text{elec}}",
+      "steps": [
+        {
+          "label": "Bước 1: Xác định lượng nhiệt mặt nóng phải thải khi chạy đúng cực (Q_C = 30 W, P_elec = 60 W)",
+          "expression": "Q_H = 30 W + 60 W",
+          "result": "90 W nhiệt thải dồn vào mặt nóng",
+          "note": "Lượng nhiệt thải lớn gấp 3 lần độ lạnh hút được (COP = 0,5)"
+        },
+        {
+          "label": "Bước 2: Tính độ tăng nhiệt mặt nóng nếu hộp kín không quạt có trở nhiệt 1,5 K/W",
+          "expression": "Delta_T_hs = 90 W * 1,5 K/W",
+          "result": "+135 độ C trên nền phòng 25 C (T_H ~ 160 độ C)",
+          "note": "Vượt xa giới hạn Delta_T_max ~ 67 K và tiệm cận điểm chảy mối hàn 138 độ C"
+        },
+        {
+          "label": "Bước 3: Đánh giá trường hợp đấu ngược chiều dòng điện (I đổi dấu)",
+          "expression": "Q_inside = |alpha*I*T| + 0,5*I^2*R",
+          "result": ">60 đến 90 W xả thẳng vào bên trong hộp nhựa kín",
+          "note": "Hộp nhựa lập tức nóng vọt thay vì giảm nhiệt độ"
+        }
+      ],
+      "uncertaintyRange": "Giá trị thông số cụ thể thay đổi +/-15% theo điện trở thực tế của từng mẻ tấm bán dẫn và chất lượng keo tản nhiệt.",
+      "independentCheck": "Kiểm chứng kỹ thuật thực hành: Datasheet chuẩn của tấm TEC1-12706 quy định rõ Q_max ~ 50-58 W tại Delta_T = 0 K và cảnh báo cấm cấp nguồn 12 V quá vài giây nếu không ép chặt lên khối tản nhiệt làm mát."
+    },
+    "heroAssetId": "diag-v11-03-pn-junction",
+    "visualAssetIds": [
+      "diag-v11-03-pn-junction",
+      "diag-22-heat-engine"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-11",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh bơm nhiệt nén hơi truyền thống với bơm nhiệt bán dẫn trạng thái rắn Peltier."
+      },
+      {
+        "lessonId": "les-02-07",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu cơ chế hạt tải điện trong tiếp giáp bán dẫn p-n quyết định chiều bơm nhiệt."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Áp dụng bảo toàn năng lượng và tỏa nhiệt Joule để giải thích mặt nóng quá nhiệt."
+      }
+    ],
+    "aliases": [
+      "tam peltier bi nong len",
+      "dau nguoc cuc so lanh peltier",
+      "tan nhiet so nong lanh tec"
+    ],
+    "tags": [
+      "hiệu ứng Peltier",
+      "nhiệt điện",
+      "tỏa nhiệt Joule",
+      "bơm nhiệt"
+    ],
+    "claimIds": [
+      "clm-wi-11-056-a",
+      "clm-wi-11-056-b"
+    ],
+    "sourceIds": [
+      "src-openstax-physics-v2",
+      "src-wi-16"
+    ],
+    "cautionNotice": "Cảnh báo an toàn thiết bị điện nhiệt: Cấp điện cho tấm Peltier không có khối tản nhiệt sẽ làm nhiệt độ vượt 120 đến 150 độ C trong chưa đầy 1 phút, gây bỏng nặng, chảy vỏ nhựa và hỏng vĩnh viễn mối hàn bên trong.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-057",
+    "slug": "qua-cau-dyson-bao-boc-ngoi-sao-me-thu-100-anh-sang",
+    "question": "Nếu một nền văn minh ngoài hành tinh bao bọc toàn bộ ngôi sao mẹ bằng quả cầu Dyson để thu 100% ánh sáng?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-11",
+      "dom-22"
+    ],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Khả thi về nhiệt động lực học dưới dạng bầy thu vệ tinh Dyson swarm, nhưng vỏ cầu cứng liền khối bất ổn về cơ học",
+    "hypothesisSummary": "Bao quanh một ngôi sao giống Mặt Trời (công suất phát xạ 3,828 x 10^26 W) ở khoảng cách 1 đơn vị thiên văn (1 AU) bằng một kết cấu thu toàn bộ 100% bức xạ quang học của ngôi sao để vận hành văn minh Kardashev bậc II.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Dù nền văn minh tận dụng 100% ánh sáng cho máy tính và công nghiệp, toàn bộ 3,83 x 10^26 W năng lượng vẫn phải bức xạ trở lại không gian?",
+        "verdictVi": "Đúng: theo định luật I và II nhiệt động lực học, không thể tích lũy mãi năng lượng mà mọi công năng cuối cùng đều biến thành nhiệt thải phát ra mặt ngoài.",
+        "isPlausible": true
+      },
+      {
+        "label": "Kính thiên văn ở Trái Đất sẽ không thấy ngôi sao ở ánh sáng khả kiến, nhưng thấy nguồn sáng rực rỡ ở dải hồng ngoại xa (~10 micromet)?",
+        "verdictVi": "Đúng: vỏ cầu 1 AU đạt cân bằng nhiệt ~278 đến 300 K, dịch chuyển đỉnh phổ Wien từ ánh sáng vàng 0,5 um sang vùng hồng ngoại ~10 um.",
+        "isPlausible": true
+      },
+      {
+        "label": "Một lớp vỏ cầu cứng nguyên khối bao bọc kín ngôi sao luôn tự động giữ thăng bằng trọng tâm ngay quanh ngôi sao?",
+        "verdictVi": "Sai: theo định lý vỏ cầu Newton, lực hấp dẫn ròng giữa ngôi sao và vỏ cầu rỗng đồng chất bằng 0, nên vỏ cầu cứng không ổn định và dễ va thẳng vào sao.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Toàn bộ 4*pi steradian không gian quanh ngôi sao (bán kính R = 1 AU = 1,496 x 10^11 m) được che phủ hấp thụ 100% ánh sáng sao mẹ."
+      ],
+      "unchanged": [
+        "Công suất phát sáng của sao bằng Mặt Trời (3,828 x 10^26 W), định luật Stefan-Boltzmann, định luật dịch chuyển Wien và định lý hấp dẫn vỏ cầu Newton giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng công suất bức xạ của ngôi sao giống Mặt Trời",
+          "symbol": "L_star",
+          "value": "3,828 x 10^26",
+          "unit": "W",
+          "basis": "measured",
+          "uncertainty": "tương đương ngưỡng văn minh Kardashev bậc II (~400 tỷ tỷ MW)",
+          "sourceId": "src-wi-98"
+        },
+        {
+          "name": "Nhiệt độ cân bằng nhiệt mặt ngoài vỏ cầu ở 1 AU (không tản nhiệt phụ) vs ở ~1,7 đến 2,0 AU",
+          "symbol": "T_shell",
+          "value": "~394 (1 AU) vs ~278 đến 300 (~1,7 đến 2,0 AU)",
+          "unit": "K",
+          "basis": "derived",
+          "uncertainty": "tại 1 AU: ~121 độ C; tại 1,72 AU: ~300 K (~27 độ C); tại 2,0 AU: ~278 K (~5 độ C)",
+          "sourceId": "src-wi-59"
+        },
+        {
+          "name": "Bước sóng cực đại phổ hồng ngoại bức xạ ra không gian",
+          "symbol": "lambda_IR",
+          "value": "~9,7 đến 10,4",
+          "unit": "micromet",
+          "basis": "derived",
+          "uncertainty": "tính theo định luật dịch chuyển Wien 2.898 / T",
+          "sourceId": "src-wi-65"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Bảo toàn năng lượng và cân bằng bức xạ nhiệt động lực học L_in = L_out",
+      "Định luật Stefan-Boltzmann P = 4 * pi * R^2 * epsilon * sigma * T^4",
+      "Định luật dịch chuyển Wien và Định lý vỏ cầu hấp dẫn Newton"
+    ],
+    "shortAnswer": "Nếu bao bọc hoàn toàn một ngôi sao bằng quả cầu Dyson, bạn không thể giấu biến nó khỏi vũ trụ. Định luật bảo toàn năng lượng buộc toàn bộ 3,83 x 10^26 W công suất ngôi sao sau khi sử dụng đều phải chuyển hóa thành nhiệt thải và bức xạ ra ngoài.\n\nỞ bán kính 1 AU nếu là vỏ cầu kín không vây tản nhiệt, nhiệt độ cân bằng mặt ngoài đạt ~394 K (~121 độ C); còn ở quy mô ~1,7 đến 2,0 AU (hoặc mở rộng diện tích tản nhiệt gấp ~3 lần), nhiệt độ hạ về quanh 278 đến 300 K (5 đến 27 độ C). Do đó ngôi sao biến mất trên kính quang học nhưng hiện sáng rực ở vùng hồng ngoại trung (~7 đến 10 micromet) trên JWST hay WISE.",
+    "quickLayer": "Khi một nền văn minh bậc II trên thang Kardashev thu 100% ánh sáng ngôi sao, họ có nguồn năng lượng khổng lồ gấp hàng chục tỷ lần mức tiêu thụ hiện tại của Trái Đất. Nhưng năng lượng điện hay tính toán cuối cùng vẫn sinh nhiệt; nếu không phát thải ra ngoài, bên trong quả cầu sẽ nung chảy trong chớp mắt.\n\nNhiệt lượng khổng lồ ấy trải đều lên diện tích vỏ cầu khổng lồ bán kính 150 triệu km, khiến vỏ chỉ ấm bằng nhiệt độ phòng (~300 K) và phát sáng bước sóng hồng ngoại ~10 micromet. Chính vì vậy, nhà vật lý Freeman Dyson đề xuất nhân loại tìm kiếm các vật thể phát hồng ngoại dư thừa để săn tìm văn minh ngoài hành tinh.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn trùm một chiếc chụp đèn màu đen kín mít quanh bóng đèn sợi đốt 100 W. Ánh sáng trắng chói mắt biến mất ngay lập tức, nhưng cả chiếc chụp đèn ấm nóng lên và vẫn tỏa đúng 100 W nhiệt vô hình ra cả căn phòng.\n\nQuả cầu Dyson chính là chiếc chụp đèn vĩ đại ở quy mô hệ Mặt Trời: nó không tiêu hủy năng lượng ngôi sao mà chỉ đổi toàn bộ photon ánh sáng gắt thành photon hồng ngoại êm dịu của vật thể ~300 K.",
+      "mechanism": "Tại bán kính R = 1 AU, cường độ nắng chiếu vuông góc là 1.361 W/m2. Khi quả cầu hấp thụ trọn vẹn L = 3,828 x 10^26 W và phát xạ đều qua diện tích 4*pi*R^2 (~2,81 x 10^23 m2), mật độ bức xạ mặt ngoài đúng bằng 1.361 W/m2, ứng với T ~ 394 K (121 độ C).\n\nĐể duy trì nhiệt độ mặt ngoài dễ chịu ~278 đến 300 K, quả cầu hoặc bầy vệ tinh Dyson phải đặt xa hơn ở ~1,7 đến 2,0 AU (hoặc mở rộng diện tích cánh tản nhiệt lên gấp ~3 lần), đưa thông lượng bức xạ về ~459 W/m2.",
+      "consequences": "Dyson năm 1960 thực chất chỉ hình dung một \"bầy đàn\" hàng triệu trạm thu năng lượng quay trên các quỹ đạo độc lập (Dyson swarm), chứ không phải lớp vỏ cầu đặc cứng như trong tiểu thuyết.\n\nNếu cố đúc một vỏ cầu cứng liền khối, Định lý vỏ cầu Newton chỉ ra lực hấp dẫn ròng từ ngôi sao lên vỏ cầu bằng không. Chỉ một lực đẩy nhẹ từ bão Mặt Trời hay thiên thạch cũng làm vỏ lệch tâm và không có lực kéo lại, đồng thời lực nén tự thân sẽ xé nát mọi vật liệu hiện có.",
+      "surprisingFinding": "Nhiều cuộc khảo sát thiên văn (như dự án Hephaistos phân tích dữ liệu vệ tinh Gaia, 2MASS và WISE năm 2024) đã thực sự quét hàng triệu ngôi sao để tìm dấu hiệu dư thừa hồng ngoại trung ở dải 300 K đặc trưng của bầy cầu Dyson."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tổng công suất bức xạ của ngôi sao giống Mặt Trời là $L_\\odot = 3,828 \\times 10^{26}\\text{ W}$. Xét lớp vỏ cầu bán kính $R$ hấp thụ hoàn toàn $L_\\odot$ và phát xạ nhiệt cân bằng ở mặt ngoài với độ phát xạ $\\varepsilon$:\n\n$$L_\\odot = 4\\pi R^2 \\varepsilon \\sigma T_\\text{out}^4 \\implies T_\\text{out} = \\left(\\frac{L_\\odot}{4\\pi R^2 \\varepsilon \\sigma}\\right)^{1/4}$$\n\nTại $R = 1\\text{ AU} = 1,496 \\times 10^{11}\\text{ m}$ ($\\varepsilon = 1$), thông lượng trên vỏ đạt $L_\\odot/(4\\pi R^2) = 1.361\\text{ W/m}^2$, tương ứng $T_\\text{out} \\approx 394\\text{ K}$ ($121\\,^\\circ\\text{C}$). Để mặt ngoài duy trì mức $T_\\text{out} = 300\\text{ K}$ (nhiệt độ phòng $27\\,^\\circ\\text{C}$ có $\\sigma T^4 \\approx 459\\text{ W/m}^2$), bán kính quả cầu hoặc bầy tản nhiệt phải mở rộng ra $R \\approx 1,72\\text{ AU}$ (hoặc tăng gấp ~3 lần diện tích lá tản nhiệt bức xạ ra ngoài nếu đặt tại $1\\text{ AU}$).\n\nKhi đó đỉnh phổ theo định luật Wien nằm tại:\n\n$$\\lambda_\\text{peak} = \\frac{2.898\\,\\mu\\text{m}\\cdot\\text{K}}{300\\text{ K}} \\approx 9,66\\,\\mu\\text{m}$$",
+      "sensitivityAndEdgeCases": "Nếu văn minh sử dụng nhiệt thải ở nhiệt độ thấp hơn (ví dụ $200\\text{ K}$ ở khoảng cách $3,9\\text{ AU}$ gần vành đai tiểu hành tinh), đỉnh phổ dịch xa tới $14,5\\,\\mu\\text{m}$ nhưng lại làm giảm hiệu suất Carnot $\\eta = 1-T_\\text{out}/T_\\text{hot}$ không đáng kể vì nhiệt độ bề mặt sao $T_\\text{hot} \\approx 5.778\\text{ K}$ vốn rất cao. Ngược lại, nguồn vật liệu xây dựng cho vỏ cầu dày $1\\text{ m}$ ở bán kính $1\\text{ AU}$ sẽ cần khối lượng tương đương toàn bộ hành tinh Sao Thủy hoặc Sao Mộc phân giải ra.",
+      "alternativeScenarios": [
+        "Kịch bản A (Bầy vệ tinh quỹ đạo Dyson Swarm): Mỗi vệ tinh thu quang điện tự quay quanh sao theo định luật Kepler, hoàn toàn ổn định động lực học và có thể xây dựng tăng dần từng phần qua hàng thế kỷ.",
+        "Kịch bản B (Não Matrioshka nhiều lớp đồng tâm): Lớp trong cùng dùng nhiệt độ cao ~1.000 K chạy máy tính lượng tử hoặc cơ nhiệt rồi xả nhiệt thải cho lớp ngoài ~300 K và lớp ngoài cùng ~50 K, vắt kiệt từng bậc Carnot."
+      ],
+      "limitations": "Các phân tích thiên văn tìm dấu hiệu hồng ngoại 300 K phải loại trừ kỹ bụi đĩa tiền hành tinh và sao khổng lồ đỏ bị mây bụi bao phủ vốn cũng có phổ hồng ngoại tương đồng."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-057",
+      "title": "Tính nhiệt độ bức xạ ngoài và bước sóng hồng ngoại của quả cầu Dyson",
+      "modelType": "thermodynamic",
+      "formulaLatex": "T_{\\text{out}} = \\left(\\frac{L_\\odot}{4\\pi R^2 \\varepsilon \\sigma}\\right)^{1/4} \\quad ; \\quad \\lambda_{\\text{IR}} = \\frac{2.898}{T_{\\text{out}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính thông lượng bức xạ trung bình tại bán kính R = 1 AU và nhiệt độ tương ứng",
+          "expression": "F_1AU = 3,828e26 / (4*pi*(1,496e11)^2) ; T = (F_1AU / 5,67e-8)^0,25",
+          "result": "F = 1.361 W/m2 -> T_out ~ 394 K (~121 độ C tại 1 AU không vây tản nhiệt)",
+          "note": "Vỏ cầu 1 AU nhận trực diện toàn bộ 1.361 W/m2 chứ không chia 4 như hành tinh cầu phẳng chiếu một phía"
+        },
+        {
+          "label": "Bước 2: Tính bán kính cần thiết để nhiệt độ bức xạ ngoài đạt mức phòng 300 K",
+          "expression": "R_300K = 1 AU * (394 / 300)^2",
+          "result": "~1,72 AU (hoặc ở 1 AU nếu có cấu trúc cánh tản nhiệt gấp 3 lần diện tích)",
+          "note": "Bán kính ~1,7 đến 2 AU giúp giữ nhiệt độ môi trường sống và bức xạ đúng mốc ~278 đến 300 K"
+        },
+        {
+          "label": "Bước 3: Tính bước sóng đỉnh phát xạ ra vũ trụ theo định luật Wien tại 300 K",
+          "expression": "lambda_peak = 2898 / 300",
+          "result": "~9,66 micromet (hồng ngoại trung, vô hình với mắt thường)",
+          "note": "Tổng công suất phát xạ vẫn giữ nguyên 3,828 x 10^26 W đúng định luật bảo toàn năng lượng"
+        }
+      ],
+      "uncertaintyRange": "Nếu tính ở phạm vi 278 đến 300 K (từ 1,7 đến 2,0 AU hoặc hệ cánh tản nhiệt rộng), bước sóng cực đại trải trong khoảng 9,7 đến 10,4 micromet.",
+      "independentCheck": "Kiểm chứng thiên văn học: Năm 1960, Freeman Dyson trong bài báo trên tạp chí Science đã tính toán rằng một quả cầu bán kính ~1 đến 2 AU chứa khối lượng tương đương Sao Mộc sẽ bức xạ gần như hoàn toàn ở dải 10 micromet (nhiệt độ 200 đến 300 K)."
+    },
+    "heroAssetId": "ast-solar-flare-sdo",
+    "visualAssetIds": [
+      "ast-solar-flare-sdo",
+      "diag-wi-214-newton-shell-theorem-zero-g"
+    ],
+    "videoIds": [
+      "uzkD5SeuwzM"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Áp dụng bảo toàn năng lượng và định luật II nhiệt động lực học cho hệ kín ở quy mô sao."
+      },
+      {
+        "lessonId": "les-02-05",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ phổ hồng ngoại xa 10 micromet và cách kính thiên văn hồng ngoại phát hiện vật thể nguội."
+      },
+      {
+        "lessonId": "les-dd-02-04",
+        "relation": "analogous_hypothesis",
+        "noteVi": "Kết nối nhiệt động lực học tính toán và bài toán thải nhiệt ở quy mô văn minh Kardashev."
+      }
+    ],
+    "aliases": [
+      "qua cau dyson nhiet dong luc hoc",
+      "thang kardashev bac 2",
+      "buc xa hong ngoai qua cau dyson"
+    ],
+    "tags": [
+      "quả cầu Dyson",
+      "bảo toàn năng lượng",
+      "bức xạ hồng ngoại",
+      "thang Kardashev"
+    ],
+    "claimIds": [
+      "clm-wi-11-057-a",
+      "clm-wi-11-057-b"
+    ],
+    "sourceIds": [
+      "src-wi-65",
+      "src-wi-98",
+      "src-wi-59"
+    ],
+    "cautionNotice": "Lưu ý quy mô năng lượng vật lý: Một ngôi sao phát xạ 3,83 x 10^26 W không thể bị \"nhốt kín\" mà không bức xạ nhiệt thải; bất kỳ lớp vỏ nào ngăn phát xạ sẽ tự nung nóng tới nhiệt độ bề mặt sao (~5.800 K) và bốc hơi ngay lập tức.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-058",
+    "slug": "vien-dan-chi-10-gram-400-ms-cam-vao-tam-thep-day",
+    "question": "Nếu một viên đạn chì nặng 10 gram bay với vận tốc 400 m/s cắm phập vào tấm thép dày không xuyên thủng?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-22",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện tượng va chạm đạn đạo có thật, giải thích cơ chế văng mảnh và nóng chảy cục bộ đầu đạn chì",
+    "hypothesisSummary": "Một đầu đạn chì khối lượng 10 g (0,01 kg) bay ở tốc độ siêu âm 400 m/s va chạm trực diện vào bia thép cứng dày không xuyên thủng, chuyển toàn bộ 800 J động năng thành công biến dạng dẻo, âm thanh và nhiệt năng trong vài chục microgiây.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Động năng 800 J của viên đạn lớn hơn ngưỡng ~623 J cần để đun nóng và làm nóng chảy hoàn toàn 10 g chì từ 20 độ C?",
+        "verdictVi": "Đúng: cần ~393,6 J để đưa 10 g chì lên 327,5 độ C cộng thêm ~230 J ẩn nhiệt nóng chảy, tổng cộng ~623,6 J, nhỏ hơn 800 J.",
+        "isPlausible": true
+      },
+      {
+        "label": "Trong thực tế va chạm vào bia thép, toàn bộ 100% của 800 J đều nằm gọn trong viên đạn chì khiến nó hóa thành giọt lỏng hoàn toàn?",
+        "verdictVi": "Sai: một phần đáng kể năng lượng (thường ~20% đến 50%) thoát sang biến dạng đàn hồi của tấm thép, sóng âm nổ, động năng mảnh văng và truyền nhiệt vào thép, nên đầu đạn thường bị bẹt nóng rẫy và chảy cục bộ ở vùng cắt dẻo.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nhiệt dung riêng cực thấp của chì (~128 J/(kg·K)) khiến nhiệt độ đầu đạn vọt lên nhanh gấp ~3,5 lần thép và >32 lần nước trên cùng một mức năng lượng?",
+        "verdictVi": "Đúng: mỗi Joule nạp vào 1 kg chì nâng nhiệt độ gấp ~3,5 lần so với sắt (~450 J/(kg·K)) và ~32,7 lần so với nước.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Viên đạn chì nguyên chất khối lượng 10 g đập vuông góc ở vận tốc 400 m/s vào tấm thép cường độ cao dày không xuyên thủng và dừng lại hoàn toàn."
+      ],
+      "unchanged": [
+        "Nhiệt độ ban đầu 20 độ C, nhiệt dung riêng của chì c = 128 J/(kg·K), nhiệt độ nóng chảy 327,5 độ C và ẩn nhiệt nóng chảy L_f = 23 kJ/kg giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Động năng ban đầu của viên đạn 10 g tại 400 m/s",
+          "symbol": "KE",
+          "value": "800",
+          "unit": "J",
+          "basis": "derived",
+          "uncertainty": "tính chính xác theo 0,5 * 0,01 * 400^2",
+          "sourceId": "src-wi-03"
+        },
+        {
+          "name": "Tổng nhiệt lượng để nung và làm chảy hoàn toàn 10 g chì từ 20 độ C",
+          "symbol": "Q_melt",
+          "value": "~623,6",
+          "unit": "J",
+          "basis": "derived",
+          "uncertainty": "gồm 393,6 J tăng nhiệt lên 327,5 độ C và 230 J ẩn nhiệt nóng chảy",
+          "sourceId": "src-nist-webbook"
+        },
+        {
+          "name": "Tỷ lệ phần trăm nhiệt giữ lại trong đầu đạn đủ gây chảy một phần",
+          "symbol": "f_melt",
+          "value": ">= 78",
+          "unit": "% động năng (~624 / 800)",
+          "basis": "derived",
+          "uncertainty": "thực tế va chạm giữ ~50% đến 80% nhiệt cục bộ trong mảnh chì biến dạng",
+          "sourceId": "src-openstax-physics-v2"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật bảo toàn năng lượng và công thức động năng KE = 0,5 * m * v^2",
+      "Công thức nhiệt dung cảm biến Q = m * c * delta_T và ẩn nhiệt nóng chảy Q = m * L_f",
+      "Cơ học va chạm dẻo siêu nhanh (đoạn nhiệt cục bộ trong dải trượt cắt)"
+    ],
+    "shortAnswer": "Một viên đạn chì 10 g bay với vận tốc 400 m/s mang đúng 800 J động năng. Nếu giả sử 100% động năng này giữ trọn trong viên đạn, nó thừa sức vượt ngưỡng ~623 J để đưa toàn bộ 10 g chì từ 20 độ C lên điểm nóng chảy 327,5 độ C rồi hóa lỏng hoàn toàn.\n\nTuy nhiên trong thực tế đập vào tấm thép, một phần năng lượng bị chia sang biến dạng đàn hồi của tấm thép, tiếng nổ xung kích, truyền nhiệt tiếp xúc và động năng của các mảnh chì văng tung tóe. Vì thế đầu đạn không hóa lỏng đồng nhất 100% mà bị ép dẹt nóng bỏng, chảy loét mạnh ở vùng tiếp xúc mặt thép.",
+    "quickLayer": "Chì là kim loại nặng rất dễ tăng nhiệt vì nhiệt dung riêng chỉ có 128 J/(kg·K), thấp hơn sắt hơn 3 lần và thấp hơn nước tới hơn 30 lần. Đồng thời, điểm nóng chảy của chì chỉ nằm ở 327,5 độ C, rất thấp so với thép (~1.500 độ C).\n\nĐạn 10 g ở 400 m/s có động năng 800 J. Chỉ cần ~394 J là khối chì đã nóng tới 327,5 độ C và thêm 230 J nữa (tổng ~624 J) là tan chảy sạch. Do va chạm kết thúc chỉ trong vài phần trăm nghìn giây, nhiệt chưa kịp truyền đi xa mà dồn cục bộ tại mặt tiếp xúc khiến chì văng ra dưới dạng mảng dẹt rách nát và giọt nóng chảy lấp lánh.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn dùng búa đập mạnh một cục bơ lạnh lên mặt bàn đá. Động tác gõ cực nhanh không làm cục bơ tan hết thành nước trong suốt như nấu trên bếp, mà làm lớp bơ dưới đáy bị miết mỏng, nát vụn và nóng chảy ngay tại mặt trượt tiếp xúc với mặt đá.\n\nĐầu đạn chì 400 m/s va vào thép cứng cũng chịu số phận hệt như vậy trên thang thời gian microgiây: sức ép va chạm khủng khiếp biến phần tiếp xúc đầu đạn thành chất lỏng sệt trượt ra bốn phía.",
+      "mechanism": "Về mặt năng lượng học thuần túy: KE = 0,5 * 0,01 * 400^2 = 800 J. Nhiệt lượng nâng 0,01 kg chì từ 20 lên 327,5 độ C là Q1 = 0,01 * 128 * 307,5 = 393,6 J. Cộng thêm ẩn nhiệt nóng chảy Q2 = 0,01 * 23.000 = 230 J cho tổng ngưỡng Q_melt = 623,6 J < 800 J.\n\nThế nhưng hệ số chuyển đổi năng lượng thành nhiệt giữ lại bên trong đạn (tỷ lệ Taylor-Quinney và phân chia nhiệt sang bia thép) chỉ khoảng 50% đến 80%: từ 15% đến 40% năng lượng chạy vào dao động đàn hồi thép, sóng âm và văng mảnh chì tỏa ra xung quanh.",
+      "consequences": "Nếu tỷ lệ năng lượng giữ lại làm nóng viên đạn đạt ~55% (tức ~440 J), nhiệt độ trung bình cả khối vọt lên khoảng 327 độ C và phần mũi chịu biến dạng cắt cực đại vượt xa điểm chảy, tạo thành đám mưa bụi chì nóng chảy và mảnh chì dẹt bẹp dính nhẹ hoặc văng ngược khỏi bia thép.\n\nVới tốc độ cao hơn như đạn súng trường 800 đến 900 m/s (động năng 3.200 đến 4.000 J cho cùng 10 g, gấp 5 đến 6 lần ngưỡng chảy!), toàn bộ lõi chì bị hóa hơi cục bộ và bắn tung thành đám sương chì nguy hiểm khi đập vào thép cứng.",
+      "surprisingFinding": "Chính vì chì không kịp truyền nhiệt sang thép trong ~30 microgiây va chạm (tính gần đúng đoạn nhiệt cục bộ), vùng mặt tiếp xúc bị nung lên hàng trăm độ trong khi phần đuôi đạn có thể vẫn ấm chưa chạm ngưỡng chảy nếu tốc độ dưới 350 m/s."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét viên đạn chì khối lượng $m = 0,01\\text{ kg}$ và vận tốc $v = 400\\text{ m/s}$:\n\n$$KE = \\frac{1}{2} m v^2 = 0,5 \\times 0,01 \\times 400^2 = 800\\text{ J}$$\n\nNgưỡng nhiệt lượng tối thiểu để đưa $0,01\\text{ kg}$ chì từ $T_0 = 20\\,^\\circ\\text{C}$ qua điểm nóng chảy $T_m = 327,5\\,^\\circ\\text{C}$ ($c_\\text{Pb} = 128\\text{ J/(kg}\\cdot\\text{K)}$, $L_f = 23.000\\text{ J/kg}$) là:\n\n$$Q_\\text{melt} = m c_\\text{Pb} (T_m-T_0) + m L_f = 0,01 \\times 128 \\times 307,5 + 0,01 \\times 23.000 = 393,6 + 230 = 623,6\\text{ J}$$\n\nVì $800\\text{ J} > 623,6\\text{ J}$, năng lượng dư lý thuyết là $176,4\\text{ J}$. Gọi $\\alpha \\in [0,5; 0,8]$ là phần năng lượng chuyển thành nội năng giữ trong viên đạn (phần $(1-\\alpha)$ truyền sang tấm thép, âm thanh và mảnh văng):\n\n(1) Nếu $\\alpha = 0,55$ ($Q_\\text{bullet} = 440\\text{ J}$): Toàn bộ 10 g chì nóng tới $327,5\\,^\\circ\\text{C}$ và phần nóng chảy đạt $f = (440-393,6)/230 \\approx 20\\%$.\n(2) Nếu $\\alpha \\ge 0,78$ ($Q_\\text{bullet} \\ge 624\\text{ J}$): Toàn bộ viên đạn nóng chảy hoàn toàn.",
+      "sensitivityAndEdgeCases": "Vận tốc tới hạn lý thuyết ($\\alpha = 1$) để làm nóng chảy 100% viên đạn chì là $v_\\text{crit} = \\sqrt{2(c_\\text{Pb}\\Delta T + L_f)} = \\sqrt{2 \\times 62.360} \\approx 353\\text{ m/s}$, hoàn toàn độc lập với khối lượng $m$! Ở tốc độ $400\\text{ m/s}$ vừa vượt ngưỡng $353\\text{ m/s}$, sự phân chia năng lượng với bia thép trở thành yếu tố quyết định việc viên đạn chỉ biến dạng dẹt nóng chảy cục bộ hay lỏng hoàn toàn.",
+      "alternativeScenarios": [
+        "Kịch bản A (Đạn bọc đồng toàn phần FMJ ở 400 m/s): Vỏ đồng cứng hơn nhưng dẫn nhiệt nhanh và có nhiệt độ nóng chảy 1.085 độ C nên giữ mảnh lớn hơn, trong khi lõi chì bên trong vẫn chảy ép trượt ra ngoài.",
+        "Kịch bản B (Đạn 900 m/s va chạm thép AR500): Động năng đạt 4.050 J (gấp 6,5 lần ngưỡng chảy 623,6 J), khiến đạn chì vỡ vụn kèm một phần hóa hơi và tia lửa nhiệt."
+      ],
+      "limitations": "Nhiệt dung riêng của chì tăng nhẹ theo nhiệt độ gần điểm nóng chảy (từ ~128 lên ~140 J/(kg·K)) và va chạm thực tạo áp suất shock hàng gigapascal làm biến đổi tạm thời điểm nóng chảy tức thời."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-058",
+      "title": "So sánh động năng viên đạn chì 10 g (400 m/s) với ngưỡng nóng chảy 623,6 J",
+      "modelType": "newtonian",
+      "formulaLatex": "KE = \\frac{1}{2}mv^2 \\quad ; \\quad Q_{\\text{melt}} = m(c_{\\text{Pb}}\\Delta T + L_f)",
+      "steps": [
+        {
+          "label": "Bước 1: Tính động năng của viên đạn chì 0,01 kg ở tốc độ 400 m/s",
+          "expression": "KE = 0,5 * 0,01 * 400^2",
+          "result": "800 J",
+          "note": "Độ lớn động năng tương đương nâng vật nặng 80 kg lên cao 1 mét"
+        },
+        {
+          "label": "Bước 2: Tính nhiệt lượng đưa chì lên 327,5 độ C cộng ẩn nhiệt nóng chảy",
+          "expression": "Q_melt = 0,01 * 128 * 307,5 + 0,01 * 23000",
+          "result": "393,6 J + 230 J = 623,6 J",
+          "note": "Tổng 800 J > 623,6 J nếu 100% động năng nằm trọn trong chì"
+        },
+        {
+          "label": "Bước 3: Xét tỷ lệ năng lượng thực tế giữ lại trong đạn khi va thép (alpha ~ 55% đến 80%)",
+          "expression": "Q_bullet = 0,55 * 800 J",
+          "result": "440 J (làm nóng 327,5 độ C và chảy ~20% khối lượng; 20 đến 45% còn lại truyền sang thép, sóng âm và mảnh văng)",
+          "note": "Vận tốc ngưỡng lý thuyết alpha = 1 là ~353 m/s"
+        }
+      ],
+      "uncertaintyRange": "Tỷ lệ truyền nhiệt sang bia thép thay đổi từ ~20% đến 50% tùy độ cứng tấm thép, góc va chạm và cấu trúc vỏ bọc đạn.",
+      "independentCheck": "Kiểm chứng thực nghiệm trường bắn: Ảnh chụp tốc độ cao đạn chì bắn vào bia thép cứng AR500 ở 350 đến 450 m/s ghi nhận đĩa chì dẹt nát tỏa tia mảnh kèm các vệt giọt chì nóng chảy bám lại trên mặt thép."
+    },
+    "heroAssetId": "diag-22-heat-engine",
+    "visualAssetIds": [
+      "diag-22-heat-engine"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Liên hệ nguyên lý chuyển hóa cơ năng thành nhiệt năng qua biến dạng dẻo và ma sát."
+      },
+      {
+        "lessonId": "les-dd-02-04",
+        "relation": "applies_principle",
+        "noteVi": "Khám phá bản chất chuyển động nhiệt vi mô khi động năng vĩ mô tiêu tán thành nhiệt độ."
+      },
+      {
+        "lessonId": "les-03-06",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu cấu trúc kim loại nặng chì mềm nhiệt độ chảy thấp với hợp kim thép cứng."
+      }
+    ],
+    "aliases": [
+      "dan chi 400 m s nong chay",
+      "va cham dan dao nhiet nang",
+      "dong nang vien dan 10g"
+    ],
+    "tags": [
+      "động năng",
+      "nhiệt dung riêng",
+      "va chạm dẻo",
+      "nóng chảy kim loại"
+    ],
+    "claimIds": [
+      "clm-wi-11-058-a",
+      "clm-wi-11-058-b"
+    ],
+    "sourceIds": [
+      "src-wi-03",
+      "src-nist-webbook",
+      "src-openstax-physics-v2"
+    ],
+    "cautionNotice": "Cảnh báo an toàn đạn đạo và độc chất: Va chạm đạn tốc độ cao vào tấm thép tạo mảnh văng sắc nhọn tốc độ cao (ricochet) và sinh bụi, hơi chì độc hại nếu hít phải; tuyệt đối chỉ thực hiện tại trường bắn chuyên dụng có bảo hộ.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-059",
+    "slug": "binh-gom-hai-lop-cat-uot-zeer-pot-bao-quan-rau-sa-mac",
+    "question": "Nếu bạn dùng một bình gốm đất nung hai lớp đổ cát ướt ở giữa để bảo quản rau quả giữa sa mạc nắng nóng?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-11",
+      "dom-22"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Phát minh làm mát bay hơi hoàn toàn khả thi (Zeer pot), hiệu quả cao ở vùng khí hậu khô hạn",
+    "hypothesisSummary": "Lồng một bình gốm nhỏ vào trong bình gốm đất nung không tráng men lớn hơn, nhồi cát ẩm ướt vào khe giữa hai thành bình và đậy khăn ướt lên miệng, đặt nơi thoáng gió bóng râm giữa sa mạc nắng nóng (40 độ C, ẩm 10%).",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 5,
+    "readingMinutesDeep": 10,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Trong không khí khô 40 độ C với độ ẩm 10%, làm mát bay hơi có thể hạ nhiệt khoang trong xuống thấp hơn ngoài trời 12 đến 18 độ C?",
+        "verdictVi": "Đúng: ở 40 độ C và RH = 10%, nhiệt độ bầu ướt xuống tới ~18,5 độ C, giúp bình Zeer thực tế hạ khoang chứa xuống khoảng 22 đến 26 độ C.",
+        "isPlausible": true
+      },
+      {
+        "label": "Bình Zeer hoạt động hiệu quả ngang nhau dù bạn mang sang vùng rừng nhiệt đới mưa ẩm 90% hay giữa sa mạc khô?",
+        "verdictVi": "Sai: khi độ ẩm không khí lên 90%, nước gần như không thể bay hơi thêm nên bình Zeer chỉ hạ được khoảng 1 đến 2 độ C, mất hẳn tác dụng làm lạnh.",
+        "isPlausible": false
+      },
+      {
+        "label": "Cấu tạo gốm đất nung không tráng men cho phép nước mao dẫn thấm liên tục ra vỏ ngoài để duy trì bề mặt bay hơi 24/24?",
+        "verdictVi": "Đúng: mạng vi lỗ xốp trong đất nung hút nước từ cát ướt ra ngoài vỏ qua lực mao dẫn; nếu tráng men kín mặt ngoài, bình sẽ không thể tỏa hơi mát.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Áp dụng cấu trúc bình kép Zeer pot bằng đất nung xốp chèn cát ẩm, đặt trong bóng râm đón gió tự nhiên tại môi trường sa mạc 40 độ C, độ ẩm tương đối 10%."
+      ],
+      "unchanged": [
+        "Nhiệt ẩn bay hơi nước ~2.440 kJ/kg (tại ~25 độ C), động lực khuếch tán hơi nước tỷ lệ chênh lệch áp suất hơi riêng phần và định luật nhiệt động lực học giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Nhiệt ẩn hóa hơi của nước ở ~25 độ C",
+          "symbol": "L_v",
+          "value": "~2.442",
+          "unit": "kJ/kg",
+          "basis": "measured",
+          "uncertainty": "thay đổi nhẹ từ 2.454 kJ/kg (20 C) xuống 2.430 kJ/kg (30 C)",
+          "sourceId": "src-nist-webbook"
+        },
+        {
+          "name": "Nhiệt độ bầu ướt lý tưởng ở 40 độ C, ẩm 10%",
+          "symbol": "T_w",
+          "value": "~18,5",
+          "unit": "°C",
+          "basis": "derived",
+          "uncertainty": "mốc giới hạn lạnh tối đa không thể vượt qua bằng bay hơi thụ động",
+          "sourceId": "src-openstax-physics-v2"
+        },
+        {
+          "name": "Mức hạ nhiệt thực tế bên trong bình Zeer sa mạc",
+          "symbol": "delta_T",
+          "value": "12 đến 18",
+          "unit": "°C (tối đa ~20 °C khi khô <10%)",
+          "basis": "measured",
+          "uncertainty": "giảm xuống chỉ 1 đến 3 °C nếu đặt trong vùng độ ẩm cao >80%",
+          "sourceId": "src-wi-16"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Nhiệt ẩn chuyển pha lỏng sang hơi Q = m_evap * L_v",
+      "Cân bằng nhiệt ẩm bầu khô và bầu ướt (Psychrometrics)",
+      "Hiện tượng mao dẫn qua vật liệu xốp đất nung và cát ẩm"
+    ],
+    "shortAnswer": "Bình gốm hai lớp đổ cát ướt (tủ lạnh sa mạc Zeer pot) hoạt động hoàn toàn không cần điện mà vẫn hạ được nhiệt độ bên trong thấp hơn không khí sa mạc khô nóng tới 12 đến 18 độ C (tối đa gần 20 độ C nếu trời cực khô).\n\nBí mật nằm ở nhiệt ẩn hóa hơi cực lớn của nước: khi nước từ cát thấm qua thành gốm xốp và bay hơi vào gió khô, mỗi gam nước bốc đi rút tới ~2,44 kJ nhiệt ra khỏi thành bình. Tuy nhiên, chiếc tủ lạnh này chỉ hữu dụng ở khí hậu khô và không thể làm lạnh dưới nhiệt độ bầu ướt của môi trường.",
+    "quickLayer": "Muốn biến nước lỏng thành hơi, các phân tử nước phải bứt khỏi liên kết hydro bám chặt vào nhau bằng cách vay nhiệt năng từ môi trường quanh nó. Trong bình Zeer, cát ướt truyền nước qua các lỗ xốp li ti của bình đất nung ngoài cùng.\n\nKhi làn gió sa mạc cực khô (độ ẩm ~10%) thổi qua lớp vỏ ẩm, nước bay hơi liên tục làm bề mặt gốm và lớp cát bên trong nguội hẳn đi, kéo khoang rau quả bên trong mát lạnh xuống quanh 22 đến 25 độ C giữa trưa nắng 40 độ C, giữ cà chua tươi từ 2 ngày lên tới 2 đến 3 tuần.",
+    "exploreLayer": {
+      "intuition": "Cơ chế của chiếc bình Zeer y hệt cách da người toát mồ hôi để tự làm mát: chính lớp gốm ngoài là \"làn da\" của rau quả bên trong, còn lớp cát giữ nước đóng vai trò tuyến mồ hôi cấp ẩm liên tục.\n\nCũng giống như mồ hôi của bạn khô cực nhanh và mát lạnh trong ngày hanh khô nhưng dính bết vô tác dụng vào ngày nồm ẩm, chiếc bình gốm sa mạc phát huy phép màu ở vùng khô hạn và bất lực ở nơi ẩm ướt.",
+      "mechanism": "Tại nhiệt độ 40 độ C và độ ẩm 10%, chênh lệch áp suất hơi giữa bề mặt nước và không khí khô cực lớn, giúp tốc độ bay hơi dễ dàng đạt 100 đến 200 g nước mỗi giờ đối với một bình gốm cỡ vừa. Với nhiệt ẩn ~2.442 kJ/kg, chỉ cần 150 g nước bay hơi mỗi giờ đã tạo công suất rút nhiệt liên tục tới ~102 W!\n\nMặt trong bình bên trong thường được tráng men hoặc dày hơn một chút để hơi nước không thấm ướt rau làm úng thối, nhưng vẫn dẫn nhiệt tốt để truyền hơi mát vào khoang thực phẩm.",
+      "consequences": "Nhờ giải pháp đơn giản từ đất nung và cát ẩm do thầy giáo Mohammed Bah Abba phổ biến rộng rãi tại miền Bắc Nigeria, nông dân vùng không có lưới điện có thể kéo dài thời hạn bảo quản cà chua, ớt từ 2 ngày lên 15 đến 21 ngày.\n\nNgoài ưu điểm giảm nhiệt, khoang trong bình giữ độ ẩm tương đối khá cao nhưng mát mẻ nên hạn chế hiện tượng rau héo mất nước nhanh như phơi ngoài gió sa mạc.",
+      "surprisingFinding": "Bình Zeer không thể làm đông đá hay bảo quản thịt tươi ở 4 độ C: giới hạn vật lý tuyệt đối của nó bị chặn bởi nhiệt độ bầu ướt ngoài trời (tại 40 độ C, ẩm 10% là ~18,5 độ C) vì không có máy nén khí."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Công suất làm mát do bay hơi khối lượng nước $\\dot{m}_\\text{evap}$ mỗi giây qua lớp vỏ đất nung ngoài cùng là:\n\n$$\\dot{Q}_\\text{evap} = \\dot{m}_\\text{evap} \\cdot L_v$$\n\nTại $T \\approx 25\\,^\\circ\\text{C}$, $L_v \\approx 2.442\\text{ kJ/kg}$. Nếu bình bốc hơi $150\\text{ g/giờ}$ ($\\dot{m}_\\text{evap} = 4,17 \\times 10^{-5}\\text{ kg/s}$):\n\n$$\\dot{Q}_\\text{evap} = 4,17 \\times 10^{-5} \\times 2,442 \\times 10^6 \\approx 101,8\\text{ W}$$\n\nNhiệt độ cân bằng $T_\\text{in}$ trong khoang thực phẩm tiến gần tới nhiệt độ bầu ướt khí quyển $T_w$ với hiệu suất làm mát bay hơi $\\varepsilon_\\text{evap} \\approx 0,70\\text{ đến }0,85$ (phụ thuộc truyền nhiệt xâm nhập từ đáy và nắp bình):\n\n$$T_\\text{in} \\approx T_\\text{db}-\\varepsilon_\\text{evap} (T_\\text{db}-T_w)$$\n\nỞ $T_\\text{db} = 40\\,^\\circ\\text{C}$ và $\\text{RH} = 10\\%$, tra đồ thị ẩm không khí cho $T_w \\approx 18,5\\,^\\circ\\text{C}$. Với $\\varepsilon_\\text{evap} = 0,75$, ta thu được $T_\\text{in} \\approx 40-0,75(40-18,5) \\approx 23,9\\,^\\circ\\text{C}$, tức hạ được khoảng $16,1\\,^\\circ\\text{C}$.",
+      "sensitivityAndEdgeCases": "Hiệu quả giảm thẳng đứng theo độ ẩm môi trường: tại $\\text{RH} = 50\\%$ và $40\\,^\\circ\\text{C}$, $T_w$ nhảy vọt lên $30,3\\,^\\circ\\text{C}$, thu hẹp mức giảm nhiệt xuống còn khoảng $7\\,^\\circ\\text{C}$. Ở $\\text{RH} = 85\\%$ và $35\\,^\\circ\\text{C}$, $T_w \\approx 32,7\\,^\\circ\\text{C}$ khiến khoang trong hầu như không mát hơn không khí ngoài mà còn dễ sinh nấm mốc nếu thiếu thông gió. Ngược lại, đặt bình ở nơi có gió nhẹ dưới bóng râm tăng hệ số truyền khối $h_m$, giúp $\\varepsilon_\\text{evap}$ tiến sát mức $0,85$.",
+      "alternativeScenarios": [
+        "Kịch bản A (Đặt bình ngoài trời nắng trực tiếp không che bóng): Bức xạ mặt trời ~800 đến 1.000 W/m2 đốt nóng vỏ gốm gấp nhiều lần công suất 100 W bay hơi, làm nhiệt độ bên trong tăng vọt bất chấp cát ướt.",
+        "Kịch bản B (Bơm nhiệt làm mát bay hơi gián tiếp hai cấp trong điều hòa sa mạc): Luồng khí làm mát bằng bay hơi chạy qua bộ trao đổi nhiệt để hạ nhiệt cho luồng khí cấp vào phòng mà không làm tăng độ ẩm không khí trong nhà."
+      ],
+      "limitations": "Cần châm nước sạch bổ sung hai lần mỗi ngày vào lớp cát; nước nhiễm mặn dễ kết tinh muối bít tắc lỗ mao dẫn của đất nung sau vài tuần sử dụng."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-059",
+      "title": "Tính công suất làm mát bay hơi và độ giảm nhiệt của bình Zeer sa mạc",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\dot{Q}_{\\text{evap}} = \\dot{m}_{\\text{evap}} L_v \\quad ; \\quad T_{\\text{in}} = T_{\\text{db}} - \\varepsilon_{\\text{evap}}(T_{\\text{db}} - T_w)",
+      "steps": [
+        {
+          "label": "Bước 1: Tính công suất rút nhiệt khi bay hơi 150 g nước mỗi giờ qua thành gốm",
+          "expression": "Q_evap = (0,15 kg / 3600 s) * 2442000 J/kg",
+          "result": "~101,8 W (công suất lạnh liên tục tương đương tủ lạnh mini)",
+          "note": "Đòi hỏi bình gốm ngoài không tráng men để nước mao dẫn ra ngoài"
+        },
+        {
+          "label": "Bước 2: Xác định giới hạn bầu ướt tại T_db = 40 độ C, ẩm 10%",
+          "expression": "Delta_T_max = T_db-T_w = 40-18,5",
+          "result": "21,5 độ C chênh lệch tối đa lý tưởng",
+          "note": "Nếu độ ẩm lên tới 85% thì mức chênh tối đa tụt xuống chỉ ~2,3 độ C"
+        },
+        {
+          "label": "Bước 3: Tính nhiệt độ khoang chứa thực tế với hiệu suất truyền nhiệt 75%",
+          "expression": "T_in = 40-0,75 * 21,5",
+          "result": "~23,9 độ C (giảm ~16,1 độ C so với ngoài trời)",
+          "note": "Ở vùng cực khô <10% ẩm có gió, độ hạ nhiệt đạt khoảng 15 đến 20 độ C"
+        }
+      ],
+      "uncertaintyRange": "Nhiệt độ thực tế dao động 19 đến 27 độ C tùy tốc độ gió, bóng râm, độ xốp đất nung và độ ẩm thực tế ban ngày với ban đêm.",
+      "independentCheck": "Kiểm chứng thực địa: Các nghiên cứu đo đạc thực nghiệm bình Zeer ở Sudan và miền Bắc Nigeria xác nhận nhiệt độ khoang trong hạ 12 đến 18 độ C so với môi trường khô nóng, kéo dài tuổi thọ rau củ tươi lên gấp 5 đến 10 lần."
+    },
+    "heroAssetId": "diag-v12-13-water-cycle",
+    "visualAssetIds": [
+      "diag-v12-13-water-cycle"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Áp dụng nhiệt ẩn hóa hơi và cân bằng nhiệt động học của quá trình làm mát bay hơi."
+      },
+      {
+        "lessonId": "les-11-01",
+        "relation": "contrasts_case",
+        "noteVi": "Liên hệ vòng tuần hoàn nước và vai trò độ ẩm khí quyển trong truyền nhiệt."
+      },
+      {
+        "lessonId": "les-22-11",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu tủ lạnh bay hơi thụ động không điện với chu trình nén hơi kín đạt nhiệt độ âm."
+      }
+    ],
+    "aliases": [
+      "tu lanh sa mac zeer pot",
+      "binh gom cat uot lam mat",
+      "lam mat bay hoi nhiet an"
+    ],
+    "tags": [
+      "làm mát bay hơi",
+      "Zeer pot",
+      "nhiệt ẩn hóa hơi",
+      "công nghệ thích ứng"
+    ],
+    "claimIds": [
+      "clm-wi-11-059-a",
+      "clm-wi-11-059-b"
+    ],
+    "sourceIds": [
+      "src-openstax-physics-v2",
+      "src-nist-webbook",
+      "src-wi-16"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-060",
+    "slug": "chuyen-hoa-1-gram-vat-chat-va-1-gram-phan-vat-chat-e-mc2",
+    "question": "Nếu chuyển hóa 1 gram vật chất và 1 gram phản vật chất thành năng lượng thuần túy theo phương trình E = mc2?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-03",
+      "dom-22"
+    ],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Chính xác tuyệt đối về vật lý hạt và tương đối tính, nhưng bất khả thi về quy mô sản xuất và lưu trữ 1 gram phản vật chất",
+    "hypothesisSummary": "Cho 1 g vật chất thường (0,001 kg) gặp 1 g phản vật chất tương ứng (0,001 kg), tổng khối lượng hủy cặp 2 g (0,002 kg) chuyển đổi hoàn toàn khối lượng nghỉ thành bức xạ và các hạt thứ cấp theo phương trình tương đối tính của Einstein.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Tổng khối lượng hủy cặp 2 g giải phóng khoảng 1,8 x 10^14 J, tương đương ~43 kiloton TNT (gấp ~2,8 lần bom Hiroshima)?",
+        "verdictVi": "Đúng: E = 0,002 * (3 x 10^8)^2 ~ 1,798 x 10^14 J, chia cho 4,184 x 10^12 J/kt ra ~43,0 kt TNT, gấp ~2,86 lần quả bom 15 kt tại Hiroshima.",
+        "isPlausible": true
+      },
+      {
+        "label": "Trong phản ứng hủy proton và phản proton, 100% năng lượng biến thành nhiệt và sóng nổ ngay tại chỗ?",
+        "verdictVi": "Sai: hủy cặp nucleon tạo chủ yếu hạt pion; sự phân rã pion mang điện phát ra rất nhiều hạt neutrino xuyên qua Trái Đất không gây nổ, mang mất gần một nửa năng lượng.",
+        "isPlausible": false
+      },
+      {
+        "label": "Các máy gia tốc mạnh nhất như tại CERN hiện đã chế tạo được hàng trăm gam phản vật chất mỗi năm?",
+        "verdictVi": "Sai: toàn bộ lịch sử nhân loại tại CERN và Fermilab mới tổng hợp được cỡ vài chục nanogram phản hydro với hiệu suất năng lượng dưới một phần tỷ.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "1 g vật chất kết hợp hoàn toàn với 1 g phản vật chất (tổng khối lượng m = 2 g = 0,002 kg) gây phản ứng hủy cặp toàn phần."
+      ],
+      "unchanged": [
+        "Tốc độ ánh sáng trong chân không c = 299.792.458 m/s, phương trình E = m * c^2, quy đổi 1 kt TNT = 4,184 x 10^12 J và các kênh phân rã hạt của Mô hình chuẩn giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng khối lượng nghỉ chuyển hóa trong hủy cặp",
+          "symbol": "m_total",
+          "value": "0,002",
+          "unit": "kg (1 g + 1 g)",
+          "basis": "assumed",
+          "uncertainty": "thường người mới dễ tính nhầm chỉ lấy 1 g thay vì tổng 2 g cặp hủy",
+          "sourceId": "src-cern-physics"
+        },
+        {
+          "name": "Tổng năng lượng giải phóng E = m * c^2",
+          "symbol": "E",
+          "value": "1,798 x 10^14",
+          "unit": "J (~43,0 kt TNT)",
+          "basis": "derived",
+          "uncertainty": "gấp ~2,86 lần bom nguyên tử Hiroshima (~15 kt TNT)",
+          "sourceId": "src-nist-constants"
+        },
+        {
+          "name": "Tỷ lệ năng lượng thoát ra dưới dạng neutrino không tương tác ở cặp p-p_bar",
+          "symbol": "f_nu",
+          "value": "~45 đến 50",
+          "unit": "% (còn lại ~21 đến 23 kt TNT nổ nhiệt bức xạ)",
+          "basis": "measured",
+          "uncertainty": "riêng hủy cặp electron-positron phát 100% photon gamma 511 keV không mất neutrino",
+          "sourceId": "src-cern-physics"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Công thức tương đương khối lượng năng lượng E = m * c^2",
+      "Bảo toàn năng lượng, động lượng, điện tích và số baryon/lepton trong hủy cặp",
+      "Kênh phân rã hạt pion (pi0 -> 2 gamma; pi+/- -> mu+/- + neutrino -> e+/- + 3 neutrino)"
+    ],
+    "shortAnswer": "Khi 1 g vật chất gặp 1 g phản vật chất, tổng cộng đúng 2 g (0,002 kg) khối lượng nghỉ biến thành năng lượng thuần túy theo E = m*c^2, giải phóng xấp xỉ 1,798 x 10^14 J. Con số này tương đương ~43 kiloton thuốc nổ TNT, tức lớn gấp khoảng 2,86 lần quả bom nguyên tử thả xuống Hiroshima (15 kiloton).\n\nTuy vậy, không phải toàn bộ 43 kiloton đều biến thành sóng xung kích tại chỗ. Nếu đó là phản proton hoặc phản hydro, quá trình hủy hạt tạo ra các hạt pion mang điện phân rã thành neutrino mang mất gần một nửa năng lượng xuyên thẳng qua lòng Trái Đất; riêng cặp electron và positron mới biến 100% thành tia gamma.",
+    "quickLayer": "Trong phản ứng hóa học đốt cháy xăng hay TNT, ta chỉ sắp xếp lại lớp vỏ electron bên ngoài nguyên tử nên chuyển hóa chưa tới một phần tỷ khối lượng. Phản ứng hạt nhân phân hạch uranium khá hơn nhưng cũng chỉ biến khoảng 0,1% khối lượng thành năng lượng, còn nhiệt hạch hydro khoảng 0,7%.\n\nChỉ có phản ứng hủy cặp vật chất và phản vật chất mới chuyển đổi trọn vẹn 100% khối lượng nghỉ của cả hai bên (1 g + 1 g = 2 g) thành bức xạ điện từ và hạt thứ cấp, đẩy mật độ năng lượng lên cao hơn phân hạch tới ~1.000 lần và hơn nhiệt hạch trên 140 lần.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng vật chất như tờ tiền bị khóa chặt trong két sắt nguyên tử: đốt củi hay nổ thuốc súng TNT mới chỉ cạo nhẹ lớp sơn ngoài chiếc két. Lò phản ứng hạt nhân mở được khe cửa nhỏ lấy ra 0,1% giá trị bên trong.\n\nPhản vật chất là chiếc chìa khóa đối xứng hoàn hảo mở tung toàn bộ két sắt và giải phóng 100% khối lượng thành ánh sáng và hạt năng lượng cực cao chỉ trong chưa tới một phần tỷ giây.",
+      "mechanism": "Tính theo giá trị chuẩn tốc độ ánh sáng c = 299.792.458 m/s (c^2 ~ 8,9876 x 10^16 m2/s2), tổng khối lượng m = 0,002 kg tạo ra E = 0,002 * 8,9876 x 10^16 = 1,7975 x 10^14 J. Quy đổi 1 kiloton TNT bằng 4,184 x 10^12 J cho ra 42,96 kt TNT (~43 kt).\n\nVề sản phẩm hủy cặp: electron gặp positron tạo ngay hai tia gamma 511 keV. Nhưng khi proton gặp phản proton (ví dụ phản hydro), động lực tương tác mạnh tạo trung bình 5 hạt pion (khoảng 1/3 là pion trung hòa pi0 phát tia gamma ~200 MeV, còn 2/3 là pion mang điện pi+ và pi-). Pion mang điện phân rã tiếp thành muon rồi electron/positron kèm loạt neutrino.",
+      "consequences": "Do neutrino hầu như không tương tác với không khí hay đá, xấp xỉ 45% đến 50% năng lượng của 1 g phản hydro biến mất vào vũ trụ dưới dạng tia neutrino vô hình, còn lại khoảng 21 đến 23 kiloton TNT tương tác với khí quyển qua tia gamma năng lượng cao tạo quả cầu lửa và sóng nổ.\n\nTuy nhiên nhân loại hoàn toàn không thể chế tạo \"bom 1 g phản vật chất\": hiệu suất sản xuất phản proton tại CERN chỉ khoảng một phần tỷ (tốn hơn 10^9 J điện mới tạo nổi 1 J phản vật chất), nên làm ra 1 g cần lượng điện năng tương đương toàn thế giới dùng trong hàng nghìn năm.",
+      "surprisingFinding": "Dù thường gọi là giải phóng \"100% năng lượng thuần túy\", sản phẩm hủy cặp hạt nhân nặng như phản hydro lại thất thoát gần một nửa năng lượng qua các hạt ma neutrino và phần tia gamma hàng trăm MeV cũng truyền đi rất xa trước khi bị không khí hấp thụ hết."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tính chính xác theo hệ SI với $m_\\text{total} = 1\\text{ g} + 1\\text{ g} = 0,002\\text{ kg}$ và $c = 2,99792458 \\times 10^8\\text{ m/s}$:\n\n$$E = m_\\text{total} c^2 = 0,002 \\times (2,99792458 \\times 10^8)^2 \\approx 1,79751 \\times 10^{14}\\text{ J}$$\n\nQuy đổi sang đương lượng thuốc nổ TNT ($1\\text{ kt TNT} = 4,184 \\times 10^{12}\\text{ J}$):\n\n$$Y_\\text{TNT} = \\frac{1,79751 \\times 10^{14}}{4,184 \\times 10^{12}} \\approx 42,96\\text{ kt TNT} \\approx 2,86 \\times E_\\text{Hiroshima}\\,(15\\text{ kt})$$\n\nXét cơ chế phân bổ sản phẩm hủy cặp:\n1. Hủy $e^- + e^+ \\to 2\\gamma$: 100% năng lượng ra dưới dạng hai photon gamma $511\\text{ keV}$ (khoảng cách hấp thụ trung bình trong không khí ~100 m).\n2. Hủy $p + \\bar{p} \\to \\pi^0 + \\pi^+ + \\pi^-$: $\\pi^0$ lập tức phân rã thành $2\\gamma$ (trung bình $\\sim 70\\text{ đến }200\\text{ MeV}$), còn $\\pi^\\pm \\to \\mu^\\pm + \\nu_\\mu$ rồi $\\mu^\\pm \\to e^\\pm + \\nu_e + \\bar{\\nu}_\\mu$. Các neutrino mang đi ~45% đến 50% tổng $1,8 \\times 10^{14}\\text{ J}$, phần tia gamma và positron/electron (~50%, tương đương ~21,5 kt TNT) lắng đọng thành bức xạ ion hóa và sóng xung kích khí quyển.",
+      "sensitivityAndEdgeCases": "Ngay cả tia gamma $100\\text{ đến }200\\text{ MeV}$ từ phân rã $\\pi^0$ có quãng đường tự do trung bình trong không khí mực nước biển lên tới hơn $300\\text{ m}$ (rộng hơn nhiều so với tia X mềm của bom phân hạch chỉ vài mét), nên năng lượng nổ tỏa ra trên thể tích không khí ban đầu rất lớn, tạo đỉnh bức xạ gamma sơ cấp cực độc hại nhưng áp suất tâm nổ tập trung giảm phần nào so với cùng mức kiloton của bom hạt nhân.",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng 1 g positron hủy với 1 g electron): Không sinh ra neutrino thất thoát, giải phóng trọn vẹn 43 kt TNT qua tia gamma 511 keV, nhưng giữ 1 g positron thuần túy gần như bất khả thi vì lực đẩy tĩnh điện Coulomb quá khổng lồ.",
+        "Kịch bản B (Ứng dụng thực tế ở quy mô nanogram trong y học và đẩy vũ trụ): Máy chụp cắt lớp PET dùng lượng cực nhỏ positron (chỉ vài phần nghìn tỷ gam) để tạo ảnh chẩn đoán ung thư, còn động cơ tên lửa xúc tác phản vật chất chỉ cần microgram để kích hoạt nhiệt hạch."
+      ],
+      "limitations": "Việc tích trữ 1 g phản hydro trung hòa đòi hỏi bẫy từ Penning-Ioffe trong chân không siêu cao ở nhiệt độ sát 0 K; chỉ cần rò rỉ chạm thành bình là phản ứng hủy cặp kích phát tức thì."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-060",
+      "title": "Tính năng lượng tương đối tính E = mc2 và tỷ phần neutrino khi hủy 2 g vật chất-phản vật chất",
+      "modelType": "scaling",
+      "formulaLatex": "E = (m_1 + m_2)c^2 \\quad ; \\quad Y_{\\text{TNT}} = \\frac{E}{4,184 \\times 10^{12}\\text{ J/kt}}",
+      "steps": [
+        {
+          "label": "Bước 1: Cộng tổng khối lượng nghỉ của 1 g vật chất và 1 g phản vật chất",
+          "expression": "m_total = 0,001 kg + 0,001 kg",
+          "result": "0,002 kg (cả hai phía đều biến mất hoàn toàn)",
+          "note": "Cần tính đủ 2 g chứ không phải chỉ 1 g đơn lẻ"
+        },
+        {
+          "label": "Bước 2: Nhân với bình phương tốc độ ánh sáng c^2 = 8,98755 x 10^16 m2/s2",
+          "expression": "E = 0,002 * 8,98755e16",
+          "result": "~1,798 x 10^14 J (~43,0 kiloton TNT, gấp ~2,86 lần bom Hiroshima 15 kt)",
+          "note": "Vượt trội gấp ~1.000 lần phản ứng phân hạch và >140 lần nhiệt hạch trên cùng khối lượng"
+        },
+        {
+          "label": "Bước 3: Trừ tỷ phần thất thoát neutrino (~45% đến 50%) đối với phản proton/phản hydro",
+          "expression": "Y_local = 0,52 * 43,0 kt",
+          "result": "~22 kt TNT lắng đọng nhiệt bức xạ tại chỗ; phần còn lại bay đi cùng neutrino",
+          "note": "Nếu là cặp electron-positron thì 100% thành gamma 511 keV (không tạo neutrino)"
+        }
+      ],
+      "uncertaintyRange": "Tổng năng lượng rest mass là hằng số chính xác tuyệt đối (~1,7975 x 10^14 J); phần lắng đọng cục bộ thay đổi 50% đến 100% tùy loại hạt (proton hay electron) và mật độ môi trường.",
+      "independentCheck": "Kiểm chứng dữ liệu vật lý hạt CERN: Dữ liệu thực nghiệm hủy cặp p-pbar ở năng lượng nghỉ xác nhận trung bình ~50% năng lượng đi vào các sản phẩm mang điện cuối cùng là neutrino xuyên thấu."
+    },
+    "heroAssetId": "tech-lhc-cern-tunnel",
+    "visualAssetIds": [
+      "tech-lhc-cern-tunnel",
+      "ast-solar-flare-sdo"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-08",
+        "relation": "explains_mechanism",
+        "noteVi": "Khám phá nguồn gốc công thức tương đương khối lượng năng lượng E = m*c^2 trong thuyết tương đối hẹp."
+      },
+      {
+        "lessonId": "les-02-10",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu các hạt cơ bản của Mô hình chuẩn gồm pion, muon, gamma và neutrino sinh ra khi hủy cặp."
+      },
+      {
+        "lessonId": "les-02-20",
+        "relation": "contrasts_case",
+        "noteVi": "Liên hệ vai trò máy gia tốc hạt và nam châm siêu dẫn tại CERN trong nghiên cứu phản vật chất."
+      }
+    ],
+    "aliases": [
+      "1 gram phan vat chat e mc2",
+      "huy cap vat chat phan vat chat 43 kt",
+      "bom phan vat chat hiroshima"
+    ],
+    "tags": [
+      "phản vật chất",
+      "E=mc2",
+      "vật lý hạt",
+      "neutrino"
+    ],
+    "claimIds": [
+      "clm-wi-11-060-a",
+      "clm-wi-11-060-b"
+    ],
+    "sourceIds": [
+      "src-cern-physics",
+      "src-nist-constants",
+      "src-openstax-physics-v3"
+    ],
+    "cautionNotice": "Cảnh báo bức xạ và năng lượng cực đại: Phản ứng hủy cặp 2 g vật chất-phản vật chất giải phóng ~43 kiloton TNT kèm luồng tia gamma năng lượng cực cao (511 keV đến hàng trăm MeV), hủy diệt tức thời mọi cấu trúc trong bán kính nhiều km.",
+    "lastReviewedDate": "2026-12-06"
+  }
+]
