@@ -1,0 +1,792 @@
+[
+  {
+    "id": "quiz-wi-23-061-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-061",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi phát trực tiếp video tốc độ 8 Mbps tới 50 triệu người xem bằng truyền phát Unicast trực tiếp từ gốc thay cho Multicast, tổng băng thông đẩy ra tại hạ tầng gốc lên tới mức nào?",
+    "options": [
+      "Khoảng 400 Terabit mỗi giây (400 Tbps) vì máy chủ gốc phải nhân bản 50 triệu dòng dữ liệu giống hệt nhau",
+      "Chỉ đúng 8 Mbps cho cả 50 triệu người dùng vì gói tin có cùng nội dung sẽ tự gộp trên sợi cáp quang",
+      "Khoảng 400 Megabit mỗi giây đủ chạy trên một đường truyền cáp quang hộ gia đình thông thường",
+      "Bằng đúng 50 Mbps vì mỗi triệu người chỉ tốn thêm 1 Mbps băng thông đường trục"
+    ],
+    "correctAnswer": "Khoảng 400 Terabit mỗi giây (400 Tbps) vì máy chủ gốc phải nhân bản 50 triệu dòng dữ liệu giống hệt nhau",
+    "explanation": "Trong mô hình Unicast thuần, tổng lưu lượng rời cụm nguồn bằng N x r = 50.000.000 x 8 Mbps = 400 Tbps, làm nghẹt tức thì đường trục liên lục địa.",
+    "keyTakeawayVi": "Unicast ép băng thông đường trục tăng tuyến tính O(N) theo số khán giả dù mọi người xem cùng một dữ liệu y hệt.",
+    "exampleVi": "Cụm đường trục 50 vùng qua IP Multicast chỉ cần tổng cộng 50 x 8 = 400 Mbps cho cả năm mươi triệu người.",
+    "distractorRationales": {
+      "Chỉ đúng 8 Mbps cho cả 50 triệu người dùng vì gói tin có cùng nội dung sẽ tự gộp trên sợi cáp quang": "Sai hoàn toàn; gói tin IP Unicast có địa chỉ đích khác nhau nên không thể tự gộp lại thành 1 bản sao nếu không có giao thức Multicast.",
+      "Khoảng 400 Megabit mỗi giây đủ chạy trên một đường truyền cáp quang hộ gia đình thông thường": "Đây là mức băng thông trục của cây Multicast 50 vùng chứ không phải Unicast 50 triệu người.",
+      "Bằng đúng 50 Mbps vì mỗi triệu người chỉ tốn thêm 1 Mbps băng thông đường trục": "Sai phép nhân đơn vị nghiêm trọng (50 triệu x 8 Mbps = 400.000.000 Mbps = 400 Tbps)."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-wi-263-unicast-vs-multicast-50m-stream"
+  },
+  {
+    "id": "quiz-wi-23-061-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-061",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao truyền phát video trực tiếp quy mô lớn trên Internet hiện nay tuy vẫn dùng Unicast đoạn cuối tới trình duyệt nhưng đường trục toàn cầu không sập như giả định Unicast từ gốc?",
+    "options": [
+      "Nhờ mạng phân phối nội dung phân tầng (Origin, Shield, Edge CDN) đặt máy chủ đệm ngay trong từng mạng lưới ISP nội địa, mô phỏng lại cây phân nhánh giống Multicast",
+      "Vì trình duyệt web tự động chuyển gói tin TCP Unicast sang sóng phát thanh FM khi số người xem vượt 1 triệu",
+      "Vì phần cứng cáp quang đáy biển tự nhớ nội dung video đã truyền qua hôm qua và phát lại miễn phí hôm nay",
+      "Vì người xem thứ hai trở đi không tải dữ liệu video mà tự vẽ lại trận bóng đá trên máy tính cá nhân"
+    ],
+    "correctAnswer": "Nhờ mạng phân phối nội dung phân tầng (Origin, Shield, Edge CDN) đặt máy chủ đệm ngay trong từng mạng lưới ISP nội địa, mô phỏng lại cây phân nhánh giống Multicast",
+    "explanation": "Máy chủ gốc chỉ gửi vài bản sao lên lớp CDN đệm; hàng nghìn máy chủ Edge đặt sâu trong mạng nội bộ nhà mạng địa phương mới nhân bản Unicast đoạn cuối tới hộ gia đình, cô lập lưu lượng O(N) ra khỏi trục xương sống.",
+    "keyTakeawayVi": "Kiến trúc CDN phân cấp biến bài toán nhân bản O(N) toàn cầu thành phân phối cục bộ ở rìa từng ISP.",
+    "exampleVi": "Ngay cả sự kiện 50 triệu người xem ở độ phân giải khác nhau, Origin chỉ cần đẩy 8 mức chất lượng tới 50 cụm vùng (~3,2 Gbps tổng cộng).",
+    "distractorRationales": {
+      "Vì trình duyệt web tự động chuyển gói tin TCP Unicast sang sóng phát thanh FM khi số người xem vượt 1 triệu": "Sai hoàn toàn; trình duyệt chạy trên kết nối IP chứ không có bộ giải điều chế truyền hình quảng bá trên nền TCP.",
+      "Vì phần cứng cáp quang đáy biển tự nhớ nội dung video đã truyền qua hôm qua và phát lại miễn phí hôm nay": "Sai vì sợi quang chỉ truyền xung ánh sáng tức thời và hoàn toàn không lưu trữ dữ liệu.",
+      "Vì người xem thứ hai trở đi không tải dữ liệu video mà tự vẽ lại trận bóng đá trên máy tính cá nhân": "Sai vì luồng video quay thực tế bắt buộc phải truyền dữ liệu mã hóa khung hình thật tới từng người xem."
+    },
+    "sourceId": "src-wi-29"
+  },
+  {
+    "id": "quiz-wi-23-061-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-061",
+    "conceptId": "con-20-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Tại sao IP Multicast chuẩn không được bật tự do xuyên các nhà mạng (inter-domain) trên Internet công cộng dù tiết kiệm đường trục cực lớn?",
+    "options": [
+      "Khó kiểm soát quyền truy cập, tính cước lưu lượng giữa các nhà mạng tự trị, thiếu bảo vệ trước tấn công khuếch đại bão gói tin và không phục vụ được nhu cầu tua xem lệch giờ (VOD)",
+      "Địa chỉ IPv4 hoàn toàn không có dải địa chỉ nào được quy hoạch dành riêng cho IP Multicast",
+      "Các bộ định tuyến router hiện đại không thể sao chép một gói tin ra nhiều cổng vật lý cùng một lúc",
+      "IP Multicast chỉ truyền được dữ liệu văn bản ASCII chứ không hỗ trợ gói tin chứa video"
+    ],
+    "correctAnswer": "Khó kiểm soát quyền truy cập, tính cước lưu lượng giữa các nhà mạng tự trị, thiếu bảo vệ trước tấn công khuếch đại bão gói tin và không phục vụ được nhu cầu tua xem lệch giờ (VOD)",
+    "explanation": "Trong mạng nội bộ ISP (IPTV) hoặc sàn tài chính LAN, Multicast chạy rất tốt. Nhưng qua nhiều nhà mạng công cộng không đồng nhất, mô hình bất đối xứng kinh tế và rủi ro bão định tuyến khiến CDN + Unicast HTTP trở thành lựa chọn thực tiễn thống trị.",
+    "keyTakeawayVi": "IP Multicast xuất sắc trong mạng nội bộ IPTV nhưng nhường sân cho CDN phân tầng trên Internet công cộng mở.",
+    "exampleVi": "Truyền hình DVB-T2 hoặc IPTV qua mạng cáp riêng của nhà mạng vẫn tận dụng tính chất Multicast/Broadcast nguyên bản.",
+    "distractorRationales": {
+      "Địa chỉ IPv4 hoàn toàn không có dải địa chỉ nào được quy hoạch dành riêng cho IP Multicast": "Sai vì dải lớp D (224.0.0.0 đến 239.255.255.255) đã được IETF dành riêng cho IP Multicast từ rất sớm.",
+      "Các bộ định tuyến router hiện đại không thể sao chép một gói tin ra nhiều cổng vật lý cùng một lúc": "Sai; mọi switch và router phần cứng đều nhân bản gói tin ra nhiều cổng ở tốc độ dây dẫn trong mạng IPTV nội bộ.",
+      "IP Multicast chỉ truyền được dữ liệu văn bản ASCII chứ không hỗ trợ gói tin chứa video": "Sai hoàn toàn; truyền hình IPTV chất lượng HD/4K nội bộ chạy trực tiếp trên RTP/UDP IP Multicast."
+    },
+    "sourceId": "src-v12-59"
+  },
+  {
+    "id": "quiz-wi-23-062-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-062",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi trình duyệt tải 16 tài nguyên song song qua một kết nối, lợi ích lớn nhất của giao thức QUIC (HTTP/3) so với TCP (HTTP/2) là gì khi chẳng may mất 1 gói tin giữa đường?",
+    "options": [
+      "Xóa bỏ nghẽn đầu hàng (Head-of-Line blocking) ở tầng giao vận: chỉ duy nhất luồng bị rớt gói phải dừng chờ truyền lại, còn 15 luồng khác tiếp tục giao dữ liệu ngay",
+      "Bỏ qua hoàn toàn gói tin bị mất mà không bao giờ gửi lại để hình ảnh trên web tải nhanh hơn",
+      "Tăng tốc độ truyền ánh sáng trong cáp quang lên gấp đôi tốc độ chân không",
+      "Xóa sạch phần mã hóa TLS để máy chủ và router trung gian đọc sửa trực tiếp gói tin"
+    ],
+    "correctAnswer": "Xóa bỏ nghẽn đầu hàng (Head-of-Line blocking) ở tầng giao vận: chỉ duy nhất luồng bị rớt gói phải dừng chờ truyền lại, còn 15 luồng khác tiếp tục giao dữ liệu ngay",
+    "explanation": "TCP nhìn tất cả 16 luồng như một dòng byte duy nhất nên mất 1 gói sẽ chặn toàn bộ dữ liệu phía sau trong bộ đệm kernel. QUIC quản lý độc lập 16 luồng trong user-space nên không làm kẹt các luồng vô can.",
+    "keyTakeawayVi": "QUIC cô lập sự cố mất gói về đúng luồng riêng lẻ, tránh kẹt toàn bộ phiên tải đa luồng như trên TCP.",
+    "exampleVi": "Ở tỷ lệ mất gói 2%, xác suất nghẽn cả kết nối TCP 40 gói lên tới 55,4%, trong khi xác suất kẹt riêng 1 luồng QUIC chỉ còn ~4,9%.",
+    "distractorRationales": {
+      "Bỏ qua hoàn toàn gói tin bị mất mà không bao giờ gửi lại để hình ảnh trên web tải nhanh hơn": "Sai; QUIC là giao thức truyền tải tin cậy hoàn toàn (reliable transport), bắt buộc phát hiện và gửi lại đủ mọi gói bị mất.",
+      "Tăng tốc độ truyền ánh sáng trong cáp quang lên gấp đôi tốc độ chân không": "Sai hoàn toàn về vật lý; không giao thức mạng nào có thể vượt tốc độ ánh sáng trong sợi thủy tinh.",
+      "Xóa sạch phần mã hóa TLS để máy chủ và router trung gian đọc sửa trực tiếp gói tin": "Ngược lại: QUIC tích hợp BẮT BUỘC mã hóa TLS 1.3 mặc định ngay cả phần lớn tiêu đề điều khiển giao vận."
+    },
+    "sourceId": "src-wi-152",
+    "assetId": "diag-wi-083-tcp-vs-udp-packets"
+  },
+  {
+    "id": "quiz-wi-23-062-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-062",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Tính năng nào trong đặc tả QUIC (RFC 9000) giúp phiên kết nối xem video hay tải tệp không bị đứt gãy bắt tay lại từ đầu khi điện thoại chuyển đổi từ Wi-Fi sang 5G?",
+    "options": [
+      "Gắn định danh kết nối 64-bit Connection ID (CID) trong gói tin QUIC độc lập hoàn toàn với địa chỉ IP và số cổng mạng hiện thời",
+      "Bắt buộc nhà mạng viễn thông cấp giữ nguyên địa chỉ IP của bộ định tuyến Wi-Fi nhà riêng lên trạm sóng 5G",
+      "Tải sẵn trọn bộ toàn bộ máy chủ đám mây về bộ nhớ RAM điện thoại trước khi người dùng bước ra khỏi cửa",
+      "Dùng giao thức ARP phát quảng bá tìm trạm Wi-Fi cũ trên phạm vi toàn quốc"
+    ],
+    "correctAnswer": "Gắn định danh kết nối 64-bit Connection ID (CID) trong gói tin QUIC độc lập hoàn toàn với địa chỉ IP và số cổng mạng hiện thời",
+    "explanation": "Kết nối TCP truyền thống định danh bằng 4 thông số (IP nguồn, Port nguồn, IP đích, Port đích), nên đổi IP sẽ đứt phiên ngay. QUIC dùng Connection ID để máy chủ nhận ra vẫn là phiên cũ dù gói tin đến từ IP 5G mới.",
+    "keyTakeawayVi": "Connection ID tách danh tính kết nối khỏi địa chỉ IP thay đổi, cho phép di trú kết nối mượt mà giữa Wi-Fi và mạng di động.",
+    "exampleVi": "Khi tắt Wi-Fi bước ra đường, người dùng ứng dụng di động dùng QUIC không bị rớt khung cuộc gọi hay phải tải lại phiên kết nối.",
+    "distractorRationales": {
+      "Bắt buộc nhà mạng viễn thông cấp giữ nguyên địa chỉ IP của bộ định tuyến Wi-Fi nhà riêng lên trạm sóng 5G": "Sai thực tế hạ tầng: hai nhà mạng khác nhau (hoặc hai hệ thống định tuyến khác nhau) luôn cấp hai địa chỉ IP khác biệt hoàn toàn.",
+      "Tải sẵn trọn bộ toàn bộ máy chủ đám mây về bộ nhớ RAM điện thoại trước khi người dùng bước ra khỏi cửa": "Phi thực tế hoàn toàn với các luồng trực tiếp hoặc ứng dụng đám mây động.",
+      "Dùng giao thức ARP phát quảng bá tìm trạm Wi-Fi cũ trên phạm vi toàn quốc": "Sai; ARP chỉ hoạt động trong cùng một miền mạng cục bộ LAN Layer 2 chứ không thể xuyên qua Internet."
+    },
+    "sourceId": "src-wi-152"
+  },
+  {
+    "id": "quiz-wi-23-062-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-062",
+    "conceptId": "con-20-22",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Vì sao các trung tâm dữ liệu siêu tốc và mạng LAN nội bộ thường vẫn ưu tiên giữ TCP hoặc RDMA thay vì đổi 100% sang QUIC trên mọi liên kết bên trong máy chủ?",
+    "options": [
+      "Trong mạng nội bộ mất gói gần bằng 0 và độ trễ dưới 0,2 ms, TCP được tăng tốc phần cứng trực tiếp trên card mạng NIC ăn ít CPU hơn hẳn QUIC xử lý mã hóa ở không gian người dùng",
+      "Vì giao thức QUIC không thể chạy trên mạng nội bộ dùng địa chỉ IP riêng 10.x.x.x hoặc 192.168.x.x",
+      "Vì QUIC có tốc độ truyền tối đa bị phần mềm giới hạn cứng ở mức 10 Mbps",
+      "Vì máy chủ Linux hoàn toàn không cho phép mở cổng UDP nào ngoài cổng DNS 53"
+    ],
+    "correctAnswer": "Trong mạng nội bộ mất gói gần bằng 0 và độ trễ dưới 0,2 ms, TCP được tăng tốc phần cứng trực tiếp trên card mạng NIC ăn ít CPU hơn hẳn QUIC xử lý mã hóa ở không gian người dùng",
+    "explanation": "QUIC phát huy thế mạnh vượt trội trên Internet công cộng và mạng di động dễ mất gói có độ trễ lớn. Trong mạng nội bộ siêu sạch, gánh nặng CPU khi giải mã từng gói QUIC ở user-space cao hơn so với TCP vốn đã được NIC offload hàng thập kỷ.",
+    "keyTakeawayVi": "QUIC thống trị chặng rìa Internet công cộng dễ mất gói, còn mạng lõi nội bộ sạch vẫn tận dụng TCP/RDMA tăng tốc phần cứng tiết kiệm CPU.",
+    "exampleVi": "Kiến trúc chuẩn là dùng QUIC ở biên CDN đối diện người dùng cuối, sau đó truyền tiếp về backend nội bộ qua kết nối TCP giữ sẵn.",
+    "distractorRationales": {
+      "Vì giao thức QUIC không thể chạy trên mạng nội bộ dùng địa chỉ IP riêng 10.x.x.x hoặc 192.168.x.x": "Sai; QUIC chạy bình thường trên mọi dải IPv4/IPv6 miễn có định tuyến UDP.",
+      "Vì QUIC có tốc độ truyền tối đa bị phần mềm giới hạn cứng ở mức 10 Mbps": "Sai hoàn toàn; QUIC hoàn toàn có thể đạt hàng chục Gbps khi bật tối ưu UDP GSO và đa nhân.",
+      "Vì máy chủ Linux hoàn toàn không cho phép mở cổng UDP nào ngoài cổng DNS 53": "Sai; bất kỳ dịch vụ nào cũng có thể lắng nghe trên mọi cổng UDP từ 1 đến 65535 (QUIC dùng mặc định cổng 443)."
+    },
+    "sourceId": "src-rfc-8446-tls"
+  },
+  {
+    "id": "quiz-wi-23-063-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-063",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi tắt cơ chế nén tiêu đề ROHC trên mạng di động, mỗi gói thoại AMR-WB chỉ mang 32 byte dữ liệu âm thanh nhưng phải cõng bộ tiêu đề IPv6/UDP/RTP 60 byte sẽ tạo ra mức lãng phí bao nhiêu phần trăm tổng kích thước gói?",
+    "options": [
+      "Khoảng 65,2% dung lượng gói tin chỉ để mang vỏ tiêu đề lặp lại (làm băng thông tăng từ 13,8 kbps lên 36,8 kbps)",
+      "Chỉ lãng phí đúng 1% vì bộ tiêu đề IPv6 chỉ nặng đúng 0,3 byte",
+      "Tiết kiệm được thêm 50% băng thông vô tuyến do bỏ qua khâu nén và giải nén ở hai đầu",
+      "Lãng phí 0% vì mạng di động miễn phí toàn bộ dung lượng cho tiêu đề IP"
+    ],
+    "correctAnswer": "Khoảng 65,2% dung lượng gói tin chỉ để mang vỏ tiêu đề lặp lại (làm băng thông tăng từ 13,8 kbps lên 36,8 kbps)",
+    "explanation": "Tổng kích thước gói không nén là 60 + 32 = 92 byte; trong đó 60 / 92 = 65,2% là phần tiêu đề lặp đi lặp lại trên cả 50 gói mỗi giây.",
+    "keyTakeawayVi": "Với luồng dữ liệu giọng nói gói nhỏ, tiêu đề chưa nén nặng gấp gần hai lần phần âm thanh thực tế bên trong.",
+    "exampleVi": "Ở các khung im lặng (SID frame ~7 byte), phần tiêu đề 60 byte không nén thậm chí chiếm hơn 89% lưu lượng phát qua sóng.",
+    "distractorRationales": {
+      "Chỉ lãng phí đúng 1% vì bộ tiêu đề IPv6 chỉ nặng đúng 0,3 byte": "Sai hoàn toàn về kích thước IPv6; riêng header IPv6 cố định đã là 40 byte (320 bit), cộng UDP 8 byte và RTP 12 byte thành 60 byte.",
+      "Tiết kiệm được thêm 50% băng thông vô tuyến do bỏ qua khâu nén và giải nén ở hai đầu": "Nhầm chi phí CPU xử lý với băng thông sóng vô tuyến; bỏ nén buộc sóng vô tuyến phải phát gấp 2,67 lần số bit.",
+      "Lãng phí 0% vì mạng di động miễn phí toàn bộ dung lượng cho tiêu đề IP": "Sai vật lý truyền dẫn: bộ phát vô tuyến phải điều chế và truyền phát từng bit thật của tiêu đề qua tài nguyên phổ tần chung."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-063-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-063",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Tại sao chuẩn nén tiêu đề ROHC có thể thu gọn phần vỏ IPv6/UDP/RTP từ 60 byte xuống chỉ còn khoảng 1 đến 3 byte mà hoàn toàn không làm biến dạng hay mất mát dù chỉ một bit dữ liệu âm thanh?",
+    "options": [
+      "Vì các trường tĩnh như địa chỉ IP nguồn, đích và số cổng UDP không đổi suốt cuộc gọi, còn số thứ tự và dấu thời gian RTP tăng tuyến tính đều nên hai đầu liên kết lưu ngữ cảnh và chỉ truyền sai khác",
+      "Vì ROHC nén mạnh tệp âm thanh từ 32 byte xuống 1 byte bằng thuật toán MP3 rồi nhét vào tiêu đề",
+      "Vì trạm phát sóng xóa bỏ hoàn toàn địa chỉ IP người nhận và phát ngẫu nhiên tới mọi điện thoại trong tỉnh",
+      "Vì điện thoại chỉ gửi một gói tiêu đề mỗi giờ rồi tự phát tiếng nói giả lập bằng AI cho thời gian còn lại"
+    ],
+    "correctAnswer": "Vì các trường tĩnh như địa chỉ IP nguồn, đích và số cổng UDP không đổi suốt cuộc gọi, còn số thứ tự và dấu thời gian RTP tăng tuyến tính đều nên hai đầu liên kết lưu ngữ cảnh và chỉ truyền sai khác",
+    "explanation": "ROHC là thuật toán nén không mất dữ liệu riêng cho các trường tiêu đề giao thức có độ dư thừa cao theo thời gian dọc một luồng VoIP/VoLTE liên tục.",
+    "keyTakeawayVi": "ROHC loại bỏ sự lặp lại dư thừa của địa chỉ cố định trên chặng không dây, hoàn toàn tách biệt khỏi dữ liệu âm thanh payload.",
+    "exampleVi": "Sau vài gói thiết lập ngữ cảnh đầu tiên, điện thoại chỉ cần gửi 1 đến 3 byte định danh luồng kèm mã kiểm tra CRC ở chặng radio.",
+    "distractorRationales": {
+      "Vì ROHC nén mạnh tệp âm thanh từ 32 byte xuống 1 byte bằng thuật toán MP3 rồi nhét vào tiêu đề": "Sai hoàn toàn; ROHC không bao giờ động chạm hay nén lại phần payload âm thanh của codec AMR-WB.",
+      "Vì trạm phát sóng xóa bỏ hoàn toàn địa chỉ IP người nhận và phát ngẫu nhiên tới mọi điện thoại trong tỉnh": "Sai; trạm phát sóng vẫn khôi phục chính xác 100% toàn bộ tiêu đề IP/UDP/RTP 60 byte trước khi chuyển gói lên mạng lõi.",
+      "Vì điện thoại chỉ gửi một gói tiêu đề mỗi giờ rồi tự phát tiếng nói giả lập bằng AI cho thời gian còn lại": "Sai hoàn toàn về giao thức thời gian thực 20 ms của VoLTE/VoNR."
+    },
+    "sourceId": "src-rfc-ietf"
+  },
+  {
+    "id": "quiz-wi-23-063-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-063",
+    "conceptId": "con-20-18",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Nếu muốn tránh tốn 65% tiêu đề mạng khi tắt ROHC, tại sao kỹ sư viễn thông KHÔNG giải quyết đơn giản bằng cách gom 10 khung thoại 20 ms thành một gói lớn mỗi 200 ms mới gửi đi một lần?",
+    "options": [
+      "Gom 200 ms âm thanh vào một gói làm tăng trực tiếp thêm 180 ms độ trễ một chiều (cộng 360 ms hai chiều), phá hỏng giao tiếp tự nhiên gây nói chèn và mất đồng loạt 0,2 giây tiếng nếu rớt 1 gói",
+      "Vì chuẩn Ethernet và mạng 4G cấm hoàn toàn mọi gói tin có kích thước dữ liệu lớn hơn 50 byte",
+      "Vì tốc độ ánh sáng khi truyền gói tin lớn hơn 100 byte chậm đi gấp 10 lần trong chân không",
+      "Vì loa điện thoại không thể phát ra đoạn âm thanh nào dài hơn 20 mili-giây một lần"
+    ],
+    "correctAnswer": "Gom 200 ms âm thanh vào một gói làm tăng trực tiếp thêm 180 ms độ trễ một chiều (cộng 360 ms hai chiều), phá hỏng giao tiếp tự nhiên gây nói chèn và mất đồng loạt 0,2 giây tiếng nếu rớt 1 gói",
+    "explanation": "Độ trễ tích tụ gói tin (packetization delay) + độ trễ truyền dẫn làm tổng vòng lặp vượt ngưỡng 150 đến 250 ms của tai người, đồng thời mất một gói lớn xóa sạch một âm tiết dài thay vì chỉ rớt nhẹ 20 ms dễ nội suy bù lại.",
+    "keyTakeawayVi": "Không thể gom gói thoại quá lớn vì sẽ phá hủy độ trễ thời gian thực; chỉ có nén tiêu đề ROHC mới giữ được cả gói 20 ms mượt lẫn hiệu suất phổ tần.",
+    "exampleVi": "Trong khi đó với truyền video thu sẵn hay tải tệp (MTU 1.500 byte), tiêu đề 60 byte chỉ chiếm 4% nên ít cần tới ROHC.",
+    "distractorRationales": {
+      "Vì chuẩn Ethernet và mạng 4G cấm hoàn toàn mọi gói tin có kích thước dữ liệu lớn hơn 50 byte": "Sai hoàn toàn; kích thước MTU chuẩn của mạng IP/Ethernet lên tới 1.500 byte.",
+      "Vì tốc độ ánh sáng khi truyền gói tin lớn hơn 100 byte chậm đi gấp 10 lần trong chân không": "Sai vật lý: mọi gói tin đều truyền ở tốc độ sóng điện từ hay ánh sáng không phụ thuộc dung lượng nội dung.",
+      "Vì loa điện thoại không thể phát ra đoạn âm thanh nào dài hơn 20 mili-giây một lần": "Sai; loa phát sóng âm liên tục nhờ bộ đệm DAC; giới hạn 20 ms nằm ở ngưỡng chịu đựng độ trễ đối thoại tương tác."
+    },
+    "sourceId": "src-wi-29"
+  },
+  {
+    "id": "quiz-wi-23-064-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-064",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Dù bản thân lõi sợi thủy tinh không dẫn điện và miễn nhiễm từ trường, điểm yếu nào trên tuyến cáp quang xuyên đại dương khiến nó vẫn bị tổn thương trước siêu bão từ mặt trời cấp Carrington?",
+    "options": [
+      "Đường dây ống đồng chạy dọc thân cáp để cấp điện cao áp 10 đến 15 kV cho các trạm lặp khuếch đại ánh sáng (repeater) đặt cách đều mỗi 60 đến 80 km dưới đáy biển",
+      "Lớp vỏ nhựa bảo vệ bên ngoài tự tan chảy do không khí bão từ thổi thẳng xuống đáy biển sâu 5.000 m",
+      "Hạt photon ánh sáng truyền trong sợi thủy tinh bị nam châm Trái Đất hút làm chệch ra khỏi lõi cáp",
+      "Nước biển nhiễm từ đóng băng đặc kín toàn bộ vùng biển quanh đường cáp"
+    ],
+    "correctAnswer": "Đường dây ống đồng chạy dọc thân cáp để cấp điện cao áp 10 đến 15 kV cho các trạm lặp khuếch đại ánh sáng (repeater) đặt cách đều mỗi 60 đến 80 km dưới đáy biển",
+    "explanation": "Để truyền ánh sáng vượt đại dương dài hàng nghìn km, cứ mỗi ~70 km cáp phải có một cụm lặp EDFA dùng laser bán dẫn nuôi bởi đường dây đồng cao áp nối hai bờ. Dòng cảm ứng địa từ GIC tác động thẳng vào mạch đồng này.",
+    "keyTakeawayVi": "Tử huyệt bão từ của cáp quang biển nằm ở dây đồng cấp nguồn cho trạm lặp quang học chứ không phải bản thân sợi thủy tinh.",
+    "exampleVi": "Suy hao 0,17 dB/km làm ánh sáng tắt ngấm sau ~206 km nếu các trạm lặp EDFA mất nguồn hoạt động.",
+    "distractorRationales": {
+      "Lớp vỏ nhựa bảo vệ bên ngoài tự tan chảy do không khí bão từ thổi thẳng xuống đáy biển sâu 5.000 m": "Sai; bão từ là biến thiên trường điện từ chứ không phải luồng khí nóng thổi xuống đáy đại dương.",
+      "Hạt photon ánh sáng truyền trong sợi thủy tinh bị nam châm Trái Đất hút làm chệch ra khỏi lõi cáp": "Sai vật lý cơ bản: photon không mang điện tích nên từ trường Trái Đất không thể bẻ cong quỹ đạo ánh sáng đi trong sợi quang.",
+      "Nước biển nhiễm từ đóng băng đặc kín toàn bộ vùng biển quanh đường cáp": "Sai hoàn toàn về nhiệt động lực học và địa từ học."
+    },
+    "sourceId": "src-noaa-atmosphere",
+    "assetId": "diag-wi-182-miyake-solar-storm-gic"
+  },
+  {
+    "id": "quiz-wi-23-064-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-064",
+    "conceptId": "con-20-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao cùng một cơn bão từ mặt trời, các tuyến cáp vượt Bắc Đại Tây Dương (Mỹ sang Anh) lại có nguy cơ cảm ứng điện áp GIC vượt ngưỡng lớn hơn hẳn các tuyến cáp nối vùng xích đạo?",
+    "options": [
+      "Cường độ trường điện cảm ứng địa từ dB/dt cực đại tập trung ở vành đai vĩ độ trung và cao (50 đến 65 độ), tích phân trên hàng nghìn km dây đồng tạo suất điện động cộng dồn lên hàng chục kV",
+      "Vì nước biển ở vùng xích đạo hoàn toàn cách điện không dẫn được sóng điện từ",
+      "Vì các tuyến cáp vùng Bắc Đại Tây Dương không bọc vỏ đồng mà truyền bằng dây điện trần",
+      "Vì tại vùng Bắc Đại Tây Dương Mặt Trời nằm cách Trái Đất gần hơn chỉ còn một nửa khoảng cách"
+    ],
+    "correctAnswer": "Cường độ trường điện cảm ứng địa từ dB/dt cực đại tập trung ở vành đai vĩ độ trung và cao (50 đến 65 độ), tích phân trên hàng nghìn km dây đồng tạo suất điện động cộng dồn lên hàng chục kV",
+    "explanation": "Các dòng điện cực quang (auroral electrojets) biến thiên mạnh nhất tại vĩ độ cao làm cảm ứng 5 đến 20 V/km trên vùng thềm lục địa tiếp bờ. Tích hợp qua 6.000 km cáp đẩy điện áp tổng vượt mức thiết kế ~15 kV của trạm lặp và PFE.",
+    "keyTakeawayVi": "Vĩ độ cao và chiều dài dây đồng hàng nghìn kilomet khuếch đại suất điện động cảm ứng GIC lên hàng chục kilovolt.",
+    "exampleVi": "Ước lượng trên cáp 6.000 km cho suất điện động GIC ~18 kV, cộng chồng vào nguồn PFE 15 kV lên ~33 kV.",
+    "distractorRationales": {
+      "Vì nước biển ở vùng xích đạo hoàn toàn cách điện không dẫn được sóng điện từ": "Sai vì độ dẫn điện của nước biển ấm vùng xích đạo thậm chí còn hơi cao hơn nước biển lạnh vùng cực.",
+      "Vì các tuyến cáp vùng Bắc Đại Tây Dương không bọc vỏ đồng mà truyền bằng dây điện trần": "Sai; mọi tuyến cáp xuyên đại dương đều dùng dây đồng bọc polyethylene cách điện cao áp.",
+      "Vì tại vùng Bắc Đại Tây Dương Mặt Trời nằm cách Trái Đất gần hơn chỉ còn một nửa khoảng cách": "Sai thiên văn nghiêm trọng: bán kính Trái Đất (~6.371 km) không đáng kể so với 150 triệu km từ Trái Đất tới Mặt Trời."
+    },
+    "sourceId": "src-nasa-science"
+  },
+  {
+    "id": "quiz-wi-23-064-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-064",
+    "conceptId": "con-20-25",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Giả sử nhiều bộ lặp khuếch đại quang dưới đáy biển sâu 4.000 m bị đánh hỏng đồng loạt sau bão từ mặt trời, nút thắt nào khiến thế giới không thể khôi phục Internet liên lục địa trong vài ngày?",
+    "options": [
+      "Trên toàn cầu chỉ có khoảng 60 đến 70 tàu sửa cáp chuyên dụng, mỗi thao tác dò câu cáp ở độ sâu 4 km, thay trạm lặp và hàn sợi quang mất từ 1 đến 3 tuần cho riêng một điểm hỏng",
+      "Vì không một công ty nào trên Trái Đất biết cách chế tạo lại bóng đèn laser bước sóng 1550 nm",
+      "Vì thủy tinh cáp quang biến thành vật liệu phóng xạ không thể chạm tay vào trong suốt 100 năm",
+      "Vì vệ tinh LEO hoàn toàn thay thế được ngay lập tức 100% dung lượng 400 Tbps cáp quang biển chỉ với 10 vệ tinh dự phòng"
+    ],
+    "correctAnswer": "Trên toàn cầu chỉ có khoảng 60 đến 70 tàu sửa cáp chuyên dụng, mỗi thao tác dò câu cáp ở độ sâu 4 km, thay trạm lặp và hàn sợi quang mất từ 1 đến 3 tuần cho riêng một điểm hỏng",
+    "explanation": "Kéo cáp nặng ở đáy biển sâu lên boong tàu giữa thời tiết đại dương, hàn phòng sạch từng sợi quang siêu mảnh, niêm phong vỏ titan chịu áp suất và thả lại không thể thực hiện nhanh; sự cố nhiều tuyến cùng lúc gây tắc hàng đợi sửa chữa kéo dài nhiều tháng.",
+    "keyTakeawayVi": "Hậu cần hạn chế của đội tàu sửa cáp đáy sâu khiến sự cố hỏng phần cứng nhiều tuyến cáp biển cùng lúc mất hàng tháng khắc phục.",
+    "exampleVi": "Trong lúc chờ sửa cáp, Internet nội địa vùng xích đạo và nội lục địa ít bị tác động hơn nhiều so với kết nối xuyên Bắc Đại Tây Dương.",
+    "distractorRationales": {
+      "Vì không một công ty nào trên Trái Đất biết cách chế tạo lại bóng đèn laser bước sóng 1550 nm": "Sai; các nhà sản xuất linh kiện viễn thông luôn giữ lượng cụm lặp và cáp dự phòng (spares) sẵn trong kho tại các cảng.",
+      "Vì thủy tinh cáp quang biến thành vật liệu phóng xạ không thể chạm tay vào trong suốt 100 năm": "Sai hoàn toàn về vật lý: bão từ điện trường cảm ứng tuyệt đối không tạo ra đồng vị phóng xạ.",
+      "Vì vệ tinh LEO hoàn toàn thay thế được ngay lập tức 100% dung lượng 400 Tbps cáp quang biển chỉ với 10 vệ tinh dự phòng": "Sai bội số dung lượng hơn trăm lần: toàn bộ hệ thống vệ tinh hiện đại cộng lại mới gánh được một phần nhỏ tổng băng thông liên lục địa của mạng cáp quang biển."
+    },
+    "sourceId": "src-wi-29"
+  },
+  {
+    "id": "quiz-wi-23-065-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-065",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi chuyển phân phối tệp trang web tĩnh dung lượng 4 MB tới 10.000 người xem cùng lúc sang mạng P2P ngang hàng (mỗi trình duyệt góp 10 Mbps upload), thời gian cả 10.000 người tải xong thay đổi như thế nào so với máy chủ 100 Mbps tập trung?",
+    "options": [
+      "Giảm từ khoảng 53 phút xếp hàng tập trung xuống chỉ còn khoảng 4 đến 6 giây nhờ tổng băng thông phát lại của cả đám đông nở rộng theo số lượng người dùng",
+      "Tăng vọt từ 5 giây lên 53 phút vì các trình duyệt tự cản trở luồng sóng lẫn nhau",
+      "Không đổi ở mức 53 phút vì băng thông tối đa vẫn bị kìm chặt bởi đường truyền 100 Mbps của tác giả ban đầu",
+      "Cả 10.000 người nhận xong đồng thời trong 0 mili-giây không cần dùng mạng Internet"
+    ],
+    "correctAnswer": "Giảm từ khoảng 53 phút xếp hàng tập trung xuống chỉ còn khoảng 4 đến 6 giây nhờ tổng băng thông phát lại của cả đám đông nở rộng theo số lượng người dùng",
+    "explanation": "Trong P2P chia mảnh (swarm), tốc độ tối đa hội tụ về min(tổng upload/N) = F/u_c = 32 Mbit / 10 Mbps ~ 3,2 giây cộng thời gian khởi động cây ~1 đến 3 giây, bất kể N tăng từ 1.000 lên 10.000 người.",
+    "keyTakeawayVi": "Kiến trúc P2P giải phóng nút cổ chai máy chủ gốc đối với dữ liệu tĩnh càng đông người xem cùng lúc.",
+    "exampleVi": "Đây chính là lý do các bản cập nhật hệ điều hành hoặc truyền hình trực tiếp lai hỗ trợ P2P giảm mạnh hóa đơn CDN ở đỉnh lưu lượng.",
+    "distractorRationales": {
+      "Tăng vọt từ 5 giây lên 53 phút vì các trình duyệt tự cản trở luồng sóng lẫn nhau": "Ngược hoàn toàn với định luật phân phối chia mảnh P2P trên hạ tầng chuyển mạch gói có dây.",
+      "Không đổi ở mức 53 phút vì băng thông tối đa vẫn bị kìm chặt bởi đường truyền 100 Mbps của tác giả ban đầu": "Sai vì tác giả chỉ phát mảnh dữ liệu một số lần đầu cho một nhóm người ban đầu, sau đó 10.000 máy tự truyền chéo cho nhau.",
+      "Cả 10.000 người nhận xong đồng thời trong 0 mili-giây không cần dùng mạng Internet": "Phi lý về vật lý; dữ liệu 4 MB vẫn mất vài giây di chuyển qua băng thông upload thực của người dùng."
+    },
+    "sourceId": "src-v12-60",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-065-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-065",
+    "conceptId": "con-20-25",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong kiến trúc Web P2P thuần túy không có máy chủ trung tâm lưu trữ, hiện tượng nào khiến một bài viết chuyên sâu hay tài liệu ít người đọc biến mất hoàn toàn khỏi Internet?",
+    "options": [
+      "Lỗi vắng người giữ hạt giống (zero-seeder problem): khi toàn bộ những người dùng cuối cùng đang mở trang đó đồng loạt tắt trình duyệt, không còn máy nào trên mạng nắm mảnh dữ liệu để phát tiếp",
+      "Thuật toán mã băm SHA-256 tự động xóa mọi tệp có dung lượng nhỏ hơn 10 MB sau 24 giờ",
+      "Cáp quang tự xóa địa chỉ của các trang web ít người bấm để tiết kiệm bộ nhớ cho router",
+      "Hệ thống tên miền DNS cấm các tệp văn bản chạy trên kết nối WebRTC ngang hàng"
+    ],
+    "correctAnswer": "Lỗi vắng người giữ hạt giống (zero-seeder problem): khi toàn bộ những người dùng cuối cùng đang mở trang đó đồng loạt tắt trình duyệt, không còn máy nào trên mạng nắm mảnh dữ liệu để phát tiếp",
+    "explanation": "P2P thuần chỉ lưu tạm dữ liệu trên máy người đang mở hoặc có chủ đích giữ lâu dài. Nội dung ít phổ biến nhanh chóng mất hết người giữ (0 seeder) trừ phi thuê các máy chủ ghim (pinning servers) trả phí giữ hộ 24/7.",
+    "keyTakeawayVi": "Web P2P không miễn phí hoàn toàn: nội dung dài đuôi (long-tail) vẫn cần máy chủ ghim thường trực nếu không muốn bốc hơi.",
+    "exampleVi": "Trong thực tế, hầu hết dự án IPFS vẫn dựa vào các dịch vụ pinning thương mại đặt trên đám mây để bảo đảm độ sẵn sàng 24/7.",
+    "distractorRationales": {
+      "Thuật toán mã băm SHA-256 tự động xóa mọi tệp có dung lượng nhỏ hơn 10 MB sau 24 giờ": "Sai; hàm băm chỉ sinh chuỗi chữ ký kiểm tra tính toàn vẹn chứ không thể tự xóa dữ liệu.",
+      "Cáp quang tự xóa địa chỉ của các trang web ít người bấm để tiết kiệm bộ nhớ cho router": "Sai hoàn toàn; router chỉ định tuyến địa chỉ IP chứ không lưu bảng liệt kê tệp tài liệu P2P.",
+      "Hệ thống tên miền DNS cấm các tệp văn bản chạy trên kết nối WebRTC ngang hàng": "Sai; kết nối WebRTC cho phép truyền cả văn bản, JSON và tệp nhị phân tự do qua DataChannel."
+    },
+    "sourceId": "src-w3c-web"
+  },
+  {
+    "id": "quiz-wi-23-065-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-065",
+    "conceptId": "con-20-26",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Ngoài rủi ro hao pin điện thoại và mất dữ liệu khi thiếu seeder, điểm yếu nghiêm trọng về bảo mật và quyền riêng tư của kiến trúc trình duyệt tải web ngang hàng (P2P) trực tiếp là gì?",
+    "options": [
+      "Để kết nối trực tiếp, trình duyệt phải trao đổi địa chỉ IP thật với hàng loạt máy lạ trên mạng và buộc xác thực mã băm mật mã từng mảnh tệp chống mã độc chèn lén",
+      "Trình duyệt P2P tự động công khai toàn bộ mật khẩu tài khoản Facebook của người dùng vào gói tin định tuyến",
+      "Bất kỳ ai xem trang web cũng bị xóa mất hệ điều hành trên máy ngay khi mở tab đầu tiên",
+      "Mạng P2P buộc mọi người dùng phải trả phí bản quyền theo từng byte cho các trình duyệt khác"
+    ],
+    "correctAnswer": "Để kết nối trực tiếp, trình duyệt phải trao đổi địa chỉ IP thật với hàng loạt máy lạ trên mạng và buộc xác thực mã băm mật mã từng mảnh tệp chống mã độc chèn lén",
+    "explanation": "Kết nối WebRTC trực tiếp (ngoại trừ chạy qua relay TURN tập trung) để lộ IP thực của bạn cho hàng trăm peer đang cùng xem nội dung đó. Đồng thời máy lạ không đáng tin có thể gửi mã HTML/JS độc hại nếu thiếu cây băm Merkle DAG kiểm chứng từng mảnh.",
+    "keyTakeawayVi": "Web P2P làm lộ địa chỉ IP thật giữa người dùng với nhau và buộc phải xác thực băm mật mã chống giả mạo tệp.",
+    "exampleVi": "Đây là lý do các trang ngân hàng, thương mại điện tử và hồ sơ y tế không bao giờ dùng P2P trực tiếp giữa người dùng lạ.",
+    "distractorRationales": {
+      "Trình duyệt P2P tự động công khai toàn bộ mật khẩu tài khoản Facebook của người dùng vào gói tin định tuyến": "Sai; chính sách cùng nguồn gốc (Same-Origin Policy) và lưu trữ cục bộ tách biệt hoàn toàn dữ liệu tài khoản riêng khỏi mảnh tệp chia sẻ.",
+      "Bất kỳ ai xem trang web cũng bị xóa mất hệ điều hành trên máy ngay khi mở tab đầu tiên": "Thổi phồng vô căn cứ; sandbox trình duyệt vẫn ngăn trang web truy cập xóa tệp hệ điều hành.",
+      "Mạng P2P buộc mọi người dùng phải trả phí bản quyền theo từng byte cho các trình duyệt khác": "Sai; giao thức ngang hàng WebRTC/IPFS tiêu chuẩn hoàn toàn không chứa cơ chế tính tiền theo byte."
+    },
+    "sourceId": "src-w3c-web"
+  },
+  {
+    "id": "quiz-wi-23-066-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-066",
+    "conceptId": "con-20-22",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Định luật vật lý nền tảng nào bảo đảm hai trạm mặt đất đồng bộ khóa qua các cặp photon vướng víu có thể phát hiện kẻ nghe lén chặn đọc photon trên đường truyền từ vệ tinh?",
+    "options": [
+      "Định lý bất khả sao chép (No-Cloning Theorem): không thể sao chép lén một trạng thái lượng tử chưa biết mà không phá vỡ vướng víu làm tăng vọt tỷ lệ bit lỗi QBER ở hai đầu nhận",
+      "Định luật hấp dẫn Newton giữ chặt các photon chỉ đi tới đúng kính thiên văn nào trả nhiều tiền nhất",
+      "Định luật Ohm tăng điện trở khí quyển lên vô cực ngay khi có vệ tinh do thám bay ngang qua",
+      "Tia laser lượng tử tự động phát nổ phá hủy hoàn toàn đĩa cứng của kẻ nghe lén từ khoảng cách 1.000 km"
+    ],
+    "correctAnswer": "Định lý bất khả sao chép (No-Cloning Theorem): không thể sao chép lén một trạng thái lượng tử chưa biết mà không phá vỡ vướng víu làm tăng vọt tỷ lệ bit lỗi QBER ở hai đầu nhận",
+    "explanation": "Kẻ nghe lén Eve không thể trích xuất bản sao hoàn hảo của trạng thái phân cực photon vướng víu đang bay. Phép đo can thiệp buộc trạng thái sụp đổ và để lại dấu vết thống kê làm QBER tăng mạnh (từ ~2% lên 25%).",
+    "keyTakeawayVi": "QKD không ngăn nổi kẻ nghe lén nhìn photon mà phát hiện tức thì hành vi đo lén nhờ làm hỏng trạng thái vướng víu lượng tử.",
+    "exampleVi": "Giao thức E91 kiểm tra vi phạm bất đẳng thức Bell thậm chí cho phép phát hiện gian lận ngay cả khi không tin tưởng bản thân vệ tinh phát.",
+    "distractorRationales": {
+      "Định luật hấp dẫn Newton giữ chặt các photon chỉ đi tới đúng kính thiên văn nào trả nhiều tiền nhất": "Sai hoàn toàn về vật lý; lực hấp dẫn không phân biệt mục đích thương mại và tác dụng cực nhỏ lên quỹ đạo ánh sáng ở vệ tinh LEO.",
+      "Định luật Ohm tăng điện trở khí quyển lên vô cực ngay khi có vệ tinh do thám bay ngang qua": "Sai vật lý hoàn toàn; khí quyển không thay đổi điện trở theo vệ tinh do thám hay truyền photon.",
+      "Tia laser lượng tử tự động phát nổ phá hủy hoàn toàn đĩa cứng của kẻ nghe lén từ khoảng cách 1.000 km": "Hoang đường kiểu phim viễn tưởng; nguồn phát đơn photon có công suất yếu hơn cả tia đèn pin siêu nhỏ nhiều triệu lần."
+    },
+    "sourceId": "src-wi-145",
+    "assetId": "diag-wi-143-shor-quantum-vs-post-quantum"
+  },
+  {
+    "id": "quiz-wi-23-066-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-066",
+    "conceptId": "con-20-23",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Tại sao hệ thống đồng bộ khóa vướng víu qua vệ tinh cách 1.000 km vẫn đủ hữu ích ở tốc độ chỉ vài kilobit mỗi giây (kbps), dù không thể dùng mã hóa từng bit trực tiếp cho lưu lượng video hàng gigabit/s?",
+    "options": [
+      "Vì tốc độ vài kbps thừa sức cấp liên tục hàng chục khóa đối xứng AES-256 (chỉ nặng 256 bit/khóa) mỗi giây để mã hóa dữ liệu băng rộng truyền trên cáp quang thường",
+      "Vì một bit lượng tử chứa lượng thông tin bằng đúng 1 gigabyte dữ liệu cổ điển sau khi giải nén",
+      "Vì máy tính chỉ dùng duy nhất một khóa 1 bit trong suốt 50 năm nên không cần tốc độ cao",
+      "Vì tất cả video đều tự động biến đổi thành mật khẩu dài 100 byte khi dùng QKD"
+    ],
+    "correctAnswer": "Vì tốc độ vài kbps thừa sức cấp liên tục hàng chục khóa đối xứng AES-256 (chỉ nặng 256 bit/khóa) mỗi giây để mã hóa dữ liệu băng rộng truyền trên cáp quang thường",
+    "explanation": "Mã hóa đối xứng AES-256 an toàn trước cả máy tính lượng tử (thuật toán Grover chỉ giảm hiệu quả xuống tương đương 128 bit an toàn). Dùng QKD xoay vòng khóa AES mới liên tục mỗi giây giải quyết hoàn toàn khâu trao đổi khóa ban đầu.",
+    "keyTakeawayVi": "QKD vệ tinh đóng vai trò cấp khóa AES mới liên tục ở tốc độ kbps chứ không thay cáp quang tải trực tiếp dữ liệu lớn.",
+    "exampleVi": "Với nguồn phát 10^9 cặp/s chịu suy hao -60 dB hai nhánh, tốc độ khóa sạch ~1 đến 5 kbps dư sức cấp hơn 10 khóa AES-256 mỗi giây.",
+    "distractorRationales": {
+      "Vì một bit lượng tử chứa lượng thông tin bằng đúng 1 gigabyte dữ liệu cổ điển sau khi giải nén": "Sai; theo giới hạn Holevo, mỗi qubit độc lập truyền tối đa không quá 1 bit thông tin cổ điển (2 bit nếu dùng siêu mã hóa đặc biệt cần sẵn cặp rối).",
+      "Vì máy tính chỉ dùng duy nhất một khóa 1 bit trong suốt 50 năm nên không cần tốc độ cao": "Sai hoàn toàn; khóa 1 bit đoán trúng ngay 50% từ lần thử đầu tiên.",
+      "Vì tất cả video đều tự động biến đổi thành mật khẩu dài 100 byte khi dùng QKD": "Sai; dung lượng video vẫn giữ nguyên hàng chục megabit/giây trên đường cáp quang cổ điển."
+    },
+    "sourceId": "src-wi-153"
+  },
+  {
+    "id": "quiz-wi-23-066-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-066",
+    "conceptId": "con-20-24",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "So với việc triển khai mật mã hậu lượng tử (PQC theo chuẩn NIST FIPS 203/204/205) chạy phần mềm thuần trên Internet, hai hạn chế thực tế nào ngăn cản QKD qua vệ tinh thay thế hoàn toàn hạ tầng mật mã toàn cầu?",
+    "options": [
+      "Phụ thuộc thời tiết mây mù/ban ngày và chi phí kính thiên văn mặt đất, đồng thời vẫn bắt buộc dùng xác thực cổ điển hoặc hậu lượng tử cho kênh so khớp cơ sở và chống lỗ hổng phần cứng làm mù bộ đếm photon",
+      "Vì PQC sử dụng lỗ hổng phần cứng vật lý còn QKD lại miễn phí hoàn toàn trên mọi chiếc điện thoại di động không cần kính thu",
+      "Vì QKD vệ tinh chỉ truyền được ở khoảng cách tối đa 5 mét giữa hai tòa nhà",
+      "Vì mọi máy tính lượng tử trong tương lai có thể giải mã tức thời khóa AES-256 trong 1 nano-giây"
+    ],
+    "correctAnswer": "Phụ thuộc thời tiết mây mù/ban ngày và chi phí kính thiên văn mặt đất, đồng thời vẫn bắt buộc dùng xác thực cổ điển hoặc hậu lượng tử cho kênh so khớp cơ sở và chống lỗ hổng phần cứng làm mù bộ đếm photon",
+    "explanation": "PQC thuần phần mềm chạy được trên hàng tỷ thiết bị bất kể mây bão hay ngày đêm. QKD vẫn đòi hỏi kênh cổ điển có xác thực mạnh chống kẻ đứng giữa và cẩn trọng với tấn công kênh kề lên phần cứng cảm biến quang học.",
+    "keyTakeawayVi": "QKD vệ tinh và PQC bổ trợ theo phân khúc: PQC phủ sóng toàn cầu bằng phần mềm, còn QKD phục vụ đường trục đặc thù đòi hỏi bảo mật vật lý tối đa.",
+    "exampleVi": "Khi bầu trời âm u nhiều mây, suy hao quang tăng thêm 15 đến 30 dB làm đứt ngay cửa sổ truyền 5 phút ban đêm của vệ tinh LEO.",
+    "distractorRationales": {
+      "Vì PQC sử dụng lỗ hổng phần cứng vật lý còn QKD lại miễn phí hoàn toàn trên mọi chiếc điện thoại di động không cần kính thu": "Ngược hoàn toàn thực tế: chính QKD mới cần kính thiên văn và cảm biến đơn photon đắt đỏ làm lạnh sâu ở trạm mặt đất.",
+      "Vì QKD vệ tinh chỉ truyền được ở khoảng cách tối đa 5 mét giữa hai tòa nhà": "Sai; vệ tinh Micius đã chứng minh QKD vướng víu ở khoảng cách mặt đất hơn 1.120 km.",
+      "Vì mọi máy tính lượng tử trong tương lai có thể giải mã tức thời khóa AES-256 trong 1 nano-giây": "Sai; thuật toán Shor chỉ phá khóa công khai RSA/ECC chứ không phá được khóa đối xứng AES-256 (Grover chỉ giảm bậc xuống 2^128 phép thử, vẫn bất khả thi)."
+    },
+    "sourceId": "src-wi-153"
+  },
+  {
+    "id": "quiz-wi-23-067-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-067",
+    "conceptId": "con-20-07",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi hệ điều hành tắt hoàn toàn cơ chế cách ly bộ nhớ ảo MMU để mọi phần mềm dùng chung không gian địa chỉ vật lý, hệ quả tức thì nào xảy ra trong sử dụng máy tính hằng ngày?",
+    "options": [
+      "Bất kỳ lỗi tràn bộ đệm nhỏ nào trong một ứng dụng tầm thường cũng có thể ghi đè đánh sập toàn bộ máy tính, đồng thời mọi ứng dụng tự do đọc sạch mật khẩu và dữ liệu của tiến trình khác",
+      "Tốc độ xử lý của tất cả ứng dụng trên CPU bỗng nhiên nhanh hơn gấp 100 lần và hoàn toàn miễn nhiễm virus",
+      "Mỗi phần mềm được cấp dung lượng RAM ảo lớn vô tận hơn cả ổ cứng SSD",
+      "Trình duyệt web tự động chuyển sang không gian địa chỉ riêng an toàn gấp đôi trước đây"
+    ],
+    "correctAnswer": "Bất kỳ lỗi tràn bộ đệm nhỏ nào trong một ứng dụng tầm thường cũng có thể ghi đè đánh sập toàn bộ máy tính, đồng thời mọi ứng dụng tự do đọc sạch mật khẩu và dữ liệu của tiến trình khác",
+    "explanation": "Không có MMU và vòng bảo vệ Ring 0/Ring 3, không còn ranh giới phần cứng ngăn tiến trình A đọc ghi đè lên RAM của nhân hệ điều hành hay ứng dụng ngân hàng B.",
+    "keyTakeawayVi": "Cách ly vùng nhớ qua MMU là nền tảng kép của cả sự ổn định lẫn bảo mật máy tính đa nhiệm.",
+    "exampleVi": "Trong hệ điều hành không có bảo vệ bộ nhớ như MS-DOS cổ điển, một lỗi con trỏ nhỏ trong trình sửa văn bản làm treo cứng cả chiếc máy tính.",
+    "distractorRationales": {
+      "Tốc độ xử lý của tất cả ứng dụng trên CPU bỗng nhiên nhanh hơn gấp 100 lần và hoàn toàn miễn nhiễm virus": "Sai hoàn toàn; lợi ích tốc độ khi bỏ đổi bảng trang chỉ khoảng ~1% trong khi độ an toàn chống mã độc tụt về 0.",
+      "Mỗi phần mềm được cấp dung lượng RAM ảo lớn vô tận hơn cả ổ cứng SSD": "Sai ngược; chính bộ nhớ ảo phân trang MMU mới tạo ra được ảo giác RAM lớn và hoán trang linh hoạt; bỏ nó làm mọi app tranh giành địa chỉ vật lý cố định.",
+      "Trình duyệt web tự động chuyển sang không gian địa chỉ riêng an toàn gấp đôi trước đây": "Ngược hoàn toàn với đề bài vì tất cả tiến trình đều dùng chung một không gian địa chỉ duy nhất."
+    },
+    "sourceId": "src-wi-133",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-067-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-067",
+    "conceptId": "con-20-08",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Về mặt định lượng trên CPU hiện đại (có thẻ TLB PCID/ASID), việc giữ lớp cách ly phân trang MMU tiêu tốn khoảng bao nhiêu chi phí chuyển ngữ cảnh so với cái giá rủi ro nếu gỡ bỏ nó?",
+    "options": [
+      "Chỉ tốn khoảng 1 đến 5 micro-giây mỗi lần chuyển ngữ cảnh (khoảng ~1 đến 2% CPU ở 10.000 lần đổi ngữ cảnh/giây), trong khi bỏ nó đẩy rủi ro sập toàn máy do 1 lỗi bất kỳ lên hàng chục %",
+      "Chiếm tới 95% toàn bộ thời gian chạy của CPU chỉ để dịch địa chỉ MMU",
+      "Làm chậm mạng Internet đi 10 lần vì gói tin phải nạp lại từng trang RAM của trình duyệt",
+      "Không tốn bất kỳ một phần triệu giây nào nhưng làm hỏng phần cứng chip silicon sau 2 năm"
+    ],
+    "correctAnswer": "Chỉ tốn khoảng 1 đến 5 micro-giây mỗi lần chuyển ngữ cảnh (khoảng ~1 đến 2% CPU ở 10.000 lần đổi ngữ cảnh/giây), trong khi bỏ nó đẩy rủi ro sập toàn máy do 1 lỗi bất kỳ lên hàng chục %",
+    "explanation": "TLB phần cứng gắn thẻ PCID cho phép giữ sẵn các mục dịch địa chỉ của nhiều tiến trình mà không phải xóa sạch mỗi lần đổi tác vụ, khiến tổn thất thực tế của cách ly MMU cực nhỏ so với thảm họa sập chuỗi và mất bảo mật.",
+    "keyTakeawayVi": "Chi phí phần cứng cho cách ly MMU hiện đại rất thấp (~1% CPU), hoàn toàn không có lý do để đánh đổi sự ổn định và bảo mật hệ thống.",
+    "exampleVi": "Trong máy chủ đám mây đa thuê bao, nếu bỏ cách ly vùng nhớ, bất kỳ khách hàng thuê máy ảo nào cũng đọc được khóa bí mật của khách bên cạnh.",
+    "distractorRationales": {
+      "Chiếm tới 95% toàn bộ thời gian chạy của CPU chỉ để dịch địa chỉ MMU": "Sai hoàn toàn; TLB truy vấn song song trong 1 chu kỳ xung nhịp với tỷ lệ trúng > 98% ở hầu hết tải thông thường.",
+      "Làm chậm mạng Internet đi 10 lần vì gói tin phải nạp lại từng trang RAM của trình duyệt": "Sai; MMU chỉ dịch địa chỉ truy cập bộ nhớ RAM nội bộ CPU, không chặn tốc độ truyền cáp quang.",
+      "Không tốn bất kỳ một phần triệu giây nào nhưng làm hỏng phần cứng chip silicon sau 2 năm": "Sai hoàn toàn; việc chuyển ngữ cảnh bảng trang có chi phí thời gian cỡ micro-giây chứ không gây hao mòn vật lý silicon."
+    },
+    "sourceId": "src-wi-133"
+  },
+  {
+    "id": "quiz-wi-23-067-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-067",
+    "conceptId": "con-20-09",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Các hệ điều hành không gian địa chỉ đơn hiện đại trong phòng nghiên cứu (như Singularity hay Theseus) làm thế nào vừa bỏ được phần cứng MMU chuyển ngữ cảnh chậm mà vẫn giữ được mức độ an toàn cô lập ứng dụng?",
+    "options": [
+      "Cấm tuyệt đối mã nhị phân C/C++ tự do bên ngoài và bắt buộc mọi phần mềm biên dịch bằng ngôn ngữ an toàn kiểu bộ nhớ (như Rust hoặc C# kiểm chứng tĩnh ở lúc biên dịch)",
+      "Đòi hỏi người dùng tự cam kết viết văn bản hứa không cố ý viết tràn mảng trước khi bấm chạy phần mềm",
+      "Chạy mỗi ứng dụng trên một chiếc máy tính vật lý rời rạc khác nhau nối chung một bàn phím",
+      "Xóa hết mọi dữ liệu mật khẩu trên máy tính trước khi mở ứng dụng thứ hai"
+    ],
+    "correctAnswer": "Cấm tuyệt đối mã nhị phân C/C++ tự do bên ngoài và bắt buộc mọi phần mềm biên dịch bằng ngôn ngữ an toàn kiểu bộ nhớ (như Rust hoặc C# kiểm chứng tĩnh ở lúc biên dịch)",
+    "explanation": "Trong mô hình SASOS an toàn kiểu (Software-Isolated Processes), trình biên dịch tin cậy đóng vai trò người gác cổng toán học ở bước biên dịch thay cho MMU, nhưng bất lực nếu cho chạy tự do mã máy không kiểm chứng.",
+    "keyTakeawayVi": "Cách ly phần mềm bằng ngôn ngữ an toàn kiểu tĩnh là hướng thay thế lý thuyết duy nhất cho MMU, còn không thì phần cứng MMU luôn là bắt buộc.",
+    "exampleVi": "Ngay cả các nhân hệ điều hành hiện đại như Linux cũng ưu tiên giữ nguyên MMU kết hợp vòng đệm chia sẻ có kiểm soát như io_uring để vừa nhanh vừa an toàn.",
+    "distractorRationales": {
+      "Đòi hỏi người dùng tự cam kết viết văn bản hứa không cố ý viết tràn mảng trước khi bấm chạy phần mềm": "Lập trình không bao giờ bảo đảm an ninh dựa trên lời hứa đạo đức của lập trình viên hay kẻ tấn công.",
+      "Chạy mỗi ứng dụng trên một chiếc máy tính vật lý rời rạc khác nhau nối chung một bàn phím": "Đây là cách ly vật lý riêng máy chứ không phải hệ điều hành chung không gian địa chỉ.",
+      "Xóa hết mọi dữ liệu mật khẩu trên máy tính trước khi mở ứng dụng thứ hai": "Không khả thi và vẫn không ngăn được một ứng dụng hỏng ghi đè làm sập nhân hệ điều hành."
+    },
+    "sourceId": "src-mit-ocw"
+  },
+  {
+    "id": "quiz-wi-23-068-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-068",
+    "conceptId": "con-20-25",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi máy chủ khớp lệnh chứng khoán có lưu lượng 200.000 lệnh/s (50 MB/s) bị bộ thu gom rác đóng băng (Stop-The-World) đúng 5 giây, điều gì xảy ra với bộ đệm nhận TCP 16 MB của nhân hệ điều hành?",
+    "options": [
+      "Bộ đệm tràn nghẹt chỉ sau 0,32 giây đầu tiên (gửi tín hiệu TCP Zero Window chặn đầu vào) và bỏ lỡ cơ hội đọc tới 1 triệu tin nhắn lệnh khiến bot giao dịch ngắt kết nối hàng loạt",
+      "Nhân hệ điều hành tự động phân tích và khớp hộ toàn bộ 1 triệu lệnh chứng khoán đúng y hệt quy tắc của ứng dụng",
+      "Bộ đệm mạng tự phình to không giới hạn lên 100 TB trên ổ cứng mà không làm chậm bất kỳ giao dịch nào",
+      "Gói tin mạng tự động quay ngược chiều về ngân hàng mà không đánh rơi dữ liệu"
+    ],
+    "correctAnswer": "Bộ đệm tràn nghẹt chỉ sau 0,32 giây đầu tiên (gửi tín hiệu TCP Zero Window chặn đầu vào) và bỏ lỡ cơ hội đọc tới 1 triệu tin nhắn lệnh khiến bot giao dịch ngắt kết nối hàng loạt",
+    "explanation": "Trong 5 giây STW GC, ứng dụng không thực hiện lời gọi recv() để hút dữ liệu từ bộ đệm kernel 16 MB. Với 50 MB/s đổ vào, chỉ 16/50 = 0,32 giây sau là ống nhận bít kín.",
+    "keyTakeawayVi": "Chỉ vài trăm mili-giây ứng dụng ngừng đọc socket là đủ nhồi tràn bộ đệm mạng ở lưu lượng tài chính cao.",
+    "exampleVi": "Kể cả khi ứng dụng tỉnh lại ở giây thứ 5 với công suất xả 300k lệnh/s, nó vẫn mất thêm ít nhất 10 giây nữa mới tiêu hóa hết hàng đợi tồn đọng.",
+    "distractorRationales": {
+      "Nhân hệ điều hành tự động phân tích và khớp hộ toàn bộ 1 triệu lệnh chứng khoán đúng y hệt quy tắc của ứng dụng": "Sai hoàn toàn; tầng TCP kernel chỉ giữ nguyên dãy byte thô và hoàn toàn không biết quy tắc khớp lệnh tài chính của phần mềm.",
+      "Bộ đệm mạng tự phình to không giới hạn lên 100 TB trên ổ cứng mà không làm chậm bất kỳ giao dịch nào": "Sai; bộ đệm nhận socket (rmem_max) bị OS giới hạn chặt ở vài megabyte trong RAM để tránh hết sạch bộ nhớ máy chủ.",
+      "Gói tin mạng tự động quay ngược chiều về ngân hàng mà không đánh rơi dữ liệu": "Sai; khi quá ngưỡng chờ TCP timeout, phiên bị reset hoặc phía đặt lệnh nhận lỗi timeout gây trượt giá thị trường."
+    },
+    "sourceId": "src-v12-60",
+    "assetId": "diag-wi-203-polling-vs-hardware-interrupts"
+  },
+  {
+    "id": "quiz-wi-23-068-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-068",
+    "conceptId": "con-20-26",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Hiện tượng thảm khốc nào dễ xảy ra trong cụm máy chủ đồng thuận phân tán (Raft, Paxos, ZooKeeper) nếu một nút máy chủ chính dừng GC 5 giây trong khi ngưỡng timeout nhịp tim (heartbeat/lease) đặt là 2 giây?",
+    "options": [
+      "Split-brain dạng nút thây ma (zombie leader): cụm bầu chọn một nút chính mới sau giây thứ 2, nhưng ở giây thứ 5 nút cũ tỉnh lại vẫn tưởng hợp đồng thuê quyền của mình chưa hết hạn và tiếp tục ghi dữ liệu xung đột",
+      "Cụm máy chủ đồng thuận tự động tạm dừng cả sàn chứng khoán toàn thế giới để chờ đúng một máy chủ thu gom rác xong",
+      "Cả cụm máy chủ tự động xóa sạch dữ liệu sổ lệnh giao dịch từ 10 năm trước về trạng thái rỗng",
+      "Thời gian trên đồng hồ vật lý ở hai bên tự động lùi ngược lại 5 giây để đồng bộ bằng nhau"
+    ],
+    "correctAnswer": "Split-brain dạng nút thây ma (zombie leader): cụm bầu chọn một nút chính mới sau giây thứ 2, nhưng ở giây thứ 5 nút cũ tỉnh lại vẫn tưởng hợp đồng thuê quyền của mình chưa hết hạn và tiếp tục ghi dữ liệu xung đột",
+    "explanation": "Trong khoảng dừng STW, nút chính không thấy 5 giây đã trôi qua giữa hai dòng lệnh kiểm tra thời hạn (check lease -> write data). Vì vậy cần thêm Fencing Token đơn điệu tăng ở tầng lưu trữ để từ chối nút cũ tỉnh dậy.",
+    "keyTakeawayVi": "Stop-The-World GC pause là tác nhân kinh điển gây lỗi hết hạn hợp đồng đồng thuận và split-brain trong hệ phân tán.",
+    "exampleVi": "Đây là lý do thuật toán đồng thuận thực tế không thể chỉ dựa vào giả định đồng hồ cục bộ nếu tiến trình có thể bị đóng băng tùy ý.",
+    "distractorRationales": {
+      "Cụm máy chủ đồng thuận tự động tạm dừng cả sàn chứng khoán toàn thế giới để chờ đúng một máy chủ thu gom rác xong": "Ngược lại; mục tiêu của cụm đồng thuận chịu lỗi (high availability) là phát hiện nút chậm/chết sau ~2 giây để chuyển sang nút dự phòng nhanh nhất có thể.",
+      "Cả cụm máy chủ tự động xóa sạch dữ liệu sổ lệnh giao dịch từ 10 năm trước về trạng thái rỗng": "Sai hoàn toàn; Raft/Paxos bảo toàn nhật ký bền vững trước khi chuyển lãnh đạo chứ không xóa dữ liệu cũ.",
+      "Thời gian trên đồng hồ vật lý ở hai bên tự động lùi ngược lại 5 giây để đồng bộ bằng nhau": "Không thể thực hiện về mặt vật lý; chính sự lệch nhịp cảm nhận thời gian của tiến trình đóng băng gây ra tai nạn zombie leader."
+    },
+    "sourceId": "src-v12-60"
+  },
+  {
+    "id": "quiz-wi-23-068-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-068",
+    "conceptId": "con-20-07",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Các hệ thống tài chính khớp lệnh siêu nhanh ngoài thực tế dùng kỹ thuật phần mềm nào để triệt tiêu hoàn toàn nguy cơ gặp cú dừng thu gom rác nhiều giây mà vẫn giữ thông lượng hàng triệu lệnh/s?",
+    "options": [
+      "Dùng ngôn ngữ không có GC (C++/Rust) hoặc kiến trúc Zero-Allocation với vùng đệm vòng tái sử dụng đối tượng cố định (như LMAX Disruptor) để không bao giờ sinh rác bộ nhớ",
+      "Mua RAM dung lượng lớn hơn 100 TB và không bao giờ tắt máy hay dọn bộ nhớ suốt cả năm",
+      "Viết lại toàn bộ phần mềm sàn chứng khoán bằng mã thông dịch chạy chậm đi 100 lần cho ít giao dịch hơn",
+      "Bắt buộc mọi khách hàng chứng khoán gọi điện đọc lệnh trực tiếp cho nhân viên gõ tay"
+    ],
+    "correctAnswer": "Dùng ngôn ngữ không có GC (C++/Rust) hoặc kiến trúc Zero-Allocation với vùng đệm vòng tái sử dụng đối tượng cố định (như LMAX Disruptor) để không bao giờ sinh rác bộ nhớ",
+    "explanation": "Khi không cấp phát đối tượng rác mới trên heap trong vòng lặp khớp lệnh (pre-allocated Ring Buffer / Off-heap arena), tốc độ dồn rác gần bằng không nên GC không bao giờ phải kích hoạt Stop-The-World, giữ độ trễ 99,99% ổn định ở mức chục micro-giây.",
+    "keyTakeawayVi": "Kiến trúc không cấp phát rác (Zero-Allocation) hoặc dùng ngôn ngữ kiểm soát bộ nhớ tường minh loại bỏ tận gốc bẫy độ trễ STW GC.",
+    "exampleVi": "Kết hợp với GC song song thế hệ mới như ZGC/Shenandoah ở các dịch vụ phụ giúp triệt tiêu hầu hết cú sốc dừng trên JVM.",
+    "distractorRationales": {
+      "Mua RAM dung lượng lớn hơn 100 TB và không bao giờ tắt máy hay dọn bộ nhớ suốt cả năm": "Rất nguy hiểm: nếu vẫn tiếp tục sinh rác mà tắt thu gom rác (Epsilon GC), ngay cả bộ nhớ khổng lồ cũng sẽ tràn cạn dẫn đến sập OutOfMemoryError giữa phiên giao dịch.",
+      "Viết lại toàn bộ phần mềm sàn chứng khoán bằng mã thông dịch chạy chậm đi 100 lần cho ít giao dịch hơn": "Sai mục tiêu: làm chậm hệ thống 100 lần sẽ làm đơ nghẽn sổ lệnh nghiêm trọng hơn cả hiện tượng GC.",
+      "Bắt buộc mọi khách hàng chứng khoán gọi điện đọc lệnh trực tiếp cho nhân viên gõ tay": "Không đáp ứng nổi lưu lượng hàng trăm nghìn lệnh điện tử mỗi giây trên thị trường hiện đại."
+    },
+    "sourceId": "src-wi-133"
+  },
+  {
+    "id": "quiz-wi-23-069-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-069",
+    "conceptId": "con-20-10",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Chuyện gì xảy ra ngay lập tức nếu nhiều luồng JavaScript cùng truy cập đọc và chỉnh sửa tự do trên một cây DOM giao diện web dùng chung không có cơ chế xếp hàng hay khóa đồng bộ?",
+    "options": [
+      "Xảy ra xung đột tranh chấp dữ liệu (data race): một luồng đang đo chiều cao hộp để tính bố cục thì luồng khác xóa hoặc dịch chuyển phần tử đó gây rách giao diện hoặc sập bộ nhớ",
+      "Mọi nút bấm tự động chạy mượt gấp 8 lần mà vẫn giữ bố cục chính xác 100% mọi khung hình",
+      "Trình duyệt tự động tách mỗi luồng thành một màn hình riêng nằm trên một tab khác nhau",
+      "Cây DOM tự biến đổi thành cơ sở dữ liệu quan hệ SQL miễn nhiễm xung đột dữ liệu"
+    ],
+    "correctAnswer": "Xảy ra xung đột tranh chấp dữ liệu (data race): một luồng đang đo chiều cao hộp để tính bố cục thì luồng khác xóa hoặc dịch chuyển phần tử đó gây rách giao diện hoặc sập bộ nhớ",
+    "explanation": "Cây DOM có mối ràng buộc hình học và cấu trúc cha con chặt chẽ: thao tác đọc và ghi đan xen nửa chừng giữa nhiều luồng tạo trạng thái cấu trúc hỏng (torn reads / dangling references).",
+    "keyTakeawayVi": "Cây DOM có trạng thái liên kết phụ thuộc chằng chịt nên không thể chỉnh sửa đồng thời tự do từ nhiều luồng.",
+    "exampleVi": "Thậm chí chỉ đổi thuộc tính display của thẻ cha trên luồng 2 có thể làm kết quả tọa độ getBoundingClientRect mà luồng 1 đang tính trở nên vô nghĩa hoặc sai vị trí.",
+    "distractorRationales": {
+      "Mọi nút bấm tự động chạy mượt gấp 8 lần mà vẫn giữ bố cục chính xác 100% mọi khung hình": "Sai vì tranh chấp ghi đè song song lên đồ thị con trỏ dẫn tới lỗi hiển thị sai lệch hoặc văng lỗi truy cập con trỏ treo.",
+      "Trình duyệt tự động tách mỗi luồng thành một màn hình riêng nằm trên một tab khác nhau": "Đề bài giả định nhiều luồng cùng chỉnh sửa một cây DOM duy nhất chứ không phải tách nhiều tab.",
+      "Cây DOM tự biến đổi thành cơ sở dữ liệu quan hệ SQL miễn nhiễm xung đột dữ liệu": "Sai; ngay cả cơ sở dữ liệu SQL muốn an toàn đồng thời cũng phải trả chi phí rất lớn cho khóa giao dịch ACID."
+    },
+    "sourceId": "src-w3c-web",
+    "assetId": "com-cpu-evolution"
+  },
+  {
+    "id": "quiz-wi-23-069-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-069",
+    "conceptId": "con-20-11",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Tại sao giải pháp gắn khóa bảo vệ (mutex lock) riêng lẻ cho từng nút trên cây DOM để chạy JavaScript đa luồng lại dễ dẫn tới treo đơ vĩnh viễn (deadlock) hoặc chạy chậm hơn cả đơn luồng?",
+    "options": [
+      "Luồng tính bố cục CSS khóa từ cha xuống con đụng độ luồng sự kiện sủi bọt khóa từ con lên cha tạo deadlock vòng tròn, đồng thời phí đồng bộ khóa cache đa nhân lấn át lợi ích song song",
+      "Vì con trỏ chuột của người dùng không thể bấm cùng lúc trên hai thẻ HTML khác nhau",
+      "Vì ngôn ngữ JavaScript chỉ biết đếm tới số nguyên 32-bit nên không giữ được nhiều khóa",
+      "Vì bộ vi xử lý CPU không có chỉ lệnh nào hỗ trợ khóa đồng bộ bộ nhớ đa nhân"
+    ],
+    "correctAnswer": "Luồng tính bố cục CSS khóa từ cha xuống con đụng độ luồng sự kiện sủi bọt khóa từ con lên cha tạo deadlock vòng tròn, đồng thời phí đồng bộ khóa cache đa nhân lấn át lợi ích song song",
+    "explanation": "Hai luồng lấy khóa theo hai hướng ngược nhau (top-down layout vs bottom-up bubbling) thỏa mãn đầy đủ điều kiện bế tắc Coffman. Chưa kể theo định luật Amdahl có chi phí tranh chấp khóa cache, 8 nhân có thể tụt hiệu năng xuống ~0,77x so với 1 nhân.",
+    "keyTakeawayVi": "Khóa chi tiết trên cây DOM tạo hiểm họa deadlock hai chiều và làm suy giảm hiệu năng đa nhân do tranh chấp dòng cache MESI.",
+    "exampleVi": "Khi phí đồng bộ tăng lên mức c_lock = 0,10 trên 75% tác vụ DOM, chạy 8 nhân chậm hơn khoảng 23% so với giữ 1 nhân chính thuần túy.",
+    "distractorRationales": {
+      "Vì con trỏ chuột của người dùng không thể bấm cùng lúc trên hai thẻ HTML khác nhau": "Sai; deadlock xảy ra ở cấp độ luồng thực thi phần mềm giữ khóa cây dữ liệu chứ không do số lượng con trỏ chuột.",
+      "Vì ngôn ngữ JavaScript chỉ biết đếm tới số nguyên 32-bit nên không giữ được nhiều khóa": "Sai về kiểu dữ liệu lẫn bản chất mutex của trình duyệt (thực hiện bằng C++/Rust bên trong engine).",
+      "Vì bộ vi xử lý CPU không có chỉ lệnh nào hỗ trợ khóa đồng bộ bộ nhớ đa nhân": "Sai hoàn toàn; mọi CPU đa nhân hiện đại đều có các chỉ lệnh nguyên tử atomic CAS, LL/SC và giao thức đồng bộ MESI."
+    },
+    "sourceId": "src-wi-133"
+  },
+  {
+    "id": "quiz-wi-23-069-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-069",
+    "conceptId": "con-20-12",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Thay vì mở cho nhiều luồng JS sửa chung cây DOM, kiến trúc trình duyệt hiện đại tận dụng nhiều nhân CPU cho ứng dụng web nặng bằng cách an toàn nào?",
+    "options": [
+      "Đẩy tính toán nặng và dựng đồ họa sang các luồng Web Worker/OffscreenCanvas cách ly hoàn toàn, đồng thời song song hóa bước khớp kiểu CSS và vẽ lớp đồ họa bên trong engine sau khi khóa chốt cây DOM",
+      "Chặn hoàn toàn không cho trình duyệt sử dụng quá 1 nhân CPU đối với bất kỳ khâu nào kể cả giải mã video",
+      "Tắt sạch CSS trên tất cả các trang web để trình duyệt không bao giờ phải tính lại bố cục",
+      "Biến mọi trang web thành ảnh chụp tĩnh JPG gửi xuống từ máy chủ thay cho mã HTML"
+    ],
+    "correctAnswer": "Đẩy tính toán nặng và dựng đồ họa sang các luồng Web Worker/OffscreenCanvas cách ly hoàn toàn, đồng thời song song hóa bước khớp kiểu CSS và vẽ lớp đồ họa bên trong engine sau khi khóa chốt cây DOM",
+    "explanation": "Web Worker giao tiếp qua bản sao thông điệp (không chia sẻ biến cây DOM) loại bỏ 100% data race ở JS; còn công cụ trình duyệt (như Servo/Quantum CSS) chạy song song giai đoạn đọc-tính CSS đa nhân siêu mượt.",
+    "keyTakeawayVi": "Tách rời tính toán nặng sang Worker cô lập và chỉ cho luồng chính cập nhật gói thay đổi cuối lên DOM là kiến trúc tối ưu không deadlock.",
+    "exampleVi": "Trong tính toán Amdahl với 80% tải xử lý dồn vào Web Worker độc lập, 8 nhân mang lại tốc độ gấp ~3,33 lần mà cây DOM vẫn an toàn tuyệt đối.",
+    "distractorRationales": {
+      "Chặn hoàn toàn không cho trình duyệt sử dụng quá 1 nhân CPU đối với bất kỳ khâu nào kể cả giải mã video": "Sai hoàn toàn; giải mã video, kết xuất đồ họa WebGL/WebGPU, mạng, lưu trữ và xử lý CSS đều chạy đa nhân rất tích cực.",
+      "Tắt sạch CSS trên tất cả các trang web để trình duyệt không bao giờ phải tính lại bố cục": "Phi thực tế và phá hủy toàn bộ trải nghiệm giao diện Web hiện đại.",
+      "Biến mọi trang web thành ảnh chụp tĩnh JPG gửi xuống từ máy chủ thay cho mã HTML": "Mất sạch khả năng tương tác, tìm kiếm văn bản, trợ năng và tăng nặng băng thông."
+    },
+    "sourceId": "src-w3c-web"
+  },
+  {
+    "id": "quiz-wi-23-070-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-070",
+    "conceptId": "con-20-13",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi biên dịch toàn bộ phần mềm bằng cờ tắt tối ưu -O0, thói quen xử lý biến cục bộ nào của trình biên dịch khiến tốc độ chạy chậm đi từ 3 đến 10 lần?",
+    "options": [
+      "Không lưu biến nóng vào thanh ghi CPU mà ép đọc và ghi thẳng mọi biến cục bộ ra bộ nhớ ngăn xếp (stack) ở mỗi dòng lệnh để phục vụ gỡ lỗi",
+      "Trình biên dịch tự chèn thêm lệnh ngủ 1 giây vào giữa mỗi vòng lặp for để người dùng kịp đọc chữ",
+      "Mã máy -O0 gửi toàn bộ biến cục bộ lên máy chủ đám mây để tính hộ rồi mới trả kết quả về",
+      "Cờ -O0 tắt luôn toàn bộ bộ nhớ đệm L1, L2, L3 của phần cứng vi xử lý"
+    ],
+    "correctAnswer": "Không lưu biến nóng vào thanh ghi CPU mà ép đọc và ghi thẳng mọi biến cục bộ ra bộ nhớ ngăn xếp (stack) ở mỗi dòng lệnh để phục vụ gỡ lỗi",
+    "explanation": "Để lập trình viên dùng trình gỡ lỗi debugger xem hay sửa biến ở bất kỳ dòng mã nào, -O0 buộc mọi biến phải nằm cố định ở ô nhớ stack trong L1 RAM và nạp đi nạp lại vào thanh ghi sau mỗi biểu thức.",
+    "keyTakeawayVi": "Tắt phân bổ thanh ghi ở -O0 biến mọi phép toán đơn giản thành chuỗi chỉ lệnh tải/lưu bộ nhớ thừa thãi.",
+    "exampleVi": "Ở -O0, biến đếm i trong vòng lặp hàng triệu lần bị ghi xuống ngăn xếp rồi đọc lại lên thanh ghi đúng hàng triệu lần.",
+    "distractorRationales": {
+      "Trình biên dịch tự chèn thêm lệnh ngủ 1 giây vào giữa mỗi vòng lặp for để người dùng kịp đọc chữ": "Sai hoàn toàn; không có lệnh sleep nào được chèn vào, sự chậm chạp đến từ mật độ chỉ lệnh tải/lưu và thiếu vector hóa.",
+      "Mã máy -O0 gửi toàn bộ biến cục bộ lên máy chủ đám mây để tính hộ rồi mới trả kết quả về": "Sai; mọi phép tính vẫn thực hiện hoàn toàn cục bộ trên CPU của chính máy người dùng.",
+      "Cờ -O0 tắt luôn toàn bộ bộ nhớ đệm L1, L2, L3 của phần cứng vi xử lý": "Sai; phần cứng cache L1/L2/L3 vẫn bật hoạt động bình thường nhưng chịu lưu lượng truy vấn đọc/ghi gấp bội từ mã -O0."
+    },
+    "sourceId": "src-wi-133",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-070-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-070",
+    "conceptId": "con-20-14",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Ngoài việc mất tối ưu thanh ghi, hai tính năng tối ưu mạnh mẽ nào của trình biên dịch ở mức -O2/-O3 bị tắt ở -O0 khiến các bài toán xử lý mảng hoặc thư viện C++/Rust tụt tốc độ tới 20 đến 75 lần?",
+    "options": [
+      "Tắt mở hàm trực tiếp (function inlining) cho hàng triệu lời gọi hàm ngắn và tắt tự động vector hóa SIMD gộp 8 đến 16 phép tính vào một chỉ lệnh CPU",
+      "Tắt khả năng chạy phép chia số nguyên và tắt sử dụng ổ cứng SSD trên bo mạch chủ",
+      "Xóa toàn bộ hệ thống rẽ nhánh có điều kiện (if/else) khiến mã nguồn chỉ chạy được dòng đầu tiên",
+      "Ép CPU hạ xung nhịp từ 4 GHz xuống còn 1 MHz trong phần cứng BIOS"
+    ],
+    "correctAnswer": "Tắt mở hàm trực tiếp (function inlining) cho hàng triệu lời gọi hàm ngắn và tắt tự động vector hóa SIMD gộp 8 đến 16 phép tính vào một chỉ lệnh CPU",
+    "explanation": "Các ngôn ngữ hiện đại viết rất nhiều lớp bọc trừu tượng nhỏ (iterators, smart pointers, vector[i]) với lời hứa \"zero-cost abstractions\" vốn chỉ thành sự thật khi hàm được inline vào vòng lặp và tự động vector hóa SIMD ở -O2/-O3.",
+    "keyTakeawayVi": "Tắt inlining biến lớp bọc trừu tượng 1 dòng thành hàng tỷ lần gọi hàm call/ret, còn tắt SIMD bỏ phí 7/8 sức mạnh thanh ghi vector.",
+    "exampleVi": "Trong bài toán tích vô hướng 100 triệu phần tử dùng hàm bọc, -O0 sinh tới ~2,8 tỷ chỉ lệnh so với chỉ ~37,5 triệu chỉ lệnh ở -O3.",
+    "distractorRationales": {
+      "Tắt khả năng chạy phép chia số nguyên và tắt sử dụng ổ cứng SSD trên bo mạch chủ": "Sai hoàn toàn; trình biên dịch -O0 vẫn sinh mã chia số nguyên và dùng I/O ổ cứng bình thường.",
+      "Xóa toàn bộ hệ thống rẽ nhánh có điều kiện (if/else) khiến mã nguồn chỉ chạy được dòng đầu tiên": "Sai; mọi cấu trúc điều kiện if/else đều chạy đúng logic nhưng bỏ qua tối ưu loại bỏ nhánh chết.",
+      "Ép CPU hạ xung nhịp từ 4 GHz xuống còn 1 MHz trong phần cứng BIOS": "Sai; xung nhịp CPU vẫn chạy hết mức 4 GHz (thậm chí tốn điện nóng máy hơn!) nhưng chỉ lệnh kém hiệu quả gấp nhiều lần."
+    },
+    "sourceId": "src-wi-133"
+  },
+  {
+    "id": "quiz-wi-23-070-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-070",
+    "conceptId": "con-20-04",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Vì sao việc biên dịch lại phần mềm bằng cờ -O0 lại làm tăng mạnh hóa đơn tiền điện và làm pin laptop tụt nhanh hơn dù kết quả tính toán hoàn toàn không đổi?",
+    "options": [
+      "Tổng năng lượng điện tỷ lệ với số chỉ lệnh phải thực thi và số lượt truy xuất RAM/cache: -O0 bắt CPU thực hiện số chu kỳ và đẩy dữ liệu qua L1 nhiều gấp nhiều lần cho cùng một đầu việc",
+      "Vì cờ -O0 nối thẳng nguồn điện pin vào chân tiếp đất gây đoản mạch liên tục bên trong bo mạch",
+      "Vì trình biên dịch chèn mã đào tiền ảo chạy ngầm ở chế độ -O0",
+      "Vì các tệp chạy -O0 bắt màn hình máy tính phải tăng độ sáng tối đa 100%"
+    ],
+    "correctAnswer": "Tổng năng lượng điện tỷ lệ với số chỉ lệnh phải thực thi và số lượt truy xuất RAM/cache: -O0 bắt CPU thực hiện số chu kỳ và đẩy dữ liệu qua L1 nhiều gấp nhiều lần cho cùng một đầu việc",
+    "explanation": "Trong chip silicon, giữ CPU hoạt động lâu hơn 5 lần ở chế độ công suất cao và thực hiện hàng tỷ phép đọc ghi L1 thay cho phép cộng trong thanh ghi tiêu hao trực tiếp năng lượng điện gấp nhiều lần cho đúng một tác vụ.",
+    "keyTakeawayVi": "Tối ưu trình biên dịch (-O2/-O3) thực chất là công nghệ tiết kiệm năng lượng khổng lồ cho toàn bộ thế giới điện toán.",
+    "exampleVi": "Khi phát triển phần mềm lớn cần vừa gỡ lỗi vừa đủ nhanh, kỹ sư thường dùng cờ -Og hoặc -O1 thay vì tắt sạch mọi tối ưu ở -O0.",
+    "distractorRationales": {
+      "Vì cờ -O0 nối thẳng nguồn điện pin vào chân tiếp đất gây đoản mạch liên tục bên trong bo mạch": "Hoàn toàn sai về điện tử phần cứng; cờ phần mềm không thể làm đoản mạch dây nguồn.",
+      "Vì trình biên dịch chèn mã đào tiền ảo chạy ngầm ở chế độ -O0": "Sai hoàn toàn; -O0 chỉ đơn giản dịch ngây thơ từng dòng code chứ không thêm logic ẩn nào.",
+      "Vì các tệp chạy -O0 bắt màn hình máy tính phải tăng độ sáng tối đa 100%": "Sai; độ sáng màn hình hoàn toàn độc lập với mức tối ưu hóa mã máy của trình biên dịch."
+    },
+    "sourceId": "src-mit-ocw"
+  }
+]

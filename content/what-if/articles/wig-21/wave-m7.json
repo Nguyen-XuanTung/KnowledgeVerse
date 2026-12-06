@@ -1,0 +1,1637 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-21-061",
+    "slug": "neu-thiet-ke-khuc-cua-cao-toc-duong-sat-hoan-toan-phang-ngang",
+    "question": "Nếu bạn thiết kế một khúc cua trên đường cao tốc hoặc đường sắt tốc độ cao hoàn toàn phẳng ngang không làm nghiêng mặt đường?",
+    "groupId": "wig-21",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-10"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Bài toán động lực học vào cua tiêu chuẩn trong thiết kế đường bộ và đường sắt",
+    "hypothesisSummary": "Xây dựng đường cong bán kính R trên đường cao tốc (120 km/h) và đường sắt tốc độ cao (300 km/h) với độ nghiêng siêu cao bằng 0% (mặt đường phẳng ngang tuyệt đối) thay vì nâng mép ngoài tạo độ dốc nghiêng vào tâm.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Nếu bỏ độ nghiêng siêu cao trên đường cao tốc, 100% lực hướng tâm giữ xe không văng ra ngoài cua phải dựa hoàn toàn vào ma sát ngang của lốp xe?",
+        "verdictVi": "Đúng: khi mặt đường phẳng ngang, thành phần trọng lực song song mặt đường bằng 0 nên chỉ còn lực ma sát ngang lốp đường chống lại gia tốc ly tâm v^2/R.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khi trời mưa trơn hệ số ma sát ngang tụt xuống dưới 0,20, xe tải trọng tâm cao chạy qua khúc cua phẳng có nguy cơ vừa trượt ngang vừa lật nhào về mép ngoài?",
+        "verdictVi": "Đúng: xe con thường trượt ngang trước khi lật, còn xe tải chở hàng nặng trọng tâm cao dễ vượt ngưỡng lật w/(2*h) ngay ở gia tốc ngang 0,35g đến 0,45g.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chỉ cần dùng lốp cao su bám đường thật tốt là tàu hỏa cao tốc 300 km/h vẫn ôm cua bán kính nhỏ êm ru trên đường ray phẳng ngang không cần nâng ray ngoài?",
+        "verdictVi": "Sai: bánh sắt trên ray thép có độ bám hạn chế, cua phẳng ép gờ bánh tì mạnh gây mòn ray dữ dội, tăng gia tốc ngang khó chịu cho hành khách và tăng nguy cơ leo ray trật bánh.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Loại bỏ hoàn toàn độ nghiêng siêu cao (superelevation e = 0) tại mọi khúc cua trên đường cao tốc và đường sắt tốc độ cao."
+      ],
+      "unchanged": [
+        "Gia tốc hướng tâm a_c = v^2 / R, gia tốc trọng trường 9,81 m/s2 và giới hạn ma sát lốp đường hay tiếp xúc bánh ray thép giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Công thức cân bằng thiết kế góc nghiêng siêu cao đường cao tốc",
+          "symbol": "e + f",
+          "value": "v^2 / (127 * R)",
+          "unit": "hệ số không thứ nguyên (v theo km/h, R theo m)",
+          "basis": "derived",
+          "uncertainty": "khi e = 0 thì toàn bộ v^2/(127*R) dồn sang hệ số ma sát ngang f",
+          "sourceId": "src-wi-51"
+        },
+        {
+          "name": "Giới hạn gia tốc ngang tiện nghi cho hành khách trên tàu cao tốc",
+          "symbol": "a_lat_max",
+          "value": "<= 0,08 đến 0,10",
+          "unit": "g (~0,8 đến 1,0 m/s2)",
+          "basis": "statistical",
+          "uncertainty": "khi thiếu siêu cao, gia tốc ly tâm cảm nhận tăng gấp 2 đến 3 lần",
+          "sourceId": "src-v12-05"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật II Newton theo phương hướng tâm: F_lat = m * v^2 / R",
+      "Phân tích thành phần phản lực trên mặt nghiêng góc theta: N * sin(theta) hỗ trợ lực hướng tâm",
+      "Điều kiện cân bằng mômen chống lật xe: a_lat / g < b / (2 * h_CG)"
+    ],
+    "shortAnswer": "Nếu làm khúc cua đường cao tốc hay đường sắt phẳng ngang như mặt bàn, toàn bộ lực giữ xe không bị văng ra lề ngoài đều bị đẩy hết lên ma sát lốp xe hoặc gờ bánh sắt. Chỉ cần một cơn mưa rào làm giảm độ bám, ô tô rất dễ trượt văng mất lái và xe tải trọng tâm cao dễ bị lật ngang.\n\nLàm nghiêng mặt đường cao ở phía ngoài cua (gọi là siêu cao) tận dụng chính một phần trọng lực kéo xe hướng vào tâm cua. Nhờ vậy lốp xe giảm tải ngang rõ rệt, người ngồi trên tàu cao tốc 300 km/h không bị dồn xô về một phía khi ôm cua.",
+    "quickLayer": "Khi bạn rẽ phải ở tốc độ cao trên mặt đường phẳng, quán tính muốn kéo cơ thể bạn tiếp tục đi thẳng nên bạn cảm thấy như có lực đẩy mình văng sang bên trái. Trong khung xe, mặt ghế không nghiêng nên toàn bộ lực giữ bạn đi theo đường cong phải truyền qua ma sát lốp xe xuống mặt nhựa.\n\nNgược lại, khi kỹ sư nâng mép ngoài mặt đường dốc nghiêng vào trong khoảng 6% đến 8% (hoặc nâng ray ngoài tàu hỏa tới 150 mm), hợp lực của trọng lực và lực ly tâm hướng vuông góc xuống mặt sàn. Cả chiếc xe lẫn cốc nước trên bàn tàu đều ổn định như đang chạy thẳng.",
+    "exploreLayer": {
+      "intuition": "Hãy nhớ lại cảm giác chạy xe đạp ôm cua trên sân phẳng so với vận động viên đua xe đạp lòng chảo lao vùn vụt trên bức tường nghiêng dốc gần 45 độ.\n\nTrên lòng chảo nghiêng, phản lực của ván gỗ đẩy chéo vào tâm vòng đua giúp bánh xe không bị trượt dù tốc độ cực lớn. Đường cao tốc cũng dùng đúng nguyên lý đó ở góc nghiêng dịu hơn nhiều để bảo đảm an toàn khi xe đi chậm hoặc dừng kẹt xe.",
+      "mechanism": "Trên khúc cua phẳng (góc nghiêng theta = 0) bán kính R = 500 m với xe chạy 108 km/h (30 m/s), gia tốc hướng tâm đòi hỏi là v^2/R = 900/500 = 1,80 m/s2 (~0,183g). Trên đường khô ráo ma sát tốt (f ~ 0,7), xe con vẫn bám được; nhưng khi mặt đường ngập màng nước, bùn hay dầu nhớt (f tụt xuống 0,15), xe lập tức trượt thẳng ra hộ lan ngoài.\n\nVới đường sắt tốc độ cao chạy 300 km/h (83,3 m/s) qua bán kính R = 3.500 m, gia tốc hướng tâm đạt ~1,98 m/s2 (~0,20g). Nếu ray phẳng ngang, lực ly tâm không được bù trừ sẽ ép gờ bánh ngoài đè mạnh vào thành ray tạo tiếng rít chói tai, mài mòn ray nhanh gấp nhiều lần và có thể làm bánh tàu leo qua đỉnh ray khi gặp xung lắc.",
+      "consequences": "Việc bỏ độ nghiêng siêu cao buộc các tuyến cao tốc phải mở rộng bán kính đường cong lên gấp đôi hoặc hạ giới hạn tốc độ ở mỗi khúc cua xuống còn 60 đến 70 km/h, làm kéo dài tuyến đường và tăng chi phí giải phóng mặt bằng vùng đồi núi.\n\nNgoài ra, trên các tuyến đường sắt hỗn hợp có cả tàu chở hàng chạy chậm (80 km/h) lẫn tàu khách chạy nhanh (200 km/h), kỹ sư không thể làm ray nghiêng quá dốc (vì tàu hàng dừng trên cua sẽ dồn tải trọng nặng xuống ray trong), buộc phải giới hạn độ nâng ray tối đa ~150 đến 180 mm và dùng công nghệ tàu nghiêng chủ động (tilting train).",
+      "surprisingFinding": "Dù đường có độ nghiêng siêu cao lớn mang lại cảm giác cua rất êm, kỹ sư giao thông lại không dám thiết kế độ nghiêng quá 8% ở đường bộ vùng có băng tuyết vì một chiếc xe đang đứng yên tắc đường trên mặt dốc nghiêng trơn sẽ tự trượt tụt ngang xuống rãnh mép trong."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét phương tiện khối lượng $m$ chuyển động với vận tốc $v$ trên đường cong bán kính $R$ có độ nghiêng ngang $e = \\tan\\theta$ (siêu cao). Chiếu phương trình Newton lên phương song song và vuông góc mặt đường nghiêng:\n\n$$m\\frac{v^2}{R}\\cos\\theta-mg\\sin\\theta = F_{\\text{friction}}, \\qquad N = mg\\cos\\theta + m\\frac{v^2}{R}\\sin\\theta$$\n\nChia hai vế cho $N$ với hệ số ma sát ngang sử dụng $f = F_{\\text{friction}}/N$ và xấp xỉ góc nhỏ ($\\cos\\theta \\approx 1$, $e f \\ll 1$), ta thu được phương trình chuẩn thiết kế đường bộ AASHTO:\n\n$$e + f = \\frac{v^2}{gR} = \\frac{V_{\\text{km/h}}^2}{127\\,R}$$\n\nNếu thiết kế đường phẳng ngang ($e = 0$), toàn bộ nhu cầu hướng tâm dồn sang ma sát $f = \\frac{V^2}{127 R}$. Ở tốc độ $120\\text{ km/h}$ với $R = 650\\text{ m}$, $f = 0{,}174$: chạm đúng giới hạn ma sát ướt nguy hiểm! Tương tự, giới hạn chống lật của xe tải có chiều rộng vệt bánh $b$ và độ cao trọng tâm $h_{\\text{CG}}$ là $\\frac{a_{\\text{lat}}}{g} = \\frac{v^2}{gR}-e < \\frac{b}{2h_{\\text{CG}}}$. Khi $e = 0$, ngưỡng lật giảm trực tiếp đi đúng một lượng bằng $e$ (ví dụ mất $0{,}08g$ dự trữ an toàn lật).",
+      "sensitivityAndEdgeCases": "Trong chuyển tiếp từ đường thẳng vào đường cong tròn, nếu thay đổi độ cong đột ngột từ 0 sang 1/R mà không dùng đường cong chuyển tiếp xoắn ốc Clothoid (nơi độ cong tăng tuyến tính theo chiều dài cung), gia tốc ngang sẽ giật cục tức thì (infinite jerk) khiến tài xế giật mình đánh lái lạng sang làn bên cạnh.",
+      "alternativeScenarios": [
+        "Kịch bản A (Đường đua xe lòng chảo tốc độ cao như Talladega hay Daytona): Nâng góc nghiêng mặt đường lên 31 đến 33 độ cho phép xe chạy 320 km/h gần như không cần ma sát ngang giữ hướng.",
+        "Kịch bản B (Tàu hỏa nghiêng chủ động Tilting Train như Pendolino hay Shinkansen N700S): Hệ thống thủy lực hoặc khí nén tự nghiêng nghiêng thân toa thêm 2 đến 8 độ vào tâm cua, cho phép tàu đi nhanh hơn 20 đến 30% qua khúc cua đường sắt cũ ít siêu cao."
+      ],
+      "limitations": "Phép tính bỏ qua độ đàn hồi biến dạng ngang của lốp khí nén và hệ thống treo mềm (vốn làm thân xe tải nghiêng thêm ra ngoài cua, thu hẹp thêm khoảng cách an toàn chống lật)."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-21-061",
+      "title": "So sánh lực bám ngang và độ dốc siêu cao khi vào cua đường cao tốc 120 km/h",
+      "modelType": "newtonian",
+      "formulaLatex": "e + f = \\frac{V_{\\text{km/h}}^2}{127\\,R} \\quad ; \\quad \\theta_{\\text{ideal}} = \\arctan\\left(\\frac{v^2}{gR}\\right)",
+      "steps": [
+        {
+          "label": "Bước 1: Tính tổng tỷ lệ gia tốc hướng tâm cho xe chạy 120 km/h tại cua bán kính R = 650 m",
+          "expression": "v^2 / (g*R) = 120^2 / (127 * 650)",
+          "result": "0,174g (~1,71 m/s2 gia tốc ly tâm cần triệt tiêu)",
+          "note": "Nếu đường phẳng e = 0, toàn bộ 0,174g do lốp gánh (nguy hiểm khi mặt đường ướt mòn)"
+        },
+        {
+          "label": "Bước 2: Áp dụng siêu cao chuẩn đường cao tốc e = 8% (0,08)",
+          "expression": "f_needed = 0,174-0,08",
+          "result": "f = 0,094 (cắt giảm gần một nửa gánh nặng ma sát ngang lên lốp xe)",
+          "note": "Độ dự trữ ma sát an toàn chống trượt nước tăng gần gấp đôi"
+        },
+        {
+          "label": "Bước 3: Kiểm tra góc nghiêng lý tưởng không cần ma sát ngang cho tàu 300 km/h (R = 3.500 m)",
+          "expression": "tan(theta) = (83,33^2) / (9,81 * 3500)",
+          "result": "theta ~ 11,4 độ (thực tế tàu hỏa nghiêng ray ~6 độ, phần dư ~0,09g vẫn rất êm)",
+          "note": "Nếu giữ ray phẳng 0 độ, lực ngang 0,20g ép mòn ray ngoài và xô hành khách mạnh"
+        }
+      ],
+      "uncertaintyRange": "Hệ số ma sát lốp ướt thực tế dao động rộng từ 0,15 (mặt nhựa trơn lốp mòn) tới 0,45 (mặt nhựa rãnh tốt lốp mới).",
+      "independentCheck": "Khớp công thức tiêu chuẩn thiết kế đường bộ AASHTO Green Book và động lực học tròn trong OpenStax University Physics Vol. 1."
+    },
+    "heroAssetId": "diag-wi-014-no-friction-stop",
+    "visualAssetIds": [
+      "diag-wi-014-no-friction-stop",
+      "diag-wi-232-conical-wheel-hunting-oscillation"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại phân tích lực hướng tâm, phản lực pháp tuyến và ma sát trượt."
+      },
+      {
+        "lessonId": "les-22-03",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ động lực học bám đường của lốp ô tô và ổn định chống lật khi vào cua."
+      },
+      {
+        "lessonId": "les-22-24",
+        "relation": "contrasts_case",
+        "noteVi": "Tìm hiểu hệ thống cân bằng điện tử hỗ trợ giữ ổn định xe trên khúc cua trơn."
+      }
+    ],
+    "aliases": [
+      "khuc cua phang ngang khong sieu cao",
+      "superelevation duong cao toc",
+      "vi sao duong cua nghieng vao trong"
+    ],
+    "tags": [
+      "siêu cao đường cong",
+      "lực hướng tâm",
+      "an toàn giao thông",
+      "đường sắt cao tốc"
+    ],
+    "claimIds": [
+      "clm-wi-21-061-a",
+      "clm-wi-21-061-b"
+    ],
+    "sourceIds": [
+      "src-wi-51",
+      "src-v12-05"
+    ],
+    "cautionNotice": "Cảnh báo an toàn giao thông: Vào cua tốc độ cao trên mặt đường phẳng hoặc mặt đường ướt trơn làm tăng mạnh nguy cơ trượt ngang mất lái và lật xe tải trọng tâm cao.",
+    "lastReviewedDate": "2026-12-07"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-21-062",
+    "slug": "neu-tau-dem-tu-maglev-500-km-h-chay-tren-duong-ray-lun-lech-vai-cm",
+    "question": "Nếu một đoàn tàu đệm từ trường (Maglev) chạy 500 km/h trên đường ray bê tông bị lún lệch chỉ vài centimet do địa chất thay đổi?",
+    "groupId": "wig-21",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-10"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Thách thức địa kỹ thuật thực tế khắt khe bậc nhất của đường sắt siêu tốc Maglev",
+    "hypothesisSummary": "Phân tích gia tốc thẳng đứng v^2/R_v và phản ứng khe hở đệm từ khi đoàn tàu Maglev chạy ở tốc độ 500 km/h (~138,9 m/s) băng qua một nhịp dầm bê tông dài 30 m bị lún lệch địa chất 4 đến 5 cm.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Ở tốc độ 500 km/h, một chỗ lún sâu chỉ 5 cm kéo dài hết một nhịp cầu 30 m có thể sinh gia tốc thẳng đứng gần bằng 0,9g, hất hành khách bật khỏi ghế?",
+        "verdictVi": "Đúng: gia tốc đứng tỷ lệ với bình phương vận tốc v^2 và tỷ lệ nghịch với bình phương chiều dài nhịp L^2, khiến độ võng 5 cm ở 138,9 m/s tạo cú xóc cực mạnh.",
+        "isPlausible": true
+      },
+      {
+        "label": "Với tàu Maglev hút từ tính thông thường (EMS) có khe hở từ trường chỉ khoảng 10 mm, góc gãy gấp khúc 5 cm giữa hai gối cầu có thể làm nam châm tàu va quẹt vào ray dẫn?",
+        "verdictVi": "Đúng: khe hở điều khiển điện từ cực hẹp (8 đến 12 mm) đòi hỏi độ trơn thẳng của ray chính xác tới từng milimet nếu không hệ thống treo thứ cấp sẽ chạm cữ.",
+        "isPlausible": true
+      },
+      {
+        "label": "Vì tàu Maglev bay lơ lửng không chạm ray nên đường ray bên dưới có lún 5 đến 10 cm cũng không ảnh hưởng gì tới độ êm của đoàn tàu?",
+        "verdictVi": "Sai: lực nâng từ trường đẩy tàu bám theo đúng mặt ray bên dưới ở khoảng cách vài centimet; ray lún xuống đâu thì trường từ kéo toàn thân tàu lao chúi xuống theo đó.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Một nhịp dầm dẫn hướng bê tông dài L = 30 m trên tuyến Maglev 500 km/h bị lún lệch thẳng đứng delta = 5 cm (0,05 m) do cố kết nền đất yếu."
+      ],
+      "unchanged": [
+        "Vận tốc hành trình v = 500 km/h (138,9 m/s), độ cứng hệ bám khe hở từ trường và định luật gia tốc hướng tâm thẳng đứng a_z = v^2 / R_v giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Gia tốc thẳng đứng do vết lún delta = 5 cm trên nhịp L = 30 m ở 500 km/h",
+          "symbol": "a_z",
+          "value": "~8,57",
+          "unit": "m/s2 (~0,87g)",
+          "basis": "derived",
+          "uncertainty": "phụ thuộc hình dạng đường cong lún (parabol hay sin liên tục) và độ giảm chấn của toa",
+          "sourceId": "src-v12-05"
+        },
+        {
+          "name": "Khe hở từ trường vận hành chuẩn của tàu Maglev hút điện từ (EMS)",
+          "symbol": "gap_EMS",
+          "value": "8 đến 12",
+          "unit": "mm",
+          "basis": "measured",
+          "uncertainty": "so với ~100 mm trên hệ Maglev siêu dẫn điện động (SCMaglev) của Nhật Bản",
+          "sourceId": "src-wi-122"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Gia tốc hướng tâm thẳng đứng qua cung lồi lõm: a_z = v^2 / R_vertical ~ 8 * delta * v^2 / L^2",
+      "Luật tỷ lệ bình phương vận tốc: tăng tốc độ 5 lần (từ 100 lên 500 km/h) làm cú xóc trên cùng ổ gà tăng 25 lần",
+      "Động học đáp ứng hệ điều khiển hồi tiếp khe hở từ trường và giới hạn cố kết nền đất sét"
+    ],
+    "shortAnswer": "Nhiều người tưởng tàu đệm từ bay lơ lửng nên không sợ đường ray mấp mô. Thực ra ngược lại: từ trường ép tàu bám sát đường ray ở cự ly chỉ vài milimet đến vài centimet, nên nếu nền bê tông lún lệch 5 cm trên một nhịp cầu 30 m, đoàn tàu chạy 500 km/h sẽ lao vào cú nhào lộn tạo gia tốc đứng gần 0,9g.\n\nGia tốc này đủ hất tung hành khách khỏi ghế ngồi và đe dọa làm nam châm điện từ đập trực diện vào thanh dẫn hướng ở tốc độ 139 mét mỗi giây. Đó là lý do cầu cạn tàu Maglev thường phải đóng cọc sâu vào tầng đá gốc và lắp gối kích chỉnh cao độ từng milimet.",
+    "quickLayer": "Ở tốc độ ô tô 100 km/h (28 m/s), một đoạn đường võng xuống 5 cm dài 30 mét hầu như chẳng khiến bạn để ý vì lực nâng hẫng sinh ra chỉ cỡ 0,035g, quá nhẹ so với độ nhún giảm xóc ô tô.\n\nNhưng gia tốc qua chỗ lún lại tăng theo BÌNH PHƯƠNG VẬN TỐC. Khi phóng đại tốc độ lên 500 km/h (gấp 5 lần ô tô), chính cái chỗ lún 5 cm vô hại kia tạo ra lực nảy mạnh gấp 25 lần (~0,87g!). Toàn bộ đoàn tàu nặng hàng trăm tấn lao qua nhịp cầu chỉ trong 0,21 giây, biến một vết lún địa chất nhỏ thành cú giáng cơ học khốc liệt.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn trượt tuyết lướt qua một con dốc gợn sóng nhẹ: khi đi bộ chậm bạn bước qua nhẹ nhàng, nhưng nếu phóng xuống với tốc độ 140 m/s, chỉ một gờ đất võng xuống vài centimet cũng biến thành bệ phóng hất bạn bay bổng lên không trung.\n\nTrên đường sắt siêu tốc Maglev, đoàn tàu vượt qua một nhịp dầm dài 30 m nhanh hơn cả cái chớp mắt, buộc mọi bộ phận đệm từ và khung gầm phải đáp ứng trong vài phần nghìn giây.",
+      "mechanism": "Xét một độ võng parabol sâu delta trên chiều dài nhịp L: bán kính cong thẳng đứng xấp xỉ R_v = L^2 / (8 * delta). Thay số delta = 0,05 m và L = 30 m, bán kính cong tưởng chừng rất lớn R_v = 900 / 0,4 = 2.250 m. Tuy nhiên tại v = 138,89 m/s, gia tốc ly tâm thẳng đứng đạt a_z = v^2 / R_v = 19.290 / 2.250 = 8,57 m/s2 (0,87g).\n\nĐáng ngại hơn là đối với Maglev kiểu hút từ tính EMS (như tuyến Thượng Hải hay Transrapid), khe hở điều khiển giữa nam châm bám dưới ray và thanh thép chỉ rộng ~10 mm. Nếu hai đầu nhịp dầm gãy khúc tạo góc gập ở khe co giãn do lún lệch trụ cầu, vòng điều khiển từ thông phải phản hồi ở tần số hàng trăm Hz để tránh va đập cơ khí.",
+      "consequences": "Chính yêu cầu độ phẳng cực hạn này giải thích vì sao gần như toàn bộ các tuyến Maglev và đường sắt cao tốc trên thế giới đi qua vùng đất yếu (như Thượng Hải hay Đồng bằng Hoa Bắc) phải xây trên cầu cạn liên tục đặt trên hệ cọc khoan nhồi sâu hàng chục mét, thay vì đắp nền đất thông thường dễ lún cố kết.\n\nTại tuyến Maglev Thượng Hải băng qua nền đất sét yếu phù sa sông Dương Tử, kỹ sư thậm chí phải lắp đặt sẵn các buồng kích thủy lực tại gối cầu để định kỳ nâng chỉnh lại cao độ từng nhịp dầm bù lại độ lún hàng milimet mỗi năm.",
+      "surprisingFinding": "Hệ Maglev siêu dẫn điện động của Nhật Bản (SCMaglev L0) chấp nhận độ lún tốt hơn hệ EMS một chút nhờ khe hở đệm từ lớn tới ~100 mm (10 cm) và dùng bánh cao su đỡ lúc chạy chậm, nhưng độ thẳng đường hầm dẫn hướng vẫn phải khống chế nghiêm ngặt dưới sai số milimet để tránh xóc người ở 500 km/h."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét biến dạng lún thẳng đứng hình sin một bước sóng hoặc hình parabol bậc hai có biên độ tối đa $\\delta$ trên nhịp dài $L$: $z(x) = -4\\delta \\frac{x}{L}\\left(1-\\frac{x}{L}\\right)$ với $x \\in [0, L]$. Độ cong hình học tại tâm nhịp là $\\kappa = |z''(x)| = \\frac{8\\delta}{L^2}$, tương ứng bán kính cong thẳng đứng $R_v = \\frac{L^2}{8\\delta}$. Với đoàn tàu chạy ở vận tốc $v = 500\\text{ km/h} = 138{,}89\\text{ m/s}$, gia tốc thẳng đứng (chưa qua bộ lọc giảm chấn thứ cấp) bằng:\n\n$$a_z = v^2 \\kappa = \\frac{8\\,\\delta\\,v^2}{L^2}$$\n\nNếu cho $\\delta = 0{,}05\\text{ m}$ ($5\\text{ cm}$) và $L = 30\\text{ m}$:\n\n$$a_z = \\frac{8 \\times 0{,}05 \\times (138{,}89)^2}{30^2} = \\frac{7716}{900} \\approx 8{,}57\\text{ m/s}^2 \\approx 0{,}874\\,g$$\n\nNếu là dạng hàm sin $\\delta \\sin(\\pi x / L)$, độ cong đỉnh thậm chí lớn hơn một chút ($\\pi^2 \\approx 9{,}87$ thay vì $8$, cho $a_z \\approx 1{,}08\\,g$, vượt ngưỡng không trọng lượng làm tách rời ghế!). Để giữ gia tốc tiện nghi $a_z \\le 0{,}05\\,g \\approx 0{,}49\\text{ m/s}^2$ ở $500\\text{ km/h}$ trên bước sóng $30\\text{ m}$, biên độ võng tối đa cho phép là:\n\n$$\\delta_{\\max} \\le \\frac{0{,}49 \\times 30^2}{8 \\times 138{,}89^2} \\approx 0{,}00286\\text{ m} \\approx 2{,}9\\text{ mm}$$",
+      "sensitivityAndEdgeCases": "Trong thực tế, lún lệch nguy hiểm nhất là lún dạng gãy góc (angular distortion) tại hai đầu mố cầu chuyển tiếp vào nền đất đắp, hoặc lún chu kỳ nhiều nhịp liên tiếp đúng bằng bước tần số riêng của lò xo treo thứ cấp toa tàu (~1 đến 2 Hz, ứng với bước sóng ~70 đến 140 m ở 500 km/h), gây cộng hưởng xóc dội biên độ tăng dần theo từng toa.",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng dầm nhịp dài 60 m với cùng độ lún 5 cm): Nhờ L^2 tăng 4 lần, gia tốc thẳng đứng giảm đi 4 lần xuống còn ~0,22g (vẫn xóc khó chịu nhưng bớt nguy hiểm tính mạng).",
+        "Kịch bản B (Kiểm soát khe hở chủ động kèm hệ treo thứ cấp thủy lực-khí nén thông minh): Hệ thống cảm biến phía trước đầu tàu quét cao độ ray trước 100 m (preview control) giúp giảm chấn điều chỉnh trước khi thân tàu đi vào vết lún nhẹ dưới 5 mm."
+      ],
+      "limitations": "Mô hình chất điểm bỏ qua chiều dài thân toa tàu (~25 m) vốn tự trung bình hóa một phần các gợn sóng bước sóng ngắn dưới 10 m, nhưng lại khuếch đại gợn sóng cùng kích thước nhịp cầu."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-21-062",
+      "title": "Tính gia tốc xóc thẳng đứng ở 500 km/h và ngưỡng sai số độ phẳng tối đa cho phép",
+      "modelType": "newtonian",
+      "formulaLatex": "a_z = \\frac{8\\,\\delta\\,v^2}{L^2} \\quad ; \\quad \\delta_{\\max} = \\frac{a_{z,\\text{limit}}\\,L^2}{8\\,v^2}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính bán kính cong thẳng đứng khi nhịp dài 30 m võng xuống 5 cm (0,05 m)",
+          "expression": "R_v = 30^2 / (8 * 0,05)",
+          "result": "2.250 m",
+          "note": "Nhìn bằng mắt thường trên 30 m dầm cầu hầu như phẳng lì không thấy rõ độ cong"
+        },
+        {
+          "label": "Bước 2: Tính gia tốc đứng khi Maglev lao qua ở v = 500 km/h (138,89 m/s)",
+          "expression": "a_z = 138,89^2 / 2250",
+          "result": "8,57 m/s2 (~0,87g, mạnh gấp ~25 lần xe chạy 100 km/h trên cùng vết lún)",
+          "note": "Đủ hất bổng hành khách khỏi ghế và vượt ngưỡng an toàn khe hở từ 10 mm của EMS"
+        },
+        {
+          "label": "Bước 3: Tìm độ võng tối đa cho phép để giữ gia tốc tiện nghi <= 0,05g (0,49 m/s2)",
+          "expression": "delta_max = (0,49 * 900) / (8 * 138,89^2)",
+          "result": "~2,9 mm (đòi hỏi kiểm soát lún địa chất ở thang milimet trên toàn tuyến)",
+          "note": "Giải thích vì sao cầu cạn Maglev dùng cọc sâu và gối kích chỉnh cao độ định kỳ"
+        }
+      ],
+      "uncertaintyRange": "Hình dạng đường cong lún thực tế (sin hay parabol liên tục) làm gia tốc đỉnh dao động trong khoảng 0,85g đến 1,1g với mức lún 5 cm.",
+      "independentCheck": "Phù hợp cơ học chuyển động cong (OpenStax University Physics Vol. 1) và tiêu chuẩn thiết kế lún cầu cạn đường sắt siêu tốc (>350 km/h)."
+    },
+    "heroAssetId": "diag-wi-178-aquifer-compaction-subsidence",
+    "visualAssetIds": [
+      "diag-wi-178-aquifer-compaction-subsidence",
+      "diag-wi-231-slurry-wall-deep-excavation"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-10-14",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Tìm hiểu cơ chế lún nền đất yếu và ổn định địa kỹ thuật cho công trình giao thông."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Áp dụng công thức gia tốc hướng tâm v^2/R cho quỹ đạo uốn cong theo phương đứng."
+      },
+      {
+        "lessonId": "les-22-15",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ vai trò hệ thống giảm chấn và kiểm soát dao động kết cấu trên cầu đường sắt."
+      }
+    ],
+    "aliases": [
+      "tau maglev 500 km h lun duong ray",
+      "do phang duong ray maglev",
+      "gia toc dung khi tau sieu toc qua cho lun"
+    ],
+    "tags": [
+      "tàu đệm từ Maglev",
+      "lún địa chất",
+      "gia tốc thẳng đứng",
+      "kết cấu cầu cạn"
+    ],
+    "claimIds": [
+      "clm-wi-21-062-a",
+      "clm-wi-21-062-b"
+    ],
+    "sourceIds": [
+      "src-v12-05",
+      "src-wi-104",
+      "src-wi-122"
+    ],
+    "cautionNotice": "Cảnh báo an toàn kỹ thuật đường sắt siêu tốc: Ở tốc độ 500 km/h, sai lệch lún nền chỉ vài centimet gây gia tốc đứng gần 1g và nguy cơ va chạm khe hở từ trường nghiêm trọng.",
+    "lastReviewedDate": "2026-12-07"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-21-063",
+    "slug": "neu-ong-chan-khong-hyperloop-500-km-lo-thien-chinh-nhiet-40-do",
+    "question": "Nếu một đường ống chân không dài 500 km cho tàu Hyperloop được đặt lộ thiên trên mặt đất dưới nắng hè 40 độ C và đêm đông 0 độ C?",
+    "groupId": "wig-21",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Bài toán giãn nở nhiệt và giữ chân không quy mô hàng trăm kilomet",
+    "hypothesisSummary": "Khảo sát biến dạng giãn nở nhiệt tổng cộng, ứng suất nén nếu bị kìm hãm (oằn nhiệt) và tải trọng áp suất khí quyển ép liên tục lên hàng nghìn khớp nối giãn nở trượt kín chân không của ống thép Hyperloop dài 500 km biến thiên 40 độ C.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Với độ chênh nhiệt độ 40 độ C giữa mùa đông và mùa hè, tuyến ống thép dài 500 km sẽ thay đổi tổng chiều dài lên tới 240 mét?",
+        "verdictVi": "Đúng: hệ số giãn nở nhiệt dài của thép khoảng 12 x 10^-6 mỗi độ C nhân với 500.000 m và 40 K cho đúng 240 mét thay đổi chiều dài.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu hàn chết toàn bộ ống 500 km không cho trượt giãn nở, ứng suất nén nhiệt trong thép có thể tăng lên gần 100 MPa làm ống bị cong oằn (buckling) trên trụ đỡ?",
+        "verdictVi": "Đúng: ứng suất nhiệt E * alpha * delta_T của thép đạt ~96 MPa trên toàn tiết diện thành ống, tạo lực đẩy hàng chục triệu newton bẻ cong tuyến ống thẳng.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chỉ cần dùng khe hở giãn nở hở thông thường như cầu đường bộ là giải quyết được giãn nở nhiệt cho ống chân không Hyperloop?",
+        "verdictVi": "Sai: khe hở cầu cho không khí lọt qua tự do, còn mọi khớp giãn nở của Hyperloop phải tuyệt đối kín chân không dưới áp lực 10 tấn/m2 của khí quyển ép vào liên tục.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đặt tuyến ống thép chân không Hyperloop dài 500 km lộ thiên ngoài trời chịu biên độ nhiệt độ thành ống delta_T = 40 độ C (từ 0 độ C tới 40 độ C, thực tế dưới nắng hè thành thép có thể lên >55 độ C)."
+      ],
+      "unchanged": [
+        "Hệ số giãn nở nhiệt dài của thép kết cấu alpha ~ 1,2 x 10^-5 K^-1, mô đun Young E = 200 GPa và áp suất khí quyển bên ngoài P_atm = 101,3 kPa giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng độ giãn nở nhiệt dài trên đường ống thép 500 km (delta_T = 40 K)",
+          "symbol": "Delta_L",
+          "value": "240",
+          "unit": "m",
+          "basis": "derived",
+          "uncertainty": "thực tế thép phơi nắng trực tiếp đạt 55 đến 65 độ C nên delta_T lên tới 60 K (~360 m)",
+          "sourceId": "src-wi-27"
+        },
+        {
+          "name": "Ứng suất nén nhiệt sinh ra nếu khóa cứng không cho ống giãn nở",
+          "symbol": "sigma_th",
+          "value": "~96",
+          "unit": "MPa",
+          "basis": "derived",
+          "uncertainty": "chưa tính tải áp suất khí quyển ép bẹp vỏ ống (~101,3 kPa bên ngoài)",
+          "sourceId": "src-v12-66"
+        },
+        {
+          "name": "Áp lực khí quyển ép liên tục vào mỗi mét vuông vỏ ống chân không",
+          "symbol": "P_atm",
+          "value": "101,3",
+          "unit": "kPa (~10,3 tấn lực/m2)",
+          "basis": "measured",
+          "sourceId": "src-noaa-atmosphere"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật giãn nở nhiệt tuyến tính: Delta_L = alpha * L * Delta_T",
+      "Ứng suất nhiệt khi bị kìm hãm: sigma = E * alpha * Delta_T và mất ổn định oằn Euler",
+      "Lực nén áp suất khí quyển ngoài lên vỏ trụ rỗng chân không và nguy cơ sụp nổ ống"
+    ],
+    "shortAnswer": "Một đường ống thép dài 500 km đặt phơi nắng gió giữa mùa đông 0 độ C và mùa hè 40 độ C sẽ tự co dãn tổng cộng tới 240 mét. Nếu hàn liền không cho trượt, nội lực tích tụ bên trong thành thép sẽ vặn cong đường ống y hệt hiện tượng đường ray tàu hỏa bị vênh nắng mùa hè.\n\nKhó khăn chí tử của Hyperloop nằm ở chỗ bạn không thể đặt khe hở thông thường như cầu vượt: toàn bộ hàng nghìn khớp nối giãn nở trượt đó đều phải kín chân không tuyệt đối, vừa co thụt hàng centimet mỗi ngày vừa chịu áp suất khí quyển 10 tấn/m2 ép vào liên tục không một lỗ rò.",
+    "quickLayer": "Mỗi thanh thép dài 1 km nóng thêm 40 độ C sẽ dài thêm khoảng 48 cm. Nhân lên 500 km, toàn tuyến thay đổi chiều dài bằng hơn hai sân bóng đá ghép lại! Thậm chí nếu tính nhiệt độ kim loại hấp thụ nắng trưa hè lên tới 60 độ C so với đêm đông lạnh, con số co giãn vọt lên 360 mét.\n\nTrên đường sắt thường, thợ kỹ thuật hàn ray ở nhiệt độ trung bình hoặc để khe hở đơn giản. Nhưng ống Hyperloop giữ áp suất cỡ 100 Pa (gần chân không như độ cao 50 km), nên mỗi khớp co giãn phải dùng ống xếp kim loại (bellows) hoặc phớt trượt đàn hồi cực bền giữ chặt độ thẳng đường dẫn từ bên trong.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn bắc một cái ống hút chân không khổng lồ bằng thép nối từ Hà Nội tới tận miền Trung, rồi mỗi ngày mặt trời nung ống giãn dài ra gần nửa chiều dài một cây cầu.\n\nKhông chỉ dài ra, khí quyển Trái Đất nặng hơn 10 tấn trên mỗi mét vuông luôn rình rập bóp bẹp ống vào trong và xé rách bất kỳ gioăng cao su nào trượt quá mạnh hoặc bị lão hóa tia cực tím.",
+      "mechanism": "Nếu khóa cứng hai đầu ống thép có diện tích mặt cắt thành thép A = 0,22 m^2 (đường kính 3,5 m, thành dày 20 mm) chịu chênh nhiệt 40 K, ứng suất nhiệt đạt E * alpha * delta_T = 200.000 MPa * 1,2e-5 * 40 = 96 MPa, tạo lực đẩy dọc trục tới 21 triệu newton (~2.100 tấn lực).\n\nÁp lực dọc trục khổng lồ này cộng với lực ép chân không hướng tâm khiến vỏ ống dễ oằn đột ngột. Giải pháp khớp ống xếp (expansion bellows) cũng vấp phải nghịch lý: áp suất ngoài 101,3 kPa ép mạnh lên diện tích vành khớp xếp tạo lực nén dọc trục bổ sung lên hàng trăm tấn tại mỗi khớp, đòi hỏi trụ đỡ bê tông cực lớn để neo giữ.",
+      "consequences": "Chính chi phí khổng lồ của hàng nghìn khớp nối chân không chịu mỏi chu kỳ nhiệt ngày đêm và rủi ro rò rỉ hoặc vỡ ống gây sóng xung kích siêu thanh trong ống kín khiến nhiều kỹ sư đề xuất giải pháp đặt ống Hyperloop chôn ngầm dưới lòng đất hoặc bọc lớp cách nhiệt phản xạ bức xạ trắng hoàn toàn.\n\nỞ độ sâu vài mét dưới đất, nhiệt độ xung quanh ống gần như ổn định quanh nhiệt độ trung bình năm (biên độ chỉ 2 đến 4 độ C thay vì 40 đến 60 độ C), cắt giảm tới hơn 90% nhu cầu khớp nối co giãn.",
+      "surprisingFinding": "Ngoài vấn đề chiều dài 240 m, khi mặt trời buổi sáng chiếu rọi chỉ vào MỘT bên sườn ống thép phơi ngoài trời trong khi mặt kia vẫn râm mát, bên nóng giãn dài hơn bên mát làm cả dầm ống dài 30 m tự uốn cong lệch sang một bên như quả chuối, phá hỏng độ thẳng đường chạy siêu thanh."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Biến thiên chiều dài tự do của ống thép dài $L = 500{,}000\\text{ m}$ với hệ số giãn nở nhiệt $\\alpha = 1{,}2 \\times 10^{-5}\\text{ K}^{-1}$ dưới độ chênh nhiệt $\\Delta T = 40\\text{ K}$ là:\n\n$$\\Delta L = \\alpha L \\Delta T = (1{,}2 \\times 10^{-5}) \\times 500{,}000 \\times 40 = 240\\text{ m}$$\n\nNếu ống thép có đường kính ngoài $D = 3{,}5\\text{ m}$, chiều dày thành $t = 20\\text{ mm}$ ($A_{\\text{steel}} \\approx \\pi D t \\approx 0{,}220\\text{ m}^2$, mô đun đàn hồi $E = 200\\text{ GPa}$) bị ngăn cản giãn nở tự do, ứng suất nén dọc trục và lực đẩy dọc trục sinh ra là:\n\n$$\\sigma_{\\text{th}} = E\\,\\alpha\\,\\Delta T = 200\\times 10^9 \\times 1{,}2\\times 10^{-5} \\times 40 = 96\\text{ MPa}, \\qquad F_{\\text{th}} = \\sigma_{\\text{th}} A_{\\text{steel}} \\approx 21{,}1\\text{ MN}$$\n\nĐể kiểm soát, giả sử đặt khớp giãn nở trượt hoặc khớp xếp bellows mỗi $L_0 = 500\\text{ m}$ (tổng cộng $1.000$ khớp trên toàn tuyến): mỗi khớp phải hấp thụ hành trình dịch chuyển $\\Delta l_0 = 24\\text{ cm}$ qua hàng chục nghìn chu kỳ nóng lạnh mà không lệch tâm ray dẫn bên trong và giữ tổng tốc độ rò khí dưới công suất bơm chân không kinh tế.",
+      "sensitivityAndEdgeCases": "Trong thực tế vùng sa mạc nắng gắt (như tuyến nối Los Angeles sang Las Vegas thường được đề xuất cho Hyperloop), nhiệt độ bề mặt thép sẫm màu phơi nắng buổi trưa có thể vọt lên 65 độ C trong khi đêm mùa đông xuống -5 độ C (delta_T = 70 K), đẩy tổng độ giãn nở lên 420 mét và gây cong vênh nhiệt ngang nghiêm trọng khi nắng xiên một bên ống.",
+      "alternativeScenarios": [
+        "Kịch bản A (Đào hầm nông hoặc bọc vỏ che nắng và sơn phản xạ nhiệt độ cao): Giảm chênh lệch nhiệt độ thành ống từ 40-60 K xuống dưới 5 K, thu gọn biên độ giãn nở toàn tuyến từ 240 m xuống dưới 30 m.",
+        "Kịch bản B (Dùng hợp kim Invar hệ số giãn nở cực thấp 1,2e-6 K^-1): Triệt tiêu 90% biến dạng nhiệt về lý thuyết nhưng chi phí niken 36% đắt gấp hàng chục lần thép kết cấu nên hoàn toàn bất khả thi về kinh tế cho ống dài 500 km."
+      ],
+      "limitations": "Tính toán giả định ống thép đồng chất thẳng đều; thực tế các vòng gân tăng cứng chống bẹp áp suất ngoài và đường cong địa hình còn làm phân bố ứng suất cục bộ tại gối đỡ phức tạp hơn."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-21-063",
+      "title": "Định lượng độ giãn nở nhiệt của tuyến ống Hyperloop 500 km và lực nén nhiệt",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\Delta L = \\alpha L \\Delta T \\quad ; \\quad \\sigma_{\\text{th}} = E\\alpha \\Delta T",
+      "steps": [
+        {
+          "label": "Bước 1: Tính tổng độ co giãn chiều dài của ống thép dài 500 km khi chênh 40 độ C",
+          "expression": "Delta_L = 1,2e-5 * 500000 * 40",
+          "result": "240 m (tương đương 48 cm trên mỗi kilomet chiều dài ống)",
+          "note": "Nếu nắng gắt làm thép đạt 60 độ C so với 0 độ C thì giãn nở lên tới 360 m"
+        },
+        {
+          "label": "Bước 2: Tính ứng suất và lực dọc trục nếu khóa cứng không lắp khớp giãn nở",
+          "expression": "sigma_th = 200e9 * 1,2e-5 * 40 ; F = sigma_th * 0,22 m^2",
+          "result": "96 MPa ứng suất nén (~21,1 MN hay 2.150 tấn lực đẩy dọc ống)",
+          "note": "Gây oằn cong tuyến ống và phá hỏng mối hàn bệ trụ cầu"
+        },
+        {
+          "label": "Bước 3: Đánh giá yêu cầu thiết kế nếu đặt khớp giãn nở chân không mỗi 500 m",
+          "expression": "N_joints = 500000 / 500 ; stroke = 240 / 1000",
+          "result": "1.000 khớp kín chân không, mỗi khớp trượt liên tục biên độ 24 cm",
+          "note": "Đặt dưới lòng đất hoặc che nắng giảm mạnh delta_T và số khớp cần thiết"
+        }
+      ],
+      "uncertaintyRange": "Hệ số giãn nở nhiệt thép cacbon dao động từ 11 đến 13 x 10^-6 K^-1; mức phơi nắng thực tế làm delta_T cao hơn nhiệt độ không khí 15 đến 25 K.",
+      "independentCheck": "Phù hợp cơ học vật liệu (MIT OCW 3.11) và các nghiên cứu kết cấu đường ống thép lộ thiên dài hàng trăm kilomet."
+    },
+    "heroAssetId": "diag-wi-046-underground-streets",
+    "visualAssetIds": [
+      "diag-wi-046-underground-streets",
+      "diag-wi-141-seismic-base-isolation"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-06",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ giải pháp hạ tầng ngầm và khe co giãn kết cấu thép bê tông ngoài trời."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem cơ chế giãn nở nhiệt chất rắn và chuyển hóa nhiệt thành nội năng ứng suất."
+      },
+      {
+        "lessonId": "les-dd-22-05",
+        "relation": "contrasts_case",
+        "noteVi": "Đánh giá hiện tượng mỏi vật liệu qua hàng chục nghìn chu kỳ co giãn nhiệt ngày đêm."
+      }
+    ],
+    "aliases": [
+      "ong chan khong hyperloop gian no nhiet",
+      "gian no nhiet ong thep 500 km",
+      "hyperloop thermal expansion 240m"
+    ],
+    "tags": [
+      "Hyperloop",
+      "giãn nở nhiệt",
+      "ống chân không",
+      "kết cấu thép"
+    ],
+    "claimIds": [
+      "clm-wi-21-063-a",
+      "clm-wi-21-063-b"
+    ],
+    "sourceIds": [
+      "src-wi-27",
+      "src-v12-66",
+      "src-noaa-atmosphere"
+    ],
+    "cautionNotice": "Cảnh báo an toàn công trình ống chân không: Mất ổn định oằn nhiệt hoặc nứt vỡ khớp giãn nở dưới áp lực khí quyển có thể tạo sóng khí nén tái điều áp siêu thanh phá hủy khoang tàu bên trong.",
+    "lastReviewedDate": "2026-12-07"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-21-064",
+    "slug": "neu-thay-nga-tu-den-tin-hieu-bang-vong-xuyen-hien-dai",
+    "question": "Nếu thành phố thay thế các ngã tư đèn tín hiệu giao thông bận rộn bằng vòng xuyến hiện đại có bán kính tính toán chuẩn?",
+    "groupId": "wig-21",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-04",
+      "dom-02"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Giải pháp kỹ thuật giao thông đã chứng minh hiệu quả thực nghiệm rộng rãi",
+    "hypothesisSummary": "Chuyển đổi nút giao đồng mức 4 nhánh dùng đèn tín hiệu sang vòng xuyến hiện đại một làn (modern roundabout) có đường kính ngoài ~30 đến 45 m, đảo dẫn hướng ép giảm tốc và quy tắc ưu tiên xe đã vào vòng.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Chuyển từ ngã tư thông thường sang vòng xuyến một làn giúp giảm số điểm xung đột xe cộ từ 32 điểm xuống còn đúng 8 điểm?",
+        "verdictVi": "Đúng: toàn bộ 16 điểm giao cắt vuông góc và rẽ trái cắt ngang luồng đối diện bị loại bỏ hoàn toàn, chỉ còn 4 điểm nhập làn và 4 điểm tách làn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Số liệu kỹ thuật giao thông từ Cục Đường bộ Liên bang Mỹ (FHWA) ghi nhận vòng xuyến hiện đại giảm khoảng 75 đến 82% số vụ tai nạn chết người và chấn thương nặng?",
+        "verdictVi": "Đúng: ép mọi xe chạy chậm 25 đến 40 km/h và chỉ va chạm sượt góc chéo thay vì đâm trực diện vuông góc làm giảm động năng phá hủy gấp nhiều lần.",
+        "isPlausible": true
+      },
+      {
+        "label": "Vòng xuyến luôn chạy thông suốt nhanh hơn đèn tín hiệu ngay cả tại các đại lộ cực lớn 6 làn mỗi chiều có lưu lượng bất cân xứng khổng lồ?",
+        "verdictVi": "Sai: khi lưu lượng vượt ~25.000 đến 45.000 xe/ngày hoặc một trục đường chính chiếm 85% dòng xe dồn liên tục không cho nhánh phụ nhập vòng, vòng xuyến bị kẹt cứng hoặc đòi hỏi vòng xuyến khổng lồ kém an toàn.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Tháo bỏ đèn tín hiệu tại nút giao 4 nhánh để xây dựng vòng xuyến hiện đại có bán kính tính toán cong dẫn hướng lối vào và quy tắc nhường đường cho xe trong vòng."
+      ],
+      "unchanged": [
+        "Động năng va chạm 0,5*m*v^2, hình học phân tách góc va chạm và nhu cầu lưu lượng giao thông đô thị giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Số điểm xung đột phương tiện tại ngã tư 4 nhánh thường vs vòng xuyến 1 làn",
+          "symbol": "N_conflict",
+          "value": "32 xuống 8",
+          "unit": "điểm xung đột (giảm 75%)",
+          "basis": "measured",
+          "uncertainty": "xung đột người đi bộ giảm tương ứng từ 24 xuống 8 điểm",
+          "sourceId": "src-wi-172"
+        },
+        {
+          "name": "Mức giảm tai nạn tử vong và chấn thương nặng sau chuyển sang vòng xuyến",
+          "symbol": "Delta_crash",
+          "value": "-75 đến -82",
+          "unit": "%",
+          "basis": "statistical",
+          "uncertainty": "theo thống kê chuyển đổi từ ngã tư đèn tín hiệu sang vòng xuyến của FHWA",
+          "sourceId": "src-wi-172"
+        },
+        {
+          "name": "Vận tốc thiết kế qua đảo vòng xuyến hiện đại",
+          "symbol": "v_entry",
+          "value": "25 đến 40",
+          "unit": "km/h",
+          "basis": "measured",
+          "sourceId": "src-wi-172"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Giảm điểm xung đột tô pô (loại bỏ hoàn toàn giao cắt vuông góc và đối đầu)",
+      "Động năng va chạm tỷ lệ bình phương vận tốc: giảm tốc từ 65 km/h xuống 30 km/h cắt giảm ~79% động năng",
+      "Động lượng tương đối theo góc va chạm: sượt góc nhỏ ~20 độ triệt tiêu xung lực trực diện T-bone"
+    ],
+    "shortAnswer": "Thay thế một ngã tư đèn tín hiệu bận rộn vừa phải bằng vòng xuyến hiện đại giúp cắt giảm tới 75% số điểm xung đột xe cộ (từ 32 điểm xuống còn 8 điểm) và giảm khoảng 75 đến 82% các vụ tai nạn chết người hay chấn thương nghiêm trọng.\n\nLý do không phải phép màu mà là hình học và vật lý va chạm: đảo vòng buộc mọi xe tự giảm tốc xuống 25 đến 40 km/h trước khi nhập làn và biến mọi nguy cơ đâm trực diện vuông góc thành va quẹt cùng chiều góc nhọn, đồng thời hoàn toàn miễn nhiễm với sự cố mất điện lưới.",
+    "quickLayer": "Tại một ngã tư có 4 con đường giao nhau, xe đi thẳng và rẽ trái cắt ngang luồng nhau tạo ra tới 32 điểm xung đột, trong đó nguy hiểm nhất là những cú đâm ngang hông (T-bone) hoặc đối đầu khi ai đó vượt đèn vàng ở tốc độ 60 đến 70 km/h.\n\nVòng xuyến hiện đại thiết kế chuẩn khác hẳn bùng binh khổng lồ ngày xưa: bán kính được bóp gọn và lối vào uốn cong nhẹ ép tài xế bắt buộc giảm ga trước vạch nhường đường. Không còn xe nào đi thẳng vọt qua giao lộ với tốc độ cao, dòng xe chảy liên tục không cần chờ đèn đỏ trống đường, giảm mạnh tiêu hao nhiên liệu dừng chờ.",
+    "exploreLayer": {
+      "intuition": "Hãy so sánh cảnh hai đám đông đi vuông góc cắt mặt nhau qua hành lang với việc mọi người cùng bước vào một băng chuyền xoay tròn một chiều.\n\nTrên băng chuyền một chiều đó, mọi người đi cùng hướng và chỉ chênh tốc độ nhẹ nên dù có lỡ va vai vào nhau cũng chẳng ai ngã nặng. Ngược lại, đi cắt mặt vuông góc khi chạy nhanh dễ tạo cú húc trực diện gãy xương.",
+      "mechanism": "Theo phân tích hình học nút giao của Cục Đường bộ Liên bang Mỹ (FHWA), ngã tư 4 nhánh thông thường có 16 điểm cắt mặt (crossing), 8 điểm nhập (merging) và 8 điểm tách (diverging), tổng 32 điểm rủi ro phương tiện cộng thêm 24 điểm xung đột người đi bộ. Vòng xuyến 1 làn xóa sạch hoàn toàn 16 điểm cắt mặt và mọi khả năng đối đầu, chỉ giữ 4 điểm nhập và 4 điểm tách.\n\nVề vật lý, nếu giảm vận tốc va chạm từ 65 km/h xuống 30 km/h và đổi góc đâm từ 90 độ xuống 25 độ, động năng va chạm toàn phần giảm tới 79%, còn xung lực vuông góc vào cửa xe giảm hơn 90%. Điểm quan trọng là xe vào vòng phải nhường cho xe đang chạy trong vòng (ngăn tình trạng kẹt cứng khóa vòng).",
+      "consequences": "Chuyển đổi hàng loạt ngã tư sang vòng xuyến giúp thành phố giảm chi phí bảo trì cột đèn, tiết kiệm 20 đến 30% thời gian trễ ở giờ thấp điểm và duy trì luồng xe bình thường khi bão làm mất điện toàn khu vực.\n\nTuy nhiên, vòng xuyến không phải vạn năng. Tại các giao lộ quá nhiều làn (3 đến 4 làn mỗi hướng) hoặc nơi có tuyến buýt nhanh cần ưu tiên đèn xanh liên tục, vòng xuyến đa làn phức tạp lại khiến tài xế khó quan sát điểm mù khi chuyển làn và gây khó khăn cho người đi bộ khiếm thị qua đường.",
+      "surprisingFinding": "Nghiên cứu ở nhiều bang Hoa Kỳ và châu Âu cho thấy dù tài xế lúc mới xây dựng thường phàn nàn khó quen vòng xuyến, tỷ lệ ủng hộ vọt từ ~30% trước khi xây lên hơn 70% chỉ sau một năm vận hành vì không còn cảnh đứng chờ đèn đỏ vô nghĩa lúc nửa đêm."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Trên một nút giao $4$ nhánh không phân tách pha hoàn toàn, tổng số điểm xung đột giữa $4$ hướng (mỗi hướng có $3$ luồng: rẽ phải, đi thẳng, rẽ trái) là $32$ điểm ($16$ cắt trực diện, $8$ nhập, $8$ tách). Trên vòng xuyến $1$ làn khép kín một chiều, số điểm xung đột giảm theo hệ số:\n\n$$N_{\\text{roundabout}} = 4_{\\text{merge}} + 4_{\\text{diverge}} = 8 \\implies \\text{Tỷ lệ giảm} = \\frac{32-8}{32} = 75\\%$$\n\nVề mặt cơ học va chạm, độ nghiêm trọng tỷ lệ với bình phương thành phần vận tốc tương đối vuông góc $v_{\\text{rel},\\perp}$. So sánh hai xe khối lượng $m$ va chạm ở ngã tư ($v_1 = v_2 = 60\\text{ km/h}$, góc $\\phi = 90^\\circ$) với vòng xuyến ($v_1 = v_2 = 30\\text{ km/h}$, góc nhập $\\phi = 25^\\circ$):\n\n$$E_{\\text{rel}} \\propto \\|\\mathbf{v}_1-\\mathbf{v}_2\\|^2 = v_1^2 + v_2^2-2v_1 v_2\\cos\\phi$$\n\nTại ngã tư ($\\phi = 90^\\circ$): $v_{\\text{rel}}^2 = 2 \\times 60^2 = 7.200\\text{ (km/h)}^2$. Tại vòng xuyến ($\\phi = 25^\\circ$, $\\cos 25^\\circ \\approx 0{,}906$): $v_{\\text{rel}}^2 = 2 \\times 30^2(1-0{,}906) \\approx 169\\text{ (km/h)}^2$, giảm tới gần $43$ lần năng lượng va chạm tương đối!",
+      "sensitivityAndEdgeCases": "Giới hạn dung lượng thông qua của vòng xuyến một làn nằm ở mức ~1.800 đến 2.000 xe/giờ tổng cộng cả nút (tương đương ~20.000 đến 25.000 xe/ngày); vòng xuyến hai làn kiểu Turbo Roundabout (phân luồng bằng gờ nổi ngăn cắt làn bên trong vòng) đẩy năng lực lên ~35.000 đến 45.000 xe/ngày nhưng tốn diện tích đất góc giao lộ lớn hơn ngã tư thường.",
+      "alternativeScenarios": [
+        "Kịch bản A (Vòng xuyến Turbo của Hà Lan có vạch gờ phân làn bắt buộc từ trước lối vào): Loại bỏ xung đột chuyển làn trong vòng xuyến hai làn, giữ tỷ lệ giảm tai nạn gần tương đương vòng xuyến một làn.",
+        "Kịch bản B (Giao lộ đại lộ cực lớn trên 50.000 xe/ngày): Đèn tín hiệu điều phối làn sóng xanh (green wave) hoặc cầu vượt lập thể cho lưu lượng cao hơn vòng xuyến đồng mức nhiều lần."
+      ],
+      "limitations": "Số liệu giảm 75 đến 82% tai nạn nặng áp dụng cho việc nâng cấp các ngã tư đồng mức phổ thông lên vòng xuyến hiện đại có bán kính khống chế tốc độ; các bùng binh cũ quá rộng cho phép xe phóng 60 km/h vào vòng không đạt mức an toàn này."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-21-064",
+      "title": "So sánh điểm xung đột và năng lượng va chạm tương đối giữa ngã tư và vòng xuyến",
+      "modelType": "newtonian",
+      "formulaLatex": "v_{\\text{rel}}^2 = v_1^2 + v_2^2-2v_1 v_2\\cos\\phi",
+      "steps": [
+        {
+          "label": "Bước 1: Đếm tổng điểm xung đột xe cộ tại nút giao 4 nhánh",
+          "expression": "N_signal = 16 crossing + 8 merge + 8 diverge ; N_round = 4 merge + 4 diverge",
+          "result": "Giảm từ 32 điểm xuống 8 điểm (cắt bỏ 100% điểm giao cắt trực diện)",
+          "note": "Lý do chính triệt tiêu tai nạn đâm ngang T-bone và đối đầu khi vượt đèn đỏ"
+        },
+        {
+          "label": "Bước 2: Tính bình phương vận tốc va chạm tương đối ở ngã tư (60 km/h, 90 độ)",
+          "expression": "v_rel^2_signal = 60^2 + 60^2-2*60*60*cos(90°)",
+          "result": "7.200 (km/h)^2 (tương đương vận tốc va đập tương đối ~84,9 km/h)",
+          "note": "Trường hợp xe vượt đèn đỏ đâm ngang sườn xe đang qua ngã tư"
+        },
+        {
+          "label": "Bước 3: Đối chiếu tại vòng xuyến hiện đại (30 km/h, góc nhập 25 độ)",
+          "expression": "v_rel^2_round = 30^2 + 30^2-2*30*30*cos(25°)",
+          "result": "~169 (km/h)^2 (giảm hơn 40 lần động năng va chạm tương đối so với ngã tư)",
+          "note": "Chỉ gây trầy xước vỏ xe thay vì thương vong nghiêm trọng"
+        }
+      ],
+      "uncertaintyRange": "Hiệu quả giảm thương vong từ 75% đến 82% dựa trên tổng hợp trước và sau chuyển đổi hàng trăm nút giao của FHWA.",
+      "independentCheck": "Đối chiếu trực tiếp báo cáo kỹ thuật FHWA Modern Roundabouts (src-wi-172) và lý thuyết động lực học giao thông MIT OCW 1.200."
+    },
+    "heroAssetId": "diag-wi-048-phantom-traffic",
+    "visualAssetIds": [
+      "diag-wi-048-phantom-traffic",
+      "diag-wi-176-braess-paradox-network"
+    ],
+    "videoIds": [
+      "atORPw-w83I"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-03",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ động lực học phanh, góc đánh lái và an toàn va chạm xe."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Phân tích vectơ vận tốc tương đối và động năng va chạm theo góc giao cắt."
+      },
+      {
+        "lessonId": "les-04-06",
+        "relation": "contrasts_case",
+        "noteVi": "Mô hình hóa luồng lưu thông và điểm xung đột trên đồ thị mạng lưới giao thông."
+      }
+    ],
+    "aliases": [
+      "vong xuyen hien dai giam tai nan",
+      "thay den do bang vong xuyen",
+      "diem xung dot nga tu vs vong xuyen"
+    ],
+    "tags": [
+      "vòng xuyến hiện đại",
+      "an toàn giao thông",
+      "điểm xung đột",
+      "kỹ thuật đô thị"
+    ],
+    "claimIds": [
+      "clm-wi-21-064-a",
+      "clm-wi-21-064-b"
+    ],
+    "sourceIds": [
+      "src-wi-172",
+      "src-wi-51",
+      "src-wi-28"
+    ],
+    "lastReviewedDate": "2026-12-07"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-21-065",
+    "slug": "neu-duong-bang-san-bay-do-be-tong-tron-lang-khong-xe-ranh",
+    "question": "Nếu đường băng sân bay được đổ bê tông phẳng lỳ trơn bóng như sàn đá mài thay vì xẻ rãnh ngang nhỏ?",
+    "groupId": "wig-21",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-11"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Cơ chế trượt nước (Hydroplaning) và tiêu chuẩn xẻ rãnh đường băng hàng không",
+    "hypothesisSummary": "Khảo sát hiện tượng mất tiếp xúc giữa lốp máy bay và mặt đường băng phẳng trơn không xẻ rãnh thoát nước khi có màng nước mưa dày 2 đến 5 mm ở tốc độ chạm đất 240 đến 270 km/h.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Trên đường băng phẳng không xẻ rãnh đọng vài milimet nước, màng nước nén không kịp thoát ra sẽ nâng bổng bánh máy bay mất hết ma sát ở tốc độ quanh ~235 km/h?",
+        "verdictVi": "Đúng: theo công thức Horne của NASA, tốc độ tới hạn trượt nước tỷ lệ với căn bậc hai áp suất lốp (v_p ~ 6,34 * sqrt(p_kPa)); ở lốp máy bay 200 psi (~1.380 kPa), v_p ~ 235 km/h, ngay dưới tốc độ hạ cánh.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khi bánh máy bay bị trượt nước (hydroplaning), hệ thống phanh đĩa lẫn lái mũi gần như vô tác dụng khiến máy bay dễ lao chệch đường băng hoặc trượt quá cuối đường băng?",
+        "verdictVi": "Đúng: hệ số ma sát lốp nước tụt xuống dưới 0,05 (tương đương trượt trên băng trơn), lốp thậm chí có thể ngừng quay hẳn khi chạm màng nước dày.",
+        "isPlausible": true
+      },
+      {
+        "label": "Lốp máy bay chở khách nặng hàng trăm tấn quá nặng nên không bao giờ bị nước nâng nổi lên khỏi mặt đường băng?",
+        "verdictVi": "Sai: áp suất thủy động học 0,5*rho*v^2 phụ thuộc bình phương vận tốc và áp suất lốp (vốn quyết định áp suất tiếp xúc lên mặt đường) chứ không bị trọng lượng máy bay đè bẹp màng nước ở 250 km/h.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Bề mặt đường băng sân bay được đánh bóng phẳng lỳ hoàn toàn, loại bỏ các rãnh cắt ngang thoát nước và độ nhám vĩ mô (macrotexture)."
+      ],
+      "unchanged": [
+        "Tốc độ chạm bánh máy bay thương mại (~250 km/h), áp suất bơm lốp máy bay (~1.380 kPa tương đương 200 psi) và phương trình áp suất thủy động học giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Vận tốc tới hạn kích hoạt trượt nước động lực (công thức Horne NASA)",
+          "symbol": "v_p",
+          "value": "~235",
+          "unit": "km/h (với áp suất lốp 1.380 kPa / 200 psi)",
+          "basis": "derived",
+          "uncertainty": "thực tế có thể xảy ra sớm hơn khi lốp mòn rãnh hoặc nước sâu trên 3 mm",
+          "sourceId": "src-nasa-glenn-propulsion"
+        },
+        {
+          "name": "Kích thước tiêu chuẩn rãnh xẻ ngang thoát nước đường băng FAA/ICAO",
+          "symbol": "groove",
+          "value": "6 x 6 mm cách nhau 38 mm",
+          "unit": "rộng x sâu / bước rãnh",
+          "basis": "measured",
+          "sourceId": "src-wi-173"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Áp suất nâng thủy động học dưới màng chất lỏng: P_hydro ~ 0,5 * rho * v^2",
+      "Công thức trượt nước Horne (NASA): v_p (km/h) ~ 6,34 * sqrt(p_tire_kPa)",
+      "Động học rút nước qua kênh rãnh hở giảm thời gian thoát màng ép (squeeze-film effect)"
+    ],
+    "shortAnswer": "Nếu đường băng sân bay đổ bê tông trơn láng như sàn đá mài mà không xẻ hàng vạn rãnh nhỏ cắt ngang, máy bay hạ cánh trong mưa to sẽ lập tức \"lướt ván\" trên một màng nước mỏng dày chỉ vài milimet.\n\nỞ tốc độ chạm đất 250 km/h, áp lực thủy động của lớp nước không kịp thoát sang hai bên sẽ nâng bổng bánh lốp khỏi mặt bê tông, kéo hệ số ma sát phanh xuống gần như trượt trên băng. Phanh bánh xe lúc đó mất tác dụng, đẩy máy bay vào nguy cơ trượt văng khỏi đường băng trong gió ngang.",
+    "quickLayer": "Nhiều người nghĩ chiếc máy bay nặng 200 đến 400 tấn hẳn phải đè nát lớp nước mỏng trên đường băng. Nhưng theo vật lý, áp lực đè xuống mỗi centimet vuông dưới mặt lốp thực chất chỉ xấp xỉ đúng áp suất không khí bơm bên trong ruột lốp (~14 bar hay 200 psi).\n\nKhi bánh máy bay lao vào vũng nước mỏng ở 250 km/h, nước không kịp dạt ra nên bị dồn nén tạo thành nêm áp suất thủy động đẩy lên mạnh ngang ngửa áp suất lốp. Kết quả là cao su tách hẳn khỏi bê tông; các rãnh xẻ 6x6 mm đóng vai trò đường ống thoát nhanh giải phóng áp suất này ngay dưới gầm lốp.",
+    "exploreLayer": {
+      "intuition": "Hãy nhớ cảm giác trượt tay trên mặt bàn kính ướt nước xà phòng: chỉ cần một màng nước mỏng, lòng bàn tay trượt trơn tuột không chút lực cản. Nhưng nếu mặt bàn được khắc nhiều rãnh nhỏ, nước bị ép lọt ngay xuống rãnh để phần da tay chạm chặt vào bề mặt cứng.\n\nĐường băng sân bay xẻ rãnh ngang làm đúng nhiệm vụ đó cho những chiếc lốp khổng lồ đang lao ở 70 mét mỗi giây.",
+      "mechanism": "Nghiên cứu kinh điển của Walter Horne tại NASA thập niên 1960 chứng minh trượt nước động lực học xảy ra khi áp suất tĩnh trệ thủy động học bên dưới nêm nước chạm ngưỡng xấp xỉ áp suất bơm lốp. Công thức thực nghiệm chuẩn là v_p (hải lý/giờ) = 9 * sqrt(p_psi), quy đổi sang km/h là 6,34 * sqrt(p_kPa).\n\nKhông dừng ở đó, trên bề mặt trơn bóng nóng do ma sát trượt, hơi nước còn có thể hóa hơi cục bộ (reverted rubber hydroplaning): ma sát trượt làm cao su nóng chảy tạo lớp màng hơi kín bên dưới vết lốp, giữ máy bay trượt dài không phanh suốt nhiều kilomet ngay cả khi tốc độ đã tụt xuống dưới ngưỡng v_p ban đầu.",
+      "consequences": "Việc xẻ rãnh ngang đường băng (runway grooving) ra đời từ chương trình nghiên cứu của NASA và FAA cuối thập niên 1960 là một trong những cải tiến cứu mạng thầm lặng vĩ đại nhất của ngành hàng không hiện đại.\n\nNgoài rãnh cắt ngang trên bê tông, một số sân bay hiện nay dùng lớp phủ nhựa rỗng thoát nước nhanh (Porous Friction Course) cho phép nước mưa ngấm thẳng xuống tầng thoát nước bên dưới, loại bỏ màng nước đọng trên bề mặt.",
+      "surprisingFinding": "Vì áp suất lốp máy bay (~200 psi) cao gấp 6 lần áp suất lốp ô tô (~32 psi), tốc độ trượt nước của máy bay (~235 km/h) cao hơn ô tô (~95 km/h) khoảng 2,5 lần; đó là lý do ô tô dễ trượt nước ngay khi chạy cao tốc trời mưa to."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Áp suất tiếp xúc trung bình giữa lốp khí nén và mặt đường xấp xỉ bằng áp suất bơm lốp $p_{\\text{tire}}$. Trong khi đó, áp suất thủy động học do nêm nước đập vào mép trước vùng tiếp xúc lốp ở vận tốc $v$ trong nước mật độ $\\rho_w = 1000\\text{ kg/m}^3$ tỷ lệ với $\\frac{1}{2}\\rho_w v^2$ (kèm hệ số hình dạng nêm $C_H \\approx 0{,}64$ từ thực nghiệm NASA). Cân bằng hai áp suất cho vận tốc trượt nước động lực học Horne:\n\n$$\\frac{1}{2} C_H \\rho_w v_p^2 = p_{\\text{tire}} \\implies v_p = \\sqrt{\\frac{2\\,p_{\\text{tire}}}{C_H \\rho_w}}$$\n\nThay $p_{\\text{tire}} = 1{,}38\\times 10^6\\text{ Pa}$ ($200\\text{ psi}$) và $C_H \\approx 0{,}64$:\n\n$$v_p \\approx \\sqrt{\\frac{2 \\times 1{,}38\\times 10^6}{0{,}64 \\times 1000}} \\approx 65{,}67\\text{ m/s} \\approx 236\\text{ km/h}$$\n\nCông thức phổ thông trên hệ thống đơn vị kPa là $v_p\\text{ (km/h)} \\approx 6{,}34\\sqrt{p_{\\text{kPa}}}$. Vì vận tốc tiếp đất của máy bay thân rộng ($250\\text{ đến }275\\text{ km/h}$) vượt ngay trên $v_p$, một đường băng phẳng trơn đọng nước chắc chắn gây trượt nước ở giây đầu chạm bánh. Việc xẻ rãnh ngang $6 \\times 6\\text{ mm}$ cách nhau $38\\text{ mm}$ rút ngắn chiều dài thoát nước ép dưới lốp từ toàn bộ bề rộng lốp (~$300\\text{ mm}$) xuống dưới $19\\text{ mm}$, giảm lực nâng thủy động hơn $90\\%$.",
+      "sensitivityAndEdgeCases": "Lưu ý hai cơ chế trượt nước nguy hiểm khác không cần lớp nước dày: trượt nước nhớt (viscous hydroplaning) xảy ra ngay trên màng ẩm siêu mỏng (< 0,5 mm) nếu đường băng phẳng láng tích tụ lớp cao su lốp mài mòn trơn trượt (rubber deposit); đó là lý do các sân bay phải định kỳ bắn nước áp lực cao tẩy sạch cao su bám trên vùng chạm bánh (touchdown zone).",
+      "alternativeScenarios": [
+        "Kịch bản A (Phủ lớp mặt bê tông nhựa xốp thoát nước PFC): Nước mưa thấm thẳng xuống khe rỗng bên trong lớp áo đường thay vì chảy tràn mặt băng, cho hiệu quả chống trượt nước tốt nhưng kém bền hơn ở vùng khí hậu đóng băng.",
+        "Kịch bản B (Bắt buộc dùng bộ đảo chiều lực đẩy và cánh hãm khí động spoilers ngay khi chạm đất): Khi phanh bánh mất ma sát do nước, phi công dựa vào lực cản khí động học và lực đẩy ngược (vốn không phụ thuộc độ bám mặt đường) để giảm tốc độ nhanh qua vùng nguy hiểm."
+      ],
+      "limitations": "Ngưỡng công thức Horne 235 km/h áp dụng khi chiều sâu nước đọng vượt quá độ sâu rãnh gai lốp (thường > 2 đến 3 mm); với lốp mới có rãnh dọc sâu và gió thổi nghiêng, ngưỡng thực tế xê dịch vài chục km/h."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-21-065",
+      "title": "Tính vận tốc trượt nước tới hạn cho lốp máy bay và lốp ô tô theo công thức Horne",
+      "modelType": "newtonian",
+      "formulaLatex": "v_p\\,(\\text{km/h}) \\approx 6{,}34\\sqrt{p_{\\text{kPa}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính vận tốc trượt nước của ô tô con (áp suất lốp chuẩn ~220 kPa / 32 psi)",
+          "expression": "v_p_car = 6,34 * sqrt(220)",
+          "result": "~94,0 km/h (lốp mòn hoặc vũng nước sâu trượt ngay ở 80 đến 95 km/h)",
+          "note": "Lý do tuyệt đối không chạy quá 90 km/h dưới mưa lớn trên đường cao tốc"
+        },
+        {
+          "label": "Bước 2: Tính vận tốc trượt nước của máy bay chở khách (áp suất lốp ~1.380 kPa / 200 psi)",
+          "expression": "v_p_jet = 6,34 * sqrt(1380)",
+          "result": "~235,5 km/h (thấp hơn tốc độ chạm bánh 250 đến 270 km/h trên đường băng)",
+          "note": "Nếu đường băng trơn không xẻ rãnh thoát nước, máy bay chạm đất đúng vào vùng trượt nước"
+        },
+        {
+          "label": "Bước 3: Đánh giá tác dụng xẻ rãnh ngang 6x6 mm (bước 38 mm)",
+          "expression": "d_drainage_path: 300 mm -> 19 mm",
+          "result": "Rút ngắn quãng đường thoát màng nước dưới lốp hơn 15 lần, khôi phục tiếp xúc lốp bê tông",
+          "note": "Kết hợp tẩy rửa lớp cao su lốp bám định kỳ bảo đảm hệ số ma sát ướt an toàn"
+        }
+      ],
+      "uncertaintyRange": "Vận tốc trượt nước thực tế phụ thuộc chiều sâu nước đọng, độ mòn gai lốp và tốc độ quay tự do của bánh khi tiếp đất.",
+      "independentCheck": "Phù hợp nghiên cứu trượt nước của Walter Horne (NASA Langley) và quy chuẩn thiết kế đường băng FAA/ICAO."
+    },
+    "heroAssetId": "diag-wi-014-no-friction-stop",
+    "visualAssetIds": [
+      "diag-wi-014-no-friction-stop",
+      "diag-wi-086-aircraft-evacuation-90s"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-04",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ lực phanh khí động, phanh bánh và an toàn cất hạ cánh máy bay."
+      },
+      {
+        "lessonId": "les-22-24",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu cơ chế ABS chống khóa bánh với hiện tượng mất ma sát thủy động hoàn toàn."
+      },
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu áp suất động chất lưu 0,5*rho*v^2 nâng vật thể trong màng chất lỏng."
+      }
+    ],
+    "aliases": [
+      "duong bang san bay xe ranh chong truot nuoc",
+      "hydroplaning may bay ha canh",
+      "vi sao duong bang co ranh ngang"
+    ],
+    "tags": [
+      "đường băng xẻ rãnh",
+      "trượt nước hydroplaning",
+      "an toàn hàng không",
+      "áp suất thủy động"
+    ],
+    "claimIds": [
+      "clm-wi-21-065-a",
+      "clm-wi-21-065-b"
+    ],
+    "sourceIds": [
+      "src-nasa-glenn-propulsion",
+      "src-wi-173"
+    ],
+    "cautionNotice": "Cảnh báo an toàn hàng không và đường bộ: Chạy tốc độ cao qua màng nước đọng trên bề mặt trơn láng không rãnh thoát nước làm mất hoàn toàn ma sát phanh và kiểm soát lái.",
+    "lastReviewedDate": "2026-12-07"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-21-066",
+    "slug": "neu-cuoi-duong-bang-hep-rai-be-tong-xop-emas",
+    "question": "Nếu phần cuối đường băng sân bay đặt sát sông hoặc khu dân cư không đủ chiều dài dự phòng nên được rải một vùng bê tông xốp bọt khí (EMAS)?",
+    "groupId": "wig-21",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Công nghệ hãm máy bay EMAS đạt chuẩn FAA đã cứu nhiều chuyến bay thực tế",
+    "hypothesisSummary": "Lắp đặt thảm vật liệu hấp thụ năng lượng có kiểm soát (EMAS) làm từ các khối bê tông bọt khí siêu nhẹ ở cuối đường băng hẹp, tính toán lực cản biến dạng dẻo hãm dừng phi cơ 100 đến 300 tấn trượt quá đường băng ở tốc độ tới 130 km/h.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Dưới sức nặng càng bánh máy bay, các khối bê tông xốp EMAS sụp nát có kiểm soát tạo lực cản đều đặn hãm dừng phi cơ mà không làm gãy càng?",
+        "verdictVi": "Đúng: cường độ chịu nén được thiết kế thấp chính xác (~0,3 đến 0,7 MPa) để bánh xe lún sâu liên tục tạo gia tốc hãm ổn định quanh 0,4g đến 0,6g thay vì đâm vào tường cứng.",
+        "isPlausible": true
+      },
+      {
+        "label": "Một vùng thảm EMAS dài khoảng 90 đến 150 mét có thể hãm dừng an toàn máy bay chở khách trượt khỏi cuối đường băng ở tốc độ lên tới 70 hải lý/giờ (~130 km/h)?",
+        "verdictVi": "Đúng: theo tiêu chuẩn FAA AC 150/5220-22B, hệ thống EMAS thiết kế chuẩn thay thế vùng an toàn 300 m để hãm dừng máy bay trượt quá ngưỡng 70 knots.",
+        "isPlausible": true
+      },
+      {
+        "label": "Thảm EMAS được làm từ bê tông cốt thép siêu cứng mác cao để máy bay chạy lên trên rồi quay đầu lại nguyên vẹn dùng tiếp nhiều lần?",
+        "verdictVi": "Sai: nếu dùng bê tông cứng bánh xe chỉ lăn bình thường không giảm tốc được, còn EMAS là vật liệu hy sinh biến dạng nát vụn một lần để chuyển động năng thành công phá vỡ bọt khí.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Bố trí vùng thảm bê tông xốp bọt khí dễ vỡ EMAS ở phần đất hạn hẹp ngay sau ngưỡng cuối đường băng thay vì đất trống, hố sỏi tự nhiên hay mặt đường cứng."
+      ],
+      "unchanged": [
+        "Định lý công năng lượng (F_drag * d = 0,5 * m * v0^2), giới hạn chịu tải cắt ngang của càng đáp máy bay thương mại và tiêu chuẩn an toàn đường băng FAA giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Tốc độ vượt ngưỡng cuối đường băng chuẩn thiết kế EMAS (FAA)",
+          "symbol": "v_overrun",
+          "value": "70",
+          "unit": "knots (~130 km/h hay 36 m/s)",
+          "basis": "measured",
+          "sourceId": "src-wi-173"
+        },
+        {
+          "name": "Cường độ nén sụp chuẩn của bê tông bọt khí EMAS",
+          "symbol": "sigma_crush",
+          "value": "~0,35 đến 0,70",
+          "unit": "MPa",
+          "basis": "statistical",
+          "uncertainty": "thay đổi tăng dần độ dày từ đầu tới cuối thảm để hãm êm mà không gãy càng mũi",
+          "sourceId": "src-wi-173"
+        },
+        {
+          "name": "Khối lượng riêng của khối bê tông bọt khí siêu nhẹ EMAS",
+          "symbol": "rho_EMAS",
+          "value": "~250 đến 400",
+          "unit": "kg/m3",
+          "basis": "measured",
+          "uncertainty": "chỉ nặng bằng ~1/7 đến 1/9 bê tông thường (~2.400 kg/m3)",
+          "sourceId": "src-wi-173"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định lý biến thiên động năng: công cản dập nát khối xốp W = int F_drag dx = 0,5 * m * v^2",
+      "Cơ học biến dạng dẻo đẳng ứng suất của vật liệu bọt xốp tế bào (cellular concrete crushing)",
+      "Giới hạn mômen uốn và lực cắt dọc trục cho phép trên càng mũi máy bay"
+    ],
+    "shortAnswer": "Khi một sân bay kẹt sát sông hay khu dân cư không đủ 300 mét đất trống dự phòng ở hai đầu đường băng, việc rải thảm bê tông xốp bọt khí EMAS ở cuối đường băng là giải pháp cứu mạng tối ưu nhất hiện nay.\n\nKhác với bê tông thường cứng như đá, các khối EMAS nhẹ xốp đến mức sụp nát từng lớp ngay dưới bánh lốp máy bay giống như đi vào tuyết nén dày. Lớp xốp sụp vỡ hấp thụ toàn bộ động năng khổng lồ của chiếc máy bay nặng hàng trăm tấn, hãm phanh êm ái trong chưa đầy trăm mét mà không làm gãy càng đáp hay gây cháy nổ.",
+    "quickLayer": "Tại sao không đổ sỏi đá rời hay bùn đất ở cuối đường băng? Bùn đất nhão đóng băng vào mùa đông sẽ cứng như đá gây gãy càng lật máy bay, còn sỏi đá dễ bị luồng phản lực động cơ thổi văng vào cánh quạt gây nổ hoặc làm lún lệch một bên cánh.\n\nCác tấm EMAS khắc phục cả hai nhược điểm đó: lớp vỏ phủ bảo vệ bề mặt chống chịu tốt luồng gió phản lực cất hạ cánh và cho xe cứu hỏa đi qua nhẹ nhàng, nhưng dưới tải trọng tập trung cực lớn của bánh đáp máy bay chở khách (áp suất lốp ~14 bar), cấu trúc bọt khí bên trong lập tức vỡ sụp đều đặn.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn bóp nát một miếng xốp bọt biển cứng bằng gót chân: thay vì bật nảy lại như lò xo hay làm đau chân như đá tảng, lớp xốp lún sụp liên tục với một lực kháng đều êm tay.\n\nVùng thảm EMAS giống như một dải xốp khoáng chất khổng lồ trải dài cuối đường băng, biến cú trượt nguy hiểm xuống sông thành một cú phanh lún an toàn tuyệt đối.",
+      "mechanism": "Một thảm EMAS điển hình được thiết kế thành nhiều bậc chiều dày tăng dần (từ khoảng 10 cm ở mép tiếp giáp đường băng tăng lên 60 đến 90 cm ở phần đuôi). Khi máy bay lao vào ở tốc độ 130 km/h (36 m/s), độ sâu lún tăng dần giúp lực cản cản bánh càng đáp tăng mượt mà, giữ gia tốc hãm trung bình ở mức ~0,45g đến 0,6g.\n\nMức hãm này nhỏ hơn nhiều so với giới hạn gãy của càng đáp trước (nose gear), đồng thời cắt giảm quãng đường dừng xuống còn khoảng 90 đến 140 mét thay vì 300 mét của vùng an toàn đường băng RSA truyền thống. Mặt trên thảm được phủ lớp vữa mỏng chống thấm nước và chống xói mòn bởi khí xả động cơ phản lực.",
+      "consequences": "Kể từ khi được đưa vào vận hành tại sân bay JFK (New York) cuối thập niên 1990, hệ thống EMAS đã cứu sống hàng trăm hành khách trong hơn 20 vụ trượt quá đường băng thực tế trên khắp thế giới (tại Mỹ, châu Âu và châu Á) với tỷ lệ bảo toàn tính mạng hành khách 100%.\n\nĐổi lại, vì EMAS hoạt động bằng cơ chế phá hủy cấu trúc xốp một lần, sau mỗi sự cố máy bay đâm vào thảm, đội kỹ thuật phải cẩu máy bay ra và thay thế các mô-đun khối bê tông xốp đã bị nghiền nát trong vài ngày.",
+      "surprisingFinding": "Bọt khí chiếm tới gần 85% thể tích các khối bê tông EMAS khiến chúng nhẹ đến mức nổi trên mặt nước; mỗi viên gạch xốp có thể bẻ gãy bằng tay không nhưng lớp phủ bề mặt vẫn chịu được xe cứu hỏa sân bay chạy qua."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét một máy bay có khối lượng $m = 150\\text{ tấn}$ ($1{,}5 \\times 10^5\\text{ kg}$) vượt cuối đường băng ở tốc độ thiết kế chuẩn FAA $v_0 = 70\\text{ knots} \\approx 36{,}0\\text{ m/s}$ ($130\\text{ km/h}$). Động năng cần tiêu tán hoàn toàn là:\n\n$$E_k = \\frac{1}{2}m v_0^2 = \\frac{1}{2}\\left(1{,}5\\times 10^5\\right)(36{,}0)^2 = 97{,}2\\text{ MJ}$$\n\nKhi bánh đáp bề rộng $b$ lún sâu xuống lớp EMAS chiều sâu $h$ có cường độ nén dẻo đẳng ứng suất $\\sigma_c \\approx 0{,}5\\text{ MPa}$, lực cản ngang tác dụng lên mỗi bánh đáp tỷ lệ với tiết diện dập phía trước bánh ($F_x \\approx \\sigma_c \\cdot b \\cdot \\ell_{\\text{eff}}(h)$). Tổng lực cản thiết kế trên tất cả các cụm bánh được hiệu chuẩn đạt gia tốc hãm an toàn $a_{\\text{stop}} \\approx 0{,}55\\,g \\approx 5{,}4\\text{ m/s}^2$. Quãng đường hãm dừng là:\n\n$$d_{\\text{stop}} = \\frac{v_0^2}{2\\,a_{\\text{stop}}} = \\frac{36^2}{2 \\times 5{,}4} = \\frac{1296}{10{,}8} = 120\\text{ m}$$\n\nNhờ bậc chuyển tiếp mỏng ở đầu thảm ($h \\approx 10\\text{ cm}$), xung lực ban đầu lúc càng mũi vừa chạm EMAS tăng từ từ, giữ mômen uốn càng mũi dưới ngưỡng thiết kế kết cấu máy bay ($< 1{,}0\\,g$ tải dọc trục).",
+      "sensitivityAndEdgeCases": "Tải trọng bánh khác nhau rất lớn giữa máy bay phản lực nhỏ (Regional Jet 25 tấn) và máy bay thân rộng (Boeing 777 nặng 250 đến 350 tấn). Do đó thảm EMAS phải kiểm soát chặt mật độ từng lớp theo độ sâu: lớp trên cùng đủ mềm để máy bay nhỏ lún xuống được hãm, còn các lớp dưới đặc hơn chút để không bị máy bay nặng chìm chạm đáy cứng quá nhanh.",
+      "alternativeScenarios": [
+        "Kịch bản A (Mở rộng vùng an toàn bằng đường băng phụ bê tông cứng dài 300 m): Tốt hơn nếu còn quỹ đất vì dùng được nhiều lần không hỏng, nhưng bất khả thi tại các sân bay xây trên đảo nhân tạo hay kẹp giữa sông và phố.",
+        "Kịch bản B (Dùng thảm xốp nhựa tổng hợp chịu lửa thế hệ mới thay cho bê tông bọt khí): Dễ đúc khuôn lắp ghép nhanh và bền hơn trước chu kỳ đóng băng tan băng mùa đông ở sân bay xứ lạnh."
+      ],
+      "limitations": "EMAS có giới hạn năng lượng hấp thụ hữu hạn: nếu máy bay trượt khỏi đường băng ở tốc độ quá cao vượt xa mốc 70 knots (ví dụ hủy cất cánh muộn ở 120 knots), thảm EMAS chỉ giảm bớt đáng kể tốc độ va chạm chứ không thể dừng hẳn máy bay trước khi hết thảm."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-21-066",
+      "title": "Tính động năng cần hấp thụ và quãng đường hãm dừng của thảm EMAS ở 70 knots",
+      "modelType": "newtonian",
+      "formulaLatex": "E_k = \\frac{1}{2}m v_0^2 \\quad ; \\quad d_{\\text{stop}} = \\frac{v_0^2}{2\\,a_{\\text{stop}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính động năng của máy bay 150 tấn vượt cuối đường băng ở 70 knots (36,0 m/s)",
+          "expression": "E_k = 0,5 * 150000 * 36^2",
+          "result": "97,2 MJ (tương đương nhiệt lượng đốt cháy khoảng 2,3 lít xăng phản lực tỏa ra tức thì)",
+          "note": "Cần tiêu tán hoàn toàn thành công phá vỡ bọt khí bê tông"
+        },
+        {
+          "label": "Bước 2: Tính quãng đường dừng với gia tốc hãm dẻo thiết kế a_stop = 0,55g (5,4 m/s2)",
+          "expression": "d_stop = 36^2 / (2 * 5,4)",
+          "result": "120 m (rút ngắn 60% so với chuẩn 300 m vùng an toàn RSA truyền thống)",
+          "note": "Cho phép sân bay sát sông hay sát phố đạt chuẩn an toàn FAA"
+        },
+        {
+          "label": "Bước 3: Kiểm tra tổng lực cản ngang trung bình hãm chiếc máy bay 150 tấn",
+          "expression": "F_avg = 97,2e6 / 120",
+          "result": "810 kN (~82,6 tấn lực cản êm đều suốt 6,7 giây hãm)",
+          "note": "Không gây gãy càng đáp hay bật lộn đầu như đâm tường bê tông hay bùn sâu"
+        }
+      ],
+      "uncertaintyRange": "Quãng đường dừng thực tế dao động 80 đến 150 m tùy trọng lượng máy bay lúc hạ cánh và tốc độ vượt ngưỡng.",
+      "independentCheck": "Đối chiếu trực tiếp hướng dẫn kỹ thuật FAA Advisory Circular AC 150/5220-22B về thiết kế thảm EMAS."
+    },
+    "heroAssetId": "diag-wi-261-emas-crushable-runway-arrestor",
+    "visualAssetIds": [
+      "diag-wi-261-emas-crushable-runway-arrestor",
+      "diag-wi-086-aircraft-evacuation-90s"
+    ],
+    "videoIds": [
+      "hVSvU06_NGE"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-04",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ vận hành cất hạ cánh và hạ tầng bảo đảm an toàn cuối đường băng."
+      },
+      {
+        "lessonId": "les-22-06",
+        "relation": "explains_mechanism",
+        "noteVi": "So sánh bê tông kết cấu chịu lực cao với bê tông bọt khí hấp thụ năng lượng có kiểm soát."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại định lý công của lực cản và biến thiên động năng 0,5*m*v^2."
+      }
+    ],
+    "aliases": [
+      "be tong xop emas cuoi duong bang",
+      "ham may bay vuot duong bang",
+      "engineered materials arresting system"
+    ],
+    "tags": [
+      "EMAS",
+      "bê tông bọt khí",
+      "an toàn đường băng",
+      "hấp thụ động năng"
+    ],
+    "claimIds": [
+      "clm-wi-21-066-a",
+      "clm-wi-21-066-b"
+    ],
+    "sourceIds": [
+      "src-wi-173",
+      "src-v12-05"
+    ],
+    "cautionNotice": "Lưu ý vận hành sân bay: Thảm EMAS là hệ thống hấp thụ động năng hy sinh dùng một lần; sau khi hãm dừng máy bay trượt quá đường băng, toàn bộ vùng bị nghiền nát phải được thay thế trước khi khai thác lại.",
+    "lastReviewedDate": "2026-12-07"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-21-067",
+    "slug": "neu-nang-tau-thuy-vuot-doc-25-met-bang-au-tau-khong-can-bom",
+    "question": "Nếu người ta phải nâng tàu thủy chở hàng nặng hàng nghìn tấn vượt qua dãy núi hay độ cao chênh lệch 25 mét mà không dùng máy bơm nước khổng lồ?",
+    "groupId": "wig-21",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-11"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Nguyên lý âu tàu thủy lực (Canal Lock) sử dụng hoàn toàn trọng lực và lực đẩy Archimedes",
+    "hypothesisSummary": "Vận hành hệ thống buồng âu tàu kín nối tiếp (như kênh đào Panama) cho nước từ hồ chứa tự nhiên trên cao (+25 m) chảy tự do theo trọng lực để nâng hạ các tàu hàng nặng hàng chục nghìn tấn mà không tốn một watt điện bơm đẩy.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Dù nâng con tàu nặng tới 50.000 tấn lên cao thêm 25 mét, lượng nước cần xả từ hồ trên cao vào buồng âu hoàn toàn KHÔNG phụ thuộc vào việc trong buồng có tàu hay trống không?",
+        "verdictVi": "Đúng: theo định luật Archimedes, con tàu nổi tự chiếm chỗ một khối lượng nước đúng bằng trọng lượng tàu, nên mực nước buồng âu không cần thêm nước vì sự có mặt của tàu.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chi phí năng lượng thực sự trả cho việc nâng tàu vượt 25 mét trong âu tàu chính là lượng nước ngọt từ hồ trên cao bị xả trôi dần ra biển sau mỗi lượt đi qua?",
+        "verdictVi": "Đúng: mỗi lượt tàu qua các bậc âu kênh đào Panama tiêu tốn khoảng 190 đến 200 triệu lít nước ngọt chảy xuống đại dương, buộc hồ chứa phải nhờ mưa nhiệt đới bù lại.",
+        "isPlausible": true
+      },
+      {
+        "label": "Cánh cửa thép của buồng âu tàu phải chịu áp lực lớn gấp bội khi có chiếc tàu 50.000 tấn đang nổi bên trong so với khi buồng chỉ chứa đầy nước?",
+        "verdictVi": "Sai: áp suất thủy tĩnh lên thành và cửa âu tàu chỉ phụ thuộc duy nhất vào chiều sâu cột nước rho*g*h bất kể bên trong có tàu thép khổng lồ hay không.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Sử dụng hệ thống buồng âu tàu chia bậc (ví dụ 3 bậc, mỗi bậc nâng ~8,5 m) cấp nước tự chảy từ hồ chứa ở cao độ +25 đến +26 m thay vì dùng trạm bơm điện hay tời cáp cơ học."
+      ],
+      "unchanged": [
+        "Định luật đẩy nổi Archimedes, áp suất thủy tĩnh P = rho*g*h và bảo toàn thế năng trọng lực của dòng nước tự chảy giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Lượng nước ngọt tự chảy tiêu tốn mỗi lượt tàu qua một làn âu kênh Panama cũ",
+          "symbol": "V_lock",
+          "value": "~197.000",
+          "unit": "m3 nước (~197 triệu lít)",
+          "basis": "measured",
+          "uncertainty": "các âu tàu mở rộng mới có bể tái sử dụng nước tiết kiệm được ~60% lượng nước xả",
+          "sourceId": "src-wi-11"
+        },
+        {
+          "name": "Tổng độ cao nâng tại bậc thang âu kênh Panama (lên hồ Gatun)",
+          "symbol": "H_lift",
+          "value": "~26",
+          "unit": "m (chia làm 3 bậc mỗi bậc ~8,7 m)",
+          "basis": "measured",
+          "sourceId": "src-v12-05"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật Archimedes: vật nổi luôn chiếm chỗ lượng chất lỏng có khối lượng bằng chính nó",
+      "Phương trình thủy tĩnh Pascal: áp suất lên thành âu P = rho * g * h độc lập với tàu bên trong",
+      "Định luật bình thông nhau (gravity-fed leveling) qua các cống ngầm thành âu tàu"
+    ],
+    "shortAnswer": "Bạn hoàn toàn có thể nâng một con tàu hàng nặng hàng chục nghìn tấn lên cao 25 mét mà không cần đến một chiếc máy bơm khổng lồ nào: chỉ cần dùng hệ thống âu tàu kín lấy nước mưa từ hồ chứa tự nhiên nằm trên đỉnh đồi cao hơn.\n\nNhờ định luật Archimedes và nguyên lý bình thông nhau, chỉ cần mở van cống ngầm nối buồng âu với hồ trên cao, nước chảy ào vào tự nâng bổng cả con tàu thép lên nhẹ nhàng. Điều kỳ diệu nhất là lượng nước cần dùng cho buồng âu thậm chí còn ít hơn hoặc bằng lúc không có tàu, vì thân tàu đã choán chỗ giúp nước rồi!",
+    "quickLayer": "Hãy hình dung chiếc âu tàu như một chiếc thang máy bằng nước: tàu chạy vào buồng kín, hai cánh cửa thép khổng lồ đóng sập lại giữ nước, rồi van cống nối với tầng cao hơn được mở ra.\n\nNước ở tầng trên chảy tự nhiên qua đường hầm dưới đáy buồng âu để cân bằng mực nước, đẩy chiếc tàu nổi lên đúng bằng chiều cao bậc thang. Thay vì làm một buồng sâu 25 mét tạo áp suất quá khủng khiếp lên cửa thép, kỹ sư thường chia thành 3 bậc âu nối tiếp nhau giống cầu thang thủy lực, mỗi bậc nâng khoảng 8 đến 9 mét.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn thả một chiếc bát sắt nặng nổi bồng bềnh trong bồn tắm nhỏ, rồi mở vòi cho nước dâng lên thêm 20 cm. Chiếc bát sắt được nâng lên đúng 20 cm nhờ chính lực đẩy của nước mà vòi nước thậm chí chảy đầy bồn nhanh hơn cả khi bồn trống vì lòng bát đã chiếm mất một phần thể tích nước!\n\nÂu tàu kênh Panama hoạt động trên đúng nguyên lý bình dị đó với quy mô rộng bằng cả sân vận động.",
+      "mechanism": "Mấu chốt vật lý nằm ở định luật Archimedes: tàu nặng 50.000 tấn thì phần thân chìm dưới mặt nước chiếm đúng thể tích 50.000 m3 nước biển/ngọt. Vì vậy dù có tàu trong buồng hay không, tổng trọng lượng tổ hợp (nước + tàu) bên trong buồng âu và áp suất P = rho*g*h tác dụng lên cánh cửa thép ở hai đầu buồng hoàn toàn y hệt nhau.\n\nĐể tiết kiệm lực đóng mở van và không tạo xoáy lắc tàu, nước không chảy tràn qua mép trên cửa âu mà đi qua các đường ống dẫn lớn đục ngầm bên trong tường bê tông và phun lên đều từ hàng chục lỗ nhỏ dưới đáy sàn buồng âu, giúp nâng tàu êm ái chỉ trong khoảng 8 đến 10 phút mỗi bậc.",
+      "consequences": "Hệ thống âu tàu biến những rào cản địa hình bất khả thi thành tuyến thương mại huyết mạch: kênh đào Panama đưa tàu vượt qua hồ Gatun cao +26 m trên mực nước biển, cắt ngắn hành trình qua mũi Sừng hơn 13.000 km mà điện năng vận hành chỉ dùng cho mô-tơ đóng mở cửa van và đầu máy kéo giữ tàu.\n\nTuy nhiên, hạn chế lớn nhất của âu tàu trọng lực chính là sự phụ thuộc tuyệt đối vào nguồn nước ngọt từ hồ trên cao: mỗi đợt hạn hán El Nino khiến hồ Gatun cạn nước buộc Ban quản lý kênh Panama phải cắt giảm số lượt tàu qua kênh mỗi ngày, gây ùn tắc thương mại toàn cầu.",
+      "surprisingFinding": "Vì thân tàu nặng luôn đẩy bớt một lượng nước đúng bằng khối lượng của nó, những buồng âu kiểu mới (như âu tàu mở rộng Neo-Panamax 2016) lắp thêm 3 hồ chứa phụ cạnh bên để giữ lại 60% nước xả sang bên rồi dùng lại cho lượt tàu kế tiếp, giảm tiêu hao nước mưa xuống hơn một nửa."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét buồng âu dài $L = 305\\text{ m}$, rộng $W = 33{,}5\\text{ m}$ ($A_{\\text{lock}} = 10.217{,}5\\text{ m}^2$) nâng mực nước thêm $\\Delta h = 8{,}7\\text{ m}$ qua mỗi bậc trong $3$ bậc nối tiếp ($H_{\\text{total}} = 26{,}1\\text{ m}$). Thể tích nước cần nạp vào một buồng để nâng từ mực thấp lên mực cao là:\n\n$$V_{\\text{step}} = A_{\\text{lock}} \\Delta h = 10.217{,}5 \\times 8{,}7 \\approx 88.892\\text{ m}^3$$\n\nĐiều tinh tế theo định luật Archimedes là nếu tàu nặng $M_{\\text{ship}}$ đã nằm sẵn trong buồng, tàu luôn chiếm chỗ $V_{\\text{disp}} = M_{\\text{ship}}/\\rho_w$ bất kể mực nước ở độ cao nào. Tổng thể tích nước thực tế nằm trong buồng sau khi nâng trừ đi tổng thể tích nước trước khi nâng chính xác vẫn bằng $V_{\\text{step}}$ (với tàu đi lên và xả ra đúng $V_{\\text{step}}$ khi tàu đi xuống; thực tế nếu tính toàn chu trình hai chiều lên rồi xuống cho toàn bộ $3$ bậc nối tiếp nối thông xuống biển, mỗi lượt tàu xuyên kênh mất khoảng $197.000\\text{ m}^3$ nước từ hồ đỉnh). Công thế năng trọng lực do nước mưa cung cấp tương đương:\n\n$$E_{\\text{gravity}} = \\rho_w g V_{\\text{step}} \\frac{H_{\\text{total}}}{2} \\sim 2 \\times 10^{13}\\text{ J}$$",
+      "sensitivityAndEdgeCases": "Trong trường hợp vượt qua độ chênh cao đột ngột cực lớn (50 đến 113 m như đập Tam Hiệp Trung Quốc) hoặc địa hình núi đá khan hiếm nước ngọt, người ta không dùng nhiều bậc âu tiêu tốn nước mà dùng thang nâng tàu cơ khí khổng lồ (ship lift kiểu máng nước đối trọng, như thang nâng tàu Strépy-Thieu Bỉ cao 73 m hay Tam Hiệp cao 113 m): chiếc máng thép chở tàu và nước luôn nặng đúng bằng nhau nhờ Archimedes nên khối đối trọng chỉ cần cân bằng đúng trọng lượng máng bất kể có tàu hay không!",
+      "alternativeScenarios": [
+        "Kịch bản A (Thang nâng tàu đối trọng kiểu Falkirk Wheel hay Strépy-Thieu): Máng nước chở tàu luôn có tổng khối lượng cố định bất kể tàu nặng hay nhẹ (vì tàu đẩy bớt lượng nước bằng đúng trọng lượng nó), nên mô-tơ chỉ cần khắc phục ma sát là quay nâng cả tàu hàng nghìn tấn chỉ tốn vài kWh điện.",
+        "Kịch bản B (Âu tàu tiết kiệm nước có bể thu hồi bậc thang, tức Water Saving Basins): Giữ 60% nước ở tầng trên sang các bể cạnh bên thay vì xả thẳng ra biển, giảm phụ thuộc vào mùa mưa trên núi."
+      ],
+      "limitations": "Âu tàu trọng lực bị giới hạn bởi lưu lượng mưa bổ sung cho hồ thượng nguồn; nếu không có sông suối đổ vào hồ trên cao thì vẫn cần trạm bơm công suất lớn bơm hoàn lưu nước từ hạ lưu trở lại."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-21-067",
+      "title": "Ước lượng lượng nước vận hành âu tàu Panama và năng lượng thế năng thay thế máy bơm",
+      "modelType": "newtonian",
+      "formulaLatex": "V_{\\text{step}} = L \\cdot W \\cdot \\Delta h \\quad ; \\quad V_{\\text{displaced}} = \\frac{M_{\\text{ship}}}{\\rho_w}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính thể tích nước nâng một bậc âu chuẩn Panama (305 x 33,5 x 8,7 m)",
+          "expression": "V_step = 305 * 33,5 * 8,7",
+          "result": "~88.892 m3 (khoảng 89 triệu lít nước chảy vào tự nhiên trong 8 phút)",
+          "note": "Áp suất lên cửa thép chân âu chỉ phụ thuộc chiều sâu nước, không đổi dù có tàu hay không"
+        },
+        {
+          "label": "Bước 2: Kiểm tra độ chênh lượng nước nếu trong buồng có tàu nặng 50.000 tấn",
+          "expression": "Delta_V = V_step + V_disp(top)-V_disp(bottom)",
+          "result": "Vẫn bằng đúng 88.892 m3 (vì V_disp không đổi khi tàu nổi)",
+          "note": "Nhờ định luật Archimedes, tàu nặng không làm buồng âu đòi hỏi thêm nước nâng"
+        },
+        {
+          "label": "Bước 3: Đánh giá tổng tiêu thụ nước ngọt mỗi lượt tàu qua 3 bậc (tổng nâng ~26 m)",
+          "expression": "V_transit ~ 197.000 m3",
+          "result": "~197 triệu lít nước mưa từ hồ Gatun xả ra đại dương mỗi lượt tàu",
+          "note": "Bể thu hồi nước (WSB) ở âu tàu thế hệ mới giúp tái sử dụng tới 60% lượng nước này"
+        }
+      ],
+      "uncertaintyRange": "Lượng nước tiêu hao thực tế thay đổi theo số lần tàu đi ngược chiều xen kẽ (tiết kiệm được một nửa lượng xả nếu dùng chung chu kỳ lên xuống).",
+      "independentCheck": "Phù hợp nguyên lý đẩy nổi Archimedes (OpenStax University Physics Vol. 1) và thông số kỹ thuật vận hành âu tàu kênh đào Panama."
+    },
+    "heroAssetId": "eco-suez-canal-iss",
+    "visualAssetIds": [
+      "eco-suez-canal-iss",
+      "eng-hydroelectric-dam"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-11",
+        "relation": "explains_mechanism",
+        "noteVi": "Áp dụng định luật Archimedes lý giải vì sao tàu nặng hàng vạn tấn vẫn nổi và giữ nguyên tải thủy tĩnh."
+      },
+      {
+        "lessonId": "les-02-21",
+        "relation": "applies_principle",
+        "noteVi": "Tính toán áp suất thủy tĩnh lên cánh cửa thép khổng lồ của buồng âu tàu."
+      },
+      {
+        "lessonId": "les-22-25",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh sử dụng thế năng dòng nước chảy qua cống âu tàu và qua tua-bin thủy điện."
+      }
+    ],
+    "aliases": [
+      "au tau thuy luc nang tau qua nui",
+      "nguyen ly hoat dong kenh dao panama",
+      "canal lock archimedes"
+    ],
+    "tags": [
+      "âu tàu thủy lực",
+      "định luật Archimedes",
+      "kênh đào Panama",
+      "thế năng trọng lực"
+    ],
+    "claimIds": [
+      "clm-wi-21-067-a",
+      "clm-wi-21-067-b"
+    ],
+    "sourceIds": [
+      "src-wi-11",
+      "src-v12-05",
+      "src-v12-65"
+    ],
+    "lastReviewedDate": "2026-12-07"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-21-068",
+    "slug": "neu-xay-cau-phao-noi-qua-ho-nuoc-sau-tren-100-met",
+    "question": "Nếu cầu vượt biển hoặc cầu qua hồ nước rất sâu (trên 100 mét) và đáy bùn mềm không thể đóng trụ móng xuống đáy?",
+    "groupId": "wig-21",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-10"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kỹ thuật cầu phao nổi (Floating Pontoon Bridge) thực tế tại Seattle và Na Uy",
+    "hypothesisSummary": "Thay thế cầu trụ móng đóng đáy bằng dầm cầu đặt trên chuỗi phao bê tông dự ứng lực rỗng nhiều ngăn nổi trên mặt nước theo lực đẩy Archimedes, neo giữ vị trí ngang bằng cáp neo chéo xuống đáy hồ sâu trên 100 m.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Ở độ sâu trên 100 mét với lớp bùn mềm dày, cầu phao nổi chuyển toàn bộ tải trọng thẳng đứng của xe và mặt cầu sang lực đẩy Archimedes của nước thay vì truyền xuống cọc móng?",
+        "verdictVi": "Đúng: phao bê tông rỗng chiếm chỗ lượng nước tương ứng gánh toàn bộ tải trọng đứng, giúp cáp neo xuống đáy chỉ cần giữ vị trí ngang chống gió và dòng chảy.",
+        "isPlausible": true
+      },
+      {
+        "label": "Do nằm sát mặt nước, cầu phao nổi phải thiết kế phần nhịp thông thuyền mở xoay được hoặc nâng cao hai đầu cầu để tàu lớn đi qua, đồng thời chịu ứng suất mỏi liên tục từ sóng gió?",
+        "verdictVi": "Đúng: sóng bão tạo mômen uốn và xoắn liên tục dọc theo dầm nối các phao, đòi hỏi chia hàng chục khoang kín nước bên trong từng phao để chống chìm cục bộ.",
+        "isPlausible": true
+      },
+      {
+        "label": "Mỗi khi đoàn xe tải nặng đi qua cầu phao nổi bê tông dài 2 km, mặt cầu phải chìm lún sâu xuống đáy hồ hơn 2 mét?",
+        "verdictVi": "Sai: diện tích mặt nước của hàng loạt phao bê tông dài hàng kilomet cực lớn nên ngay cả hàng trăm xe tải dồn cùng lúc cũng chỉ làm phao lún thêm vài milimet đến vài centimet.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Bỏ hoàn toàn hệ trụ cầu chịu nén cắm xuống đáy bùn sâu >100 m; thay bằng hệ dầm cầu liên tục tựa lên các phao bê tông cốt thép dự ứng lực rỗng giữ bằng dây neo chéo."
+      ],
+      "unchanged": [
+        "Định luật đẩy nổi Archimedes, áp lực gió sóng mặt nước và yêu cầu tĩnh không thông thuyền giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Chiều dài nhịp cầu phao nổi dài nhất thế giới hiện nay (SR 520 Seattle)",
+          "symbol": "L_float",
+          "value": "2.350",
+          "unit": "m (bắc qua hồ sâu >60 m đáy bùn mềm)",
+          "basis": "measured",
+          "sourceId": "src-v12-66"
+        },
+        {
+          "name": "Độ lún thêm khi xe tải nặng đi qua phao bê tông rộng 23 m",
+          "symbol": "dz_load",
+          "value": "< 1 đến 3",
+          "unit": "cm",
+          "basis": "derived",
+          "uncertainty": "phụ thuộc độ dài liên hợp truyền tải dọc giữa các phao kề nhau",
+          "sourceId": "src-v12-05"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Cân bằng Archimedes: F_buoyancy = rho_water * g * V_submerged = W_dead + W_live",
+      "Thủy tĩnh học biến thiên độ mớn nước dz = Delta_W / (rho_w * g * A_waterplane)",
+      "Độ cứng dọc dầm liên tục phân bố mômen uốn sóng trên nhiều chu kỳ sóng"
+    ],
+    "shortAnswer": "Khi lòng hồ hay vịnh biển sâu vượt 100 mét lại phủ bùn mềm nhão khiến việc đóng trụ móng bất khả thi hoặc tốn kém gấp bội, kỹ sư chọn phương án đặt mặt cầu lên những chiếc phao bê tông rỗng nổi trên mặt nước (Floating Pontoon Bridge).\n\nThay vì chống trụ xuống đáy, chính lực đẩy Archimedes của nước nâng đỡ toàn bộ khối lượng cầu và xe cộ. Hệ thống dây cáp neo xuống đáy chỉ làm nhiệm vụ giữ cầu không trôi dạt theo gió bão và thủy triều.",
+    "quickLayer": "Nhiều người e ngại cầu phao bê tông sẽ nhấp nhô như cầu phao quân sự hay lún sâu mỗi khi xe tải nặng chạy qua. Thực tế, một đoạn phao bê tông dài 110 mét rộng 23 mét có diện tích mặt nước tới 2.530 m2: mỗi centimet chìm thêm đã gánh được thêm tới 25,3 tấn tải trọng!\n\nVì các phao được nối chặt với nhau bằng dầm bê tông dự ứng lực siêu cứng trải dài suốt vài kilomet, tải trọng của một chiếc xe container 40 tấn được phân tán sang cả khu vực dài hàng trăm mét, chỉ làm mặt cầu nhún xuống chưa tới vài milimet.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn bước lên một tấm ván nhỏ trên mặt hồ: ván lún mạnh xuống nước. Nhưng nếu đặt cả một tòa nhà bê tông rỗng rộng bằng sân bóng đá nổi trên mặt hồ, hàng chục người đi bộ lên đó không làm mực nước thay đổi nổi một hạt gạo.\n\nCầu phao nổi chính là phiên bản nối dài hàng loạt sàn bê tông rỗng khổng lồ thành con đường cao tốc xuyên qua lòng hồ sâu thẳm.",
+      "mechanism": "Trọng lượng bản thân của phao bê tông rỗng nặng hàng chục nghìn tấn tạo mớn nước chìm tĩnh khoảng 4 đến 6 mét, cho lực dự trữ nổi khổng lồ chống lật. Các sợi cáp thép cường độ cao neo chéo từ hai bên sườn phao xuống các khối neo trọng lực (gravity anchor) hoặc cọc hút (suction caisson) đặt trên nền bùn sâu.\n\nThách thức khó nhất không nằm ở sức nặng xe cộ mà ở tải trọng sóng gió: nếu chiều dài sóng trên hồ hoặc vịnh trùng pha với cấu trúc phao, sóng đánh đẩy phao uốn cong dọc và xoắn quanh trục. Nếu mực nước hồ dao động theo mùa (hay thủy triều ngoài vịnh), các đầu cầu dẫn hai bên bờ phải trang bị khớp bản lề chuyển tiếp dốc linh hoạt.",
+      "consequences": "Thực tế trên thế giới có nhiều cầu phao nổi vĩnh cửu mang lưu lượng cao tốc 6 làn xe: tiêu biểu là cầu SR 520 dài 2.350 m tại Seattle (Mỹ) và cầu Nordhordland dài 1.246 m vượt vịnh sâu hơn 500 m ở Na Uy (không hề có neo giữa dòng mà giữ bằng độ uốn vòm ngang!).\n\nĐiểm yếu chí tử là cầu phao dễ bị tổn thương khi bão tố cực đoan vượt mức thiết kế (như thảm họa sập một phần cầu Hood Canal 1979 và cầu I-90 cũ 1990 ở Mỹ do bão kết hợp cửa bảo trì mở làm ngập nước vào phao), buộc thiết kế hiện đại chia mỗi phao thành hàng chục ngăn kín nước độc lập có cảm biến báo rò rỉ.",
+      "surprisingFinding": "Cầu phao nổi Nordhordland tại Na Uy băng qua vịnh hẹp sâu tới 500 mét mà thậm chí KHÔNG cần thả dây neo xuống đáy vịnh ở đoạn giữa: toàn bộ cầu dài 1.246 m được uốn cong thành một cánh cung vòm nằm ngang tì lực ép thẳng vào hai vách núi đá ở hai bờ."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét một phao bê tông rỗng hình hộp dài $L_p = 110\\text{ m}$, rộng $B_p = 23\\text{ m}$ (diện tích mặt cắt ngang mặt nước $A_w = 2.530\\text{ m}^2$). Theo định luật Archimedes với $\\rho_w = 1000\\text{ kg/m}^3$, độ cứng thủy tĩnh đứng (heave stiffness) của riêng một phao là:\n\n$$k_z = \\rho_w g A_w = 1000 \\times 9{,}81 \\times 2530 \\approx 24{,}82\\text{ MN/m}$$\n\nTức cần thêm $2.530\\text{ tấn}$ tải trọng đặt lên một phao mới làm nó chìm sâu thêm đúng $1\\text{ m}$ ($25{,}3\\text{ tấn}$ cho mỗi $1\\text{ cm}$). Vì dầm cầu liên hợp phân phối tải tập trung $40\\text{ tấn}$ của một xe tải hạng nặng sang chiều dài hiệu dụng khoảng $3$ nhịp phao ($A_{\\text{eff}} \\approx 7.590\\text{ m}^2$), độ võng lún tĩnh cực đại dưới gầm xe tải chỉ là:\n\n$$\\Delta z = \\frac{40{,}000\\text{ kg}}{7.590\\text{ m}^2 \\times 1000\\text{ kg/m}^3} \\approx 0{,}0053\\text{ m} \\approx 5{,}3\\text{ mm}$$\n\nTrong khi đó, chu kỳ dao động riêng thẳng đứng $T_z = 2\\pi\\sqrt{M / k_z}$ (thường $4\\text{ đến }7\\text{ s}$) và dao động lắc ngang phải được tách xa khỏi phổ tần số sóng gió cực đại của hồ hoặc vịnh để tránh cộng hưởng mỏi cáp neo.",
+      "sensitivityAndEdgeCases": "Trong vùng vịnh biển có thủy triều biên độ 3 đến 5 m, mực nước thay đổi liên tục mỗi ngày khiến hệ thống neo đáy phải có góc xiên đủ thoải hoặc dùng trụ dẫn trượt thẳng đứng thay vì neo căng đứng; đồng thời phần nhịp chuyển tiếp từ mặt phao nổi lên mố cầu cố định trên bờ phải xử lý độ dốc biến thiên liên tục.",
+      "alternativeScenarios": [
+        "Kịch bản A (Cầu phao cong dạng vòm ngang không neo đáy như cầu Nordhordland): Tận dụng độ cứng uốn theo phương ngang để chịu gió và dòng chảy mà không cần thả cáp xuống đáy vịnh sâu 500 m.",
+        "Kịch bản B (Cầu treo nhịp cực dài bắc qua vịnh sâu 100 đến 500 m): Chỉ cần đặt hai trụ tháp ở ven bờ nông nhưng phải tốn chi phí khổng lồ cho dây cáp chính và tháp cao hàng trăm mét nếu vịnh rộng trên 2 đến 3 km."
+      ],
+      "limitations": "Cầu phao nổi rất nhạy cảm với bão biển sóng lớn chu kỳ dài (> 8 đến 10 giây) ngoài đại dương hở; nó chỉ thích hợp ở hồ lớn, eo biển kín hoặc vịnh hẹp (fjord) được che chắn sóng đại dương."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-21-068",
+      "title": "Tính độ lún thủy tĩnh của cầu phao nổi bê tông dưới tải xe tải nặng 40 tấn",
+      "modelType": "newtonian",
+      "formulaLatex": "k_z = \\rho_w g A_w \\quad ; \\quad \\Delta z = \\frac{m_{\\text{truck}}}{\\rho_w A_{\\text{eff}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính diện tích mặt nước của một mô-đun phao 110 m x 23 m",
+          "expression": "A_w = 110 * 23",
+          "result": "2.530 m2 (độ cứng nổi 25,3 tấn cho mỗi centimet chìm xuống)",
+          "note": "Nhờ diện tích khổng lồ nên tính ổn định nổi rất cao"
+        },
+        {
+          "label": "Bước 2: Phân tán tải xe tải 40 tấn qua dầm liên hợp sang vùng hiệu dụng 3 phao (7.590 m2)",
+          "expression": "Delta_z = 40000 / (7590 * 1000)",
+          "result": "~0,0053 m (~5,3 mm độ lún tĩnh cực đại dưới xe tải 40 tấn)",
+          "note": "Cảm giác lái xe êm phẳng gần như cầu bê tông cố định trên đất liền"
+        },
+        {
+          "label": "Bước 3: Đánh giá lực đẩy nổi dự trữ khi phao cao 8,5 m chìm tĩnh 5 m",
+          "expression": "F_reserve = 2530 * 3,5 * 1000 * 9,81",
+          "result": "~86,9 MN (~8.855 tấn dự trữ nổi trên riêng một đốt phao trước khi tràn mặt)",
+          "note": "Chia hàng chục khoang kín ngăn nước tràn dây chuyền nếu một tàu nhỏ va chạm sườn phao"
+        }
+      ],
+      "uncertaintyRange": "Độ cứng chia tải giữa các phao phụ thuộc mômen quán tính uốn EI của dầm mặt cầu liên hợp và khớp nối dự ứng lực.",
+      "independentCheck": "Phù hợp nguyên lý thủy tĩnh Archimedes (OpenStax University Physics Vol. 1) và thông số cầu nổi SR 520 tại Washington."
+    },
+    "heroAssetId": "diag-v12-23-bridge-forces",
+    "visualAssetIds": [
+      "diag-v12-23-bridge-forces",
+      "eng-cable-stayed-bridge"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-11",
+        "relation": "explains_mechanism",
+        "noteVi": "Áp dụng lực đẩy Archimedes nâng đỡ kết cấu cầu bê tông rỗng hàng vạn tấn."
+      },
+      {
+        "lessonId": "les-22-05",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh cầu dầm, cầu dây văng trụ móng sâu với cầu phao nổi vượt vùng nước sâu bùn mềm."
+      },
+      {
+        "lessonId": "les-02-23",
+        "relation": "applies_principle",
+        "noteVi": "Phân tích tần số riêng của phao và tránh cộng hưởng với phổ tần số sóng mặt nước."
+      }
+    ],
+    "aliases": [
+      "cau phao noi be tong qua ho sau",
+      "floating pontoon bridge archimedes",
+      "cau khong tru mong day bun"
+    ],
+    "tags": [
+      "cầu phao nổi",
+      "lực đẩy Archimedes",
+      "kết cấu cầu",
+      "địa kỹ thuật đáy sâu"
+    ],
+    "claimIds": [
+      "clm-wi-21-068-a",
+      "clm-wi-21-068-b"
+    ],
+    "sourceIds": [
+      "src-v12-66",
+      "src-v12-05"
+    ],
+    "cautionNotice": "Cảnh báo an toàn kết cấu biển: Cầu phao nổi phải chia nhiều ngăn kín nước độc lập và giám sát liên tục lực căng cáp neo nhằm ngăn sập dây chuyền khi có bão lớn hoặc va chạm tàu thuyền.",
+    "lastReviewedDate": "2026-12-07"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-21-069",
+    "slug": "neu-xay-duong-ham-noi-ngap-nuoc-archimedes-sau-30-met",
+    "question": "Nếu xây dựng đường hầm nổi ngập nước (submerged floating tunnel) lơ lửng ở độ sâu 30 mét dưới mặt vịnh biển?",
+    "groupId": "wig-21",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-10"
+    ],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Công nghệ cầu Archimedes khả thi về vật lý đang trong giai đoạn nghiên cứu tiền khả thi",
+    "hypothesisSummary": "Xây dựng đường hầm kín dạng ống bê tông thép có độ nổi dư dương đặt chìm ổn định ở độ sâu z = 30 m dưới mặt nước biển (độ sâu đáy vịnh tới >500 m), được neo giữ bằng cáp căng kéo xuống đáy hoặc phao nổi bề mặt.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Đặt ống hầm ở độ sâu 30 m giúp né hoàn toàn tàu biển qua lại trên mặt nước đồng thời cắt giảm hơn 85% tác động của sóng gió bề mặt?",
+        "verdictVi": "Đúng: biên độ dao động quỹ đạo sóng biển suy giảm theo hàm mũ e^(-2*pi*z/lambda); ở độ sâu 30 m hầu hết sóng gió bước sóng dưới 100 m đã tắt gần hết.",
+        "isPlausible": true
+      },
+      {
+        "label": "Ống hầm nổi ngập nước được thiết kế có lực đẩy Archimedes hơi LỚN HƠN trọng lượng bản thân để giữ các sợi cáp neo đáy luôn căng thẳng đứng không bao giờ chùng?",
+        "verdictVi": "Đúng: lực nổi ròng dư dương khoảng 15 đến 30% bảo đảm hệ dây neo (tension-leg tethers) luôn chịu kéo liên tục ngay cả khi dòng xe tải nặng chạy qua bên trong.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khi đặt ống ở độ sâu 30 m, đường dốc xuống hầm dài hơn gấp đôi so với khoan hầm xuyên đá dưới đáy vịnh sâu 1.000 m?",
+        "verdictVi": "Sai: đây chính là ưu điểm lớn nhất của hầm nổi: thay vì phải làm dốc tụt xuống tận đáy sâu 1.000 m (tốn hàng chục km đường hầm dẫn), xe chỉ cần xuống độ sâu 30 m gần như đi ngang.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Treo lơ lửng tuyến hầm vượt vịnh sâu tại độ sâu cố định z = 30 m thay cho cầu treo nhịp cực dài hay hầm khoan xuyên đá đáy vịnh."
+      ],
+      "unchanged": [
+        "Thủy tĩnh áp suất ngoài P = P_atm + rho*g*z (~4 bar tuyệt đối ở 30 m), lực đẩy Archimedes và động lực học xoáy Von Karman trong dòng hải lưu giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Áp suất thủy tĩnh nước biển ép lên vỏ hầm ở độ sâu 30 m",
+          "symbol": "P_30m",
+          "value": "~301 kPa dư (~4,0 atm tuyệt đối)",
+          "unit": "áp suất",
+          "basis": "derived",
+          "sourceId": "src-v12-05"
+        },
+        {
+          "name": "Độ suy giảm lực sóng bề mặt bước sóng lambda = 100 m tại độ sâu z = 30 m",
+          "symbol": "e^(-kz)",
+          "value": "~0,152 (giảm ~85% biên độ vận tốc sóng)",
+          "unit": "hệ số suy giảm",
+          "basis": "derived",
+          "uncertainty": "sóng dài trên 200 m vẫn truyền lực xuống sâu 30 m đáng kể",
+          "sourceId": "src-v12-05"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Cân bằng Archimedes có lực nổi ròng dương (buoyancy-to-weight ratio BWR > 1,15)",
+      "Sự suy giảm hàm mũ theo độ sâu của sóng mặt nước: u(z) ~ exp(-2*pi*z / lambda)",
+      "Dao động kích thích do xoáy (Vortex-Induced Vibration, VIV) khi hải lưu chảy ngang ống trụ"
+    ],
+    "shortAnswer": "Đường hầm nổi ngập nước (còn gọi là cầu Archimedes) giống như một chiếc tàu ngầm rỗng dài hàng kilomet được neo chặt lơ lửng ở độ sâu 30 mét dưới mặt nước. Đây là lối thoát duy nhất cho những vịnh biển sâu cả nghìn mét nơi đóng trụ cầu không tới mà đào hầm xuyên đáy lại quá dốc.\n\nỞ độ sâu 30 mét, tàu chở hàng khổng lồ tự do đi lại phía trên, còn sóng bão bề mặt suy giảm tới 85%. Tuy nhiên, kỹ sư phải giải quyết bài toán áp suất 4 atm, dao động cộng hưởng xoáy dòng hải lưu và rủi ro tàu ngầm hay mỏ neo đâm va vào ống.",
+    "quickLayer": "Muốn làm đường hầm lơ lửng êm ái dưới nước, kỹ sư cố ý thiết kế vỏ ống nhẹ hơn thể tích nước nó chiếm chỗ một chút. Thay vì chìm xuống đáy, ống hầm muốn nổi lên trên và bị kéo ghì chặt lại bởi hàng loạt sợi cáp thép căng nối xuống đáy vịnh (y hệt giàn khoan dầu ngoài khơi).\n\nNhờ lực nổi ròng luôn kéo căng cáp neo lên trên, dù có đoàn xe tải nặng đi qua làm ống nặng thêm chút ít thì dây cáp vẫn luôn căng cứng, giúp hầm đứng im bất động. Nếu dùng ống nặng hơn nước, người ta lại treo nó dưới những chiếc phao nổi trên mặt biển.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng một quả bóng bay chứa đầy khí nhẹ được buộc bằng sợi dây chỉ chặt xuống viên gạch dưới sàn nhà: sợi dây lúc nào cũng thẳng tắp và quả bóng đứng lơ lửng cố định.\n\nĐường hầm Archimedes cũng áp dụng chính xác trò buộc bóng bay ngược dưới đáy biển như vậy, chỉ có điều \"quả bóng\" là ống bê tông chạy ô tô dài hàng kilomet và \"không khí\" xung quanh là nước biển đặc gấp 800 lần không khí.",
+      "mechanism": "Xét một ống bê tông kép (đôi) đường kính tương đương 14 m chiếm chỗ 154 m3 nước biển mỗi mét dài, tạo lực đẩy Archimedes ~1.550 kN/m. Nếu trọng lượng bản thân vỏ ống chỉ khoảng 1.250 kN/m, lực nổi dư kéo lên là 300 kN/m (~30 tấn/m) giúp giữ hệ cáp căng đáy luôn căng ngay cả dưới tải giao thông cực đại.\n\nTại độ sâu z = 30 m, không chỉ tránh được mớn nước của siêu tàu container (tối đa ~16 đến 20 m), hầm còn tránh được sóng gió thông thường (bước sóng 60 đến 100 m giảm biên độ hơn 85%). Nguy cơ lớn nhất lại đến từ hải lưu chảy ngang: khi nước biển chảy qua thân ống tròn dài tạo dải xoáy Von Karman luân phiên trên dưới (VIV), có thể gây rung lắc cộng hưởng nếu ống không gắn cánh vây phá xoáy.",
+      "consequences": "Cục Đường bộ Na Uy (NPRA) đã nghiên cứu nghiêm túc giải pháp cầu Archimedes này cho tuyến đường ven biển E39 vượt qua những vịnh hẹp (fjord) rộng 4 km nhưng sâu tới 1.300 m, giúp thay thế hàng loạt tuyến phà chậm chạp mà không phá vỡ cảnh quan tự nhiên.\n\nDù chưa có công trình quy mô thương mại hoàn chỉnh nào được xây dựng tính tới giữa thập niên 2020 do thách thức chi phí kiểm chứng độ bền mối nối dưới nước mặn 100 năm và kịch bản ngập nước thảm họa khi vỏ bị thủng, mọi mô hình thử nghiệm bể sóng và thủy lực đều xác nhận tính khả thi vật lý vững chắc.",
+      "surprisingFinding": "Nhờ đi ngang ở độ sâu cố định 30 m ngay dưới bề mặt vịnh rộng 4 km, người lái xe đi qua vịnh sâu 1.300 m mà chẳng cần leo dốc hay tụt dốc như hầm xuyên đáy biển, tiết kiệm hàng chục triệu kWh nhiên liệu xe cộ suốt vòng đời công trình."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét ống hầm mặt cắt diện tích ngoài $A_{\\text{out}} = 154\\text{ m}^2$ (đường kính tương đương $14\\text{ m}$) ngập hoàn toàn ở độ sâu $z = 30\\text{ m}$ trong nước biển $\\rho_s = 1025\\text{ kg/m}^3$. Lực đẩy Archimedes trên mỗi mét chiều dài ống là:\n\n$$F_B = \\rho_s g A_{\\text{out}} = 1025 \\times 9{,}81 \\times 154 \\approx 1.548\\text{ kN/m}$$\n\nĐặt tỷ số nổi trên trọng lượng bản thân $\\text{BWR} = F_B / W_{\\text{dead}} = 1{,}24 \\implies W_{\\text{dead}} \\approx 1.248\\text{ kN/m}$, cho lực căng neo ban đầu $T_0 = F_B-W_{\\text{dead}} = 300\\text{ kN/m}$. Khi tải trọng giao thông cực đại đặt thêm $W_{\\text{traffic}} \\approx 60\\text{ kN/m}$, cáp neo vẫn duy trì lực căng dương tối thiểu $T_{\\min} = 240\\text{ kN/m} > 0$, bảo đảm không bao giờ chùng cáp (snap load).\n\nĐối với sóng nước sâu bước sóng $\\lambda = 100\\text{ m}$ ($k = 2\\pi/\\lambda = 0{,}0628\\text{ m}^{-1}$), hệ số suy giảm vận tốc hạt nước tại $z = 30\\text{ m}$ là:\n\n$$e^{-kz} = e^{-0{,}0628 \\times 30} \\approx e^{-1{,}885} \\approx 0{,}152$$\n\nTức áp lực động sóng tỷ lệ bình phương vận tốc giảm tới $1-(0{,}152)^2 \\approx 97{,}7\\%$ so với bề mặt!",
+      "sensitivityAndEdgeCases": "Kịch bản ác mộng nhất của hầm nổi là tai nạn chìm tàu từ trên mặt biển rơi xuống nện trực tiếp lên nóc hầm ở độ sâu 30 m hoặc sự cố cháy nổ bên trong khoang kín kết hợp rò rỉ nước mặn (nếu khoang bị ngập nước nặng hơn trọng lượng mất BWR, ống sẽ đổi dấu lực ròng từ nổi thành chìm và kéo sập các đoạn lân cận). Do vậy thiết kế bắt buộc chia van cổng ngăn nước khẩn cấp và lớp áo bê tông cốt sợi chống va đập dày hàng mét.",
+      "alternativeScenarios": [
+        "Kịch bản A (Hầm nổi âm treo dưới phao bề mặt, tức Pontoon-supported SFT): Dùng khi đáy vịnh sâu quá 1.000 m hoặc quá dốc không thể neo cáp xuống đáy, ống hầm hơi nặng hơn nước và treo lơ lửng từ chuỗi phao nổi cách mặt biển vài trăm mét.",
+        "Kịch bản B (Ống hầm đặt dưới đáy biển nông, tức Immersed Tube Tunnel như hầm Thủ Thiêm hay Øresund): Đặt nằm hẳn trong rãnh nạo vét dưới đáy sông/biển nông 20 đến 40 m giúp ổn định hoàn toàn không cần cáp neo, nhưng không dùng được ở vịnh sâu hàng trăm mét."
+      ],
+      "limitations": "Hiện tại trên thế giới chưa có cầu hầm Archimedes toàn phần nào đi vào khai thác thương mại quy mô lớn; các thông số lực căng VIV và phản ứng va đập tàu chìm chủ yếu dựa trên mô phỏng số FEA/CFD và thử nghiệm bể thủy lực thu nhỏ."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-21-069",
+      "title": "Cân bằng lực nổi Archimedes và mức suy giảm lực sóng tại độ sâu 30 mét",
+      "modelType": "newtonian",
+      "formulaLatex": "T_{\\text{tether}} = F_B-W_{\\text{dead}}-W_{\\text{live}} > 0 \\quad ; \\quad \\alpha_{\\text{wave}}(z) = e^{-2\\pi z / \\lambda}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính lực đẩy nổi trên 1 m ống đường kính 14 m trong nước biển (1.025 kg/m3)",
+          "expression": "F_B = 1025 * 9,81 * (pi * 7^2)",
+          "result": "~1.548 kN/m (~158 tấn lực đẩy nổi trên mỗi mét dài hầm)",
+          "note": "Áp suất thủy tĩnh ngoài thành ống ở 30 m đạt ~301 kPa (~3 atm dư)"
+        },
+        {
+          "label": "Bước 2: Kiểm tra dự trữ căng cáp khi cấu trúc nặng 1.248 kN/m và tải xe 60 kN/m",
+          "expression": "T_min = 1548-1248-60",
+          "result": "+240 kN/m (cáp neo đáy luôn căng dương, không bao giờ bị chùng giật)",
+          "note": "Tạo độ ổn định chống lún dưới tải xe cộ nặng"
+        },
+        {
+          "label": "Bước 3: Tính hệ số tắt dần của sóng bước sóng 100 m ở độ sâu z = 30 m",
+          "expression": "exp(-2 * pi * 30 / 100)",
+          "result": "0,152 (vận tốc dòng sóng giảm 85%, áp lực động sóng giảm tới ~98%)",
+          "note": "Sóng mặt biển hầu như yên tĩnh ở độ sâu đặt hầm 30 m"
+        }
+      ],
+      "uncertaintyRange": "Dòng hải lưu triều và sóng lừng chu kỳ dài (lambda > 250 m) vẫn truyền lực ngang đáng kể xuống 30 m đòi hỏi cáp neo chéo.",
+      "independentCheck": "Phù hợp lý thuyết sóng tuyến tính Airy (OpenStax University Physics Vol. 1) và báo cáo nghiên cứu tuyến E39 của Na Uy."
+    },
+    "heroAssetId": "diag-wi-046-underground-streets",
+    "visualAssetIds": [
+      "diag-wi-046-underground-streets",
+      "diag-v12-23-bridge-forces"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-21",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại công thức áp suất thủy tĩnh theo độ sâu và lực đẩy nổi dưới biển."
+      },
+      {
+        "lessonId": "les-22-06",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh hạ tầng hầm ngầm xuyên đất đá đáy biển với hầm treo Archimedes."
+      },
+      {
+        "lessonId": "les-02-23",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ hiện tượng cộng hưởng xoáy dòng chảy VIV trên kết cấu trụ cáp dài."
+      }
+    ],
+    "aliases": [
+      "duong ham noi ngam archimedes",
+      "submerged floating tunnel",
+      "cau archimedes duoi bien 30m"
+    ],
+    "tags": [
+      "hầm nổi ngập nước",
+      "cầu Archimedes",
+      "thủy tĩnh học",
+      "vượt vịnh sâu"
+    ],
+    "claimIds": [
+      "clm-wi-21-069-a",
+      "clm-wi-21-069-b"
+    ],
+    "sourceIds": [
+      "src-v12-05",
+      "src-v12-66"
+    ],
+    "cautionNotice": "Cảnh báo kỹ thuật công trình ngầm biển: Đường hầm nổi ngập nước chịu áp lực 4 atm tuyệt đối, đòi hỏi bảo vệ chống va đập tàu chìm hoặc mỏ neo từ trên xuống và ngăn ngập khoang dây chuyền.",
+    "lastReviewedDate": "2026-12-07"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-21-070",
+    "slug": "neu-toa-nha-80-tang-khong-thiet-ke-cua-quay-kin-khi-o-tang-tret",
+    "question": "Nếu một tòa nhà chọc trời cao 80 tầng không thiết kế các sảnh đệm cửa quay kín khí ở tầng trệt?",
+    "groupId": "wig-21",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-11"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiệu ứng ống khói nhiệt động học thực tế trên mọi nhà cao tầng",
+    "hypothesisSummary": "Xét tòa nhà cao 80 tầng (H = 300 m) sưởi ấm ở 22 độ C vào mùa đông lạnh -10 độ C khi loại bỏ cửa xoay kín khí và sảnh đệm tầng trệt, tính chênh lệch áp suất hiệu ứng ống khói (stack effect) và tốc độ gió hút qua giếng thang máy.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Chênh lệch mật độ không khí ấm trong nhà và khí lạnh bên ngoài biến tòa nhà 300 m thành ống khói tạo độ chênh áp suất 350 đến 420 Pa hút gió cực mạnh vào tầng trệt?",
+        "verdictVi": "Đúng: mật độ khí 22 độ C nhẹ hơn khí -10 độ C khoảng 11%, tạo lực nâng đối lưu gây áp suất âm ở đáy tòa nhà và áp suất dương ở tầng mái.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chênh lệch áp suất 150 đến 200 Pa tì ngang cánh cửa thang máy tầng trệt tạo lực ép hơn 300 Newton làm kẹt cứng không đóng nổi cửa thang máy và tạo tiếng gió rít chói tai?",
+        "verdictVi": "Đúng: trên diện tích cánh cửa thang máy ~2 m2, lực ép ~300 đến 400 N vượt quá lực đóng an toàn giới hạn của động cơ cửa thang máy, gây treo kẹt cả hệ thống.",
+        "isPlausible": true
+      },
+      {
+        "label": "Hiệu ứng ống khói chỉ xảy ra khi tòa nhà đốt lò sưởi củi chứ hoàn toàn không xuất hiện ở các cao ốc kính văn phòng dùng máy lạnh?",
+        "verdictVi": "Sai: bản thân sự chênh lệch nhiệt độ giữa khí bên trong tòa nhà và khí quyển bên ngoài dọc theo giếng đứng 300 m đã tự tạo áp suất thủy tĩnh chênh lệch mà không cần bất kỳ ngọn lửa nào.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Lắp đặt cửa mở bản lề thông thường ở tầng trệt tòa nhà 80 tầng thay cho cửa xoay kín khí (revolving door) hoặc sảnh đệm hai lớp (vestibule)."
+      ],
+      "unchanged": [
+        "Chiều cao giếng thang máy liên thông H = 300 m, nhiệt độ trong nhà 22 độ C (295 K), ngoài trời mùa đông -10 độ C (263 K) và phương trình khí lý tưởng giữ nguyên."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng chênh áp hiệu ứng ống khói lý thuyết trên tòa nhà cao 300 m (delta_T = 32 K)",
+          "symbol": "Delta_P_stack",
+          "value": "~430",
+          "unit": "Pa (~215 Pa hút vào ở sảnh trệt)",
+          "basis": "derived",
+          "uncertainty": "phụ thuộc vị trí mặt phẳng trung hòa áp suất (neutral pressure level) thường nằm gần giữa tòa nhà",
+          "sourceId": "src-openstax-physics-v2"
+        },
+        {
+          "name": "Vận tốc gió rít hút qua khe hở sảnh trệt khi cửa mở toang",
+          "symbol": "v_draft",
+          "value": "~18 đến 20",
+          "unit": "m/s (~65 đến 72 km/h)",
+          "basis": "derived",
+          "sourceId": "src-openstax-physics-v2"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phương trình khí lý tưởng P = rho * R_specific * T",
+      "Thủy tĩnh học cột khí chênh mật độ: Delta_P = (rho_out-rho_in) * g * H",
+      "Phương trình Bernoulli biến đổi chênh áp thành vận tốc luồng gió: v = sqrt(2 * Delta_P / rho)"
+    ],
+    "shortAnswer": "Nếu thiếu sảnh đệm cửa xoay kín khí ở tầng trệt, một tòa nhà chọc trời 80 tầng vào mùa đông sẽ biến thành một chiếc ống khói khổng lồ cao 300 mét hút khí lạnh buốt từ mặt đường ào ào thốc lên tận mái.\n\nLuồng gió hút đạt vận tốc tới 65 km/h rít chói tai qua mọi khe cửa, làm thất thoát sưởi ấm nghiêm trọng và nguy hiểm nhất là tạo chênh áp hàng trăm Pascal ép chặt cánh cửa giếng thang máy khiến cửa không thể đóng lại để chạy bình thường.",
+    "quickLayer": "Không khí ấm 22 độ C bên trong tòa nhà nhẹ hơn khoảng 11% so với khí lạnh -10 độ C bên ngoài. Cũng giống như bong bóng khí nổi lên trong nước, cột không khí ấm cao 300 mét tự đẩy mình bốc lên phía mái nhà, để lại vùng áp suất thấp hút gió ở dưới mặt đất.\n\nCửa xoay (revolving door) do Theophilus Van Kannel phát minh năm 1888 chính là cái van ngăn khí hoàn hảo: ở mọi góc xoay, ít nhất hai cánh cửa luôn chạm sát thành trụ cong, cho phép hàng trăm người ra vào liên tục mà không mở thông lỗ hổng giữa phố và giếng thang máy.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đặt hai ống nước thông nhau ở đáy, một ống đổ dầu nhẹ và ống kia đổ nước nặng. Nước nặng bên ngoài sẽ tràn qua đáy đẩy dầu nhẹ trào lên đỉnh.\n\nTòa nhà chọc trời là ống chứa \"không khí ấm nhẹ\", còn bầu trời mùa đông là bể \"không khí lạnh nặng\". Chỉ cần hé một cánh cửa sảnh tầng trệt, khí lạnh lập tức ùa vào đáy tòa nhà như vỡ đập.",
+      "mechanism": "Theo định luật khí lý tưởng ở áp suất 101,3 kPa, không khí ngoài trời -10 độ C (263 K) có khối lượng riêng ~1,342 kg/m3, trong khi không khí phòng ấm 22 độ C (295 K) nhẹ hơn ở mức ~1,196 kg/m3. Độ chênh mật độ 0,146 kg/m3 nhân với g = 9,81 và chiều cao H = 300 m tạo chênh áp toàn cột lên tới 430 Pa.\n\nNếu rò rỉ phân bố đều thì mặt phẳng trung hòa nằm ở tầng 40, tạo chênh áp hút vào ~215 Pa ở sảnh trệt. Áp suất 215 Pa tác dụng lên cánh cửa thang máy rộng 2 m2 tạo lực ép 430 N (~44 kg lực), làm kẹt cứng cửa thang máy hoặc khiến gió thổi qua khe hẹp ở tốc độ sqrt(2*215/1,34) ~ 18 m/s tạo tiếng hú khí động học suốt ngày đêm.",
+      "consequences": "Ngoài làm hỏng cửa thang máy và đóng băng sảnh lễ tân, hiệu ứng ống khói không kiểm soát còn là mối hiểm họa cháy nổ hàng đầu: nếu có đám cháy bùng phát ở các tầng dưới, luồng gió hút thẳng đứng trong giếng thang máy và cầu thang bộ sẽ biến giếng trục thành lò bễ thổi khói độc lan lên toàn bộ 80 tầng chỉ trong vài phút.\n\nVào mùa hè nóng bức ngoài trời (+38 độ C) và máy lạnh trong nhà (+22 độ C), hiệu ứng ống khói ĐẢO CHIỀU: khí mát nặng hơn trượt tuột xuống dưới thổi ùa ra đường qua sảnh trệt nếu cửa mở toang!",
+      "surprisingFinding": "Nhiều cao ốc siêu cao 400 đến 800 mét ngày nay không chỉ lắp cửa xoay ở tầng trệt mà còn thiết kế hẳn các tầng sảnh chuyển tiếp thang máy (sky lobby) cách ly giếng thang làm hai hoặc ba đoạn riêng biệt để chặt nhỏ chiều cao cột áp ống khói."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Áp suất hiệu ứng ống khói toàn phần qua chiều cao thông tầng $H = 300\\text{ m}$ giữa nhiệt độ tuyệt đối bên ngoài $T_o = 263{,}15\\text{ K}$ ($-10^\\circ\\text{C}$) và bên trong $T_i = 295{,}15\\text{ K}$ ($+22^\\circ\\text{C}$) với $P_{\\text{atm}} = 101.325\\text{ Pa}$, hằng số khí riêng không khí khô $R_a = 287{,}05\\text{ J/(kg}\\cdot\\text{K)}$:\n\n$$\\Delta P_{\\text{stack}} = P_{\\text{atm}} \\frac{gH}{R_a}\\left(\\frac{1}{T_o}-\\frac{1}{T_i}\\right) = 101.325 \\times \\frac{9{,}81 \\times 300}{287{,}05}\\left(\\frac{1}{263{,}15}-\\frac{1}{295{,}15}\\right) \\approx 428{,}7\\text{ Pa}$$\n\nNếu mặt phẳng trung hòa áp suất nằm tại độ cao $H_{\\text{NPL}} = H/2 = 150\\text{ m}$, độ chênh áp suất hút hướng vào sảnh tầng trệt ($z=0$) là $\\Delta P_0 \\approx \\Delta P_{\\text{stack}}/2 \\approx 214\\text{ Pa}$. Khi mở cửa sảnh thông thẳng ra phố, vận tốc luồng gió hút cực đại tại ngưỡng cửa đạt:\n\n$$v_{\\text{draft}} = \\sqrt{\\frac{2\\,\\Delta P_0}{\\rho_o}} = \\sqrt{\\frac{2 \\times 214}{1{,}342}} \\approx 17{,}9\\text{ m/s} \\approx 64{,}3\\text{ km/h}$$\n\nĐồng thời trên cửa buồng thang máy kích thước $A_{\\text{door}} = 2{,}1\\text{ m} \\times 1{,}1\\text{ m} = 2{,}31\\text{ m}^2$, lực ép khí động cản trở đóng mở lên tới $F \\approx 214 \\times 2{,}31 \\approx 494\\text{ N}$ ($\\sim 50\\text{ kgf}$), làm nhảy rơ-le kẹt cửa liên tục.",
+      "sensitivityAndEdgeCases": "Tình huống tồi tệ nhất xảy ra khi ở tầng trệt mở toang cửa thẳng ra gió lạnh mạnh trong khi các tầng mái đóng kín: lúc đó mặt phẳng trung hòa tụt hẳn xuống tầng trệt không bù nổi, toàn bộ áp suất ống khói ~430 Pa dồn vào đẩy bung các cửa thoát hiểm trên tầng mái hoặc thổi bay trần giả.",
+      "alternativeScenarios": [
+        "Kịch bản A (Mùa hè nóng +40 độ C ngoài trời và máy lạnh +22 độ C trong nhà): Dòng khí đảo chiều đi xuống (reverse stack effect), khí lạnh nặng 22 độ C đổ ập từ tầng mái xuống tầng trệt thổi ùa ra ngoài phố nếu không có cửa xoay.",
+        "Kịch bản B (Bù trừ bằng sảnh đệm hai lớp + phân khu giếng thang máy kèm điều áp cơ khí): Chia trục thang máy 80 tầng thành 3 phân khu độc lập (tầng 1-30, 30-55, 55-80) cắt giảm chiều cao giếng thông liên tục từ 300 m xuống dưới 100 m."
+      ],
+      "limitations": "Phép tính giả định mặt sàn từng tầng không ngăn kín hoàn toàn với giếng thang máy và gió ngoài trời đứng yên (thực tế gió mạnh bên ngoài có thể cộng hưởng đẩy thêm áp suất động 200 đến 500 Pa vào mặt đón gió)."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-21-070",
+      "title": "Tính chênh lệch áp suất hiệu ứng ống khói và lực ép cửa thang máy trên cao ốc 300 m",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\Delta P_{\\text{stack}} = P_{\\text{atm}}\\frac{gH}{R_a}\\left(\\frac{1}{T_o}-\\frac{1}{T_i}\\right) \\quad ; \\quad v = \\sqrt{\\frac{2\\,\\Delta P_0}{\\rho_o}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính chênh áp cột khí toàn phần cao 300 m giữa -10 độ C ngoài trời và 22 độ C trong nhà",
+          "expression": "dP = 101325 * (9,81*300/287,05) * (1/263,15-1/295,15)",
+          "result": "~428,7 Pa (áp suất hút vào tại sảnh tầng trệt khoảng ~214 Pa)",
+          "note": "Tương ứng sức đẩy nổi hơn 21 kg trên mỗi mét vuông bề mặt vách sảnh trệt"
+        },
+        {
+          "label": "Bước 2: Tính tốc độ luồng gió lùa qua cửa mở tầng trệt theo Bernoulli",
+          "expression": "v = sqrt(2 * 214 / 1,342)",
+          "result": "~17,9 m/s (~64 km/h, mạnh tương đương gió giật cấp bão nhẹ ngay cửa ra vào)",
+          "note": "Tạo tiếng gió rít ầm ĩ và kéo tuột hơi ấm sưởi ra ngoài"
+        },
+        {
+          "label": "Bước 3: Tính lực ép khí động lên cánh cửa thang máy tầng trệt (2,3 m2)",
+          "expression": "F_door ~ 214 * 2,31",
+          "result": "~494 N (tương đương ~50 kg đè ngang làm kẹt cửa không đóng nổi)",
+          "note": "Cửa xoay kín khí giữ vai trò nút van chặn đứt dòng ống khói ngay tại tầng trệt"
+        }
+      ],
+      "uncertaintyRange": "Chênh áp thực tế qua cửa thang máy phụ thuộc độ kín các vách ngăn tầng trung gian và tốc độ gió khí tượng bên ngoài.",
+      "independentCheck": "Phù hợp nhiệt động lực học chất khí (OpenStax University Physics Vol. 2) và tiêu chuẩn thiết kế điều áp cao ốc ASHRAE."
+    },
+    "heroAssetId": "diag-wi-045-tower-taper",
+    "visualAssetIds": [
+      "diag-wi-045-tower-taper",
+      "diag-wi-046-underground-streets"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-05",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ thiết kế an toàn vận hành thang máy và sảnh đệm nhà siêu cao tầng."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Áp dụng phương trình khí lý tưởng và đối lưu mật độ giải thích hiệu ứng ống khói."
+      },
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại phương trình Bernoulli chuyển hóa chênh lệch áp suất thành vận tốc dòng khí."
+      }
+    ],
+    "aliases": [
+      "hieu ung ong khoi nha choc troi",
+      "vi sao nha cao tang dung cua xoay",
+      "stack effect skyscraper elevator door"
+    ],
+    "tags": [
+      "hiệu ứng ống khói",
+      "cửa xoay kín khí",
+      "nhà chọc trời",
+      "an toàn thang máy"
+    ],
+    "claimIds": [
+      "clm-wi-21-070-a",
+      "clm-wi-21-070-b"
+    ],
+    "sourceIds": [
+      "src-openstax-physics-v2",
+      "src-v12-05"
+    ],
+    "cautionNotice": "Cảnh báo an toàn cháy nổ cao ốc: Thiếu cửa xoay kín khí và kiểm soát chênh áp giếng thang máy có thể làm kẹt cửa thang máy và đẩy khói độc lan dọc 80 tầng cực nhanh khi xảy ra hỏa hoạn.",
+    "lastReviewedDate": "2026-12-07"
+  }
+]
