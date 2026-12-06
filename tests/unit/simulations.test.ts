@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { getDefaultParams, runSimulation, SIMULATION_CATALOG } from '../../src/simulations/catalog.ts';
 import { birthdayExactProbability } from '../../src/simulations/engines/mathProb.ts';
 
-describe('130 Interactive Science Labs Verification (60 core + 70 What If?)', () => {
-  it('registers all 130 distinct simulations and runs every lab without NaN or errors', () => {
-    expect(SIMULATION_CATALOG).toHaveLength(130);
+describe('160 Interactive Science Labs Verification (60 core + 100 What If?)', () => {
+  it('registers all 160 distinct simulations and runs every lab without NaN or errors', () => {
+    expect(SIMULATION_CATALOG).toHaveLength(160);
     expect(SIMULATION_CATALOG.filter((s) => s.originScope !== 'what_if')).toHaveLength(60);
-    expect(SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if')).toHaveLength(70);
+    expect(SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if')).toHaveLength(100);
     const ids = new Set(SIMULATION_CATALOG.map((s) => s.id));
-    expect(ids.size).toBe(130);
+    expect(ids.size).toBe(160);
 
     for (const spec of SIMULATION_CATALOG) {
       const defaults = getDefaultParams(spec);
@@ -233,5 +233,89 @@ describe('130 Interactive Science Labs Verification (60 core + 70 What If?)', ()
     const lp1 = runSimulation('sim-wi-70', { truePopulation: 1000, taggedCount: 100, sampleSize: 100, seed: 42 });
     const lp2 = runSimulation('sim-wi-70', { truePopulation: 1000, taggedCount: 100, sampleSize: 100, seed: 42 });
     expect(lp1.readouts).toEqual(lp2.readouts);
+
+    // 28. What If? Batch 4 sim-wi-72: Earth at Mars orbit 1.52 AU => flux 0.433x, bare T_eq ~ 206.5 K, ice-albedo amplification
+    const marsNoIce = runSimulation('sim-wi-72', { orbitalRadiusAu: 1.52, iceAlbedoFeedback: 0 });
+    const marsWithIce = runSimulation('sim-wi-72', { orbitalRadiusAu: 1.52, iceAlbedoFeedback: 1 });
+    expect(Number(marsNoIce.readouts.find((r) => r.label.includes('1/a^2'))?.value)).toBeCloseTo(0.433, 3);
+    expect(Number(marsNoIce.readouts.find((r) => r.label.includes('T_eq'))?.value)).toBeCloseTo(206.5, 0);
+    const surfNoIce = Number(marsNoIce.readouts.find((r) => r.label.includes('bề mặt'))?.value);
+    const surfWithIce = Number(marsWithIce.readouts.find((r) => r.label.includes('bề mặt'))?.value);
+    expect(surfWithIce).toBeLessThan(surfNoIce - 20);
+
+    // 29. What If? Batch 4 sim-wi-76: Pushing 1 ly steel rod (5,960 m/s) takes ~50,301 years, never instantaneous
+    const steelRod = runSimulation('sim-wi-76', { lengthLy: 1.0, materialPreset: 0 });
+    const diamondRod = runSimulation('sim-wi-76', { lengthLy: 1.0, materialPreset: 2 });
+    expect(Number(steelRod.readouts[0]?.value)).toBeCloseTo(50301, -1);
+    expect(Number(diamondRod.readouts[0]?.value)).toBeCloseTo(24983, -1);
+    expect(steelRod.readouts.find((r) => r.label.includes('ánh sáng đi hết'))?.value).toBe('1');
+
+    // 30. What If? Batch 4 sim-wi-79: Raindrop Weber breakup crosses We_crit = 12 between 5.5 mm and 6.0 mm
+    const dropSmall = runSimulation('sim-wi-79', { diameterMm: 5.0 });
+    const dropLarge = runSimulation('sim-wi-79', { diameterMm: 6.0 });
+    const weSmall = Number(dropSmall.readouts.find((r) => r.label.includes('Weber'))?.value);
+    const weLarge = Number(dropLarge.readouts.find((r) => r.label.includes('Weber'))?.value);
+    expect(weSmall).toBeLessThan(12);
+    expect(weLarge).toBeGreaterThan(12);
+    expect(dropLarge.readouts.find((r) => r.label.includes('Trạng thái'))?.value).toContain('Vỡ tan');
+
+    // 31. What If? Batch 4 sim-wi-84: Acoustic 1 atm ceiling ~194.1 dB RMS / 101,325 Pa peak clipping
+    const splLinear = runSimulation('sim-wi-84', { splDb: 185 });
+    const splClip = runSimulation('sim-wi-84', { splDb: 194 });
+    const splShock = runSimulation('sim-wi-84', { splDb: 195 });
+    expect(splLinear.readouts.find((r) => r.label.includes('Chế độ'))?.value).toContain('tuyến tính');
+    expect(Number(splClip.readouts.find((r) => r.label.includes('đỉnh'))?.value)).toBeGreaterThan(101325);
+    expect(splShock.readouts.find((r) => r.label.includes('Chế độ'))?.value).toContain('194,1 dB');
+
+    // 32. What If? Batch 4 sim-wi-88: Ebbinghaus forgetting curve at day 30 (10 spaced sessions vs 1 cram)
+    const ebb = runSimulation('sim-wi-88', { daysAfter: 30, spacedSessions: 10 });
+    const retSpaced = Number(ebb.readouts[0]?.value);
+    const retCram = Number(ebb.readouts[1]?.value);
+    expect(retSpaced).toBeCloseTo(66.0, 0);
+    expect(retCram).toBeLessThan(0.1);
+
+    // 33. What If? Batch 4 sim-wi-93: Compound divergence 2% vs 7% over 40 years => 2.208x vs 14.974x (6.78x)
+    const growth = runSimulation('sim-wi-93', { rateLowPct: 2, rateHighPct: 7, years: 40 });
+    expect(Number(growth.readouts[0]?.value)).toBeCloseTo(2.208, 3);
+    expect(Number(growth.readouts[1]?.value)).toBeCloseTo(14.974, 3);
+    expect(Number(growth.readouts[2]?.value)).toBeCloseTo(6.78, 2);
+
+    // 34. What If? Batch 4 sim-wi-94: Chaotic double pendulum RK4 stays synced early then diverges via Lyapunov instability
+    const dpEarly = runSimulation('sim-wi-94', { theta1Deg: 125, deltaThetaDeg: 0.01 }, 0.5);
+    const dpCoarse = runSimulation('sim-wi-94', { theta1Deg: 125, deltaThetaDeg: 1.0 }, 0.5);
+    const earlyDiff = Number(dpEarly.readouts[0]?.value);
+    const maxDiff = Number(dpEarly.readouts[1]?.value);
+    const divergeFine = Number(dpEarly.readouts[2]?.value);
+    const divergeCoarse = Number(dpCoarse.readouts[2]?.value);
+    expect(earlyDiff).toBeLessThan(1.0);
+    expect(maxDiff).toBeGreaterThan(45);
+    expect(divergeCoarse).toBeLessThan(divergeFine);
+
+    // 35. What If? Batch 4 sim-wi-96: 100 km/h head-on collision equals 100 km/h rigid wall crush energy per car (578.7 kJ)
+    const crash = runSimulation('sim-wi-96', { speedKmh: 100, carMassKg: 1500, scenarioMode: 0 });
+    expect(Number(crash.readouts[0]?.value)).toBeCloseTo(578.7, 1);
+    expect(Number(crash.readouts[1]?.value)).toBeCloseTo(1157.4, 1);
+    expect(crash.readouts[2]?.value).toBe('100');
+
+    // 36. What If? Batch 4 sim-wi-99: 1 g gold drawn into 1 um wire => ~65.90 km
+    const gold = runSimulation('sim-wi-99', { goldMassGrams: 1, wireDiameterUm: 1 });
+    expect(Number(gold.readouts[0]?.value)).toBeCloseTo(65.9, 1);
+
+    // 37. What If? Batch 4 sim-wi-100: 3x3x3 Rubik's Cube 4.3252e19 states => random walk >> 13.8B yr Universe vs 20s God's number
+    const rubik = runSimulation('sim-wi-100', { movesPerSec: 1, cfopAvgMoves: 20 });
+    expect(rubik.readouts[0]?.value).toBe('4.3252e19');
+    expect(Number(rubik.readouts[2]?.value)).toBeGreaterThan(90);
+    expect(rubik.readouts[3]?.value).toBe('20.00 s / 20.00 s');
+
+    // 38. What If? Batch 4 sim-wi-80: thicker phone increases core temperature monotonically at fixed power
+    const phoneThin5W = runSimulation('sim-wi-80', { thicknessMm: 8, powerDrawW: 5 });
+    const phoneThick5W = runSimulation('sim-wi-80', { thicknessMm: 25, powerDrawW: 5 });
+    const phoneThin8W = runSimulation('sim-wi-80', { thicknessMm: 8, powerDrawW: 8 });
+    const phoneThick8W = runSimulation('sim-wi-80', { thicknessMm: 25, powerDrawW: 8 });
+    expect(Number(phoneThin5W.readouts[0]?.value)).toBeCloseTo(21.8, 1);
+    expect(Number(phoneThin5W.readouts[3]?.value)).toBeCloseTo(46.8, 1);
+    expect(Number(phoneThick5W.readouts[3]?.value)).toBeGreaterThan(Number(phoneThin5W.readouts[3]?.value));
+    expect(Number(phoneThick8W.readouts[3]?.value)).toBeCloseTo(65.8, 1);
+    expect(Number(phoneThick8W.readouts[3]?.value)).toBeGreaterThan(Number(phoneThin8W.readouts[3]?.value));
   });
 });

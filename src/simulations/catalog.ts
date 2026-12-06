@@ -7,10 +7,12 @@ import { techAiEngines } from './engines/techAi.ts';
 import { whatIfEngines } from './engines/whatIfEngines.ts';
 import { whatIfEnginesBatch2 } from './engines/whatIfEnginesBatch2.ts';
 import { whatIfEnginesBatch3 } from './engines/whatIfEnginesBatch3.ts';
+import { whatIfEnginesBatch4 } from './engines/whatIfEnginesBatch4.ts';
 import type { SimComputeFn, SimFrame, SimSpec } from './types.ts';
 import { WHAT_IF_SIMULATION_CATALOG } from './whatIfCatalog.ts';
 import { WHAT_IF_SIMULATION_CATALOG_BATCH2 } from './whatIfCatalogBatch2.ts';
 import { WHAT_IF_SIMULATION_CATALOG_BATCH3 } from './whatIfCatalogBatch3.ts';
+import { WHAT_IF_SIMULATION_CATALOG_BATCH4 } from './whatIfCatalogBatch4.ts';
 
 export const ALL_SIM_ENGINES: Record<string, SimComputeFn> = {
   ...astronomyPhysicsEngines,
@@ -22,6 +24,7 @@ export const ALL_SIM_ENGINES: Record<string, SimComputeFn> = {
   ...whatIfEngines,
   ...whatIfEnginesBatch2,
   ...whatIfEnginesBatch3,
+  ...whatIfEnginesBatch4,
 };
 
 export const SIMULATION_CATALOG: SimSpec[] = [
@@ -1242,6 +1245,7 @@ export const SIMULATION_CATALOG: SimSpec[] = [
   ...WHAT_IF_SIMULATION_CATALOG,
   ...WHAT_IF_SIMULATION_CATALOG_BATCH2,
   ...WHAT_IF_SIMULATION_CATALOG_BATCH3,
+  ...WHAT_IF_SIMULATION_CATALOG_BATCH4,
 ];
 
 export function getSimulationSpec(id: string): SimSpec | undefined {

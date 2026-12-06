@@ -1,0 +1,1475 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-021",
+    "slug": "neu-toan-bo-ma-nguon-mo-cot-loi-internet-ngung-duoc-duy-tri",
+    "question": "Nếu toàn bộ mã nguồn mở cốt lõi (Linux, OpenSSL, SQLite) trên Internet bất ngờ ngừng được duy trì?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-16", "dom-22"],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Kịch bản rủi ro hạ tầng số cực đoan (ngừng bảo trì đồng loạt phần mềm nguồn mở lõi)",
+    "hypothesisSummary": "Phân tích chuỗi suy thoái an toàn và khả năng vận hành của hạ tầng Internet khi các thành phần mã nguồn mở nền tảng như nhân Linux, thư viện mật mã OpenSSL, cơ sở dữ liệu nhúng SQLite và công cụ truyền tải mạng ngừng nhận bản vá lỗi cũng như cập nhật tương thích phần cứng.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Toàn bộ máy chủ và điện thoại Android trên thế giới sẽ tắt ngấm ngay trong giây đầu tiên?",
+        "verdictVi": "Không đúng: phần mềm đã biên dịch không tự biến mất hay ngừng chạy tức thì; sự sụp đổ diễn ra theo đợt khi lỗ hổng mới không được vá và chứng chỉ hoặc trình điều khiển dần lỗi thời.",
+        "isPlausible": false
+      },
+      {
+        "label": "Các lỗ hổng bảo mật chưa vá sẽ bị công cụ tự động rà quét khai thác trên quy mô toàn cầu trong vài ngày đến vài tháng?",
+        "verdictVi": "Chính xác: khi mã nguồn công khai không còn người vá nhưng bản cập nhật bị đóng băng, mọi lỗi nghiêm trọng mới phát hiện đều trở thành cửa hậu tồn tại vĩnh viễn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Rủi ro bảo trì thường tập trung ở các thư viện nhỏ dùng chung do chỉ một vài tình nguyện viên âm thầm gánh vác?",
+        "verdictVi": "Chính xác: hiện tượng 'bus factor' thấp từng bộc lộ qua sự cố Heartbleed trên OpenSSL năm 2014 và vụ chèn mã độc chuỗi cung ứng xz-utils năm 2024.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử toàn bộ các dự án mã nguồn mở cốt lõi gồm nhân Linux, OpenSSL, SQLite, curl, zlib và hệ sinh thái trình biên dịch nền tảng đột ngột ngừng tiếp nhận bản vá lỗi, cập nhật bảo mật và hỗ trợ phần cứng mới."
+      ],
+      "unchanged": [
+        "Giữ nguyên kiến trúc Internet hiện đại nơi đa số máy chủ đám mây, bộ định tuyến viễn thông, điện thoại Android và phần mềm thương mại đều phụ thuộc nhiều tầng vào các thư viện dùng chung này."
+      ],
+      "parameters": [
+        {
+          "name": "Số gói phụ thuộc gián tiếp trung bình của một ứng dụng dịch vụ web hiện đại",
+          "symbol": "k_dep",
+          "value": "50 đến 200",
+          "unit": "gói phần mềm",
+          "basis": "statistical",
+          "sourceId": "src-owasp-top10"
+        },
+        {
+          "name": "Thời gian công cụ tự động rà quét dải IPv4 công cộng sau khi công bố lỗ hổng nghiêm trọng",
+          "symbol": "t_scan",
+          "value": "15 đến 60",
+          "unit": "phút",
+          "basis": "measured",
+          "sourceId": "src-owasp-top10"
+        },
+        {
+          "name": "Chu kỳ xoay vòng tối đa của chứng chỉ gốc TLS và danh sách thu hồi trên hạ tầng web",
+          "symbol": "T_cert",
+          "value": "1 đến 5",
+          "unit": "năm",
+          "basis": "measured",
+          "sourceId": "src-rfc-8446-tls"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tính chất hàng hóa công (không cạnh tranh, khó loại trừ) dẫn tới thiếu đầu tư tự nguyện trong kinh tế học",
+      "Xác suất hệ thống không dính lỗ hổng giảm theo hàm mũ e^(-k . lambda . T) theo số tầng phụ thuộc k",
+      "Sự trôi lệch tương thích (software bit rot) khi giao thức bảo mật, múi giờ và phần cứng liên tục đổi mới"
+    ],
+    "shortAnswer": "Nếu toàn bộ mã nguồn mở cốt lõi như Linux, OpenSSL và SQLite ngừng được duy trì, Internet sẽ không sập trong một giây vì mã đã biên dịch vẫn tiếp tục chạy. Tuy nhiên, đồng hồ đếm ngược đến khủng hoảng an ninh mạng sẽ bắt đầu ngay lập tức.\n\nChỉ sau vài tuần đến vài tháng, hàng loạt lỗ hổng nghiêm trọng mới phát hiện sẽ không bao giờ có bản vá, biến máy chủ ngân hàng, điện thoại, bộ định tuyến và hệ thống nhúng thành mục tiêu mở cửa cho bot tự động. Về dài hạn, chứng chỉ mã hóa hết hạn, cơ sở dữ liệu múi giờ sai lệch và chip phần cứng mới thiếu trình điều khiển khiến toàn bộ hạ tầng số dần tê liệt.",
+    "quickLayer": "Hầu hết người dùng không nhận ra mình đang dùng phần mềm nguồn mở mỗi ngày, vì chúng nằm ẩn bên dưới: máy chủ web chạy Linux, kết nối ngân hàng HTTPS dùng OpenSSL, còn hầu hết điện thoại và trình duyệt lưu dữ liệu cục bộ bằng SQLite.\n\nTrên góc độ kinh tế, mã nguồn mở là hàng hóa công toàn cầu nên thường rơi vào bi kịch kẻ hưởng lợi miễn phí: hàng triệu doanh nghiệp thu lợi khổng lồ nhưng lại phó mặc việc bảo trì cho một nhóm rất nhỏ tình nguyện viên. Nếu lực lượng bảo trì này biến mất, chi phí để mỗi công ty tự rà soát hàng chục triệu dòng mã dùng chung là bất khả thi trong ngắn hạn.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung hệ thống đường ống cấp nước, van khóa và cột điện ngầm của cả một thành phố đều dùng chung một thiết kế miễn phí do vài kỹ sư tâm huyết đứng ra kiểm tra mỗi tuần.\n\nNếu ngày mai đội ngũ kỹ sư đó đồng loạt nghỉ việc mà không ai thay thế, nước vẫn chảy trong tuần đầu tiên. Nhưng ngay khi xuất hiện vết nứt mới trên loại van tiêu chuẩn đó hoặc khi thời tiết thay đổi làm ống giãn nở, hàng triệu ngôi nhà dùng chung thiết kế ấy cùng lúc rò rỉ mà không có đội sửa chữa kịp thời.",
+      "mechanism": "Sự phụ thuộc theo tầng (transitive dependency) là điểm yếu chí mạng của phần mềm hiện đại. Một ứng dụng thương mại có thể chỉ tự viết phần giao diện, nhưng bên dưới lại kéo theo 50 đến 200 thư viện nguồn mở xử lý mạng, nén dữ liệu, phân tích ảnh và mã hóa TLS.\n\nKhi các thư viện lõi ngừng bảo trì, hai quá trình phá hủy diễn ra song song. Thứ nhất là tích tụ lỗ hổng zero-day: các nhà nghiên cứu vẫn tiếp tục phát hiện lỗi tràn bộ đệm hay sai logic xác thực, nhưng không còn ai phát hành bản vá chuẩn. Thứ hai là sự mục rữa tương thích (bit rot): phần cứng mạng mới, tập lệnh CPU mới, quy định múi giờ mới và tiêu chuẩn TLS mới không thể tích hợp vào nhân hệ điều hành cũ.",
+      "consequences": "Trong vòng 6 đến 12 tháng đầu, tin tặc sẽ khai thác hàng loạt các lỗi công khai trên máy chủ web và bộ định tuyến chưa vá, gây rò rỉ dữ liệu hàng loạt và gián đoạn dịch vụ thanh toán, y tế, viễn thông. Các hãng lớn buộc phải lập tức tách nhánh (fork) tự thuê kỹ sư bảo trì riêng, khiến hạ tầng vốn thống nhất bị phân mảnh thành hàng chục phiên bản không tương thích.\n\nSang năm thứ hai đến thứ năm, những thiết bị nhúng không thể cập nhật từ xa như thiết bị y tế, hệ thống điều khiển công nghiệp và vệ tinh gặp lỗi tích lũy về chứng chỉ bảo mật và đồng bộ thời gian. Để tránh kịch bản này, thế giới hiện phải đầu tư các quỹ bảo trì chung như Linux Foundation, OpenSSF và kiểm toán chuỗi cung ứng SBOM.",
+      "surprisingFinding": "Ngay cả một thư viện nhỏ ít người biết tên cũng có thể làm lung lay toàn bộ Internet nếu nằm sâu trong cây phụ thuộc của hệ thống đăng nhập, nén tệp hoặc ghi nhật ký, như bài học thực tế từ sự cố Log4j và xz-utils."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét một hệ thống dịch vụ trực tuyến phụ thuộc vào $k$ thành phần mã nguồn mở cốt lõi độc lập, trong đó mỗi thành phần phát sinh trung bình $\\lambda$ lỗ hổng nghiêm trọng chưa từng biết mỗi năm. Nếu quá trình bảo trì dừng lại tại thời điểm $T = 0$, số lỗ hổng nghiêm trọng không được vá tích lũy sau $T$ năm là $E[N] = k\\lambda T$.\n\nTheo phân bố Poisson, xác suất để hệ thống hoàn toàn không có bất kỳ lỗ hổng nghiêm trọng nào sau thời gian $T$ là:\n\n$$P(\\text{an toàn}) = e^{-k\\lambda T}$$\n\nVới một ngăn xếp phần mềm tiêu chuẩn gồm $k = 50$ thư viện lõi (từ nhân hệ điều hành, ngăn xếp mạng, trình phân tích cú pháp đến mật mã) và tốc độ phát hiện trung bình khiêm tốn $\\lambda = 0{,}2$ lỗ hổng nghiêm trọng trên mỗi thư viện mỗi năm, chỉ sau $T = 1$ năm, kỳ vọng số cửa hậu không vá là $10$ lỗi và xác suất an toàn rơi xuống $e^{-10} \\approx 4{,}54 \\times 10^{-5}$ (dưới $0{,}005\\%$).",
+      "sensitivityAndEdgeCases": "Các thư viện viết bằng ngôn ngữ an toàn bộ nhớ (như Rust) hoặc được kiểm chứng hình thức (như seL4 hay một phần SQLite với bộ kiểm thử phủ 100% nhánh rẽ) có hệ số $\\lambda$ đối với lỗi tràn bộ đệm thấp hơn nhiều so với mã C/C++ truyền thống, giúp kéo dài thời gian trụ vững trước lỗ hổng mới.\n\nTuy vậy, ngay cả phần mềm ít lỗi nhất vẫn không miễn nhiễm trước các thay đổi môi trường bên ngoài như tiêu chuẩn mật mã hậu lượng tử, thu hồi chứng chỉ CA gốc bị lộ hoặc thay đổi giao diện phần cứng mới.",
+      "alternativeScenarios": [
+        "Kịch bản A (Các tập đoàn lớn lập liên minh tách nhánh đóng kín): Một số hãng đám mây tự sửa lỗi cho riêng máy chủ của mình nhưng giữ kín bản vá để cạnh tranh, khiến phần còn lại của doanh nghiệp nhỏ và các trường đại học mất hẳn lá chắn an ninh.",
+        "Kịch bản B (Quỹ tài trợ công cộng và kiểm toán chuỗi cung ứng tự động): Nhà nước và doanh nghiệp trích ngân sách ổn định trả lương toàn thời gian cho người bảo trì các dự án trọng yếu có bus factor thấp trước khi khủng hoảng xảy ra."
+      ],
+      "limitations": "Mô hình Poisson giả định các lỗ hổng phát sinh độc lập theo thời gian, trong khi thực tế ngay khi tin tặc biết một dự án ngừng duy trì, cường độ rà soát tìm lỗi sẽ tăng vọt gấp nhiều lần làm giá trị $\\lambda$ tăng mạnh theo thời gian."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-021",
+      "title": "Ước tính xác suất an toàn khi ngăn xếp 50 thư viện lõi ngừng vá lỗi",
+      "modelType": "probabilistic",
+      "formulaLatex": "P(\\text{safe}) = \\exp(-k \\cdot \\lambda \\cdot T)",
+      "steps": [
+        {
+          "label": "Bước 1: Kỳ vọng số lỗ hổng nghiêm trọng tích lũy sau 1 năm",
+          "expression": "E = k x lambda x T = 50 x 0,2 x 1",
+          "result": "10 lỗ hổng nghiêm trọng chưa vá",
+          "note": "Trong điều kiện thực tế, các lỗi mới công bố thường bị rà quét khai thác trong chưa đầy 1 giờ"
+        },
+        {
+          "label": "Bước 2: Xác suất hệ thống không dính lỗ hổng nghiêm trọng nào sau 1 năm",
+          "expression": "P(safe) = e^(-10)",
+          "result": "0,000045 (khoảng 0,0045%)",
+          "note": "Sau 2 năm, kỳ vọng lên 20 lỗ hổng và xác suất an toàn thực tế gần như bằng 0"
+        }
+      ],
+      "uncertaintyRange": "Tốc độ phát hiện lỗ hổng dao động mạnh tùy mức độ phổ biến của thư viện và ngôn ngữ lập trình nền tảng (C/C++ so với Rust/Go).",
+      "independentCheck": "Kiểm chứng thực tiễn: ngay cả khi chỉ 1 thư viện duy nhất như OpenSSL (2014) hay Log4j (2021) gặp lỗi nghiêm trọng, hàng triệu hệ thống toàn cầu phải vá khẩn cấp trong vài ngày."
+    },
+    "heroAssetId": "diag-wi-113-diffie-hellman-key-exchange",
+    "visualAssetIds": ["diag-wi-113-diffie-hellman-key-exchange", "diag-wi-083-tcp-vs-udp-packets"],
+    "videoIds": ["NIg8sV88qcE", "NDgS__J1U-M"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại vai trò hạt nhân của hệ điều hành trong quản lý phần cứng, bộ nhớ và bảo mật tiến trình."
+      },
+      {
+        "lessonId": "les-20-08",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu tại sao các thư viện mật mã dùng chung như OpenSSL quyết định an toàn kết nối Internet."
+      },
+      {
+        "lessonId": "les-16-11",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ bài toán bảo trì mã nguồn mở với quản trị tài nguyên chung theo mô hình Elinor Ostrom."
+      },
+      {
+        "lessonId": "les-20-10",
+        "relation": "contrasts_case",
+        "noteVi": "Xem cách hạ tầng container và điện toán đám mây đóng gói, cập nhật đồng bộ hàng loạt máy chủ."
+      }
+    ],
+    "aliases": [
+      "ma nguon mo ngung bao tri",
+      "linux openssl sqlite bi bo roi",
+      "bus factor ha tang internet"
+    ],
+    "tags": ["mã nguồn mở", "Linux", "OpenSSL", "SQLite", "an toàn chuỗi cung ứng", "hàng hóa công"],
+    "claimIds": ["clm-wi-23-021-a", "clm-wi-23-021-b"],
+    "sourceIds": ["src-owasp-top10", "src-rfc-8446-tls", "src-nist-cryptography"],
+    "cautionNotice": "Lưu ý an toàn mạng: Bài viết phân tích rủi ro quản trị chuỗi cung ứng phần mềm và tầm quan trọng của cập nhật bản vá chính thức. Không bao giờ thử nghiệm khai thác lỗ hổng trên bất kỳ hệ thống nào không thuộc quyền quản lý hợp pháp của bạn.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-022",
+    "slug": "neu-trinh-duyet-tai-dong-thoi-50-tep-10-mb-ngay-khi-mo-trang",
+    "question": "Nếu một trình duyệt mở ra đồng thời 50 tệp dữ liệu lớn 10 MB ngay khi tải trang chủ trên mạng di động?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-22", "dom-04"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản hiệu năng trình duyệt thực chứng (tải 500 MB đồng thời trên 4G và tối ưu Lazy Chunking)",
+    "hypothesisSummary": "Đo lường nghẽn băng thông di động, thời gian chặn luồng giao diện chính, nguy cơ tràn RAM trên điện thoại và tác động lên chỉ số Core Web Vitals (FCP/LCP) khi tải 500 MB dữ liệu cùng lúc lúc khởi động, đối chiếu với giải pháp chia mảnh tải lười (lazy chunking) và bộ nhớ đệm Service Worker.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Trang chủ chỉ cần mở thanh tìm kiếm vẫn hiển thị tức thì vì trình duyệt tự biết bỏ qua các tệp nặng chưa dùng tới?",
+        "verdictVi": "Sai: nếu mã ứng dụng yêu cầu tải ngay 50 tệp lúc khởi động, trình duyệt phải chia băng thông tranh chấp cho cả 50 luồng và ngốn sạch hàng trăm MB bộ nhớ khi giải mã.",
+        "isPlausible": false
+      },
+      {
+        "label": "Tổng lượng dữ liệu tải mỗi lần mở trang lên tới 500 MB làm cạn kiệt gói cước 4G và kéo dài thời gian hiển thị FCP/LCP lên hàng phút?",
+        "verdictVi": "Chính xác: ở băng thông 4G thực tế 10 Mbps, chỉ riêng truyền thô 4.000 Mbit đã tốn 400 giây (hơn 6 phút), chưa kể thời gian phân tích cú pháp làm đơ giao diện.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chia dữ liệu thành các gói nhỏ theo chủ đề và chỉ tải khi người dùng bấm mở (lazy chunking) giúp trang đầu mở dưới 1 giây?",
+        "verdictVi": "Chính xác: gói khởi động chỉ cần vài trăm KB khung giao diện và chỉ mục gọn nhẹ, kết hợp Service Worker lưu đệm ngoại tuyến cho các lượt truy cập sau.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử ứng dụng web cấu hình tải và giải mã ngay 50 tệp dữ liệu 10 MB (tổng 500 MB) trong pha khởi tạo trang chủ trước khi cho người dùng tương tác."
+      ],
+      "unchanged": [
+        "Giữ nguyên tốc độ mạng di động 4G thực tế khoảng 10 Mbps (hoặc 4 Mbps vùng sóng yếu), kiến trúc luồng đơn của JavaScript và dung lượng RAM hạn chế 3 đến 4 GB trên điện thoại tầm trung."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng dung lượng truyền tải bắt buộc khi mở trang chủ",
+          "symbol": "S_total",
+          "value": "500",
+          "unit": "MB (4.000 Mbit)",
+          "basis": "derived"
+        },
+        {
+          "name": "Băng thông hiệu dụng thực tế trên mạng di động 4G trung bình",
+          "symbol": "B_4G",
+          "value": "10",
+          "unit": "Mbps",
+          "basis": "statistical",
+          "uncertainty": "dao động từ 2 Mbps vùng sóng yếu tới 40 Mbps gần trạm phát",
+          "sourceId": "src-w3c-web"
+        },
+        {
+          "name": "Ngưỡng chỉ số LCP (Largest Contentful Paint) đạt chuẩn trải nghiệm tốt",
+          "symbol": "LCP_good",
+          "value": "<= 2,5",
+          "unit": "giây",
+          "basis": "measured",
+          "sourceId": "src-w3c-web"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Thời gian truyền tải tối thiểu bằng tổng số bit chia thông lượng băng thông hiệu dụng",
+      "Giải mã JSON/JavaScript cồng kềnh làm nở cấu trúc đối tượng trên heap RAM gấp 3 đến 8 lần dung lượng tệp",
+      "Nguyên lý tải theo nhu cầu (lazy chunking) tối ưu độ trễ đường tới hạn (critical rendering path)"
+    ],
+    "shortAnswer": "Nếu trình duyệt buộc phải tải đồng thời 50 tệp dữ liệu 10 MB ngay khi mở trang chủ, mỗi lượt truy cập sẽ tiêu tốn tới 500 MB cước di động. Trên mạng 4G thực tế khoảng 10 Mbps, người dùng phải ngồi chờ gần 7 phút mới tải xong dữ liệu, khiến chỉ số hiển thị đầu tiên (FCP/LCP) sụp đổ hoàn toàn.\n\nNguy hiểm không kém là điện thoại sẽ bị giật đơ hoặc sập tab vì bộ nhớ RAM bùng nổ lên tới vài gigabyte khi giải mã 500 MB dữ liệu vào cây đối tượng JavaScript. Giải pháp chuẩn là chia mảnh theo chủ đề (lazy chunking) để lần đầu chỉ tải vài trăm kilobyte giao diện lõi, kết hợp Service Worker lưu đệm thông minh.",
+    "quickLayer": "Một ứng dụng học tập chứa hàng nghìn bài viết không bao giờ nên nhồi hết vào lần tải đầu tiên. Trình duyệt cần đạt ngưỡng LCP dưới 2,5 giây để người dùng không bỏ trang, nghĩa là trên mạng di động chỉ nên truyền khoảng vài trăm KB tài nguyên thiết yếu cho màn hình đầu tiên.\n\nBằng kỹ thuật tách mã động (code splitting) và chia dữ liệu theo nhóm chủ đề, trình duyệt chỉ tải đúng gói 200 đến 400 KB khi bạn bấm vào môn học cụ thể. Sau đó Service Worker âm thầm lưu bản sao vào bộ nhớ cục bộ gắn mã băm phiên bản, giúp các lần mở lại tiếp theo hiển thị gần như tức thì kể cả khi mất sóng.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn bước vào một thư viện lớn chỉ để tra một định nghĩa ngắn, nhưng thủ thư lại bắt bạn vác hết cả 50 thùng sách nặng nửa tấn ra bàn đọc rồi mới cho bạn lật trang đầu tiên.\n\nThay vào đó, hệ thống thông minh chỉ đưa cho bạn đúng một tờ mục lục mỏng nhẹ trên tay (khung giao diện và danh sách chủ đề), và chỉ khi bạn chỉ tay vào ngăn sách nào thì mới mang đúng cuốn đó tới bàn.",
+      "mechanism": "Ba nút thắt cổ chai xảy ra cùng lúc khi mở 50 tệp 10 MB ngay lúc khởi động. Đầu tiên là nghẽn mạng: 50 yêu cầu HTTP cạnh tranh nhau trong cửa sổ tắc nghẽn TCP, chia vụn băng thông 4G thành từng mảnh nhỏ và ngốn 500 MB gói cước ngay cả khi người dùng chỉ định đọc một bài.\n\nThứ hai là nút thắt CPU và luồng giao diện chính: quá trình giải mã 500 MB chuỗi JSON (JSON.parse) chạy đồng bộ trên luồng chính của JavaScript sẽ khóa cứng thao tác cuộn trang và bấm nút trong nhiều giây. Thứ ba là phình bộ nhớ heap: các chuỗi, khóa đối tượng và mảng phân bổ trong máy ảo V8 thường chiếm gấp 4 đến 6 lần dung lượng tệp gốc, đẩy mức dùng RAM vượt ngưỡng 2 GB và kích hoạt cơ chế đóng tab tự động trên điện thoại.",
+      "consequences": "Nếu ứng dụng áp dụng kiến trúc chia mảnh (lazy chunking), gói khởi tạo ban đầu chỉ gồm HTML, CSS tối thiểu, mã giao diện lõi và bảng mục lục nén khoảng 200 KB. Trên mạng 4G 10 Mbps, lượng dữ liệu này tải xong trong chưa đầy 0,2 giây, đưa FCP và LCP về dưới 1 giây.\n\nKhi kết hợp thêm Service Worker với chiến lược Cache-First cho các tệp gắn mã băm nội dung bất biến (content-hashed chunks) và Stale-While-Revalidate cho chỉ mục cập nhật, người dùng vừa mở trang tức thì không tốn lại băng thông, vừa chỉ tốn vài trăm KB dữ liệu di động cho đúng chủ đề mình học.",
+      "surprisingFinding": "Dung lượng 500 MB không chỉ chậm khi tải qua sóng di động: ngay cả khi đã tải xong về máy, chỉ riêng việc dựng cây đối tượng trong RAM cũng có thể làm trình duyệt điện thoại tràn bộ nhớ và văng ứng dụng ngay trước khi trang kịp hiển thị."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "So sánh tổng thời gian từ lúc bấm mở trang đến khi tương tác được ($T_{\\text{ready}}$) giữa hai kiến trúc trên mạng 4G hiệu dụng $B = 10\\text{ Mbps}$ (tương đương $1{,}25\\text{ MB/s}$):\n\n1. Kiến trúc tải toàn bộ 50 tệp lúc khởi động ($S_{\\text{eager}} = 50 \\times 10\\text{ MB} = 500\\text{ MB} = 4.000\\text{ Mbit}$):\n\n$$T_{\\text{wire, eager}} = \\frac{4.000\\text{ Mbit}}{10\\text{ Mbps}} = 400\\text{ s} \\quad (6\\text{ phút } 40\\text{ giây})$$\n\nCộng thêm chi phí phân tích cú pháp $t_{\\text{parse}} \\approx 10$ đến $25\\text{ s}$ và mở rộng heap $M_{\\text{RAM}} \\approx 4 \\times 500\\text{ MB} = 2{,}0\\text{ GB}$.\n\n2. Kiến trúc chia mảnh tải lười ($S_{\\text{lazy}} = 0{,}55\\text{ MB}$ gồm $150\\text{ KB}$ khung ứng dụng và $400\\text{ KB}$ gói chủ đề đầu tiên, tức $4{,}4\\text{ Mbit}$):\n\n$$T_{\\text{wire, lazy}} = \\frac{4{,}4\\text{ Mbit}}{10\\text{ Mbps}} = 0{,}44\\text{ s}$$\n\nLượng băng thông tiết kiệm đạt $\\frac{500}{0{,}55} \\approx 909$ lần và thời gian hiển thị LCP dễ dàng nằm gọn dưới ngưỡng $1\\text{ s}$.",
+      "sensitivityAndEdgeCases": "Ngay cả khi người dùng sở hữu đường truyền cáp quang $200\\text{ Mbps}$ ở nhà (chỉ mất $20\\text{ s}$ tải 500 MB), bài toán nghẽn CPU giải mã và bùng nổ RAM trên thiết bị di động giá rẻ vẫn khiến trải nghiệm tệ đi nghiêm trọng. Ngoài ra, nếu mạng hỗ trợ HTTP/2 hoặc HTTP/3 ghép kênh, việc gửi 50 yêu cầu nhỏ vẫn tốt hơn nhồi 50 tệp 10 MB nhưng vẫn phải tuân thủ ngân sách tải ban đầu (performance budget).\n\nNgược lại, nếu tải trước ở chế độ nền (prefetch) khi người dùng đang rảnh tay trên Wi-Fi để phục vụ học ngoại tuyến, việc tải nên chạy trong Web Worker với độ ưu tiên thấp để không bao giờ tranh chấp băng thông với hiển thị đầu tiên.",
+      "alternativeScenarios": [
+        "Kịch bản A (Tách mảnh theo tuyến đường và nhóm chủ đề bằng dynamic import): Chỉ nạp mã giao diện và dữ liệu bài học khi người dùng điều hướng vào đúng nhóm chủ đề tương ứng, giữ RAM ổn định dưới 100 MB.",
+        "Kịch bản B (Lưu đệm thông minh bằng Service Worker kết hợp IndexedDB): Lưu từng gói bài đã xem vào Cache Storage hoặc IndexedDB theo yêu cầu (on-demand caching), cho phép đọc lại tức thì ở 0 ms độ trễ mạng."
+      ],
+      "limitations": "Phép tính giả định tốc độ mạng 4G ổn định 10 Mbps không suy hao; trên thực tế kết nối di động có độ trễ RTT từ 40 đến 120 ms và tỷ lệ rớt gói làm giao thức TCP khởi động chậm kéo dài thời gian tải thêm đáng kể."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-022",
+      "title": "So sánh thời gian tải và RAM giữa tải đồng loạt 500 MB và Lazy Chunking 550 KB",
+      "modelType": "scaling",
+      "formulaLatex": "T_{\\text{wire}} = \\frac{8 \\cdot S_{\\text{MB}}}{B_{\\text{Mbps}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Thời gian truyền tải 50 tệp 10 MB (500 MB) ở mức 10 Mbps",
+          "expression": "T_eager = (500 x 8) / 10",
+          "result": "400 giây (6 phút 40 giây)",
+          "note": "Tiêu tốn 500 MB gói cước 4G và khoảng 2 GB RAM khi dựng đối tượng JS"
+        },
+        {
+          "label": "Bước 2: Thời gian truyền tải khung ứng dụng và gói đầu tiên 550 KB (0,55 MB)",
+          "expression": "T_lazy = (0,55 x 8) / 10",
+          "result": "0,44 giây",
+          "note": "Giảm hơn 900 lần lưu lượng tải trang đầu tiên, giữ FCP và LCP dưới 1 giây"
+        }
+      ],
+      "uncertaintyRange": "Thời gian thực tế còn cộng thêm 0,1 đến 0,5 giây cho bắt tay DNS/TCP/TLS và giải mã giao diện ban đầu.",
+      "independentCheck": "Kiểm chứng thực tế qua quy chuẩn W3C Core Web Vitals: ngưỡng LCP tốt dưới 2,5 giây đòi hỏi tổng tài nguyên đường tới hạn thường phải nhỏ hơn khoảng 1 MB trên kết nối di động phổ thông."
+    },
+    "heroAssetId": "diag-wi-049-light-latency",
+    "visualAssetIds": ["diag-wi-049-light-latency", "diag-wi-059-global-library-size"],
+    "videoIds": ["goOa3DGezUA", "NiCgcUTL9_Q"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-02",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cách trình duyệt gửi yêu cầu HTTP và nhận từng gói dữ liệu từ máy chủ."
+      },
+      {
+        "lessonId": "les-20-06",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu ảnh hưởng của băng thông, ghép kênh và cấu trúc web lên tốc độ hiển thị trang."
+      },
+      {
+        "lessonId": "les-20-19",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách mạng phân phối nội dung CDN kết hợp bộ nhớ đệm rút ngắn độ trễ tải gói dữ liệu."
+      },
+      {
+        "lessonId": "les-20-12",
+        "relation": "contrasts_case",
+        "noteVi": "Liên hệ nguyên lý lưu đệm nhiều tầng từ Cache CPU đến bộ nhớ đệm Service Worker."
+      }
+    ],
+    "aliases": [
+      "tai 50 tep 10 mb luc mo trang",
+      "lazy chunking service worker la gi",
+      "toi uu fcp lcp mang 4g"
+    ],
+    "tags": ["Lazy loading", "Service Worker", "FCP", "LCP", "hiệu năng web", "mạng di động"],
+    "claimIds": ["clm-wi-23-022-a", "clm-wi-23-022-b"],
+    "sourceIds": ["src-w3c-web", "src-rfc-9110-http", "src-wi-72"],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-023",
+    "slug": "neu-ban-phim-qwerty-duoc-thay-the-dong-loat-sang-bo-cuc-dvorak",
+    "question": "Nếu bàn phím QWERTY phổ thông được thay thế đồng loạt sang bố cục Dvorak tối ưu quãng di chuyển ngón tay?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-16", "dom-14"],
+    "feasibilityCategory": "E",
+    "feasibilityLabelVi": "E · Lịch sử công nghệ phản thực tế (hiệu ứng khóa mạng QWERTY so với Dvorak)",
+    "hypothesisSummary": "Phân tích kịch bản giả định toàn thế giới chuyển đồng loạt sang bố cục bàn phím Dvorak năm 1936 thay vì QWERTY năm 1873, đối chiếu mức tiết kiệm quãng đường ngón tay và luân phiên hai tay với cái giá khổng lồ của hiệu ứng khóa mạng, chi phí học lại thói quen vận động và sự thay đổi của kỷ nguyên màn hình cảm ứng.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "academic_perspective",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Người gõ Dvorak sau khi thành thạo sẽ đánh máy nhanh gấp đôi hoặc gấp ba người gõ QWERTY?",
+        "verdictVi": "Không đúng: các thí nghiệm đối chứng cho thấy lợi thế tốc độ thực tế của Dvorak khi đã thuần thục chỉ khoảng 5% đến 10%, dù giảm đáng kể quãng di chuyển ngón tay.",
+        "isPlausible": false
+      },
+      {
+        "label": "Chi phí tập huấn lại hàng tỷ người và sụt giảm năng suất trong giai đoạn đầu lớn hơn nhiều lợi ích tốc độ khiêm tốn?",
+        "verdictVi": "Chính xác: đường cong học lại kỹ năng vận động gây tụt tốc độ gõ nhiều tuần lễ, tạo rào cản chuyển đổi rất lớn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Các phím tắt phổ biến như Ctrl+C, Ctrl+V, Ctrl+Z trên bố cục QWERTY sẽ xáo trộn hoàn toàn nếu đổi sang Dvorak thuần túy?",
+        "verdictVi": "Chính xác: phím C và V chuyển sang vị trí mới khiến hàng loạt tổ hợp thao tác một tay trái vốn quen thuộc bị phá vỡ.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử toàn bộ bàn phím máy tính vật lý, bàn phím ảo điện thoại và chương trình giảng dạy đánh máy chuyển đồng loạt từ bố cục QWERTY sang bố cục Dvorak chuẩn."
+      ],
+      "unchanged": [
+        "Giữ nguyên giải phẫu sinh cơ học bàn tay người, trí nhớ vận động thủ tục (procedural memory), tần suất chữ cái tiếng Anh và các tổ hợp phím tắt hệ điều hành."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ lệ phím bấm tiếng Anh rơi vào hàng phím cơ sở (home row) trên Dvorak so với QWERTY",
+          "symbol": "R_home",
+          "value": "~70% so với ~32%",
+          "unit": "% số lần nhấn",
+          "basis": "statistical",
+          "sourceId": "src-wi-56"
+        },
+        {
+          "name": "Mức tăng tốc độ gõ thực nghiệm trung bình sau khi chuyển hẳn sang Dvorak",
+          "symbol": "Delta_wpm",
+          "value": "5 đến 10",
+          "unit": "%",
+          "basis": "measured",
+          "uncertainty": "dao động từ 0% đến 15% tùy nghiên cứu đối chứng và đối tượng",
+          "sourceId": "src-wi-56"
+        },
+        {
+          "name": "Thời gian luyện tập để người gõ 10 ngón QWERTY hồi phục tốc độ cũ trên bố cục mới",
+          "symbol": "T_retrain",
+          "value": "30 đến 80",
+          "unit": "giờ luyện tập",
+          "basis": "statistical",
+          "sourceId": "src-v12-23"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hiệu ứng phụ thuộc lộ trình (Path Dependence) và khóa tiêu chuẩn trong trò chơi phối hợp đa tác nhân",
+      "Ngoại tác mạng (Network Externality): giá trị một chuẩn giao tiếp tăng theo số lượng người dùng và thiết bị tương thích",
+      "Trí nhớ vận động thủ tục tại tiểu não và hạch nền đòi hỏi chi phí xóa bỏ thói quen cũ lớn khi chuyển kỹ năng"
+    ],
+    "shortAnswer": "Nếu toàn thế giới đồng loạt chuyển sang bố cục Dvorak, ngón tay của người đánh máy 10 ngón bằng tiếng Anh sẽ di chuyển ít hơn rõ rệt và giảm phần nào cảm giác mỏi cổ tay vì 70% ký tự hay dùng nằm ngay hàng giữa. Tuy vậy, tốc độ gõ trung bình cũng chỉ nhỉnh hơn khoảng 5% đến 10% chứ không tăng vọt gấp đôi.\n\nLý do QWERTY sinh ra từ máy đánh chữ năm 1873 vẫn thống trị đến nay nằm ở hiệu ứng khóa mạng (path dependence). Để gặt hái lợi ích khiêm tốn đó, hàng tỷ người phải chấp nhận gõ chậm đi trong nhiều tuần để học lại trí nhớ cơ bắp, thay thế toàn bộ bàn phím và làm xáo trộn hệ sinh thái phím tắt như Ctrl+C, Ctrl+V.",
+    "quickLayer": "Năm 1936, August Dvorak thiết kế bố cục bàn phím mới đặt các nguyên âm và phụ âm phổ biến ngay dưới đầu ngón tay hàng giữa, giúp hai tay luân phiên nhau nhịp nhàng. Trên giấy tờ công thái học, Dvorak giảm được gần một nửa quãng đường di chuyển ngón tay so với QWERTY vốn được Sholes sắp xếp từ thời máy đánh chữ cơ khí thế kỷ XIX.\n\nNhưng công nghệ không chỉ chọn phương án tối ưu thuần túy mà còn bị chi phối bởi cân bằng phối hợp kinh tế. Khi hàng tỷ máy tính, trường học, máy rút tiền, điện thoại và phím tắt lập trình đều mặc định QWERTY, chi phí chuyển đổi cá nhân và xã hội vượt xa phần tốc độ tiết kiệm được.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng cả thế giới đang lái xe bên tay phải với hàng trăm triệu chiếc ô tô và biển báo đã lắp sẵn. Dù có chứng minh được rằng chuyển toàn bộ sang đi bên trái sẽ giảm 5% tai nạn ở một góc rẽ nào đó, không quốc gia lớn nào dám đồng loạt đổi chiều chỉ sau một đêm vì chi phí chuyển đổi và rủi ro hỗn loạn ban đầu quá lớn.\n\nBàn phím QWERTY chính là 'luật giao thông bên phải' của thế giới văn bản: ai cũng quen tay và mọi máy móc công cộng đều xây theo chuẩn đó.",
+      "mechanism": "Trên máy đánh chữ cơ khí Sholes và Glidden năm 1873, các thanh chữ kim loại dễ kẹt vào nhau nếu hai phím liền kề bị gõ quá nhanh, nên bố cục QWERTY phân tách nhiều cặp chữ cái hay đi cùng nhau (như T và H hay E và R). Dvorak tối ưu lại theo thống kê tần suất tiếng Anh: đặt A, O, E, U, I ở hàng giữa tay trái và D, H, T, N, S ở hàng giữa tay phải, giúp 70% thao tác không cần với lên xuống.\n\nTuy nhiên, kỹ năng đánh máy mù 10 ngón được mã hóa sâu vào trí nhớ thủ tục của não bộ. Khi đổi bố cục, người dùng rơi vào 'hố năng suất chữ J': tốc độ từ 70 từ/phút rớt xuống còn 15 từ/phút trong vài tuần đầu. Hơn nữa, nếu dùng chung máy tính công sở hoặc gõ trên điện thoại bằng hai ngón cái, ưu thế luân phiên 10 ngón của Dvorak gần như biến mất.",
+      "consequences": "Nếu buộc chuyển đổi đồng loạt ngày hôm nay, thế giới sẽ chứng kiến sự sụt giảm năng suất soạn thảo và lập trình tạm thời trên quy mô toàn cầu kéo dài nhiều tháng, kèm chi phí thay thế hàng tỷ bàn phím cứng có ký tự in cố định. Ngoài ra, bộ phím tắt một tay trái kinh điển Ctrl+Z/X/C/V và cụm điều hướng chơi game WASD bị phá vỡ buộc người dùng học lại toàn bộ quy trình làm việc.\n\nMột hệ quả tinh tế hơn là với các ngôn ngữ không phải tiếng Anh (như tiếng Việt gõ kiểu Telex hay VNI có tổ hợp dấu s, f, r, x, j và nguyên âm ghép), tối ưu hóa thuần tiếng Anh của Dvorak mất đi phần lớn lợi thế và đôi khi còn gây nghẽn một tay ở một số vần đặc thù.",
+      "surprisingFinding": "Ở kỷ nguyên điện thoại thông minh ngày nay, phần lớn văn bản di động được nhập bằng hai ngón cái hoặc vuốt lướt kết hợp AI đoán từ. Trên bàn phím ảo nhỏ bé đó, việc đặt các phím hay dùng ở hai bên rìa như QWERTY đôi khi lại giúp tránh chạm nhầm và luân phiên hai ngón cái tốt hơn kiểu gom hết vào hàng giữa."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Bài toán chuyển đổi giữa QWERTY ($Q$) và Dvorak ($D$) là một trò chơi phối hợp hai cân bằng Nash thuần túy: $(Q, Q)$ và $(D, D)$. Giả sử một người gõ trung bình $W = 60\\text{ từ/phút}$ gõ $M = 1.800\\text{ từ/ngày}$ (khoảng $30\\text{ phút}$ gõ liên tục mỗi ngày).\n\nNếu chuyển sang Dvorak tăng tốc độ thêm $\\Delta = 8\\%$ (lên $64{,}8\\text{ từ/phút}$), thời gian tiết kiệm được mỗi ngày là:\n\n$$\\Delta t_{\\text{day}} = 30-\\frac{30}{1{,}08} \\approx 2{,}22\\text{ phút/ngày}$$\n\nĐể đạt lại đúng tốc độ cũ $60\\text{ từ/phút}$, người dùng cần đầu tư khoảng $T_{\\text{learn}} = 40\\text{ giờ} = 2.400\\text{ phút}$ luyện tập và làm việc chậm hơn bình thường. Số ngày hòa vốn tối thiểu chỉ tính riêng thời gian cá nhân là:\n\n$$N_{\\text{break-even}} = \\frac{2.400}{2{,}22} \\approx 1.081\\text{ ngày} \\approx 3\\text{ năm}$$\n\nKhi nhân lên quy mô hàng tỷ người dùng kèm chi phí đổi phần cứng và ma sát khi dùng máy tính người khác (ngoại tác mạng), điểm hòa vốn thực tế lùi ra xa hơn nữa.",
+      "sensitivityAndEdgeCases": "Đối với những người gõ văn bản tiếng Anh cường độ cực cao (nhiều giờ mỗi ngày) hoặc người bị hội chứng ống cổ tay mãn tính do phải vươn ngón tay nhiều, tỷ số lợi ích trên chi phí đảo ngược nhanh hơn nhiều và có thể hòa vốn chỉ sau vài tháng. Ngoài ra, một số bố cục lai hiện đại như Colemak giữ nguyên vị trí các phím tắt Z, X, C, V, Q, A, S, W để giảm đáng kể ma sát chuyển đổi.\n\nNgược lại, với người gõ nhìn bàn phím 2 đến 4 ngón hoặc dùng điện thoại thông minh có sửa lỗi tự động, mức cải thiện tốc độ gần bằng $0\\%$ trong khi chi phí tìm lại chữ cái mới vẫn giữ nguyên.",
+      "alternativeScenarios": [
+        "Kịch bản A (Chuyển đổi tự do bằng phần mềm kết hợp bàn phím cơ công thái học tách đôi): Giữ chuẩn chung QWERTY cho máy công cộng nhưng cá nhân có nhu cầu đặc biệt đổi layout bằng ánh xạ phần mềm hoặc phím lập trình QMK/VIA mà không ép toàn xã hội trả chi phí chuyển đổi.",
+        "Kịch bản B (Bố cục lai Colemak giữ nguyên phím tắt phổ biến): Tối ưu hàng cơ sở tương tự Dvorak nhưng chỉ đổi vị trí 17 phím và giữ nguyên cụm Z-X-C-V cho tay trái, rút ngắn thời gian thích nghi xuống còn khoảng một nửa.",
+        "Kịch bản C (Chuyển sang nhập liệu đa phương thức bằng giọng nói và gợi ý ngữ cảnh AI): Thay vì tối ưu vị trí từng phím cơ học thêm vài phần trăm, công nghệ nhận dạng giọng nói và hoàn thiện câu tự động giúp vượt hẳn giới hạn tốc độ của 10 ngón tay."
+      ],
+      "limitations": "Mô hình hòa vốn giả định lợi ích tốc độ 8% áp dụng đồng đều cho tiếng Anh; thực tế người dùng đa ngôn ngữ và lập trình viên dùng nhiều dấu ngoặc, ký tự đặc biệt thường gặp thêm bất tiện vì Dvorak đẩy một số dấu câu sang vị trí kém thuận tay."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-023",
+      "title": "Ước tính thời gian hòa vốn cá nhân khi học lại từ QWERTY sang Dvorak",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "N_{\\text{break-even}} = \\frac{T_{\\text{retrain}}}{t_{\\text{day}} \\cdot \\left(1-\\frac{1}{1+\\Delta}\\right)}",
+      "steps": [
+        {
+          "label": "Bước 1: Thời gian tiết kiệm mỗi ngày khi gõ nhanh hơn 8% trên mức 30 phút/ngày",
+          "expression": "dt_day = 30-(30/1,08)",
+          "result": "2,22 phút mỗi ngày",
+          "note": "Nếu người dùng gõ nhiều hơn (2 giờ/ngày), thời gian tiết kiệm tăng lên ~8,9 phút/ngày"
+        },
+        {
+          "label": "Bước 2: Số ngày hòa vốn với 40 giờ (2.400 phút) học lại thói quen tay",
+          "expression": "N = 2.400 / 2,22",
+          "result": "Khoảng 1.081 ngày (~3 năm)",
+          "note": "Chưa tính chi phí sụt giảm năng suất khi bất đắc dĩ phải dùng máy tính QWERTY của người khác"
+        }
+      ],
+      "uncertaintyRange": "Mức chênh lệch tốc độ giữa Dvorak và QWERTY gây tranh luận học thuật rộng từ dưới 4% (nghiên cứu GSA 1956 của Earle Strong) đến ~10% trong các cộng đồng chuyên gõ nhanh.",
+      "independentCheck": "Kiểm chứng kinh tế học thể chế: trường hợp QWERTY và Dvorak là ví dụ kinh điển của Paul David (1985) và tranh luận hiệu quả thị trường của Liebowitz & Margolis (1990) về chi phí chuyển đổi chuẩn."
+    },
+    "heroAssetId": "diag-wi-055-printing-early-history",
+    "visualAssetIds": ["diag-wi-055-printing-early-history", "diag-wi-074-working-memory-chunks"],
+    "videoIds": ["c8f6us-Sjlo"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-16-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu ngoại tác mạng và cách chuẩn phổ biến có thể khóa chặt thị trường."
+      },
+      {
+        "lessonId": "les-16-23",
+        "relation": "applies_principle",
+        "noteVi": "Xem thiên kiến hiện trạng và cái giá tâm lý khi thay đổi thói quen đã ổn định."
+      },
+      {
+        "lessonId": "les-24-12",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu chi phí chuyển đổi tải nhận thức khi não phải phá bỏ trí nhớ tự động cũ."
+      },
+      {
+        "lessonId": "les-22-10",
+        "relation": "contrasts_case",
+        "noteVi": "Khám phá lợi ích và sự đánh đổi của chuẩn hóa kích thước, giao diện trong công nghiệp."
+      }
+    ],
+    "aliases": [
+      "tai sao van dung ban phim qwerty",
+      "ban phim dvorak co nhanh hon qwerty khong",
+      "hieu ung khoa mang path dependence qwerty"
+    ],
+    "tags": ["QWERTY", "Dvorak", "hiệu ứng khóa mạng", "path dependence", "công thái học", "lịch sử công nghệ"],
+    "claimIds": ["clm-wi-23-023-a", "clm-wi-23-023-b"],
+    "sourceIds": ["src-wi-56", "src-v12-23", "src-w3c-web"],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-024",
+    "slug": "neu-tan-cong-mang-lam-sai-lech-chung-chi-tls-trang-ngan-hang",
+    "question": "Nếu một cuộc tấn công mạng làm sai lệch chứng chỉ TLS của một trang ngân hàng?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-04", "dom-24"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản bảo mật web thực chứng (Hạ tầng khóa công khai PKI, TLS 1.3 và Certificate Transparency)",
+    "hypothesisSummary": "Phân tích từng bước cơ chế trình duyệt phát hiện và chặn đứng kết nối khi kẻ tấn công chèn chứng chỉ giả mạo hoặc không khớp tên miền ngân hàng, lý do sao chép chứng chỉ công khai vẫn vô ích nếu thiếu khóa riêng, vai trò khóa cứng HSTS và nhật ký minh bạch chứng chỉ CT.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Kẻ xấu chỉ cần tải bản sao chứng chỉ công khai thật của ngân hàng về cài lên điểm Wi-Fi giả là lừa được trình duyệt?",
+        "verdictVi": "Sai: trong bắt tay TLS 1.3, máy chủ phải dùng khóa bí mật tương ứng ký xác nhận bản tóm tắt phiên ngẫu nhiên (CertificateVerify); kẻ mạo danh không có khóa riêng sẽ thất bại ngay lập tức.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu trang ngân hàng bật HSTS (HTTP Strict Transport Security), trình duyệt không cho phép người dùng bấm 'Vẫn tiếp tục truy cập' khi gặp lỗi chứng chỉ?",
+        "verdictVi": "Chính xác: HSTS biến cảnh báo đỏ thành rào chắn cứng không thể bấm bỏ qua để bảo vệ người dùng trước bẫy điểm Wi-Fi công cộng giả mạo.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nhờ nhật ký minh bạch chứng chỉ Certificate Transparency (CT), ngay cả khi một tổ chức cấp chứng chỉ bị lừa cấp nhầm cho tên miền ngân hàng, chủ sở hữu vẫn phát hiện được?",
+        "verdictVi": "Chính xác: trình duyệt yêu cầu dấu thời gian CT công khai cho mọi chứng chỉ TLS mới, giúp ngân hàng giám sát và thu hồi chứng chỉ trái phép nhanh chóng.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử kẻ tấn công kiểm soát một điểm phát Wi-Fi giả mạo hoặc bộ định tuyến trung gian (MitM) và cố tình trả về một chứng chỉ TLS bị sửa đổi, hết hạn, sai tên miền hoặc tự ký khi người dùng mở trang ngân hàng."
+      ],
+      "unchanged": [
+        "Giữ nguyên đặc tả giao thức TLS 1.3 (RFC 8446), hạ tầng khóa công khai PKI của trình duyệt hiện đại, chính sách HSTS và cơ chế kiểm tra nhật ký Certificate Transparency."
+      ],
+      "parameters": [
+        {
+          "name": "Mức độ an toàn chữ ký số phổ biến trong chứng chỉ TLS (ECDSA P-256 hoặc RSA-2048)",
+          "symbol": "S_sig",
+          "value": "112 đến 128",
+          "unit": "bit bảo mật",
+          "basis": "measured",
+          "sourceId": "src-nist-cryptography"
+        },
+        {
+          "name": "Số lượng nhật ký Certificate Transparency độc lập tối thiểu thường được trình duyệt kiểm tra",
+          "symbol": "N_sct",
+          "value": ">= 2",
+          "unit": "nhật ký CT",
+          "basis": "measured",
+          "sourceId": "src-rfc-8446-tls"
+        },
+        {
+          "name": "Thời lượng hiệu lực tối đa của chứng chỉ TLS công khai hiện đại theo quy định ngành",
+          "symbol": "T_valid",
+          "value": "<= 398",
+          "unit": "ngày",
+          "basis": "measured",
+          "sourceId": "src-wi-91"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tính bất khả thi toán học của việc giả mạo chữ ký số PKI khi không nắm giữ khóa bí mật tương ứng",
+      "Ràng buộc khóa phiên (CertificateVerify) gắn chặt chứng chỉ công khai với phiên trao đổi khóa ECDHE mới nhất",
+      "Cơ chế kiểm chứng phân tán bằng cây Merkle chỉ thêm mới trong Certificate Transparency"
+    ],
+    "shortAnswer": "Khi kẻ tấn công trên mạng Wi-Fi giả mạo cố tình trả về một chứng chỉ TLS sai lệch cho trang ngân hàng, trình duyệt lập tức phát hiện bất thường toán học trong pha bắt tay bảo mật, ngắt kết nối trước khi gửi bất kỳ mật khẩu hay cookie nào và dựng màn hình cảnh báo đỏ toàn trang.\n\nĐặc biệt, các ngân hàng đều bật chính sách HSTS khiến người dùng không thể bấm 'Tiếp tục truy cập bất chấp rủi ro'. Kẻ tấn công cũng không thể đơn giản lấy trộm chứng chỉ thật của ngân hàng để giả mạo vì thiếu khóa bí mật để ký xác thực phiên giao dịch.",
+    "quickLayer": "Ổ khóa HTTPS trên trình duyệt không chỉ là lớp mã hóa chống nghe lén mà còn là 'giấy thông hành mật mã' xác nhận đúng chủ sở hữu tên miền. Trình duyệt lưu sẵn danh sách các tổ chức cấp chứng chỉ gốc (Root CA) đáng tin cậy để kiểm tra chuỗi chữ ký số của trang ngân hàng.\n\nNếu chứng chỉ bị sửa đổi dù chỉ một bit, sai tên miền SAN, hết hạn, hoặc tự ký bởi kẻ lạ mặt, phép kiểm tra chữ ký sẽ thất bại ngay. Ngoài ra, cơ chế Certificate Transparency buộc mọi chứng chỉ hợp lệ phải công khai trên sổ cái minh bạch để kịp thời phát hiện nếu có CA nào cấp chứng chỉ trái phép.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đến ngân hàng rút tiền nhưng một kẻ lừa đảo dựng quầy giao dịch giả ngay ngoài cổng. Bạn yêu cầu xem thẻ căn cước có dấu giáp lai chống giả của cơ quan nhà nước (chứng chỉ X.509 có chữ ký CA) và yêu cầu nhân viên ký trực tiếp lên tờ biên lai mang mã số ngẫu nhiên bạn vừa nghĩ ra tại chỗ (CertificateVerify).\n\nKẻ mạo danh dù có in lại ảnh thẻ thật của giao dịch viên vẫn không thể ký đúng chữ ký gốc khớp với mã số ngẫu nhiên đó, khiến hệ thống bảo vệ lập tức khóa cửa.",
+      "mechanism": "Trong bắt tay TLS 1.3 (RFC 8446), ngay sau bước trao đổi khóa tạm thời ECDHE, máy chủ gửi chuỗi chứng chỉ X.509 cùng gói tin CertificateVerify chứa chữ ký số tính trên toàn bộ lịch sử bắt tay trước đó (bao gồm số ngẫu nhiên do trình duyệt vừa sinh ra). Trình duyệt tiến hành bốn bước kiểm tra nghiêm ngặt.\n\nThứ nhất, kiểm tra tên miền đang mở phải khớp danh sách Subject Alternative Name (SAN). Thứ hai, kiểm tra chữ ký chuỗi từ chứng chỉ máy chủ đi ngược lên Root CA đáng tin cậy trong máy và xác minh chứng chỉ chưa bị thu hồi qua OCSP/CRLite. Thứ ba, kiểm tra chữ ký trong CertificateVerify chứng minh máy chủ thực sự giữ khóa riêng. Thứ tư, đối chiếu các dấu thời gian SCT từ nhật ký Certificate Transparency. Trật một khâu duy nhất, quá trình truyền HTTP bị hủy bỏ.",
+      "consequences": "Trên các tên miền bật HSTS (HTTP Strict Transport Security, nhiều ngân hàng còn nằm sẵn trong danh sách HSTS Preload tích hợp ngay trong mã nguồn trình duyệt), cảnh báo đỏ trở thành 'lỗi cứng' (hard fail) không có nút bấm lờ đi. Nhờ vậy, ngay cả người dùng thiếu kinh nghiệm cũng không thể vô tình bấm cho qua để rồi gửi mật khẩu, mã OTP vào máy chủ của kẻ tấn công.\n\nTrường hợp duy nhất người dùng vẫn thấy cảnh báo đỏ là khi đang kết nối Wi-Fi khách sạn hoặc sân bay chưa đăng nhập trang chào (captive portal) khiến bộ định tuyến chặn kết nối chuyển hướng sang trang đăng nhập nội bộ, hoặc đồng hồ máy tính người dùng bị đặt sai lệch nhiều năm làm tưởng nhầm chứng chỉ còn hạn thành hết hạn.",
+      "surprisingFinding": "Kẻ xấu không hề cần bẻ khóa thuật toán mã hóa mới kích hoạt được cảnh báo đỏ: đôi khi lỗi chỉ xuất phát từ đồng hồ thiết bị người dùng chạy sai năm, phần mềm diệt virus tự chèn chứng chỉ kiểm tra HTTPS cục bộ, hoặc quản trị viên web quên gia hạn chứng chỉ đúng ngày."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi $H_{\\text{transcript}} = \\text{SHA-256}(\\text{ClientHello} \\parallel \\text{ServerHello} \\parallel \\dots \\parallel \\text{Certificate})$ là hàm băm của toàn bộ thông điệp bắt tay chứa số ngẫu nhiên tươi $r_c$ ($256\\text{ bit}$) do trình duyệt sinh ra.\n\nMáy chủ phải tính chữ ký $\\sigma = \\text{Sign}_{sk}(H_{\\text{transcript}})$ bằng khóa bí mật $sk$ tương ứng với khóa công khai $pk$ ghi trong chứng chỉ. Để kẻ tấn công mạo danh mà không có $sk$ qua mặt được trình duyệt, hắn buộc phải hoặc:\n\n1. Phá vỡ bài toán logarit rời rạc đường cong elliptic ECDSA P-256 (chi phí cỡ $2^{128} \\approx 3{,}4 \\times 10^{38}$ phép toán nhóm), hoặc\n\n2. Ép một Root CA tin cậy cấp chứng chỉ giả cho tên miền ngân hàng. Nhờ cây Merkle chỉ thêm mới trong Certificate Transparency (CT), xác suất phát hiện âm thầm gần $100\\%$ ngay khi chứng chỉ giả được đem ra sử dụng vì trình duyệt từ chối chứng chỉ thiếu ít nhất $2$ Signed Certificate Timestamps (SCT) hợp lệ.",
+      "sensitivityAndEdgeCases": "Rủi ro lớn nhất của mô hình PKI truyền thống là trường hợp người dùng tự tay cài đặt một chứng chỉ Root CA lạ vào kho tin cậy hệ điều hành (ví dụ làm theo hướng dẫn lừa đảo cài hồ sơ cấu hình hoặc phần mềm độc hại trên máy cá nhân). Khi Root CA giả đã nằm trong danh sách tin cậy, trình duyệt sẽ tin mọi chứng chỉ giả do chính CA đó ký mà không hiện cảnh báo đỏ.\n\nMột biến thể khác là tấn công hạ cấp giao thức hoặc chuyển hướng ngay ở tầng HTTP không mã hóa đầu tiên nếu trang web quên bật HSTS và người dùng gõ địa chỉ không có tiền tố `https://`.",
+      "alternativeScenarios": [
+        "Kịch bản A (Kích hoạt HSTS Preload kết hợp DNS CAA): Ngân hàng đưa tên miền vào danh sách HSTS Preload của trình duyệt để lần truy cập đầu tiên không bao giờ đi qua HTTP trần, đồng thời đặt bản ghi DNS CAA chỉ cho phép duy nhất một CA được quyền cấp chứng chỉ.",
+        "Kịch bản B (Bắt tay với Certificate Transparency và thu hồi nhanh CRLite): Trình duyệt tải danh sách thu hồi nén cực gọn bằng bộ lọc Bloom để phát hiện tức thời chứng chỉ bị lộ khóa riêng mà không bị lộ lịch sử truy cập cho máy chủ OCSP."
+      ],
+      "limitations": "TLS xác thực tính toàn vẹn kênh truyền đến đúng tên miền trên thanh địa chỉ, nhưng không tự ngăn được trang lừa đảo (phishing) đăng ký một tên miền gần giống (ví dụ thay chữ `l` bằng số `1`) và xin chứng chỉ TLS hoàn toàn hợp lệ cho tên miền giả đó."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-024",
+      "title": "Đánh đổi độ phức tạp giữa xác minh hợp lệ và giả mạo chữ ký TLS 1.3",
+      "modelType": "probabilistic",
+      "formulaLatex": "W_{\\text{forge}} \\approx 2^{128} \\quad \\text{so với} \\quad t_{\\text{verify}} < 1\\text{ ms}",
+      "steps": [
+        {
+          "label": "Bước 1: Chi phí tính toán để kẻ tấn công tìm khóa bí mật ECDSA P-256",
+          "expression": "W_forge ~ 2^128 phép toán trên đường cong elliptic",
+          "result": "Khoảng 3,4 x 10^38 phép tính",
+          "note": "Bất khả thi bằng máy tính cổ điển trong suốt tuổi đời vũ trụ"
+        },
+        {
+          "label": "Bước 2: Chi phí trình duyệt kiểm tra chữ ký và chuỗi CA hợp lệ",
+          "expression": "2 đến 3 phép xác minh chữ ký và đối chiếu 2 SCT",
+          "result": "Dưới 1 mili giây trên CPU điện thoại",
+          "note": "Nếu sai một bit bất kỳ trong chứng chỉ hay chữ ký, kết nối bị cắt ngay lập tức"
+        }
+      ],
+      "uncertaintyRange": "Độ bảo mật thực tế phụ thuộc vào bảo vệ an toàn kho Root CA trên thiết bị người dùng và chuẩn quản lý khóa tại các tổ chức cấp phát chứng chỉ.",
+      "independentCheck": "Kiểm chứng thực tế: trình duyệt hiển thị lỗi bảo mật cứng không thể bỏ qua đối với các tên miền thuộc danh sách HSTS Preload khi gặp bất kỳ sai lệch chứng chỉ nào."
+    },
+    "heroAssetId": "diag-wi-113-diffie-hellman-key-exchange",
+    "visualAssetIds": ["diag-wi-113-diffie-hellman-key-exchange", "diag-wi-083-tcp-vs-udp-packets"],
+    "videoIds": ["NDgS__J1U-M", "2EJh6l_JXss"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-dd-20",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem chi tiết quy trình bắt tay TLS 1.3, trao đổi khóa ECDHE và chữ ký CertificateVerify."
+      },
+      {
+        "lessonId": "les-20-08",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại nguyên lý hàm băm mật mã và chữ ký số trong xác thực danh tính."
+      },
+      {
+        "lessonId": "les-24-24",
+        "relation": "applies_principle",
+        "noteVi": "Áp dụng hiểu biết về chứng chỉ số và xác thực hai lớp để nhận diện trang giả mạo."
+      },
+      {
+        "lessonId": "les-20-20",
+        "relation": "contrasts_case",
+        "noteVi": "Phân biệt bảo vệ kênh truyền bằng TLS với lừa đảo tên miền tương tự (Phishing)."
+      }
+    ],
+    "aliases": [
+      "canh bao do chung chi tls ngan hang",
+      "hsts certificate transparency la gi",
+      "gia mao chung chi https mitm"
+    ],
+    "tags": ["TLS 1.3", "PKI", "HSTS", "Certificate Transparency", "bảo mật web", "MitM"],
+    "claimIds": ["clm-wi-23-024-a", "clm-wi-23-024-b"],
+    "sourceIds": ["src-rfc-8446-tls", "src-wi-91", "src-nist-cryptography"],
+    "cautionNotice": "Lưu ý an toàn mạng: Tuyệt đối không bấm bỏ qua cảnh báo chứng chỉ TLS trên các trang tài chính hoặc mạng công cộng, và không bao giờ thử nghiệm nghe lén hay giả mạo chứng chỉ trên mạng không thuộc quyền sở hữu hợp pháp của bạn.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-025",
+    "slug": "neu-dong-ho-unix-linux-32-bit-vuot-moc-19-01-2038",
+    "question": "Nếu đồng hồ hệ thống của Unix/Linux vẫn dùng số nguyên 32-bit đếm giây qua mốc ngày 19/01/2038?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-04", "dom-22"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản lỗi biểu diễn số thực chứng (Tràn số nguyên có dấu 32-bit Year 2038 và di trú time_t 64-bit)",
+    "hypothesisSummary": "Phân tích chính xác toán học biểu diễn bù hai của sự cố Năm 2038 (Y2K38) tại giây thứ 2.147.483.647 kể từ mốc Unix Epoch 1970, chuỗi hỏng hóc từ xác thực chứng chỉ, cơ sở dữ liệu đến thiết bị nhúng 32-bit, và cơ chế chuyển đổi sang bộ đếm 64-bit kéo dài tới khoảng 292 tỷ năm.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Đồng hồ hệ thống sẽ nhảy về đúng năm 2000 hoặc 1970 giống như lỗi lịch Y2K?",
+        "verdictVi": "Không đúng: số nguyên có dấu 32-bit tràn từ cực dương (+2.147.483.647) sang cực âm (-2.147.483.648), làm đồng hồ quay ngược về ngày 13 tháng 12 năm 1901.",
+        "isPlausible": false
+      },
+      {
+        "label": "Lỗi thực chất đã xảy ra từ nhiều năm trước 2038 đối với các hợp đồng thế chấp hoặc chứng chỉ có thời hạn vượt mốc 2038?",
+        "verdictVi": "Chính xác: mọi phép tính cộng thêm 15 hoặc 20 năm vào thời điểm hiện tại trên biến time_t 32-bit đều bị tràn âm sớm trước khi ngày 19/01/2038 thực sự tới.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nâng cấp kiểu time_t lên số nguyên có dấu 64-bit giải quyết triệt để vấn đề cho tới hơn 292 tỷ năm?",
+        "verdictVi": "Chính xác: 2^63 trừ 1 giây tương đương khoảng 292,27 tỷ năm, lớn hơn tuổi hiện tại của vũ trụ (13,8 tỷ năm) hơn 21 lần.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử các hệ thống Unix, Linux, cơ sở dữ liệu và vi điều khiển nhúng tiếp tục dùng kiểu số nguyên có dấu 32-bit (signed int32) để lưu số giây kể từ mốc 00:00:00 UTC ngày 01/01/1970 qua thời điểm 03:14:07 UTC ngày 19/01/2038."
+      ],
+      "unchanged": [
+        "Giữ nguyên phép biểu diễn số nguyên có dấu theo chuẩn bù hai (two's complement) của phần cứng CPU và quy ước đếm giây tuyến tính liên tục của thời gian Unix POSIX."
+      ],
+      "parameters": [
+        {
+          "name": "Giá trị dương cực đại của số nguyên có dấu 32-bit (2^31 trừ 1)",
+          "symbol": "T_max32",
+          "value": "2.147.483.647",
+          "unit": "giây",
+          "basis": "derived"
+        },
+        {
+          "name": "Mốc thời gian tràn số theo giờ quốc tế UTC",
+          "symbol": "t_rollover",
+          "value": "19/01/2038 03:14:07",
+          "unit": "UTC",
+          "basis": "derived"
+        },
+        {
+          "name": "Khoảng thời gian biểu diễn dương của số nguyên có dấu 64-bit",
+          "symbol": "T_max64",
+          "value": "~292,27 tỷ",
+          "unit": "năm",
+          "basis": "derived"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Biểu diễn số nguyên có dấu bù hai N bit có miền giá trị từ -(2^(N-1)) đến +(2^(N-1) trừ 1)",
+      "Phép tràn số học mô đun (wraparound) biến bit dấu từ 0 thành 1 khi vượt ngưỡng biểu diễn",
+      "Tính tương thích nhị phân ABI và định dạng dữ liệu đĩa cứng quy định tuổi thọ nâng cấp hệ thống"
+    ],
+    "shortAnswer": "Nếu đồng hồ Unix/Linux vẫn dùng số nguyên có dấu 32-bit để đếm giây từ mốc 01/01/1970, vào đúng 03:14:07 UTC ngày 19/01/2038 (giây thứ 2.147.483.647), bộ đếm sẽ chạm trần. Một giây sau đó, bit dấu bị lật sang 1 khiến giá trị nhảy vọt thành âm 2.147.483.648 giây, kéo hệ thống quay ngược về ngày 13/12/1901.\n\nTrong một hệ thống mang năm 1901, chứng chỉ bảo mật TLS đều báo lỗi chưa có hiệu lực, lịch tác vụ tự động ngừng chạy, nhật ký cơ sở dữ liệu đảo lộn thứ tự và các bộ điều khiển nhúng có thể treo cứng. Chuyển sang biến thời gian 64-bit mở rộng giới hạn thêm 292 tỷ năm, nhưng mọi hệ thống nhúng 32-bit cũ không được cập nhật vẫn cần kiểm tra nâng cấp trước hạn.",
+    "quickLayer": "Các hệ điều hành họ Unix lưu thời gian bằng biến `time_t` đếm tổng số giây trôi qua kể từ nửa đêm ngày 01/01/1970 UTC. Trong kiến trúc 32-bit cổ điển, biến này dành 1 bit cao nhất làm dấu âm dương và chỉ còn 31 bit lưu giá trị dương, đạt tối đa 2.147.483.647 giây.\n\nKhác với máy chủ 64-bit hiện đại vốn đã chuyển sang `time_t` 64-bit từ lâu, rủi ro của sự cố Năm 2038 (Y2K38) nằm âm thầm ở hàng trăm triệu thiết bị nhúng 32-bit ít khi nâng cấp phần mềm như bộ định tuyến cũ, thang máy, bộ điều khiển công nghiệp, thiết bị y tế và các định dạng tệp hay cột cơ sở dữ liệu cũ chỉ chừa đúng 4 byte cho dấu thời gian.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung công tơ mét cơ học của một chiếc xe chỉ có 4 chữ số nhưng số đầu tiên lại dùng để báo chiều tiến hay lùi. Khi xe chạy tới 7.999 rồi nhích thêm đúng 1 đơn vị, hàng số quay vòng khiến bảng đồng hồ đột ngột báo thành trừ 8.000.\n\nVới máy tính, không có đèn báo cháy nào bật lên khi tràn số; bộ đếm nhị phân chỉ đơn giản cuộn tròn sang số âm nhỏ nhất rồi đếm tiến dần trở lại từ năm 1901.",
+      "mechanism": "Ở cấp độ phần cứng bù hai 32-bit, số dương lớn nhất là `0x7FFFFFFF` (bit đầu là 0, theo sau là 31 bit 1, bằng 2.147.483.647 giây). Khi cộng thêm 1 giây, kết quả nhị phân thành `0x80000000` (bit đầu là 1, theo sau là 31 bit 0). Hệ thống hiểu đây là số âm `-2.147.483.648`.\n\nLùi ngược 2.147.483.648 giây từ 00:00:00 ngày 01/01/1970 rơi đúng vào 20:45:52 UTC ngày 13/12/1901. Hệ quả tức thời là mọi hàm kiểm tra hạn dùng chứng chỉ TLS, kiểm tra hết hạn phiên đăng nhập, bộ lập lịch cron và tính toán khoảng thời gian `t_now-t_start` nhận giá trị âm khổng lồ hoặc gây lỗi chia cho số âm.",
+      "consequences": "Thực tế, các phần mềm tính khoản vay 20 đến 30 năm, hệ thống cấp chứng chỉ dài hạn hay cột dữ liệu đặt lịch tương lai đã bắt đầu chạm ngưỡng 2038 từ năm 2008 đến 2018. Ngay cả nhân Linux trên phần cứng 32-bit cũng chỉ mới bổ sung đầy đủ giao diện gọi hệ thống `time64` từ phiên bản 5.6 năm 2020.\n\nĐiểm khó của Y2K38 so với lỗi Y2K năm 2000 nằm ở tầng nhị phân: sửa lỗi Y2K chỉ cần đổi cách hiển thị năm từ 2 chữ số lên 4 chữ số trong phần mềm, còn sửa Y2K38 đòi hỏi thay đổi kích thước cấu trúc dữ liệu (từ 4 byte lên 8 byte) xuyên suốt nhân hệ điều hành, định dạng hệ thống tệp như `ext4`, cơ sở dữ liệu và giao thức truyền mạng nhị phân.",
+      "surprisingFinding": "Nếu hệ thống không chỉ lùi về năm 1901 mà lại chạy một vòng kiểm tra kiểu 'ngủ chờ đến mốc thời gian kích hoạt tiếp theo', phép trừ với thời gian âm có thể khiến vòng lặp chờ đóng băng hệ thống hoặc vắt kiệt 100% CPU liên tục."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Trong biểu diễn số nguyên có dấu $N$-bit theo chuẩn bù hai, miền giá trị hợp lệ là:\n\n$$\\left[-2^{N-1},\\; 2^{N-1}-1\\right]$$\n\nVới $N = 32$, cận trên dương là $2^{31}-1 = 2.147.483.647\\text{ s}$. Chia cho độ dài trung bình năm lịch Gregory ($365{,}2425 \\times 86.400 \\approx 31.556.952\\text{ s/năm}$), ta có khoảng thời gian dương tối đa tính từ $00{:}00{:}00$ ngày $01/01/1970$ là $68{,}051\\text{ năm}$. Cộng chính xác các ngày nhuận trong giai đoạn $1970$ đến $2038$ ($17$ năm nhuận từ $1972$ đến $2036$): $24.855\\text{ ngày} + 11.647\\text{ giây} = 03{:}14{:}07\\text{ UTC}$ ngày $19/01/2038$.\n\nKhi chuyển sang $N = 64$, cận trên dương vọt lên $2^{63}-1 \\approx 9{,}22337 \\times 10^{18}\\text{ giây}$. Chia cho $31.556.952\\text{ s/năm}$ thu được khoảng $2{,}9227 \\times 10^{11}\\text{ năm}$ ($\\sim 292{,}27\\text{ tỷ năm}$).",
+      "sensitivityAndEdgeCases": "Một số hệ thống cũ chọn cách vá tạm bằng số nguyên không dấu 32-bit (`uint32`), đẩy được hạn dùng lên $2^{32}-1 = 4.294.967.295\\text{ s}$ (đến ngày $07/02/2106$). Tuy nhiên giải pháp này không biểu diễn được bất kỳ thời điểm nào trước năm $1970$ (ví dụ ngày sinh của người lớn tuổi) nên không dùng được cho kiểu `time_t` tổng quát.\n\nNgoài ra, ngay cả khi nhân hệ điều hành đã nâng lên 64-bit, các cấu trúc nhị phân đóng băng như trường `TIMESTAMP` 32-bit trong phiên bản cơ sở dữ liệu cũ, giao thức mạng NTP (chu kỳ 136 năm tràn vào năm 2036), hay khối siêu dữ liệu inode cũ của hệ thống tệp vẫn có thể gây tắc nghẽn nếu chưa được di trú.",
+      "alternativeScenarios": [
+        "Kịch bản A (Nâng cấp đồng bộ ABI 64-bit trên nhân và thư viện C): Linux 5.6 trở lên cùng glibc/musl mới ép toàn bộ chương trình biên dịch lại trên phần cứng 32-bit dùng time_t 64-bit, xóa bỏ lỗi tràn ở tầng ứng dụng.",
+        "Kịch bản B (Bỏ sót thiết bị nhúng đóng kín không cập nhật): Các bộ điều khiển giao thông, đồng hồ đo công nghiệp hay thiết bị mạng cũ có tuổi thọ 20 đến 30 năm rơi vào trạng thái sai ngày giờ vào năm 2038 hoặc phải dùng kỹ thuật chặn lùi giả lập thời gian (epoch windowing) ở tầng phần mềm giám sát."
+      ],
+      "limitations": "Phép tính tuổi thọ 292 tỷ năm của đồng hồ 64-bit chỉ mang tính toán học thuần túy; trên thực tế các quy ước lịch Gregory, giây nhuận và chuyển động tự quay Trái Đất sẽ biến đổi hoàn toàn sau hàng triệu đến hàng tỷ năm."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-025",
+      "title": "Tính chính xác mốc tràn 32-bit (2038) và giới hạn 64-bit (292 tỷ năm)",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "T_{\\text{max}}(N) = \\frac{2^{N-1}-1}{86.400 \\cdot 365{,}2425}",
+      "steps": [
+        {
+          "label": "Bước 1: Giá trị dương cực đại của biến time_t 32-bit có dấu",
+          "expression": "2^31-1 = 2.147.483.647 giây",
+          "result": "24.855 ngày + 3 giờ 14 phút 07 giây",
+          "note": "Cộng từ 01/01/1970 00:00:00 UTC ra đúng 19/01/2038 03:14:07 UTC"
+        },
+        {
+          "label": "Bước 2: Giá trị nhảy ngược khi tràn sang số âm cực đại",
+          "expression": "-2^31 = -2.147.483.648 giây",
+          "result": "13/12/1901 20:45:52 UTC",
+          "note": "Chênh lệch giật lùi ngay lập tức hơn 136 năm"
+        },
+        {
+          "label": "Bước 3: Tuổi thọ khi chuyển sang số nguyên có dấu 64-bit",
+          "expression": "(2^63-1) / (86.400 x 365,2425)",
+          "result": "~ 292,27 tỷ năm",
+          "note": "Gấp hơn 21 lần tuổi hiện tại của vũ trụ (13,8 tỷ năm)"
+        }
+      ],
+      "uncertaintyRange": "Mốc 19/01/2038 là chính xác tuyệt đối theo quy ước thời gian POSIX không tính giây nhuận vào bộ đếm số giây tuyến tính.",
+      "independentCheck": "Kiểm chứng lập trình chuẩn: 24.855 ngày gồm 68 năm (1970 đến 2038) nhân 365 = 24.820 ngày, cộng 17 ngày nhuận (1972..2036) = 24.837 ngày, cộng 18 ngày tháng 1/2038 = 24.855 ngày khớp hoàn toàn."
+    },
+    "heroAssetId": "diag-wi-090-atomic-clock-leap-second",
+    "visualAssetIds": ["diag-wi-090-atomic-clock-leap-second", "diag-wi-050-cpu-no-cache"],
+    "videoIds": ["QJQ691PTKsA"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cách máy tính dùng bit nhị phân và phép bù hai để biểu diễn số nguyên có dấu."
+      },
+      {
+        "lessonId": "les-20-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu đồng hồ hệ thống, bộ lập lịch tiến trình và giao diện nhân hệ điều hành."
+      },
+      {
+        "lessonId": "les-20-22",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách cấu trúc inode trong hệ thống tệp phải mở rộng kích thước lưu dấu thời gian 64-bit."
+      },
+      {
+        "lessonId": "les-dd-20-02",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh tràn số nguyên 32-bit với sai số làm tròn và giới hạn bit của chuẩn dấu phẩy động IEEE 754."
+      }
+    ],
+    "aliases": [
+      "su co nam 2038 y2k38 la gi",
+      "dong ho unix 32 bit tran so ve 1901",
+      "chuyen doi time_t 64 bit"
+    ],
+    "tags": ["Year 2038", "Y2K38", "Unix time", "32-bit", "64-bit", "tràn số nguyên"],
+    "claimIds": ["clm-wi-23-025-a", "clm-wi-23-025-b"],
+    "sourceIds": ["src-nist-constants", "src-rfc-ietf", "src-rfc-8446-tls"],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-026",
+    "slug": "neu-may-tinh-luong-tu-1-trieu-qubit-hoat-dong-dai-tra",
+    "question": "Nếu máy tính lượng tử 1 triệu qubit hoàn thiện lý tưởng bỗng nhiên hoạt động đại trà ngày mai?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-02", "dom-04"],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Kịch bản điện toán lượng tử cực đoan (thuật toán Shor, Grover và chuyển đổi mật mã hậu lượng tử NIST)",
+    "hypothesisSummary": "Đánh giá hệ quả khi xuất hiện máy tính lượng tử lý tưởng đủ 1 triệu qubit logic hoàn chỉnh lỗi: phân biệt rõ sự sụp đổ của mật mã bất đối xứng RSA/ECC trước thuật toán Shor với sức chống chịu của mã đối xứng AES-256 trước thuật toán Grover, cùng quá trình chuyển đổi sang chuẩn mật mã hậu lượng tử NIST (ML-KEM, ML-DSA).",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 14,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Máy tính lượng tử 1 triệu qubit sẽ phá vỡ mọi loại mật mã hiện có trên Trái Đất, kể cả AES-256 và hàm băm SHA-256?",
+        "verdictVi": "Không đúng: thuật toán Shor chỉ phá được mật mã dựa trên phân tích thừa số và logarit rời rạc (RSA, ECC); còn thuật toán Grover chỉ rút gọn căn bậc hai độ khó tìm kiếm nên AES-256 vẫn giữ khoảng 128 bit bảo mật an toàn.",
+        "isPlausible": false
+      },
+      {
+        "label": "Toàn bộ hệ thống chữ ký số và trao đổi khóa dựa trên RSA và ECC (HTTPS, VPN, chữ ký phần mềm) sẽ lập tức mất an toàn?",
+        "verdictVi": "Chính xác: với hàng nghìn qubit logic hoàn hảo trở lên, thuật toán Shor tìm được khóa bí mật RSA-2048 và ECC-256 trong thời gian đa thức.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nhân loại đã chuẩn bị sẵn các thuật toán mật mã hậu lượng tử (như ML-KEM, ML-DSA của NIST) chạy được ngay trên máy tính cổ điển thông thường?",
+        "verdictVi": "Chính xác: mật mã hậu lượng tử không cần phần cứng lượng tử mà dùng các bài toán mạng lưới toán học hoặc băm kháng được cả máy tính cổ điển lẫn máy tính lượng tử.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử tồn tại đại trà máy tính lượng tử lý tưởng có tới 1 triệu qubit logic hoàn hảo (hoặc hàng chục triệu qubit vật lý đã sửa lỗi hoàn chỉnh) với tỷ lệ lỗi cổng lượng tử gần bằng không."
+      ],
+      "unchanged": [
+        "Giữ nguyên các định luật cơ học lượng tử, giới hạn tăng tốc của thuật toán Shor và Grover, và độ khó của các bài toán mạng lưới toán học hậu lượng tử (LWE/SIS) theo chuẩn NIST."
+      ],
+      "parameters": [
+        {
+          "name": "Số qubit logic lý tưởng ước tính cần để phá khóa RSA-2048 bằng thuật toán Shor",
+          "symbol": "Q_shor",
+          "value": "~2.000 đến 4.100",
+          "unit": "qubit logic",
+          "basis": "derived",
+          "uncertainty": "nếu tính cả sửa lỗi bề mặt trên phần cứng thực tế sẽ cần vài triệu đến 20 triệu qubit vật lý nhiễu",
+          "sourceId": "src-wi-93"
+        },
+        {
+          "name": "Độ bảo mật hiệu dụng còn lại của mã hóa đối xứng AES-256 trước thuật toán tìm kiếm Grover",
+          "symbol": "S_aes256",
+          "value": "128",
+          "unit": "bit lượng tử",
+          "basis": "derived",
+          "sourceId": "src-nist-cryptography"
+        },
+        {
+          "name": "Số chuẩn mật mã hậu lượng tử đầu tiên được NIST ban hành chính thức năm 2024",
+          "symbol": "N_fips",
+          "value": "3 (FIPS 203, 204, 205)",
+          "unit": "tiêu chuẩn",
+          "basis": "measured",
+          "sourceId": "src-wi-93"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Thuật toán Shor dùng biến đổi Fourier lượng tử tìm chu kỳ hàm đồng dư trong thời gian đa thức O(n^3)",
+      "Thuật toán Grover chỉ tạo tăng tốc bậc hai O(sqrt(N)) cho bài toán tìm kiếm không có cấu trúc",
+      "Bài toán mạng lưới nhiều chiều (Learning With Errors) chưa có thuật toán lượng tử giải nhanh hiệu quả"
+    ],
+    "shortAnswer": "Nếu máy tính lượng tử lý tưởng 1 triệu qubit xuất hiện đại trà ngay ngày mai, toàn bộ nền tảng bảo mật bất đối xứng hiện nay như RSA, Diffie-Hellman và ECC (bảo vệ kết nối HTTPS, chữ ký phần mềm, VPN và ví tiền mã hóa) sẽ sụp đổ tức thì vì thuật toán Shor giải ngược khóa bí mật rất nhanh.\n\nTuy nhiên, Internet sẽ không mất sạch công cụ phòng thủ: mật mã đối xứng AES-256 vẫn giữ mức an toàn tương đương 128 bit trước thuật toán Grover và các chuẩn mật mã hậu lượng tử (PQC) mới của NIST như ML-KEM và ML-DSA chạy ngay trên CPU thông thường vẫn đứng vững. Mối nguy lớn nhất lại là dữ liệu mã hóa cổ điển đã bị thu thập lưu trữ từ trước nay có thể bị giải mã hồi tố.",
+    "quickLayer": "Máy tính lượng tử không phải chiếc máy vạn năng làm mọi phép tính nhanh hơn vô hạn; sức mạnh của nó phụ thuộc chặt chẽ vào cấu trúc toán học của từng bài toán. Với RSA và ECC vốn dựa trên phép nhân số nguyên tố lớn hoặc logarit rời rạc, cấu trúc chu kỳ ẩn giúp thuật toán Shor khai thác giao thoa lượng tử để bẻ khóa cực nhanh.\n\nNgược lại, mật mã đối xứng AES-256 hay hàm băm SHA-256 không có cấu trúc chu kỳ cho Shor khai thác. Máy tính lượng tử chỉ áp dụng được thuật toán Grover giúp giảm số bước dò tìm từ 2^256 xuống còn 2^128, một con số vẫn lớn tới mức bất khả thi. Để thay thế RSA/ECC, các trình duyệt đã bắt đầu triển khai trao đổi khóa lai hậu lượng tử (như X25519 kết hợp ML-KEM).",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng RSA giống một ổ khóa dựa trên mê cung có quy luật ẩn: người thường phải đi mò từng ngã rẽ mất hàng triệu năm, nhưng máy tính lượng tử nhìn được từ trên cao thông qua giao thoa sóng lượng tử nên thấy ngay lối thoát thẳng tắp.\n\nCòn AES-256 giống như một bức tường khóa chặt không hề có bản đồ quy luật ẩn: dù có khả năng lượng tử, cỗ máy vẫn phải thử từng viên gạch theo căn bậc hai tổng số khả năng, mà căn bậc hai của 2 mũ 256 vẫn còn tới 2 mũ 128 khả năng vượt xa tuổi thọ Mặt Trời.",
+      "mechanism": "Sự sụp đổ của mật mã khóa công khai cổ điển diễn ra qua hai hướng. Với kết nối trực tiếp, kẻ sở hữu máy tính lượng tử chạy thuật toán Shor tính được khóa riêng từ chứng chỉ công khai để giả mạo chữ ký ngân hàng, ký mã độc giả làm bản cập nhật phần mềm và phá vỡ trao đổi khóa ECDHE.\n\nĐáng ngại hơn là chiến lược 'Thu thập trước, giải mã sau' (Harvest Now, Decrypt Later): mọi gói tin HTTPS không dùng khóa hậu lượng tử từng bị ghi lại trong các năm trước sẽ bị mở khóa toàn bộ nội dung bí mật chỉ sau vài giờ chạy máy lượng tử. Ngoài mật mã, 1 triệu qubit lý tưởng còn giúp mô phỏng chính xác phân tử hóa học, xúc tác cố định nitơ và vật liệu siêu dẫn mới mà siêu máy tính cổ điển bó tay.",
+      "consequences": "Xã hội số sẽ rơi vào cuộc chạy đua nâng cấp giao thức khẩn cấp lớn nhất lịch sử công nghệ thông tin. Mọi trình duyệt, máy chủ ngân hàng, thiết bị nhúng, thẻ căn cước gắn chip và hạ tầng xác thực chữ ký dài hạn buộc phải chuyển sang các chuẩn hậu lượng tử như FIPS 203 (ML-KEM dùng cho trao đổi khóa) và FIPS 204/205 (ML-DSA, SLH-DSA dùng cho chữ ký số).\n\nNhững hệ thống phần cứng nhúng cũ không thể nâng cấp phần mềm hoặc thiết bị dùng khóa RSA gắn cứng không thay thế được sẽ mất hoàn toàn tính xác thực và bảo mật.",
+      "surprisingFinding": "Mật mã hậu lượng tử (PQC) hoàn toàn KHÔNG đòi hỏi người dùng hay máy chủ phải mua máy tính lượng tử; đó là các thuật toán toán học thuần túy chạy ngay trên CPU điện thoại và laptop hiện tại để chống lại kẻ tấn công dùng máy tính lượng tử."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Sự khác biệt cốt lõi nằm ở độ phức tạp tiệm cận giữa các lớp bài toán. Đối với phân tích số nguyên $N$ độ dài $n = \\log_2 N$ bit (ví dụ RSA-2048 có $n = 2048$):\n\nThuật toán cổ điển tốt nhất (Number Field Sieve) tốn độ phức tạp dưới hàm mũ $\\exp\\left(O(n^{1/3} (\\ln n)^{2/3})\\right) \\approx 2^{112}$ phép toán. Trong khi đó, thuật toán Shor sử dụng biến đổi Fourier lượng tử tìm chu kỳ $r$ của hàm $f(x) = a^x \\bmod N$ chỉ tốn:\n\n$$T_{\\text{Shor}}(n) = O\\left(n^3\\right) \\text{ (hoặc } \\tilde{O}(n^2) \\text{ với mạch cộng tối ưu)}$$\n\nVới $n = 2048$, số lượng qubit logic cần thiết theo mạch Beauregard là $2n+3 \\approx 4.099$ qubit logic (hoặc xuống gần $2.000$ với tối ưu hóa Gidney-Ekerå dùng khoảng $10^{9}$ đến $10^{10}$ cổng Toffoli), dễ dàng nằm gọn trong ngân sách $10^6$ qubit lý tưởng.\n\nNgược lại, với tìm kiếm khóa đối xứng AES có độ dài $k$ bit trong không gian $2^k$, giới hạn dưới của Bennett và Grover cho thấy thuật toán lượng tử tốn tối thiểu $O(\\sqrt{2^k}) = O(2^{k/2})$ lần gọi mạch AES tuần tự. Với AES-128 độ khó tụt xuống $2^{64}$ (nguy hiểm), nhưng với AES-256 độ khó vẫn ở mức $2^{128} \\approx 3{,}4 \\times 10^{38}$ bước tuần tự, bất khả thi về mặt nhiệt động lực học.",
+      "sensitivityAndEdgeCases": "Cần phân biệt rạch ròi giữa 'qubit vật lý nhiễu' (NISQ hiện nay mới đạt vài trăm đến hơn một nghìn qubit dễ mất kết hợp lượng tử) với '1 triệu qubit logic hoàn hảo' như giả định bài toán. Trong phần cứng thực tế có sửa lỗi bề mặt (surface code), mỗi 1 qubit logic cần từ $1.000$ đến $10.000$ qubit vật lý kèm theo, nghĩa là phá RSA-2048 cần cỡ $10$ đến $20$ triệu qubit vật lý.\n\nNgoài ra, chữ ký hậu lượng tử mạng lưới (ML-DSA) và chữ ký băm (SLH-DSA) có kích thước khóa công khai và chữ ký lớn hơn nhiều lần so với ECDSA (vài kilobyte thay vì $64$ byte), đòi hỏi cân chỉnh kích thước gói bắt tay TLS và đường truyền IoT băng thông hẹp.",
+      "alternativeScenarios": [
+        "Kịch bản A (Chuyển tiếp lai Hybrid PQC ngay từ trước ngày nổ ra khủng hoảng): Giao thức TLS 1.3 kết hợp song song trao đổi khóa cổ điển X25519 và ML-KEM-768 để dù một trong hai thuật toán bị bẻ, dữ liệu vẫn giữ an toàn.",
+        "Kịch bản B (Hệ thống di sản và chữ ký dài hạn chưa nâng cấp kịp): Các chứng chỉ gốc cứng, thiết bị công nghiệp ngoài thực địa và dữ liệu mật đã bị thu thập lưu trữ từ thập kỷ trước trở thành lỗ hổng hậu quả dài hạn khó khắc phục."
+      ],
+      "limitations": "An toàn của các chuẩn mạng lưới như ML-KEM và ML-DSA dựa trên giả thuyết toán học rằng không có thuật toán lượng tử ẩn nào giải nhanh bài toán LWE/Module-LWE; giả thuyết này chưa được chứng minh tuyệt đối như tính bất khả thi của phân tích nhân tử hay chưa thể loại trừ đột phá thuật toán cổ điển."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-026",
+      "title": "So sánh độ phức tạp bẻ khóa giữa RSA-2048 (Shor) và AES-256 (Grover)",
+      "modelType": "scaling",
+      "formulaLatex": "T_{\\text{Shor}} \\sim O(n^3) \\quad \\text{so với} \\quad T_{\\text{Grover}} \\sim O(2^{k/2})",
+      "steps": [
+        {
+          "label": "Bước 1: Thuật toán Shor trên khóa RSA-2048 (n = 2.048 bit)",
+          "expression": "T_Shor ~ (2.048)^3 cổng cơ bản trên ~4.100 qubit logic",
+          "result": "Khoảng 10^9 đến 10^10 phép toán (vài giờ trên máy sửa lỗi lý tưởng)",
+          "note": "Thừa sức chạy trên 1 triệu qubit lý tưởng; RSA-2048 và ECC-256 bị phá hoàn toàn"
+        },
+        {
+          "label": "Bước 2: Thuật toán Grover tìm khóa AES-256 (k = 256 bit)",
+          "expression": "T_Grover ~ sqrt(2^256) = 2^128 lần gọi mạch AES tuần tự",
+          "result": "Khoảng 3,4 x 10^38 phép tính",
+          "note": "Chỉ giảm một nửa số bit bảo mật hiệu dụng; AES-256 vẫn an toàn thực tế"
+        }
+      ],
+      "uncertaintyRange": "Thời gian chạy thực tế của thuật toán Shor phụ thuộc mạnh vào tần số chu kỳ sửa lỗi lượng tử và chi phí nối kết giữa các qubit.",
+      "independentCheck": "Khớp hoàn toàn với hướng dẫn chuyển đổi mật mã hậu lượng tử của NIST (FIPS 203/204/205 năm 2024) khuyến nghị thay thế toàn bộ RSA/ECC nhưng giữ nguyên AES-256."
+    },
+    "heroAssetId": "diag-wi-143-shor-quantum-vs-post-quantum",
+    "visualAssetIds": ["diag-wi-143-shor-quantum-vs-post-quantum"],
+    "videoIds": ["-UrdExQW0cs"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-dd-20",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem toán học RSA và Diffie-Hellman để hiểu chính xác phần nào bị thuật toán Shor tấn công."
+      },
+      {
+        "lessonId": "les-20-08",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Phân biệt mật mã đối xứng, mật mã khóa công khai và hàm băm mật mã."
+      },
+      {
+        "lessonId": "les-04-11",
+        "relation": "applies_principle",
+        "noteVi": "Ôn lại số học đồng dư làm nền tảng cho bài toán tìm chu kỳ trong thuật toán Shor."
+      },
+      {
+        "lessonId": "les-dd-02",
+        "relation": "contrasts_case",
+        "noteVi": "Tìm hiểu cơ học lượng tử, trạng thái chồng chập và giao thoa lượng tử."
+      }
+    ],
+    "aliases": [
+      "may tinh luong tu 1 trieu qubit pha mat ma",
+      "thuat toan shor va grover khac nhau gi",
+      "mat ma hau luong tu nist ml kem ml dsa"
+    ],
+    "tags": ["máy tính lượng tử", "thuật toán Shor", "thuật toán Grover", "mật mã hậu lượng tử", "AES-256", "NIST"],
+    "claimIds": ["clm-wi-23-026-a", "clm-wi-23-026-b"],
+    "sourceIds": ["src-wi-93", "src-nist-cryptography", "src-rfc-8446-tls"],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-027",
+    "slug": "neu-trang-web-khong-lam-sach-dau-vao-gan-thang-vao-html-va-sql",
+    "question": "Nếu trang web không kiểm tra làm sạch dữ liệu đầu vào người dùng mà gắn thẳng vào HTML hay SQL?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-24", "dom-22"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản phòng thủ bảo mật ứng dụng web thực chứng (OWASP Top 10: ngăn chặn XSS và SQL Injection)",
+    "hypothesisSummary": "Giải phẫu nguyên lý căn bản của hai lỗ hổng kinh điển XSS (Cross-Site Scripting) và SQL Injection (SQLi) xuất phát từ việc trộn lẫn kênh dữ liệu với kênh cú pháp lệnh, đồng thời trình bày kiến trúc phòng thủ triệt để bằng truy vấn tham số hóa (Prepared Statements), thoát ký tự theo ngữ cảnh và Content Security Policy (CSP).",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Chỉ cần viết hàm tự lọc bỏ vài từ khóa phổ biến như 'SELECT' hay '<script>' là chặn sạch 100% tấn công chèn mã?",
+        "verdictVi": "Sai: danh sách đen (blacklist) rất dễ bị qua mặt bằng biến thể viết hoa thường, thẻ HTML khác hoặc thuộc tính sự kiện; phòng thủ chuẩn phải tách biệt hoàn toàn dữ liệu khỏi cú pháp lệnh.",
+        "isPlausible": false
+      },
+      {
+        "label": "Truy vấn tham số hóa (Prepared Statements) ngăn chặn tận gốc SQL Injection vì bộ phân tích SQL biên dịch cấu trúc câu lệnh trước khi ghép giá trị dữ liệu?",
+        "verdictVi": "Chính xác: mọi chuỗi người dùng nhập vào chỉ được xem là giá trị thuần túy (literal data), không bao giờ biến thành từ khóa điều khiển truy vấn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Bật Content Security Policy (CSP) nghiêm ngặt và dùng HttpOnly cookie giúp thu hẹp đáng kể thiệt hại ngay cả khi lỡ sót lỗi xuất HTML?",
+        "verdictVi": "Chính xác: phòng thủ nhiều lớp (defense in depth) chặn chạy tập lệnh lạ nội tuyến và ngăn JavaScript đọc được cookie phiên đăng nhập.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử máy chủ và giao diện web nối chuỗi văn bản do người dùng nhập trực tiếp vào mẫu câu truy vấn SQL hoặc gán thẳng vào cây DOM HTML (qua innerHTML hoặc mẫu không thoát ký tự)."
+      ],
+      "unchanged": [
+        "Giữ nguyên hành vi bộ phân tích cú pháp SQL tiêu chuẩn, trình phân tích HTML/JS của trình duyệt web hiện đại (chính sách Same-Origin) và đặc tả phòng thủ OWASP."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ lệ ngăn chặn lỗ hổng SQLi tại tầng cú pháp khi dùng Prepared Statements đúng chuẩn",
+          "symbol": "E_param",
+          "value": "100",
+          "unit": "% (tách biệt dữ liệu khỏi lệnh)",
+          "basis": "derived",
+          "sourceId": "src-owasp-top10"
+        },
+        {
+          "name": "Số lớp phòng thủ tối thiểu khuyến nghị cho bảo mật hiển thị HTML/DOM",
+          "symbol": "L_xss",
+          "value": "3 lớp (Escaping, CSP, HttpOnly)",
+          "unit": "lớp bảo vệ",
+          "basis": "measured",
+          "sourceId": "src-wi-91"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Ranh giới kênh điều khiển và kênh dữ liệu: lỗi chèn mã xảy ra khi bộ phân tích đọc nhầm dữ liệu thành cú pháp thực thi",
+      "Tính bất biến ngữ pháp của Prepared Statements khi cây cú pháp trừu tượng (AST) được cố định trước lúc gán tham số",
+      "Nguyên lý phòng thủ chiều sâu (Defense in Depth) kết hợp thoát ký tự theo ngữ cảnh, HttpOnly và Content Security Policy"
+    ],
+    "shortAnswer": "Khi ứng dụng web nối thẳng dữ liệu người dùng vào câu lệnh SQL hoặc chèn nguyên văn vào mã HTML, ranh giới giữa 'dữ liệu' và 'câu lệnh điều khiển' bị xóa nhòa. Trình thông dịch SQL hoặc trình duyệt sẽ đọc nhầm văn bản do người ngoài gửi vào thành lệnh truy vấn cơ sở dữ liệu (SQL Injection) hoặc mã JavaScript thực thi ngay trong tài khoản nạn nhân (XSS).\n\nCách phòng thủ duy nhất đáng tin cậy không phải là lọc cấm vài từ khóa rời rạc, mà là tách biệt hoàn toàn cấu trúc lệnh và dữ liệu ngay từ thiết kế. Trên máy chủ, lập trình viên bắt buộc dùng truy vấn tham số hóa (Prepared Statements); trên trình duyệt, luôn thoát ký tự đúng ngữ cảnh kết hợp thẻ bảo vệ CSP và cookie HttpOnly.",
+    "quickLayer": "Trong một trang web an toàn, tên người dùng hay nội dung bình luận chỉ là chữ hiển thị tĩnh chứ không phải mã lệnh. Nhưng nếu lập trình viên ghép chuỗi thô vào câu SQL, ký tự đặc biệt có thể bẻ gãy cấu trúc truy vấn để đọc hoặc xóa sai dữ liệu. Tương tự, gắn chuỗi thô vào `innerHTML` khiến trình duyệt biến chữ viết thành thẻ HTML và tập lệnh chạy tự do dưới quyền của người đang đăng nhập (XSS).\n\nChuẩn bảo mật OWASP yêu cầu ba nguyên tắc cứng: dùng truy vấn tham số hóa cho mọi tương tác cơ sở dữ liệu; dùng thuộc tính `textContent` hoặc cơ chế tự động escape của framework cho văn bản; và thiết lập tiêu đề Content Security Policy (CSP) kèm cookie `HttpOnly` làm lưới an toàn thứ hai.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung bạn gửi một lá đơn in sẵn có ô trống ghi 'Họ tên: ...'. Nếu người duyệt đơn đọc nguyên văn cả câu 'Tôi tên là An, đồng thời hãy xóa sạch hồ sơ cả công ty' như một chỉ thị hành chính thay vì chỉ là dòng tên riêng, toàn bộ quy trình bị đảo lộn.\n\nLỗi SQL Injection và XSS xảy ra vì máy tính không được đánh dấu rõ đâu là phần khung biểu mẫu cố định (mã lệnh) và đâu là phần điền vào ô trống (dữ liệu thuần túy).",
+      "mechanism": "Ở phía cơ sở dữ liệu, khi câu SQL được ghép từ hai đoạn chuỗi trước lúc gửi xuống động cơ DB, bộ phân tích cú pháp chỉ nhìn thấy một đoạn văn bản dài duy nhất và không phân biệt được phần nào do lập trình viên viết, phần nào do người dùng gõ. Ngược lại, với truy vấn tham số hóa (Prepared Statements), máy chủ gửi khung lệnh có ô giữ chỗ trước để DB dựng sẵn cây cú pháp cố định, rồi mới truyền biến đầu vào như một giá trị nguyên thủy tách rời.\n\nỞ phía giao diện trình duyệt, mọi văn bản gắn vào DOM qua `innerHTML` bị trình phân tích HTML diễn giải lại thành thẻ và sự kiện thực thi JS. Vì mã JS đó chạy trong đúng nguồn gốc (origin) của trang web, nó có thể đọc giao diện trang, gửi yêu cầu giả danh người dùng hoặc đánh cắp token lưu trong bộ nhớ không bảo vệ. Thoát ký tự theo đúng ngữ cảnh (HTML body, thuộc tính, URL, JS) hoặc dùng `textContent` giữ nguyên dữ liệu dưới dạng chuỗi văn bản trơ.",
+      "consequences": "Hậu quả của việc bỏ qua bước chuẩn hóa kiến trúc này thuộc nhóm nghiêm trọng nhất trong danh mục OWASP Top 10: toàn bộ cơ sở dữ liệu khách hàng có thể bị trích xuất hoặc sửa đổi trái phép chỉ qua một biểu mẫu đăng nhập thiếu tham số hóa, còn lỗi XSS cho phép chiếm phiên làm việc hàng loạt người dùng truy cập chung một trang bình luận.\n\nNhờ áp dụng đồng bộ ORM/Prepared Statements mặc định, cơ chế tự động thoát ký tự trên framework hiện đại, bộ lọc làm sạch HTML chuẩn hóa (như DOMPurify nếu bắt buộc nhận văn bản định dạng) và tiêu đề CSP chặn tập lệnh nội tuyến không có mã nonce hợp lệ, bề mặt rủi ro chèn mã được thu hẹp triệt để.",
+      "surprisingFinding": "Nhiều lập trình viên tưởng rằng kiểm tra đầu vào ở trình duyệt bằng JavaScript là đủ, nhưng bất kỳ ai cũng có thể gửi yêu cầu HTTP thẳng tới API máy chủ mà không cần mở giao diện web, nên tách biệt dữ liệu và lệnh ở phía máy chủ mới là chốt chặn bắt buộc."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Về mặt ngôn ngữ hình thức, gọi $\\mathcal{G}$ là văn phạm phi ngữ cảnh của SQL hoặc HTML và $Q_{\\text{template}}$ là khung lệnh của nhà phát triển. Khi nối chuỗi ngây thơ:\n\n$$Q_{\\text{raw}}(x) = P_{\\text{prefix}} \\parallel x \\parallel P_{\\text{suffix}}$$\n\nbộ phân tích cú pháp $A(Q_{\\text{raw}}(x))$ xây dựng cây cú pháp trừu tượng (AST) sau khi chuỗi người dùng $x$ đã hòa trộn vào dòng ký tự lệnh. Nếu $x$ chứa ký tự đóng mở ngữ cảnh của $\\mathcal{G}$, cây AST biến đổi hình thái: $\\text{Shape}(A(Q_{\\text{raw}}(x))) \\neq \\text{Shape}(A(Q_{\\text{template}}))$.\n\nNgược lại, truy vấn tham số hóa thay đổi thứ tự xử lý: $A$ biên dịch trước $Q_{\\text{template}}$ thành hàm toán tử có tham số $F_{\\text{AST}}(\\cdot)$ với cây cú pháp bất biến, sau đó mới gắn $x$ vào nút lá dữ liệu. Khi đó, với mọi chuỗi $x \\in \\Sigma^*$, hình thái cây cú pháp luôn giữ nguyên bất biến ($100\\%$ miễn nhiễm trước thay đổi cấu trúc lệnh).",
+      "sensitivityAndEdgeCases": "Ngay cả khi dùng truy vấn tham số hóa, hai ngoại lệ vẫn hay gặp sai sót thực tế. Thứ nhất là các thành phần không hỗ trợ giữ chỗ giá trị trong SQL như tên cột, tên bảng hoặc từ khóa sắp xếp `ASC/DESC`: những vị trí này bắt buộc phải kiểm tra đối chiếu qua danh sách trắng (allowlist) cố định trên máy chủ chứ không bao giờ lấy trực tiếp chuỗi người dùng.\n\nThứ hai đối với HTML, việc thoát ký tự HTML thông thường (biến `<` thành `&lt;`) vẫn không đủ nếu lập trình viên đặt dữ liệu người dùng vào thuộc tính `href` của liên kết (có thể bị lạm dụng giao thức `javascript:`) hoặc gắn thẳng vào khối `<script>`; mỗi ngữ cảnh xuất dữ liệu đòi hỏi hàm mã hóa hoặc kiểm định giao thức riêng.",
+      "alternativeScenarios": [
+        "Kịch bản A (Phòng thủ mặc định từ kiến trúc khuôn khổ): Dùng truy vấn tham số hóa cho mọi câu SQL, đặt giao diện mặc định tự động escape khi hiển thị văn bản thuần và chặn hoàn toàn chuỗi URL lạ.",
+        "Kịch bản B (Kiến trúc phòng thủ chiều sâu đa lớp): Bổ sung Content Security Policy (CSP) dùng mã nonce ngẫu nhiên cho mọi thẻ script hợp lệ, tắt `unsafe-inline` và gắn cờ `HttpOnly; Secure; SameSite=Lax` cho cookie phiên."
+      ],
+      "limitations": "Prepared Statements và escape HTML chống lại lỗi chèn cú pháp lệnh, nhưng không tự bảo vệ được lỗi kiểm soát quyền truy cập (như người dùng A xem trái phép hồ sơ người dùng B qua mã ID hợp lệ); hệ thống vẫn cần kiểm tra phân quyền trên máy chủ ở mọi điểm truy cập."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-027",
+      "title": "So sánh ranh giới ngữ pháp giữa lọc từ khóa (Blacklist) và tách biệt cấu trúc lệnh",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "\\text{AST}(Q_{\\text{prepared}}(x)) \\equiv \\text{const} \\quad \\forall x \\in \\Sigma^*",
+      "steps": [
+        {
+          "label": "Bước 1: Cách làm sai bằng nối chuỗi và lọc một vài từ khóa cấm",
+          "expression": "Thay thế vài chuỗi cố định rồi ghép chuỗi vào lệnh SQL/HTML",
+          "result": "Dễ bị lọt qua biến thể mã hóa, khoảng trắng hoặc thẻ thay thế",
+          "note": "Ranh giới giữa dữ liệu và lệnh bị phá vỡ ngay khi còn sót một ngữ cảnh phân tích"
+        },
+        {
+          "label": "Bước 2: Tách cây cú pháp bằng Prepared Statements và Escape theo ngữ cảnh",
+          "expression": "Biên dịch khung lệnh AST trước, gắn đầu vào x làm giá trị lá bất biến",
+          "result": "0% khả năng đầu vào thay đổi cấu trúc cây lệnh",
+          "note": "Kết hợp CSP nonce và HttpOnly cookie tạo lưới bảo vệ nhiều tầng chuẩn OWASP"
+        }
+      ],
+      "uncertaintyRange": "Hiệu quả bảo vệ chỉ đạt tuyệt đối khi toàn bộ các điểm tiếp nhận dữ liệu (kể cả tên cột sắp xếp và liên kết href) đều qua allowlist và chuẩn hóa ngữ cảnh.",
+      "independentCheck": "Kiểm chứng chuẩn OWASP Top 10: A03 Injection xếp truy vấn tham số hóa và mã hóa xuất theo ngữ cảnh là biện pháp khắc phục gốc rễ duy nhất đáng tin cậy."
+    },
+    "heroAssetId": "diag-wi-083-tcp-vs-udp-packets",
+    "visualAssetIds": ["diag-wi-083-tcp-vs-udp-packets", "diag-wi-113-diffie-hellman-key-exchange"],
+    "videoIds": ["NIg8sV88qcE", "NDgS__J1U-M"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-20",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu chi tiết chính sách cách ly nguồn gốc trình duyệt và cách phòng chống XSS hiệu quả."
+      },
+      {
+        "lessonId": "les-20-17",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu cách cơ sở dữ liệu SQL phân tích và thực thi câu truy vấn dữ liệu."
+      },
+      {
+        "lessonId": "les-20-07",
+        "relation": "applies_principle",
+        "noteVi": "Xem lại kiến trúc cơ sở dữ liệu quan hệ và bảo vệ toàn vẹn giao dịch dữ liệu."
+      },
+      {
+        "lessonId": "les-24-08",
+        "relation": "contrasts_case",
+        "noteVi": "Kết hợp nguyên tắc lập trình an toàn phía máy chủ với thói quen bảo mật tài khoản người dùng."
+      }
+    ],
+    "aliases": [
+      "lo hong xss va sql injection la gi",
+      "phong chong sql injection bang prepared statement",
+      "content security policy csp chong xss"
+    ],
+    "tags": ["XSS", "SQL Injection", "Prepared Statements", "CSP", "OWASP", "bảo mật web"],
+    "claimIds": ["clm-wi-23-027-a", "clm-wi-23-027-b"],
+    "sourceIds": ["src-owasp-top10", "src-wi-91", "src-w3c-web"],
+    "cautionNotice": "Cảnh báo an toàn thông tin giáo dục: Nội dung chỉ phân tích nguyên lý phòng thủ kiến trúc phần mềm (sử dụng truy vấn tham số hóa, thoát ký tự theo ngữ cảnh và Content Security Policy). Tuyệt đối không bao giờ rà quét, kiểm thử hay thử nghiệm lỗ hổng bảo mật trên bất kỳ trang web, ứng dụng hoặc hệ thống nào khi chưa có sự cho phép rõ ràng bằng văn bản của chủ sở hữu hợp pháp.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-028",
+    "slug": "neu-dien-thoai-chi-chay-duoc-1-ung-dung-khong-da-nhiem",
+    "question": "Nếu chiếc điện thoại thông minh của bạn chỉ chạy được đúng 1 ứng dụng tại 1 thời điểm không có đa nhiệm hệ điều hành?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-20",
+    "secondaryDomainIds": ["dom-22", "dom-02"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản kiến trúc hệ điều hành thực chứng (lập lịch ngắt thời gian, bộ nhớ ảo và cô lập tiến trình)",
+    "hypothesisSummary": "Phân tích hai trụ cột bị mất nếu smartphone không có đa nhiệm hệ điều hành hiện đại: lập lịch ngắt thời gian ưu tiên (preemptive multitasking) giúp nhiều tác vụ cùng sống sót mượt mà, và bộ nhớ ảo phần cứng MMU cô lập không gian địa chỉ nhằm ngăn một ứng dụng lỗi hoặc độc hại đọc trộm dữ liệu hay làm treo cả máy.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Khi mở bản đồ chỉ đường hoặc trình duyệt, điện thoại không thể vừa phát nhạc nền, vừa nhận cuộc gọi đến hay đồng bộ thông báo?",
+        "verdictVi": "Chính xác: không có bộ lập lịch đa nhiệm thì chỉ một luồng chương trình duy nhất chiếm trọn CPU tại mỗi thời điểm, các dịch vụ nền đều bị đóng băng.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu không có cơ chế chuyển ngữ cảnh nhanh và bộ nhớ ảo tách biệt, một ứng dụng rơi vào vòng lặp vô hạn sẽ làm treo cứng toàn bộ điện thoại buộc phải tháo pin khởi động lại?",
+        "verdictVi": "Chính xác: thiếu ngắt đồng hồ phần cứng (timer interrupt) từ nhân hệ điều hành, ứng dụng treo sẽ giữ chặt CPU vĩnh viễn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chạy 1 ứng dụng duy nhất trên một máy hiện đại sẽ giúp loại bỏ hoàn toàn sự cần thiết của bộ nhớ đệm Cache và MMU?",
+        "verdictVi": "Không đúng: Cache vẫn cần thiết để khắc phục độ trễ RAM, còn MMU vẫn đóng vai trò bảo vệ ranh giới giữa ứng dụng với vùng nhớ điều khiển phần cứng của hệ điều hành.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử điện thoại quay về mô hình thực thi đơn nhiệm kiểu MS-DOS hoặc vi điều khiển trần: tại mỗi thời điểm chỉ một ứng dụng nạp và chạy trực tiếp không có bộ lập lịch đa nhiệm ưu tiên hay phân tách không gian bộ nhớ ảo giữa các tiến trình."
+      ],
+      "unchanged": [
+        "Giữ nguyên tốc độ CPU di động vài gigahertz, các thao tác vào ra mạng 4G/Wi-Fi, yêu cầu hiển thị 60 đến 120 khung hình mỗi giây và nhu cầu bảo mật dữ liệu giữa các ứng dụng khác nhau."
+      ],
+      "parameters": [
+        {
+          "name": "Khoảng lát thời gian điển hình của bộ lập lịch hệ điều hành (time quantum)",
+          "symbol": "Delta_q",
+          "value": "1 đến 10",
+          "unit": "mili giây",
+          "basis": "statistical",
+          "sourceId": "src-w3c-web"
+        },
+        {
+          "name": "Chi phí chuyển đổi ngữ cảnh trực tiếp (context switch) trên nhân ARM hiện đại",
+          "symbol": "t_sw",
+          "value": "2 đến 20",
+          "unit": "micro giây",
+          "basis": "measured",
+          "uncertainty": "tăng thêm khoảng 20 đến 50 micro giây nếu tính chi phí làm ấm lại cache L1 và TLB",
+          "sourceId": "src-w3c-web"
+        },
+        {
+          "name": "Ngân sách thời gian mỗi khung hình cho màn hình 60 Hz mượt mà",
+          "symbol": "t_frame",
+          "value": "16,67",
+          "unit": "mili giây",
+          "basis": "derived"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Lập lịch ưu tiên bằng ngắt đồng hồ phần cứng (preemptive scheduling) bảo đảm công bằng CPU và khả năng phản hồi",
+      "Bộ nhớ ảo và bộ quản lý bộ nhớ MMU cô lập không gian địa chỉ từng tiến trình theo phân trang phần cứng",
+      "Tính chất đa nhân và bất đồng bộ vào ra cho phép che giấu độ trễ chờ mạng hoặc ổ flash"
+    ],
+    "shortAnswer": "Nếu chiếc điện thoại chỉ chạy được đúng một ứng dụng tại một thời điểm mà không có đa nhiệm hệ điều hành, mọi trải nghiệm quen thuộc ngày nay sẽ biến mất: bạn không thể vừa nghe nhạc vừa lướt web, không nhận được thông báo tin nhắn hay cuộc gọi khi đang chơi game, và bất kỳ lỗi vòng lặp nào trong một app cũng làm treo cứng toàn bộ máy.\n\nQuan trọng hơn cả sự tiện lợi là lớp khiên an ninh: trên hệ điều hành hiện đại (như nhân Linux trên Android hay XNU trên iOS), cơ chế chuyển đổi ngữ cảnh hàng trăm lần mỗi giây đi đôi với bộ nhớ ảo MMU giúp cô lập hoàn toàn từng ứng dụng. Nhờ vậy một trang web độc hại không thể đọc trộm mật khẩu trong ứng dụng ngân hàng hay làm sập cả hệ thống.",
+    "quickLayer": "Vào thời kỳ đầu của máy tính cá nhân hay điện thoại đơn giản, hệ điều hành không có đa nhiệm ưu tiên hoặc không có phân tách bộ nhớ. Nếu một chương trình bị lỗi ghi nhầm vào ô nhớ của chương trình khác hoặc kẹt vòng lặp vô tận, cả thiết bị lập tức đóng băng.\n\nHệ điều hành hiện đại giải quyết bài toán này nhờ bộ đôi phần cứng và phần mềm: bộ đếm ngắt định thời buộc CPU chuyển sang phục vụ tiến trình khác sau mỗi vài mili giây (tạo ảo giác mọi app chạy song song mượt mà), trong khi khối MMU ánh xạ địa chỉ ảo riêng cho từng app khiến app này hoàn toàn mù tịt trước vùng RAM của app kia.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung một vị bác sĩ phẫu thuật siêu nhanh có thể phục vụ hàng chục bệnh nhân trong phòng chờ bằng cách cứ 4 mili giây lại xoay qua kiểm tra tình trạng từng người một, đồng thời đặt mỗi bệnh nhân trong một phòng cách âm có khóa từ riêng.\n\nNhờ tốc độ chuyển phòng chỉ mất vài phần triệu giây, mắt thường của chúng ta cảm thấy mọi ứng dụng đang hoạt động trôi chảy cùng một lúc mà không hề giẫm chân hay nhìn trộm sang hồ sơ của nhau.",
+      "mechanism": "Trong nhân hệ điều hành hiện đại, đa nhiệm ưu tiên (preemptive multitasking) vận hành nhờ bộ đếm thời gian phần cứng phát tín hiệu ngắt (timer interrupt) đều đặn mỗi 1 đến 10 ms. Khi ngắt xảy ra, CPU buộc phải dừng ứng dụng đang chạy kể cả khi nó đang kẹt vòng lặp vô hạn, lưu lại trạng thái các thanh ghi vào khối PCB (Process Control Block) rồi trao quyền cho tiến trình tiếp theo trong hàng đợi.\n\nSong song đó, khối quản lý bộ nhớ phần cứng MMU dịch mọi địa chỉ bộ nhớ mà ứng dụng nhìn thấy (địa chỉ ảo) sang ô RAM vật lý thật thông qua bảng trang (page table) riêng của tiến trình đó. Nếu một trò chơi bị lỗi con trỏ hay chứa mã độc cố truy cập vào địa chỉ RAM của ứng dụng ngân hàng hoặc nhân hệ điều hành, MMU lập tức chặn lại và bắn ngoại lệ lỗi phân đoạn (segmentation fault), chỉ đóng riêng ứng dụng lỗi mà giữ phần còn lại an toàn.",
+      "consequences": "Thiếu đi cơ chế lập lịch và cô lập này, điện thoại không thể duy trì song song ngăn xếp thu phát sóng di động, kết nối Bluetooth tai nghe, dịch vụ định vị GPS chạy nền và giao diện cảm ứng. Mỗi lần chuyển đổi giữa hai ứng dụng bắt buộc phải tắt hẳn ứng dụng trước, lưu toàn bộ trạng thái xuống bộ nhớ flash chậm chạp rồi nạp lại từ đầu.\n\nHơn thế, ngày nay ngay bên trong một trình duyệt web hiện đại cũng áp dụng kiến trúc đa tiến trình (Site Isolation): mỗi thẻ trang web thuộc tên miền khác nhau chạy trong một tiến trình tách biệt của hệ điều hành để ngăn cả lỗi rò rỉ bộ nhớ hay tấn công kênh kề CPU giữa các trang web.",
+      "surprisingFinding": "Toàn bộ sự đa nhiệm mượt mà trên một nhân CPU thực chất chỉ tốn khoảng 1% chi phí chuyển đổi ngữ cảnh để đổi lấy khả năng phản hồi tức thì cho giao diện và ngăn chặn hoàn toàn tình trạng một app lỗi kéo sập cả chiếc điện thoại."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét một nhân CPU đơn chạy ở xung nhịp $3\\text{ GHz}$ với lát cắt thời gian bộ lập lịch $\\Delta t_q = 4\\text{ ms} = 4.000\\text{ }\\mu\\text{s}$ (tương ứng $250$ lần chuyển đổi mỗi giây trên mỗi nhân).\n\nGiả sử chi phí trực tiếp lưu và khôi phục thanh ghi là $5\\text{ }\\mu\\text{s}$, cộng thêm chi phí gián tiếp do nguội bộ nhớ đệm L1 và bộ đệm dịch trang TLB là $45\\text{ }\\mu\\text{s}$, tổng hao phí mỗi lần chuyển đổi ngữ cảnh là $t_{\\text{overhead}} \\approx 50\\text{ }\\mu\\text{s}$. Tỷ lệ tiêu hao CPU cho đa nhiệm là:\n\n$$\\eta_{\\text{overhead}} = \\frac{t_{\\text{overhead}}}{\\Delta t_q} = \\frac{50\\text{ }\\mu\\text{s}}{4.000\\text{ }\\mu\\text{s}} = 0{,}0125 = 1{,}25\\%$$\n\nNhư vậy $98{,}75\\%$ năng lực tính toán vẫn dành cho các tác vụ thực tế, trong khi độ trễ đáp ứng giữa các tác vụ luôn nhỏ hơn ngân sách khung hình $16{,}67\\text{ ms}$ ($60\\text{ Hz}$).",
+      "sensitivityAndEdgeCases": "Nếu đặt lát cắt thời gian $\\Delta t_q$ quá nhỏ (ví dụ $0{,}1\\text{ ms} = 100\\text{ }\\mu\\text{s}$), tỷ lệ hao phí chuyển ngữ cảnh và xóa sạch TLB nhảy vọt lên $50\\%$, làm máy nóng và tụt hiệu năng nghiêm trọng. Ngược lại, nếu $\\Delta t_q$ quá lớn (ví dụ $200\\text{ ms}$), giao diện cảm ứng và âm thanh sẽ bị giật cục rõ rệt khi chạy song song nhiều ứng dụng.\n\nBên cạnh đó, một biến thể nửa vời trong lịch sử là đa nhiệm hợp tác (cooperative multitasking ở Windows 3.1 hay Mac OS cổ điển): hệ điều hành cho nhiều app cùng mở nhưng chờ mỗi app tự giác gọi lệnh nhường CPU (`yield`), nên chỉ cần một app treo là toàn bộ máy vẫn đơ cứng.",
+      "alternativeScenarios": [
+        "Kịch bản A (Đa nhiệm ưu tiên kết hợp sandbox tiến trình trên điện thoại hiện đại): Cân bằng lát cắt 2 đến 8 ms cho tác vụ tương tác (âm thanh, cảm ứng) và gom nhóm tác vụ nền (background throttling) để tiết kiệm pin.",
+        "Kịch bản B (Thiết bị nhúng chuyên dụng chạy đơn nhiệm thời gian thực RTOS): Trên bộ điều khiển túi khí ô tô hoặc máy tạo nhịp tim chỉ làm đúng một nhiệm vụ tối quan trọng, việc loại bỏ hệ điều hành phức tạp giúp bảo đảm thời gian phản hồi cứng ở mức micro giây."
+      ],
+      "limitations": "Mô hình tỷ lệ hao phí 1,25% chưa xét tình huống nghẽn khóa dùng chung (lock contention) hoặc bão chuyển đổi ngữ cảnh khi hàng trăm luồng cùng tranh giành một tài nguyên đọc ghi đĩa."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-028",
+      "title": "Tính tỷ lệ tiêu hao CPU của chuyển đổi ngữ cảnh đa nhiệm ở lát cắt 4 ms",
+      "modelType": "scaling",
+      "formulaLatex": "\\eta_{\\text{overhead}} = \\frac{t_{\\text{sw}} + t_{\\text{cache}}}{\\Delta t_q}",
+      "steps": [
+        {
+          "label": "Bước 1: Tổng chi phí mỗi lần chuyển ngữ cảnh (lưu thanh ghi và nạp lại TLB/L1)",
+          "expression": "t_overhead = 5 us (lưu thanh ghi) + 45 us (làm ấm cache)",
+          "result": "50 micro giây",
+          "note": "Trong điều kiện các tiến trình chia sẻ phần lớn mã hệ thống, chi phí này có thể thấp hơn"
+        },
+        {
+          "label": "Bước 2: Tỷ lệ hao phí so với lát cắt lập lịch 4 mili giây (4.000 micro giây)",
+          "expression": "eta = 50 / 4.000",
+          "result": "1,25% thời gian CPU",
+          "note": "98,75% thời gian còn lại vẫn chạy mã ứng dụng trong khi đảm bảo phản hồi dưới 16,6 ms"
+        }
+      ],
+      "uncertaintyRange": "Hao phí tăng lên 5% đến 15% nếu nhiều luồng thay phiên liên tục làm cạn kiệt bộ nhớ đệm L2/L3 hoặc gặp xung đột khóa đồng bộ.",
+      "independentCheck": "Kiểm chứng thực tế: trình duyệt và hệ điều hành di động ngày nay đều mặc định dùng cách ly từng tiến trình kết hợp bộ lập lịch ưu tiên để cân bằng giữa phản hồi mượt và an toàn."
+    },
+    "heroAssetId": "diag-wi-050-cpu-no-cache",
+    "visualAssetIds": ["diag-wi-050-cpu-no-cache", "diag-wi-074-working-memory-chunks"],
+    "videoIds": ["IAkj32VPcUE", "SAk-6gVkio0"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-20-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Khám phá chi tiết lập lịch tiến trình, ngắt phần cứng và bộ nhớ ảo trong hệ điều hành."
+      },
+      {
+        "lessonId": "les-20-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cách CPU xử lý thanh ghi, tập lệnh và tín hiệu ngắt phần cứng."
+      },
+      {
+        "lessonId": "les-20-12",
+        "relation": "applies_principle",
+        "noteVi": "Hiểu lý do chuyển đổi ngữ cảnh làm ảnh hưởng đến độ ấm của bộ nhớ đệm L1, L2, L3."
+      },
+      {
+        "lessonId": "les-20-13",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh đa nhiệm nhiều luồng của hệ điều hành với mô hình vòng lặp sự kiện bất đồng bộ."
+      }
+    ],
+    "aliases": [
+      "dien thoai khong co da nhiem he dieu hanh",
+      "preemptive multitasking va bo nho ao mmu",
+      "tach biet tien trinh bao ve du lieu app"
+    ],
+    "tags": ["hệ điều hành", "đa nhiệm", "bộ nhớ ảo", "MMU", "lập lịch CPU", "cô lập tiến trình"],
+    "claimIds": ["clm-wi-23-028-a", "clm-wi-23-028-b"],
+    "sourceIds": ["src-w3c-web", "src-nist-cryptography", "src-wi-91"],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-029",
+    "slug": "neu-du-lieu-dao-tao-internet-chi-toan-noi-dung-ai-tu-sinh-lap-lai",
+    "question": "Nếu toàn bộ dữ liệu đào tạo trên Internet chỉ toàn nội dung tự sinh lặp đi lặp lại không có trải nghiệm thực tế mới?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-21",
+    "secondaryDomainIds": ["dom-04", "dom-24"],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Kịch bản học máy cực đoan (suy thoái mô hình Model Collapse khi tự huấn luyện vòng lặp)",
+    "hypothesisSummary": "Phân tích hiện tượng Suy thoái mô hình (Model Collapse) khi các thế hệ mô hình trí tuệ nhân tạo nối tiếp nhau huấn luyện trên dữ liệu tổng hợp do chính thế hệ trước tạo ra mà thiếu dữ liệu quan sát thực nghiệm mới, dẫn đến rụng mất phần đuôi phân bố hiếm, thu hẹp phương sai và lệch dần khỏi thực tại.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Huấn luyện AI bằng dữ liệu do chính AI viết ra qua nhiều thế hệ sẽ giúp mô hình tự lọc nhiễu và ngày càng thông minh hơn vô hạn?",
+        "verdictVi": "Không đúng nếu thiếu bộ kiểm chứng thực tế bên ngoài: huấn luyện vòng lặp không kiểm định khiến mô hình mất dần các trường hợp hiếm, giảm đa dạng và tích lũy sai số qua từng thế hệ.",
+        "isPlausible": false
+      },
+      {
+        "label": "Những thông tin ít phổ biến, góc nhìn thiểu số và chi tiết biên ở phần đuôi phân bố sẽ biến mất đầu tiên trong quá trình tự huấn luyện lặp?",
+        "verdictVi": "Chính xác: lấy mẫu hữu hạn từ một mô hình luôn ưu tiên phần đỉnh xác suất cao và bỏ rơi các sự kiện hiếm, khiến các thế hệ sau quên sạch chúng.",
+        "isPlausible": true
+      },
+      {
+        "label": "Dữ liệu tổng hợp vẫn rất hữu ích nếu được lọc kiểm chứng bằng trình biên dịch code, chứng minh toán học hoặc thí nghiệm vật lý thực tế?",
+        "verdictVi": "Chính xác: sự suy thoái chỉ xảy ra với vòng lặp tự sinh khép kín không neo vào phản hồi thực tại; khi có bộ kiểm tra đúng sai khách quan (như AlphaZero chơi cờ), tự sinh lại tạo bước nhảy vọt.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử kho dữ liệu đào tạo mới trên Internet không còn đóng góp từ quan sát khoa học, sáng tác và trải nghiệm thực tế của con người, mà thế hệ mô hình sau hoàn toàn huấn luyện lại trên văn bản và hình ảnh do mô hình thế hệ trước sinh ra."
+      ],
+      "unchanged": [
+        "Giữ nguyên quy luật lấy mẫu thống kê hữu hạn, sai số xấp xỉ hàm của kiến trúc mạng nơ ron và định luật bảo toàn thông tin (bất đẳng thức xử lý dữ liệu Shannon)."
+      ],
+      "parameters": [
+        {
+          "name": "Cơ chế phân rã hai giai đoạn được ghi nhận trong nghiên cứu Model Collapse",
+          "symbol": "Phase_mc",
+          "value": "Early (mất đuôi) tới Late (lặp vô nghĩa)",
+          "unit": "giai đoạn",
+          "basis": "measured",
+          "sourceId": "src-v12-61"
+        },
+        {
+          "name": "Quy luật suy giảm phương sai kỳ vọng sau n thế hệ lấy mẫu lại cỡ M",
+          "symbol": "Var_n",
+          "value": "((M-1)/M)^n",
+          "unit": "tỷ lệ phương sai gốc",
+          "basis": "derived"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Sai số lấy mẫu thống kê hữu hạn làm các sự kiện xác suất nhỏ biến mất vĩnh viễn khỏi các thế hệ sau",
+      "Bất đẳng thức xử lý dữ liệu: tự biến đổi khép kín không thể tự sinh thêm thông tin thực tại mới",
+      "Sự tích lũy sai lệch xấp xỉ hàm và tối ưu hóa qua nhiều vòng tái huấn luyện nối tiếp"
+    ],
+    "shortAnswer": "Nếu toàn bộ dữ liệu đào tạo trên Internet biến thành nội dung do AI tự sinh lặp đi lặp lại mà không có dữ liệu quan sát thực tế mới từ con người và thế giới vật lý, các thế hệ mô hình sau sẽ rơi vào hiện tượng Suy thoái mô hình (Model Collapse). Những kiến thức hiếm, phong cách độc đáo và tình huống ngoại lệ ở phần đuôi phân bố sẽ biến mất trước tiên.\n\nQua nhiều thế hệ tự sao chép không kiểm chứng giống như phô-tô-co-pi một bức ảnh hàng trăm lần, mô hình dần thu hẹp về những câu chữ chung chung nhạt nhẽo, rồi phóng đại sai số thành vòng lặp vô nghĩa. Điều này khẳng định dữ liệu quan sát thực nghiệm và kiểm chứng từ người thật vẫn là mỏ neo tri thức không thể thay thế.",
+    "quickLayer": "Trong một nghiên cứu công bố trên tạp chí Nature năm 2024, các nhà khoa học chứng minh rằng khi huấn luyện nối tiếp các mô hình ngôn ngữ hoặc mô hình sinh ảnh trên chính đầu ra của đời trước, phân bố tri thức của mô hình bị co rút mạnh. Ban đầu câu văn vẫn trôi chảy nhưng đơn điệu một màu (suy thoái sớm); về sau nội dung vỡ vụn thành các chuỗi lặp kỳ quặc (suy thoái muộn).\n\nNguyên nhân sâu xa là bất đẳng thức xử lý thông tin và hiệu ứng lấy mẫu hữu hạn: mô hình luôn sinh lại phần phổ biến nhất và bỏ sót phần hiếm. Tuy nhiên, nếu dữ liệu tổng hợp được neo vào trình kiểm chứng thực tế như bộ chạy thử mã nguồn hay định luật cờ vua, nó lại giúp AI tiến bộ thay vì suy thoái.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn mang một bức tranh sơn dầu giàu chi tiết đi chụp ảnh lại, rồi in tấm ảnh đó ra và tiếp tục lấy máy ảnh chụp lại bản in ấy thêm 50 lần liên tiếp.\n\nỞ 5 lần đầu bức tranh vẫn nhìn rõ hình khối lớn, nhưng mọi nét cọ mảnh và sắc độ tinh tế dần nhòe mất. Sau 50 vòng tự sao chép khép kín không nhìn lại bức tranh gốc, mọi biến thể chỉ còn là những vệt bệt tương phản lệch hẳn nguyên tác.",
+      "mechanism": "Suy thoái mô hình (Model Collapse) xuất phát từ ba nguồn sai số cộng dồn qua từng thế hệ. Thứ nhất là sai số xấp xỉ thống kê: khi lấy một tập mẫu hữu hạn từ mô hình đời $n$, các khái niệm hiếm ở phần đuôi phân bố gần như không được chọn ra, nên mô hình đời $n+1$ nhận xác suất bằng 0 cho các sự kiện đó và vĩnh viễn không khôi phục lại được.\n\nThứ hai là sai số biểu diễn hàm số: do số tham số hữu hạn và quá trình cắt ngưỡng lấy mẫu (như temperature thấp hay top-p), mô hình có xu hướng làm nhọn phần đỉnh xác suất phổ biến. Thứ ba là sai số tối ưu hóa khi mạng nơ ron học cả những lỗi sai ngẫu nhiên của đời trước làm chân lý mới, khiến trung bình phân bố trôi dạt ngày càng xa phân bố thế giới thực.",
+      "consequences": "Trên quy mô Internet, nếu nội dung tổng hợp không được gắn nhãn nguồn gốc (provenance) tràn ngập kết quả tìm kiếm và lấn át bài viết gốc, các hệ thống thu thập dữ liệu công khai sẽ vô tình 'tự ăn đuôi chính mình'. Các lĩnh vực ít tài liệu như ngôn ngữ thiểu số, nghiên cứu thực địa mới hay lỗi y khoa hiếm sẽ bị xóa mờ nhanh nhất.\n\nĐể ngăn chặn kịch bản này, ngành AI triển khai ba giải pháp: lưu giữ và ưu tiên dữ liệu gốc do con người và cảm biến thực nghiệm tạo ra, phát triển công nghệ thủy vân và siêu dữ liệu xác nhận nguồn gốc (content provenance), và chỉ dùng dữ liệu tổng hợp khi có cơ chế lọc đúng sai khách quan (synthetic data with verifiers).",
+      "surprisingFinding": "Khác với suy nghĩ rằng cứ trộn thêm dữ liệu tự sinh vào dữ liệu thật là có hại ngay lập tức, thực nghiệm cho thấy nếu luôn giữ một tỷ lệ đủ lớn dữ liệu thật làm mỏ neo tích lũy (accumulating data thay vì thay thế hoàn toàn dữ liệu cũ), hiện tượng suy thoái mô hình có thể được kìm hãm đáng kể."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét mô hình đơn giản nhất minh họa hiện tượng co rút phương sai trong Shumailov và cộng sự: giả sử phân bố thực ban đầu là chuẩn $\\mathcal{N}(\\mu_0, \\sigma_0^2)$. Ở mỗi thế hệ $k$, ta lấy $M$ mẫu độc lập từ mô hình đời $k-1$ rồi ước lượng tham số mới bằng cực đại hợp lý $\\hat{\\mu}_k, \\hat{\\sigma}_k^2$.\n\nKỳ vọng phương sai của mô hình ở thế hệ thứ $n$ thỏa mãn hệ thức thu hẹp nhân tính:\n\n$$\\mathbb{E}[\\sigma_n^2] = \\left(\\frac{M-1}{M}\\right)^n \\sigma_0^2$$\n\nĐồng thời trung bình $\\mu_n$ thực hiện bước đi ngẫu nhiên với phương sai trôi dạt tỷ lệ thuận với $n/M$. Nếu mỗi tập con chủ đề hiếm chỉ có $M = 100$ mẫu đại diện, sau $n = 100$ thế hệ phương sai đa dạng rơi xuống $(0{,}99)^{100} \\approx 0{,}366\\sigma_0^2$, và sau $n = 300$ thế hệ chỉ còn $(0{,}99)^{300} \\approx 0{,}049\\sigma_0^2$ (mất hơn $95\\%$ độ đa dạng gốc).\n\nTương tự, với một sự kiện biên có xác suất $p = 0{,}01$ trong bộ mẫu $M = 200$, xác suất sự kiện đó không xuất hiện lần nào trong một thế hệ là $(1-0{,}01)^{200} \\approx 13{,}4\\%$; một khi số lần xuất hiện chạm $0$, mọi thế hệ tiếp theo mất vĩnh viễn ký ức về sự kiện đó.",
+      "sensitivityAndEdgeCases": "Tốc độ suy thoái phụ thuộc rất mạnh vào chiến lược trộn dữ liệu và độ chính xác của bộ lọc. Nếu tập huấn luyện đời sau gộp chung dữ liệu mới với toàn bộ dữ liệu gốc thật của con người (thay vì xóa dữ liệu cũ để thay bằng dữ liệu tổng hợp), phần đuôi phân bố vẫn được bảo toàn nhờ tập gốc.\n\nĐặc biệt, trong các miền có bộ kiểm tra đúng sai tuyệt đối (như trình biên dịch kiểm tra unit test cho code, bộ kiểm chứng chứng minh toán học Lean, hoặc môi trường mô phỏng vật lý thực nghiệm), bước chọn lọc dựa trên chân lý khách quan đóng vai trò bơm thông tin thực tại vào vòng lặp, giúp AI vượt lên thay vì suy sụp.",
+      "alternativeScenarios": [
+        "Kịch bản A (Vòng lặp suy thoái khép kín không nhãn nguồn gốc): Internet ngập văn bản tự sinh sao chép lẫn nhau, khiến thế hệ mô hình sau đánh mất ngữ cảnh thực tế, lẫn lộn sự kiện và tụt giảm năng lực suy luận ngoài khuôn mẫu.",
+        "Kịch bản B (Kiến trúc dữ liệu có mỏ neo thực nghiệm và bộ kiểm chứng): Duy trì kho dữ liệu gốc đã xác minh từ quan sát thực tế, gắn chuẩn truy xuất nguồn gốc NIST AI RMF và chỉ dùng dữ liệu tổng hợp đã qua kiểm chứng khách quan."
+      ],
+      "limitations": "Phân tích Gaussian lý tưởng giả định lấy mẫu không điều chuẩn và bỏ qua tác động của các bộ dữ liệu đa phương thức từ cảm biến vật lý trực tiếp ngoài Internet văn bản."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-029",
+      "title": "Định lượng suy giảm đa dạng và mất sự kiện hiếm qua các thế hệ tự huấn luyện",
+      "modelType": "probabilistic",
+      "formulaLatex": "\\mathbb{E}[\\sigma_n^2] = \\left(\\frac{M-1}{M}\\right)^n \\sigma_0^2, \\quad P(\\text{mất ngay}) = (1-p)^M",
+      "steps": [
+        {
+          "label": "Bước 1: Xác suất một khái niệm hiếm (p = 1%) bị rơi sạch ngay ở thế hệ 1 khi lấy M = 200 mẫu",
+          "expression": "P_drop = (1-0,01)^200",
+          "result": "Khoảng 13,4% nguy cơ biến mất vĩnh viễn mỗi vòng",
+          "note": "Một khi rơi về 0 mẫu, mọi thế hệ sau không thể tự sinh lại khái niệm đó"
+        },
+        {
+          "label": "Bước 2: Phần phương sai đa dạng còn lại sau 300 vòng lấy mẫu lại (M = 100)",
+          "expression": "Var_300 / Var_0 = (99 / 100)^300",
+          "result": "Khoảng 0,049 (chỉ còn 4,9% đa dạng ban đầu)",
+          "note": "Cho thấy lý do dữ liệu quan sát thực nghiệm và sáng tạo của con người không thể thay thế"
+        }
+      ],
+      "uncertaintyRange": "Mức suy thoái thực tế nhanh hơn nếu mô hình dùng nhiệt độ lấy mẫu thấp (low temperature) ưu tiên lặp lại câu từ xác suất cao nhất.",
+      "independentCheck": "Khớp với kết quả thực nghiệm suy thoái mô hình của Shumailov et al. (Nature, 2024) trên cả mô hình hỗn hợp Gaussian, bộ tự mã hóa VAE và mô hình ngôn ngữ lớn."
+    },
+    "heroAssetId": "diag-wi-051-ai-catastrophic-forgetting",
+    "visualAssetIds": ["diag-wi-051-ai-catastrophic-forgetting", "diag-wi-059-global-library-size"],
+    "videoIds": ["qbsb9DpdZ6s", "vjaq03IYgSk"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-21-09",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem nguyên nhân ảo giác, suy giảm phân bố và giới hạn suy luận của mô hình ngôn ngữ."
+      },
+      {
+        "lessonId": "les-21-20",
+        "relation": "applies_principle",
+        "noteVi": "Hiểu vai trò của thiên kiến phân bố dữ liệu huấn luyện và kiểm định chất lượng đầu vào."
+      },
+      {
+        "lessonId": "les-21-17",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cơ chế dự đoán xác suất token kế tiếp làm nền tảng cho mô hình sinh."
+      },
+      {
+        "lessonId": "les-dd-21-05",
+        "relation": "contrasts_case",
+        "noteVi": "Khám phá định luật Goodhart và rủi ro khi mô hình tối ưu hóa trên tín hiệu tự sinh."
+      }
+    ],
+    "aliases": [
+      "suy thoai mo hinh model collapse la gi",
+      "ai tu hoc tren du lieu do ai tao ra",
+      "gia tri du lieu thuc nghiem nguoi that"
+    ],
+    "tags": ["Model Collapse", "AI", "dữ liệu tổng hợp", "lấy mẫu thống kê", "trí tuệ nhân tạo", "nguồn gốc dữ liệu"],
+    "claimIds": ["clm-wi-23-029-a", "clm-wi-23-029-b"],
+    "sourceIds": ["src-v12-61", "src-wi-30", "src-attention-transformer"],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-23-030",
+    "slug": "neu-loi-tran-bo-dem-hay-sai-don-vi-do-xay-ra-tren-tau-vu-tru",
+    "question": "Nếu một lỗi nhỏ tràn bộ đệm hay sai đơn vị đo xảy ra trên tàu vũ trụ không người lái?",
+    "groupId": "wig-23",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": ["dom-20", "dom-01"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Kịch bản kỹ thuật hệ thống hàng không vũ trụ thực chứng (Mars Climate Orbiter 1999 và lỗi tràn kiểu Ariane 5)",
+    "hypothesisSummary": "Phân tích hai thảm họa phần mềm không gian kinh điển là tàu quỹ đạo Sao Hỏa Mars Climate Orbiter năm 1999 (sai lệch đơn vị xung lượng lbf-s so với N-s gấp 4,45 lần) và tên lửa Ariane 5 năm 1996 (lỗi tràn số nguyên 16-bit), cùng các phương pháp kỹ thuật hệ thống hiện đại ngăn ngừa sai sót từ tầng biên dịch và hợp đồng giao diện.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Sự cố mất tàu vũ trụ Mars Climate Orbiter năm 1999 bắt nguồn từ một trục trặc phần cứng động cơ tên lửa ngoài không gian?",
+        "verdictVi": "Không đúng: toàn bộ phần cứng tàu hoạt động bình thường; nguyên nhân là phần mềm mặt đất xuất đơn vị Anh (lbf-s) trong khi phần mềm dẫn đường NASA đọc theo hệ mét (N-s) mà không có lớp kiểm tra đơn vị.",
+        "isPlausible": false
+      },
+      {
+        "label": "Trong sự cố Mars Climate Orbiter, sai số gấp 4,45 lần tích lũy qua hành trình 9 tháng đã đẩy tàu đi thấp hơn quỹ đạo an toàn hàng trăm kilomet vào khí quyển Sao Hỏa?",
+        "verdictVi": "Chính xác: điểm cận Sao Hỏa bị tính sai xuống còn khoảng 57 km thay vì mức an toàn tối thiểu trên 80 km (kế hoạch 226 km), làm tàu bốc cháy hủy hoại.",
+        "isPlausible": true
+      },
+      {
+        "label": "Lỗi tràn kiểu số nguyên từ một mô đun phần mềm tái sử dụng trên tên lửa Ariane 5 đã đánh sập cả hệ thống chính lẫn hệ thống dự phòng cùng lúc?",
+        "verdictVi": "Chính xác: do máy tính dự phòng chạy chính xác cùng một đoạn mã giống hệt máy tính chính, cả hai đều tự ngắt đồng thời chỉ sau 37 giây rời bệ phóng.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử xảy ra một lỗi phần mềm biên dữ liệu nhỏ trên hệ thống bay không người lái: truyền sai hệ đơn vị giữa hai mô đun (lbf-s thay cho N-s) hoặc tràn phạm vi chuyển đổi số thực 64-bit sang số nguyên 16-bit."
+      ],
+      "unchanged": [
+        "Giữ nguyên các định luật cơ học quỹ đạo Newton, mật độ tăng theo hàm mũ của khí quyển hành tinh khi hạ độ cao và logic xử lý ngoại lệ tức thời của máy tính điều khiển bay."
+      ],
+      "parameters": [
+        {
+          "name": "Hệ số quy đổi giữa đơn vị xung lực Anh (lbf-s) và hệ mét SI (N-s)",
+          "symbol": "k_unit",
+          "value": "4,4482",
+          "unit": "N-s / (lbf-s)",
+          "basis": "measured",
+          "sourceId": "src-nist-constants"
+        },
+        {
+          "name": "Độ cao điểm cận Sao Hỏa thực tế của Mars Climate Orbiter so với kế hoạch",
+          "symbol": "h_peri",
+          "value": "~57 so với ~226",
+          "unit": "km",
+          "basis": "measured",
+          "uncertainty": "ngưỡng sống sót tối thiểu của tàu trong khí quyển Sao Hỏa khoảng 80 đến 85 km",
+          "sourceId": "src-nasa-solar-system"
+        },
+        {
+          "name": "Thiệt hại giá trị tàu vũ trụ Mars Climate Orbiter năm 1999 (chưa tính chi phí phóng/vận hành)",
+          "symbol": "C_mco",
+          "value": "125 triệu",
+          "unit": "USD",
+          "basis": "measured",
+          "sourceId": "src-nasa-solar-system"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật II Newton dạng xung lượng Delta_p = F . Delta_t đòi hỏi tính đồng nhất thứ nguyên vật lý tuyệt đối",
+      "Áp suất động khí quyển q = 0,5 . rho . v^2 tăng theo hàm mũ khi độ cao giảm khiến sai số quỹ đạo nhỏ trở thành phá hủy kết cấu",
+      "Nguyên lý kỹ thuật tin cậy: hệ kiểu mạnh gắn đơn vị, kiểm thử hợp đồng giao diện (ICD) và dự phòng không đồng nhất"
+    ],
+    "shortAnswer": "Trên tàu vũ trụ không người lái cách Trái Đất hàng trăm triệu kilomet, một lỗi phần mềm nhỏ như nhầm đơn vị đo hay tràn kiểu số nguyên có thể phá hủy cả dự án hàng trăm triệu đô la chỉ trong vài giây mà không ai kịp bấm nút sửa từ xa.\n\nLịch sử đã ghi nhận bài học đắt giá ở tàu Mars Climate Orbiter năm 1999: một đội viết phần mềm xuất xung lực động cơ bằng đơn vị Anh (pound-force giây) trong khi đội dẫn đường NASA đọc theo hệ mét (Newton giây), tạo sai số gấp 4,45 lần khiến con tàu trị giá 125 triệu USD lao quá sâu vào khí quyển Sao Hỏa ở độ cao 57 km và tan rã. Tương tự, tên lửa Ariane 5 mất điều khiển sau 37 giây cất cánh chỉ vì ép một số thực 64-bit vượt ngưỡng sang số nguyên 16-bit.",
+    "quickLayer": "Trong đời sống thường ngày, một lỗi ép kiểu hay nhầm đơn vị trên trang web thường chỉ làm hiển thị sai con số để lập trình viên sửa lại sau vài phút. Nhưng với tàu vũ trụ đang bay tự động ở vận tốc hàng kilomet mỗi giây và chịu độ trễ liên lạc vô tuyến hàng chục phút, phần mềm không có cơ hội sửa sai muộn.\n\nBa bài học xương máu từ ngành hàng không vũ trụ đã thay đổi chuẩn lập trình hệ thống an toàn quan trọng: dùng hệ kiểu tĩnh bắt buộc gắn thứ nguyên vật lý ngay từ lúc biên dịch; kiểm tra tự động hợp đồng giao diện (ICD) giữa mọi mô đun; và không bao giờ chạy phần mềm giống hệt nhau trên máy tính dự phòng cho các lỗi logic tất định.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng phi công hỏi tháp không lưu độ cao an toàn tính bằng mét, nhưng nhân viên mặt đất lại đọc một con số đo bằng feet mà cả hai bên chỉ trao đổi con số trần trụi không nói rõ đơn vị.\n\nTrên một con tàu đang phóng qua vũ trụ suốt 9 tháng, mỗi lần bật động cơ nhỏ để chỉnh hướng đều mang sai số nhân lên âm thầm, biến một cú lệch vài chục mét mỗi ngày thành thảm họa đâm thẳng xuống tầng khí quyển đặc.",
+      "mechanism": "Ở nhiệm vụ Mars Climate Orbiter (phóng 12/1998, đến Sao Hỏa 09/1999), trong suốt hành trình liên hành tinh, các bánh đà phản ứng giữ thăng bằng cho tàu phải thường xuyên xả mô men động lượng bằng các bộ đẩy nhỏ. Phần mềm mặt đất tính xung lực xả này xuất ra tệp dữ liệu dạng `lbf-s` (pound-force giây), nhưng bộ phận dẫn đường JPL lại mặc định tệp đó là `N-s` (Newton giây) theo chuẩn hệ mét của hợp đồng dự án.\n\nDo $1\\text{ lbf}\\cdot\\text{s} = 4{,}4482\\text{ N}\\cdot\\text{s}$, hệ thống dẫn đường đã đánh giá thấp tác động đẩy lệch quỹ đạo tới 4,45 lần trong suốt gần 10 tháng bay. Trong một trường hợp khác là chuyến bay đầu tiên của Ariane 5 năm 1996, phần mềm hệ thống dẫn đường quán tính cũ từ Ariane 4 cố ép vận tốc ngang lớn hơn vào biến số nguyên có dấu 16-bit (tối đa +32.767), gây ngoại lệ tràn số và sập đồng thời cả máy tính chính lẫn dự phòng.",
+      "consequences": "Ngày 23/09/1999, thay vì đi qua điểm cận Sao Hỏa ở độ cao thiết kế khoảng 226 km (hoặc tối thiểu trên 80 km để hãm khí động an toàn), Mars Climate Orbiter lao xuống độ cao khoảng 57 km. Tại độ cao đó, mật độ khí quyển và ma sát nhiệt tăng vọt phá hủy tàu hoàn toàn (tổng chi phí cả sứ mệnh bao gồm tên lửa và vận hành khoảng 327,6 triệu USD).\n\nTừ các sự cố này, tiêu chuẩn phần mềm hàng không DO-178C và quy chuẩn NASA (như 10 quy tắc vàng của Gerard Holzmann tại JPL) bắt buộc kiểm tra chặt biên mảng, cấm cấp phát động tùy tiện sau khởi tạo, kiểm thử giao diện xuyên suốt từ mô phỏng phần cứng trong vòng lặp (HIL) và tách biệt kiểm thử đơn vị đo ngay tại cổng vào xuất dữ liệu.",
+      "surprisingFinding": "Cả hai sự cố Mars Climate Orbiter và Ariane 5 đều KHÔNG phải do lập trình viên viết thuật toán quá phức tạp bị sai, mà chỉ là những lỗi giao tiếp ranh giới đơn giản: quên kiểm tra tên đơn vị vật lý ở ranh giới hai tệp dữ liệu và tái sử dụng mã cũ trong điều kiện biên vượt mức thiết kế."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét quan hệ chuyển đổi xung lượng từ phần mềm mặt đất sang bộ tích phân quỹ đạo:\n\n$$1\\text{ lbf}\\cdot\\text{s} = 4{,}44822\\text{ N}\\cdot\\text{s}$$\n\nNếu phần mềm mặt đất xuất giá trị $J_{\\text{imp}}$ tính theo $\\text{lbf}\\cdot\\text{s}$ nhưng mô đun dẫn đường đọc con số đó như $\\text{N}\\cdot\\text{s}$, tỷ lệ xung lượng bị tính thiếu là:\n\n$$\\frac{J_{\\text{real}}-J_{\\text{assumed}}}{J_{\\text{real}}} = 1-\\frac{1}{4{,}44822} \\approx 77{,}52\\%$$\n\nTức mỗi lần xả bánh đà, gần $78\\%$ xung lượng đẩy bị phần mềm bỏ sót khỏi mô hình quỹ đạo. Nếu tàu vào sâu từ $h_1 = 150\\text{ km}$ xuống $h_2 = 57\\text{ km}$ trong khí quyển Sao Hỏa có chiều cao thang xấp xỉ $H \\approx 11\\text{ km}$, mật độ khí quyển $\\rho(h) \\propto e^{-h/H}$ tăng lên hệ số:\n\n$$\\frac{\\rho(57)}{\\rho(150)} \\approx e^{(150-57)/11} = e^{8{,}45} \\approx 4.690\\text{ lần}$$\n\nÁp suất động $q = \\frac{1}{2}\\rho v^2$ và thông lượng nhiệt tăng vọt hàng nghìn lần khiến tấm pin mặt trời và kết cấu tàu chịu ứng suất hủy diệt ngay tức khắc.",
+      "sensitivityAndEdgeCases": "Đối với lỗi tràn bộ đệm hay tràn số nguyên (như biến 16-bit có dấu từ $-32.768$ đến $+32.767$), tác hại phụ thuộc mạnh vào cơ chế xử lý ngoại lệ. Trên Ariane 5, ngôn ngữ Ada phát hiện lỗi tràn và kích hoạt ngắt tắt bộ xử lý theo thiết kế bảo vệ phần cứng, nhưng lại không có cơ chế bão hòa (saturation arithmetic) hoặc xử lý khôi phục an toàn ở phần mềm ứng dụng dẫn đến mất toàn bộ dẫn đường.\n\nNgược lại, ở sứ mệnh Mars Pathfinder năm 1997, lỗi đảo ngược ưu tiên luồng (priority inversion) khiến máy tính liên tục tự khởi động lại bằng bộ đếm watchdog timer, nhưng nhờ cơ chế nạp vá phần mềm qua vô tuyến từ Trái Đất bật cờ kế thừa ưu tiên mutex, các kỹ sư đã cứu sống thành công cả nhiệm vụ.",
+      "alternativeScenarios": [
+        "Kịch bản A (Áp dụng hệ kiểu đơn vị mạnh ở mức trình biên dịch): Gắn kiểu vật lý rõ ràng (ví dụ NewtonSeconds tách biệt hoàn toàn với PoundForceSeconds); mọi phép gán nhầm hệ đơn vị bị chặn đứng bằng lỗi biên dịch ngay trên máy tính lập trình viên trước khi phóng tàu.",
+        "Kịch bản B (Kiểm thử mô phỏng toàn trình và dự phòng bất đối xứng): Thay vì chạy hai máy tính dự phòng y hệt nhau, kiểm thử giao diện trực tiếp bằng phần cứng thật trong vòng lặp (HIL) với dữ liệu đầu vào vượt ngưỡng biên thực tế."
+      ],
+      "limitations": "Mô hình tỷ lệ mật độ khí quyển Sao Hỏa dùng chiều cao thang đẳng nhiệt xấp xỉ $11\\text{ km}$; trên thực tế nhiệt độ tầng khí quyển trên biến thiên theo vĩ độ và hoạt động Mặt Trời."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-23-030",
+      "title": "Định lượng sai lệch đơn vị Mars Climate Orbiter và hệ số tăng áp suất khí quyển",
+      "modelType": "newtonian",
+      "formulaLatex": "1\\text{ lbf}\\cdot\\text{s} = 4{,}44822\\text{ N}\\cdot\\text{s}, \\quad \\frac{q_2}{q_1} = \\exp\\left(\\frac{h_1-h_2}{H}\\right)",
+      "steps": [
+        {
+          "label": "Bước 1: Tỷ lệ sai lệch mỗi xung lực xả mô men khi nhầm lbf-s thành N-s",
+          "expression": "Sai số = 4,44822 lần (bỏ sót 1-1/4,44822)",
+          "result": "77,5% xung lượng thực tế bị tính thiếu",
+          "note": "Tích lũy trong 9 tháng làm điểm cận hành tinh tụt từ ~226 km xuống còn ~57 km"
+        },
+        {
+          "label": "Bước 2: Mức tăng áp suất động khí quyển từ độ cao 150 km xuống 57 km (H ~ 11 km)",
+          "expression": "q_57 / q_150 = exp((150-57) / 11)",
+          "result": "Gấp khoảng 4.690 lần",
+          "note": "Tàu chịu tải khí động và nhiệt vượt xa giới hạn kết cấu thiết kế"
+        }
+      ],
+      "uncertaintyRange": "Độ cao quỹ đạo thực tế ước tính khoảng 57 km theo báo cáo điều tra của Ủy ban NASA JPL năm 1999; ngưỡng chịu nhiệt khí quyển tối thiểu là khoảng 80 đến 85 km.",
+      "independentCheck": "Kiểm chứng báo cáo chính thức NASA Mars Climate Orbiter Mishap Investigation Board (1999): nguyên nhân gốc rễ là không quy đổi đơn vị Anh sang hệ mét tại giao diện phần mềm mặt đất và thiếu kiểm tra hệ thống đầu cuối."
+    },
+    "heroAssetId": "diag-wi-112-tsiolkovsky-ssto-vs-staging",
+    "visualAssetIds": ["diag-wi-112-tsiolkovsky-ssto-vs-staging", "diag-wi-094-gps-relativity-drift"],
+    "videoIds": ["w4FCkbPykdQ", "aKwJayXTZUs"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-10",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem tầm quan trọng của chuẩn hóa dung sai, đơn vị đo và kiểm soát chất lượng kỹ thuật."
+      },
+      {
+        "lessonId": "les-dd-20-02",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cách biểu diễn bit số nguyên, số thực và rủi ro tràn hay sai số số học trong máy tính."
+      },
+      {
+        "lessonId": "les-22-14",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ lực đẩy tên lửa và kiểm soát quỹ đạo chính xác trong môi trường chân không."
+      },
+      {
+        "lessonId": "les-20-05",
+        "relation": "contrasts_case",
+        "noteVi": "Tìm hiểu vai trò của hệ kiểu tĩnh trong trình biên dịch giúp phát hiện sai lệch loại dữ liệu sớm."
+      }
+    ],
+    "aliases": [
+      "su co mars climate orbiter sai don vi",
+      "loi tran bo dem ariane 5 tau vu tru",
+      "nham lbf-s va n-s nasa"
+    ],
+    "tags": ["Mars Climate Orbiter", "Ariane 5", "sai đơn vị", "tràn số", "kỹ thuật hệ thống", "tàu vũ trụ"],
+    "claimIds": ["clm-wi-23-030-a", "clm-wi-23-030-b"],
+    "sourceIds": ["src-nasa-solar-system", "src-nist-constants", "src-wi-09"],
+    "lastReviewedDate": "2026-12-06"
+  }
+]

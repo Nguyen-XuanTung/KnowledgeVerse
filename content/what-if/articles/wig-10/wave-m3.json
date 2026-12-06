@@ -1,0 +1,1462 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-10-021",
+    "slug": "neu-song-am-cuong-do-sieu-lon-195-db-no-ra-ngoai-khong-khi",
+    "question": "Nếu sóng âm cường độ siêu lớn 195 dB nổ ra ngoài không khí?",
+    "groupId": "wig-10",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-22", "dom-06"],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Kịch bản vật lý cực đoan vượt trần tuyến tính 194,1 dB của khí quyển 1 atm",
+    "hypothesisSummary": "Giả định một nguồn năng lượng khổng lồ phát ra dao động áp suất đạt mức cường độ âm danh nghĩa 195 dB SPL (theo thang tham chiếu p0 = 20 uPa) ngay trong bầu khí quyển Trái Đất ở mực nước biển có áp suất tĩnh chuẩn 1 atm (101.325 Pa).",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Sóng âm 195 dB vẫn dao động hình sin đối xứng như tiếng loa lớn hơn bình thường?",
+        "verdictVi": "Không xảy ra: từ mức đỉnh vượt 191,1 dB, đáy sóng bị chặn cứng ở chân không 0 Pa nên dạng sóng biến dạng hoàn toàn thành sóng xung kích phi tuyến.",
+        "isPlausible": false
+      },
+      {
+        "label": "Không thể tồn tại sóng âm tuyến tính liên tục có áp suất hiệu dụng RMS vượt 194,1 dB ở mực nước biển 1 atm?",
+        "verdictVi": "Đúng: ở 194,1 dB, áp suất RMS bằng đúng 101.325 Pa (1 atm); riêng tại 194 dB, RMS đã đạt 100237 Pa và áp suất đỉnh đạt 141757 Pa.",
+        "isPlausible": true
+      },
+      {
+        "label": "Phần áp suất nén vọt lên hơn 2,5 atm còn mặt sóng di chuyển nhanh hơn tốc độ âm thanh chuẩn 343 m/s?",
+        "verdictVi": "Đúng: sóng chuyển thành sóng nổ xung kích siêu thanh dốc đứng, nung nóng và nén dập tức thời lớp khí phía trước.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Nguồn phát giải phóng dao động cơ học có mức cường độ âm danh nghĩa 195 dB SPL trong không khí tự do."
+      ],
+      "unchanged": [
+        "Giữ nguyên áp suất khí quyển nền 1 atm (101.325 Pa), ngưỡng nghe tham chiếu p0 = 20 uPa và phương trình trạng thái khí lý tưởng của không khí."
+      ],
+      "parameters": [
+        {
+          "name": "Áp suất khí quyển nền 1 atm",
+          "symbol": "P_atm",
+          "value": "101.325",
+          "unit": "Pa",
+          "basis": "measured",
+          "sourceId": "src-nist-constants"
+        },
+        {
+          "name": "Ngưỡng giới hạn tuyến tính (RMS / Đỉnh) ở 1 atm",
+          "symbol": "SPL_max",
+          "value": "194.1 / 191.1",
+          "unit": "dB",
+          "basis": "derived",
+          "uncertainty": "tại 194 dB đạt 100237 Pa RMS và 141757 Pa đỉnh",
+          "sourceId": "src-wi-42"
+        },
+        {
+          "name": "Áp suất RMS và đỉnh danh nghĩa tại 195 dB",
+          "symbol": "p_195",
+          "value": "112.468 / 159.054",
+          "unit": "Pa",
+          "basis": "derived",
+          "sourceId": "src-wi-15"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định nghĩa thang decibel áp suất âm SPL = 20 log10(p_rms / 20 uPa)",
+      "Giới hạn chân không tuyệt đối P_abs >= 0 Pa gây xén đáy sóng sin (clipping)",
+      "Độ dốc hóa mặt sóng phi tuyến (wave steepening) tạo sóng xung kích Rankine Hugoniot"
+    ],
+    "shortAnswer": "Ở ngoài trời mực nước biển, 195 dB không còn là một âm thanh thông thường mà thực chất là một vụ nổ sóng xung kích. Sóng âm là dao động áp suất cộng thêm rồi trừ bớt quanh nền khí quyển 101.325 Pa (1 atm). Khi biên độ đỉnh chạm bằng đúng 101.325 Pa ở 191,1 dB, pha kéo giãn đã hút không khí tụt sát xuống chân không tuyệt đối 0 Pa.\n\nTại mốc 194 dB, áp suất RMS đạt 100237 Pa và biên độ đỉnh vọt lên 141757 Pa, sát ngưỡng chuẩn 194.1 / 191.1 dB của khí quyển. Vì áp suất không thể âm hơn chân không, sóng 195 dB bị xén phẳng đáy ở 0 Pa và dồn toàn bộ năng lượng thành vách xung kích nén khí cực mạnh, làm rách màng nhĩ và dập phổi ngay lập tức.",
+    "quickLayer": "Trong mô phỏng âm học khí quyển 1 atm, hai con số then chốt đánh dấu ranh giới giữa âm thanh và vụ nổ là 194.1 / 191.1 dB. Ở 191,1 dB, biên độ đỉnh đạt 1 atm nên đáy sóng vừa chạm chân không 0 Pa; còn ở 194,1 dB, bản thân áp suất hiệu dụng RMS đã ngang bằng toàn bộ áp suất khí quyển 101.325 Pa.\n\nTại mức 194 dB, áp suất RMS là 100237 Pa và áp suất đỉnh là 141757 Pa. Khi đẩy tiếp lên 195 dB, đỉnh sóng nén lên trên 2,5 atm trong khi đáy sóng bị kẹp cứng ở 0 Pa. Sự chênh lệch tốc độ giữa đỉnh nóng nén và đáy loãng khiến mặt sóng dựng đứng thành sóng xung kích siêu thanh.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn tạo sóng trên một mặt hồ sâu 1 mét: nếu biên độ sóng chỉ 10 cm, đỉnh cao thêm 10 cm và đáy trũng xuống 10 cm đều tăm tắp hình sin. Nhưng nếu bạn cố đẩy biên độ sóng sâu hơn 1 mét, đáy sóng sẽ chạm cứng vào nền đá đáy hồ và không thể lún sâu thêm nữa.\n\nTrong không khí 1 atm, lớp khí quyển dày 101.325 Pa chính là độ sâu mặt hồ, còn chân không tuyệt đối 0 Pa là đáy hồ không thể vượt qua.",
+      "mechanism": "Sóng âm lan truyền bằng chuỗi nén và giãn liên tiếp của phân tử khí quanh áp suất cân bằng 101.325 Pa. Theo công thức SPL = 20 x log10(p_rms / 20 uPa), cứ tăng 20 dB thì áp suất âm tăng 10 lần. Ở 194 dB, áp suất hiệu dụng là 100237 Pa và biên độ đỉnh hình sin là 141757 Pa.\n\nKhi biên độ vượt ngưỡng chuẩn 194.1 / 191.1 dB lên tới 195 dB (đỉnh danh nghĩa gần 159.054 Pa), pha giãn nở chạm trần 0 Pa (xén đáy) còn pha nén đẩy áp suất tuyệt đối lên hơn 260.000 Pa. Vùng khí bị nén cực mạnh nóng lên đột ngột nên truyền nhanh hơn phần đuôi sóng, ép mặt sóng thành tường xung kích.",
+      "consequences": "Khác với sóng âm thường truyền đẳng hướng ở 343 m/s, sóng xung kích 195 dB có dạng xung chữ N (sóng nổ) lao đi nhanh hơn tốc độ âm thanh và mang theo luồng gió tống cực mạnh. Năng lượng tiêu tán nhanh thành nhiệt và phá hủy kết cấu thay vì truyền đi dưới dạng nốt nhạc.\n\nGần tâm phát sóng 195 dB, màng nhĩ bị thủng tức thì ở ngưỡng ~160 dB, cửa kính bị thổi tung và chênh lệch áp suất đột ngột cỡ hơn 1 atm gây chấn thương phổi, xuất huyết nội tạng và tử vong tương đương đứng cạnh đầu đạn nổ hoặc bệ phóng tên lửa hạng nặng.",
+      "surprisingFinding": "Có thể đo được những vụ nổ hạt nhân hay núi lửa Krakatoa có cường độ tương đương 200 đến 270 dB nếu quy đổi năng lượng xung áp dương, nhưng tất cả đều là sóng xung kích một chiều chứ không phải sóng âm sin; chỉ trong môi trường nước hoặc thép (nơi nền nén lớn hơn khí quyển hàng nghìn lần) sóng âm sin mới vượt xa mốc 194 dB."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Với áp suất tham chiếu chuẩn $p_0 = 20\\,\\mu\\text{Pa}$, áp suất hiệu dụng của sóng sin ở mức $\\text{SPL}$ là $p_{\\text{rms}} = p_0 \\cdot 10^{\\text{SPL}/20}$ và biên độ đỉnh là $p_{\\text{peak}} = \\sqrt{2}\\, p_{\\text{rms}}$. Đặt $p_{\\text{peak}} = P_{\\text{atm}} = 101.325\\text{ Pa}$ thu được ngưỡng bắt đầu xén đáy là $\\text{SPL}_{\\text{peak}} = 20\\log_{10}(101.325/(\\sqrt{2}\\cdot 2\\times 10^{-5})) \\approx 191{,}08\\text{ dB}$ ($191{,}1\\text{ dB}$).\n\nĐặt $p_{\\text{rms}} = P_{\\text{atm}}$ thu được ngưỡng $\\text{SPL}_{\\text{rms}} = 20\\log_{10}(101.325/(2\\times 10^{-5})) \\approx 194{,}09\\text{ dB}$ ($194{,}1\\text{ dB}$). Tại $194{,}0\\text{ dB}$ (sim-wi-84), $p_{\\text{rms}} = 100.237\\text{ Pa}$ và $p_{\\text{peak}} = 141.757\\text{ Pa}$. Lên $195\\text{ dB}$, $p_{\\text{rms}} \\approx 112.468\\text{ Pa}$ và $p_{\\text{peak}} \\approx 159.054\\text{ Pa}$. Lúc này tốc độ cục bộ của pha nén tăng theo $c + \\frac{\\gamma+1}{2}u$, làm sóng dốc đứng thành gián đoạn Rankine Hugoniot với số Mach xung kích $M_s > 1$.",
+      "sensitivityAndEdgeCases": "Nếu đưa cùng nguồn 195 dB lên đỉnh Everest (áp suất nền chỉ khoảng 33.700 Pa, tức 1/3 atm), ngưỡng xén đáy chân không tụt giảm $20\\log_{10}(3) \\approx 9{,}5\\text{ dB}$ xuống còn khoảng $181{,}5\\text{ dB}$ (đỉnh) và $184{,}5\\text{ dB}$ (RMS).\n\nNgược lại, dưới đáy biển hoặc trong lồng áp suất cao 10 atm (1 MPa), sóng âm tuyến tính có thể dao động đối xứng tới ngưỡng trên 214 dB trước khi xảy ra hiện tượng xâm thực chân không (cavitation).",
+      "alternativeScenarios": [
+        "Kịch bản trong nước biển (thủy âm học, quy chiếu $p_0 = 1\\,\\mu\\text{Pa}$ và áp suất chịu kéo/thủy tĩnh lớn): cá nhà táng phát xung định vị đạt tới khoảng 230 dB re 1 uPa tại 1 m mà nước không bị xé rách chân không ở độ sâu hàng trăm mét.",
+        "Kịch bản đứng ở bệ phóng tên lửa Saturn V (~204 dB tại vòi phun): ngoài khí quyển tự do sóng bị xén đáy thành xung kích nhiệt âm thanh, đòi hỏi bơm hàng trăm nghìn lít nước dập thanh để tiêu tán năng lượng xung kích bảo vệ thân tên lửa."
+      ],
+      "limitations": "Quy đổi decibel cho sóng xung kích trên 194 dB chỉ mang tính tương đương năng lượng đỉnh áp dương (overpressure) vì hàm phổ và biến dạng nhiệt động đã mất tính tuyến tính."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-10-021",
+      "title": "Tính áp suất RMS, áp suất đỉnh và ngưỡng 194.1 / 191.1 dB ở khí quyển 1 atm",
+      "modelType": "thermodynamic",
+      "formulaLatex": "p_{\\text{rms}} = 2\\times 10^{-5}\\cdot 10^{\\text{SPL}/20} \\quad ; \\quad p_{\\text{peak}} = \\sqrt{2}\\, p_{\\text{rms}}",
+      "steps": [
+        {
+          "label": "Bước 1: Ngưỡng chuẩn 1 atm theo RMS (194,1 dB) và biên độ đỉnh (191,1 dB) (sim-wi-84)",
+          "expression": "SPL_rms = 20 x log10(101325 / 2e-5) ; SPL_peak = 20 x log10(101325 / (sqrt(2) x 2e-5))",
+          "result": "194.1 / 191.1 dB",
+          "note": "Từ 191,1 dB pha giãn nở đã chạm 0 Pa; từ 194,1 dB toàn bộ áp suất hiệu dụng vượt 1 atm"
+        },
+        {
+          "label": "Bước 2: Áp suất tại mức 194,0 dB ngay sát trần khí quyển",
+          "expression": "p_rms = 2e-5 x 10^(194/20) ; p_peak = sqrt(2) x p_rms",
+          "result": "100237 Pa (RMS) và 141757 Pa (đỉnh)",
+          "note": "Khớp từng chữ số với giá trị đọc ra trong mô phỏng sim-wi-84"
+        },
+        {
+          "label": "Bước 3: Áp suất danh nghĩa khi đạt 195 dB ngoài không khí",
+          "expression": "p_rms(195) = 100237 x 10^(1/20) ; p_peak(195) = 141757 x 10^(1/20)",
+          "result": "112.468 Pa (RMS) và 159.054 Pa (đỉnh)",
+          "note": "Đáy sóng bị xén phẳng tại 0 Pa và đỉnh vọt thành sóng xung kích siêu thanh"
+        }
+      ],
+      "uncertaintyRange": "Mốc 194,1 dB thay đổi khoảng +-0,5 dB theo biến động áp suất khí quyển thời tiết (96 đến 105 kPa) ở mực nước biển.",
+      "independentCheck": "Kiểm chứng qua mô phỏng sim-wi-84 cho kết quả chính xác ở 194 dB: 100237 Pa (RMS), 141757 Pa (đỉnh) và ngưỡng chuẩn 194.1 / 191.1 dB."
+    },
+    "heroAssetId": "diag-wi-130-acoustic-194db-shock-limit",
+    "visualAssetIds": ["diag-wi-130-acoustic-194db-shock-limit"],
+    "videoIds": ["qV4lR9EWGlY"],
+    "simulationId": "sim-wi-84",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại định nghĩa áp suất âm, cường độ sóng cơ học và thang đo logarit decibel."
+      },
+      {
+        "lessonId": "les-02-06",
+        "relation": "explains_mechanism",
+        "noteVi": "Liên hệ mô hình định lượng giới hạn áp suất khí quyển trong sim-wi-84."
+      },
+      {
+        "lessonId": "les-06-08",
+        "relation": "applies_principle",
+        "noteVi": "Hiểu cấu trúc màng nhĩ và giới hạn chịu lực cơ học của cơ quan thính giác."
+      }
+    ],
+    "aliases": [
+      "song am 195 db song xung kich",
+      "gioi han 194 db trong khong khi",
+      "xen day chan khong song am 1 atm"
+    ],
+    "tags": ["194 dB", "sóng xung kích", "áp suất 1 atm", "âm học phi tuyến", "decibel"],
+    "claimIds": ["clm-wi-10-021-a", "clm-wi-10-021-b"],
+    "sourceIds": ["src-wi-42", "src-wi-15", "src-nist-constants"],
+    "cautionNotice": "Cảnh báo an toàn thính giác và chấn thương khí áp: Âm thanh trên 140 dB gây đau nhức và rách màng nhĩ tức thì; ngưỡng sóng xung kích trên 191 đến 195 dB có tính sát thương cao như vụ nổ gây vỡ phổi và tổn thương nội tạng, tuyệt đối không tiếp xúc hoặc thử nghiệm nguồn phát âm công suất lớn không có thiết bị bảo hộ chuyên dụng.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-10-022",
+    "slug": "neu-tren-sao-hoa-hai-phi-hanh-gia-bo-mu-noi-chuyen-voi-nhau",
+    "question": "Nếu trên Sao Hỏa (khí quyển CO2 loãng 0,6%), hai phi hành gia bỏ mũ nói chuyện với nhau?",
+    "groupId": "wig-10",
+    "primaryDomainId": "dom-01",
+    "secondaryDomainIds": ["dom-02", "dom-06"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng giả định sinh tồn tức thời để phân tích âm học trong khí quyển Sao Hỏa",
+    "hypothesisSummary": "Giả định bỏ qua tác động tử vong tức thì của áp suất cực thấp (~610 Pa, bằng 0,6% Trái Đất) và thiếu oxy lên cơ thể người, để khảo sát cách giọng nói lan truyền qua bầu khí quyển 95% CO2 trên bề mặt Sao Hỏa.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Giọng nói trên Sao Hỏa nghe to rõ và vang xa hệt như trên Trái Đất vì vẫn có bầu khí quyển?",
+        "verdictVi": "Không xảy ra: trở kháng âm học nhỏ hơn khoảng 100 lần làm giọng nói yếu đi cỡ 20 dB và bị hấp thụ cực mạnh, khó nghe quá vài mét.",
+        "isPlausible": false
+      },
+      {
+        "label": "Âm cao trên 240 Hz truyền nhanh hơn âm trầm dưới 240 Hz tới khoảng 10 m/s (~250 m/s so với ~240 m/s)?",
+        "verdictVi": "Đúng: cơ chế hồi phục dao động phân tử CO2 bị đóng băng ở tần số cao khiến Sao Hỏa có hai tốc độ âm thanh khác nhau.",
+        "isPlausible": true
+      },
+      {
+        "label": "Cởi mũ bảo hộ trên Sao Hỏa là hoàn toàn khả thi nếu phi hành gia nín thở vài phút?",
+        "verdictVi": "Không xảy ra: áp suất 610 Pa thấp hơn nhiều giới hạn Armstrong (6.250 Pa) gây mất ý thức sau 10 đến 15 giây và tử vong trong 1 đến 2 phút.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả định phi hành gia không bị ngạt, sôi dịch cơ thể hay chấn thương giảm áp trong vài giây cởi mũ bảo hộ để thanh quản và màng nhĩ hoạt động thuần cơ học."
+      ],
+      "unchanged": [
+        "Giữ nguyên thành phần khí quyển Sao Hỏa (~95% CO2), áp suất bề mặt ~610 Pa (0,6% khí quyển Trái Đất), nhiệt độ ~210 đến 240 K và cơ chế hồi phục dao động phân tử CO2."
+      ],
+      "parameters": [
+        {
+          "name": "Áp suất khí quyển bề mặt Sao Hỏa",
+          "symbol": "P_Mars",
+          "value": "~ 610",
+          "unit": "Pa",
+          "basis": "measured",
+          "uncertainty": "dao động từ 400 đến 870 Pa theo độ cao và mùa đóng băng CO2",
+          "sourceId": "src-nasa-solar-system"
+        },
+        {
+          "name": "Tốc độ âm thanh tần thấp (< 240 Hz) trên Sao Hỏa",
+          "symbol": "c_low",
+          "value": "~ 240",
+          "unit": "m/s",
+          "basis": "measured",
+          "sourceId": "src-nasa-science"
+        },
+        {
+          "name": "Tốc độ âm thanh tần cao (> 240 Hz) trên Sao Hỏa",
+          "symbol": "c_high",
+          "value": "~ 250",
+          "unit": "m/s",
+          "basis": "measured",
+          "sourceId": "src-nasa-science"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Trở kháng âm học đặc trưng Z = rho x c quyết định hiệu suất ghép nối năng lượng từ dây thanh quản ra không khí",
+      "Sự tán sắc vận tốc âm thanh theo tần số trong khí CO2 loãng (vận tốc cân bằng 240 m/s vs đóng băng dao động 250 m/s)",
+      "Hấp thụ hồi phục phân tử CO2 làm suy hao cực mạnh dải tần cao trên 1 kHz"
+    ],
+    "shortAnswer": "Nếu bỏ qua việc con người sẽ mất ý thức chỉ sau vài giây trong môi trường gần chân không này, cuộc trò chuyện trên Sao Hỏa sẽ cực kỳ kỳ lạ và khó nghe. Vì mật độ khí CO2 chỉ bằng khoảng 0,6% đến 1,5% không khí Trái Đất, giọng nói thoát ra bị yếu đi cỡ 20 dB (nhỏ hơn hàng trăm lần về cường độ) và âm cao tắt lịm nhanh chóng, khiến hai người đứng cách quá 4 đến 5 mét hầu như không nghe thấy nhau.\n\nĐặc biệt hơn, dữ liệu từ tàu tự hành Perseverance chứng minh Sao Hỏa có hai tốc độ âm thanh: âm trầm dưới 240 Hz chạy khoảng 240 m/s còn âm cao chạy khoảng 250 m/s. Ở cự ly xa vài chục mét, âm cao đến tai sớm hơn âm trầm vài mili giây làm câu nói bị tách lớp méo tiếng.",
+    "quickLayer": "Trên Sao Hỏa, ba yếu tố âm học cùng lúc phá hỏng giao tiếp bằng giọng nói. Thứ nhất, khí quyển siêu loãng (610 Pa) có trở kháng âm học thấp hơn Trái Đất khoảng 100 lần nên dây thanh quản gần như đánh vào khoảng không, truyền được rất ít năng lượng âm.\n\nThứ hai, phân tử CO2 hấp thụ mạnh các sóng âm tần số cao trên 1 kHz khiến tiếng nói nghe đục, nghẹt và mất hết phụ âm sắc nét. Thứ ba, tốc độ âm tăng nhảy bậc từ ~240 m/s lên ~250 m/s qua ngưỡng 240 Hz gây hiện tượng âm thanh tự tách pha theo cao độ.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn vung vợt cầu lông đánh vào một quả bóng bàn siêu nhẹ thay vì quả cầu bình thường, hoặc cố hét lên ở độ cao ngoài tầm máy bay phản lực: cổ họng vẫn rung nhưng không khí xung quanh quá loãng để đẩy thành sóng âm mạnh.\n\nTrên Sao Hỏa, mọi âm thanh bình thường ở Trái Đất đều như bị bọc qua một chiếc chăn bông dày: âm lượng tụt thảm hại, phần tiếng trong trẻo biến mất sớm và chỉ còn tiếng ù trầm rì rầm.",
+      "mechanism": "Thí nghiệm micro SuperCam của NASA trên tàu Perseverance năm 2021 đến 2022 đã thu trực tiếp âm thanh trên Sao Hỏa và xác nhận một hiện tượng vật lý hiếm gặp gọi là tán sắc hồi phục dao động phân tử. Phân tử CO2 có cấu trúc thẳng ba nguyên tử với các bậc tự do dao động uốn cần thời gian va chạm tương đối lâu mới kịp trao đổi nhiệt với sóng âm trong khí loãng.\n\nVới âm trầm (<240 Hz), chu kỳ sóng đủ dài để phân tử CO2 trao đổi năng lượng đầy đủ nên hệ số đoạn nhiệt là ~1,29 và tốc độ âm đạt ~240 m/s. Với âm cao (>240 Hz), sóng dao động quá nhanh khiến bậc dao động phân tử bị đóng băng, hệ số đoạn nhiệt tăng lên ~1,40 và âm thanh vọt lên ~250 m/s.",
+      "consequences": "Nếu ai đó thử đứng cách bạn 60 mét và vỗ tay hay cất tiếng, dải tần cao (250 m/s) sẽ chạm tai trước dải tần trầm (240 m/s) khoảng 10 mili giây, tạo cảm giác âm thanh bị trượt nhẹ. Tuy nhiên trên thực tế, phần âm cao đó đã bị phân tử CO2 hấp thụ tiêu tán gần như sạch sẽ trước khi đi hết 15 mét.\n\nNgoài ra, do khí CO2 nặng hơn không khí Trái Đất (44 g/mol so với 29 g/mol) nhưng tốc độ âm thanh chậm hơn (~240 m/s so với 343 m/s), tần số cộng hưởng của khoang miệng và thanh quản bị hạ thấp hẳn, khiến giọng nói nghe trầm khàn như phát qua loa rè ở âm lượng thì thầm.",
+      "surprisingFinding": "Trước khi tàu Perseverance đặt micro lên bề mặt Sao Hỏa, nhiều người nghĩ Sao Hỏa im lặng như Mặt Trăng; thực tế nó vẫn có tiếng gió thổi, tiếng cánh quạt trực thăng Ingenuity (ở 84 Hz) và thậm chí hai dải tốc độ âm thanh song hành chưa từng thấy trong đời sống trên Trái Đất."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Trở kháng âm học đặc trưng của môi trường là $Z = \\rho c$. Trên Trái Đất ở $20^\\circ\\text{C}$, $\\rho_E \\approx 1{,}20\\text{ kg/m}^3$ và $c_E \\approx 343\\text{ m/s}$ cho $Z_E \\approx 412\\text{ Pa}\\cdot\\text{s/m}$. Trên Sao Hỏa ($P \\approx 610\\text{ Pa}$, $T \\approx 215\\text{ K}$, $M_{\\text{CO}_2} = 44\\text{ g/mol}$), mật độ khí chỉ đạt $\\rho_M = \\frac{PM}{RT} \\approx 0{,}015\\text{ kg/m}^3$, với $c_M \\approx 240\\text{ m/s}$ cho $Z_M \\approx 3{,}6\\text{ Pa}\\cdot\\text{s/m}$, tức nhỏ hơn Trái Đất hơn $110$ lần.\n\nCông suất âm bức xạ từ nguồn vận tốc không đổi tỷ lệ thuận với $Z$, nên mức cường độ âm suy giảm ngay tại miệng khoảng $10\\log_{10}(Z_M/Z_E) \\approx -20{,}6\\text{ dB}$ (thực tế cộng hưởng thanh quản trong khí loãng còn làm lệch thêm vài dB). Về tán sắc, thời gian hồi phục dao động $\\tau_{\\text{vib}}$ của $\\text{CO}_2$ ở $610\\text{ Pa}$ tạo tần số chuyển tiếp $f_c = \\frac{1}{2\\pi\\tau_{\\text{vib}}} \\approx 240\\text{ Hz}$: dưới $f_c$ ta có $c_0 = \\sqrt{\\gamma_0 R_{\\text{sp}} T} \\approx 240\\text{ m/s}$, còn trên $f_c$ ta có $c_\\infty = \\sqrt{\\gamma_\\infty R_{\\text{sp}} T} \\approx 250\\text{ m/s}$.",
+      "sensitivityAndEdgeCases": "Khi nhiệt độ mặt đất Sao Hỏa biến thiên mạnh từ $-100^\\circ\\text{C}$ ban đêm lên $0^\\circ\\text{C}$ giữa trưa nắng gần xích đạo, vận tốc âm thanh tại chỗ dao động theo $\\sqrt{T_K}$ khoảng $20\\%$ (từ ~210 m/s lên ~260 m/s).\n\nNgược lại, độ ẩm hơi nước cực thấp (<0,03%) khiến phân tử CO2 thiếu chất xúc tác đẩy nhanh trao đổi dao động, càng kéo tần số chuyển tiếp xuống dải nghe được của giọng nói người.",
+      "alternativeScenarios": [
+        "Kịch bản hai phi hành gia chạm mũ bảo hộ vào nhau trong khi mất bộ đàm: rung động cơ học truyền trực tiếp qua vỏ kính polycarbonate và khung mũ kim loại rắn (~2.000 đến 5.000 m/s) giúp hai người nghe rõ mồn một mà không cần không khí Sao Hỏa.",
+        "Kịch bản sống trong vòm khí quyển Sao Hỏa được điều áp 1 atm bằng 100% không khí chuẩn: mọi định luật âm thanh trở về bình thường như trên Trái Đất, không còn hiện tượng hai tốc độ âm thanh."
+      ],
+      "limitations": "Ở áp suất 610 Pa, dây thanh quản người cũng thay đổi biên độ rung và tần số cơ bản do thiếu tải khí nén phổi và giảm phản hồi màng nhĩ."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-10-022",
+      "title": "Tính suy hao trở kháng âm thanh và độ lệch thời gian đến giữa âm cao với âm trầm trên Sao Hỏa",
+      "modelType": "counterfactual_bounds",
+      "formulaLatex": "Z = \\rho c \\quad ; \\quad \\Delta t = d\\left(\\frac{1}{c_{\\text{low}}}-\\frac{1}{c_{\\text{high}}}\\right)",
+      "steps": [
+        {
+          "label": "Bước 1: So sánh trở kháng âm học Z của Sao Hỏa và Trái Đất",
+          "expression": "Z_Mars / Z_Earth = (0,015 x 240) / (1,20 x 343)",
+          "result": "~ 0,0087 (yếu hơn ~114 lần, tức sụt -20,6 dB)",
+          "note": "Giọng nói bình thường 65 dB trên Trái Đất tụt ngay xuống ~44 dB khi mới rời miệng"
+        },
+        {
+          "label": "Bước 2: Độ trễ đến giữa âm cao (>240 Hz) và âm trầm (<240 Hz) ở cự ly 100 m",
+          "expression": "Delta_t = 100 m x (1/240 m/s − 1/250 m/s)",
+          "result": "~ 0,0167 giây (~ 16,7 ms)",
+          "note": "Âm cao 250 m/s chạm đích trước âm trầm 240 m/s gần 17 mili giây mỗi 100 m"
+        }
+      ],
+      "uncertaintyRange": "Độ suy hao thực tế thay đổi +-5 dB tùy nhiệt độ ngày đêm và tốc độ gió cuốn bụi làm tán xạ sóng âm.",
+      "independentCheck": "Khớp trực tiếp với dữ liệu đo thực địa từ micro SuperCam trên tàu Perseverance do NASA công bố (c_low ~240 m/s và c_high ~250 m/s qua mốc chuyển tiếp ~240 Hz)."
+    },
+    "heroAssetId": "diag-wi-023-sound-speed-medium",
+    "visualAssetIds": ["diag-wi-023-sound-speed-medium", "diag-wi-024-vacuum-sound"],
+    "videoIds": ["5_Pi9pYFV1E", "qV4lR9EWGlY"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-01-18",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Khám phá thành phần khí quyển hành tinh và cách áp suất, nhiệt độ chi phối tính chất vật lý bề mặt."
+      },
+      {
+        "lessonId": "les-02-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu mối liên hệ giữa mật độ môi trường, tốc độ âm thanh và trở kháng truyền sóng."
+      },
+      {
+        "lessonId": "les-06-02",
+        "relation": "contrasts_case",
+        "noteVi": "Đối chiếu sinh lý hô hấp áp suất 1 atm với ngưỡng gây thiếu oxy và sôi dịch ở khí quyển loãng."
+      }
+    ],
+    "aliases": [
+      "am thanh tren sao hoa",
+      "noi chuyen tren sao hoa bo mu",
+      "hai toc do am thanh sao hoa"
+    ],
+    "tags": ["Sao Hỏa", "khí quyển CO2", "tán sắc âm thanh", "Perseverance", "sinh tồn không gian"],
+    "claimIds": ["clm-wi-10-022-a", "clm-wi-10-022-b"],
+    "sourceIds": ["src-nasa-solar-system", "src-nasa-science", "src-wi-15"],
+    "cautionNotice": "Cảnh báo an toàn sinh mạng tuyệt đối: Khí quyển Sao Hỏa chỉ có áp suất ~610 Pa (0,6% Trái Đất) và 95% CO2 không có oxy thở; cởi mũ bảo hộ phi hành gia trên Sao Hỏa là hành động tử vong tức thì do thiếu oxy cấp tính (mất ý thức sau 10 đến 15 giây) và hiện tượng sôi bọt hơi nước dưới giới hạn Armstrong (6,25 kPa).",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-10-023",
+    "slug": "neu-toan-bo-dai-duong-deu-dan-am-thanh-ca-voi-o-lop-mat-am",
+    "question": "Nếu toàn bộ đại dương đều đóng vai trò dẫn âm thanh cá voi ở lớp mặt ấm?",
+    "groupId": "wig-10",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-10", "dom-11"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Cơ chế khúc xạ âm học đại dương đối chiếu lớp mặt ấm với kênh dẫn sóng sâu SOFAR",
+    "hypothesisSummary": "Khảo sát khả năng truyền âm đường dài của cá voi nếu cột nước mặt ấm (hoặc đại dương đồng nhiệt ấm từ mặt xuống đáy) phải gánh vai trò dẫn sóng, đối chiếu với kênh dẫn âm sâu SOFAR có thật ở độ sâu khoảng 1.000 mét.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Nếu sóng âm cá voi bị giữ sát lớp mặt ấm trên toàn đại dương, tiếng kêu sẽ truyền xa hơn hẳn dưới sâu?",
+        "verdictVi": "Không đúng: sóng bị bẻ ngược lên va đập liên tục vào mặt biển gồ ghề có sóng gió và bọt khí làm tán xạ, suy hao cực nhanh.",
+        "isPlausible": false
+      },
+      {
+        "label": "Trong đại dương thực tế, tia âm thanh bẻ cong về vùng có tốc độ truyền chậm nhất tại kênh SOFAR sâu khoảng 1.000 m?",
+        "verdictVi": "Đúng: nhờ định luật khúc xạ Snell, âm thanh lượn hình sin quanh trục ~1.480 m/s mà không bao giờ chạm mặt biển hay đáy bùn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Âm tần thấp 15 đến 40 Hz của cá voi xanh trong kênh SOFAR có thể đi hàng nghìn kilomet chỉ với suy giảm vài chục dB?",
+        "verdictVi": "Đúng: suy hao hấp thụ hóa học dưới 50 Hz chỉ cỡ 0,001 dB/km và lan truyền theo mặt trụ 1/r thay vì 1/r^2.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "So sánh kịch bản giả định lớp mặt ấm (hoặc toàn đại dương đồng nhiệt ấm) đóng vai trò dẫn âm trực tiếp với cấu trúc phân tầng nhiệt độ thực tế."
+      ],
+      "unchanged": [
+        "Giữ nguyên công thức tốc độ âm trong nước biển theo nhiệt độ, độ mặn, áp suất thủy tĩnh, định luật khúc xạ Snell và tần số phát âm của cá voi tấm sừng."
+      ],
+      "parameters": [
+        {
+          "name": "Tốc độ âm ở lớp mặt ấm (~20 đến 25 độ C)",
+          "symbol": "c_surf",
+          "value": "1.520 đến 1.540",
+          "unit": "m/s",
+          "basis": "measured",
+          "sourceId": "src-noaa-atmosphere"
+        },
+        {
+          "name": "Tốc độ âm cực tiểu tại trục kênh SOFAR (~1.000 m)",
+          "symbol": "c_min",
+          "value": "~ 1.480",
+          "unit": "m/s",
+          "basis": "measured",
+          "sourceId": "src-noaa-atmosphere"
+        },
+        {
+          "name": "Hệ số suy giảm hấp thụ của nước biển ở 20 Hz",
+          "symbol": "alpha_20",
+          "value": "~ 0,0005 đến 0,001",
+          "unit": "dB/km",
+          "basis": "measured",
+          "sourceId": "src-wi-15"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật khúc xạ Snell c(z) / cos(theta) = hằng số làm tia âm uốn về phía vùng vận tốc chậm",
+      "Cấu trúc tốc độ âm đại dương theo nhiệt độ giảm ở tầng nhiệt diện và áp suất tăng ở tầng sâu",
+      "Chuyển từ suy giảm hình cầu (1/r^2) sang suy giảm hình trụ (1/r) trong ống dẫn sóng"
+    ],
+    "shortAnswer": "Nếu toàn bộ đại dương dựa vào lớp mặt ấm để dẫn truyền âm thanh cá voi, mạng lưới liên lạc xuyên đại dương của chúng sẽ thu hẹp thảm hại. Ở tầng mặt ấm (tốc độ âm cao ~1.530 m/s), tia âm hoặc bị uốn chúi xuống đâm mất vào đáy biển, hoặc dội liên tục vào mặt sóng nhấp nhô đầy bọt khí và bị tán xạ tắt lịm chỉ sau vài chục kilomet.\n\nTrong tự nhiên, đại dương giữ tín hiệu cá voi đi hàng nghìn kilomet nhờ một đường hầm vô hình nằm tít ở độ sâu khoảng 1.000 mét gọi là kênh SOFAR. Tại đó tốc độ âm thanh tụt xuống mức chậm nhất (~1.480 m/s), bẻ cong mọi tia âm quay ngược lại trục kênh mà không bao giờ chạm mặt hay chạm đáy.",
+    "quickLayer": "Sóng âm trong nước truyền nhanh hơn khi nước ấm hơn hoặc khi áp suất sâu tăng cao. Gần mặt biển, nước ấm khiến âm chạy ~1.530 m/s; xuống sâu đến 1.000 mét, nhiệt độ tụt nhanh xuống ~4 độ C kéo tốc độ âm xuống đáy ~1.480 m/s; sâu hơn nữa nhiệt độ ổn định nhưng áp suất đè nặng lại đẩy tốc độ âm tăng vọt lên trên 1.550 m/s.\n\nTheo định luật khúc xạ Snell, tia âm luôn bẻ cong về phía vùng truyền chậm nhất. Nhờ vậy kênh SOFAR đóng vai trò như một sợi cáp quang tự nhiên khổng lồ cho tiếng hát cá voi.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung một đường chạy đua hình lòng máng trơn láng đặt lơ lửng giữa lưng chừng hồ bơi: mỗi lần viên bi trượt chếch lên mép trên hay mép dưới, độ dốc tự động đẩy viên bi lăn quay trở về rãnh giữa mà chẳng hề chạm vào thành bể nhám xì hay đáy bùn.\n\nKênh SOFAR chính là chiếc lòng máng vật lý làm từ nhiệt độ và áp suất nước biển, bảo vệ chùm sóng âm cá voi không bị văng lên mặt sóng hay đập xuống đáy đại dương.",
+      "mechanism": "Ở tầng hỗn hợp mặt biển ấm (hoặc giả sử toàn đại dương đồng nhiệt không có tầng nhiệt diện lạnh bên dưới), áp suất thủy tĩnh tăng đều theo độ sâu làm tốc độ âm tăng liên tục từ mặt xuống đáy (~+1,6 m/s mỗi 100 m). Theo định luật Snell, bất kỳ tia âm nào hướng xiên xuống dưới đều bị uốn cong ngược lên mặt biển, va vào sóng bạc đầu và lớp bọt khí gây mất năng lượng dữ dội.\n\nNgược lại, cấu trúc thực tế tạo ra cực tiểu tốc độ c_min ~ 1.480 m/s tại độ sâu 800 đến 1.200 m. Mọi tia âm phóng trong góc ±12 độ quanh trục kênh đều bị khúc xạ tuần hoàn lượn hình sin trong dải ống dẫn sóng rộng vài trăm mét giữa đại dương.",
+      "consequences": "Khi bị nhốt trong ống dẫn sóng SOFAR, năng lượng âm thanh chỉ tỏa rộng theo mặt trụ hai chiều (giảm tỷ lệ nghịch với khoảng cách r thay vì r^2), giúp tiết kiệm hàng chục decibel trên đường truyền xa.\n\nKết hợp với tần số cực trầm 15 đến 40 Hz của cá voi xanh và cá voi vây có độ hấp thụ phân tử nước cực nhỏ (~0,001 dB/km), một tiếng kêu đủ lớn có thể vượt suốt hàng nghìn kilomet từ bờ biển này sang bờ biển kia của Thái Bình Dương hoặc Đại Tây Dương.",
+      "surprisingFinding": "Trước khi GPS và vệ tinh xuất hiện trong Thế chiến II, các nhà khoa học hải dương đã tận dụng chính kênh SOFAR để thả một quả bom nhỏ xuống độ sâu ~1.000 m từ phao cứu sinh, giúp các trạm thủy âm cách đó hàng nghìn kilomet định vị chính xác vị trí phi công rơi xuống biển chỉ bằng sai lệch thời gian đến."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo công thức thực nghiệm Mackenzie cho vận tốc âm thanh trong nước biển, $c(T,S,z) \\approx 1448{,}96 + 4{,}591 T-5{,}304\\times 10^{-2} T^2 + 1{,}34(S-35) + 0{,}0163 z$. Tại bề mặt nhiệt đới ($T=25^\\circ\\text{C}, z=0$), $c \\approx 1.535\\text{ m/s}$; xuống tới $z = 1.000\\text{ m}$ ($T \\approx 4^\\circ\\text{C}$), hạng tử nhiệt độ kéo $c$ xuống cực tiểu $c_{\\text{min}} \\approx 1.482\\text{ m/s}$; xuống đáy $z = 5.000\\text{ m}$ ($T \\approx 2^\\circ\\text{C}$), hạng tử áp suất $0{,}0163 z$ đẩy $c$ lên $\\sim 1.540\\text{ m/s}$.\n\nTheo định luật Snell phân tầng, $\\frac{\\cos\\theta(z)}{c(z)} = \\frac{1}{c_{\\text{turn}}}$ (không đổi dọc theo một tia). Tia phát tại trục với góc $\\theta_0$ sẽ quay đầu ở độ sâu có $c_{\\text{turn}} = c_{\\text{min}}/\\cos\\theta_0$. Nếu $c_{\\text{surf}} \\approx 1.535\\text{ m/s}$, các tia có $|\\theta_0| < \\arccos(1482/1535) \\approx 15^\\circ$ bị bẫy trọn vẹn không chạm mặt biển.",
+      "sensitivityAndEdgeCases": "Nếu toàn bộ đại dương thực sự đẳng nhiệt ấm ở $25^\\circ\\text{C}$ từ mặt tới đáy, cực tiểu $1.000\\text{ m}$ biến mất hoàn toàn; khi đó $c(z)$ tăng đơn điệu theo áp suất ($+16{,}3\\text{ m/s}$ mỗi km), biến toàn biển thành một kênh bán dẫn sát mặt tương tự vùng biển cực Bắc Băng Dương ngày nay.\n\nTại biển vùng cực có lớp băng phủ nhám phía trên, sự phản xạ lặp đi lặp lại vào gầm băng khiến sóng âm tần trung suy hao gấp nhiều lần kênh SOFAR vĩ độ trung bình.",
+      "alternativeScenarios": [
+        "Kịch bản mùa đông vĩ độ trung bình khi tầng mặt nguội nhanh: lớp hỗn hợp sâu tạo thêm một ống dẫn sóng bề mặt mỏng (surface duct) dày 50 đến 100 m tạm thời giữ được âm tần cao trong vùng yên sóng, nhưng vỡ tan ngay khi có bão biển.",
+        "Kịch bản ô nhiễm tiếng ồn tàu thủy hiện đại (dải 20 đến 100 Hz) rò rỉ vào kênh SOFAR: tiếng chân vịt tàu container cũng lan truyền xa hàng nghìn kilomet trên cùng tần số với cá voi, thu hẹp bán kính giao tiếp tự nhiên của cá voi xuống chỉ còn vài phần mười trước đây."
+      ],
+      "limitations": "Mô hình giả định đáy biển phẳng và phân tầng ngang đồng nhất; trên thực tế các khối xoáy đại dương (mesoscale eddies), dòng hải lưu mạnh như Gulf Stream và núi ngầm làm cong lệch và cắt đứt cục bộ đường truyền SOFAR."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-10-023",
+      "title": "Tính góc bẫy tia âm và suy hao truyền xa qua kênh SOFAR sâu 1.000 m",
+      "modelType": "scaling",
+      "formulaLatex": "\\theta_{\\text{max}} = \\arccos\\!\\left(\\frac{c_{\\text{min}}}{c_{\\text{surf}}}\\right) \\quad ; \\quad TL_{\\text{SOFAR}}(r) \\approx 10\\log_{10}(r/r_0) + \\alpha r",
+      "steps": [
+        {
+          "label": "Bước 1: Góc phóng tối đa bị bẫy hoàn toàn không chạm mặt biển",
+          "expression": "theta_max = arccos(1480 m/s / 1530 m/s)",
+          "result": "~ +- 14,7 độ quanh trục ngang",
+          "note": "Toàn bộ chùm sóng nằm trong nón +-14,7 độ lượn sóng hình sin quanh độ sâu 1.000 m"
+        },
+        {
+          "label": "Bước 2: So sánh suy hao hình học ở cự ly 1.000 km (tần số 20 Hz)",
+          "expression": "Kênh SOFAR (10 log10(10^6) + 0,001 x 1000) vs Tỏa cầu tự do (20 log10(10^6))",
+          "result": "~ 61 dB (SOFAR) so với 120 dB (tỏa cầu tự do)",
+          "note": "Ống dẫn sóng SOFAR giữ lại năng lượng mạnh hơn gần một triệu lần ở khoảng cách 1.000 km"
+        }
+      ],
+      "uncertaintyRange": "Độ sâu trục SOFAR dao động từ ~600 m ở vĩ độ ôn đới tới ~1.200 m ở vùng nhiệt đới và gần 0 m tại vùng cực.",
+      "independentCheck": "Kiểm chứng thực nghiệm: thí nghiệm Heard Island Feasibility Test năm 1991 phát tín hiệu âm 57 Hz vào kênh SOFAR ở Ấn Độ Dương đã được các trạm thủy âm tại bờ Tây và bờ Đông Bắc Mỹ thu nhận cách hơn 16.000 km."
+    },
+    "heroAssetId": "diag-wi-023-sound-speed-medium",
+    "visualAssetIds": ["diag-wi-023-sound-speed-medium", "diag-wi-070-lightning-sound-speed"],
+    "videoIds": ["qV4lR9EWGlY"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Xem lại tốc độ âm thanh trong nước và cách sóng cơ lan truyền theo mặt sóng."
+      },
+      {
+        "lessonId": "les-02-05",
+        "relation": "explains_mechanism",
+        "noteVi": "Vận dụng định luật khúc xạ Snell giải thích vì sao tia sóng uốn cong khi vận tốc thay đổi theo độ sâu."
+      },
+      {
+        "lessonId": "les-10-08",
+        "relation": "applies_principle",
+        "noteVi": "Khảo sát cấu trúc độ sâu đại dương và sự cản trở của dãy núi ngầm đối với dòng chảy và âm học."
+      }
+    ],
+    "aliases": [
+      "kenh sofar am thanh ca voi",
+      "song am ca voi truyen hang nghin km",
+      "khuc xa am thanh trong dai duong"
+    ],
+    "tags": ["kênh SOFAR", "âm học đại dương", "cá voi", "khúc xạ Snell", "sóng dẫn"],
+    "claimIds": ["clm-wi-10-023-a", "clm-wi-10-023-b"],
+    "sourceIds": ["src-noaa-atmosphere", "src-wi-15", "src-wi-42"],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-10-024",
+    "slug": "neu-am-thanh-va-dap-bua-vao-dau-thanh-ray-dai-5-km",
+    "question": "Nếu âm thanh va đập búa vào đầu thanh ray dài 5 km?",
+    "groupId": "wig-10",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-22", "dom-03"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Truyền sóng đàn hồi trong chất rắn thép đối chiếu với không khí trên cự ly 5 km",
+    "hypothesisSummary": "Giả định một người dùng búa tạ gõ mạnh một nhát vào đầu một thanh ray thép liên tục thẳng dài đúng 5 km (5.000 mét) trong không khí 20 độ C, và ở đầu bên kia có người đo âm thanh truyền qua thép cũng như qua không khí.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 5,
+    "readingMinutesDeep": 10,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Tiếng búa gõ truyền qua thanh thép tới đầu bên kia trước tiếng trong không khí hơn 13 giây?",
+        "verdictVi": "Đúng: sóng nén thép chạy ~5.960 m/s chỉ mất ~0,84 giây, trong khi tiếng qua không khí 343 m/s mất tới 14,58 giây (trễ sau 13,74 giây).",
+        "isPlausible": true
+      },
+      {
+        "label": "Đứng cách xa 5 km ngoài trời yên tĩnh vẫn nghe rõ tiếng búa đập qua không khí to ngang tiếng gõ qua thanh thép?",
+        "verdictVi": "Không đúng: sóng cầu trong không khí bị suy giảm theo bình phương khoảng cách (-74 dB ở 5 km) cộng hấp thụ khí quyển nên gần như tắt hẳn, còn thanh ray dẫn sóng 1 chiều.",
+        "isPlausible": false
+      },
+      {
+        "label": "Âm thanh trong thép truyền nhanh gấp ~17,4 lần không khí là nhờ các nguyên tử sắt nằm sát nhau hơn?",
+        "verdictVi": "Đúng một phần nhưng chưa đủ: yếu tố quyết định là độ cứng đàn hồi (mô đun Young 200 GPa) cực lớn vượt trội so với tỷ trọng tăng thêm.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thanh ray thép được hàn liên tục liền khối dài 5.000 mét không có khe hở mối nối cắt đứt sóng đàn hồi."
+      ],
+      "unchanged": [
+        "Giữ nguyên tính chất đàn hồi của thép (vận tốc sóng dọc khối ~5.960 m/s, mật độ 7.850 kg/m^3) và không khí khô 20 độ C (vận tốc âm 343 m/s)."
+      ],
+      "parameters": [
+        {
+          "name": "Chiều dài thanh ray thép",
+          "symbol": "L",
+          "value": "5.000",
+          "unit": "m",
+          "basis": "assumed"
+        },
+        {
+          "name": "Vận tốc sóng dọc trong thép",
+          "symbol": "c_steel",
+          "value": "5.960",
+          "unit": "m/s",
+          "basis": "measured",
+          "uncertainty": "tốc độ sóng dọc thanh mảnh sqrt(E/rho) xấp xỉ 5.050 m/s",
+          "sourceId": "src-wi-15"
+        },
+        {
+          "name": "Thời gian truyền 5 km trong thép vs không khí",
+          "symbol": "t_steel / t_air",
+          "value": "0,84 / 14,58",
+          "unit": "giây",
+          "basis": "derived",
+          "sourceId": "src-wi-15"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Vận tốc sóng dọc đàn hồi trong môi trường tỷ lệ căn bậc hai mô đun đàn hồi chia khối lượng riêng",
+      "Ống dẫn sóng một chiều trong thanh rắn so với tỏa năng lượng hình cầu 1/r^2 trong khí quyển",
+      "Sự tách xung đa chế độ (sóng dọc, sóng cắt và sóng uốn phân tán) trong thanh kết cấu"
+    ],
+    "shortAnswer": "Nếu gõ búa vào đầu thanh ray dài 5 km, hai tín hiệu sẽ tách nhau một khoảng thời gian đáng kinh ngạc. Sóng nén truyền dọc theo tinh thể thép với tốc độ khoảng 5.960 m/s sẽ lao tới đầu bên kia chỉ sau khoảng 0,84 giây, nhanh hơn cả một cái chớp mắt.\n\nTrong khi đó, tiếng búa truyền qua không khí ở tốc độ 343 m/s phải lê lết suốt 14,58 giây mới tới nơi, tức chậm hơn tới hơn 13,7 giây. Hơn nữa, ở cự ly 5 km, tiếng qua không khí đã tản mát yếu ớt đến mức gần như tắt ngấm, còn xung âm dẫn dọc theo thanh thép vẫn giữ lại phần lớn năng lượng để gõ rõ vào đầu thu.",
+    "quickLayer": "Tốc độ âm thanh không phụ thuộc vào độ nhẹ của môi trường mà phụ thuộc vào tỷ số giữa độ cứng đàn hồi và khối lượng riêng: thép đặc gấp hơn 6.500 lần không khí, nhưng độ cứng chống nén lại cao gấp hàng triệu lần nên sóng truyền nhanh gấp hơn 17 lần.\n\nTại mốc 5 km, thời gian truyền qua thép chỉ là 0,84 giây (hoặc gần 1,0 giây đối với sóng dọc thanh mảnh) so với 14,58 giây qua không khí. Ngoài lợi thế tốc độ, thanh ray đóng vai trò ống dẫn sóng một chiều nên năng lượng không bị tỏa loãng ra không gian ba chiều như ngoài trời.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung hai hàng domino: một hàng bằng các khối lò xo thép cực cứng ép chặt tay vào nhau và một hàng bằng những quả bóng xốp lơ lửng cách xa cả mét. Khi bạn đẩy nhẹ đầu hàng, lực đẩy truyền dọc theo lò xo thép gần như tức thì, còn các quả bóng xốp phải bay qua khoảng trống mới đụng nhau.\n\nTinh thể thép là mạng lưới nguyên tử nối bằng liên kết kim loại cực cứng nên truyền rung động nhanh gấp 17 lần những phân tử khí va chạm tự do.",
+      "mechanism": "Ở điểm búa đập, một phần nhỏ năng lượng bức xạ vào không khí thành sóng cầu mở rộng ra mọi hướng với tốc độ 343 m/s. Khi đi hết bán kính 5.000 m, cùng lượng năng lượng ban đầu phải trải đều lên diện tích mặt cầu lớn gấp 25 triệu lần mốc 1 mét, khiến mức cường độ âm tụt tới 74 dB chưa tính hấp thụ không khí.\n\nNgược lại, phần lớn xung lực đi thẳng vào tiết diện thanh thép và bị nhốt dọc theo chiều dài ray như dòng nước chảy trong ống kín. Sóng dọc chạy trước ở ~5.960 m/s (hoặc ~5.050 m/s ở chế độ thanh mảnh), theo sau là sóng cắt (~3.200 m/s) tạo thành hai nhịp rung nối đuôi nhau.",
+      "consequences": "Người đặt cảm biến hoặc tai gần đầu ray cách 5 km nhận được một tiếng cạch đanh gọn chỉ sau chưa đầy 0,9 giây, rồi phải đợi thêm hơn 13,7 giây sau thì tiếng nổ không khí mới tới nếu tiếng búa ban đầu đủ lớn (như thuốc nổ thay vì búa tay).\n\nNguyên lý này cũng giải thích vì sao tàu hỏa ở cách xa nhiều kilomet chưa nghe tiếng còi qua không khí thì đường ray bên dưới đã phát tiếng rè rè từ trước, đồng thời là cơ sở cho kỹ thuật siêu âm phát hiện vết nứt mối hàn đường ray cao tốc.",
+      "surprisingFinding": "Khác với không khí chỉ truyền duy nhất sóng dọc, thanh ray thép truyền cùng lúc nhiều loại sóng với tốc độ khác nhau (sóng dọc ~5.050 đến 5.960 m/s, sóng ngang ~3.200 m/s và sóng uốn chạy chậm hơn ở tần thấp), nên một tiếng gõ búa sắc gọn sau 5 km sẽ bị kéo dài thành một chuỗi tiếng rít từ cao xuống thấp."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Vận tốc sóng nén dọc trong môi trường khối vô hạn của thép là $c_L = \\sqrt{\\frac{K+\\frac{4}{3}G}{\\rho}} \\approx 5.960\\text{ m/s}$ (với mô đun khối $K \\approx 160\\text{ GPa}$, mô đun cắt $G \\approx 80\\text{ GPa}$, mật độ $\\rho = 7.850\\text{ kg/m}^3$). Ở cự ly $L = 5.000\\text{ m}$, thời gian truyền đạt $t_L = \\frac{5.000}{5.960} \\approx 0{,}839\\text{ s} \\approx 0{,}84\\text{ s}$.\n\nNếu xét bước sóng dài hơn bề dày đầu ray (chế độ sóng dọc thanh mảnh không bị ràng buộc bên), vận tốc giảm về $c_{\\text{bar}} = \\sqrt{E/\\rho} = \\sqrt{200\\times 10^9 / 7850} \\approx 5.048\\text{ m/s}$, cho $t_{\\text{bar}} \\approx 0{,}99\\text{ s}$. Trong khi đó qua không khí $20^\\circ\\text{C}$ ($c_{\\text{air}} = 343\\text{ m/s}$), thời gian truyền là $t_{\\text{air}} = \\frac{5.000}{343} \\approx 14{,}58\\text{ s}$, tạo chênh lệch thời gian $\\Delta t = 14{,}58-0{,}84 = 13{,}74\\text{ s}$.",
+      "sensitivityAndEdgeCases": "Trên đường ray thực tế đặt ngoài trời, thanh thép không treo lơ lửng mà bắt chặt vào tà vẹt bê tông và nền đá dăm; năng lượng rung động rò rỉ liên tục xuống nền đất khoảng 5 đến 15 dB/km tùy tần số nên âm thanh búa tay khó vượt quá vài kilomet trừ khi ray treo cô lập.\n\nNgoài ra, khe co giãn hở 5 mm ở các tuyến ray cũ chưa hàn nhiệt nhôm sẽ phản xạ gần hết sóng âm, chặn đứng tín hiệu ngay tại mối nối đầu tiên.",
+      "alternativeScenarios": [
+        "Kịch bản thay thanh ray thép bằng đường ống nước dài 5 km: sóng truyền trong nước ở ~1.480 m/s mất 3,38 giây để tới đích, chậm hơn thép khoảng 4 lần nhưng vẫn nhanh gấp 4,3 lần không khí.",
+        "Kịch bản dùng cảm biến gia tốc công nghiệp gắn ray đường sắt hiện đại: chỉ cần phân tích sai pha đến giữa sóng dọc và sóng cắt để tính ngược chính xác tọa độ một viên đá rơi hay vết nứt ray cách đó hàng chục kilomet."
+      ],
+      "limitations": "Nhát gõ búa tay thông thường có năng lượng cơ học chỉ cỡ vài chục Jun nên nếu đường ray nằm trực tiếp trên nền đất ẩm, sóng âm thực tế tắt dưới nhiễu nền sau khoảng 1 đến 3 km trước khi chạm mốc 5 km."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-10-024",
+      "title": "Tính thời gian truyền âm qua 5 km đường ray thép so với không khí",
+      "modelType": "newtonian",
+      "formulaLatex": "t = \\frac{L}{c} \\quad ; \\quad \\Delta t = L\\left(\\frac{1}{c_{\\text{air}}}-\\frac{1}{c_{\\text{steel}}}\\right)",
+      "steps": [
+        {
+          "label": "Bước 1: Thời gian xung nén đi hết 5.000 m trong thép (c_steel = 5.960 m/s)",
+          "expression": "t_steel = 5.000 m / 5.960 m/s",
+          "result": "~ 0,84 giây",
+          "note": "Theo vận tốc sóng dọc thanh mảnh ~5.050 m/s là ~0,99 giây"
+        },
+        {
+          "label": "Bước 2: Thời gian âm thanh đi hết 5.000 m trong không khí 20 độ C",
+          "expression": "t_air = 5.000 m / 343 m/s",
+          "result": "~ 14,58 giây",
+          "note": "Suy giảm hình cầu -74 dB cộng suy hao không khí làm tiếng ngoài trời tắt gần hết"
+        },
+        {
+          "label": "Bước 3: Độ trễ lệch nhịp giữa hai tiếng gõ",
+          "expression": "Delta_t = 14,58 s − 0,84 s",
+          "result": "~ 13,74 giây (hơn 13 giây)",
+          "note": "Tiếng trong thép đến sớm hơn tiếng trong không khí hơn 13 giây"
+        }
+      ],
+      "uncertaintyRange": "Tùy thành phần hợp kim thép và chế độ sóng (sóng khối 5.960 m/s hay sóng thanh 5.050 m/s), thời gian qua thép nằm trong khoảng 0,84 đến 0,99 giây.",
+      "independentCheck": "Khớp số liệu vật liệu chuẩn NIST/OpenStax và thí nghiệm đo thời gian truyền xung siêu âm kiểm tra mối hàn đường sắt công nghiệp."
+    },
+    "heroAssetId": "diag-wi-023-sound-speed-medium",
+    "visualAssetIds": ["diag-wi-023-sound-speed-medium", "diag-wi-070-lightning-sound-speed", "diag-wi-124-lightyear-rod-sound-speed"],
+    "videoIds": ["qV4lR9EWGlY"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "So sánh cơ chế truyền sóng cơ học trong môi trường khí, lỏng và rắn."
+      },
+      {
+        "lessonId": "les-03-16",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu cấu trúc tinh thể và độ cứng đàn hồi cao của thép carbon làm đường ray."
+      },
+      {
+        "lessonId": "les-22-06",
+        "relation": "contrasts_case",
+        "noteVi": "Liên hệ ứng dụng kiểm tra khuyết tật kết cấu thép và hạ tầng đường sắt bằng sóng âm."
+      }
+    ],
+    "aliases": [
+      "am thanh qua duong ray thep 5 km",
+      "toc do am thanh trong thep vs khong khi",
+      "ap tai xuong duong ray"
+    ],
+    "tags": ["đường ray thép", "tốc độ âm thanh", "sóng đàn hồi", "dẫn sóng rắn", "cơ học"],
+    "claimIds": ["clm-wi-10-024-a", "clm-wi-10-024-b"],
+    "sourceIds": ["src-wi-15", "src-wi-27", "src-wi-42"],
+    "cautionNotice": "Cảnh báo an toàn đường sắt: Tuyệt đối không đặt tai lên thanh ray hoặc đứng trong hành lang an toàn đường sắt đang hoạt động để thử nghiệm truyền âm, vì tàu hỏa di chuyển êm ở cự ly gần hoặc chạy tốc độ cao gây nguy cơ tai nạn chết người.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-10-025",
+    "slug": "neu-phong-thi-nghiem-dung-song-sieu-am-giu-giot-nuoc-lo-lung",
+    "question": "Nếu một phòng thí nghiệm sử dụng sóng siêu âm hội tụ để giữ giọt nước lơ lửng?",
+    "groupId": "wig-10",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-03", "dom-22"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Công nghệ nâng bằng sóng âm (acoustic levitation) trong thí nghiệm hóa học không bình chứa",
+    "hypothesisSummary": "Khảo sát một hệ thống phát sóng siêu âm tần số cao (khoảng 28 đến 40 kHz) đặt đối diện tấm phản xạ lõm hoặc mảng loa đối xứng tạo trường sóng dừng áp suất cao để nâng giữ giọt nước milimet lơ lửng giữa không trung.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Sóng siêu âm giữ giọt nước lơ lửng tại các nút sóng dừng mà không cần chạm vào thành bình hay nam châm?",
+        "verdictVi": "Đúng: áp suất bức xạ âm phi tuyến bậc hai đẩy giọt nước chui vào vùng nút áp suất ổn định, được ứng dụng rộng rãi trong hóa học không bình chứa.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chỉ cần vặn siêu âm càng lớn thì có thể nâng bổng cả ca nước hay con người nặng hàng chục kilogram?",
+        "verdictVi": "Không xảy ra: cường độ nâng nước đã đòi hỏi 155 đến 165 dB; vặn quá ngưỡng sức căng bề mặt khiến giọt nước bị xé tung thành sương mù trước khi nâng được vật lớn.",
+        "isPlausible": false
+      },
+      {
+        "label": "Các vật đặt vào bẫy siêu âm thực chất nằm hơi lệch phía dưới mặt phẳng nút áp suất lý tưởng một chút?",
+        "verdictVi": "Đúng: cần độ lệch nhỏ xuống dưới để chênh lệch lực áp suất bức xạ hướng lên cân bằng đúng với trọng lực kéo xuống.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giữa hai đầu phát hoặc đầu phát với gương phản xạ thiết lập trường sóng dừng siêu âm cường độ 155 đến 165 dB ở tần số 40 kHz."
+      ],
+      "unchanged": [
+        "Giữ nguyên trọng trường Trái Đất 9,81 m/s^2, tốc độ âm trong không khí 343 m/s và sức căng bề mặt nước tinh khiết 0,072 N/m."
+      ],
+      "parameters": [
+        {
+          "name": "Tần số siêu âm chuẩn trong phòng thí nghiệm",
+          "symbol": "f_us",
+          "value": "40",
+          "unit": "kHz",
+          "basis": "measured",
+          "uncertainty": "khoảng cách giữa các nút sóng dừng bằng lambda/2 xấp xỉ 4,29 mm",
+          "sourceId": "src-wi-43"
+        },
+        {
+          "name": "Mức cường độ sóng dừng để nâng giọt nước",
+          "symbol": "SPL_lev",
+          "value": "155 đến 165",
+          "unit": "dB",
+          "basis": "measured",
+          "sourceId": "src-wi-42"
+        },
+        {
+          "name": "Kích thước giọt nước ổn định tối đa ở 40 kHz",
+          "symbol": "d_drop",
+          "value": "1 đến 3,5",
+          "unit": "mm",
+          "basis": "measured",
+          "sourceId": "src-wi-42"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Giao thoa hai sóng truyền ngược chiều tạo hệ sóng dừng có các nút và bụng cố định",
+      "Áp suất bức xạ âm phi tuyến bậc hai và thế năng Gor'kov hút hạt đặc vào nút áp suất",
+      "Cân bằng giữa lực đẩy âm học và sức căng bề mặt giữ hình dạng giọt lỏng"
+    ],
+    "shortAnswer": "Điều này hoàn toàn có thật và đang được dùng mỗi ngày trong các phòng thí nghiệm vật lý và dược phẩm. Khi hai chùm siêu âm 40 kHz dội ngược chiều nhau, chúng giao thoa thành một chiếc thang vô hình gồm các điểm nút áp suất đứng yên cách nhau khoảng 4,3 milimet. Giọt nước nhỏ bị đẩy vào nằm gọn ở các bậc thang này nhờ lực bức xạ âm.\n\nVì áp suất bức xạ âm là hiệu ứng phi tuyến yếu, hệ phải phát công suất lên tới 155 đến 165 dB mới đủ thắng trọng lực, dù tai người không nghe thấy tần số 40 kHz. Nếu vặn âm lượng mạnh quá tay, giọt nước không bay cao hơn mà bị ép dẹt rồi vỡ tung thành đám mây sương mịn.",
+    "quickLayer": "Khác với nâng từ trường chỉ hút được kim loại hoặc chất nghịch từ cực mạnh, bẫy sóng đứng siêu âm nâng được mọi vật chất từ giọt nước, axit, tinh thể thuốc đến côn trùng nhỏ miễn là có kích thước nhỏ hơn nửa bước sóng (~4 mm ở 40 kHz).\n\nThí nghiệm trong video minh họa cho thấy giọt nước lơ lửng thực chất bị ép hơi dẹt như chiếc bánh bao do áp suất cực đại ở hai mặt trên dưới nút sóng. Nếu tăng biên độ quá ngưỡng sức căng bề mặt, màng nước rách toạc và tán thành sương.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn thả một quả bóng xốp vào giữa hàng loạt vòi phun khí đối đầu nhau tạo thành những hố áp suất êm ả xen kẽ vùng khí giật mạnh. Quả bóng tự động lăn khỏi nơi khí rung lắc dữ dội để nằm gọn vào chỗ đứng yên nhất.\n\nTrong bẫy siêu âm, các bụng sóng là nơi áp suất không khí giật tới lui hàng nghìn lần mỗi giây, còn các nút sóng là chiếc túi êm đẩy giọt nước tụ vào nằm cân bằng giữa không trung.",
+      "mechanism": "Nếu sóng âm chỉ có thành phần tuyến tính thuần túy, lực đẩy trung bình trong một chu kỳ sin phải bằng không và giọt nước sẽ rơi ngay xuống. Bí mật nằm ở áp suất bức xạ âm bậc hai (tỷ lệ với bình phương biên độ vận tốc và áp suất): hiệu ứng phi tuyến Bernoulli làm giảm áp suất trung bình tại bụng vận tốc (nút áp suất) so với xung quanh.\n\nTheo phương trình thế năng Gor'kov, các vật có mật độ lớn hơn không khí luôn chịu lực kéo hướng thẳng về phía nút áp suất. Nhờ hiệu ứng bất đối xứng nhỏ khi giọt nước hơi sa xuống dưới nút, lực hướng lên cân bằng chính xác trọng lượng giọt.",
+      "consequences": "Công nghệ nâng bằng âm thanh mở ra ngành hóa học và bào chế dược phẩm không bình chứa (containerless processing). Khi không chạm vào thành ống thủy tinh, giọt dung dịch thuốc không bị nhiễm tạp chất bề mặt và tránh được sự kết tinh sớm trên thành cốc, cho phép tạo ra các hạt thuốc vô định hình dễ tan hơn nhiều lần.\n\nCác nhà khoa học thậm chí có thể dùng hai tay kẹp điện tử chỉnh pha giữa các đầu dò siêu âm để di chuyển giọt hóa chất lơ lửng, trộn hai giọt thuốc ngay giữa không trung và làm bay hơi dung môi mà không cần ống nghiệm.",
+      "surprisingFinding": "Dù sóng đứng nâng giọt nước hoạt động ở mức cực đại 160 dB (ngang tiếng tên lửa sát tai nếu ở tần số nghe được), ta vẫn có thể đưa ngón tay vào chạm nhẹ quanh giọt nước mà không nghe tiếng ồn nào vì tần số 40 kHz vượt xa ngưỡng nghe 20 kHz của màng nhĩ, dù ngón tay sẽ thấy âm ấm nhẹ do hấp thụ ma sát siêu âm."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Trong trường sóng dừng phẳng $p(z,t) = P_a \\cos(kz)\\sin(\\omega t)$ với số sóng $k = 2\\pi/\\lambda$, thế năng Gor'kov cho hạt cầu nhỏ bán kính $R \\ll \\lambda$ (với mật độ hạt $\\rho_p \\gg \\rho_0$) xấp xỉ $U(z) \\approx \\frac{\\pi R^3 P_a^2}{3 \\rho_0 c_0^2} \\left(f_1\\cos^2(kz)-\\frac{3}{2}f_2\\sin^2(kz)\\right)$, trong đó $f_1 \\approx 1$ và $f_2 \\approx 1$.\n\nLực bức xạ cực đại tác dụng dọc trục $z$ là $F_{\\text{max}} = \\frac{5\\pi R^3 k P_a^2}{6 \\rho_0 c_0^2}$. Cân bằng với trọng lực $F_g = \\frac{4}{3}\\pi R^3 \\rho_p g$ (nhận thấy $R^3$ triệt tiêu hai vế!) cho điều kiện áp suất tối thiểu nâng vật: $P_a \\ge \\sqrt{\\frac{8 \\rho_p \\rho_0 c_0^2 g}{5 k}}$. Với nước $\\rho_p = 1.000\\text{ kg/m}^3$ và $f = 40\\text{ kHz}$ ($k \\approx 733\\text{ m}^{-1}$), ta thu được $P_a \\approx 1.750\\text{ Pa}$ ($P_{\\text{rms}} \\approx 1.240\\text{ Pa} \\to \\sim 156\\text{ dB}$).",
+      "sensitivityAndEdgeCases": "Dễ thấy $R^3$ triệt tiêu trong điều kiện lực nâng tối thiểu, nghĩa là mật độ chất lỏng chứ không phải kích thước quyết định mức decibel cần thiết miễn sao hạt vẫn nhỏ hơn $\\lambda/2 \\approx 4{,}3\\text{ mm}$. Tuy nhiên, nếu giọt có đường kính lớn hơn $\\sim \\lambda/2$, thế năng Gor'kov mất hiệu lực và giọt bị ép dẹt mạnh.\n\nKhi biên độ $P_a$ tăng quá mức sao cho áp suất bức xạ vượt quá áp suất Mao dẫn Laplace $2\\sigma/R$ (chỉ số Bond âm học vượt ngưỡng tới hạn), dao động cộng hưởng bề mặt khiến giọt nổ tung thành sương.",
+      "alternativeScenarios": [
+        "Kịch bản dùng sóng siêu âm hội tụ tần số thấp hơn (20 kHz, bước sóng ~17 mm): nâng được giọt nước hoặc viên bi đường kính lớn hơn (~7 đến 8 mm), nhưng phát sinh tiếng rít cận siêu âm và dễ gây mỏi tai nếu lẫn sóng hài phụ.",
+        "Kịch bản dùng mảng pha 64 đầu dò điều khiển điện tử (phased array): không cần tấm phản xạ cố định mà tạo bẫy 3D di động, xoay chuyển hoặc gộp nhiều giọt chất lỏng lơ lửng theo quỹ đạo lập trình sẵn."
+      ],
+      "limitations": "Ở điều kiện phòng ẩm thấp, luồng đối lưu vi mô (acoustic streaming) sinh ra quanh giọt nước lơ lửng làm tăng tốc độ bay hơi nhanh hơn nhiều so với giọt nằm yên trên mặt kính."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-10-025",
+      "title": "Tính khoảng cách nút sóng dừng và ngưỡng áp suất siêu âm 40 kHz nâng giọt nước",
+      "modelType": "newtonian",
+      "formulaLatex": "d_{\\text{node}} = \\frac{c}{2f} \\quad ; \\quad P_a \\ge \\sqrt{\\frac{8 \\rho_p \\rho_0 c^2 g}{5 k}}",
+      "steps": [
+        {
+          "label": "Bước 1: Khoảng cách giữa hai nút nâng liên tiếp tại 40 kHz (c = 343 m/s)",
+          "expression": "lambda = 343 / 40.000 = 8,575 mm ; d_node = lambda / 2",
+          "result": "~ 4,29 mm",
+          "note": "Kích thước giọt nước phải nhỏ hơn 4,29 mm để nằm gọn trong một giếng thế sóng dừng"
+        },
+        {
+          "label": "Bước 2: Áp suất sóng dừng tối thiểu để nâng giọt nước (rho_p = 1.000 kg/m^3)",
+          "expression": "P_a >= sqrt((8 x 1000 x 1,2 x 343^2 x 9,81) / (5 x 733))",
+          "result": "~ 1.740 Pa đỉnh (~ 156 dB SPL)",
+          "note": "Thực tế phòng thí nghiệm vận hành quanh 158 đến 163 dB để giữ dự phòng ổn định trước gió nhẹ"
+        }
+      ],
+      "uncertaintyRange": "Mức SPL ngưỡng thay đổi +-3 dB tùy hệ số tán xạ âm học của chất lỏng và hình học hốc cộng hưởng.",
+      "independentCheck": "Khớp trực tiếp với thí nghiệm trình diễn nâng giọt nước trong video VjfqYoA7rwY và thông số bộ nâng TinyLev 40 kHz phổ biến dùng mảng đầu dò siêu âm."
+    },
+    "heroAssetId": "diag-wi-023-sound-speed-medium",
+    "visualAssetIds": ["diag-wi-023-sound-speed-medium", "diag-wi-126-raindrop-weber-breakup"],
+    "videoIds": ["VjfqYoA7rwY"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Xem lại giao thoa sóng cơ học và cơ chế hình thành nút, bụng trong sóng dừng."
+      },
+      {
+        "lessonId": "les-02-14",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu sâu hơn phân bố áp suất và vận tốc dọc theo hệ sóng dừng tần số cao."
+      },
+      {
+        "lessonId": "les-03-08",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ ứng dụng kết tinh tinh thể dược phẩm không bình chứa nhờ bẫy sóng siêu âm."
+      }
+    ],
+    "aliases": [
+      "nang giot nuoc bang song sieu am",
+      "acoustic levitation giot nuoc",
+      "bay song dung sieu am"
+    ],
+    "tags": ["siêu âm", "nâng bằng âm thanh", "sóng dừng", "thế Gor'kov", "hóa học không bình chứa"],
+    "claimIds": ["clm-wi-10-025-a", "clm-wi-10-025-b"],
+    "sourceIds": ["src-wi-43", "src-wi-42", "src-nist-constants"],
+    "cautionNotice": "Cảnh báo an toàn siêu âm công suất lớn: Hệ thống nâng bằng sóng đứng 40 kHz phát mức áp suất 155 đến 165 dB vượt xa ngưỡng tiếp xúc nghề nghiệp ICNIRP/OSHA (~110 đến 115 dB trong không khí). Không chạm trực tiếp vào mặt đầu dò hoặc đặt ngón tay lâu tại vùng hội tụ vì có thể gây bỏng nhiệt cục bộ và hòa âm phụ gây hại thính giác; cần đeo kính và bảo vệ tai khi thao tác.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-10-026",
+    "slug": "neu-toan-bo-am-thanh-thanh-pho-chuyen-xuong-duoi-20-hz",
+    "question": "Nếu toàn bộ âm thanh trong thành phố chuyển xuống tần số dưới 20 Hz?",
+    "groupId": "wig-10",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-07", "dom-06"],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tư tưởng giả định dịch phổ toàn bộ nguồn âm đô thị xuống vùng hạ âm (<20 Hz)",
+    "hypothesisSummary": "Giả định mọi nguồn phát âm thanh trong thành phố (tiếng nói, còi xe, động cơ, chuông báo, máy lạnh) đều giữ công suất phát tương đương nhưng dịch chuyển toàn bộ tần số xuống vùng hạ âm từ 2 đến 19 Hz, trong khi thính giác tự nhiên của con người không thay đổi.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Thành phố nghe yên tĩnh hẳn với tai thường, nhưng các âm thanh lớn trên 100 dB vẫn gây rung ngực và xuyên tường mạnh?",
+        "verdictVi": "Đúng: ngưỡng nghe người bình thường ở 10 đến 20 Hz đòi hỏi 78 đến 100 dB, nhưng tường bê tông mỏng rất kém cản bước sóng dài hàng chục mét.",
+        "isPlausible": true
+      },
+      {
+        "label": "Ngay cả khi nghe hoặc cảm nhận được tiếng còi xe ở tần số dưới 20 Hz, người đi bộ vẫn mất khả năng xác định xe tới từ hướng nào?",
+        "verdictVi": "Đúng: bước sóng dài trên 17 mét vượt quá kích thước đầu người (~17 cm) hàng trăm lần nên hiệu ứng bóng che đầu biến mất hoàn toàn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Đóng kín cửa kính và xây tường gạch dày 20 cm sẽ chặn sạch hoàn toàn hạ âm dưới 20 Hz?",
+        "verdictVi": "Không xảy ra: bước sóng dài 17 đến 68 m nhiễu xạ vòng qua nhà cửa và chỉ bị tường gạch cản khoảng 21 đến 28 dB theo định luật khối lượng.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Toàn bộ phổ tần số của các nguồn phát âm thanh đô thị được dịch chuyển xuống dải hạ âm từ 2 đến 19 Hz với cường độ vật lý dB SPL tương đương hiện nay."
+      ],
+      "unchanged": [
+        "Giữ nguyên đường cong độ nhạy ốc tai người trưởng thành (ngưỡng nghe dốc đứng dưới 20 Hz theo ISO 226), khoảng cách hai tai ~0,17 m, tốc độ âm thanh 343 m/s và vật liệu tường nhà bê tông."
+      ],
+      "parameters": [
+        {
+          "name": "Bước sóng ở tần số 15 Hz trong không khí",
+          "symbol": "lambda_15",
+          "value": "22,9",
+          "unit": "m",
+          "basis": "derived",
+          "sourceId": "src-wi-15"
+        },
+        {
+          "name": "Ngưỡng nghe tự nhiên của người ở 20 Hz và 10 Hz",
+          "symbol": "L_th",
+          "value": "78 / 98",
+          "unit": "dB SPL",
+          "basis": "measured",
+          "sourceId": "src-wi-20"
+        },
+        {
+          "name": "Khoảng cách giữa hai tai người",
+          "symbol": "d_ears",
+          "value": "~ 0,17",
+          "unit": "m",
+          "basis": "measured",
+          "sourceId": "src-wi-20"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Độ nhạy lọc thông cao của tai người trưởng thành (ngưỡng nghe 78 đến 100 dB ở dải 10 đến 20 Hz)",
+      "Nhiễu xạ sóng bước sóng dài quanh vật cản khi lambda >> kích thước công trình",
+      "Suy giảm định vị không gian hai tai (triệt tiêu ILD bóng che đầu và nhòe ITD trong trường phản xạ)",
+      "Định luật khối lượng cách âm tường mỏng TL ~ 20 log10(f x m_s) trừ 47 dB"
+    ],
+    "shortAnswer": "Thành phố thoạt nghe sẽ chìm vào một sự tĩnh lặng kỳ dị đối với hầu hết âm thanh đời thường, nhưng lại đầy rẫy nguy hiểm giao thông và những đợt rung rền không thể che chắn. Vì tai người bình thường đòi hỏi âm thanh dưới 20 Hz phải mạnh tới 78 đến 100 dB mới chớm nghe thấy, mọi tiếng nói chuyện hay tiếng máy 60 dB sẽ trở nên vô thanh.\n\nTuy nhiên, những nguồn âm mạnh như động cơ nặng hay còi xe 100 dB vẫn lọt vào lồng ngực bạn. Do bước sóng hạ âm dài từ 17 đến hơn 60 mét, chúng uốn vòng qua mọi bức tường bê tông mỏng, còn hai tai bạn lại hoàn toàn mất phương hướng không phân biệt nổi tiếng động phát ra từ bên trái, bên phải hay sau lưng.",
+    "quickLayer": "Trong một đô thị toàn hạ âm dưới 20 Hz, hai quy luật vật lý trái ngược cùng xuất hiện. Về mặt sinh lý, ống tai và tai giữa chặn phần lớn âm yếu dưới 80 dB nên giao tiếp giọng nói trực tiếp bị tê liệt hoàn toàn nếu không có máy dịch tần số.\n\nVề mặt truyền sóng, bước sóng ở 15 Hz dài tới 22,9 mét (lớn hơn mặt tiền một căn nhà phố). Sóng không tạo bóng âm sau góc khuất, dễ dàng xuyên qua tường gạch 20 cm và xóa sạch chênh lệch cường độ giữa hai tai, khiến người đi bộ không biết xe đang lao tới từ ngả nào.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đứng dưới làn sóng biển dài bằng cả sân bóng đá: một cột bê tông nhỏ hay một chiếc ô tô không thể tạo vùng nước lặng phía sau vì con sóng trườn nhẹ vòng qua như thể vật cản không tồn tại.\n\nTương tự, đầu người rộng 17 cm và tường nhà dày 20 cm quá nhỏ bé trước một chu kỳ sóng âm dài 20 đến 40 mét, khiến thế giới hạ âm vừa xuyên tường vừa vô hướng.",
+      "mechanism": "Thính giác định vị hướng âm thanh bằng hai manh mối chính: chênh lệch cường độ hai tai (ILD, do đầu che bóng sóng ngắn tần cao) và chênh lệch thời gian đến (ITD, ~0,5 ms khi âm đi từ bên hông). Với sóng dưới 20 Hz (bước sóng >17,15 m), đường kính đầu người chỉ bằng 1% bước sóng nên hoàn toàn không có bóng che đầu (ILD = 0 dB).\n\nĐộ lệch pha giữa hai tai ở 10 Hz chỉ là một góc tí hon không đủ cho hệ thần kinh phân giải, lại bị sóng phản xạ dội từ mặt đường và nhà cao tầng làm rối tung thành trường áp suất đứng đồng đều khắp ngã tư.",
+      "consequences": "Hậu quả giao thông sẽ rất nghiêm trọng: ngay cả khi chiếc xe tải bóp còi hạ âm 105 dB (đủ làm bạn cảm thấy tức ngực và nghe ù ù), bạn không thể xoay đầu đúng hướng xe đang tới gần, khiến tỷ lệ tai nạn ở giao lộ tăng vọt.\n\nBên trong nhà ở, tường bê tông hay kính cách âm thông thường mất hiệu quả rõ rệt (chỉ giảm ~21 đến 28 dB thay vì 55 dB như ở giọng nói 1 kHz). Kết hợp với độ suy hao không khí gần bằng 0 (tỷ lệ bình phương tần số), tiếng rền công trường cách 10 km vẫn dội thình thịch vào phòng ngủ giữa đêm.",
+      "surprisingFinding": "Loài voi châu Phi lợi dụng chính khả năng xuyên cây cối và suy hao cực thấp của dải tần 14 đến 25 Hz để gọi bầy cách xa 10 km, nhưng voi sở hữu cặp tai và khoảng cách hộp sọ lớn gấp nhiều lần người cùng khả năng cảm nhận rung chấn qua bàn chân để bù đắp việc khó định hướng hạ âm trong không khí."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Điều kiện nhiễu xạ và tán xạ sóng quanh vật kích thước đặc trưng $a$ được chi phối bởi tham số không thứ nguyên $ka = \\frac{2\\pi a}{\\lambda}$. Với đầu người ($2a \\approx 0{,}17\\text{ m}$) tại $f = 15\\text{ Hz}$ ($\\lambda = 343/15 \\approx 22{,}87\\text{ m}$), ta có $ka = \\frac{2\\pi(0{,}085)}{22{,}87} \\approx 0{,}023 \\ll 1$. Ở chế độ tán xạ Rayleigh $ka \\ll 1$, tỷ số bóng che cường độ liên tai giảm về gần $0\\text{ dB}$ và sai lệch pha liên tai tối đa chỉ còn $\\Delta \\phi = k d_{\\text{ears}} \\approx 0{,}047\\text{ rad}$ ($2{,}7^\\circ$), hòa lẫn hoàn toàn vào sóng đứng đô thị.\n\nĐối với khả năng cách âm của tường gạch đặc nặng $m_s = 300\\text{ kg/m}^2$, định luật khối lượng cho $TL \\approx 20\\log_{10}(f\\cdot m_s)-47\\text{ dB}$. Ở $f = 1.000\\text{ Hz}$, $TL \\approx 62{,}5\\text{ dB}$; nhưng tụt xuống $f = 15\\text{ Hz}$, $TL$ giảm còn $26{,}1\\text{ dB}$ và tại $10\\text{ Hz}$ chỉ còn $22{,}5\\text{ dB}$ (chưa kể cộng hưởng kết cấu tấm tường).",
+      "sensitivityAndEdgeCases": "Nếu một căn phòng dài khoảng $8{,}5\\text{ m}$ có tần số cộng hưởng riêng bậc một trùng ngay $f = c/(2L) \\approx 20\\text{ Hz}$, biên độ hạ âm bên trong phòng có thể bị khuếch đại lên cao hơn cả ngoài phố thay vì được cách âm.\n\nTuy nhiên, ở công suất phát âm thanh bình thường cỡ 50 đến 70 dB SPL, do ngưỡng nghe ở 10 Hz là 98 dB nên cư dân lại hoàn toàn không nghe thấy gì bằng màng nhĩ.",
+      "alternativeScenarios": [
+        "Kịch bản bổ sung thiết bị dịch phổ tần thời gian thực (pitch shifter) gắn tai nghe: đẩy dải 5 đến 19 Hz lên vùng 200 đến 2.000 Hz nhưng vẫn không khôi phục được hướng truyền của sóng nếu chỉ dùng một micro đơn, buộc phải lắp mảng nhiều micro cách nhau vài mét trên mũ.",
+        "Kịch bản so sánh với thành phố chuyển hết sang siêu âm trên 25 kHz: khi đó mọi góc tường tạo bóng râm âm học sắc nét đến từng centimet và tường mỏng chặn 100% âm thanh, nhưng không khí hấp thụ siêu âm mạnh đến mức tiếng nói tắt lịm chỉ sau vài chục mét."
+      ],
+      "limitations": "Mô hình xét từng dải tần riêng rẽ ở chế độ sóng liên tục; trong thực tế các xung va chạm đột ngột (như tiếng nổ sập) vẫn phát kèm sóng hài trên 20 Hz giúp tai người định vị thời điểm bắt đầu xung."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-10-026",
+      "title": "Tính bước sóng, tham số tán xạ đầu người ka và độ cách âm tường ở 15 Hz",
+      "modelType": "scaling",
+      "formulaLatex": "ka = \\frac{\\pi d_{\\text{ears}} f}{c} \\quad ; \\quad TL \\approx 20\\log_{10}(f \\cdot m_s) - 47",
+      "steps": [
+        {
+          "label": "Bước 1: Bước sóng và tham số che bóng đầu người (d_ears = 0,17 m) tại 15 Hz",
+          "expression": "lambda = 343 / 15 ; ka = pi x 0,17 x 15 / 343",
+          "result": "lambda = 22,9 m ; ka ~ 0,023 (<< 1)",
+          "note": "Đầu người nhỏ hơn 1% bước sóng nên hoàn toàn không tạo bóng che định hướng ILD"
+        },
+        {
+          "label": "Bước 2: Độ cách âm định luật khối lượng của tường gạch 300 kg/m^2 tại 15 Hz",
+          "expression": "TL(15 Hz) = 20 x log10(15 x 300) − 47",
+          "result": "~ 26,1 dB (kém hơn 36 dB so với tại 1.000 Hz)",
+          "note": "Âm tần thấp dễ dàng truyền xuyên qua kết cấu tường nhà dân dụng"
+        }
+      ],
+      "uncertaintyRange": "Độ cách âm tường ở tần số cực thấp dưới 20 Hz dao động +-10 dB do bị chi phối bởi tần số cộng hưởng uốn của bản sàn và kích thước phòng.",
+      "independentCheck": "Phù hợp với tiêu chuẩn âm học kiến trúc ISO 226 và hiện tượng tiếng ù cộng hưởng cabin xe hơi hay tiếng gầm cầu vượt khó cách âm bằng vách mỏng."
+    },
+    "heroAssetId": "diag-wi-023-sound-speed-medium",
+    "visualAssetIds": ["diag-wi-023-sound-speed-medium", "diag-wi-070-lightning-sound-speed"],
+    "videoIds": ["qV4lR9EWGlY"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Nắm rõ mối quan hệ giữa tần số, bước sóng và hiện tượng nhiễu xạ qua vật cản."
+      },
+      {
+        "lessonId": "les-06-08",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu cơ chế định vị âm thanh bằng hai tai và giới hạn dải tần 20 Hz đến 20 kHz của tai người."
+      },
+      {
+        "lessonId": "les-07-03",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu cách vỏ não thính giác xử lý độ trễ liên tai và cường độ để dựng bản đồ không gian."
+      }
+    ],
+    "aliases": [
+      "am thanh thanh pho duoi 20 hz",
+      "ha am xuyen tuong mat dinh huong",
+      "nhieu xa song ha am"
+    ],
+    "tags": ["hạ âm", "nhiễu xạ", "định vị âm thanh", "cách âm", "ngưỡng nghe"],
+    "claimIds": ["clm-wi-10-026-a", "clm-wi-10-026-b"],
+    "sourceIds": ["src-wi-20", "src-wi-42", "src-wi-15"],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-10-027",
+    "slug": "neu-coi-bao-dong-khan-cap-dung-hop-am-nghich-thay-vi-am-don-dieu",
+    "question": "Nếu còi báo động khẩn cấp dùng một hợp âm nghịch thay vì âm đơn điệu?",
+    "groupId": "wig-10",
+    "primaryDomainId": "dom-07",
+    "secondaryDomainIds": ["dom-02", "dom-06"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Tâm lý âm học về tính thô ráp (roughness), hạch hạnh nhân và chống nhiễu đô thị",
+    "hypothesisSummary": "So sánh hiệu quả cảnh báo thính giác và tốc độ phản xạ của con người khi còi báo động khẩn cấp (cứu thương, báo cháy, hàng không) phát hợp âm nghịch giàu biến điệu 30 đến 150 Hz so với sóng sin đơn điệu một tần số cố định.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Hợp âm nghịch tạo độ rung xé thính giác (roughness) kích thích vùng cảnh báo sợ hãi của não mạnh hơn âm đều?",
+        "verdictVi": "Đúng: hai tần số gần nhau tạo phách biến điệu 30 đến 150 Hz kích hoạt trực tiếp hạch hạnh nhân (amygdala) và chống quen tai.",
+        "isPlausible": true
+      },
+      {
+        "label": "Một sóng sin đơn điệu luôn là tín hiệu hoàn hảo nhất để xuyên qua tiếng ồn đô thị và xác định hướng?",
+        "verdictVi": "Không đúng: sóng sin đơn điệu dễ bị tạp âm hẹp che lấp, bị sóng đứng phản xạ giữa nhà cao tầng triệt tiêu cục bộ và khó định hướng hơn âm đa dải.",
+        "isPlausible": false
+      },
+      {
+        "label": "Còi cứu hỏa và hệ thống cảnh báo trên thế giới thực sự đã ứng dụng các quãng nghịch như quãng bốn tăng (tritone) hay quãng hai thứ?",
+        "verdictVi": "Đúng: nhiều còi báo cháy, tàu hỏa và buồng lái máy bay chủ động ghép các tần số lệch pha nghịch để phá vỡ sự thờ ơ của thính giác.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thay thế còi báo động đơn tần (một sóng sin đều đặn) bằng hợp âm nghịch đa tần có tốc độ phách biến điệu biên độ 30 đến 150 Hz trong dải 500 đến 3.000 Hz."
+      ],
+      "unchanged": [
+        "Giữ nguyên giải phẫu màng đáy ốc tai người (dải tới hạn critical band), cơ chế xử lý hạch hạnh nhân và môi trường tiếng ồn đường phố 65 đến 75 dBA."
+      ],
+      "parameters": [
+        {
+          "name": "Dải tần biến điệu gây tính thô ráp cực đại",
+          "symbol": "f_rough",
+          "value": "30 đến 150",
+          "unit": "Hz",
+          "basis": "measured",
+          "sourceId": "src-wi-68"
+        },
+        {
+          "name": "Dải tần nhạy nhất của thính giác người dùng cho còi",
+          "symbol": "f_siren",
+          "value": "500 đến 3.000",
+          "unit": "Hz",
+          "basis": "measured",
+          "sourceId": "src-who-health"
+        },
+        {
+          "name": "Bề rộng dải tới hạn (critical band) tại tâm 1.000 Hz",
+          "symbol": "CB_1k",
+          "value": "~ 160",
+          "unit": "Hz",
+          "basis": "measured",
+          "sourceId": "src-wi-20"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hiện tượng phách (beating) và kích thích chồng lấn trong cùng dải tới hạn (critical band) trên màng đáy ốc tai",
+      "Hoạt hóa hạch hạnh nhân (amygdala) bởi biến điệu biên độ nhanh 30 đến 150 Hz (tính thô ráp âm thanh)",
+      "Phân tập đa tần số chống che lấp (masking) và chống điểm mù sóng đứng phản xạ"
+    ],
+    "shortAnswer": "Thay âm đơn điệu bằng một hợp âm nghịch thực chất là bí quyết khiến còi báo động đạt hiệu quả sinh tồn cao hơn hẳn. Khi hai hoặc nhiều tần số sát nhau cùng dội vào một vùng tế bào lông trên màng đáy ốc tai, chúng tạo ra nhịp phách rung gắt 30 đến 150 lần mỗi giây gọi là tính thô ráp thính giác (acoustic roughness).\n\nCác nghiên cứu thần kinh học chứng minh dải rung thô ráp này đánh thẳng vào hạch hạnh nhân, trung tâm xử lý nguy hiểm của não, tương tự tiếng hét hoảng loạn của con người. Nhờ vậy, hợp âm nghịch vừa xuyên thủng lớp tạp âm đường phố, vừa ngăn não bộ rơi vào trạng thái quen tai lơ là.",
+    "quickLayer": "Một tiếng bíp đơn tần đều đều rất dễ thất bại trong đô thị hiện đại: nếu trùng tần số tiếng ồn máy móc, nó bị che khuất; nếu sóng dội tường đối diện lệch pha 180 độ, ở giữa đường thậm chí xuất hiện vùng im lặng do giao thoa triệt tiêu.\n\nHợp âm nghịch khắc phục cả hai nhược điểm đó bằng cách rải năng lượng qua nhiều dải tần nhạy nhất (500 đến 3.000 Hz). Quan trọng hơn, phách dao động 30 đến 150 Hz trong hợp âm nghịch tạo cảm giác chói tai khó chịu có chủ đích, ép tài xế lập tức chuyển sự chú ý khỏi radio hay suy nghĩ miên man.",
+    "exploreLayer": {
+      "intuition": "Hãy nghĩ tới sự khác biệt giữa tiếng ngân đều đều của một chiếc máy lạnh cũ (dù khá to nhưng sau 5 phút bạn hoàn toàn quên mất nó) và tiếng còi xe lửa hoặc tiếng hét khẩn cấp gằn xé.\n\nNão bộ tiến hóa để lọc bỏ những âm thanh đều đặn có thể dự đoán trước nhằm tiết kiệm năng lượng, nhưng lại bật báo động đỏ ngay lập tức trước những âm thanh chứa dao động nhanh thô ráp không êm tai.",
+      "mechanism": "Trên màng đáy trong ốc tai, mỗi vị trí lọc một dải tần hẹp gọi là dải tới hạn (khoảng 160 Hz quanh mốc 1.000 Hz). Khi hợp âm gồm các nốt hòa hợp đơn giản (như quãng tám 500 Hz và 1.000 Hz), chúng kích thích hai vùng tách biệt nên nghe êm tai.\n\nTrái lại, một hợp âm nghịch như quãng hai thứ (ví dụ 800 Hz đi kèm 850 Hz hoặc cụm ba âm lệch ~40 đến 90 Hz) rơi vào chung một dải tới hạn. Hai sóng giao thoa liên tục tạo biến điệu biên độ 50 đến 90 Hz làm các tế bào thần kinh phóng xung đồng bộ dồn dập, phát tín hiệu thô ráp tới hạch hạnh nhân.",
+      "consequences": "Việc dùng hợp âm nghịch (hoặc kết hợp biến thiên cao độ nhanh như kiểu còi yelp và còi đôi hai tông) mang lại ba lợi thế rõ rệt: rút ngắn thời gian phản xạ phanh của lái xe, giữ tỷ lệ nhận diện cao trong môi trường có âm nhạc hay tiếng động cơ 80 dB, và cung cấp nhiều manh mối pha lẫn bao biên giúp hai tai xác định hướng còi chuẩn xác hơn.\n\nChính vì cơ chế này, còi hai hoặc ba tông nghịch đã được dùng phổ biến trên tàu hỏa (hợp âm tritone hoặc cụm nghịch), còi báo cháy điện tử và âm cảnh báo va chạm trong buồng lái máy bay.",
+      "surprisingFinding": "Thú vị ở chỗ nghiên cứu của nhà thần kinh học Luc Arnal và cộng sự (2015) chỉ ra thứ biến tiếng hét con người thành âm thanh đáng sợ nhất không phải âm lượng to hay cao độ vút, mà chính là phổ biến điệu thô ráp 30 đến 150 Hz; và các kỹ sư thiết kế còi báo động khẩn cấp đã vô tình tái tạo đúng vùng tần số sinh học này."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Khi chồng hai sóng áp suất biên độ bằng nhau $p(t) = A\\sin(2\\pi f_1 t) + A\\sin(2\\pi f_2 t) = 2A\\cos\\!\\left(2\\pi\\frac{f_2-f_1}{2}t\\right)\\sin\\!\\left(2\\pi\\frac{f_1+f_2}{2}t\\right)$, đường bao biên độ dao động ở tần số phách $f_{\\text{beat}} = |f_2-f_1|$.\n\nNếu $|f_2-f_1| < 15\\text{ Hz}$, tai nghe thấy tiếng rung ngân chậm (beating). Khi $|f_2-f_1|$ rơi vào vùng $30\\text{ đến }150\\text{ Hz}$ và cả $f_1, f_2$ nằm gọn trong cùng dải tới hạn Bark $\\Delta f_{\\text{CB}}(f) \\approx 24{,}7(4{,}37 f/1000+1)\\text{ Hz}$ (cỡ $130\\text{ Hz}$ tại $f=1\\text{ kHz}$), cảm giác thô ráp Helmholtz đạt đỉnh. Đồng thời, trong bài toán chống triệt tiêu đa đường đô thị, xác suất cả 3 tần số độc lập $f_1, f_2, f_3$ cùng rơi vào nút giao thoa triệt tiêu tại vị trí đầu người giảm theo lũy thừa bậc 3 so với sóng đơn tần.",
+      "sensitivityAndEdgeCases": "Nếu chọn khoảng cách tần số quá rộng vượt ngoài dải tới hạn (chẳng hạn quãng năm đúng $800\\text{ Hz}$ và $1.200\\text{ Hz}$), hai nốt tách thành hai đỉnh riêng biệt trên màng đáy và trở nên hài hòa êm tai, mất tác dụng cảnh báo khẩn cấp.\n\nMặt khác, dùng còi thô ráp liên tục ở mức quá to trên 105 dBA trong không gian kín làm tăng vọt hormone căng thẳng cortisol và gây mệt mỏi báo động giả (alarm fatigue) cho nhân viên y tế trong phòng cấp cứu.",
+      "alternativeScenarios": [
+        "Kịch bản còi băng thông rộng (white-noise hoặc broadband directional siren): thay vì âm nghịch sắc nét, một số xe chuyên dụng phát tiếng rít dải rộng ngắn kiểu 'pssh-pssh' giúp người đi bộ định vị hướng tiến của xe tốt hơn gấp đôi trong hẻm nhiều tiếng dội.",
+        "Kịch bản thiết kế âm báo đa lớp cho buồng lái và bệnh viện theo chuẩn IEC 60601: phân tầng độ nghịch và nhịp ngắt quãng để phân biệt cảnh báo khẩn cấp tức thì với thông báo nhắc nhở nhẹ nhàng."
+      ],
+      "limitations": "Mức độ khó chịu chủ quan với quãng nghịch chịu ảnh hưởng một phần bởi văn hóa âm nhạc và người mất thính lực dải cao trên 2 kHz có thể bỏ lỡ thành phần hài âm nghịch ở tần số cao."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-10-027",
+      "title": "Tính dải tới hạn ốc tai và tần số phách tạo độ thô ráp cảnh báo cực đại",
+      "modelType": "probabilistic",
+      "formulaLatex": "\\text{ERB}(f) \\approx 24{,}7\\left(4{,}37\\frac{f}{1000} + 1\\right) \\quad ; \\quad f_{\\text{beat}} = |f_2-f_1|",
+      "steps": [
+        {
+          "label": "Bước 1: Dải lọc tương đương ốc tai (ERB) quanh tần số trung tâm f = 1.000 Hz",
+          "expression": "ERB(1000 Hz) = 24,7 x (4,37 x 1 + 1)",
+          "result": "~ 132,6 Hz",
+          "note": "Hai tần số lệch nhau dưới ~130 Hz sẽ kích thích chồng lấn trên cùng nhóm tế bào lông"
+        },
+        {
+          "label": "Bước 2: Ghép cặp quãng nghịch (ví dụ 950 Hz và 1.030 Hz) vào dải thô ráp 30 đến 150 Hz",
+          "expression": "f_beat = |1.030 − 950| ; tỷ số 1030 / 950 = 1,084 (xấp xỉ quãng hai thứ)",
+          "result": "80 Hz nhịp biến điệu thô ráp",
+          "note": "Nằm đúng đỉnh nhạy cảm cảnh báo của hạch hạnh nhân và chống giao thoa triệt tiêu đơn tần"
+        }
+      ],
+      "uncertaintyRange": "Ngưỡng thô ráp tối ưu thay đổi từ 30 đến 120 Hz tùy tần số mang từ 500 Hz tới 3.000 Hz.",
+      "independentCheck": "Phù hợp với thí nghiệm chụp cộng hưởng từ chức năng (fMRI) trong nghiên cứu Arnal et al. (2015) cho thấy dải biến điệu 30 đến 150 Hz kích hoạt mạnh hạch hạnh nhân so với âm phẳng."
+    },
+    "heroAssetId": "diag-wi-023-sound-speed-medium",
+    "visualAssetIds": ["diag-wi-023-sound-speed-medium", "diag-wi-100-doppler-mach-05"],
+    "videoIds": ["qV4lR9EWGlY", "o5S5YWSfoK4"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-07-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu cách hệ thần kinh lọc tín hiệu cảm giác và ưu tiên kích thích báo động."
+      },
+      {
+        "lessonId": "les-06-08",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại cấu trúc ốc tai và sự phân bố tần số dọc theo màng đáy thính giác."
+      },
+      {
+        "lessonId": "les-02-14",
+        "relation": "applies_principle",
+        "noteVi": "Xem lại hiện tượng chồng chất sóng, giao thoa phách và hòa âm vật lý."
+      }
+    ],
+    "aliases": [
+      "coi bao dong hop am nghich",
+      "tinh tho rap am thanh hach hanh nhan",
+      "tai sao coi cuu thuong nghe kho chiu"
+    ],
+    "tags": ["hợp âm nghịch", "tính thô ráp", "hạch hạnh nhân", "còi báo động", "tâm lý âm học"],
+    "claimIds": ["clm-wi-10-027-a", "clm-wi-10-027-b"],
+    "sourceIds": ["src-wi-68", "src-who-health", "src-wi-20"],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-10-028",
+    "slug": "neu-khong-khi-phong-hoa-nhac-lanh-dot-ngot-tu-30-xuong-0-do-c",
+    "question": "Nếu không khí trong phòng hòa nhạc đột ngột lạnh đi từ 30 độ C xuống 0 độ C giữa bản nhạc?",
+    "groupId": "wig-10",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-03", "dom-22"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Nhiệt động lực học vận tốc âm thanh và sự lệch tông trái chiều của dàn nhạc giao hưởng",
+    "hypothesisSummary": "Giả định một dàn nhạc giao hưởng đã lên dây chuẩn nốt La 440 Hz trong phòng hòa nhạc ấm 30 độ C, sau đó toàn bộ không khí trong khán phòng đột ngột hạ xuống 0 độ C trong khi buổi diễn đang tiếp tục.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Toàn bộ nhạc cụ đều tụt tông giống hệt nhau nên khán giả nghe vẫn thuận tai?",
+        "verdictVi": "Không xảy ra: kèn hơi tụt thấp hẳn -90.2 cents (440 Hz xuống 417.7 Hz), còn đàn dây co căng lại tăng cao lên khiến dàn nhạc lạc tông đối nghịch nhau.",
+        "isPlausible": false
+      },
+      {
+        "label": "Tốc độ âm thanh giảm từ 349.0 m/s ở 30 độ C xuống 331.3 m/s ở 0 độ C làm sáo và kèn đồng lệch gần trọn một nửa cung?",
+        "verdictVi": "Đúng: độ lệch cao độ là -90.2 cents (một bán cung chuẩn bằng 100 cents), đẩy nốt La 440 Hz xuống 417.7 Hz.",
+        "isPlausible": true
+      },
+      {
+        "label": "Thân kèn đồng co ngắn lại vì lạnh sẽ giúp kèn giữ nguyên cao độ ban đầu?",
+        "verdictVi": "Không đúng: kim loại chỉ co ngắn khoảng 0,05% (tăng cao độ chưa tới 1 cent), quá nhỏ bé so với mức tụt -5,08% của tốc độ âm thanh trong không khí.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Nhiệt độ không khí trong phòng hòa nhạc giảm nhanh từ mức lên dây chuẩn 30 độ C (303,15 K) xuống 0 độ C (273,15 K)."
+      ],
+      "unchanged": [
+        "Giữ nguyên thành phần không khí khô lý tưởng (gamma = 1,4 và R_spec = 287,058 J/(kg.K)), chiều dài ống kèn, chiều dài dây đàn và tần số chuẩn ban đầu 440 Hz."
+      ],
+      "parameters": [
+        {
+          "name": "Vận tốc âm thanh tại 0 độ C so với 30 độ C",
+          "symbol": "c(0) / c(30)",
+          "value": "331.3 m/s vs 349.0 m/s",
+          "unit": "m/s",
+          "basis": "derived",
+          "sourceId": "src-nist-constants"
+        },
+        {
+          "name": "Độ lệch cao độ nhạc cụ hơi (0 C so với 30 C)",
+          "symbol": "Delta_cents",
+          "value": "-90.2",
+          "unit": "cents",
+          "basis": "derived",
+          "sourceId": "src-wi-15"
+        },
+        {
+          "name": "Tần số nốt La chuẩn 440 Hz khi lạnh xuống 0 độ C",
+          "symbol": "f_A4",
+          "value": "417.7",
+          "unit": "Hz",
+          "basis": "derived",
+          "sourceId": "src-wi-15"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Vận tốc âm thanh trong khí lý tưởng tỷ lệ căn bậc hai nhiệt độ Kelvin c = sqrt(gamma x R_spec x T_K)",
+      "Tần số cộng hưởng ống khí nhạc cụ hơi tỷ lệ thuận tốc độ âm thanh f = n x c / (2L)",
+      "Tần số dây đàn căng phụ thuộc lực căng và mật độ dài f = (1/2L) x sqrt(T / mu), độc lập với tốc độ âm trong không khí"
+    ],
+    "shortAnswer": "Bản hòa tấu sẽ lập tức biến thành một thảm họa chói tai không phải vì tất cả nhạc cụ bị lạc tông giống nhau, mà vì chúng chạy theo hai hướng hoàn toàn trái ngược. Trong không khí lạnh hơn từ 30 °C xuống 0 °C, vận tốc âm thanh giảm từ 349.0 m/s xuống 331.3 m/s, tức chậm đi hơn 5%.\n\nVì cao độ của sáo, kèn đồng và đại phong cầm phụ thuộc trực tiếp vào tốc độ âm chạy dọc ống khí, cả dàn nhạc cụ hơi bị tụt tông tới -90.2 cents (gần trọn một nửa cung), kéo nốt La chuẩn 440 Hz xuống còn 417.7 Hz. Trong khi đó, dây đàn violin và piano bị lạnh co lại căng cứng hơn nên lại vọt cao lên, xé tan hòa âm cả khán phòng.",
+    "quickLayer": "Theo mô phỏng nhiệt động âm học (sim-wi-85), khi nhiệt độ phòng rơi từ mốc lên dây 30 °C (349.0 m/s) xuống 0 °C (331.3 m/s), độ lệch cao độ của ống khí đạt đúng -90.2 cents, đưa nốt La chuẩn 440 Hz tụt xuống 417.7 Hz (xấp xỉ nốt La giáng).\n\nNhiều người lầm tưởng thân kèn kim loại co lại sẽ bù trừ cho không khí lạnh, nhưng đồng thau chỉ co ngắn 0,05% (chưa tới +1 cent), thua xa mức tụt hơn 5% của tốc độ âm. Trớ trêu hơn, nhóm đàn dây lại bị tăng lực căng khi nguội lạnh nên đi sai theo hướng ngược lại.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng hai đoàn tàu cùng hẹn về ga lúc 8 giờ sáng: tàu hơi chạy bằng tốc độ âm thanh trong ống gió bị hãm chậm lại 5% do không khí đặc quánh lạnh cóng, còn tàu dây chạy bằng độ căng lò xo thép lại phóng nhanh hơn khi trời lạnh co dây.\n\nKhi nhiệt độ đổi đột ngột 30 °C, hai nhóm nhạc cụ vốn gắn bó hòa quyện bỗng rẽ sang hai phím đàn khác hẳn nhau trên piano.",
+      "mechanism": "Ở sáo hay kèn trumpet, chiều dài thân ống L cố định nên bước sóng đứng bên trong ống cũng cố định. Vì tần số bằng vận tốc âm thanh chia cho bước sóng (f = c / lambda), khi vận tốc âm c giảm theo căn bậc hai nhiệt độ tuyệt đối Kelvin từ 349.0 m/s (ở 30 °C) xuống 331.3 m/s (ở 0 °C), tần số phát ra tụt theo tỷ số đúng bằng 0,9492 lần.\n\nQuy đổi sang thang âm nhạc (1.200 cents mỗi quãng tám), mức sụt này là -90.2 cents, kéo nốt La 440 Hz rơi xuống 417.7 Hz. Ngược lại, dây đàn violin phát ra tần số theo lực căng dây chứ không phụ thuộc vận tốc âm trong phòng.",
+      "consequences": "Tai người bình thường đã nhận ra sự chênh phô khó chịu chỉ ở mức lệch 5 đến 10 cents. Với mức lệch -90.2 cents từ kèn hơi cộng thêm độ tăng cao độ +10 đến +30 cents của dây đàn co căng (tổng cộng lệch hơn một nửa cung giữa hai nhóm), toàn bộ hợp âm giao hưởng vỡ vụn thành tiếng phách rền chói tai.\n\nĐây chính là lý do các nhạc công thổi kèn trước khi bước ra sân khấu phải liên tục thổi hơi ấm làm nóng lòng ống kèn, và các nhà hát lớn phải duy trì điều hòa ổn định nhiệt độ nghiêm ngặt cho cả khán phòng lẫn đàn đại phong cầm.",
+      "surprisingFinding": "Nếu một nghệ sĩ thổi sáo liên tục bằng hơi thở ấm ~34 °C của phổi, không khí bên trong ống sáo vẫn giữ nhiệt cao hơn không khí phòng 0 °C, nên cây sáo tụt tông ít hơn một chiếc đàn đại phong cầm khổng lồ vốn lấy hoàn toàn luồng gió lạnh của căn phòng thổi vào hàng nghìn ống sáo cố định."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Vận tốc âm thanh trong khí lý tưởng tuân theo $c(T) = \\sqrt{\\gamma R_{\\text{spec}} T_K}$ với $\\gamma = 1{,}4$ và $R_{\\text{spec}} = 287{,}058\\text{ J/(kg}\\cdot\\text{K)}$. Tại nhiệt độ chuẩn lên dây $30^\\circ\\text{C}$ ($303{,}15\\text{ K}$), $c(30) = 349{,}02\\text{ m/s}$ ($349{,}0\\text{ m/s}$); khi hạ xuống $0^\\circ\\text{C}$ ($273{,}15\\text{ K}$), $c(0) = 331{,}30\\text{ m/s}$ ($331{,}3\\text{ m/s}$).\n\nTỷ số tần số cộng hưởng ống khí bằng $f/f_0 = c(0)/c(30) = \\sqrt{273{,}15/303{,}15} \\approx 0{,}94923$. Quy đổi sang đơn vị cents theo công thức $\\Delta_{\\text{cents}} = 1200\\log_2(f/f_0)$ cho kết quả chính xác $-90{,}2\\text{ cents}$. Áp lên nốt La chuẩn $440\\text{ Hz}$, tần số mới tụt xuống $440 \\times 0{,}94923 = 417{,}7\\text{ Hz}$. Trong khi đó, sự co giãn nhiệt của thân ống đồng ($\\alpha \\approx 1{,}9\\times 10^{-5}\\text{ K}^{-1}$) qua $\\Delta T = -30^\\circ\\text{C}$ chỉ rút ngắn chiều dài $0{,}057\\%$, tương ứng tăng cao độ vỏn vẹn $+0{,}99\\text{ cents}$.",
+      "sensitivityAndEdgeCases": "Đối với nhạc cụ dây thép (như piano hay dây Mi violin), sự co lại do lạnh làm lực căng $T$ tăng nhẹ theo hệ số giãn nở nhiệt thép ($\\alpha \\approx 1{,}2\\times 10^{-5}\\text{ K}^{-1}$) nhân mô đun Young ($E \\approx 200\\text{ GPa}$), dễ đẩy cao độ vọt lên $+15$ đến $+40\\text{ cents}$ nếu khung gỗ giữ nguyên chiều dài.\n\nNgoài ra, ở tốc độ lạnh giảm 30 °C, độ ẩm tương đối tăng lên cũng có thể làm trương nhẹ cần đàn gỗ và dây ruột động vật, tạo biến thiên phức tạp hơn nữa.",
+      "alternativeScenarios": [
+        "Kịch bản dàn nhạc biểu diễn ngoài trời nắng nóng vọt từ 20 °C lên 40 °C: không khí nóng hơn đẩy vận tốc âm từ 343,2 m/s lên 354,7 m/s, làm nhóm kèn hơi bị cao tông thêm +57 cents trong khi dây đàn chùng giãn lại tụt tông.",
+        "Kịch bản thổi khí Heli thay cho không khí thông thường vào ống sáo: tốc độ âm thanh trong Heli (~972 m/s) cao gần gấp 2,8 lần làm nốt nhạc nhảy vọt lên gần 1,5 quãng tám mà hoàn toàn không cần đổi chiều dài ống sáo."
+      ],
+      "limitations": "Mô hình tính thuần khí khô đồng nhất ở đúng 0 °C; thực tế hơi thở ấm 33 đến 35 °C và độ ẩm cao trong hơi người thổi giúp giữ cột khí bên trong kèn đồng ấm hơn môi trường vài độ C."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-10-028",
+      "title": "Tính tốc độ âm thanh (331.3 m/s vs 349.0 m/s) và độ lệch cao độ -90.2 cents",
+      "modelType": "thermodynamic",
+      "formulaLatex": "c = \\sqrt{\\gamma R_{\\text{spec}} T_K} \\quad ; \\quad \\Delta_{\\text{cents}} = 1200\\log_2\\!\\left(\\frac{c(0)}{c(30)}\\right)",
+      "steps": [
+        {
+          "label": "Bước 1: Tính vận tốc âm tại 0 C (273,15 K) so với 30 C (303,15 K) trong sim-wi-85",
+          "expression": "c(0) = sqrt(1,4 x 287,058 x 273,15) ; c(30) = sqrt(1,4 x 287,058 x 303,15)",
+          "result": "331.3 m/s (0 C) vs 349.0 m/s (30 C)",
+          "note": "Giảm gần 5,08% tốc độ truyền sóng âm trong không khí lạnh"
+        },
+        {
+          "label": "Bước 2: Quy đổi tỷ số tần số ống khí sang độ lệch cao độ (cents)",
+          "expression": "Delta_cents = 1200 x log2(331,30 / 349,02)",
+          "result": "-90.2 cents",
+          "note": "Tụt gần trọn một nửa cung chuẩn (100 cents)"
+        },
+        {
+          "label": "Bước 3: Tần số mới của nốt La chuẩn 440 Hz trên nhạc cụ hơi",
+          "expression": "f_new = 440 Hz x (331,30 / 349,02)",
+          "result": "417.7 Hz",
+          "note": "Rơi sát nốt La giáng (415,3 Hz), lệch trái chiều với dây đàn co căng lên cao"
+        }
+      ],
+      "uncertaintyRange": "Nếu tính thêm bù trừ nhỏ từ độ co thân kim loại (+1 cent) hoặc hơi thở ấm của người thổi, mức tụt thực tế của sáo tay dao động từ -40 đến -89 cents.",
+      "independentCheck": "Khớp từng giá trị readout mặc định của mô phỏng sim-wi-85: 331.3 m/s so với 349.0 m/s, -90.2 cents và 417.7 Hz."
+    },
+    "heroAssetId": "diag-wi-023-sound-speed-medium",
+    "visualAssetIds": ["diag-wi-023-sound-speed-medium", "diag-wi-070-lightning-sound-speed"],
+    "videoIds": ["sYdXa_yp0fc", "UBs88us0kyY"],
+    "simulationId": "sim-wi-85",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-14",
+        "relation": "explains_mechanism",
+        "noteVi": "Xem lại quy luật sóng dừng, họa âm và cách tần số cộng hưởng ống khí phụ thuộc tốc độ âm."
+      },
+      {
+        "lessonId": "les-02-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại công thức liên hệ vận tốc âm thanh theo nhiệt độ môi trường khí."
+      },
+      {
+        "lessonId": "les-02-06",
+        "relation": "applies_principle",
+        "noteVi": "Thực hành kiểm chứng độ lệch cao độ nhạc cụ hơi theo nhiệt độ với sim-wi-85."
+      }
+    ],
+    "aliases": [
+      "nhiet do lam lech cao do nhac cu hoi",
+      "phong hoa nhac lanh 0 do c",
+      "toc do am thanh theo nhiet do 331.3 vs 349.0"
+    ],
+    "tags": ["tốc độ âm thanh", "nhạc cụ hơi", "cao độ cents", "nhiệt độ", "sóng dừng"],
+    "claimIds": ["clm-wi-10-028-a", "clm-wi-10-028-b"],
+    "sourceIds": ["src-nist-constants", "src-wi-15", "src-wi-42"],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-10-029",
+    "slug": "neu-mat-kinh-cua-so-rung-dong-dieu-theo-giong-noi-laser",
+    "question": "Nếu tất cả mặt kính cửa sổ rung đồng điệu theo giọng nói ngoài đường?",
+    "groupId": "wig-10",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-22", "dom-03"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Vật lý dao động màng kính nanomet và nguyên lý micro laser đo giao thoa quang học",
+    "hypothesisSummary": "Khảo sát đáp ứng cơ học của một tấm kính cửa sổ đơn (dày khoảng 4 đến 6 mm) dưới tác động của sóng áp suất âm giọng nói 60 đến 65 dB SPL, cùng cơ chế thu lại âm thanh bằng tia laser chiếu từ xa ngoài phố.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Mặt kính cửa sổ thực chất luôn rung theo giọng nói người bên trong hoặc ngoài đường dù mắt thường không thấy?",
+        "verdictVi": "Đúng: áp suất giọng nói ~0,02 đến 0,03 Pa uốn tấm kính dao động với biên độ cỡ vài chục nanomet.",
+        "isPlausible": true
+      },
+      {
+        "label": "Người đứng cách xa hàng trăm mét có thể chiếu tia laser hồng ngoại lên kính để thu âm lại toàn bộ cuộc trò chuyện qua kính đơn?",
+        "verdictVi": "Đúng: máy đo rung Doppler laser đọc độ lệch pha bước sóng quang học do rung động nanomet gây ra và khôi phục thành âm thanh.",
+        "isPlausible": true
+      },
+      {
+        "label": "Cửa kính hộp hai lớp cách âm hoặc kéo rèm dày vẫn hoàn toàn bất lực trước micro nghe lén laser?",
+        "verdictVi": "Không đúng: lớp đệm khí và lớp kính ngoài cô lập rung động từ trong phòng tới 20 đến 40 dB, còn rèm và màng mờ làm tán xạ chùm tia phản xạ.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đặt nguồn âm giọng nói hội thoại 60 đến 65 dB SPL tác động lên cửa sổ kính đơn dày 5 mm kích thước 1 m x 1 m."
+      ],
+      "unchanged": [
+        "Giữ nguyên mô đun Young của thủy tinh silicat (~70 GPa), trở kháng âm học không khí 412 Pa.s/m và bước sóng laser đo giao thoa ~1.064 đến 1.550 nm."
+      ],
+      "parameters": [
+        {
+          "name": "Áp suất hiệu dụng giọng nói (60 đến 65 dB SPL)",
+          "symbol": "p_voice",
+          "value": "0,02 đến 0,036",
+          "unit": "Pa",
+          "basis": "measured",
+          "sourceId": "src-wi-15"
+        },
+        {
+          "name": "Biên độ dao động đặc trưng của mặt kính đơn",
+          "symbol": "Delta_x",
+          "value": "10 đến 100",
+          "unit": "nm",
+          "basis": "derived",
+          "sourceId": "src-wi-27"
+        },
+        {
+          "name": "Mô đun đàn hồi Young của thủy tinh",
+          "symbol": "E_glass",
+          "value": "~ 70",
+          "unit": "GPa",
+          "basis": "measured",
+          "sourceId": "src-wi-27"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Dao động cưỡng bức của bản mỏng đàn hồi chịu tải áp suất âm học phân bố đều",
+      "Chênh lệch trở kháng âm học lớn (~10.000:1) giữa không khí và thủy tinh phản xạ phần lớn năng lượng âm",
+      "Giao thoa kế laser và hiệu ứng Doppler quang học biến dịch chuyển nanomet thành độ lệch pha ánh sáng"
+    ],
+    "shortAnswer": "Điều bất ngờ là kịch bản này đã và đang xảy ra âm thầm trên mọi cửa kính phẳng xung quanh bạn. Sóng âm giọng nói bình thường tác động một lực nhỏ lên toàn diện tích tấm kính cửa sổ, biến mặt kính thành màng loa khổng lồ rung lên với biên độ siêu nhỏ cỡ vài chục nanomet.\n\nTai người đứng ngoài phố không thể nghe tiếng rung yếu ớt đó giữa tạp âm gió và xe cộ. Nhưng chỉ cần chiếu một tia laser hồng ngoại vô hình từ xa tới mặt kính phản xạ phẳng, cảm biến giao thoa sẽ đo từng nhịp dịch chuyển nhỏ hơn cả chiều rộng một con virus để tái tạo trọn vẹn cuộc trò chuyện bên trong căn phòng.",
+    "quickLayer": "Kính thủy tinh rất cứng (mô đun Young ~70 GPa), nhưng một tấm cửa sổ rộng 1 mét vuông chịu áp suất âm 0,03 Pa vẫn nhận lực uốn đẩy tới lui đều đặn 100 đến 3.000 lần mỗi giây, tạo chuyển vị nanomet khớp đúng âm sắc giọng nói.\n\nChính vì bước sóng ánh sáng laser chỉ khoảng 1.000 nanomet (1 micromet), độ rung 20 nanomet cũng đủ làm chùm tia phản hồi bị lệch pha rõ rệt để máy thu giải điều biến thành âm thanh. Giải pháp phòng vệ kinh điển là dùng kính hộp hai lớp cách âm, đóng rèm dày hoặc gắn loa tạo rung nhiễu lên khung kính.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng một màng trống căng cực mỏng đặt giữa phòng: bất cứ ai nói chuyện trong phòng đều làm màng trống rung theo. Một tấm kính cửa sổ nặng hơn màng trống hàng nghìn lần nên rung cực ít, nhưng diện tích lớn tới cả mét vuông khiến nó vẫn bị gió và giọng nói đẩy nhúc nhích cỡ vài chục phần tỷ mét.\n\nTia laser chiếu vào mặt kính giống như đầu kim đĩa than bằng ánh sáng không cần chạm tay mà vẫn đọc sạch từng rãnh rung động vô hình đó.",
+      "mechanism": "Sóng âm giọng nói hội thoại tạo áp suất ~0,02 đến 0,036 Pa. Khi va vào kính phẳng (trở kháng âm học của kính gấp khoảng 30.000 lần không khí), hơn 99,9% năng lượng sóng bật ngược vào phòng nhưng phần lực áp suất truyền trực tiếp vẫn làm tấm kính võng đàn hồi ở biên độ cỡ 10 đến 100 nanomet.\n\nKhi tia laser hồng ngoại bước sóng lambda = 1.550 nm phản xạ định hướng trên bề mặt nhẵn cỡ nguyên tử của kính quay về đầu thu giao thoa kế, mỗi bước rung Delta_x làm thay đổi pha quang học theo công thức Delta_phi = 4 x pi x Delta_x / lambda. Bộ tách sóng quang chuyển biến thiên pha này trở lại thành tín hiệu điện âm thanh.",
+      "consequences": "Trong lịch sử an ninh kỹ thuật kể từ thời Chiến tranh Lạnh (với hệ thống chùm hồng ngoại Buran của Léon Theremin thập niên 1940 và các đầu đo laser Doppler ngày nay), bất kỳ phòng họp nào chỉ lắp cửa kính một lớp đều có thể biến thành chiếc micro thu âm khổng lồ cho máy thu ở tòa nhà đối diện cách vài trăm mét.\n\nNgược lại, nếu tất cả mặt kính không chỉ rung cỡ nanomet mà còn đồng điệu bức xạ lại đủ to ra đường phố thì không gian đô thị sẽ mất hoàn toàn tính riêng tư, đồng thời nhiễu tạp âm bên ngoài cũng lọt ồ ạt ngược vào trong nhà.",
+      "surprisingFinding": "Chính vì thủy tinh phẳng có phản xạ định hướng sắc nét như chiếc gương nên tia laser mới dội nguyên chùm về máy thu đặt xa hàng trăm mét; chỉ cần dán một lớp phim mờ tán xạ ánh sáng hoặc treo rèm cửa gần kính là chùm laser bị vỡ tản mát ngay lập tức."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tấm kính đơn kích thước $a \\times b$ dày $h$ có độ cứng uốn $D = \\frac{E h^3}{12(1-\\nu^2)}$. Với thủy tinh ($E \\approx 70\\text{ GPa}, \\nu \\approx 0{,}22, h = 5\\text{ mm}$), $D \\approx 766\\text{ N}\\cdot\\text{m}$. Dưới áp suất âm $p_{\\text{rms}} = 0{,}03\\text{ Pa}$ (gần $63{,}5\\text{ dB SPL}$) ở vùng tần số thấp hoặc gần mode riêng cơ bản của khung kính, độ võng tâm tấm kính xấp xỉ $\\Delta x \\sim \\frac{0{,}004 p a^4}{D}$ cộng hưởng khuếch đại lên cỡ $10$ đến $100\\text{ nm}$.\n\nTrong giao thoa kế Michelson hoặc Laser Doppler Vibrometer dùng laser bước sóng $\\lambda = 1.550\\text{ nm}$, dịch chuyển $\\Delta x = 20\\text{ nm}$ tạo độ lệch pha khứ hồi $\\Delta\\phi = \\frac{4\\pi \\Delta x}{\\lambda} = \\frac{4\\pi \\times 20}{1.550} \\approx 0{,}162\\text{ rad}$, vượt xa ngưỡng nhiễu nền pha ($<10^{-4}\\text{ rad}$) của bộ giải điều biến quang học.",
+      "sensitivityAndEdgeCases": "Trở ngại lớn nhất của thu âm laser ngoài đời thực là góc phản xạ và nhiễu môi trường: theo định luật phản xạ gương, nếu máy thu không nằm đúng góc đối xứng bằng góc tới (hoặc vuông góc trực diện mặt kính), chùm laser không quay lại được ống kính thu.\n\nNgoài ra, gió ngoài trời thổi làm kính võng biên độ tới hàng milimet ở tần số thấp (<10 Hz), đòi hỏi mạch lọc thông cao triệt tiêu dao động chậm trước khi tách giọng nói.",
+      "alternativeScenarios": [
+        "Kịch bản nâng cấp lên cửa kính hộp 2 lớp bơm khí Argon và dán phim PVB tiêu âm: lớp kính trong hấp thụ phần lớn giọng nói, đệm khí làm mất liên kết cơ học sang lớp kính ngoài, giảm biên độ rung mặt kính ngoài xuống hơn 100 lần (hơn 40 dB) khiến tín hiệu bị nhiễu gió ngoài phố chôn vùi.",
+        "Kịch bản micro laser công nghiệp không tiếp xúc (Laser Doppler Vibrometer): chính nguyên lý này được dùng hàng ngày trong phòng thí nghiệm ô tô và hàng không để đo rung động cánh tuabin, loa và màng nhĩ mà không cần dán cảm biến làm nặng vật mẫu."
+      ],
+      "limitations": "Phân tích giả định kính sạch không phủ rèm, góc chiếu gần vuông góc và thiếu gió bão gây rung lệch ngoài dải động của bộ giao thoa."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-10-029",
+      "title": "Tính độ dịch chuyển pha quang học từ dao động kính biên độ nanomet",
+      "modelType": "scaling",
+      "formulaLatex": "\\Delta\\phi = \\frac{4\\pi \\Delta x}{\\lambda_{\\text{laser}}} \\quad ; \\quad \\frac{Z_{\\text{glass}}}{Z_{\\text{air}}} \\approx \\frac{\\rho_g c_g}{\\rho_a c_a}",
+      "steps": [
+        {
+          "label": "Bước 1: So sánh trở kháng âm học kính thủy tinh với không khí",
+          "expression": "(2.500 kg/m^3 x 5.200 m/s) / (1,2 kg/m^3 x 343 m/s)",
+          "result": "~ 31.600 lần (phản xạ >99,98% sóng tới trực diện)",
+          "note": "Tuy phản xạ mạnh nhưng áp suất bề mặt vẫn truyền chuyển vị nhỏ cho tấm kính"
+        },
+        {
+          "label": "Bước 2: Độ lệch pha chùm laser 1.550 nm khi kính rung biên độ 20 nm",
+          "expression": "Delta_phi = (4 x pi x 20 nm) / 1.550 nm",
+          "result": "~ 0,162 rad (tương đương ~ 9,3 độ pha quang học)",
+          "note": "Lớn gấp hàng trăm lần ngưỡng nhiễu đo giao thoa, đủ tái tạo rõ giọng nói"
+        }
+      ],
+      "uncertaintyRange": "Biên độ rung thực tế của kính biến thiên từ vài nm tới trên 100 nm tùy độ dày 3 đến 10 mm, diện tích ô kính và cộng hưởng khung nhôm.",
+      "independentCheck": "Khớp với thông số kỹ thuật chuẩn của thiết bị đo rung động laser Doppler công nghiệp và lịch sử phát triển máy thu hồng ngoại Buran."
+    },
+    "heroAssetId": "diag-wi-058-mirror-reflection-law",
+    "visualAssetIds": ["diag-wi-058-mirror-reflection-law", "diag-wi-028-elastic-glass"],
+    "videoIds": ["vBpxhfBlVLU", "qV4lR9EWGlY"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-15",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu tính kết hợp pha của tia laser giúp đo giao thoa các dịch chuyển cỡ nanomet."
+      },
+      {
+        "lessonId": "les-02-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại định nghĩa áp suất sóng âm và sự phản xạ, truyền qua ở ranh giới hai môi trường."
+      },
+      {
+        "lessonId": "les-03-19",
+        "relation": "explains_mechanism",
+        "noteVi": "Khám phá tính chất đàn hồi cứng của thủy tinh vô định hình và cấu trúc kính cách âm."
+      }
+    ],
+    "aliases": [
+      "nghe len bang laser qua cua kinh",
+      "mat kinh cua so rung theo giong noi",
+      "laser microphone giao thoa"
+    ],
+    "tags": ["micro laser", "dao động kính", "giao thoa quang học", "phản xạ định hướng", "cách âm"],
+    "claimIds": ["clm-wi-10-029-a", "clm-wi-10-029-b"],
+    "sourceIds": ["src-wi-27", "src-wi-43", "src-wi-15"],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-10-030",
+    "slug": "neu-ca-si-hat-not-cao-lam-vo-coc-pha-le-o-cu-ly-gan",
+    "question": "Nếu ca sĩ có thể hát nốt cao để làm vỡ cốc pha lê ở cự ly gần?",
+    "groupId": "wig-10",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": ["dom-03", "dom-06"],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện tượng cộng hưởng cơ học hệ số Q cao và giới hạn bền kéo thủy tinh",
+    "hypothesisSummary": "Kiểm chứng điều kiện vật lý cần thiết để giọng hát người không dùng micro khuếch đại có thể làm nứt vỡ một chiếc cốc rượu pha lê thành mỏng ở khoảng cách sát miệng cốc (dưới 10 cm).",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.3.0",
+    "predictions": [
+      {
+        "label": "Bất kỳ ca sĩ opera nào đứng trên sân khấu lớn cũng có thể hát vỡ hàng loạt ly thủy tinh ở bàn khán giả?",
+        "verdictVi": "Không đúng: cường độ âm giảm nhanh theo bình phương khoảng cách (tụt ~40 dB khi ra xa 10 m) khiến lực rung quá yếu so với giới hạn vỡ.",
+        "isPlausible": false
+      },
+      {
+        "label": "Giọng hát người thực sự có thể làm vỡ cốc pha lê ở cự ly sát miệng (<10 cm) nếu khớp chính xác tần số riêng và đạt >100 dB?",
+        "verdictVi": "Đúng: thí nghiệm thực tế đã chứng minh ca sĩ đạt ~105 dB giữ chuẩn cao độ trong 1 đến 3 giây làm vành cốc pha lê rung nứt.",
+        "isPlausible": true
+      },
+      {
+        "label": "Không cần hát nốt thật cao, chỉ cần giữ chuẩn đúng tần số cộng hưởng tự nhiên của chiếc cốc (thường 500 đến 1.200 Hz)?",
+        "verdictVi": "Đúng: cộng hưởng không đòi hỏi nốt siêu cao mà đòi hỏi khớp chính xác trong dải rất hẹp +-1 Hz quanh tần số riêng của cốc.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Ca sĩ hát áp sát cự ly ~5 cm miệng cốc pha lê thành mỏng đồng đều ở đúng tần số riêng chế độ tứ cực vành cốc (500 đến 1.200 Hz) với mức 105 dB SPL."
+      ],
+      "unchanged": [
+        "Giữ nguyên hệ số phẩm chất cộng hưởng của cốc pha lê chì (Q ~ 500 đến 2.000), mô đun Young thủy tinh (~70 GPa) và giới hạn bền kéo tại vết nứt bề mặt."
+      ],
+      "parameters": [
+        {
+          "name": "Hệ số phẩm chất cộng hưởng (Q-factor) cốc pha lê",
+          "symbol": "Q",
+          "value": "500 đến 2.000",
+          "unit": "không thứ nguyên",
+          "basis": "measured",
+          "sourceId": "src-wi-43"
+        },
+        {
+          "name": "Mức cường độ âm tối thiểu tại miệng cốc",
+          "symbol": "SPL_break",
+          "value": "100 đến 110",
+          "unit": "dB SPL",
+          "basis": "measured",
+          "uncertainty": "tương ứng áp suất âm ~2 đến 6,3 Pa rms",
+          "sourceId": "src-wi-27"
+        },
+        {
+          "name": "Tần số cộng hưởng riêng điển hình của ly rượu pha lê",
+          "symbol": "f_0",
+          "value": "500 đến 1.200",
+          "unit": "Hz",
+          "basis": "measured",
+          "sourceId": "src-wi-43"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Cộng hưởng dao động cưỡng bức khuếch đại biên độ theo hệ số phẩm chất Q",
+      "Băng thông cộng hưởng hẹp Delta_f = f_0 / Q đòi hỏi độ chuẩn xác cao độ cực cao",
+      "Cơ học phá hủy giòn của thủy tinh tại khuyết tật tế vi bề mặt (tiêu chuẩn Griffith)"
+    ],
+    "shortAnswer": "Điều này hoàn toàn có thật về mặt vật lý, nhưng chỉ xảy ra dưới những điều kiện cực kỳ khắt khe chứ không dễ như phim ảnh. Khi bạn búng tay vào một chiếc cốc pha lê mỏng, nó ngân vang rất lâu nghĩa là cốc có hệ số tích lũy năng lượng (hệ số Q) lên tới hàng nghìn lần. Nhờ vậy, chỉ cần áp suất nhỏ của giọng hát cũng tích tụ thành dao động lớn.\n\nTuy nhiên, cốc chỉ vỡ khi ca sĩ hát áp sát miệng cốc (<10 cm) ở mức trên 100 đến 105 dB và giữ chuẩn xác tần số cộng hưởng tự nhiên của cốc trong sai số dưới 1 đến 2 Hz suốt vài giây để vành cốc rung lệch quá giới hạn giòn rồi nứt toác.",
+    "quickLayer": "Để làm vỡ cốc pha lê bằng giọng người không dùng loa khuếch đại, có hai rào cản quyết định: độ chuẩn nốt và khoảng cách. Vì độ rộng đỉnh cộng hưởng của pha lê rất hẹp (Delta_f = f_0 / Q chỉ khoảng 0,5 đến 1,5 Hz), chỉ cần giọng bị run vibrato hoặc chệch vài phần trăm bán cung là cốc ngừng tích năng lượng ngay lập tức.\n\nMặt khác, cường độ âm thanh giảm nhanh theo khoảng cách khiến tiếng hát ở xa vài mét không đủ áp lực thắng lực cản không khí và nội ma sát thủy tinh. Chiếc cốc chỉ vỡ nếu đó là pha lê mỏng đều và có sẵn vết xước siêu nhỏ làm điểm tập trung ứng suất.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đẩy một đứa trẻ ngồi xích đu: bạn không cần sức mạnh phi thường, chỉ cần đẩy những cú rất nhẹ nhưng phải khớp đúng nhịp xích đu đung đưa hàng trăm lần liên tiếp thì xích đu sẽ vọt lên rất cao.\n\nCốc pha lê chính là chiếc xích đu cơ học quay 700 đến 1.000 vòng mỗi giây; mỗi chu kỳ sóng âm của giọng hát cộng thêm một chút lực đẩy cho đến khi vành thủy tinh bị bẻ vượt giới hạn gãy giòn.",
+      "mechanism": "Thủy tinh có độ cứng cao (70 GPa) nhưng rất giòn và cấu trúc thành cốc hình chuông dễ dao động ở chế độ tứ cực (vành tròn bị ép bẹt luân phiên thành hình elip ngang rồi elip dọc). Với pha lê chì tinh khiết thành mỏng, nội ma sát cực thấp tạo hệ số phẩm chất Q từ 500 đến 2.000.\n\nKhi ca sĩ phát sóng âm 105 dB (~3,5 Pa rms) đúng tần số f_0 (ví dụ 800 Hz), biên độ dao động ở vành cốc được khuếch đại lên tới 0,5 đến 2 milimet. Ứng suất kéo tại thành cốc vượt giới hạn bền của một vết nứt Griffith siêu vi sẵn có trên bề mặt, làm vết nứt chạy toác với tốc độ ~1.500 m/s.",
+      "consequences": "Khác với định kiến phổ biến cho rằng phải lên giọng nữ cao chót vót siêu cao, nốt cộng hưởng của cốc pha lê (500 đến 1.200 Hz, từ Đô 5 đến Đô 6) nằm trong tầm giọng chuẩn của nhiều ca sĩ hát khỏe cả nam lẫn nữ.\n\nLý do ta không thấy ly rượu vỡ hàng loạt trong nhà hát là do ở cự ly 10 mét, mức âm 105 dB lúc rời miệng đã suy hao hơn 40 dB xuống còn dưới 65 dB, biên độ áp suất giảm 100 lần nên không thể đánh vỡ được thủy tinh. Tương tự, cốc thủy tinh dày thông thường có Q quá thấp nên tắt dao động trước khi kịp gãy.",
+      "surprisingFinding": "Nếu đổ thêm nước vào đầy nửa chiếc cốc pha lê, tần số cộng hưởng tự nhiên lập tức giảm trầm xuống rõ rệt và chất lỏng kéo theo độ nhớt nhớp nháp dập tắt hệ số Q hàng chục lần, khiến ngay cả loa phóng thanh công suất lớn cũng khó hát vỡ được chiếc cốc chứa đầy nước."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Hệ số phẩm chất $Q = \\frac{f_0}{\\Delta f}$ đặc trưng cho số chu kỳ tích lũy năng lượng của hệ dao động điều hòa tắt dần. Một chiếc ly rượu pha lê điển hình có $f_0 = 800\\text{ Hz}$ và thời gian ngân $T_{60} \\approx 2{,}5\\text{ s}$, cho hệ số $Q \\approx \\frac{\\pi f_0 T_{60}}{\\ln(10^3)} \\approx 910$, tương ứng băng thông cộng hưởng cực hẹp $\\Delta f = \\frac{800}{910} \\approx 0{,}88\\text{ Hz}$ (tức chỉ sai khác cho phép khoảng $\\pm 2\\text{ cents}$).\n\nÁp suất dao động điều hòa $p_{\\text{rms}} = 3{,}56\\text{ Pa}$ ($105\\text{ dB SPL}$) ở chế độ cộng hưởng tạo biên độ võng vành cốc tỷ lệ trực tiếp với $Q \\cdot p_{\\text{rms}} / (E_{\\text{eff}})$ đạt cỡ $0{,}5$ đến $1{,}5\\text{ mm}$. Ứng suất kéo cực đại sinh ra tại điểm uốn vành cốc lên tới $30$ đến $70\\text{ MPa}$, đủ kích hoạt lan truyền vết nứt giòn tại khuyết tật bề mặt cỡ micromet theo lý thuyết gãy giòn Griffith.",
+      "sensitivityAndEdgeCases": "Nếu sử dụng loa kèn hoặc ống dẫn sóng hướng trực diện vào cốc (như thí nghiệm trình diễn vật lý với máy phát tần số), cốc dễ vỡ hơn nhiều do máy phát giữ độ lệch tần số chính xác tới $0{,}01\\text{ Hz}$ và không bị run giọng.\n\nNgược lại, cốc cường lực hóa học hoặc cốc pha lê dày không đều có sự chẻ tách tần số (mode splitting) làm mất cộng hưởng sắc nét.",
+      "alternativeScenarios": [
+        "Kịch bản thả một mẩu ống hút nhựa nhẹ vắt ngang miệng cốc trong thí nghiệm: trước khi cốc vỡ, ta có thể quan sát ống hút nhảy tưng tưng mạnh nhất đúng lúc ca sĩ chạm chính xác tần số f_0 nhờ lực rung vành cốc đạt cực đại.",
+        "Kịch bản cộng hưởng phá hủy kết cấu vĩ mô (cầu treo Tacoma Narrows 1940 hoặc sóng cộng hưởng động đất): dù nguồn kích thích là gió xoáy hay địa chấn thay vì giọng hát, bài học vật lý vẫn đồng nhất về tích lũy năng lượng khi chu kỳ ngoại lực trùng tần số riêng của hệ ít giảm chấn."
+      ],
+      "limitations": "Không có con số SPL vỡ cốc duy nhất cho mọi chiếc ly; ngưỡng 100 đến 110 dB phụ thuộc mạnh vào độ mỏng thành ly, mật độ vết xước vi mô sẵn có trên vành cốc và độ ổn định cao độ không bị rung (vibrato)."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-10-030",
+      "title": "Tính băng thông cộng hưởng hẹp và suy hao khoảng cách khi hát vỡ cốc pha lê",
+      "modelType": "scaling",
+      "formulaLatex": "\\Delta f = \\frac{f_0}{Q} \\quad ; \\quad \\Delta\\text{SPL}(r) = -20\\log_{10}(r/r_0)",
+      "steps": [
+        {
+          "label": "Bước 1: Độ chính xác cao độ bắt buộc đối với ly pha lê f0 = 800 Hz, Q = 1.000",
+          "expression": "Delta_f = 800 Hz / 1.000",
+          "result": "~ 0,8 Hz (xấp xỉ +- 1,7 cents)",
+          "note": "Cao độ chỉ cần trượt đi vài cents là cốc lập tức ngừng cộng hưởng tích năng lượng"
+        },
+        {
+          "label": "Bước 2: So sánh cường độ âm tại miệng cốc (0,1 m) và ở hàng ghế khán giả (10 m)",
+          "expression": "Delta_SPL = −20 x log10(10 m / 0,1 m)",
+          "result": "Giảm 40 dB (từ 105 dB tụt còn ~ 65 dB)",
+          "note": "Áp suất tác động lên vành cốc ở xa 10 m giảm đi 100 lần nên không thể phá vỡ cốc"
+        }
+      ],
+      "uncertaintyRange": "Mức SPL phá vỡ thực tế dao động từ ~98 dB (ly pha lê cực mỏng có sẵn vết xước) tới >120 dB đối với ly thủy tinh dày.",
+      "independentCheck": "Được xác nhận trực quan qua nhiều thí nghiệm quay chậm tốc độ cao (high-speed camera) ghi hình dao động elip của vành cốc pha lê trước khi vỡ."
+    },
+    "heroAssetId": "diag-wi-028-elastic-glass",
+    "visualAssetIds": ["diag-wi-028-elastic-glass", "diag-wi-023-sound-speed-medium"],
+    "videoIds": ["UBs88us0kyY", "qV4lR9EWGlY"],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-23",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu bản chất cộng hưởng cơ học và lý do ngoại lực nhỏ tích lũy thành biên độ phá hủy."
+      },
+      {
+        "lessonId": "les-02-04",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại khái niệm tần số riêng, sóng dừng và độ suy giảm cường độ âm theo khoảng cách."
+      },
+      {
+        "lessonId": "les-03-19",
+        "relation": "applies_principle",
+        "noteVi": "Xem lại cấu trúc giòn của thủy tinh vô định hình và cách vết nứt vi mô kích hoạt vỡ giòn."
+      }
+    ],
+    "aliases": [
+      "hat not cao lam vo coc pha le",
+      "cong huong vo ly thuy tinh",
+      "ca si hat vo coc that hay gia"
+    ],
+    "tags": ["cộng hưởng cơ học", "hệ số Q", "cốc pha lê", "vỡ thủy tinh", "sóng âm"],
+    "claimIds": ["clm-wi-10-030-a", "clm-wi-10-030-b"],
+    "sourceIds": ["src-wi-43", "src-wi-27", "src-wi-15"],
+    "cautionNotice": "Cảnh báo an toàn mắt và thính giác: Thí nghiệm làm vỡ cốc thủy tinh bằng âm thanh cường độ trên 100 đến 110 dB có thể bắn mảnh kính sắc nhọn vào mắt, mặt và làm tổn thương thính lực; không tự ý thử nghiệm ở cự ly gần nếu không có kính bảo hộ kín và nút bảo vệ tai chuyên dụng.",
+    "lastReviewedDate": "2026-12-06"
+  }
+]
