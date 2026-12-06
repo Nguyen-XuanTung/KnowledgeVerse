@@ -1,0 +1,1727 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-041",
+    "slug": "neu-dung-ong-dong-chan-khong-chua-nuoc-lam-ong-dan-nhiet-cpu",
+    "question": "Nếu bạn dùng một ống đồng rỗng kín chứa vài giọt nước chân không làm cầu dẫn nhiệt cho CPU máy tính?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-22",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện thực nhiệt động kỹ thuật (Ống dẫn nhiệt hai pha và hồi lưu mao dẫn)",
+    "hypothesisSummary": "Phân tích cơ chế truyền nhiệt hai pha trong ống đồng chân không chứa nước (heat pipe) giúp độ dẫn nhiệt hiệu dụng vượt thanh đồng đặc tới 25 đến 250 lần để tản nhiệt vi xử lý.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Ống đồng rỗng chứa vài giọt nước chân không truyền nhiệt nhanh gấp hàng chục đến hàng trăm lần thanh đồng đặc cùng tiết diện?",
+        "verdictVi": "Đúng: thay vì truyền rung động mạng tinh thể chậm chạp, ống dùng dòng hơi mang ~2.380 kJ/kg ẩn nhiệt lao đi gần tốc độ âm thanh và tự hồi lưu qua bấc mao dẫn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nước bên trong ống phải đợi CPU nóng lên tới 100 độ C mới bắt đầu sôi và dẫn nhiệt?",
+        "verdictVi": "Sai: vì không khí đã bị rút sạch tạo chân không, áp suất bão hòa thấp cho phép nước sôi hóa hơi mạnh ngay từ 35 đến 60 độ C.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu dốc ngược ống dẫn nhiệt thì nước không bao giờ chảy ngược về phía đầu nóng được?",
+        "verdictVi": "Không đúng: lớp bấc đồng xốp (sintered wick) sinh ra lực mao dẫn đủ thắng trọng lực trên quãng đường vài chục centimet để hút nước về đầu bay hơi ở mọi tư thế thông thường.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thay thanh đồng đặc nối CPU tới cụm lá nhôm bằng một ống đồng hàn kín đã rút hết không khí và nạp lượng nước cất vừa đủ thấm ướt lớp bấc xốp bên trong."
+      ],
+      "unchanged": [
+        "Giữ nguyên ẩn nhiệt hóa hơi của nước (~2.380 kJ/kg ở 50 độ C), độ dẫn nhiệt đồng đặc (~400 W/(m.K)) và áp suất bão hòa theo đường cong Clausius-Clapeyron."
+      ],
+      "parameters": [
+        {
+          "name": "Độ dẫn nhiệt hiệu dụng của ống dẫn nhiệt đồng-nước",
+          "symbol": "k_eff",
+          "value": "10.000 đến 100.000",
+          "unit": "W/(m.K)",
+          "basis": "measured",
+          "uncertainty": "cao gấp 25 đến 250 lần đồng đặc (~400 W/(m.K))",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Áp suất hơi bão hòa nước chân không ở 50 độ C",
+          "symbol": "P_sat",
+          "value": "12.35",
+          "unit": "kPa (~0,12 atm)",
+          "basis": "measured",
+          "uncertainty": "nước sôi ngay ở nhiệt độ hoạt động bình thường của chip CPU",
+          "sourceId": "src-nist-webbook"
+        },
+        {
+          "name": "Ẩn nhiệt hóa hơi mang theo mỗi gam nước chuyển pha",
+          "symbol": "L_vap",
+          "value": "~2.382",
+          "unit": "J/g (ở 50 độ C)",
+          "basis": "measured",
+          "sourceId": "src-nist-webbook"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Truyền nhiệt hai pha đẳng nhiệt dựa trên ẩn nhiệt bay hơi và ngưng tụ",
+      "Đường cong áp suất hơi bão hòa Clausius-Clapeyron hạ điểm sôi trong chân không",
+      "Hồi lưu chất lỏng không cần bơm cơ học nhờ áp suất mao dẫn Young-Laplace"
+    ],
+    "shortAnswer": "Ống đồng rỗng đó hoạt động như một siêu cao tốc dẫn nhiệt, truyền nhiệt lượng từ CPU ra cánh tản nhiệt nhanh gấp 25 đến 250 lần một thanh đồng đặc nguyên khối. Bí quyết không nằm ở bản thân vỏ đồng mà ở chu trình bay hơi và ngưng tụ liên tục của vài giọt nước bên trong.\n\nNhờ không khí đã được rút sạch tạo môi trường chân không, nước bùng sôi ngay khi CPU chỉ mới ấm lên 40 đến 50 độ C, mang theo lượng ẩn nhiệt khổng lồ lao dọc lòng ống rồi ngưng tụ ở đầu mát và thấm ngược lại qua lớp bấc đồng xốp mà chẳng cần bất kỳ chiếc bơm nào.",
+    "quickLayer": "Trong một thanh kim loại đặc, nhiệt lượng chỉ bò đi chậm rãi qua va chạm dao động giữa từng nguyên tử liền kề (đồng đặc đạt khoảng 400 W/(m.K)). Ngược lại, ống dẫn nhiệt biến sự truyền nhiệt thành chuyến tàu tốc hành chở khối lượng: chỉ cần 1 gam nước hóa hơi ở đầu nóng đã hút gọn tới ~2.380 joule nhiệt ẩn.\n\nDòng hơi áp suất hơi cao hơn một chút tự động lao vút sang đầu lạnh, nhả lại trọn vẹn lượng nhiệt đó khi ngưng tụ thành nước lỏng. Phần nước ngưng lập tức bám vào lớp bột đồng thiêu kết hoặc lưới đồng trên vách ống, chạy ngược về đầu nóng nhờ sức hút mao dẫn không ngừng nghỉ.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn cần chuyển 1.000 viên gạch từ tầng một lên tầng năm: cách dẫn nhiệt qua thanh đồng đặc giống như xếp hàng người đứng yên truyền tay từng viên một cực kỳ tốn công.\n\nỐng dẫn nhiệt lại dùng hẳn thang máy tốc độ cao: người ở dưới chất đầy gạch vào khoang hơi rồi phóng vọt lên tầng trên dỡ hàng, sau đó cầu thang trượt tự động đưa khoang rỗng lướt về nhận chuyến mới chỉ trong chớp mắt mà chênh nhiệt độ giữa hai đầu gần như không đáng kể.",
+      "mechanism": "Do toàn bộ không khí không ngưng đã bị hút kiệt trước khi hàn kín, áp suất trong ống chỉ bằng áp suất hơi bão hòa của nước (chỉ ~3,2 kPa ở 25 độ C và ~12,3 kPa ở 50 độ C). Khi CPU ấm lên 60 độ C, lớp nước mỏng thấm trong bấc đầu nóng bốc hơi tức thì nhờ áp suất hơi tại đó cao hơn đầu lạnh vài kilopascal.\n\nDòng hơi chảy qua lõi rỗng với vận tốc hàng chục tới hàng trăm mét mỗi giây sang đầu ngưng tụ gắn cánh nhôm làm mát, hóa lỏng giải phóng ẩn nhiệt. Độ cong mặt khum chất lỏng trong khe mao dẫn bán kính r_eff sinh áp suất hút Delta_P = 2*sigma/r_eff kéo nước lỏng thấm ngược về đều đặn.",
+      "consequences": "Hiệu suất dẫn nhiệt hiệu dụng của ống dẫn nhiệt thương mại đạt từ 10.000 đến 100.000 W/(m.K), giúp giữ chênh lệch nhiệt độ từ bề mặt CPU tới đầu xa của bộ tản nhiệt chỉ vài độ C. Nhờ trọng lượng nhẹ hơn đồng đặc nhiều lần và có thể uốn dẹp dưới 1 mm, ống dẫn nhiệt (và phiên bản phẳng buồng hơi vapor chamber) xuất hiện trong hầu hết laptop, smartphone và máy chủ hiện đại.\n\nTuy vậy, ống dẫn nhiệt vẫn cần quạt gió hoặc đối lưu bên ngoài ở đầu lạnh để đẩy nhiệt ra không khí; bản thân nó chỉ vận chuyển nhiệt siêu nhanh chứ không tự tiêu hủy được nhiệt lượng.",
+      "surprisingFinding": "Vì nhiệt độ chuyển pha gắn chặt theo áp suất hơi bão hòa trên đường cong Clausius-Clapeyron, ống dẫn nhiệt dẫn nhiệt cực tốt mà gần như đẳng nhiệt, nên hai đầu ống dài nửa mét có thể chỉ chênh nhau 1 đến 2 độ C dù đang truyền tới 100 watt."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tổng áp suất mao dẫn cực đại mà lớp bấc bán kính lỗ hiệu dụng $r_{\\text{eff}}$ tạo ra là $\\Delta P_{\\text{cap}} = \\frac{2\\sigma\\cos\\theta}{r_{\\text{eff}}}$. Điều kiện vận hành ổn định đòi hỏi $\\Delta P_{\\text{cap}} \\ge \\Delta P_l + \\Delta P_v + \\Delta P_g$, trong đó $\\Delta P_l$ là tổn thất ma sát dòng lỏng trong bấc, $\\Delta P_v$ là sụt áp dòng hơi ở lõi và $\\Delta P_g = \\rho_l g L \\sin\\phi$ là cột áp trọng lực khi đầu nóng nằm phía trên.\n\nTại $T = 333\\text{ K}$ ($60^\\circ\\text{C}$), sức căng bề mặt nước $\\sigma \\approx 0{,}066\\text{ N/m}$ và ẩn nhiệt $h_{fg} \\approx 2{,}358\\text{ MJ/kg}$. Với bấc đồng thiêu kết $r_{\\text{eff}} \\approx 25\\,\\mu\\text{m}$ thấm ướt tốt ($\\cos\\theta \\approx 1$), lực mao dẫn đạt $\\Delta P_{\\text{cap}} \\approx \\frac{2\\times 0{,}066}{25\\times 10^{-6}} \\approx 5{,}28\\text{ kPa}$, tương đương cột nước cao hơn $53\\text{ cm}$, dư sức bơm hồi lưu bất chấp hướng đặt laptop.\n\nĐể tải công suất $Q = 100\\text{ W}$, lưu lượng khối lượng tuần hoàn chỉ cần $\\dot{m} = \\frac{Q}{h_{fg}} \\approx \\frac{100}{2{,}358\\times 10^6} \\approx 0{,}0424\\text{ g/s}$ (tức chưa tới một giọt nước mỗi giây).",
+      "sensitivityAndEdgeCases": "Nếu công suất chip vọt quá giới hạn sôi màng hoặc giới hạn mao dẫn (dry-out limit), nước tại đầu nóng bốc hơi nhanh hơn tốc độ thấm ngược qua bấc làm vùng tiếp xúc CPU bị khô cạn, độ dẫn nhiệt lập tức rớt thảm hại về mức vỏ đồng rỗng mỏng.\n\nNgược lại, nếu bị rò rỉ làm lọt không khí vào ống hay dùng ở nhiệt độ dưới 0 độ C khiến nước đóng băng kín, hơi nước không thể ngưng tụ hoặc tuần hoàn được nữa.",
+      "alternativeScenarios": [
+        "Thiết bị điện tử làm việc ở cực lạnh hoặc vệ tinh vũ trụ (-60 đến +50 độ C): thay nước bằng amoniac lỏng (điểm đóng băng -77,7 độ C) hoặc metanol trong ống nhôm.",
+        "Card đồ họa và điện thoại chơi game công suất tập trung cao: mở rộng ống tròn thành buồng hơi phẳng 2D (vapor chamber) trải đều nhiệt trên cả diện tích bề mặt rộng."
+      ],
+      "limitations": "Mô hình cân bằng áp suất tĩnh bỏ qua giới hạn cuốn giọt (entrainment limit) khi tốc độ dòng hơi đi ngược chiều quá lớn xé toạc bề mặt nước đang thấm trong bấc lưới."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-041",
+      "title": "Tính lưu lượng nước tuần hoàn và áp suất mao dẫn trong ống dẫn nhiệt 100 W",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\dot{m} = \\frac{Q}{h_{fg}} \\quad ; \\quad \\Delta P_{\\text{cap}} = \\frac{2\\sigma}{r_{\\text{eff}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Lưu lượng nước bay hơi để tải toàn bộ 100 W nhiệt CPU ở 60 độ C",
+          "expression": "m_dot = 100 / 2.358.000",
+          "result": "0.0424 g/giây (~2,5 mL/phút)",
+          "note": "Chỉ cần vài giọt nước tuần hoàn liên tục đã đủ giải nhiệt 100 W"
+        },
+        {
+          "label": "Bước 2: Áp suất mao dẫn đẩy nước hồi lưu của bấc đồng rỗng 25 um",
+          "expression": "Delta_P = 2 x 0,066 / 25e-6",
+          "result": "~5.280 Pa (~53 cm cột nước)",
+          "note": "Thắng dễ dàng trọng lực ở ống dẫn nhiệt laptop dài 15 đến 30 cm mọi tư thế"
+        },
+        {
+          "label": "Bước 3: So sánh công suất qua thanh đồng đặc đường kính 8 mm dài 20 cm (Delta_T = 5 K)",
+          "expression": "Q_Cu = 400 x (pi x 0,004^2) x 5 / 0,2",
+          "result": "Chỉ ~0.50 W (thua ống dẫn nhiệt hơn 100 lần)",
+          "note": "Thanh đồng đặc đòi hỏi chênh nhiệt cực lớn mới tải nổi 100 W"
+        }
+      ],
+      "uncertaintyRange": "Độ dẫn nhiệt hiệu dụng dao động rộng từ 10.000 đến 100.000 W/(m.K) phụ thuộc chiều dài ống, cấu trúc bấc bột thiêu kết hay rãnh dọc và công suất tải.",
+      "independentCheck": "Khớp dữ liệu hơi bão hòa NIST WebBook và phương trình cân bằng mao dẫn ống dẫn nhiệt tiêu chuẩn (src-wi-16)."
+    },
+    "heroAssetId": "diag-wi-026-clausius-boiling",
+    "visualAssetIds": [
+      "diag-wi-026-clausius-boiling",
+      "diag-wi-161-leidenfrost-boiling-curve"
+    ],
+    "videoIds": [
+      "qy5YE2bHBCQ",
+      "IPe6QR0OhDE"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại khái niệm ẩn nhiệt chuyển pha và trao đổi nhiệt trong chu trình kín."
+      },
+      {
+        "lessonId": "les-03-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu sự phụ thuộc của điểm sôi vào áp suất theo phương trình Clausius-Clapeyron."
+      },
+      {
+        "lessonId": "les-22-11",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ chu trình bay hơi ngưng tụ với kỹ thuật làm mát điện tử và máy lạnh."
+      }
+    ],
+    "aliases": [
+      "ong dan nhiet cpu heat pipe",
+      "ong dong chan khong chua nuoc tan nhiet",
+      "truyen nhiet hai pha"
+    ],
+    "tags": [
+      "ống dẫn nhiệt",
+      "heat pipe",
+      "ẩn nhiệt hóa hơi",
+      "mao dẫn",
+      "làm mát CPU"
+    ],
+    "claimIds": [
+      "clm-wi-11-041-a",
+      "clm-wi-11-041-b"
+    ],
+    "sourceIds": [
+      "src-wi-16",
+      "src-nist-webbook"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-042",
+    "slug": "neu-ha-nhiet-do-heli-long-xuong-duoi-2-17-k-thanh-sieu-long",
+    "question": "Nếu bạn hạ nhiệt độ khí heli lỏng xuống dưới 2,17 K để nó chuyển sang trạng thái siêu lỏng?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-03",
+      "dom-22"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện thực lượng tử vĩ mô (Chuyển pha lambda He II và màng Rollin)",
+    "hypothesisSummary": "Phân tích hiện tượng kỳ dị khi làm lạnh heli-4 lỏng vượt qua điểm lambda 2,17 K thành siêu lỏng He II: độ nhớt bằng không, màng Rollin leo miệng cốc, truyền nhiệt không bọt sôi và đài phun nước nhiệt cơ.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Dưới 2,17 K, heli siêu lỏng tự bò thành lớp màng mỏng vượt qua miệng cốc thủy tinh rồi nhỏ giọt xuống đáy ngoài cho tới khi cạn?",
+        "verdictVi": "Đúng: lực hút thành bình kết hợp độ nhớt bằng không của thành phần siêu lỏng tạo màng Rollin ~30 nm hoạt động như ống xi phông tự động.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khi đi qua điểm chuyển pha 2,17 K, bọt khí đang sôi sục trong bình heli đột ngột im bặt và bề mặt trở nên phẳng lì?",
+        "verdictVi": "Đúng: độ dẫn nhiệt hiệu dụng tăng vọt vượt xa đồng nhờ sóng nhiệt 'âm thanh thứ hai', xóa bỏ các túi hơi quá nhiệt tạo bọt sôi.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu hạ tiếp nhiệt độ xuống 1,5 K ở áp suất thường, heli siêu lỏng sẽ đóng băng thành khối băng trắng cứng?",
+        "verdictVi": "Sai: năng lượng dao động điểm không lượng tử giữ heli-4 luôn lỏng tới tận sát 0 K ở áp suất 1 atm; chỉ đóng rắn khi ép áp suất trên 25 atm.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Hút giảm áp suất hơi trên bề mặt heli-4 lỏng (4,2 K ở 1 atm) xuống khoảng 5 kPa để hạ nhiệt độ vượt qua điểm lambda 2,17 K."
+      ],
+      "unchanged": [
+        "Giữ nguyên tương tác Van der Waals yếu giữa các nguyên tử boson heli-4 và các quy luật cơ học lượng tử thống kê Bose-Einstein."
+      ],
+      "parameters": [
+        {
+          "name": "Nhiệt độ chuyển pha lambda của heli-4 lỏng",
+          "symbol": "T_lambda",
+          "value": "2.17",
+          "unit": "K (-270,98 độ C)",
+          "basis": "measured",
+          "uncertainty": "tại áp suất hơi bão hòa 5,04 kPa",
+          "sourceId": "src-nobel-physics-prize"
+        },
+        {
+          "name": "Bề dày màng Rollin leo thành bình",
+          "symbol": "d_film",
+          "value": "~30",
+          "unit": "nm (~100 lớp nguyên tử)",
+          "basis": "measured",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Áp suất tối thiểu để hóa rắn heli-4 ở sát 0 K",
+          "symbol": "P_solid",
+          "value": "> 25",
+          "unit": "atm (2,5 MPa)",
+          "basis": "measured",
+          "sourceId": "src-nobel-physics-prize"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Thống kê lượng tử Bose-Einstein cho nguyên tử boson He-4 (spin = 0)",
+      "Mô hình hai chất lỏng Landau-Tisza (thành phần thường và siêu lỏng không độ nhớt)",
+      "Hiệu ứng nhiệt cơ (fountain effect) và truyền nhiệt qua sóng âm thanh thứ hai"
+    ],
+    "shortAnswer": "Chất lỏng bình thường lập tức biến thành siêu lỏng He II với những hành vi thách thức trực giác đời thường. Toàn bộ bọt khí đang sôi sục im bặt trong chớp mắt để lại mặt thoáng phẳng lì như gương, đồng thời chất lỏng không còn ma sát chảy trượt thành lớp màng siêu mỏng bò ngược qua miệng cốc đổ xuống đáy ngoài.\n\nỞ trạng thái lượng tử vĩ mô này, heli dẫn nhiệt tốt hơn kim loại đồng hàng nghìn lần mà không tạo bọt sôi, và có thể phun vọt thành vòi đài phun nước kỳ ảo chỉ nhờ chiếu một chùm đèn ấm nhẹ.",
+    "quickLayer": "Trong nhiệt độ cực lạnh dưới 2,17 K (điểm lambda), các nguyên tử heli-4 (là các hạt boson có spin tổng bằng 0) đồng bộ bước vào cùng một trạng thái lượng tử duy nhất. Theo mô hình hai chất lỏng, khối heli hành xử như hỗn hợp của một phần chất lỏng thường còn ma sát và một phần siêu lỏng có độ nhớt bằng đúng số không.\n\nNhờ độ nhớt bằng không, thành phần siêu lỏng chui lọt qua các lỗ lọc nanomet mà chất lỏng thường bị kẹt, leo ngược thành bình tạo màng Rollin ~30 nm chảy tràn ra ngoài cốc và san bằng nhiệt độ nhanh tới mức bọt sôi không thể hình thành.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng một đám đông hỗn loạn đi qua hành lang hẹp luôn va quệt xô đẩy nhau tạo lực cản ma sát. Bỗng nhiên tất cả cùng đi bộ đều bước tuyệt đối như một đội duyệt binh hòa nhịp thành một thực thể duy nhất không ai chạm vai ai.\n\nĐó chính là cách các nguyên tử heli-4 đồng bộ ở trạng thái siêu lỏng: chúng trượt qua mọi khe hở nanomet và trèo tường thủy tinh mà không tiêu tốn một chút ma sát nhớt nào.",
+      "mechanism": "Tại điểm chuyển pha T_lambda = 2,17 K (đặt tên lambda vì đường cong nhiệt dung riêng có đỉnh nhọn giống chữ Hy Lạp lambda), tỷ phần ngưng tụ siêu lỏng bắt đầu tăng từ 0 lên gần 100% khi tiến sát 0 K. Thành phần siêu lỏng không mang entropy và có độ nhớt bằng không.\n\nKhi nhiệt thấm qua đáy bình thủy tinh, thành phần siêu lỏng mang nhiệt độ bằng không chảy ngược thẳng về phía điểm nóng trong khi thành phần thường mang nhiệt chạy ra phía ngoài theo hai dòng ngược chiều không cản trở nhau. Cơ chế đối lưu lượng tử này (truyền bằng sóng 'âm thanh thứ hai') đạt độ dẫn nhiệt cao hơn đồng nhiều bậc độ lớn.",
+      "consequences": "Nếu nhúng một ống thủy tinh đầu dưới nhồi chặt bột mịn (chặn thành phần thường, chỉ cho siêu lỏng đi qua) rồi rọi ánh đèn pin nhẹ vào đầu ống, thành phần siêu lỏng lập tức ùa qua lớp bột mịn tràn lên làm tăng áp suất và phun vọt một cột heli lỏng cao hàng chục centimet ngay trên miệng ống (hiệu ứng đài phun nước).\n\nTrong kỹ thuật thực tế, máy gia tốc hạt lớn LHC ở CERN bơm hàng chục tấn heli siêu lỏng 1,9 K bao quanh cuộn dây nam châm siêu dẫn vì chỉ siêu lỏng không độ nhớt mới len lỏi sâu vào từng khe cách điện micromet để rút nhiệt tức thời.",
+      "surprisingFinding": "Khác với mọi nguyên tố khác trên bảng tuần hoàn, heli lỏng hoàn toàn không thể bị đóng băng bằng cách làm lạnh đơn thuần ở áp suất 1 atm ngay cả tại gần 0 K vì chuyển động không điểm lượng tử mạnh hơn lực hút Van der Waals cực yếu giữa hai nguyên tử He."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo mô hình hai chất lỏng $\\rho = \\rho_n + \\rho_s$ và $\\mathbf{j} = \\rho_n \\mathbf{v}_n + \\rho_s \\mathbf{v}_s$, phương trình cân bằng áp suất cơ nhiệt của London đối với siêu lỏng là $\\nabla P = \\rho s \\nabla T$, trong đó $s$ là entropy riêng của chất lỏng.\n\nBất kỳ chênh lệch nhiệt độ nhỏ $\\Delta T$ nào ngang qua khe lọc siêu nhỏ (superleak, ngăn $v_n = 0$) đều tạo chênh áp thủy tĩnh đẩy cột lỏng dâng lên mức $\\Delta P = \\rho s \\Delta T$.\n\nỞ $T = 1{,}8\\text{ K}$ ($\\rho \\approx 145\\text{ kg/m}^3$, $s \\approx 530\\text{ J/(kg}\\cdot\\text{K)}$), chỉ cần hâm nóng nhẹ $\\Delta T = 0{,}01\\text{ K}$ đã tạo $\\Delta P \\approx 769\\text{ Pa}$, nâng cột heli cao $\\Delta h = \\frac{s \\Delta T}{g} \\approx 0{,}54\\text{ m}$.\n\nLưu tốc màng Rollin qua miệng bình tỷ lệ với chu vi $C$ và độ dày $d \\approx 30\\text{ nm}$ ở tốc độ tới hạn $v_c \\approx 20\\text{ cm/s}$.",
+      "sensitivityAndEdgeCases": "Tính siêu lỏng không độ nhớt của He II chỉ duy trì dưới vận tốc tới hạn Landau và vận tốc tạo xoáy lượng tử (với vòng tuần hoàn lượng tử hóa kappa = h / m_He). Nếu khuấy quá mạnh hoặc ép nhiệt thông lượng quá cao, các đường xoáy lượng tử rối xoắn lại phá vỡ dòng chảy không ma sát và tái xuất hiện điện trở nhiệt.\n\nNgoài ra đồng vị hiếm He-3 (fermion, spin 1/2) không tự ngưng tụ ở 2,17 K mà phải chờ tới 2,5 milikelvin (lạnh hơn 800 lần) để ghép đôi thành cặp boson kiểu Cooper mới trở thành siêu lỏng.",
+      "alternativeScenarios": [
+        "Đặt một cốc rỗng nhúng nửa thân vào bồn heli siêu lỏng He II: màng Rollin bò ngược vào lòng cốc cho tới khi mực nước bên trong và bên ngoài cốc bằng đúng nhau bất kể bình hoàn toàn kín không đục lỗ.",
+        "Ép áp suất heli-4 lên trên 25 atm (2,5 MPa) ở nhiệt độ dưới 1,5 K: thắng được năng lượng điểm không lượng tử, biến heli siêu lỏng thành tinh thể băng heli trong suốt dưới áp suất cao."
+      ],
+      "limitations": "Mô hình hai chất lỏng Landau-Tisza xem thành phần thường và siêu lỏng thâm nhập tự do chỉ chính xác ở dòng tốc độ thấp dưới ngưỡng sinh xoáy lượng tử hóa Feynman-Onsager."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-042",
+      "title": "Tính chiều cao cột phun hiệu ứng đài phun nước và màng Rollin He II",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\Delta P = \\rho s \\Delta T \\quad ; \\quad \\Delta h = \\frac{s \\Delta T}{g}",
+      "steps": [
+        {
+          "label": "Bước 1: Áp suất và chiều cao phun đài phun nước tại 1,8 K chỉ với Delta_T = 0,01 K",
+          "expression": "Delta_P = 145 x 530 x 0,01 ; Delta_h = 530 x 0,01 / 9,81",
+          "result": "~769 Pa và cột lỏng phun cao 0.54 mét",
+          "note": "Ánh sáng đèn nhỏ đủ tạo đài phun nước cao hơn nửa mét qua khe lọc siêu nhỏ"
+        },
+        {
+          "label": "Bước 2: Lưu lượng rò rỉ màng Rollin qua miệng cốc chu vi 20 cm (d = 30 nm, v_c = 20 cm/s)",
+          "expression": "Q_vol = 0,20 x 3e-8 x 0,20",
+          "result": "~1.2e-9 m3/giây (~0,072 mL/phút)",
+          "note": "Tuy tốc độ rò chậm nhưng không cần bất kỳ khe hở cơ học nào vẫn cạn cốc"
+        },
+        {
+          "label": "Bước 3: Chênh lệch nhiệt độ chuyển pha giữa boson He-4 và fermion He-3",
+          "expression": "T_He4 / T_He3 = 2,17 / 0,0025",
+          "result": "He-4 chuyển pha ở nhiệt độ cao hơn He-3 ~868 lần",
+          "note": "Khác biệt spin chẵn (boson) và lẻ (fermion) chi phối thống kê lượng tử"
+        }
+      ],
+      "uncertaintyRange": "Độ dày màng Rollin và vận tốc tới hạn thay đổi theo độ nhám bề mặt thủy tinh và chiều cao tính từ mặt thoáng lỏng bên dưới.",
+      "independentCheck": "Khớp phương trình nhiệt cơ London và số liệu giải Nobel Vật lý cho siêu lỏng Heli II (src-nobel-physics-prize, src-wi-16)."
+    },
+    "heroAssetId": "diag-wi-157-capillary-jurin-soil-loss",
+    "visualAssetIds": [
+      "diag-wi-157-capillary-jurin-soil-loss",
+      "diag-wi-026-clausius-boiling"
+    ],
+    "videoIds": [
+      "W6aL9YyRx1A"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-09",
+        "relation": "explains_mechanism",
+        "noteVi": "Kết nối hiện tượng vĩ mô của siêu lỏng với quy luật lượng tử hóa và thống kê Bose-Einstein."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại khái niệm entropy, độ dẫn nhiệt và chuyển pha chất lỏng."
+      },
+      {
+        "lessonId": "les-03-01",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh lực hút cực yếu giữa các nguyên tử khí hiếm heli với liên kết hóa học thông thường."
+      }
+    ],
+    "aliases": [
+      "heli sieu long 2.17 k",
+      "mang rollin leo coc thuy tinh",
+      "superfluid helium he ii"
+    ],
+    "tags": [
+      "heli siêu lỏng",
+      "điểm lambda",
+      "màng Rollin",
+      "độ nhớt bằng không",
+      "âm thanh thứ hai"
+    ],
+    "claimIds": [
+      "clm-wi-11-042-a",
+      "clm-wi-11-042-b"
+    ],
+    "sourceIds": [
+      "src-nobel-physics-prize",
+      "src-wi-16",
+      "src-wi-70"
+    ],
+    "cautionNotice": "Cảnh báo an toàn nhiệt lạnh cực sâu (cryogenic) và ngạt khí: Tiếp xúc trực tiếp với heli lỏng (< 4,2 K) gây bỏng lạnh phá hủy mô tức thì; đồng thời heli lỏng bay hơi giãn nở thể tích tới ~750 lần, dễ đẩy hết oxy trong phòng kín gây ngạt bất tỉnh không dấu hiệu báo trước.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-043",
+    "slug": "neu-dat-dong-co-stirling-tren-coc-ca-phe-85-do-c-trong-phong-20-do-c",
+    "question": "Nếu đặt một động cơ Stirling nhỏ lên trên cốc cà phê nóng 85 độ C trong phòng điều hòa 20 độ C?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-22",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện thực nhiệt động lực học (Động cơ Stirling và giới hạn hiệu suất Carnot 18,15%)",
+    "hypothesisSummary": "Phân tích động cơ Stirling chênh nhiệt độ thấp chạy trên cốc cà phê 85 độ C (358,15 K) trong phòng 20 độ C (293,15 K): tính trần hiệu suất Carnot 18,15%, hiệu suất thực tế ~1 đến 2% và thời gian quay bánh đà.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Chênh lệch nhiệt độ giữa 85 độ C và 20 độ C đủ làm bánh đà động cơ Stirling nhẹ quay tít liên tục hàng chục phút tới khi cà phê nguội gần nhiệt độ phòng?",
+        "verdictVi": "Đúng: động cơ Stirling chênh áp thấp (LTD) chỉ cần chênh lệch 10 đến 15 độ C trở lên là thắng được ma sát ổ trục để quay êm ái trong 35 đến 60+ phút.",
+        "isPlausible": true
+      },
+      {
+        "label": "Giới hạn hiệu suất Carnot tối đa của hệ thống này đạt 1-293,15/358,15 = 18,15% (~18,2%), chứ không thể vượt quá mức này?",
+        "verdictVi": "Đúng hoàn toàn: thang nhiệt độ tuyệt đối Kelvin giới hạn chặt hiệu suất lý tưởng ở 18,15%, còn hiệu suất thực tế thường chỉ đạt 1 đến 2%.",
+        "isPlausible": true
+      },
+      {
+        "label": "Tính hiệu suất Carnot trực tiếp theo độ C (1-20/85 = 76,5%) cho thấy cốc cà phê chuyển hóa hơn ba phần tư nhiệt năng thành cơ năng?",
+        "verdictVi": "Sai nghiêm trọng: định lý Carnot bắt buộc phải đổi sang nhiệt độ tuyệt đối Kelvin; dùng độ C dẫn đến sai số gấp 4 lần.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đặt một động cơ Stirling chênh nhiệt độ thấp (LTD) có bánh đà nhẹ lên miệng cốc cà phê nóng 250 mL đang ở 85 độ C (358,15 K) trong phòng 20 độ C (293,15 K)."
+      ],
+      "unchanged": [
+        "Giữ nguyên nhiệt dung riêng của nước cà phê 4.184 J/(kg.K), không khí kín bên trong xi lanh động cơ và định luật hai nhiệt động lực học."
+      ],
+      "parameters": [
+        {
+          "name": "Nhiệt độ nguồn nóng và nguồn lạnh tuyệt đối",
+          "symbol": "T_hot / T_cold",
+          "value": "358.15 K / 293.15 K",
+          "unit": "K (85 °C / 20 °C)",
+          "basis": "assumed",
+          "sourceId": "src-wi-102"
+        },
+        {
+          "name": "Giới hạn hiệu suất Carnot tối đa",
+          "symbol": "eta_max",
+          "value": "18.15",
+          "unit": "% (~18,2%)",
+          "basis": "derived",
+          "uncertainty": "tính từ 1-293,15/358,15; hiệu suất thực tế động cơ nhỏ ~1 đến 2%",
+          "sourceId": "src-wi-102"
+        },
+        {
+          "name": "Nhiệt lượng cốc 250 mL tỏa khi nguội từ 85 xuống 35 độ C",
+          "symbol": "Q_drop",
+          "value": "52.3",
+          "unit": "kJ",
+          "basis": "derived",
+          "uncertainty": "sinh ra khoảng 0,5 đến 1 kJ công cơ học thực tế (~0,2 W trong ~45 phút)",
+          "sourceId": "src-wi-16"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Giới hạn hiệu suất nhiệt động Carnot eta_max = 1-T_cold/T_hot trên thang Kelvin",
+      "Chu trình Stirling bốn giai đoạn nén đẳng nhiệt, gia nhiệt đẳng tích, giãn nở đẳng nhiệt và làm lạnh đẳng tích",
+      "Bảo toàn năng lượng giữa công suất tỏa nhiệt cốc cà phê và tổn thất ma sát cơ học"
+    ],
+    "shortAnswer": "Bánh đà động cơ Stirling lập tức bắt đầu quay đều tít chỉ sau vài giây đặt lên nắp cốc và có thể chạy liên tục khoảng 35 đến 60 phút cho tới khi cà phê nguội bớt. Toàn bộ hệ thống hoạt động êm ru nhờ khối không khí kín bên trong giãn nở và co lại luân phiên theo chênh lệch 65 độ C.\n\nTuy vậy, theo định luật hai nhiệt động lực học, hiệu suất tối đa Carnot giữa 85 độ C (358,15 K) và 20 độ C (293,15 K) chỉ đạt 18,15% (~18,2%). Trong thực tế ma sát trục quay kéo hiệu suất thực xuống còn ~1 đến 2%, nghĩa là động cơ quay lâu vì nó chỉ tiêu thụ công suất tí hon vài phần mười watt.",
+    "quickLayer": "Động cơ Stirling là cỗ máy nhiệt đốt ngoài cực kỳ thanh lịch: không cần đốt cháy nhiên liệu hay nổ bugi, nó chỉ cần một mặt đáy nóng tiếp xúc cốc cà phê (85 độ C) và mặt nắp trên mát tiếp xúc không khí phòng điều hòa (20 độ C). Tấm đẩy xốp bên trong lùa cùng một khối không khí chạy qua chạy lại giữa hai mặt nóng lạnh để đẩy piston.\n\nCần tránh nhầm lẫn khi tính giới hạn Carnot: luôn phải cộng 273,15 để đổi sang nhiệt độ tuyệt đối Kelvin (358,15 K và 293,15 K). Khi đó tỷ số 1-293,15/358,15 cho trần hiệu suất chỉ 18,15%, tức gần 82% lượng nhiệt từ cà phê bắt buộc phải thải lên nắp trên ra phòng.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung không khí nhốt trong hộp động cơ giống như một chiếc lò xo nhiệt: chạm đáy nóng 85 độ C thì khí phồng lên đẩy piston; chạm nắp mát 20 độ C thì khí xẹp xuống kéo piston về. Tấm đẩy nhẹ chạy lệch pha 90 độ đóng vai trò người điều phối nhịp nhàng chuyển khí sang hai phía.\n\nDù cốc cà phê nóng bỏng tay, trên thang đo tuyệt đối bắt đầu từ -273,15 độ C, độ chênh giữa 358 K và 293 K thực ra khá khiêm tốn (chưa tới 20%), nên động cơ chỉ trích xuất được một tỷ lệ nhỏ cơ năng đủ quay đĩa bánh đà nhẹ.",
+      "mechanism": "Tính theo định lý Carnot eta_max = 1-(T_cold / T_hot) = 1-(293,15 / 358,15) = 65 / 358,15 = 18,15% (~18,2%). Khi cốc cà phê nguội dần xuống 50 độ C (323,15 K), trần hiệu suất tụt tiếp xuống chỉ còn 9,3%. Một chiếc máy Stirling chênh nhiệt độ thấp thực tế chịu tổn thất thể tích chết, dẫn nhiệt trực tiếp qua vỏ và ma sát vòng bi nên chỉ đạt hiệu suất thực ~1 đến 2%.\n\nCốc cà phê 250 mL nguội từ 85 độ C xuống ngưỡng tắt máy 35 độ C tỏa ra 52,3 kJ nhiệt. Ở hiệu suất 1,5%, tổng cơ năng thu được là ~785 J, vừa đủ duy trì công suất trục ~0,25 W quay tít suốt ~50 phút.",
+      "consequences": "Động cơ Stirling không hề làm cà phê giữ ấm mà thực tế rút nhiệt nhanh hơn một chút qua đáy kim loại để tỏa ra mặt trên và biến thành cơ năng quay. Nếu dùng cốc giữ nhiệt cách nhiệt xung quanh thành cốc (giảm thất thoát nhiệt ngang), phần lớn nhiệt lượng đi tập trung qua nắp giúp động cơ quay bền bỉ lâu hơn hẳn.\n\nTrong mô phỏng sim-wi-11 (Carnot), mức mặc định 600 K so với 300 K đạt 50,0%, còn khi kéo nguồn nóng xuống gần vùng 350 đến 360 K, hiệu suất tối đa lập tức rớt dưới 20% đúng như thực tế trên cốc cà phê.",
+      "surprisingFinding": "Nếu lấy cốc cà phê nóng ra đặt động cơ Stirling lên một viên đá lạnh -10 độ C trong phòng nóng 25 độ C, động cơ vẫn chạy quay bình thường theo chiều ngược lại vì nhiệt truyền từ không khí phòng xuống đáy cốc lạnh."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Hiệu suất giới hạn Carnot cho cốc cà phê tại $T_{\\text{hot}} = 85 + 273{,}15 = 358{,}15\\text{ K}$ và phòng $T_{\\text{cold}} = 20 + 273{,}15 = 293{,}15\\text{ K}$ là $\\eta_{\\text{max}} = 1-\\frac{293{,}15}{358{,}15} = \\frac{65}{358{,}15} \\approx 0{,}1815$ ($18{,}15\\%$). Trong chu trình thực, công suất cơ học gần đúng theo công thức thực nghiệm Beale giảm còn vài trăm miliwatt ở $P_m = 1\\text{ bar}$.\n\nXét cân bằng năng lượng cho $m = 0{,}25\\text{ kg}$ nước cà phê ($c = 4184\\text{ J/(kg}\\cdot\\text{K)}$) giảm $\\Delta T_{\\text{cup}} = 50\\text{ K}$ (từ $85^\\circ\\text{C}$ xuống $35^\\circ\\text{C}$), nhiệt lượng giải phóng là $Q = m c \\Delta T_{\\text{cup}} \\approx 52{,}3\\text{ kJ}$.\n\nVới hiệu suất thực trung bình $\\eta_{\\text{real}} \\approx 1{,}5\\%$, công cơ học thu được là $W \\approx 785\\text{ J}$; ở công suất ma sát trục $P \\approx 0{,}25\\text{ W}$, thời gian quay đạt $t \\approx 3140\\text{ s} \\approx 52\\text{ phút}$.",
+      "sensitivityAndEdgeCases": "Nếu thay cốc sứ mỏng truyền nhiệt ra thành bên nhanh bằng bình giữ nhiệt chân không chỉ mở nắp tiếp xúc đế động cơ, tổn thất nhiệt bên hông giảm tới 70% nên động cơ có thể quay kéo dài từ 1,5 đến 3 giờ trước khi nhiệt độ nước tụt xuống dưới ~32 độ C.\n\nNgược lại, nếu đặt thêm tải phát điện thắp bóng LED hay quay quạt nặng lên bánh đà, độ chênh nhiệt tối thiểu để khởi động phải tăng từ ~10 K lên ~30 đến 40 K và cà phê sẽ nguội nhanh hơn.",
+      "alternativeScenarios": [
+        "Trên mô phỏng sim-wi-11, khi nâng nhiệt độ nguồn nóng lên 1.200 K (chênh 900 K so với 300 K) như trong động cơ Stirling đĩa gương Mặt Trời, hiệu suất Carnot vọt lên 75,0% và hiệu suất thực tế đạt tới 30 đến 40%.",
+        "Đặt động cơ Stirling siêu nhạy có màng đẩy xốp nhẹ lên lòng bàn tay ấm 36 độ C trong phòng 20 độ C (eta_max = 1-293,15/309,15 = 5,18%): vẫn đủ lực quay nhẹ ở tốc độ chậm."
+      ],
+      "limitations": "Phép tính năng lượng giả định độ ẩm hơi nước không ngưng tụ làm dính piston đẩy và bỏ qua quá trình hạ dần của chênh nhiệt độ dẫn đến công suất giảm liên tục theo hàm mũ."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-043",
+      "title": "Tính trần hiệu suất Carnot 18,15% và ngân sách năng lượng động cơ cà phê",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\eta_{\\max} = 1-\\frac{T_{\\text{cold}}}{T_{\\text{hot}}} \\quad ; \\quad Q = m c \\Delta T_{\\text{cup}}",
+      "steps": [
+        {
+          "label": "Bước 1: Đổi sang Kelvin và tính hiệu suất Carnot tối đa (85 độ C vs 20 độ C)",
+          "expression": "eta_max = 1-(293,15 / 358,15)",
+          "result": "0.1815 (18.15%, làm tròn ~18.2%)",
+          "note": "Thấp hơn nhiều mức 50,0% mặc định của sim-wi-11 (600 K / 300 K)"
+        },
+        {
+          "label": "Bước 2: Nhiệt lượng 250 mL cà phê tỏa ra khi nguội từ 85 xuống 35 độ C",
+          "expression": "Q = 0,25 x 4.184 x 50",
+          "result": "52.300 J (~52,3 kJ)",
+          "note": "Là nguồn nhiệt sơ cấp đi qua đáy động cơ và vách cốc"
+        },
+        {
+          "label": "Bước 3: Công cơ học và thời gian quay bánh đà ở hiệu suất thực ~1,5% (~0,25 W)",
+          "expression": "W = 52.300 x 0,015 ; t = 784,5 / 0,25",
+          "result": "~785 J công cơ học -> quay ~52 phút",
+          "note": "Nếu đặt trên bình giữ nhiệt kín thành, bánh đà có thể quay nhiều giờ"
+        }
+      ],
+      "uncertaintyRange": "Thời gian quay thực tế dao động từ 25 phút (cốc sứ mở thoát nhiệt mạnh) tới 2 đến 3 giờ (bình chân không giữ nhiệt tốt và ổ bi ma sát thấp).",
+      "independentCheck": "Khớp giới hạn nhiệt động lực học Carnot trên mô phỏng sim-wi-11 và thông số động cơ Stirling LTD thực nghiệm (src-wi-102, src-wi-16)."
+    },
+    "heroAssetId": "diag-22-heat-engine",
+    "visualAssetIds": [
+      "diag-22-heat-engine",
+      "diag-wi-101-vacuum-thermos-radiation"
+    ],
+    "videoIds": [
+      "DxL2HoqLbyA",
+      "hNGJ0WHXMyE"
+    ],
+    "simulationId": "sim-wi-11",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Thực hành thay nhiệt độ nguồn nóng lạnh và kiểm tra trần Carnot trên mô phỏng sim-wi-11."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "applies_principle",
+        "noteVi": "So sánh nguyên lý chu trình kín động cơ Stirling với động cơ hơi nước và động cơ đốt trong."
+      },
+      {
+        "lessonId": "les-02-13",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu lý do nhiệt chỉ truyền từ nóng sang lạnh và tại sao luôn phải thải nhiệt ra nguồn lạnh."
+      }
+    ],
+    "aliases": [
+      "dong co stirling coc ca phe 85 do c",
+      "hieu suat carnot 18.15 phan tram",
+      "stirling ltd 293.15 358.15 k"
+    ],
+    "tags": [
+      "động cơ Stirling",
+      "Carnot",
+      "hiệu suất nhiệt",
+      "định luật hai",
+      "cà phê"
+    ],
+    "claimIds": [
+      "clm-wi-11-043-a",
+      "clm-wi-11-043-b"
+    ],
+    "sourceIds": [
+      "src-wi-102",
+      "src-wi-16"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-044",
+    "slug": "neu-luu-tru-tron-ven-tia-set-1-ty-joule-vao-pin-ho-gia-dinh",
+    "question": "Nếu toàn bộ năng lượng của một tia sét mạnh 1 tỷ joule được lưu trữ trọn vẹn vào lưới pin hộ gia đình?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-22",
+      "dom-11"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện thực điện năng (Quy đổi 277,8 kWh so với rào cản xung công suất gigawatt)",
+    "hypothesisSummary": "Quy đổi chính xác năng lượng tia sét 1 GJ (10^9 J / 3,6e6 J/kWh = 277,8 kWh, đủ ~28 ngày cho hộ gia đình 10 kWh/ngày) và giải thích rào cản phóng điện micro giây-mili giây khiến pin không thể nạp trực tiếp.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Toàn bộ 1 tỷ joule của tia sét quy đổi ra điện năng chỉ bằng 277,8 kWh, đủ nuôi một hộ gia đình dùng 10 kWh/ngày trong khoảng 28 ngày?",
+        "verdictVi": "Đúng hoàn toàn: chia 10^9 J cho 3,6e6 J/kWh đúng bằng 277,8 kWh, chỉ tương đương gần một tháng tiền điện sinh hoạt.",
+        "isPlausible": true
+      },
+      {
+        "label": "Một tia sét mang đủ điện năng thắp sáng cả một thành phố hàng triệu dân suốt một năm?",
+        "verdictVi": "Sai lầm phổ biến: mọi người nhầm lẫn giữa công suất đỉnh khủng khiếp (gigawatt) trong vài chục micro giây với tổng năng lượng tích lũy thực tế (chỉ 277,8 kWh).",
+        "isPlausible": false
+      },
+      {
+        "label": "Có thể nối thẳng cột thu lôi vào dàn pin lithium gia đình để sạc đầy pin trong tích tắc mà không hỏng pin?",
+        "verdictVi": "Sai cực kỳ nguy hiểm: xung dòng 30 đến 100 kA ở hàng chục triệu volt xả trong micro giây-mili giây sẽ tạo hồ quang nổ tung pin và thiêu rụi đường dây tức thì.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Giả sử thu bắt hoàn hảo 100% tổng năng lượng E = 1 GJ (10^9 J) của một tia sét mạnh rồi nạp vào hệ lưu trữ điện hộ gia đình."
+      ],
+      "unchanged": [
+        "Giữ nguyên hệ số quy đổi 1 kWh = 3,6 x 10^6 J, mức tiêu thụ hộ gia đình 10 kWh/ngày và đặc tính phóng điện tia sét khí quyển."
+      ],
+      "parameters": [
+        {
+          "name": "Năng lượng tia sét quy đổi sang kilowatt-giờ",
+          "symbol": "E_kWh",
+          "value": "277.8",
+          "unit": "kWh",
+          "basis": "derived",
+          "uncertainty": "tính từ 10^9 J / 3,6e6 J/kWh",
+          "sourceId": "src-nist-constants"
+        },
+        {
+          "name": "Thời gian sử dụng cho hộ tiêu thụ 10 kWh/ngày",
+          "symbol": "t_home",
+          "value": "~28",
+          "unit": "ngày (27,8 ngày)",
+          "basis": "derived",
+          "sourceId": "src-nist-constants"
+        },
+        {
+          "name": "Thời lượng xung chính và nhiệt độ kênh plasma sét",
+          "symbol": "tau_stroke / T",
+          "value": "30 us đến 2 ms / 30.000 K",
+          "unit": "thời gian và Kelvin",
+          "basis": "measured",
+          "uncertainty": "~90% năng lượng biến thành nhiệt, sấm và ánh sáng dọc kênh khí quyển",
+          "sourceId": "src-noaa-atmosphere"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Quan hệ giữa công suất và năng lượng E = P * t (1 kWh = 3,6e6 J)",
+      "Định luật tỏa nhiệt Joule I^2 R và đánh thủng điện môi không khí (~3 MV/m)",
+      "Giới hạn động học khuếch tán ion trong phản ứng sạc pin điện hóa"
+    ],
+    "shortAnswer": "Dù tia sét chói lòa xé rách bầu trời và làm không khí nóng tới 30.000 K, tổng năng lượng 1 tỷ joule (1 GJ) quy đổi ra điện lưới chỉ bằng đúng 277,8 kWh. Lượng điện này chỉ đủ cho một hộ gia đình dùng ở mức trung bình 10 kWh/ngày trong khoảng 28 ngày chứ chẳng thể thắp sáng cả thành phố.\n\nLý do không thể nối cột thu lôi để sạc pin là vì năng lượng đó xả ra chớp nhoáng trong vài chục micro giây tới vài mili giây ở điện áp hàng chục triệu volt. Ngay cả phần năng lượng ít ỏi chạm tới mặt đất (~10%) cũng dư sức bốc hơi dây dẫn và kích nổ pin lithium tức khắc.",
+    "quickLayer": "Con số 1 tỷ joule nghe rất khổng lồ, nhưng mỗi kilowatt-giờ (1 số điện) trên đồng hồ điện nhà bạn đã bằng tới 3,6 triệu joule. Chia 10^9 cho 3,6 x 10^6 cho ra 277,8 kWh, tương đương chưa tới 4 tuần dùng điều hòa, tủ lạnh và đèn chiếu sáng của một hộ gia đình.\n\nĐiểm đáng sợ của tia sét là toàn bộ cú phóng điện chính diễn ra chỉ trong ~30 micro giây đến vài mili giây, đẩy công suất đỉnh lên hàng gigawatt đến terawatt. Đồng thời ~90% năng lượng của tia sét bị đốt sạch thành plasma, tiếng sấm và tia chớp trên bầu trời chứ không hề đi xuống đất.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng tổng lượng nước trong một bồn tắm nhỏ chỉ đủ bạn dùng sinh hoạt gần một tháng, nhưng thay vì chảy êm qua vòi nước, toàn bộ bồn nước đó bị bắn ra ngoài qua nòng pháo chỉ trong phần nghìn giây.\n\nCái bồn nước đó chính là 277,8 kWh năng lượng tia sét; còn phát đại bác trong tích tắc chính là cú phóng dòng 30.000 ampe ở hàng chục triệu volt. Cái ly thủy tinh pin gia đình hứng trực diện phát đại bác ấy sẽ vỡ tan tành trước khi giữ lại được một giọt điện.",
+      "mechanism": "Thứ nhất là rào cản tổn thất dọc đường đi: một tia sét dài 3 đến 5 km phải đốt nóng không khí lên 30.000 K (gấp 5 lần bề mặt Mặt Trời) và tạo sóng xung kích tiếng sấm, tiêu tốn tới ~90% năng lượng trước khi chạm vào đầu kim thu lôi.\n\nThứ hai là rào cản thời gian và điện áp: dòng xung sét đạt 30 đến 100 kA kéo dài vài chục micro giây tới vài mili giây ở điện áp 10 đến 100 MV. Muốn nạp vào pin lithium 400 V cần phải biến áp hạ áp cực nhanh hoặc nạp qua ngân hàng siêu tụ điện khổng lồ chịu được xung megavolt mà không phóng hồ quang đánh thủng cách điện.",
+      "consequences": "Ngay cả khi nhân loại xây được trạm thu sét hoàn hảo thu trọn ~28 kWh hữu ích còn lại tại mặt đất sau tổn thất kênh plasma, xác suất sét đánh trúng một tháp cố định rất thấp (vài cú mỗi năm) khiến sản lượng thu được cả năm không bằng một tấm pin Mặt Trời mái nhà.\n\nDo vậy toàn bộ hệ thống chống sét thực tế ngày nay được thiết kế không phải để tích điện, mà để dẫn dòng xung hàng chục kiloampere xuống bãi tiếp địa sâu dưới lòng đất an toàn nhất.",
+      "surprisingFinding": "Một thanh socola 100 g hay một bình xăng 50 lít xe ô tô (1.700 MJ hóa năng) thực ra dự trữ tổng năng lượng lớn hơn hẳn một tia sét 1 GJ, chỉ khác nhau ở tốc độ giải phóng: cơ thể bạn đốt socola trong nhiều giờ, còn bầu trời đốt tia sét trong 30 micro giây."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Quy đổi năng lượng $E = 1\\text{ GJ} = 10^9\\text{ J}$ sang đơn vị kilowatt-giờ ($1\\text{ kWh} = 3{,}6\\times 10^6\\text{ J}$) cho $E_{\\text{kWh}} = \\frac{10^9}{3{,}6\\times 10^6} = 277{,}78\\text{ kWh}$. Chia cho tải hộ gia đình $10\\text{ kWh/ngày}$ thu được $t = \\frac{277{,}78}{10} \\approx 27{,}8\\text{ ngày}$ (xấp xỉ $28\\text{ ngày}$).\n\nXét đặc tuyến xung điện tại cột thu lôi: tia hồi lưu (return stroke) điển hình mang dòng đỉnh $I_{\\text{peak}} \\approx 30\\text{ kA}$ (cực đại $>100\\text{ kA}$), điện tích chuyển $Q \\approx 5\\text{ đến }20\\text{ C}$ dưới hiệu điện thế tổng $U \\approx 50\\text{ MV}$ trong thời gian bán rã xung $\\Delta t \\approx 50\\,\\mu\\text{s}$. Công suất tức thời $P = U I \\approx 1{,}5\\times 10^{12}\\text{ W}$ ($1{,}5\\text{ TW}$).\n\nNgược lại, một bộ pin lithium gia đình $280\\text{ kWh}$ ghép ở $400\\text{ V}$ chỉ nạp an toàn ở dòng tối đa $I_{\\text{chg}} \\sim 300\\text{ A}$ ($120\\text{ kW}$), chậm hơn xung sét $100\\text{ lần}$ về cường độ dòng và $100{,}000\\text{ lần}$ về điện áp.",
+      "sensitivityAndEdgeCases": "Các siêu tia sét (superbolts) hiếm gặp trên đại dương hay tia sét dương (positive lightning) có thể đạt tổng năng lượng từ 5 đến 10 GJ (~1.400 đến 2.800 kWh), nhưng thời gian xung vẫn chỉ ở mức mili giây nên tỷ lệ năng lượng thoát ra ánh sáng và sóng xung kích vẫn chiếm đa số tuyệt đối.\n\nNgay cả nếu chỉ muốn thu năng lượng bằng cuộn dây cảm ứng từ đặt quanh cột thu lôi mà không đấu trực tiếp, độ biến thiên dòng dI/dt tới 10^11 A/s sinh điện áp cảm ứng hàng trăm nghìn volt dễ đánh thủng cuộn dây thứ cấp.",
+      "alternativeScenarios": [
+        "Thay pin hóa học bằng dãy siêu tụ điện công nghiệp chịu dòng xung cao: vẫn cần bộ phân áp khổng lồ trị giá hàng triệu USD chỉ để thu về vài chục kWh mỗi tháng mưa giông.",
+        "Thu hoạch năng lượng tĩnh điện bầu trời một cách liên tục bằng diều hoặc tháp cao có đầu nhọn corona trước khi sét kịp đánh: dòng rò corona chỉ cỡ miliampe (~vài watt) nên sản lượng tổng vẫn cực nhỏ."
+      ],
+      "limitations": "Phép chia 277,8 kWh áp dụng cho trường hợp lý tưởng thu hồi 100% năng lượng cả tia sét; trên thực tế phần chạm điện cực mặt đất chỉ chiếm dưới 10 đến 15% tổng năng lượng tia sét."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-044",
+      "title": "Quy đổi tia sét 1 GJ sang kWh hộ gia đình và công suất xung đỉnh",
+      "modelType": "fermi",
+      "formulaLatex": "E_{\\text{kWh}} = \\frac{E_{\\text{J}}}{3{,}6\\times 10^6} \\quad ; \\quad P_{\\text{peak}} \\approx \\frac{E_{\\text{stroke}}}{\\Delta t}",
+      "steps": [
+        {
+          "label": "Bước 1: Quy đổi 1 tỷ joule (10^9 J) sang kWh điện",
+          "expression": "E_kWh = 10^9 / 3,6e6",
+          "result": "277.8 kWh",
+          "note": "Một số điện 1 kWh chứa tới 3,6 triệu joule"
+        },
+        {
+          "label": "Bước 2: Thời gian sử dụng cho hộ tiêu thụ 10 kWh/ngày",
+          "expression": "t_home = 277,8 / 10",
+          "result": "27.8 ngày (~28 ngày)",
+          "note": "Chỉ tương đương gần 1 tháng tiền điện hộ gia đình chứ không phải cả thành phố"
+        },
+        {
+          "label": "Bước 3: So sánh công suất xung sét 100 MJ chạm đất trong 50 micro giây",
+          "expression": "P_peak = 1e8 / 50e-6",
+          "result": "2.0 TW (2.000 tỷ watt) ở hàng chục triệu volt",
+          "note": "Xung micro giây-mili giây phá hủy tức thì pin hóa học cần hàng giờ để nạp"
+        }
+      ],
+      "uncertaintyRange": "Năng lượng thực đo của từng tia sét biến thiên rộng từ 0,3 GJ (sét yếu) tới trên 5 GJ (sét dương cực mạnh), tương đương ~80 đến 1.400 kWh lý thuyết.",
+      "independentCheck": "Khớp hằng số quy đổi năng lượng SI của NIST và dữ liệu phóng điện khí quyển NOAA (src-nist-constants, src-noaa-atmosphere)."
+    },
+    "heroAssetId": "diag-wi-070-lightning-sound-speed",
+    "visualAssetIds": [
+      "diag-wi-070-lightning-sound-speed",
+      "diag-wi-147-war-of-currents-ac-vs-dc"
+    ],
+    "videoIds": [
+      "bHIhgxav9LY"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-06",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại khái niệm điện áp, cường độ dòng điện, công suất điện và định luật Joule."
+      },
+      {
+        "lessonId": "les-11-20",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh tốc độ nạp xả của pin lưới điện với xung phóng điện tức thời trong khí quyển."
+      },
+      {
+        "lessonId": "les-22-22",
+        "relation": "applies_principle",
+        "noteVi": "Hiểu lý do quản lý dòng sạc BMS của pin lithium không thể tiếp nhận xung cao áp megavolt."
+      }
+    ],
+    "aliases": [
+      "tia set 1 ty joule bao nhieu kwh",
+      "luu tru nang luong set vao pin gia dinh",
+      "277.8 kwh set danh"
+    ],
+    "tags": [
+      "tia sét",
+      "1 GJ",
+      "277,8 kWh",
+      "công suất đỉnh",
+      "cao áp"
+    ],
+    "claimIds": [
+      "clm-wi-11-044-a",
+      "clm-wi-11-044-b"
+    ],
+    "sourceIds": [
+      "src-nist-constants",
+      "src-noaa-atmosphere",
+      "src-openstax-physics-v2"
+    ],
+    "cautionNotice": "Cảnh báo điện áp cực cao và hồ quang nổ pin: Tia sét mang điện thế hàng chục triệu volt và dòng đỉnh 30 đến 100 kA; tuyệt đối không tự ý chế tạo thiết bị thu sét nối vào ắc quy hay mạch điện gia đình vì chắc chắn gây điện giật tử vong, phóng hồ quang cháy nổ ngay lập tức.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-045",
+    "slug": "neu-sao-lun-trang-nguoi-dan-ket-tinh-loi-carbon-oxy-hang-nghin-ty-nam",
+    "question": "Nếu một ngôi sao lùn trắng nguội dần trong hàng nghìn tỷ năm cho tới khi lõi carbon oxy kết tinh?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-01",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện thực vật lý thiên văn (Kết tinh Coulomb và giải phóng nhiệt ẩn sao lùn trắng)",
+    "hypothesisSummary": "Phân tích quá trình chuyển pha kết tinh lõi ion carbon oxy bên trong sao lùn trắng già khi nguội dần qua hàng tỷ năm: giải phóng nhiệt ẩn làm chậm nguội 1 đến 2 tỷ năm và cấu trúc tinh thể BCC siêu đặc.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Khi lõi sao lùn trắng kết tinh, nhiệt ẩn kết tinh tỏa ra giúp ngôi sao tạm chậm nguội suốt 1 đến 2 tỷ năm?",
+        "verdictVi": "Đúng hoàn toàn: kính thiên văn Gaia đã quan sát trực tiếp vùng tụ tập của sao lùn trắng đang giải phóng nhiệt ẩn kết tinh.",
+        "isPlausible": true
+      },
+      {
+        "label": "Sao lùn trắng kết tinh tạo thành một cấu trúc rắn kích thước cỡ Trái Đất nhưng nặng xấp xỉ Mặt Trời (mật độ ~10^9 kg/m3)?",
+        "verdictVi": "Đúng: tuy nhiên về bản chất vi mô đó là mạng hạt nhân ion xếp lưới lập phương tâm khối (BCC) trong biển electron suy biến chứ không phải kim cương cộng hóa trị.",
+        "isPlausible": true
+      },
+      {
+        "label": "Trong vũ trụ hiện nay đã có rất nhiều sao lùn đen hoàn toàn nguội tắt xuống nhiệt độ phòng?",
+        "verdictVi": "Sai: thời gian sao lùn trắng nguội hẳn xuống cân bằng bức xạ nền 2,7 K mất hàng chục nghìn tỷ năm, dài hơn nhiều so với tuổi vũ trụ 13,8 tỷ năm hiện nay.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Theo dõi một sao lùn trắng carbon oxy điển hình (khối lượng 0,6 M_sun, bán kính cỡ Trái Đất) nguội bức xạ thụ động từ thời điểm hình thành qua hàng tỷ tới hàng nghìn tỷ năm."
+      ],
+      "unchanged": [
+        "Giữ nguyên áp suất suy biến electron lượng tử (nguyên lý loại trừ Pauli) giữ ngôi sao ổn định dưới giới hạn Chandrasekhar 1,44 M_sun."
+      ],
+      "parameters": [
+        {
+          "name": "Mật độ vật chất lõi sao lùn trắng",
+          "symbol": "rho_WD",
+          "value": "~10^9",
+          "unit": "kg/m3 (~1 tấn/cm3)",
+          "basis": "derived",
+          "sourceId": "src-v12-01"
+        },
+        {
+          "name": "Tham số ghép Coulomb ngưỡng kết tinh BCC",
+          "symbol": "Gamma_cryst",
+          "value": "~175",
+          "unit": "không thứ nguyên",
+          "basis": "derived",
+          "uncertainty": "tương ứng nhiệt độ lõi vài triệu tới chục triệu Kelvin tùy khối lượng sao",
+          "sourceId": "src-openstax-astronomy-2e"
+        },
+        {
+          "name": "Thời gian làm chậm nguội nhờ nhiệt ẩn kết tinh",
+          "symbol": "Delta_t_delay",
+          "value": "1 đến 2+",
+          "unit": "tỷ năm",
+          "basis": "measured",
+          "uncertainty": "quan sát qua dải Q-branch của vệ tinh không gian Gaia",
+          "sourceId": "src-v12-01"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Áp suất suy biến electron theo nguyên lý loại trừ Pauli không phụ thuộc nhiệt độ",
+      "Chuyển pha kết tinh mạng ion Coulomb khi tỷ số thế năng tĩnh điện trên nhiệt năng Gamma >= 175",
+      "Giải phóng nhiệt ẩn chuyển pha rắn lỏng và truyền bức xạ qua vỏ khí quyển mỏng"
+    ],
+    "shortAnswer": "Thay vì tắt lịm ngay sau khi ngừng phản ứng hạt nhân, lõi carbon oxy siêu đặc bên trong sao lùn trắng dần đông đặc từ tâm ra ngoài thành một khối tinh thể khổng lồ nặng gần bằng Mặt Trời nhưng nhỏ gọn cỡ Trái Đất. Quá trình kết tinh đó tỏa ra nhiệt ẩn khổng lồ làm ngôi sao tạm ngừng nguội suốt 1 đến 2 tỷ năm.\n\nMất thêm hàng chục nghìn tỷ năm nữa khối tinh thể này mới nguội hẳn thành sao lùn đen, nhưng nó không phải viên kim cương bình thường mà là mạng hạt nhân ion ngâm trong biển electron suy biến đặc tới một tấn mỗi centimet khối.",
+    "quickLayer": "Khi các ngôi sao cỡ Mặt Trời đốt hết nhiên liệu, phần lõi carbon oxy bị nén nhỏ xuống kích thước Trái Đất dưới sức nặng trọng lực và được nâng đỡ vĩnh viễn bởi áp suất lượng tử của các electron suy biến. Tuy nhiên các hạt nhân nguyên tử bên trong vẫn giữ hàng triệu độ nhiệt năng chuyển động hỗn loạn như chất lỏng.\n\nTrải qua hàng tỷ năm tỏa nhiệt chậm chạp qua lớp vỏ khí quyển cách nhiệt, nhiệt độ lõi giảm tới ngưỡng mà lực đẩy tĩnh điện giữa các hạt nhân thắng thế năng nhiệt. Các ion carbon oxy khóa chặt vào lưới tinh thể lập phương tâm khối (BCC), nhả nhiệt ẩn sưởi ấm ngôi sao suốt hàng tỷ năm.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng một khay nước nóng đặt trong ngăn đá: nhiệt độ nước giảm đều cho tới khi chạm 0 độ C thì đột ngột chững lại khá lâu trong khi nước biến thành băng vì phải tỏa ra nhiệt ẩn đóng băng.\n\nSao lùn trắng là phiên bản khổng lồ quy mô thiên hà của cốc nước đó. Ở nhiệt độ lõi hàng triệu độ Kelvin, lực tĩnh điện giữa các ion tích điện dương đóng băng toàn bộ lõi sao thành một quả cầu tinh thể siêu đặc nặng hàng trăm nghìn Trái Đất.",
+      "mechanism": "Ở mật độ ~10^9 kg/m3, mọi electron đã bị nén thành khí Fermi suy biến không chịu ảnh hưởng của nhiệt độ. Riêng các hạt nhân carbon (Z = 6) và oxy (Z = 8) vẫn chuyển động tự do cho tới khi tham số ghép Coulomb Gamma = (Z*e)^2 / (a * k_B * T) vượt ngưỡng ~175.\n\nLúc này tinh thể rắn bắt đầu mọc từ tâm lan ra ngoài, giải phóng nhiệt ẩn kết tinh cỡ ~1 k_B T cho mỗi hạt nhân cùng năng lượng hấp dẫn từ sự phân tách pha làm các hạt nhân oxy và neon-22 nặng hơn chìm sâu vào tâm lõi.",
+      "consequences": "Việc giải phóng nhiệt ẩn biến hàng tỷ sao lùn trắng đang nguội chậm lại đồng loạt, tạo ra một vùng tụ tập sáng hơn bình thường trên biểu đồ sao (được vệ tinh thiên văn Gaia của châu Âu đo đạc trực tiếp vào năm 2019).\n\nĐáng chú ý, ngay cả khi kết tinh hoàn toàn thành khối rắn đặc hơn kim cương tới gần 300 triệu lần, lớp vỏ mỏng hydro hoặc heli bên ngoài vẫn giữ nhiệt rất tốt nên ngôi sao cần thời gian dài hơn tuổi hiện tại của vũ trụ hàng trăm lần mới nguội về mức tối đen hoàn toàn.",
+      "surprisingFinding": "Truyền thông hay gọi sao lùn trắng kết tinh là 'kim cương vũ trụ', nhưng liên kết trong kim cương thường tạo bởi cặp electron cộng hóa trị ở 3,5 g/cm3, còn trong sao lùn trắng là lưới ion trần đặt trong biển electron tự do ở 1.000.000 g/cm3."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo mô hình plasma một thành phần (OCP), khoảng cách trung bình giữa các ion Wigner-Seitz là $a = \\left(\\frac{3}{4\\pi n_i}\\right)^{1/3}$. Ở khối lượng riêng lõi $\\rho = 10^9\\text{ kg/m}^3$ đối với carbon-12 ($n_i \\approx 5\\times 10^{34}\\text{ m}^{-3}$), ta có $a \\approx 1{,}68\\times 10^{-12}\\text{ m}$.\n\nĐiều kiện kết tinh xảy ra khi tham số ghép Coulomb $\\Gamma = \\frac{(Z e)^2}{4\\pi\\varepsilon_0 a k_B T} \\approx 175$, tương ứng với nhiệt độ kết tinh $T_{\\text{cryst}} \\approx 2{,}04\\times 10^6\\text{ K}$ cho carbon thuần ($Z=6$, hoặc tăng lên $\\sim 3{,}4\\text{ đến }3{,}6\\times 10^6\\text{ K}$ đối với lõi giàu oxy $Z_{\\text{eff}} \\approx 7{,}75\\text{ đến }8$ hay sao lùn trắng nặng $>1\\,M_\\odot$).\n\nNhiệt ẩn chuyển pha lỏng-rắn trên mỗi hạt nhân xấp xỉ $q_{\\text{lat}} \\approx 0{,}8\\, k_B T_{\\text{cryst}}$. Với $N_i \\approx 5\\times 10^{55}$ ion của sao lùn trắng $0{,}6\\,M_\\odot$, riêng nhiệt ẩn kết tinh đạt $Q_{\\text{lat}} \\sim 1{,}13\\times 10^{39}\\text{ J}$ (ở $2{,}04\\times 10^6\\text{ K}$) tới $\\sim 1{,}9\\times 10^{39}\\text{ J}$ ở lõi C/O cộng phân tách pha, đủ nuôi độ sáng yếu $L \\sim 10^{-4}\\,L_\\odot$ suốt gần $0{,}94\\text{ đến }1{,}6\\text{ tỷ năm}$.",
+      "sensitivityAndEdgeCases": "Khối lượng sao lùn trắng quyết định rất mạnh thời điểm kết tinh: sao lùn trắng nặng (1,0 đến 1,2 M_sun) có mật độ lõi cao gấp hàng trăm lần nên kết tinh sớm chỉ sau ~1 đến 2 tỷ năm nguội, còn sao lùn trắng nhẹ (0,55 M_sun) cần tới 5 đến 7 tỷ năm mới chạm ngưỡng Gamma = 175.\n\nNếu sao lùn trắng tích tụ thêm tạp chất Ne-22, các tinh thể giàu oxy hoặc neon kết tinh sớm chìm xuống tâm (distillation) còn giải phóng thêm năng lượng thế hấp dẫn kéo dài thời gian tạm dừng nguội lên tới 5 đến 8 tỷ năm.",
+      "alternativeScenarios": [
+        "Nếu sao lùn trắng nằm trong hệ sao đôi và hút thêm khí hydro từ sao bạn vượt giới hạn Chandrasekhar (1,44 M_sun): lõi carbon bùng nổ nhiệt hạch mất kiểm soát tạo siêu tân tinh loại Ia thổi tung cả ngôi sao.",
+        "Sao lùn trắng lõi oxy-neon-magie từ các ngôi sao ban đầu nặng 8 đến 10 M_sun: mật độ cao hơn nữa và kết tinh sớm ngay sau khi hình thành."
+      ],
+      "limitations": "Mô hình 1 thành phần bỏ qua sai lệch biểu đồ pha nhị phân C-O-Ne thực tế và giả định độ đục lớp vỏ khí quyển bên ngoài ổn định theo thời gian."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-045",
+      "title": "Tính nhiệt độ kết tinh Coulomb và thời gian làm chậm nguội sao lùn trắng",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\Gamma = \\frac{(Z e)^2}{4\\pi\\varepsilon_0 a k_B T} \\approx 175 \\quad ; \\quad t_{\\text{delay}} \\approx \\frac{Q_{\\text{lat}}}{L}",
+      "steps": [
+        {
+          "label": "Bước 1: Khoảng cách giữa các hạt nhân carbon ở mật độ 10^9 kg/m3",
+          "expression": "a = (3 / (4 x pi x 5e34))^(1/3)",
+          "result": "~1.68 picomet (1,68e-12 m)",
+          "note": "Gần hơn kích thước nguyên tử bình thường ~100 lần"
+        },
+        {
+          "label": "Bước 2: Nhiệt độ lõi bắt đầu kết tinh khi Gamma = 175 (Z = 6; hoặc Z_eff ~ 7,75 cho hỗn hợp C/O)",
+          "expression": "T_cryst = (6 x 1,6e-19)^2 / (4 x pi x 8,85e-12 x 1,68e-12 x 1,38e-23 x 175)",
+          "result": "~2,04 triệu K với carbon thuần Z=6 (~3,4 triệu K với lõi C/O)",
+          "note": "Tinh thể rắn hình thành ở hàng triệu độ C nhờ áp suất siêu đặc"
+        },
+        {
+          "label": "Bước 3: Thời gian giải phóng nhiệt ẩn ~1,13 đến 1,9e39 J ở độ sáng 10^-4 Mặt Trời (~3,8e22 W)",
+          "expression": "t_delay = (1,13 đến 1,9)e39 / 3,8e22",
+          "result": "~3 đến 5e16 giây (~0,94 đến 1,6 tỷ năm)",
+          "note": "Phù hợp trực tiếp với vùng ùn ứ Q-branch do vệ tinh Gaia quan sát"
+        }
+      ],
+      "uncertaintyRange": "Tỷ lệ thành phần C/O và lượng vết Ne-22 làm nhiệt độ kết tinh và thời gian trễ nguội thay đổi +-30 đến 50% giữa các sao lùn trắng khác khối lượng.",
+      "independentCheck": "Khớp dữ liệu quan sát Gaia DR2/DR3 về kết tinh sao lùn trắng và giáo trình thiên văn vật lý (src-v12-01, src-openstax-astronomy-2e)."
+    },
+    "heroAssetId": "diag-v12-02-stellar-lifecycle",
+    "visualAssetIds": [
+      "diag-v12-02-stellar-lifecycle",
+      "che-diamond-graphite"
+    ],
+    "videoIds": [
+      "DxL2HoqLbyA"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-01-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại chu kỳ tiến hóa của ngôi sao cỡ Mặt Trời từ sao khổng lồ đỏ tới tàn dư sao lùn trắng."
+      },
+      {
+        "lessonId": "les-dd-01-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu bản chất áp suất suy biến electron lượng tử và giới hạn khối lượng Chandrasekhar."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ nhiệt ẩn chuyển pha và bức xạ nhiệt trong quá trình nguội dần kéo dài hàng tỷ năm."
+      }
+    ],
+    "aliases": [
+      "sao lun trang ket tinh loi carbon oxy",
+      "tinh the kim cuong vu tru sao lun trang",
+      "gaia white dwarf crystallization"
+    ],
+    "tags": [
+      "sao lùn trắng",
+      "kết tinh",
+      "nhiệt ẩn",
+      "áp suất suy biến",
+      "mạng BCC"
+    ],
+    "claimIds": [
+      "clm-wi-11-045-a",
+      "clm-wi-11-045-b"
+    ],
+    "sourceIds": [
+      "src-v12-01",
+      "src-openstax-astronomy-2e"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-046",
+    "slug": "neu-mat-troi-ngung-chieu-sang-hoan-toan-trong-1-nam-len-trai-dat",
+    "question": "Nếu mặt trời đột ngột ngừng chiếu sáng hoàn toàn trong 1 năm đối với nhiệt độ bề mặt Trái Đất?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-11",
+      "dom-01"
+    ],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Giả định nhiệt động hành tinh (Làm nguội bức xạ Stefan-Boltzmann và băng nổi cách nhiệt)",
+    "hypothesisSummary": "Phân tích cân bằng bức xạ của Trái Đất khi ánh sáng Mặt Trời tắt suốt 1 năm: nhiệt độ bề mặt tụt dưới 0 độ C trong tuần đầu và quanh -73 độ C cuối năm đầu, trong khi lớp băng nổi giữ đại dương sâu còn lỏng hàng triệu năm.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "simplified_model",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Trong khoảng 1 tuần đầu tiên nhiệt độ trung bình bề mặt đất liền tụt xuống dưới 0 độ C, và cuối năm thứ nhất rơi xuống quanh -73 độ C?",
+        "verdictVi": "Đúng: công suất bức xạ hồng ngoại thoát ra vũ trụ (~240 W/m2) lớn gấp ~2.600 lần nguồn địa nhiệt lõi (~0,09 W/m2) làm bề mặt mất nhiệt cực nhanh trong những tháng đầu.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chỉ sau 1 năm tắt nắng, toàn bộ nước đại dương từ mặt xuống đáy sâu 4 km đều đông đặc thành băng?",
+        "verdictVi": "Sai hoàn toàn: nước đá nhẹ hơn nước lỏng nổi lên trên tạo thành lớp vỏ cách nhiệt, cộng thêm nhiệt dung khổng lồ và địa nhiệt ~47 TW giữ đáy biển sâu lỏng hàng trăm triệu năm.",
+        "isPlausible": false
+      },
+      {
+        "label": "Các miệng phun thủy nhiệt dưới đáy biển sâu vẫn duy trì hệ sinh thái hóa tổng hợp mà không cần ánh nắng?",
+        "verdictVi": "Đúng: quần xã sinh vật lấy năng lượng từ oxy hóa H2S ở ống khói đen đáy đại dương hoạt động độc lập với Mặt Trời.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Ngắt hoàn toàn thông lượng bức xạ Mặt Trời chiếu xuống Trái Đất (từ 340 W/m2 trung bình đỉnh khí quyển về 0 W/m2) trong 1 năm."
+      ],
+      "unchanged": [
+        "Giữ nguyên lực hấp dẫn giữ Trái Đất trên quỹ đạo, tốc độ tự quay, thông lượng địa nhiệt ~0,09 W/m2 (~47 TW toàn cầu) và tính chất nổi cách nhiệt của băng nước."
+      ],
+      "parameters": [
+        {
+          "name": "Bức xạ hồng ngoại thoát ra ban đầu (Stefan-Boltzmann)",
+          "symbol": "P_rad0",
+          "value": "~240",
+          "unit": "W/m2",
+          "basis": "measured",
+          "uncertainty": "lớn hơn thông lượng địa nhiệt ~2.600 lần",
+          "sourceId": "src-wi-65"
+        },
+        {
+          "name": "Thông lượng địa nhiệt trung bình từ lòng Trái Đất",
+          "symbol": "q_geo",
+          "value": "~0.09",
+          "unit": "W/m2 (~47 TW toàn cầu)",
+          "basis": "measured",
+          "sourceId": "src-wi-65"
+        },
+        {
+          "name": "Nhiệt độ bề mặt ước tính sau 1 năm mất nắng",
+          "symbol": "T_1yr",
+          "value": "~-73",
+          "unit": "độ C (~200 K)",
+          "basis": "derived",
+          "uncertainty": "tụt xuống dưới 0 độ C sau ~7 ngày ở vùng lục địa",
+          "sourceId": "src-wi-11"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật bức xạ nhiệt Stefan-Boltzmann P = epsilon * sigma * T^4",
+      "Bảo toàn năng lượng nhiệt dung riêng khổng lồ của nước đại dương (4.184 J/(kg.K))",
+      "Cách nhiệt dẫn nhiệt qua lớp vỏ băng nổi (0,917 g/cm3) và nguồn địa nhiệt đáy biển"
+    ],
+    "shortAnswer": "Ngay trong tuần đầu tiên sau khi Mặt Trời tắt sáng, nhiệt độ trung bình bề mặt đất liền tụt thẳng xuống dưới 0 độ C và đến cuối năm thứ nhất rơi vào khoảng âm 73 độ C (~200 K). Quang hợp trên cạn sụp đổ hoàn toàn và các vùng biển mặt đóng một lớp băng dày.\n\nTuy nhiên, đại dương sâu sẽ không bao giờ đóng băng chạm đáy chỉ sau một năm. Do băng nhẹ nổi lên trên đóng vai trò lớp vỏ cách nhiệt hoàn hảo, nước biển lỏng bên dưới vẫn tồn tại hàng trăm triệu năm nhờ nhiệt lượng từ lõi Trái Đất và các miệng phun thủy nhiệt.",
+    "quickLayer": "Trái Đất bình thường hấp thụ trung bình ~240 W/m2 nắng Mặt Trời để bù cho đúng ~240 W/m2 bức xạ hồng ngoại phát ra không gian. Khi nguồn cấp nắng biến mất về 0, dòng địa nhiệt từ lõi Trái Đất chỉ vỏn vẹn ~0,09 W/m2 (yếu hơn tới 2.600 lần), khiến bầu khí quyển và tầng đất mỏng lục địa lạnh cóng rất nhanh.\n\nMay mắn là tốc độ mất nhiệt không giữ nguyên mà giảm dần theo lũy thừa bậc bốn của nhiệt độ (T^4), cộng thêm đại dương có nhiệt dung riêng khổng lồ. Khi lớp nước mặt đóng băng vài mét nổi lên bề mặt, tốc độ thoát nhiệt chậm lại rõ rệt và bảo toàn vùng nước lỏng bên dưới.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn rút phích cắm chiếc tủ sưởi trong một căn nhà giữa đêm đông giá buốt: không khí trong phòng tụt nhiệt độ rất nhanh trong vài giờ đầu, nhưng một cái hồ lớn ngoài sân chỉ đóng một váng băng mỏng trên mặt.\n\nCàng đóng băng dày, lớp băng nổi càng giống tấm xốp đậy kín mặt hồ giữ cho đàn cá dưới đáy sâu sống sót suốt cả mùa đông. Ở quy mô hành tinh, lớp vỏ băng đại dương dày dần lên trở thành tấm chăn bảo vệ sinh quyển đáy biển sâu suốt hàng triệu năm.",
+      "mechanism": "Ở thời điểm t = 0, lớp khí quyển và vỏ đất mặt mỏng có quán tính nhiệt nhỏ nên tụt qua mốc 0 độ C trong vòng ~1 tuần. Tuy nhiên theo định luật Stefan-Boltzmann (P ~ T^4), khi nhiệt độ hiệu dụng giảm từ 255 K xuống ~200 K (-73 độ C) sau 1 năm, công suất phát xạ nhiệt ra vũ trụ giảm từ 240 W/m2 xuống chỉ còn ~90 W/m2.\n\nBên ngoài đại dương, nước biển mặt mát lạnh chìm xuống đối lưu sâu tới ngưỡng 4 độ C (hoặc gần -1,9 độ C với nước mặn 35‰) rồi đóng băng bề mặt. Độ dẫn nhiệt khiêm tốn của băng (~2,2 W/(m.K)) khiến bề dày lớp băng tăng chậm dần theo căn bậc hai của thời gian.",
+      "consequences": "Hậu quả sinh thái trên đất liền diễn ra vô cùng khốc liệt: thực vật nhỏ chết héo vì tối tăm và đóng băng trong vài tuần, cây thân gỗ lớn chịu lạnh tối đa vài tháng nhờ dự trữ đường nhưng toàn bộ thảm thực vật mặt đất tuyệt chủng trong năm đầu, kéo theo hầu hết động vật cạn.\n\nNgược lại, nếu bầu khí quyển không ngưng tụ hết thì con người vẫn có thể tồn tại trong các khu trú ẩn dùng điện hạt nhân hoặc địa nhiệt (như Iceland hiện nay), còn vi sinh vật hóa tổng hợp quanh miệng phun thủy nhiệt đáy biển hầu như không nhận ra Mặt Trời đã tắt.",
+      "surprisingFinding": "Nếu một ngày nào đó Mặt Trời bật sáng trở lại đúng sau 1 năm tắt nắng, nhiệt độ bề mặt Trái Đất không thể ấm lại ngay lập tức mà phải mất nhiều năm đến hàng thập kỷ để phá vỡ vòng phản hồi băng phản xạ ánh sáng (hiệu ứng albedo cao ~0,85 của lớp tuyết phủ toàn cầu)."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Bỏ qua chênh lệch không gian, cân bằng bức xạ lớp mặt đối lưu nhiệt dung diện tích hiệu dụng $C_{\\text{eff}}$ khi mất nắng cho phương trình $\\frac{dT}{dt} = -\\frac{\\epsilon\\sigma T^4-q_{\\text{geo}}}{C_{\\text{eff}}}$. Với tầng khí quyển kết hợp lớp đất mỏng $C_{\\text{eff}} \\approx 2\\times 10^7\\text{ J/(m}^2\\cdot\\text{K)}$, tốc độ hạ nhiệt ban đầu trên đất liền đạt $\\sim 1{,}0\\text{ K/ngày}$ (qua $0^\\circ\\text{C}$ trong $1\\text{ đến }2\\text{ tuần}$).\n\nNgược lại, tính riêng độ dày lớp băng biển đóng thêm $h(t)$ theo mô hình Stefan cổ điển: $\\rho_{\\text{ice}} L_f \\frac{dh}{dt} = k_{\\text{ice}} \\frac{T_f-T_s}{h}$, suy ra $h(t) = \\sqrt{\\frac{2 k_{\\text{ice}} (T_f-T_s)}{\\rho_{\\text{ice}} L_f} t}$.\n\nVới $\\Delta T \\approx 70\\text{ K}$, $\\rho_{\\text{ice}} = 917\\text{ kg/m}^3$, $L_f = 334\\text{ kJ/kg}$ và $k_{\\text{ice}} = 2{,}2\\text{ W/(m}\\cdot\\text{K)}$, sau $t = 1\\text{ năm}$ ($3{,}15\\times 10^7\\text{ s}$), bề dày băng chỉ đạt $h \\approx 5{,}6\\text{ m}$ (rất mỏng so với độ sâu trung bình $3{,}7\\text{ km}$ của đại dương).",
+      "sensitivityAndEdgeCases": "Nếu xét giai đoạn kéo dài hàng chục năm tới hàng triệu năm, nhiệt độ bề mặt tiếp tục tụt xuống ~-170 độ C (~100 K, khi đó CO2 và hơi nước kết băng hoàn toàn) rồi ~-238 độ C (~35 K, nhiệt độ cân bằng địa nhiệt 0,09 W/m2 làm cả N2 và O2 không khí hóa lỏng thành mưa oxy nitơ!).\n\nỞ trạng thái cân bằng địa nhiệt cuối cùng q_geo = k_ice * Delta_T / h_max, với Delta_T ~ 238 K, độ dày băng cân bằng cực đại chỉ khoảng h_max = 2,2 * 238 / 0,09 ~ 5,8 km, nghĩa là vùng rãnh đại dương sâu và các vùng gần sống núi giữa đại dương vẫn duy trì nước lỏng lâu dài.",
+      "alternativeScenarios": [
+        "Thế giới hành tinh lang thang (rogue planet) cỡ Trái Đất bị văng khỏi ngôi sao mẹ trôi giữa không gian giữa các vì sao: nhiều mô hình thiên văn sinh học dự đoán đại dương dưới lớp băng dày vài kilomet vẫn duy trì điều kiện cho sự sống vi sinh hàng tỷ năm.",
+        "Trái Đất giả định không có tính chất nổi của băng (nước đá chìm xuống đáy): toàn bộ đại dương sẽ đóng băng đặc từ dưới lên trên chỉ trong vài nghìn năm chứ không thể giữ nước lỏng."
+      ],
+      "limitations": "Mô hình một lớp đồng nhất bỏ qua nhiệt dung trộn lẫn của tầng mặt đại dương 50 đến 100 m (nơi lưu giữ phần lớn nhiệt và bốc hơi sương mù ấm dày đặc trong năm đầu) cùng với khí quyển biến đổi pha."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-046",
+      "title": "Tính tốc độ nguội bức xạ và độ dày vỏ băng đại dương sau 1 năm tắt nắng",
+      "modelType": "thermodynamic",
+      "formulaLatex": "P_{\\text{rad}} = \\epsilon\\sigma T^4 \\quad ; \\quad h(t) = \\sqrt{\\frac{2 k_{\\text{ice}} \\Delta T}{\\rho_{\\text{ice}} L_f}\\, t}",
+      "steps": [
+        {
+          "label": "Bước 1: Đối chiếu mất nhiệt bức xạ ban đầu với nguồn địa nhiệt Trái Đất",
+          "expression": "ty_so = P_rad0 / q_geo = 240 / 0,09",
+          "result": "Mất nhiệt nhanh gấp ~2.667 lần địa nhiệt",
+          "note": "Giải thích tại sao nhiệt độ mặt đất tụt dưới 0 độ C ngay trong tuần đầu"
+        },
+        {
+          "label": "Bước 2: Độ dày lớp băng đóng trên mặt đại dương sau 1 năm (Delta_T ~ 70 K)",
+          "expression": "h_1yr = sqrt(2 x 2,2 x 70 x 3,15e7 / (917 x 334.000))",
+          "result": "~5.6 mét băng thuần dẫn nhiệt (vài chục mét nếu tính gió đối lưu)",
+          "note": "Quá mỏng so với độ sâu trung bình 3.700 m nên đại dương sâu vẫn lỏng"
+        },
+        {
+          "label": "Bước 3: Độ dày lớp băng cân bằng vĩnh cửu giữ bởi địa nhiệt 0,09 W/m2",
+          "expression": "h_eq = 2,2 x 238 / 0,09",
+          "result": "~5.800 mét (gần đáy trung bình 3,7 km trừ các vùng sống núi nóng)",
+          "note": "Phải mất hàng triệu năm đại dương mới tiến gần độ dày cân bằng này"
+        }
+      ],
+      "uncertaintyRange": "Trong năm đầu tiên, độ ẩm khí quyển, dòng hải lưu trộn lẫn nước sâu và tốc độ đóng băng mặn trên mặt biển làm nhiệt độ trung bình toàn cầu dao động khoảng -50 đến -85 độ C.",
+      "independentCheck": "Khớp định luật Stefan-Boltzmann và bài toán đóng băng lớp băng nổi Stefan trên mặt biển (src-wi-65, src-wi-11)."
+    },
+    "heroAssetId": "diag-wi-092-habitable-distance-08au",
+    "visualAssetIds": [
+      "diag-wi-092-habitable-distance-08au",
+      "diag-wi-018-ice-sinks"
+    ],
+    "videoIds": [
+      "BFExaMByzYw",
+      "hNGJ0WHXMyE"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-06",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại cân bằng bức xạ Trái Đất giữa năng lượng Mặt Trời đến và bức xạ hồng ngoại đi."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Nắm rõ định luật Stefan-Boltzmann, nhiệt dung riêng và cách nhiệt dẫn nhiệt."
+      },
+      {
+        "lessonId": "les-01-10",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ khái niệm đại dương ngầm dưới vỏ băng và sự sống hóa tổng hợp đáy biển sâu."
+      }
+    ],
+    "aliases": [
+      "mat troi tat sang trong 1 nam",
+      "nhiet do trai dat khi mat mat troi",
+      "bang noi bao ve dai duong sau"
+    ],
+    "tags": [
+      "Mặt Trời tắt sáng",
+      "Stefan-Boltzmann",
+      "địa nhiệt",
+      "băng nổi",
+      "thủy nhiệt"
+    ],
+    "claimIds": [
+      "clm-wi-11-046-a",
+      "clm-wi-11-046-b"
+    ],
+    "sourceIds": [
+      "src-wi-65",
+      "src-wi-11"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-047",
+    "slug": "neu-hieu-ung-mpemba-khien-nuoc-nong-dong-bang-nhanh-hon-nuoc-lanh",
+    "question": "Nếu hiệu ứng Mpemba xảy ra khiến nước nóng đóng băng nhanh hơn nước lạnh khi cùng đặt vào tủ đông?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-03",
+      "dom-11"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện thực có điều kiện (Bay hơi, đối lưu và siêu lạnh trong hiệu ứng Mpemba)",
+    "hypothesisSummary": "Phân tích điều kiện xuất hiện và bản chất vật lý thực sự của hiệu ứng Mpemba: tại sao cốc nước nóng hở nắp đôi khi đóng băng trước cốc nước lạnh mà không hề vi phạm nhiệt động lực học.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "debated",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Trong điều kiện cốc mở nắp đặt vào tủ đông, bay hơi làm giảm 5 đến 15% khối lượng nước nóng kết hợp đối lưu mạnh và chênh ngưỡng siêu lạnh có thể khiến cốc nóng chạm pha băng trước?",
+        "verdictVi": "Đúng có điều kiện: các cơ chế phi cân bằng đồng thời thay đổi chính khối lượng và lịch sử kết tinh giữa hai cốc.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nước nóng luôn đóng băng nhanh hơn nước lạnh trong mọi trường hợp, kể cả khi đậy kín hoàn toàn không cho bay hơi?",
+        "verdictVi": "Sai hoàn toàn: trong bình kín khối lượng cố định và kiểm soát điểm tạo mầm băng, nước nguội luôn đóng băng trước theo định luật làm nguội Newton.",
+        "isPlausible": false
+      },
+      {
+        "label": "Hiệu ứng Mpemba chứng minh nước có 'trí nhớ' vi phạm định luật nhiệt động lực học?",
+        "verdictVi": "Không đúng: không có quy luật nhiệt động nào bị phá vỡ vì hệ hở có bay hơi, đối lưu và biến thiên ngẫu nhiên của siêu lạnh khiến hai mẫu không ở cùng trạng thái vật lý.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đặt hai cốc thủy tinh giống hệt mở nắp chứa cùng thể tích ban đầu (ví dụ 100 mL nước nóng 80 độ C và 100 mL nước nguội 20 độ C) vào ngăn đông -15 độ C có lưu thông gió."
+      ],
+      "unchanged": [
+        "Giữ nguyên nhiệt dung riêng của nước (~4,18 kJ/(kg.K)), ẩn nhiệt hóa hơi (~2.350 kJ/kg), ẩn nhiệt nóng chảy (334 kJ/kg) và cơ chế tạo mầm băng ngẫu nhiên."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ lệ khối lượng nước nóng mất đi do bay hơi mở nắp",
+          "symbol": "Delta_m / m0",
+          "value": "5 đến 15",
+          "unit": "%",
+          "basis": "measured",
+          "uncertainty": "giảm lượng nước cần đóng băng và mang đi lượng lớn ẩn nhiệt bay hơi",
+          "sourceId": "src-wi-16"
+        },
+        {
+          "name": "Khoảng nhiệt độ siêu lạnh thường gặp của nước sạch trước khi đóng băng",
+          "symbol": "T_supercool",
+          "value": "-2 đến -8",
+          "unit": "độ C",
+          "basis": "measured",
+          "uncertainty": "biến thiên ngẫu nhiên cao theo khí hòa tan và tạp chất hạt nhân tạo mầm",
+          "sourceId": "src-wi-102"
+        },
+        {
+          "name": "Chênh lệch nhiệt độ ban đầu trong thí nghiệm Mpemba điển hình",
+          "symbol": "T_hot / T_cold",
+          "value": "70-80 °C / 20-25 °C",
+          "unit": "độ C",
+          "basis": "measured",
+          "sourceId": "src-wi-16"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật làm nguội Newton và bảo toàn năng lượng qua bay hơi mang ẩn nhiệt",
+      "Đối lưu tự nhiên tạo phân tầng nhiệt bất đối xứng tăng tốc độ tỏa nhiệt bề mặt",
+      "Động học tạo mầm kết tinh băng từ trạng thái lỏng siêu lạnh (supercooling)"
+    ],
+    "shortAnswer": "Trong những điều kiện thí nghiệm mở nắp đặc thù, cốc nước nóng (70 đến 80 độ C) thực sự có thể biến thành băng trước cốc nước nguội (20 độ C), đúng như hiện tượng từng được học sinh Erasto Mpemba ghi nhận năm 1963 khi làm kem. Tuy nhiên điều này không xảy ra tự động trong mọi tủ lạnh.\n\nNước nóng vượt trước được là nhờ đồng thời bốn yếu tố phụ: bay hơi làm giảm 5 đến 15% lượng nước còn lại để đóng băng, đối lưu khuấy trộn giữ mặt nước nóng tỏa nhiệt nhanh, lớp tuyết dưới đáy cốc tan giúp tiếp xúc lạnh tốt hơn và ngẫu nhiên ít bị siêu lạnh sâu.",
+    "quickLayer": "Trực giác nhiệt học bảo rằng nước 80 độ C phải mất thêm thời gian đi qua mốc 20 độ C rồi mới chạy tiếp giống nước lạnh, nên không thể về đích sớm hơn. Logic đó chỉ đúng hoàn toàn nếu hai cốc nước hoàn toàn giống hệt nhau tại khoảnh khắc chạm 20 độ C.\n\nTrong cốc mở nắp đặt vào tủ đông, quá trình nguội từ 80 xuống 20 độ C đã âm thầm biến đổi cốc nước nóng: nó bốc hơi mất đi tới 10% khối lượng nước, duy trì dòng đối lưu nóng nổi lên mặt trên để xả nhiệt mạnh, làm chảy lớp băng sương cách nhiệt dưới đáy kệ và đẩy bớt bọt khí ảnh hưởng tới điểm kích hoạt đóng băng siêu lạnh.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng hai vận động viên chạy marathon xuất phát lệch nhau: người thứ nhất xuất phát sớm hơn ở km thứ 20 (nước lạnh), người thứ hai xuất phát tận km 0 (nước nóng) nhưng dọc đường cởi bỏ bớt 10 kg hành lý nặng (bay hơi giảm khối lượng nước) và đi giày bám đường hơn (tan băng đáy kệ).\n\nKhông có phép màu nào phá vỡ quy luật vật lý cả: chính việc thay đổi khối lượng và điều kiện tiếp xúc dọc đường mới tạo cơ hội cho người chạy sau về đích trước.",
+      "mechanism": "Thứ nhất, bay hơi bề mặt ở nước 70 đến 80 độ C cực kỳ mạnh, không chỉ tống khứ ~2.350 J ẩn nhiệt cho mỗi gam hơi nước bay ra mà còn giảm trực tiếp khối lượng nước còn lại phải rút 334 J/g để kết tinh. Thứ hai, đối lưu mạnh giữ đỉnh mặt thoáng nóng hơn hẳn nhiệt độ trung bình khối, tăng chênh lệch Delta_T với khí lạnh.\n\nThứ ba và thường có tác động mạnh nhất trong thực nghiệm hiện đại là sự siêu lạnh (supercooling): nước không tự động đóng băng ngay ở 0 độ C mà có thể tụt xuống -4 hoặc -7 độ C mới tạo mầm băng. Nước đã đun nóng ít bọt khí hòa tan hay biến đổi hạt mầm đôi khi đóng băng sớm hơn ở -2 độ C trong khi cốc nước nguội bị kẹt ở trạng thái siêu lạnh tới -6 độ C.",
+      "consequences": "Chính vì phụ thuộc chặt chẽ vào hình dáng cốc hở, luồng gió quạt tủ đông, lớp băng trên kệ và tính ngẫu nhiên tạo mầm tinh thể, hiệu ứng Mpemba rất khó tái lập đồng nhất ở phòng thí nghiệm kín. Khi lặp lại thử nghiệm trong chai đậy kín ngăn bay hơi và cấy sẵn mầm tinh thể ở 0 độ C, nước nguội luôn đông đặc trước.\n\nỞ góc độ đời sống, lời khuyên truyền miệng dùng nước sôi cho vào khay đá tủ lạnh gia đình để làm đá nhanh là phản khoa học: làm vậy chỉ khiến tủ lạnh phải xả thêm tải nhiệt lớn, bám tuyết dàn lạnh và tốn điện hơn.",
+      "surprisingFinding": "Tên gọi hiệu ứng được đặt theo cậu học sinh người Tanzania tên Erasto Mpemba (năm 1963), khi cậu phát hiện hỗn hợp kem đun nóng đặt vào ngăn đông lại đóng cứng trước mẻ kem để nguội của các bạn cùng lớp."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét mẫu nước khối lượng ban đầu $m_0$ ở $T_0 = 80^\\circ\\text{C}$ nguội hở nắp xuống $0^\\circ\\text{C}$. Lượng nhiệt cần rút để hạ $1\\text{ g}$ nước đi $80\\text{ K}$ là $80\\times 4{,}184 \\approx 334{,}7\\text{ J/g}$. Trong quá trình đó, một phần $\\Delta m$ bay hơi qua mặt thoáng hở với ẩn nhiệt $L_v \\approx 2350\\text{ J/g}$ đóng góp tới phần lớn tốc độ mất năng lượng ban đầu.\n\nNếu bay hơi lấy đi $\\Delta m / m_0 = 12\\%$ khối lượng (tức rút ra $0{,}12\\times 2350 = 282\\text{ J}$ cho mỗi gam ban đầu!), phần nhiệt còn lại để hạ khối nước xuống $0^\\circ\\text{C}$ và đóng băng toàn bộ lượng $0{,}88 m_0$ chỉ là $0{,}88\\times 334 \\approx 294\\text{ J}$ thay vì $334\\text{ J}$ của cốc nguội.\n\nĐồng thời, thời gian chờ tạo mầm băng $\\tau_{\\text{nucl}}$ trong pha siêu lạnh biến thiên theo hàm mũ của độ siêu lạnh $\\Delta T_s$, dễ dàng tạo độ lệch hàng chục phút làm đảo ngược thứ tự đóng băng giữa hai cốc.",
+      "sensitivityAndEdgeCases": "Trong nghiên cứu đối chứng nghiêm ngặt năm 2016 của Henry Burridge và Paul Linden trên tạp chí Scientific Reports, khi cố định khối lượng (bỏ qua bay hơi) và theo dõi thời điểm chạm 0 độ C thay vì thời điểm kết tinh ngẫu nhiên, không hề tìm thấy hiệu ứng Mpemba có ý nghĩa thống kê.\n\nNgược lại, một số hệ lượng tử và hệ hạt vi mô trừu tượng có hiện tượng 'Mpemba lượng tử' hoặc 'Mpemba Markov' do đường đi thư giãn tốc độ khác nhau trong không gian pha không cân bằng, nhưng cơ chế đó khác biệt với cốc nước đóng băng trong tủ lạnh.",
+      "alternativeScenarios": [
+        "Đổ nước nóng vào khay có nắp đậy kín trong tủ lạnh gia đình: hơi nước ngưng tụ ngay dưới nắp chảy ngược lại khay, giữ 100% khối lượng nên cốc nước lạnh luôn đông đá nhanh hơn rõ rệt.",
+        "Thử nghiệm trên sàn tuyết hay tủ đông cũ đóng tuyết dày ở đáy: cốc nước nóng làm chảy lớp tuyết cách nhiệt dưới đáy thành vũng nước tiếp xúc dẫn nhiệt tốt với kim loại, rút ngắn đáng kể thời gian làm lạnh."
+      ],
+      "limitations": "Không có một cơ chế đơn lẻ nào giải thích toàn bộ các quan sát lịch sử về hiệu ứng Mpemba vì mọi thông số hình học bình chứa, luồng đối lưu khí tủ lạnh và tạp chất nước máy đều làm thay đổi ngưỡng kết tinh."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-047",
+      "title": "Cân bằng năng lượng mất khối lượng bay hơi trong hiệu ứng Mpemba",
+      "modelType": "thermodynamic",
+      "formulaLatex": "Q_{\\text{evap}} = \\Delta m \\cdot L_v \\quad ; \\quad Q_{\\text{freeze}} = (m_0-\\Delta m) L_f",
+      "steps": [
+        {
+          "label": "Bước 1: Nhiệt lượng ẩn cần rút để đóng băng 100 g nước đã ở sẵn 0 độ C",
+          "expression": "Q_cold_freeze = 100 x 334",
+          "result": "33.400 J (33,4 kJ)",
+          "note": "Toàn bộ 100 g nước nguội trong bình kín đều phải đông đặc"
+        },
+        {
+          "label": "Bước 2: Phần nhiệt rút đi khi 12 g (12%) trong cốc nóng 80 độ C bay hơi mở nắp",
+          "expression": "Q_evap = 12 x 2.350",
+          "result": "28.200 J thoát thẳng theo hơi nước",
+          "note": "Đồng thời khối lượng nước còn lại để đông đá chỉ còn 88 g"
+        },
+        {
+          "label": "Bước 3: Nhiệt lượng cần rút để đóng băng 88 g nước còn lại",
+          "expression": "Q_hot_freeze = 88 x 334",
+          "result": "29.392 J (~29,4 kJ, ít hơn cốc lạnh 4 kJ)",
+          "note": "Kết hợp đối lưu mạnh và chênh siêu lạnh giúp cốc nóng đôi khi đóng băng sớm hơn"
+        }
+      ],
+      "uncertaintyRange": "Tỷ lệ bay hơi thực tế thay đổi từ <2% (tủ ẩm, cốc cao hẹp) tới 15% (cốc miệng rộng, gió thổi mạnh), quyết định hiệu ứng có xuất hiện hay không.",
+      "independentCheck": "Khớp các phân tích cơ chế vật lý chuẩn về hiệu ứng Mpemba và thí nghiệm kiểm chứng siêu lạnh (src-wi-16, src-wi-102)."
+    },
+    "heroAssetId": "diag-wi-109-fast-vs-slow-freezing-crystals",
+    "visualAssetIds": [
+      "diag-wi-109-fast-vs-slow-freezing-crystals",
+      "diag-wi-071-thermal-effusivity-touch"
+    ],
+    "videoIds": [
+      "ph8xusY3GTM",
+      "qy5YE2bHBCQ"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại định luật làm nguội, ẩn nhiệt bay hơi và cân bằng nhiệt lượng."
+      },
+      {
+        "lessonId": "les-02-13",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu lý do các quá trình truyền nhiệt phi cân bằng không vi phạm mũi tên nhiệt động lực học."
+      },
+      {
+        "lessonId": "les-11-01",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ vai trò làm mát cực mạnh của quá trình bay hơi nước trong tự nhiên và khí hậu."
+      }
+    ],
+    "aliases": [
+      "hieu ung mpemba nuoc nong dong bang nhanh hon",
+      "vi sao nuoc nong dong da nhanh hon nuoc lanh",
+      "bay hoi va sieu lanh mpemba"
+    ],
+    "tags": [
+      "hiệu ứng Mpemba",
+      "đóng băng",
+      "bay hơi",
+      "siêu lạnh",
+      "đối lưu nhiệt"
+    ],
+    "claimIds": [
+      "clm-wi-11-047-a",
+      "clm-wi-11-047-b"
+    ],
+    "sourceIds": [
+      "src-wi-16",
+      "src-wi-102"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-048",
+    "slug": "neu-cam-mieng-aerogel-silica-day-2-cm-truoc-ngon-lua-1000-do-c",
+    "question": "Nếu bạn cầm trên tay một miếng aerogel silica dày 2 cm rồi đặt ngọn lửa đèn khò 1.000 độ C ở mặt bên kia?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-03",
+      "dom-22"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện thực vật liệu nano (Hiệu ứng Knudsen triệt tiêu dẫn nhiệt khí trong aerogel)",
+    "hypothesisSummary": "Phân tích ba kênh truyền nhiệt trong miếng aerogel silica dày 2 cm (99,8% không khí trong lỗ xốp 20 đến 50 nm): triệt tiêu đối lưu và dẫn khí nhờ hiệu ứng Knudsen, giữ lòng bàn tay mát trong thời gian đầu trước ngọn lửa 1.000 độ C.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Miếng aerogel silica dày 2 cm giữ cho lòng bàn tay mát rượi trong nhiều chục giây ngay cả khi mặt dưới bị đèn khò 1.000 độ C đốt trực tiếp?",
+        "verdictVi": "Đúng trong thời gian ngắn: độ dẫn nhiệt ~0,015 W/(m.K) thấp hơn cả không khí tĩnh (~0,026 W/(m.K)) làm thông lượng dẫn nhiệt nhỏ hơn gạch đất nung tới 50 lần.",
+        "isPlausible": true
+      },
+      {
+        "label": "Sở dĩ không khí trong aerogel dẫn nhiệt kém hơn không khí tự do là do lỗ xốp 20 đến 50 nm nhỏ hơn quãng đường tự do trung bình (~68 nm) của phân tử khí?",
+        "verdictVi": "Đúng: hiệu ứng Knudsen ngăn các phân tử khí va chạm truyền động năng với nhau mà chỉ nảy qua lại vào vách silica.",
+        "isPlausible": true
+      },
+      {
+        "label": "Có thể đặt đèn khò 1.000 độ C mãi mãi hàng giờ bên dưới miếng aerogel trong suốt mà tay phía trên không bao giờ bị bỏng?",
+        "verdictVi": "Sai nguy hiểm: ở 1.000 độ C bức xạ hồng ngoại gần vẫn xuyên qua silica trong suốt (trừ khi pha phụ gia cản quang) và nhiệt dẫn vẫn tích tụ sau vài phút.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đặt ngọn lửa đèn khò 1.000 độ C (1.273 K) vào mặt dưới một miếng aerogel silica khối dày d = 2 cm (0,02 m) trong khi quan sát mặt trên trong phòng 25 độ C."
+      ],
+      "unchanged": [
+        "Giữ nguyên quãng đường tự do trung bình phân tử không khí (~68 nm ở 1 atm), kích thước lỗ xốp aerogel 20 đến 50 nm và quy luật truyền nhiệt Fourier kết hợp bức xạ Stefan-Boltzmann."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ phần thể tích khí trong aerogel silica điển hình",
+          "symbol": "phi",
+          "value": "95 đến 99.8",
+          "unit": "%",
+          "basis": "measured",
+          "uncertainty": "khung rắn SiO2 chỉ chiếm 0,2 đến 5% thể tích",
+          "sourceId": "src-wi-103"
+        },
+        {
+          "name": "Kích thước lỗ xốp so với quãng đường tự do trung bình không khí",
+          "symbol": "d_pore / lambda_mfp",
+          "value": "20-50 nm / ~68 nm",
+          "unit": "nm",
+          "basis": "measured",
+          "uncertainty": "tạo số Knudsen Kn > 1 triệt tiêu dẫn nhiệt khí",
+          "sourceId": "src-wi-103"
+        },
+        {
+          "name": "Độ dẫn nhiệt tổng hợp của aerogel silica ở 1 atm, 25 độ C",
+          "symbol": "k_aero",
+          "value": "0.013 đến 0.020",
+          "unit": "W/(m.K)",
+          "basis": "measured",
+          "uncertainty": "thấp hơn không khí tĩnh (~0,026 W/(m.K)) và nhỏ hơn gạch ~50 lần",
+          "sourceId": "src-wi-16"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Hiệu ứng Knudsen chặn dẫn nhiệt khí khi đường kính lỗ xốp d < quãng đường tự do trung bình",
+      "Khóa chết dòng đối lưu tự nhiên ở quy mô khoang nanomet",
+      "Định luật Fourier q = -k * dT/dx và truyền bức xạ hồng ngoại ở nhiệt độ cao"
+    ],
+    "shortAnswer": "Trong vài chục giây đến hơn một phút đầu, mặt trên của miếng aerogel silica dày chỉ 2 cm vẫn mát mẻ đến mức đặt được thỏi sáp hoặc cánh hoa tươi lên trên mà không hề chảy héo, bất chấp mặt dưới đang rực lửa đèn khò 1.000 độ C. Bí quyết nằm ở việc nhốt tới 99,8% không khí trong mạng lưới lỗ xốp nhỏ cỡ 20 đến 50 nanomet.\n\nVì khe hở quá chật chội, phân tử không khí mất khả năng đối lưu và thậm chí va chạm ít hơn cả trong không khí thoáng (hiệu ứng Knudsen), giúp aerogel đạt độ dẫn nhiệt ~0,015 W/(m.K), cách nhiệt tốt hơn cả không khí đứng yên.",
+    "quickLayer": "Muốn cách nhiệt hoàn hảo, vật liệu phải khóa chặt cả ba con đường truyền nhiệt: dẫn nhiệt qua chất rắn, đối lưu của chất khí và bức xạ hồng ngoại. Mạng tinh thể thủy tinh silica (SiO2) vốn có dẫn nhiệt trung bình, nhưng khi chế tạo bằng phương pháp sấy siêu tới hạn thành aerogel, khung xương rắn bị rút gọn chỉ còn 0,2 đến 3% thể tích nối nhau theo đường chữ chi rất dài.\n\nQuan trọng hơn, 99,8% phần rỗng chứa không khí bị chia nhỏ thành hàng tỷ tỷ hốc rộng 20 đến 50 nm, nhỏ hơn quãng đường chạy tự do 68 nm giữa hai lần va chạm của phân tử khí. Không khí bị cùm chặt gần như ngừng truyền nhiệt cho nhau, chặn đứng nhiệt lượng từ ngọn lửa.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn cố truyền tin bằng cách ném bóng giữa một đám đông trong sân rộng: mọi người tung bóng chuyền đi rất nhanh (dẫn nhiệt không khí tự do). Nhưng bây giờ hãy nhốt từng cầu thủ đơn lẻ vào hàng triệu phòng nhỏ kín bít chỉ rộng bằng sải tay.\n\nMỗi cầu thủ ném bóng ra lại đập ngay vào tường phòng mình mà không chạm được người kế bên. Phân tử không khí trong các lỗ 20 nm của aerogel bị cô lập y hệt như vậy, biến chính chất khí thành lớp áo giáp cách nhiệt siêu hạng.",
+      "mechanism": "Ở áp suất 1 atm, phân tử nitơ và oxy di chuyển trung bình khoảng 68 nm trước khi đụng một phân tử khí khác. Khi kích thước lỗ xốp aerogel chỉ từ 20 đến 50 nm (số Knudsen Kn = lambda / d > 1), các phân tử va vào vách silica thay vì va vào nhau, làm độ dẫn nhiệt pha khí sụt từ 0,026 W/(m.K) xuống chỉ còn ~0,004 đến 0,008 W/(m.K).\n\nCộng thêm dẫn nhiệt qua khung xương SiO2 xoắn vặn chiếm tỷ lệ thể tích cực nhỏ (~0,006 W/(m.K)), tổng độ dẫn nhiệt ở điều kiện thường chỉ đạt ~0,013 đến 0,020 W/(m.K), tức thông lượng dẫn nhiệt qua 2 cm aerogel thấp hơn viên gạch thường tới 50 lần.",
+      "consequences": "Nhờ siêu nhẹ và chịu được nhiệt độ nóng chảy của silica (trên 1.200 đến 1.600 độ C, nhưng bắt đầu co ngót thiêu kết dần từ ~800 đến 1.000 độ C), aerogel được NASA dùng để lót pin và vi mạch trên các xe tự hành Spirit, Opportunity và Perseverance chống cái lạnh -100 độ C ban đêm trên Sao Hỏa, cũng như làm áo chống cháy và cách nhiệt đường ống dầu khí biển sâu.\n\nTuy vậy, aerogel silica nguyên chất giòn như bánh quy khô và rất dễ vỡ vụn dưới lực bóp tay mạnh hoặc bị ngấm nước làm sập cấu trúc mao dẫn trừ khi xử lý bề mặt kỵ nước.",
+      "surprisingFinding": "Nếu đốt đèn khò 1.000 độ C lâu hơn vài phút vào tấm aerogel silica tinh khiết trong suốt màu xanh nhạt, bàn tay phía trên vẫn bắt đầu rát nóng không phải vì nhiệt dẫn qua khí, mà vì ánh sáng hồng ngoại gần từ ngọn lửa rọi xuyên thẳng qua lớp silica trong suốt."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo mô hình Kaganer cho dẫn nhiệt pha khí trong vật liệu xốp nano, hệ số dẫn nhiệt khí hiệu dụng là $k_g = \\frac{k_{g0}}{1+2\\beta\\,\\text{Kn}}$, trong đó $k_{g0} \\approx 0{,}026\\text{ W/(m}\\cdot\\text{K)}$ là độ dẫn nhiệt không khí tự do, số Knudsen $\\text{Kn} = \\frac{\\lambda_{\\text{mfp}}}{d_{\\text{pore}}}$ và $\\beta \\approx 1{,}6$.\n\nVới $d_{\\text{pore}} = 30\\text{ nm}$ và $\\lambda_{\\text{mfp}} = 68\\text{ nm}$ ($\\text{Kn} \\approx 2{,}27$), $k_g$ tụt xuống $k_g \\approx \\frac{0{,}026}{1+2\\times 1{,}6\\times 2{,}27} \\approx 0{,}0031\\text{ W/(m}\\cdot\\text{K)}$.\n\nÁp dụng định luật Fourier cho tấm dày $d = 0{,}02\\text{ m}$ dưới $\\Delta T = 975\\text{ K}$ với $k_{\\text{eff}} \\approx 0{,}015\\text{ W/(m}\\cdot\\text{K)}$ cho dòng dẫn nhiệt dừng chỉ $q_{\\text{cond}} = 0{,}015\\times\\frac{975}{0{,}02} \\approx 731\\text{ W/m}^2$ (so với gạch thu nhiệt $36{,}5\\text{ kW/m}^2$).\n\nTuy nhiên ở $1273\\text{ K}$, độ dẫn nhiệt bức xạ Rosseland $k_{\\text{rad}} = \\frac{16 n^2 \\sigma T^3}{3 \\beta_R}$ tăng mạnh theo $T^3$, buộc phải pha chất cản quang (opacifier) để giữ tổng độ dẫn thấp ở nhiệt độ cao.",
+      "sensitivityAndEdgeCases": "Khi tiếp xúc với nước lỏng thông thường nếu chưa xử lý nhóm chức kỵ nước (methyl hóa bề mặt), sức căng bề mặt cực mạnh của nước chui vào lỗ 20 nm (áp suất mao dẫn hàng chục atm!) sẽ kéo sập toàn bộ mạng lưới xốp làm miếng aerogel co rúm vỡ nát ngay lập tức.\n\nHiện nay thương mại sử dụng phổ biến chăn sợi thủy tinh tẩm aerogel (aerogel blanket) thay vì khối nguyên chất để vừa dẻo uốn quanh đường ống vừa kỵ nước hoàn toàn.",
+      "alternativeScenarios": [
+        "Rút chân không nhẹ tấm aerogel bọc trong túi màng kín (Vacuum Insulation Panel lõi aerogel): loại bỏ nốt thành phần dẫn nhiệt khí còn lại, đẩy độ dẫn nhiệt xuống mức kỷ lục ~0,004 W/(m.K) ngay cả khi chân không chỉ ở mức thô 10 mbar.",
+        "Thay silica bằng aerogel sợi cacbon hoặc polyimide siêu dẻo: chịu uốn gập cho trang phục lính cứu hỏa và phi hành gia nhưng có màu đen đục hấp thụ bức xạ rất tốt."
+      ],
+      "limitations": "Mô hình Fourier tĩnh bỏ qua hiện tượng co ngót cấu trúc vi xốp (sintering) của silica nguyên chất khi nung liên tục trên 800 độ C và dẫn nhiệt qua viền khí nóng tràn quanh mép tấm thí nghiệm."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-048",
+      "title": "Tính suy giảm dẫn nhiệt khí Knudsen và thông lượng nhiệt qua tấm aerogel 2 cm",
+      "modelType": "scaling",
+      "formulaLatex": "k_g = \\frac{k_{g0}}{1+2\\beta\\,\\text{Kn}} \\quad ; \\quad q_{\\text{cond}} = k_{\\text{eff}} \\frac{\\Delta T}{d}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính số Knudsen trong lỗ xốp 30 nm ở điều kiện thường (lambda = 68 nm)",
+          "expression": "Kn = 68 / 30",
+          "result": "2.27 (> 1 -> phân tử khí va thành lỗ nhiều hơn va nhau)",
+          "note": "Kéo độ dẫn nhiệt pha khí giảm từ 0,026 xuống còn ~0,0031 W/(m.K)"
+        },
+        {
+          "label": "Bước 2: Thông lượng dẫn nhiệt qua 2 cm aerogel (k = 0,015) khi chênh 975 K",
+          "expression": "q_aero = 0,015 x 975 / 0,02",
+          "result": "~731 W/m2 (so với ~36.560 W/m2 ở gạch đất nung k = 0,75)",
+          "note": "Nhỏ hơn gạch tới 50 lần giúp mặt trên giữ mát lâu hơn đáng kể"
+        },
+        {
+          "label": "Bước 3: Mật độ bức xạ đen mặt ngọn lửa ở 1.000 độ C (1.273 K)",
+          "expression": "E_rad = 5,67e-8 x 1273^4",
+          "result": "~149 kW/m2 bức xạ hồng ngoại",
+          "note": "Đó là lý do aerogel dùng cho lửa nhiệt độ cao cần pha thêm bột cacbon cản tia hồng ngoại"
+        }
+      ],
+      "uncertaintyRange": "Độ dẫn nhiệt aerogel tăng từ ~0,015 W/(m.K) ở 25 độ C lên ~0,04 đến 0,08 W/(m.K) ở trên 500 độ C nếu không pha chất cản bức xạ hồng ngoại.",
+      "independentCheck": "Khớp công thức Kaganer cho hiệu ứng Knudsen và thông số cách nhiệt aerogel NASA (src-wi-103, src-wi-16)."
+    },
+    "heroAssetId": "diag-wi-025-insulated-body",
+    "visualAssetIds": [
+      "diag-wi-025-insulated-body",
+      "diag-wi-119-fick-diffusion-room-scale"
+    ],
+    "videoIds": [
+      "AeJ9q45PfD0",
+      "hNGJ0WHXMyE"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-03-20",
+        "relation": "explains_mechanism",
+        "noteVi": "Khám phá trực tiếp cấu trúc mạng xốp nano của aerogel siêu nhẹ và tính chất bề mặt."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại ba cơ chế truyền nhiệt dẫn nhiệt, đối lưu và bức xạ nhiệt."
+      },
+      {
+        "lessonId": "les-03-19",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh cấu trúc mạng vô định hình của thủy tinh silica đặc với aerogel xốp 99,8%."
+      }
+    ],
+    "aliases": [
+      "cam aerogel truoc ngon lua 1000 do c",
+      "hieu ung knudsen cach nhiet aerogel",
+      "vat lieu cach nhiet nhe nhat the gioi"
+    ],
+    "tags": [
+      "aerogel",
+      "hiệu ứng Knudsen",
+      "cách nhiệt",
+      "lỗ xốp nano",
+      "bức xạ hồng ngoại"
+    ],
+    "claimIds": [
+      "clm-wi-11-048-a",
+      "clm-wi-11-048-b"
+    ],
+    "sourceIds": [
+      "src-wi-103",
+      "src-wi-16",
+      "src-wi-65"
+    ],
+    "cautionNotice": "Cảnh báo bỏng nhiệt, bức xạ hồng ngoại và bụi silica: Tuyệt đối KHÔNG dùng tay trần cầm tấm aerogel mỏng dí vào ngọn lửa đèn khò 1.000 độ C ngoài phòng thí nghiệm vì hơi lửa tạt mép và bức xạ hồng ngoại xuyên qua aerogel trong suốt vẫn gây bỏng sâu; đồng thời đeo khẩu trang khi cắt aerogel để tránh hít bụi silica mịn.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-049",
+    "slug": "neu-toan-bo-o-to-the-gioi-chay-pin-nhien-lieu-hydro-700-bar",
+    "question": "Nếu toàn bộ ô tô chạy xăng trên thế giới sử dụng pin nhiên liệu hydro nén thay cho ắc quy lithium?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-22",
+      "dom-11"
+    ],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Đánh đổi hệ thống năng lượng (Mật độ khối lượng 120 MJ/kg vs hiệu suất chu trình 30%)",
+    "hypothesisSummary": "Phân tích nhiệt động lực học và hạ tầng năng lượng khi chuyển toàn bộ đội xe ô tô sang pin nhiên liệu hydro nén 700 bar: lợi thế 120 MJ/kg đối nghịch với mật độ thể tích thấp và tổn thất hơn hai phần ba điện đầu vào.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Khí hydro có mật độ năng lượng theo khối lượng tới 120 MJ/kg (gấp hơn 100 lần pin lithium), giúp nạp đầy bình nhanh chỉ trong 3 đến 5 phút?",
+        "verdictVi": "Đúng: nhiên liệu hydro nạp trong bình rất nhẹ và bơm nhanh gần như đổ xăng, nhưng bản thân vỏ bình sợi carbon chịu 700 bar vẫn khá nặng và chiếm nhiều chỗ.",
+        "isPlausible": true
+      },
+      {
+        "label": "Từ nguồn điện gió hay điện Mặt Trời tới bánh xe, ô tô pin nhiên liệu hydro cần lượng điện đầu vào ít hơn xe điện pin lithium?",
+        "verdictVi": "Sai hoàn toàn: chuỗi điện phân (~70%), nén vận chuyển (~85%) và pin nhiên liệu (~55%) làm hao hụt ~65 đến 75% điện sạch, đòi hỏi xây gấp 2,5 đến 3 lần nhà máy điện so với xe pin.",
+        "isPlausible": false
+      },
+      {
+        "label": "Dù kém hiệu quả cho xe con đô thị, hydro vẫn rất có giá trị cho tàu thủy, xe tải siêu nặng đường dài và công nghiệp luyện thép xanh?",
+        "verdictVi": "Đúng: ở các ứng dụng tải trọng lớn nơi khối lượng pin lithium trở thành gánh nặng quá lớn, ưu thế 120 MJ/kg của hydro phát huy rõ rệt.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thay thế toàn bộ hơn 1,4 tỷ ô tô con toàn cầu sang xe chạy pin nhiên liệu hydro nén 700 bar (FCEV) sử dụng hydro xanh sản xuất từ điện phân nước."
+      ],
+      "unchanged": [
+        "Giữ nguyên nhiệt trị thấp (LHV) của H2 = 120 MJ/kg, hiệu suất điện phân (~70%), nén 700 bar & phân phối (~85%), hiệu suất pin nhiên liệu (~55%) và hiệu suất xe điện pin (~75%)."
+      ],
+      "parameters": [
+        {
+          "name": "Mật độ năng lượng khối lượng của hydro (LHV)",
+          "symbol": "e_m_H2",
+          "value": "120",
+          "unit": "MJ/kg (33,3 kWh/kg)",
+          "basis": "measured",
+          "uncertainty": "pin Li-ion chỉ ~0,7 đến 1,0 MJ/kg; xăng ~44 MJ/kg",
+          "sourceId": "src-v12-08"
+        },
+        {
+          "name": "Mật độ năng lượng thể tích H2 nén ở 700 bar",
+          "symbol": "e_V_700",
+          "value": "~4.8 đến 5.6",
+          "unit": "MJ/L",
+          "basis": "measured",
+          "uncertainty": "thấp hơn xăng (34,2 MJ/L) khoảng 6 đến 7 lần",
+          "sourceId": "src-v12-08"
+        },
+        {
+          "name": "Hiệu suất từ điện tái tạo tới bánh xe (Well-to-Wheel)",
+          "symbol": "eta_WTW",
+          "value": "~25 đến 35%",
+          "unit": "so với ~70 đến 80% của BEV",
+          "basis": "derived",
+          "sourceId": "src-iea-renewables"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Tổn thất nhiệt động tích lũy qua chuỗi chuyển đổi đa bước (hiệu suất nhân nối tiếp)",
+      "Phương trình trạng thái khí thực và công nén đẳng nhiệt hoặc đoạn nhiệt tới 700 bar",
+      "Pin nhiên liệu oxy hóa khử trực tiếp tránh giới hạn Carnot nhưng chịu tổn thất quá thế điện cực"
+    ],
+    "shortAnswer": "Mỗi lần ghé trạm bơm hydro nén 700 bar chỉ mất vài phút để đi thêm 500 đến 600 km và bản thân khí hydro bên trong nặng vỏn vẹn vài kilôgam nhờ mật độ năng lượng 120 MJ/kg. Tuy nhiên, toàn bộ lưới điện thế giới sẽ phải gánh mức tiêu thụ điện cao gấp khoảng 2,5 đến 3 lần so với dùng xe điện chạy ắc quy lithium.\n\nNguyên nhân là chuỗi sản xuất hydro xanh, nén lên áp suất 700 atm, vận chuyển và chuyển ngược lại thành điện qua pin nhiên liệu làm thất thoát hơn hai phần ba lượng điện ban đầu thành nhiệt thải.",
+    "quickLayer": "Trong lý thuyết nhiên liệu, hydro nắm ngôi vương về năng lượng trên mỗi đơn vị khối lượng (120 MJ/kg, gấp gần 3 lần xăng và hơn 100 lần pin lithium). Điều đó khiến nhiều người kỳ vọng hydro sẽ thay thế hoàn toàn ắc quy lithium trên ô tô gia đình.\n\nThế nhưng thực tế nhiệt động học lại đặt ra hai rào cản khắc nghiệt: một là khí H2 quá loãng nên kể cả ép tới 700 bar vẫn chiếm chỗ gấp 6 lần bình xăng; hai là đi đường vòng Điện -> Hydro -> Điện làm rơi rụng gần 70% năng lượng quý giá trước khi quay tới bánh xe.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn có một hồ nước trên núi cao cần dẫn điện về nhà dùng: dùng xe điện chạy pin giống như kéo dây đồng truyền thẳng 75 đến 80% lượng nước về tới bồn chứa nhà bạn.\n\nDùng xe pin nhiên liệu hydro lại giống việc lấy nước đó bơm lên một bể trung gian khác, ép nén qua máy bơm cao áp rò rỉ một phần rồi xả chạy tua bin thứ hai mới ra điện, cuối cùng chỉ còn lại khoảng 30% giọt nước tới tay bạn dù chai đựng trên xe cực kỳ nhẹ.",
+      "mechanism": "Thử theo dõi 100 kWh điện gió đầu vào: khâu điện phân nước PEM hoặc kiềm tiêu hao ~30% thành nhiệt thải, còn lại 70 kWh dưới dạng hóa năng H2. Khâu nén từ áp suất điện phân lên tới 700 bar (cùng làm lạnh khi bơm nhanh -40 độ C để tránh bình nóng quá mức) và vận chuyển mất thêm ~15%, còn lại ~60 kWh.\n\nTrên xe, pin nhiên liệu kết hợp H2 với oxy không khí qua chất xúc tác bạch kim chỉ đạt hiệu suất trung bình ~50 đến 55% (phần còn lại biến thành nhiệt nước ấm 70 độ C), nhân tiếp hiệu suất động cơ điện ~90% chỉ còn ~28 đến 30 kWh tới bánh xe.",
+      "consequences": "Nếu toàn bộ 1,4 tỷ ô tô con thế giới chạy hydro xanh, nhân loại phải xây dựng thêm hàng nghìn gigawatt nhà máy điện gió, Mặt Trời và hệ thống máy nén siêu áp chỉ để bù vào ~70% năng lượng bị vứt bỏ thành nhiệt.\n\nNgoài ra, do hydro là phân tử nhỏ nhất vũ trụ nên dễ rò rỉ qua gioăng kim loại và gây giòn hóa thép, đòi hỏi trạm bơm 700 bar đắt gấp nhiều lần trụ sạc nhanh DC. Vì vậy xe con phổ thông nghiêng hẳn về pin lithium, nhường hydro cho tàu biển, xe tải siêu trường và ngành thép.",
+      "surprisingFinding": "Khác với pin lithium chỉ cần giữ bình thường, bình chứa hydro nén 700 bar làm bằng sợi carbon dày cộp nặng tới ~90 đến 100 kg chỉ để chứa được ~5 đến 6 kg khí hydro, khiến tổng khối lượng hệ chứa hydro không nhẹ hơn nhiều so với kỳ vọng lý thuyết."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Hiệu suất toàn chu trình Well-to-Wheel của xe pin nhiên liệu hydro (FCEV) là tích các hiệu suất từng khâu: $\\eta_{\\text{WTW, FCEV}} = \\eta_{\\text{elec}}\\cdot\\eta_{\\text{comp+trans}}\\cdot\\eta_{\\text{FC}}\\cdot\\eta_{\\text{drive}}$.\n\nVới các giá trị chuẩn IEA $\\eta_{\\text{elec}} \\approx 0{,}70$, $\\eta_{\\text{comp+trans}} \\approx 0{,}85$, $\\eta_{\\text{FC}} \\approx 0{,}55$ và $\\eta_{\\text{drive}} \\approx 0{,}88$, ta có $\\eta_{\\text{WTW, FCEV}} \\approx 0{,}288$ ($28{,}8\\%$, dải thực tế $25\\text{ đến }35\\%$).\n\nĐối chiếu trực tiếp với xe điện pin (BEV): $\\eta_{\\text{WTW, BEV}} = \\eta_{\\text{grid}}\\cdot\\eta_{\\text{chg}}\\cdot\\eta_{\\text{bat}}\\cdot\\eta_{\\text{drive}} \\approx 0{,}94\\times 0{,}92\\times 0{,}95\\times 0{,}88 \\approx 0{,}723$ ($72{,}3\\%$, dải $70\\text{ đến }80\\%$). Tỷ số điện năng tiêu thụ cho cùng một kilomet chạy xe là $\\frac{\\eta_{\\text{BEV}}}{\\eta_{\\text{FCEV}}} \\approx 2{,}5\\text{ đến }2{,}8\\text{ lần}$.\n\nVề thể tích lưu trữ ở $700\\text{ bar}$ ($70\\text{ MPa}$, $298\\text{ K}$), do hệ số nén khí thực của $\\text{H}_2$ tăng lên $Z \\approx 1{,}46$, khối lượng riêng chỉ đạt $\\rho = \\frac{P M}{Z R T} \\approx 39{,}0\\text{ kg/m}^3$ ($39\\text{ g/L}$), ứng với mật độ thể tích hóa học $39\\times 0{,}120 \\approx 4{,}68\\text{ MJ/L}$ (chưa tính vỏ bình chịu áp).",
+      "sensitivityAndEdgeCases": "Nếu nguồn hydro không lấy từ điện phân xanh mà sản xuất từ khí đốt tự nhiên bằng reforming hơi nước (hydro xám, chiếm >95% sản lượng hydro hiện nay), mỗi tấn H2 lại thải ra khoảng 9 đến 11 tấn CO2, làm mất hoàn toàn lợi ích khí hậu so với xe xăng hybrid.\n\nNgược lại, ở những quốc gia thừa điện gió mặt trời giá gần 0 đồng vào giờ cao điểm trưa nhưng thiếu lưới truyền tải, điện phân hydro đóng vai trò tích trữ năng lượng theo mùa mà pin lithium không gánh nổi vì quá đắt theo kWh.",
+      "alternativeScenarios": [
+        "Ứng dụng hydro lỏng (-253 độ C) cho máy bay chở khách tầm trung và tên lửa vũ trụ: mật độ thể tích nhỉnh hơn lên 8,5 MJ/L và giảm đáng kể trọng lượng bình chịu áp cho hàng không.",
+        "Kết hợp xe tải nặng đường dài (> 40 tấn chạy 1.000 km liên tục): nơi bộ pin lithium 1.000 kWh nặng 5 đến 6 tấn cướp mất tải trọng hàng hóa, dùng hydro 700 bar hoặc pin nhiên liệu có thể cạnh tranh tốt hơn."
+      ],
+      "limitations": "Mô hình giả định các trạm tiếp hydro vận hành liên tục đủ tải; trong thực tế lưu lượng gián đoạn làm tổn thất làm lạnh -40 độ C và thất thoát bay hơi hoặc rò rỉ làm hiệu suất thực giảm thêm 5 đến 8%."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-049",
+      "title": "Tính hiệu suất chu trình hydro 700 bar so với xe điện pin lithium",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\eta_{\\text{WTW}} = \\eta_{\\text{elec}}\\cdot\\eta_{\\text{comp}}\\cdot\\eta_{\\text{FC}}\\cdot\\eta_{\\text{drive}} \\quad ; \\quad \\rho_{700} = \\frac{PM}{ZRT}",
+      "steps": [
+        {
+          "label": "Bước 1: Hiệu suất toàn chu trình từ điện sạch tới bánh xe (FCEV vs BEV)",
+          "expression": "eta_FCEV = 0,70 x 0,85 x 0,55 x 0,88 ; eta_BEV = 0,94 x 0,92 x 0,95 x 0,88",
+          "result": "28.8% (Hydro) so với 72.3% (Pin lithium)",
+          "note": "Xe hydro tốn điện sơ cấp gấp ~2,5 lần xe điện pin trên mỗi km chạy"
+        },
+        {
+          "label": "Bước 2: Mật độ năng lượng thể tích khí H2 ở 700 bar, 25 độ C (Z = 1,46)",
+          "expression": "rho = (7e7 x 0,002016) / (1,46 x 8,3145 x 298) ; e_V = rho x 0,120",
+          "result": "~39 g/L tương đương 4.68 MJ/L (chỉ bằng 1/7 xăng 34,2 MJ/L)",
+          "note": "Độ nén phi lý tưởng Z = 1,46 chống lại việc ép thêm H2 vào bình"
+        },
+        {
+          "label": "Bước 3: Thể tích chứa 5 kg H2 (600 MJ hóa năng) đi ~500 km",
+          "expression": "V_in = 5.000 g / 39 g/L",
+          "result": "~128 lít thể tích rỗng (kèm vỏ dày thành ~200+ lít ngoài xe)",
+          "note": "Chiếm phần lớn gầm hoặc cốp sau so với bình xăng 45 lít"
+        }
+      ],
+      "uncertaintyRange": "Hiệu suất máy điện phân thế hệ mới (SOEC) có thể nâng tổng hiệu suất WTW của hydro lên ~38% nhưng vẫn kém gần gấp đôi xe pin.",
+      "independentCheck": "Khớp báo cáo Cơ quan Năng lượng Quốc tế IEA và thông số mật độ năng lượng nhiên liệu DOE (src-iea-renewables, src-v12-08)."
+    },
+    "heroAssetId": "diag-wi-082-freight-energy-intensity",
+    "visualAssetIds": [
+      "diag-wi-082-freight-energy-intensity",
+      "diag-22-heat-engine"
+    ],
+    "videoIds": [
+      "bHIhgxav9LY"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-03-25",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu phản ứng điện hóa tạo dòng điện liên tục trong pin nhiên liệu hydro."
+      },
+      {
+        "lessonId": "les-22-21",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh trực tiếp truyền động xe điện pin với hệ thống dùng hydro nén."
+      },
+      {
+        "lessonId": "les-11-10",
+        "relation": "applies_principle",
+        "noteVi": "Đánh giá chi phí mở rộng công suất lưới điện tái tạo cho hai kịch bản giao thông."
+      }
+    ],
+    "aliases": [
+      "o to pin nhien lieu hydro 700 bar",
+      "so sanh xe hydro va xe dien pin lithium",
+      "hieu suat well to wheel hydro 120 mj kg"
+    ],
+    "tags": [
+      "pin nhiên liệu hydro",
+      "700 bar",
+      "hiệu suất chu trình",
+      "xe điện",
+      "lưu trữ năng lượng"
+    ],
+    "claimIds": [
+      "clm-wi-11-049-a",
+      "clm-wi-11-049-b"
+    ],
+    "sourceIds": [
+      "src-v12-08",
+      "src-iea-renewables"
+    ],
+    "cautionNotice": "Cảnh báo áp suất siêu cao và cháy nổ hydro: Bình chứa hydro 700 bar (~700 atm) tiềm ẩn năng lượng nén cơ học cực lớn nếu nứt vỡ va chạm, đồng thời khí hydro rất dễ rò rỉ qua khe siêu nhỏ và tạo hỗn hợp nổ với không khí trong dải nồng độ rất rộng từ 4% đến 75%.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-11-050",
+    "slug": "neu-dat-coc-nuoc-o-dung-diem-ba-trang-thai-0-01-do-c-va-611-657-pa",
+    "question": "Nếu một cốc nước được đặt ở đúng điểm ba trạng thái (nhiệt độ 0,01 độ C và áp suất 611,657 Pa)?",
+    "groupId": "wig-11",
+    "primaryDomainId": "dom-02",
+    "secondaryDomainIds": [
+      "dom-03",
+      "dom-11"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện thực chuyển pha kinh điển (Cân bằng 3 pha ở 0,01 °C, 611,657 Pa)",
+    "hypothesisSummary": "Phân tích hiện tượng nước vừa sôi sục vừa kết băng đồng thời tại điểm ba trạng thái (0,01 độ C hay 273,16 K; 611,657 Pa): quy tắc pha Gibbs với bậc tự do F = 0 và tỷ lệ 1 g bay hơi đóng băng ~7,5 g nước lỏng.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Tại đúng 0,01 độ C và 611,657 Pa, nước đá rắn, nước lỏng và hơi nước sôi cùng tồn tại cân bằng trong một bình thủy tinh?",
+        "verdictVi": "Đúng hoàn toàn: đây là điểm ba duy nhất của nước tinh khiết với bậc tự do Gibbs F = 1-3+2 = 0.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khi hút chân không hạ áp suất xuống 611,7 Pa, cứ khoảng 1 g nước bùng sôi bay hơi sẽ lấy đi ~2.500 J nhiệt ẩn làm đóng băng ~7,5 g nước lỏng còn lại ở 0 độ C?",
+        "verdictVi": "Đúng: tỷ số giữa ẩn nhiệt hóa hơi (~2.500 J/g) và ẩn nhiệt nóng chảy (334 J/g) bằng ~7,5 lần.",
+        "isPlausible": true
+      },
+      {
+        "label": "Đường ranh giới giữa pha Rắn (Băng) và Lỏng trên biểu đồ pha nước có độ dốc dương giống hầu hết các kim loại?",
+        "verdictVi": "Sai: như thấy trên sơ đồ diag-wi-191-water-triple-point-phase, đường băng lỏng có độ dốc âm dP/dT < 0 vì nước đá nhẹ hơn nước lỏng.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đặt cốc nước tinh khiết vào buồng chuông chân không và hút áp suất xuống đúng 611,657 Pa (~6,04e-3 atm) để đạt điểm ba 0,01 độ C (273,16 K)."
+      ],
+      "unchanged": [
+        "Giữ nguyên ẩn nhiệt hóa hơi nước ở 0 độ C (~2.500 J/g), ẩn nhiệt nóng chảy băng (334 J/g), quy tắc pha Gibbs và biểu đồ pha P-T của nước."
+      ],
+      "parameters": [
+        {
+          "name": "Nhiệt độ điểm ba trạng thái của nước tinh khiết",
+          "symbol": "T_triple",
+          "value": "0.01",
+          "unit": "°C (273,16 K)",
+          "basis": "measured",
+          "sourceId": "src-nist-webbook"
+        },
+        {
+          "name": "Áp suất điểm ba trạng thái của nước tinh khiết",
+          "symbol": "P_triple",
+          "value": "611.657",
+          "unit": "Pa (~611,7 Pa)",
+          "basis": "measured",
+          "uncertainty": "tương đương 0,6% áp suất khí quyển mực nước biển",
+          "sourceId": "src-nist-webbook"
+        },
+        {
+          "name": "Tỷ lệ khối lượng đóng băng trên mỗi gam bay hơi",
+          "symbol": "L_vap / L_fus",
+          "value": "~7.5",
+          "unit": "g băng / g bay hơi",
+          "basis": "derived",
+          "uncertainty": "tính từ 2.500 J/g chia cho 334 J/g",
+          "sourceId": "src-wi-85"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Quy tắc pha Gibbs F = C-P+2 cho bậc tự do F = 0 tại điểm ba của chất nguyên chất",
+      "Bảo toàn năng lượng tự làm lạnh bằng ẩn nhiệt hóa hơi (~2.500 J/g)",
+      "Phương trình Clapeyron giải thích độ dốc âm dP/dT < 0 của đường băng lỏng"
+    ],
+    "shortAnswer": "Bạn sẽ chứng kiến cảnh tượng siêu thực trong cùng một bình thủy tinh: nước vừa sôi sục bọt khí bốc hơi dữ dội, vừa đóng váng băng kết tinh đóng đá, lại vừa có nước lỏng tan chảy trong cùng một khoảnh khắc. Tại đúng 0,01 độ C (273,16 K) và 611,657 Pa, cả ba pha Rắn, Lỏng và Hơi gặp nhau cân bằng tuyệt đối.\n\nCơ chế đằng sau hiện tượng 'vừa sôi vừa đóng băng' này là cuộc trao đổi nhiệt nội bộ: mỗi 1 g nước bùng sôi bay hơi rút đi tới ~2.500 J nhiệt lượng, đủ làm lạnh đóng băng tới ~7,5 g nước lỏng còn lại ngay tại 0 độ C.",
+    "quickLayer": "Trong đời thường ở áp suất 1 atm, nước đóng băng ở 0 độ C và sôi tận 100 độ C, tách biệt nhau hẳn một trăm độ. Nhưng khi đặt cốc nước vào buồng hút chân không rút áp suất xuống chỉ còn 611,657 Pa (tức ~0,6% áp suất khí quyển), điểm sôi bị kéo tụt thẳng xuống gặp điểm đóng băng tại đúng tọa độ 0,01 độ C.\n\nLúc này nước bùng sôi ngay cả khi rất lạnh. Vì buồng chân không không cấp thêm nhiệt từ ngọn lửa bếp, các phân tử nước bay hơi buộc phải tự cướp ~2.500 J/g nhiệt ẩn trực tiếp từ chính khối nước lỏng trong cốc, khiến phần nước còn lại tụt về 0 độ C rồi đông cứng thành băng trong khi mặt thoáng vẫn đang sôi.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng một căn phòng mát lạnh chật kín người, nhưng để vài người chạy thoát được ra cửa thì mỗi người phải cầm theo một chiếc túi lạnh cực đại hút sạch nhiệt lượng của những người đứng bên cạnh.\n\nTrong cốc nước ở buồng chân không 611,7 Pa, cứ 1 phân tử nước bứt phá thành hơi sôi sục là mang theo lượng nhiệt khổng lồ gấp 7,5 lần mức nhiệt cần rút để đóng băng một phân tử ở lại. Kết quả là 1 gam bỏ chạy thành hơi làm đóng băng gần hết 7,5 gam bạn đồng hành còn nằm trong cốc.",
+      "mechanism": "Trên biểu đồ pha diag-wi-191-water-triple-point-phase, ba ranh giới Thăng hoa (Rắn-Hơi), Nóng chảy (Rắn-Lỏng) và Hóa hơi (Lỏng-Hơi) hội tụ tại duy nhất một điểm là (0,01 độ C; 611,657 Pa). Theo quy tắc pha Gibbs cho 1 cấu tử nước (C = 1) và 3 pha cùng tồn tại (P = 3), số bậc tự do là F = C-P+2 = 0: cả nhiệt độ lẫn áp suất đều bị khóa cứng.\n\nKhi máy bơm hút liên tục giữ áp suất quanh 611,7 Pa, nước bùng sôi dữ dội. Do ẩn nhiệt hóa hơi ở 0 độ C đạt ~2.500 J/g trong khi ẩn nhiệt nóng chảy chỉ là 334 J/g, tỷ số 2.500 / 334 = 7,49 nghĩa là ~1 g bay hơi hút nhiệt đủ để đóng băng ~7,5 g nước tại 0 độ C.",
+      "consequences": "Nhờ tọa độ 0,01 độ C và 611,657 Pa bất biến tuyệt đối của nước tinh khiết chuẩn đồng vị VSMOW, trong suốt nhiều thập kỷ từ 1954 tới 2019, điểm ba của nước từng được chọn làm cột mốc chuẩn quốc tế để định nghĩa đơn vị nhiệt độ Kelvin (đúng bằng 1 / 273,16 nhiệt độ điểm ba).\n\nTrong công nghiệp hiện đại, hiện tượng tránh đi qua pha lỏng dưới áp suất điểm ba là nguyên lý cốt lõi của công nghệ sấy thăng hoa (lyophilization): đông lạnh thực phẩm hay vắc xin rồi hút chân không dưới 611 Pa để băng thăng hoa thẳng thành hơi, giữ nguyên cấu trúc tế bào và hương vị.",
+      "surprisingFinding": "Nếu bạn mang một cốc nước lỏng ra ngoài bề mặt Sao Hỏa, áp suất khí quyển trung bình ở đó (~610 Pa) nằm sát ngay dưới điểm ba trạng thái của nước: nước lỏng đổ ra sẽ lập tức vừa sôi bùng vừa đóng băng cứng thành tảng băng rồi thăng hoa dần biến mất."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo quy tắc pha Gibbs $F = C-P+2$, hệ nước nguyên chất ($C=1$) với ba pha cân bằng ($P=3$) có $F=0$, xác định duy nhất điểm ba $(T_t = 273{,}16\\text{ K}, P_t = 611{,}657\\text{ Pa})$.\n\nTừ phương trình Clapeyron dọc đường Rắn-Lỏng $\\frac{dP}{dT} = \\frac{L_f}{T (v_{\\text{liq}}-v_{\\text{ice}})}$, vì $v_{\\text{ice}} > v_{\\text{liq}}$ nên đường băng lỏng dốc âm sang trái (nước đóng băng ở $0^\\circ\\text{C}$ tại $1\\text{ atm}$ nhích lên $0{,}01^\\circ\\text{C}$ khi giảm áp xuống $611{,}7\\text{ Pa}$).\n\nTrong chuông chân không đoạn nhiệt khởi đầu với khối lượng $m$ nước ở đúng $0{,}01^\\circ\\text{C}$, cân bằng nhiệt giữa khối lượng $\\Delta m_{\\text{vap}}$ bay hơi ($L_v \\approx 2501\\text{ J/g}$) và khối lượng $\\Delta m_{\\text{ice}}$ kết băng ($L_f \\approx 333{,}5\\text{ J/g}$) cho $\\frac{\\Delta m_{\\text{ice}}}{\\Delta m_{\\text{vap}}} = \\frac{2501}{333{,}5} \\approx 7{,}50$.\n\nNếu xuất phát từ nhiệt độ phòng $25^\\circ\\text{C}$, $1\\text{ g}$ nước phải mất trước $104{,}6\\text{ J}$ ($\\sim 4{,}3\\%$ bay hơi) để tự nguội về $0^\\circ\\text{C}$, sau đó thêm $\\sim 11{,}3\\%$ bay hơi để đóng băng trọn khối còn lại (tổng cộng $\\sim 15{,}5\\%$ bay hơi, $\\sim 84{,}5\\%$ hóa băng).",
+      "sensitivityAndEdgeCases": "Nếu cốc đựng nước dày bằng kim loại dẫn nhiệt tốt tiếp xúc trực tiếp với mặt bàn đế buồng chân không ấm 25 độ C, nhiệt lượng dẫn từ bên ngoài vào làm nước tiếp tục sôi mạnh lâu hơn trước khi tạo được màng băng ở bề mặt.\n\nNgược lại, nếu trong nước có hòa tan muối ăn NaCl, điểm đóng băng và áp suất hơi đều hạ xuống làm điểm ba bị dịch chuyển xuống âm độ theo tính chất dung dịch.",
+      "alternativeScenarios": [
+        "Thử nghiệm tương tự với khí cacbonic CO2: điểm ba của CO2 nằm ở tận 5,11 atm và -56,6 độ C, cao hơn áp suất khí quyển 1 atm gấp 5 lần nên băng khô CO2 không bao giờ tan chảy thành lỏng ngoài trời mà luôn thăng hoa trực tiếp.",
+        "Bình điểm ba chuẩn trong phòng thí nghiệm đo lường quốc gia (triple point cell): bọc kín hoàn toàn nước siêu tinh khiết không khí trong ống thủy tinh hàn kín để giữ ổn định 273,16 K trong nhiều tuần hiệu chuẩn nhiệt kế."
+      ],
+      "limitations": "Quá trình hút chân không thực tế bằng bơm cơ học không hoàn toàn đoạn nhiệt mà có trao đổi bức xạ từ chuông thủy tinh ấm xung quanh và bọt sôi mạnh có thể bắn văng các giọt lỏng nhỏ ra ngoài miệng cốc."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-11-050",
+      "title": "Tính tỷ lệ bay hơi làm đóng băng nước tại điểm ba trạng thái",
+      "modelType": "thermodynamic",
+      "formulaLatex": "F = C-P+2 = 0 \\quad ; \\quad \\frac{\\Delta m_{\\text{ice}}}{\\Delta m_{\\text{vap}}} = \\frac{L_{\\text{vap}}(0^\\circ\\text{C})}{L_{\\text{fus}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Xác định tọa độ điểm ba và bậc tự do Gibbs (C = 1, P = 3)",
+          "expression": "F = 1-3+2 ; T_triple = 0,01 C (273,16 K) ; P_triple = 611,657 Pa",
+          "result": "F = 0 (tọa độ P-T cố định duy nhất)",
+          "note": "Ba vùng Rắn, Lỏng, Hơi gặp nhau đúng tại điểm duy nhất trên diag-wi-191"
+        },
+        {
+          "label": "Bước 2: Tỷ lệ nước đóng băng trên mỗi 1 g nước bay hơi tại 0 độ C",
+          "expression": "ty_le = 2.500 / 334",
+          "result": "~7.49 g (~7,5 g nước hóa băng mỗi 1 g bay hơi)",
+          "note": "Khớp đúng ghi chú trong sơ đồ diag-wi-191-water-triple-point-phase"
+        },
+        {
+          "label": "Bước 3: Tỷ lệ khối lượng đóng băng nếu cốc nước ban đầu ở 0 độ C trong bình kín đoạn nhiệt",
+          "expression": "phan_bang = 7,5 / (1 + 7,5)",
+          "result": "~88.2% hóa băng và ~11.8% bay hơi thành khí",
+          "note": "Xuất phát từ 25 độ C thì khoảng 84,5% hóa băng và 15,5% bay hơi"
+        }
+      ],
+      "uncertaintyRange": "Nếu chuông chân không truyền nhiệt bức xạ mạnh từ phòng 25 độ C vào cốc, tỷ lệ nước bay hơi trước khi đóng băng hết sẽ tăng thêm 3 đến 10%.",
+      "independentCheck": "Khớp hoàn toàn các giá trị trên sơ đồ diag-wi-191-water-triple-point-phase và bảng pha NIST WebBook (src-nist-webbook, src-wi-85)."
+    },
+    "heroAssetId": "diag-wi-191-water-triple-point-phase",
+    "visualAssetIds": [
+      "diag-wi-191-water-triple-point-phase",
+      "diag-wi-026-clausius-boiling"
+    ],
+    "videoIds": [
+      "r3zP9Rj7lnc",
+      "IPe6QR0OhDE"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-03-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu cấu trúc liên kết giữa các phân tử nước và cơ chế chuyển pha rắn, lỏng, khí."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn lại định nghĩa ẩn nhiệt hóa hơi, ẩn nhiệt nóng chảy và cân bằng năng lượng."
+      },
+      {
+        "lessonId": "les-02-11",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ lý do băng nhẹ hơn nước lỏng làm đường nóng chảy trên biểu đồ pha dốc âm."
+      }
+    ],
+    "aliases": [
+      "nuoc o diem ba trang thai 611.657 pa",
+      "nuoc vua soi vua dong bang 0.01 do c",
+      "triple point of water"
+    ],
+    "tags": [
+      "điểm ba trạng thái",
+      "611,657 Pa",
+      "biểu đồ pha",
+      "sôi và đóng băng",
+      "Gibbs"
+    ],
+    "claimIds": [
+      "clm-wi-11-050-a",
+      "clm-wi-11-050-b"
+    ],
+    "sourceIds": [
+      "src-nist-webbook",
+      "src-wi-85"
+    ],
+    "cautionNotice": "Cảnh báo an toàn bình chân không: Thực hiện thí nghiệm điểm ba dưới chuông thủy tinh hút chân không chịu áp suất khí quyển đè nặng (~10 tấn lực/m2); bắt buộc phải dùng chuông thủy tinh dày chuyên dụng có lưới chắn bảo vệ để phòng ngừa nổ sập vỡ mảnh thủy tinh vào người.",
+    "lastReviewedDate": "2026-12-06"
+  }
+]

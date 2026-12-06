@@ -1,0 +1,812 @@
+[
+  {
+    "id": "quiz-wi-20-041-1",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-041",
+    "conceptId": "con-04-08",
+    "format": "chart_reading",
+    "difficulty": "discovery",
+    "skillTested": "interpretation",
+    "prompt": "Quan sát sơ đồ Ngụy biện công tố viên (diag-wi-200): khi quét mẫu DNA có tỷ lệ nhầm ngẫu nhiên 1 / 1.000.000 trên toàn thành phố 10.000.000 dân mà thiếu chứng cứ bổ sung, xác suất bị cáo thực sự có tội P(Có tội | Trùng) theo định lý Bayes bằng bao nhiêu?",
+    "options": [
+      "1 / 11 (khoảng 9,09% hay ~9,1%), vì ngoài 1 hung thủ thật còn có 10 người vô tội khớp ngẫu nhiên (cơ hội oan >90%)",
+      "99,9999% vì xác suất nhầm ngẫu nhiên của từng người chỉ là 0,0001%",
+      "10 / 11 (khoảng 90,9%) chắc chắn có tội ngay cả khi không có chứng cứ ngoại phạm",
+      "100% vì dấu vết DNA không bao giờ trùng lặp giữa hai người bất kỳ trên Trái Đất"
+    ],
+    "correctAnswer": "1 / 11 (khoảng 9,09% hay ~9,1%), vì ngoài 1 hung thủ thật còn có 10 người vô tội khớp ngẫu nhiên (cơ hội oan >90%)",
+    "explanation": "Sơ đồ diag-wi-200 cho thấy quét N = 10.000.000 cư dân với tỷ lệ 10^-6 tạo ra 10 người vô tội khớp + 1 hung thủ thật = 11 ứng viên giống nhau. Do đó P(Có tội | Trùng) = 1 / 11 = 9,09% (~9,1%).",
+    "keyTakeawayVi": "Tìm trong đám đông lớn phóng đại số dương tính giả: xác suất 1/11 (~9,1%) tuyệt đối không đủ kết tội nếu thiếu bằng chứng bổ sung.",
+    "exampleVi": "Khoa học pháp y đòi hỏi phải kết hợp thêm bằng chứng độc lập như ngoại phạm, camera hay tiền sử để loại bỏ 10 người trùng oan.",
+    "distractorRationales": {
+      "99,9999% vì xác suất nhầm ngẫu nhiên của từng người chỉ là 0,0001%": "Nhầm 1-P(Trùng|Vô tội) = 99,9999% thành P(Có tội|Trùng) chính là Ngụy biện công tố viên mà sơ đồ bác bỏ.",
+      "10 / 11 (khoảng 90,9%) chắc chắn có tội ngay cả khi không có chứng cứ ngoại phạm": "Trong tổng số 11 người trùng mẫu thì có tới 10 người vô tội và chỉ 1 hung thủ thật, nên 10/11 là xác suất VÔ TỘI chứ không phải có tội.",
+      "100% vì dấu vết DNA không bao giờ trùng lặp giữa hai người bất kỳ trên Trái Đất": "Sơ đồ nêu rõ tỷ lệ nhầm ngẫu nhiên là 1 / 1.000.000 nên quét 10 triệu dân dự kiến có 10 người vô tội khớp."
+    },
+    "sourceId": "src-wi-131",
+    "assetId": "diag-wi-200-prosecutor-fallacy-bayes"
+  },
+  {
+    "id": "quiz-wi-20-041-2",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-041",
+    "conceptId": "con-04-09",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Bản chất toán học của lỗi suy luận trong \"Ngụy biện công tố viên\" là đánh tráo hai xác suất có điều kiện nào sau đây?",
+    "options": [
+      "Hoán đổi P(Trùng | Vô tội) thành P(Vô tội | Trùng) và bỏ quên xác suất tiên nghiệm (tỷ lệ nền) của tập dân số quét tìm",
+      "Cộng trực tiếp hai xác suất độc lập lại với nhau thay vì nhân",
+      "Lấy số dân thành phố chia cho số năm tù dự kiến của nghi phạm",
+      "Nhầm lẫn giữa xác suất có điều kiện Bayes với phép tính đạo hàm bậc hai"
+    ],
+    "correctAnswer": "Hoán đổi P(Trùng | Vô tội) thành P(Vô tội | Trùng) và bỏ quên xác suất tiên nghiệm (tỷ lệ nền) của tập dân số quét tìm",
+    "explanation": "P(Trùng | Vô tội) = 10^-6 rất nhỏ, nhưng không hề bằng P(Vô tội | Trùng)! Muốn suy ra P(Vô tội | Trùng) bắt buộc phải nhân với số lượng rất lớn người vô tội trong cơ sở dữ liệu.",
+    "keyTakeawayVi": "Không bao giờ được đảo ngược P(Bằng chứng | Vô tội) thành P(Vô tội | Bằng chứng) khi chưa tính đến tỷ lệ nền.",
+    "exampleVi": "Dù xác suất một người bình thường làm Giáo hoàng cực nhỏ, ta không thể suy ra xác suất Giáo hoàng là người công giáo cũng nhỏ tương tự.",
+    "distractorRationales": {
+      "Cộng trực tiếp hai xác suất độc lập lại với nhau thay vì nhân": "Lỗi cốt lõi nằm ở phép đảo ngược chiều điều kiện P(A|B) với P(B|A), không phải phép cộng thông thường.",
+      "Lấy số dân thành phố chia cho số năm tù dự kiến của nghi phạm": "Hình phạt hay số năm tù không nằm trong phép tính xác suất chứng cứ DNA.",
+      "Nhầm lẫn giữa xác suất có điều kiện Bayes với phép tính đạo hàm bậc hai": "Định lý Bayes dùng phép nhân tỷ lệ tiên nghiệm với hệ số khả năng chứ không dùng đạo hàm bậc hai."
+    },
+    "sourceId": "src-sep-bayesian",
+    "assetId": "diag-wi-200-prosecutor-fallacy-bayes"
+  },
+  {
+    "id": "quiz-wi-20-041-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-041",
+    "conceptId": "con-04-10",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Vẫn với mẫu DNA có tỷ lệ nhầm ngẫu nhiên 1 / 1.000.000, nhưng nhờ camera an ninh và dữ liệu ngoại phạm độc lập, cảnh sát đã thu hẹp chắc chắn danh sách nghi phạm từ 10 triệu dân xuống chỉ còn đúng 100 người (1 hung thủ thật và 99 người vô tội). Xác suất có tội sau khi thử DNA trùng khớp lúc này đạt xấp xỉ bao nhiêu?",
+    "options": [
+      "Khoảng 99,99% vì số người vô tội khớp ngẫu nhiên kỳ vọng trong nhóm 99 người chỉ còn 0,000099 người",
+      "Vẫn chỉ khoảng 9,1% bất chấp việc đã loại trừ 9.999.900 người khác",
+      "Tụt xuống còn 1% vì nhóm nghi phạm nhỏ hơn làm DNA yếu đi",
+      "Bằng đúng 50% vì có hoặc không có chứng cứ phụ đều giống nhau"
+    ],
+    "correctAnswer": "Khoảng 99,99% vì số người vô tội khớp ngẫu nhiên kỳ vọng trong nhóm 99 người chỉ còn 0,000099 người",
+    "explanation": "Tính theo Bayes: trong 99 người vô tội, kỳ vọng trùng ngẫu nhiên chỉ là 99 x 10^-6 = 0,000099. Khi đó P(Có tội | Trùng) = 1 / (1 + 0,000099) = 99,9901%.",
+    "keyTakeawayVi": "Kết hợp chứng cứ độc lập thu hẹp tập nghi phạm trước khi kiểm tra DNA là chìa khóa biến tỷ lệ 9,1% thành 99,99%.",
+    "exampleVi": "Đây là lý do lệnh khám xét và tố tụng chuẩn luôn yêu cầu bằng chứng định vị hoặc ngoại phạm đi kèm kết quả truy vết cơ sở dữ liệu.",
+    "distractorRationales": {
+      "Vẫn chỉ khoảng 9,1% bất chấp việc đã loại trừ 9.999.900 người khác": "Thu hẹp nhóm nghi phạm độc lập từ 10 triệu xuống 100 làm tỷ lệ tiên nghiệm tăng vọt 100.000 lần, kéo xác suất hậu nghiệm từ 9,1% lên 99,99%.",
+      "Tụt xuống còn 1% vì nhóm nghi phạm nhỏ hơn làm DNA yếu đi": "Độ chính xác của xét nghiệm DNA không phụ thuộc vào số lượng người được giữ trong phòng điều tra.",
+      "Bằng đúng 50% vì có hoặc không có chứng cứ phụ đều giống nhau": "Chứng cứ độc lập làm tăng mạnh khả năng đúng khi trùng khớp chứ không giữ ở mức 50%."
+    },
+    "sourceId": "src-wi-112",
+    "assetId": "diag-wi-114-false-positive-city-scale"
+  },
+  {
+    "id": "quiz-wi-20-042-1",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-042",
+    "conceptId": "con-04-08",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Nếu bạn mang 1.000 đô la chơi gấp thếp Martingale ở bàn roulette (bắt đầu đặt 10 đô la, hễ thua thì nhân đôi ở ván sau), điều gì chặn đứng chiến thuật này chỉ sau một chuỗi thua ngắn ngủi?",
+    "options": [
+      "Tiền cược tăng theo cấp số nhân khiến chỉ tới ván thua thứ 7 tổng tiền cần đặt đã lên tới 1.270 đô la vượt quá sạch 1.000 đô la vốn",
+      "Sòng bài tự động đổi luật biến màu đỏ thành màu xanh sau ván thứ 3",
+      "Tỷ lệ thắng ván sau tụt xuống bằng 0% ngay khi bạn đặt tiền gấp đôi",
+      "Mỗi khi thắng 1 ván theo chiến thuật này bạn nhận gấp 100 lần tiền đặt ban đầu"
+    ],
+    "correctAnswer": "Tiền cược tăng theo cấp số nhân khiến chỉ tới ván thua thứ 7 tổng tiền cần đặt đã lên tới 1.270 đô la vượt quá sạch 1.000 đô la vốn",
+    "explanation": "Tổng tiền phải đặt qua k ván thua liên tiếp là 10 * (2^k-1). Đến ván thứ 6 đã mất 630 đô la và ván thứ 7 đòi 640 đô la (tổng 1.270 đô la > 1.000 đô la vốn) làm người chơi gãy chuỗi.",
+    "keyTakeawayVi": "Cấp số nhân 2^k phình to siêu tốc khiến một túi tiền hữu hạn nhanh chóng bất lực trước chuỗi thua ngắn vài ván.",
+    "exampleVi": "Khởi đầu chỉ 10 đô la nhưng thua 10 ván liên tiếp đã đòi khoản tiền đặt cộng dồn lên tới 10.230 đô la.",
+    "distractorRationales": {
+      "Sòng bài tự động đổi luật biến màu đỏ thành màu xanh sau ván thứ 3": "Bàn roulette hoàn toàn không đổi luật màu; bản thân cấp số nhân 2^k tự đánh sập vốn hữu hạn.",
+      "Tỷ lệ thắng ván sau tụt xuống bằng 0% ngay khi bạn đặt tiền gấp đôi": "Vòng quay roulette độc lập không thay đổi xác suất ra màu tùy theo số tiền người chơi đặt.",
+      "Mỗi khi thắng 1 ván theo chiến thuật này bạn nhận gấp 100 lần tiền đặt ban đầu": "Khi thắng sau chuỗi gấp thếp, lợi nhuận ròng thu về thực chất chỉ đúng bằng 1 phần cược khởi điểm (10 đô la)."
+    },
+    "sourceId": "src-wi-131",
+    "assetId": "diag-wi-043-coin-streak-law"
+  },
+  {
+    "id": "quiz-wi-20-042-2",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-042",
+    "conceptId": "con-04-21",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "critique",
+    "prompt": "Vì sao các nhà toán học khẳng định chiến thuật gấp thếp Martingale không hề biến trò chơi bất lợi (roulette có ô số 0) thành trò chơi có kỳ vọng dương?",
+    "options": [
+      "Nó chỉ đánh tráo hình dáng phân phối rủi ro: đổi vô số ván thắng lẻ +10 đô la lấy một cú sập cháy sạch 1.000 đô la, giữ nguyên kỳ vọng âm",
+      "Vì tổng tiền đặt cược trong trò chơi có lợi thế âm luôn chia hết cho số nguyên tố 37",
+      "Vì sòng bài tính thêm lãi suất ngân hàng 50% cho mỗi phút ngồi tại bàn",
+      "Vì định luật số lớn cấm con người đặt cược lớn hơn 100 đô la"
+    ],
+    "correctAnswer": "Nó chỉ đánh tráo hình dáng phân phối rủi ro: đổi vô số ván thắng lẻ +10 đô la lấy một cú sập cháy sạch 1.000 đô la, giữ nguyên kỳ vọng âm",
+    "explanation": "Theo Định lý dừng tùy chọn (Optional Stopping Theorem), mọi chiến lược dừng bị chặn bởi vốn hữu hạn trên trò chơi có kỳ vọng âm đều cho tổng kỳ vọng lợi nhuận âm tuyệt đối.",
+    "keyTakeawayVi": "Martingale không thay đổi kỳ vọng toán học mà chỉ nén rủi ro thua thành xác suất nhỏ mất trọn toàn bộ tài sản.",
+    "exampleVi": "Nhiều robot giao dịch tài chính kiểu lưới gấp thếp lãi đều suốt nhiều tháng rồi bốc hơi 100% tài khoản trong một ngày.",
+    "distractorRationales": {
+      "Vì tổng tiền đặt cược trong trò chơi có lợi thế âm luôn chia hết cho số nguyên tố 37": "Việc tổng cược chia hết cho 37 hay không chẳng liên quan gì đến nguyên nhân thất bại của Martingale.",
+      "Vì sòng bài tính thêm lãi suất ngân hàng 50% cho mỗi phút ngồi tại bàn": "Sòng bài không thu lãi suất theo phút; bản thân xác suất thua 19/37 mỗi vòng đã đủ làm kỳ vọng âm.",
+      "Vì định luật số lớn cấm con người đặt cược lớn hơn 100 đô la": "Ngay cả khi trần cược là 1 triệu đô la, vốn hữu hạn của người chơi vẫn bị định lý dừng tùy chọn chặn kỳ vọng về mức âm."
+    },
+    "sourceId": "src-wi-112",
+    "assetId": "diag-v12-17-compound-interest"
+  },
+  {
+    "id": "quiz-wi-20-042-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-042",
+    "conceptId": "con-04-10",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Trên bàn roulette châu Âu (xác suất thua mỗi ván Đỏ/Đen là q = 19/37), nếu bạn có vốn 1.000 đô la và muốn nhân đôi lên 2.000 đô la bằng cách đánh gấp thếp từ 10 đô la (mỗi chu kỳ kiếm +10 đô la và sập ở chuỗi thua 7 ván, với (19/37)^7 = 0,94%), so với đánh tất tay 1.000 đô la đúng một ván duy nhất thì cách nào cho xác suất chạm mốc 2.000 đô la cao hơn?",
+    "options": [
+      "Đánh tất tay 1 ván duy nhất (cơ hội thắng 18/37 = 48,65%) cao hơn gấp thếp (chỉ đạt (1-0,0094)^100 ~ 38,9% sống sót qua 100 chu kỳ)",
+      "Đánh gấp thếp đảm bảo 99,06% chạm được 2.000 đô la vì mỗi chu kỳ chỉ có 0,94% nguy cơ sập",
+      "Hai cách cho xác suất thành công bằng nhau tuyệt đối tới chữ số thập phân thứ mười",
+      "Giảm cược đầu xuống còn 1 xu sẽ nâng xác suất nhân đôi lên tới 99,99%"
+    ],
+    "correctAnswer": "Đánh tất tay 1 ván duy nhất (cơ hội thắng 18/37 = 48,65%) cao hơn gấp thếp (chỉ đạt (1-0,0094)^100 ~ 38,9% sống sót qua 100 chu kỳ)",
+    "explanation": "Để thắng 100 chu kỳ +10 đô la liên tiếp mà không gặp ván sập 7 lần thua: (1-0,00938)^100 = 38,9%. Trong khi đó cược táo bạo 1.000 đô la một ván cho cơ hội 18/37 = 48,65%!",
+    "keyTakeawayVi": "Khi trò chơi có lợi thế nhà cái âm, chia nhỏ thành nhiều ván gấp thếp chỉ làm tăng tổng doanh số cược chịu phế và giảm xác suất nhân đôi vốn.",
+    "exampleVi": "Định lý Dubins và Savage chứng minh với trò chơi bất lợi dưới trần thưởng, đánh táo bạo ít vòng luôn thắng thế đánh nhích từng chút.",
+    "distractorRationales": {
+      "Đánh gấp thếp đảm bảo 99,06% chạm được 2.000 đô la vì mỗi chu kỳ chỉ có 0,94% nguy cơ sập": "0,94% là rủi ro cho MỘT chu kỳ +10 đô la; để kiếm đủ +1.000 đô la bạn phải vượt qua 100 chu kỳ liên tiếp nên rủi ro tích tụ lên tới 61,1%.",
+      "Hai cách cho xác suất thành công bằng nhau tuyệt đối tới chữ số thập phân thứ mười": "Càng chia nhỏ thành nhiều ván đặt cược trên bàn roulette bất lợi -2,7%, bạn càng đóng nhiều tiền phế trung bình cho nhà cái.",
+      "Giảm cược đầu xuống còn 1 xu sẽ nâng xác suất nhân đôi lên tới 99,99%": "Giảm cược đầu xuống 1 xu đòi hỏi thắng hàng chục nghìn chu kỳ khiến tổng doanh số cược khổng lồ và lợi thế nhà cái -2,7% bóp nghẹt cơ hội thành công xuống cực thấp."
+    },
+    "sourceId": "src-openstax-intro-stats",
+    "assetId": "diag-wi-043-coin-streak-law"
+  },
+  {
+    "id": "quiz-wi-20-043-1",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-043",
+    "conceptId": "con-04-21",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Nghịch lý Parrondo phát biểu điều gì tưởng chừng mâu thuẫn với trực giác cộng kỳ vọng thông thường?",
+    "options": [
+      "Hai trò chơi có kỳ vọng thua lỗ khi chơi riêng lẻ vẫn có thể kết hợp luân phiên để tạo thành chiến lược thắng tiền ròng dương",
+      "Tung hai đồng xu công bằng cùng lúc sẽ luôn ra cả hai mặt Ngửa 100% thời gian",
+      "Càng thua nhiều ván liên tiếp thì số dư tài khoản tự động nhân đôi theo lãi kép",
+      "Trò chơi A thắng 100% và trò chơi B thắng 100% khi gộp chung sẽ biến thành thua sạch"
+    ],
+    "correctAnswer": "Hai trò chơi có kỳ vọng thua lỗ khi chơi riêng lẻ vẫn có thể kết hợp luân phiên để tạo thành chiến lược thắng tiền ròng dương",
+    "explanation": "Nhà vật lý Juan Parrondo phát hiện hai quá trình Markov cùng suy giảm (trò A thắng 49,5% và trò B phụ thuộc dư số chia cho 3) khi đan xen theo chu kỳ hoặc ngẫu nhiên lại sinh dòng lợi nhuận dương.",
+    "keyTakeawayVi": "Tổ hợp hai quá trình phụ thuộc trạng thái có kỳ vọng âm không nhất thiết âm nếu chúng phá vỡ thế kẹt bất lợi của nhau.",
+    "exampleVi": "Chu kỳ A, B, B, A, B, B thường mang lại tốc độ tăng vốn dương ổn định dù cả A lẫn B khi chơi một mình đều lỗ.",
+    "distractorRationales": {
+      "Tung hai đồng xu công bằng cùng lúc sẽ luôn ra cả hai mặt Ngửa 100% thời gian": "Hai đồng xu công bằng độc lập vẫn tuân theo xác suất 1/4 ra Ngửa-Ngửa.",
+      "Càng thua nhiều ván liên tiếp thì số dư tài khoản tự động nhân đôi theo lãi kép": "Các trò chơi thông thường không tự nhân đôi tài sản sau khi thua.",
+      "Trò chơi A thắng 100% và trò chơi B thắng 100% khi gộp chung sẽ biến thành thua sạch": "Nghịch lý Parrondo đi từ hai trò thua riêng lẻ thành thắng chung, không phải hai trò thắng 100% thành thua."
+    },
+    "sourceId": "src-wi-112",
+    "assetId": "diag-wi-080-monty-hall-bayes"
+  },
+  {
+    "id": "quiz-wi-20-043-2",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-043",
+    "conceptId": "con-04-22",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao việc xen kẽ thêm Trò chơi A (vốn chỉ thắng 49,5% bất lợi) lại cứu được Trò chơi B khỏi thua lỗ để tạo tổng lãi dương trong Nghịch lý Parrondo?",
+    "options": [
+      "Trò A xáo trộn phân bố số dư chia hết cho 3, giải phóng người chơi khỏi bẫy đồng xu 9,5% tại trạng thái X mod 3 = 0 để tận dụng nhiều hơn đồng xu 74,5%",
+      "Trò A bí mật thay đổi đồng xu 9,5% của Trò B thành đồng xu hai mặt Ngửa",
+      "Luật chơi tự động xóa bỏ hoàn toàn mọi ván thua mỗi khi bạn chuyển từ A sang B",
+      "Trò A tăng số tiền thưởng mỗi ván thắng lên gấp 100 lần bình thường"
+    ],
+    "correctAnswer": "Trò A xáo trộn phân bố số dư chia hết cho 3, giải phóng người chơi khỏi bẫy đồng xu 9,5% tại trạng thái X mod 3 = 0 để tận dụng nhiều hơn đồng xu 74,5%",
+    "explanation": "Khi chơi riêng Trò B, đồng xu tốt 74,5% đẩy vốn tụ lại vào trạng thái X chia hết cho 3 tới ~38,4% thời gian. Trò A xáo trộn phân bố dừng giúp giảm tỷ lệ mắc kẹt ở ô xấu xuống còn ~34,5%, đẩy tỷ lệ thắng chung vượt 50%.",
+    "keyTakeawayVi": "Trò A hoạt động như cú nhiễu giải kẹt trong bánh cóc Brownian, kéo người chơi ra khỏi trạng thái X mod 3 = 0.",
+    "exampleVi": "Nguyên lý tương tự xuất hiện trong sinh học khi một quần thể sống sót nhờ đan xen hai môi trường đều bất lợi.",
+    "distractorRationales": {
+      "Trò A bí mật thay đổi đồng xu 9,5% của Trò B thành đồng xu hai mặt Ngửa": "Xác suất các đồng xu trong Trò B không hề bị sửa; chỉ tỷ lệ thời gian rơi vào từng đồng xu bị dịch chuyển.",
+      "Luật chơi tự động xóa bỏ hoàn toàn mọi ván thua mỗi khi bạn chuyển từ A sang B": "Các ván thua vẫn bị trừ -1 đơn vị y hệt khi chơi riêng lẻ.",
+      "Trò A tăng số tiền thưởng mỗi ván thắng lên gấp 100 lần bình thường": "Mức thưởng mỗi ván vẫn cố định là +1 đơn vị cho thắng và -1 cho thua."
+    },
+    "sourceId": "src-wi-131",
+    "assetId": "diag-19-logic-methods"
+  },
+  {
+    "id": "quiz-wi-20-043-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-043",
+    "conceptId": "con-04-24",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Tại sao một con bạc không thể áp dụng Nghịch lý Parrondo bằng cách đi luân phiên giữa bàn roulette và bàn blackjack tại sòng bài để kiếm lời?",
+    "options": [
+      "Vì xác suất thắng của roulette và blackjack độc lập hoàn toàn với số dư tiền trong túi bạn (không có tính phụ thuộc trạng thái X mod 3 như Trò B)",
+      "Vì luật sòng bài chỉ cho phép chơi duy nhất một bàn mỗi đêm",
+      "Vì hai trò chơi đó chỉ hoạt động với số tiền cược chia hết cho 7",
+      "Vì roulette và blackjack đều dùng bài tây 52 lá nên triệt tiêu nhau"
+    ],
+    "correctAnswer": "Vì xác suất thắng của roulette và blackjack độc lập hoàn toàn với số dư tiền trong túi bạn (không có tính phụ thuộc trạng thái X mod 3 như Trò B)",
+    "explanation": "Tính kỳ vọng tuyến tính E[X + Y] = E[X] + E[Y] luôn đúng cho các phép thử độc lập. Nghịch lý Parrondo chỉ nảy sinh khi ít nhất một trò chơi chứa cơ chế phi tuyến phụ thuộc trạng thái (X mod 3).",
+    "keyTakeawayVi": "Nghịch lý Parrondo đòi hỏi trò chơi phụ thuộc trạng thái; mọi tổ hợp các trò cá cược độc lập bất lợi luôn cho kết quả âm.",
+    "exampleVi": "Nếu mỗi đồng xu trong sòng bài có xác suất cố định không đổi theo tiền túi người chơi thì không thể tạo bánh cóc Parrondo.",
+    "distractorRationales": {
+      "Vì luật sòng bài chỉ cho phép chơi duy nhất một bàn mỗi đêm": "Kể cả khi được tự do nhảy qua lại giữa hai bàn mỗi phút, xác suất của từng bàn không thay đổi nên kỳ vọng kết hợp vẫn âm.",
+      "Vì hai trò chơi đó chỉ hoạt động với số tiền cược chia hết cho 7": "Không có điều kiện chia hết cho 7 nào chi phối xác suất quay bi hay chia bài.",
+      "Vì roulette và blackjack đều dùng bài tây 52 lá nên triệt tiêu nhau": "Roulette dùng vòng quay 37 hoặc 38 ô chứ không dùng bộ bài tây 52 lá."
+    },
+    "sourceId": "src-sep-game-theory",
+    "assetId": "diag-wi-080-monty-hall-bayes"
+  },
+  {
+    "id": "quiz-wi-20-044-1",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-044",
+    "conceptId": "con-04-21",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Trong bộ 4 viên xúc xắc Efron (A thắng B, B thắng C, C thắng D và D lại thắng ngược A), xác suất chiến thắng dọc theo mỗi cặp liền kề trong chu trình bằng bao nhiêu?",
+    "options": [
+      "Đúng 2/3 (~66,7%) cho cả bốn cặp đối đầu theo vòng lặp A -> B -> C -> D -> A",
+      "Đúng 50% vì mọi viên xúc xắc 6 mặt công bằng đều hòa nhau",
+      "100% tuyệt đối không bao giờ có ngoại lệ dù gieo một ván",
+      "Khoảng 1/6 (~16,7%) ở mỗi cặp đối đầu"
+    ],
+    "correctAnswer": "Đúng 2/3 (~66,7%) cho cả bốn cặp đối đầu theo vòng lặp A -> B -> C -> D -> A",
+    "explanation": "Bộ mặt số Efron A=[4,4,4,4,0,0], B=[3,3,3,3,3,3], C=[6,6,2,2,2,2], D=[5,5,5,1,1,1] đạt xác suất thắng chính xác 2/3 tại cả 4 cạnh vòng lặp.",
+    "keyTakeawayVi": "Bộ xúc xắc Efron tạo thành vòng lặp phi bắc cầu hoàn hảo với xác suất thắng đồng đều 2/3 ở mọi bước chuyển.",
+    "exampleVi": "Khi mời đối thủ chọn trước bất kỳ viên nào, bạn chỉ cần chọn viên đứng ngay trước nó theo vòng để thắng dài hạn 2/3 số ván.",
+    "distractorRationales": {
+      "Đúng 50% vì mọi viên xúc xắc 6 mặt công bằng đều hòa nhau": "Dù mỗi viên đều cân đối 6 mặt, việc bố trí các con số lệch nhau tạo lợi thế 2/3 rõ rệt thay vì 50%.",
+      "100% tuyệt đối không bao giờ có ngoại lệ dù gieo một ván": "Mỗi viên đều có những mặt điểm thấp (như mặt 0 của A hay mặt 1 của D) nên không thắng 100%.",
+      "Khoảng 1/6 (~16,7%) ở mỗi cặp đối đầu": "1/6 là xác suất ra một mặt đơn lẻ, còn xác suất thắng cặp vòng của Efron là 4/6 = 2/3."
+    },
+    "sourceId": "src-wi-112",
+    "assetId": "diag-wi-080-monty-hall-bayes"
+  },
+  {
+    "id": "quiz-wi-20-044-2",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-044",
+    "conceptId": "con-04-22",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao viên xúc xắc A=[4,4,4,4,0,0] có giá trị trung bình chỉ 2,67 (thấp hơn viên D=[5,5,5,1,1,1] có trung bình 3,00 và thấp hơn cả B=3,00) nhưng lại thắng được B tới 2/3 số lần tung?",
+    "options": [
+      "Vì trò chơi chỉ đếm số lần vượt mặt đối thủ chứ không cộng dồn biên độ điểm: hai mặt 0 của A thua -3 không ảnh hưởng tới bốn mặt 4 đều thắng +1 trước B",
+      "Vì mặt 0 của A được tính thành 10 điểm khi gặp viên B",
+      "Vì trọng lượng của mặt số 4 nặng hơn mặt số 0 làm xúc xắc luôn ngửa mặt 4",
+      "Vì trung bình cộng 2,67 thực ra lớn hơn 3,00 theo số học mô-đun"
+    ],
+    "correctAnswer": "Vì trò chơi chỉ đếm số lần vượt mặt đối thủ chứ không cộng dồn biên độ điểm: hai mặt 0 của A thua -3 không ảnh hưởng tới bốn mặt 4 đều thắng +1 trước B",
+    "explanation": "Trung bình cộng bị kéo tụt bởi biên độ thua sâu ở 2 mặt 0, nhưng xác suất P(A > B) chỉ quan tâm A có lớn hơn B hay không: 4/6 mặt của A vượt qua 3 nên P(A > B) = 2/3.",
+    "keyTakeawayVi": "Trung bình cộng không quyết định tỷ lệ thắng đối đầu P(X > Y), tạo ra tính phi bắc cầu giữa các phân phối.",
+    "exampleVi": "Hiện tượng tương tự gặp trong Nghịch lý Condorcet khi cử tri chọn ứng viên theo từng cặp đối đầu trực tiếp.",
+    "distractorRationales": {
+      "Vì mặt 0 của A được tính thành 10 điểm khi gặp viên B": "Mặt 0 luôn có giá trị 0 điểm và hoàn toàn thua mặt 3 của B.",
+      "Vì trọng lượng của mặt số 4 nặng hơn mặt số 0 làm xúc xắc luôn ngửa mặt 4": "Các viên xúc xắc Efron đều cân đối tuyệt đối với xác suất 1/6 cho mỗi mặt.",
+      "Vì trung bình cộng 2,67 thực ra lớn hơn 3,00 theo số học mô-đun": "2,67 nhỏ hơn 3,00 theo đúng trật tự số thực thông thường."
+    },
+    "sourceId": "src-openstax-intro-stats",
+    "assetId": "diag-19-logic-methods"
+  },
+  {
+    "id": "quiz-wi-20-044-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-044",
+    "conceptId": "con-04-24",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Một đối thủ biết bạn chuẩn bị lấy viên A=[4,4,4,4,0,0] để đấu với viên B=[3,3,3,3,3,3] của họ, nên họ đề nghị giữ nguyên hai viên nhưng đổi luật sang \"mỗi bên tung CÙNG LÚC 2 VIÊN giống mình rồi cộng tổng điểm\". Kết quả xác suất thắng sẽ đổi ra sao?",
+    "options": [
+      "Đảo ngược hoàn toàn ưu thế: tổng 2B luôn bằng 6 thắng ngược 2A với xác suất 5/9 (~55,6%) vì 2A chỉ ra tổng 8 được trong 4/9 trường hợp",
+      "A vẫn giữ nguyên tỷ lệ thắng 2/3 không hề thay đổi dù tung 1 hay 2 viên",
+      "A thắng vọt lên 8/9 vì có hai lần cơ hội ra số 4",
+      "Cả hai bên luôn hòa nhau 100% số lần tung 2 viên"
+    ],
+    "correctAnswer": "Đảo ngược hoàn toàn ưu thế: tổng 2B luôn bằng 6 thắng ngược 2A với xác suất 5/9 (~55,6%) vì 2A chỉ ra tổng 8 được trong 4/9 trường hợp",
+    "explanation": "Tính trực tiếp: P(2A > 2B) = P(2A = 8) = (2/3)^2 = 4/9 (~44,4%), còn P(2B > 2A) = P(2A = 4 hoặc 0) = 5/9 (~55,6%). Chiều thắng giữa A và B đảo ngược hoàn toàn!",
+    "keyTakeawayVi": "Tổng của hai biến ngẫu nhiên độc lập có thể lật ngược hoàn toàn thứ tự thống trị xác suất so với biến đơn lẻ.",
+    "exampleVi": "Thủ thuật đổi từ tung 1 viên sang tung 2 viên từng là màn ảo thuật toán học nổi tiếng của nhà xác suất học trên bàn cược Efron.",
+    "distractorRationales": {
+      "A vẫn giữ nguyên tỷ lệ thắng 2/3 không hề thay đổi dù tung 1 hay 2 viên": "Để tổng 2A thắng tổng 2B (= 6), CẢ HAI viên A đều phải ra số 4 (4/6 * 4/6 = 16/36 = 4/9), suy ra 2B thắng tới 20/36 = 5/9.",
+      "A thắng vọt lên 8/9 vì có hai lần cơ hội ra số 4": "Cộng hai mặt A cho các tổng 8 (xác suất 4/9), 4 (xác suất 4/9) và 0 (xác suất 1/9), nên 2A không đạt 8/9 thắng 6.",
+      "Cả hai bên luôn hòa nhau 100% số lần tung 2 viên": "Tổng 2A thuộc tập {0, 4, 8} còn 2B luôn bằng 6 nên không bao giờ hòa nhau."
+    },
+    "sourceId": "src-wi-131",
+    "assetId": "diag-wi-080-monty-hall-bayes"
+  },
+  {
+    "id": "quiz-wi-20-045-1",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-045",
+    "conceptId": "con-04-08",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi 100 hạt mưa rơi hoàn toàn ngẫu nhiên độc lập lên một khoảng sân lát 100 viên gạch vuông bằng nhau, phân bố nào phản ánh đúng thực tế nhất?",
+    "options": [
+      "Khoảng 37 viên gạch khô không hạt nào, ~37 viên có 1 hạt và ~26 viên dính cụm từ 2 hạt trở lên theo quy luật Poisson",
+      "Đúng 100 viên gạch mỗi viên hứng chính xác 1 hạt nằm ngay tâm ô",
+      "Tất cả 100 hạt mưa rơi gom hết vào duy nhất 1 viên gạch ở góc sân",
+      "Không có viên gạch nào bị bỏ trống vì xác suất trung bình bằng 1 hạt/viên"
+    ],
+    "correctAnswer": "Khoảng 37 viên gạch khô không hạt nào, ~37 viên có 1 hạt và ~26 viên dính cụm từ 2 hạt trở lên theo quy luật Poisson",
+    "explanation": "Theo phân bố Poisson với lambda = 1, P(X=0) = e^-1 = 36,8% (~37 ô trống), P(X=1) = 36,8% (~37 ô), P(X>=2) = 26,4% (~26 ô tụ cụm).",
+    "keyTakeawayVi": "Ngẫu nhiên đích thực luôn sinh ra các cụm tụ và khoảng trống theo phân bố Poisson chứ không trải đều tăm tắp.",
+    "exampleVi": "Nghiên cứu lịch sử năm 1946 chứng minh các điểm rơi bom V-2 ở Nam London khớp chặt từng con số với mô hình Poisson này.",
+    "distractorRationales": {
+      "Đúng 100 viên gạch mỗi viên hứng chính xác 1 hạt nằm ngay tâm ô": "Sắp đặt mỗi viên đúng 1 hạt là cấu trúc đều nhân tạo có phương sai 0, không phải quá trình rơi ngẫu nhiên độc lập.",
+      "Tất cả 100 hạt mưa rơi gom hết vào duy nhất 1 viên gạch ở góc sân": "Xác suất cả 100 hạt độc lập rơi vào 1 viên là (1/100)^100 = 10^-200, bất khả thi trong vũ trụ.",
+      "Không có viên gạch nào bị bỏ trống vì xác suất trung bình bằng 1 hạt/viên": "Kỳ vọng 1 hạt/viên là trung bình cộng, không có nghĩa mọi viên đều có ít nhất 1 hạt: P(0) = e^-1 = 36,8%."
+    },
+    "sourceId": "src-wi-112",
+    "assetId": "diag-wi-043-coin-streak-law"
+  },
+  {
+    "id": "quiz-wi-20-045-2",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-045",
+    "conceptId": "con-04-11",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao các ứng dụng nghe nhạc như Spotify hay Apple iPod phải chủ động sửa thuật toán trộn bài (Shuffle) thay vì dùng hàm hoán vị ngẫu nhiên thuần túy?",
+    "options": [
+      "Vì trộn ngẫu nhiên thuần túy hay tạo cụm 2 đến 3 bài cùng ca sĩ kề nhau khiến người nghe mắc ảo giác cụm tụ và tưởng phần mềm bị lỗi",
+      "Vì bộ nhớ RAM điện thoại không thể tính toán phép ngẫu nhiên thuần túy",
+      "Vì hàm ngẫu nhiên toán học luôn phát danh sách nhạc theo thứ tự bảng chữ cái A đến Z",
+      "Vì thuật toán phân tán giúp cắt giảm 90% dung lượng pin tiêu thụ khi phát nhạc"
+    ],
+    "correctAnswer": "Vì trộn ngẫu nhiên thuần túy hay tạo cụm 2 đến 3 bài cùng ca sĩ kề nhau khiến người nghe mắc ảo giác cụm tụ và tưởng phần mềm bị lỗi",
+    "explanation": "Trạng thái ngẫu nhiên thật chứa đầy các chuỗi lặp cục bộ (như cụm hạt mưa Poisson). Người dùng cảm thấy chuỗi lặp mất tự nhiên nên các hãng áp dụng thuật toán trải đều nghệ sĩ (balanced dispersion).",
+    "keyTakeawayVi": "Não người đánh đồng ngẫu nhiên với phân bố đều nhân tạo, nên thường nghi ngờ các cụm tụ bình thường là có quy luật ẩn.",
+    "exampleVi": "Khi vẽ tay 100 chấm \"ngẫu nhiên\" trên giấy, con người thường cố đặt chúng cách đều nhau xa hơn nhiều so với ngẫu nhiên thật.",
+    "distractorRationales": {
+      "Vì bộ nhớ RAM điện thoại không thể tính toán phép ngẫu nhiên thuần túy": "Sinh hoán vị ngẫu nhiên Fisher-Yates chỉ tốn vài phép toán vi giây trên mọi CPU điện thoại.",
+      "Vì hàm ngẫu nhiên toán học luôn phát danh sách nhạc theo thứ tự bảng chữ cái A đến Z": "Hàm ngẫu nhiên thuần túy hoàn toàn không sắp xếp theo bảng chữ cái A đến Z.",
+      "Vì thuật toán phân tán giúp cắt giảm 90% dung lượng pin tiêu thụ khi phát nhạc": "Mục tiêu chính của việc sửa thuật toán shuffle là tâm lý trải nghiệm người nghe chứ không phải tiết kiệm pin."
+    },
+    "sourceId": "src-openstax-intro-stats",
+    "assetId": "diag-v12-06-normal-bayes"
+  },
+  {
+    "id": "quiz-wi-20-045-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-045",
+    "conceptId": "con-04-12",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Một thành phố chia lưới 100 khu phố kiểm tra tỷ lệ ca bệnh hiếm có kỳ vọng trung bình lambda = 1 ca mỗi khu (tổng 100 ca ngẫu nhiên). Khi thấy có tới 8 khu phố ghi nhận 3 hoặc 4 ca bệnh cùng lúc trong năm, kết luận khoa học thận trọng đầu tiên là gì?",
+    "options": [
+      "Kiểm tra xem số khu có 3+ ca (~8 khu) có nằm đúng trong kỳ vọng Poisson P(X>=3) = 8,0% hay không trước khi vội quy kết ô nhiễm cục bộ",
+      "Kết luận ngay 100% rằng tất cả 8 khu phố đó chắc chắn đang có nguồn chất độc phát tán",
+      "Bỏ qua hoàn toàn mọi ca bệnh vì phân bố Poisson cấm điều tra dịch tễ",
+      "Khẳng định nếu không có ổ dịch thì 100 khu phố bắt buộc mỗi khu chỉ có đúng 1 ca"
+    ],
+    "correctAnswer": "Kiểm tra xem số khu có 3+ ca (~8 khu) có nằm đúng trong kỳ vọng Poisson P(X>=3) = 8,0% hay không trước khi vội quy kết ô nhiễm cục bộ",
+    "explanation": "Với N = 100 ô và lambda = 1, P(X >= 3) = 1-(1 + 1 + 0,5)*e^-1 = 8,03% (~8 ô). Điều tra dịch tễ phải phân biệt cụm tụ Poisson ngẫu nhiên với ổ dịch vượt ngưỡng thống kê thật sự.",
+    "keyTakeawayVi": "Trong dịch tễ học và phân tích dữ liệu, so sánh số cụm quan sát với kỳ vọng Poisson giúp tránh ngộ nhận tiếng ồn thành nguyên nhân.",
+    "exampleVi": "Hiện tượng báo động nhầm các cụm ung thư hay tai nạn giao thông nhỏ trên bản đồ thường bắt nguồn từ ảo giác cụm tụ Poisson.",
+    "distractorRationales": {
+      "Kết luận ngay 100% rằng tất cả 8 khu phố đó chắc chắn đang có nguồn chất độc phát tán": "Với lambda = 1, xác suất xuất hiện khu có >= 3 ca theo ngẫu nhiên thuần túy đã là 1-2,5*e^-1 = 8,0% (tức ~8 khu), nên 8 khu là bình thường về thống kê.",
+      "Bỏ qua hoàn toàn mọi ca bệnh vì phân bố Poisson cấm điều tra dịch tễ": "Các nhà dịch tễ học vẫn điều tra các cụm bất thường, nhưng phải so sánh với đường cơ sở Poisson để tránh báo động giả.",
+      "Khẳng định nếu không có ổ dịch thì 100 khu phố bắt buộc mỗi khu chỉ có đúng 1 ca": "Giả định mỗi khu bắt buộc có đúng 1 ca chính là sai lầm bỏ qua phương sai tự nhiên của phân bố Poisson."
+    },
+    "sourceId": "src-wi-131",
+    "assetId": "diag-wi-043-coin-streak-law"
+  },
+  {
+    "id": "quiz-wi-20-046-1",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-046",
+    "conceptId": "con-04-21",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Hai người chơi tung đồng xu công bằng 50/50 cá cược suốt 1.000 lượt. Theo Định luật Arcsine, kịch bản nào mô tả đúng hình dáng phân bố tỷ lệ thời gian người A giữ vị trí dẫn điểm?",
+    "options": [
+      "Phân bố hình chữ U ngược: khả năng một bên dẫn áp đảo >90% thời gian cao (~41%) gấp hơn 3 lần kịch bản chia đều quanh 40 đến 60% (~12,8%)",
+      "Phân bố hình chuông hẹp nhọn tại 50%: gần 95% các trận đấu hai người thay phiên dẫn nhau sát nút 48% đến 52% thời gian",
+      "Xác suất dẫn đầu chia đều phẳng lỳ ở mọi mức từ 0% đến 100%",
+      "Người thắng lượt tung đầu tiên luôn chắc chắn thua chung cuộc ở lượt thứ 1.000"
+    ],
+    "correctAnswer": "Phân bố hình chữ U ngược: khả năng một bên dẫn áp đảo >90% thời gian cao (~41%) gấp hơn 3 lần kịch bản chia đều quanh 40 đến 60% (~12,8%)",
+    "explanation": "Theo Định luật Arcsine, bước đi ngẫu nhiên không có lực kéo hồi về vạch 0; mật độ f(alpha) = 1 / (pi * sqrt(alpha*(1-alpha))) tạo hình chữ U cực đại sát hai biên 0% và 100%.",
+    "keyTakeawayVi": "Trong trò chơi tung đồng xu công bằng kéo dài, kịch bản một bên dẫn đầu gần như suốt cả trận phổ biến hơn hẳn việc giằng co quanh điểm hòa.",
+    "exampleVi": "Xác suất một người dẫn hơn 90% của 1.000 ván tung xu lên tới ~41%, trong khi dải cân bằng 40 đến 60% chỉ chiếm ~12,8%.",
+    "distractorRationales": {
+      "Phân bố hình chuông hẹp nhọn tại 50%: gần 95% các trận đấu hai người thay phiên dẫn nhau sát nút 48% đến 52% thời gian": "Trực giác thường đoán hình chuông tại 50%, nhưng định lý Lévy chứng minh tỷ lệ thời gian dẫn đầu có mật độ hình chữ U cực tiểu ngay tại 50%.",
+      "Xác suất dẫn đầu chia đều phẳng lỳ ở mọi mức từ 0% đến 100%": "Phân bố Beta(1/2, 1/2) hình chữ U hoàn toàn không phẳng lỳ đều nhau.",
+      "Người thắng lượt tung đầu tiên luôn chắc chắn thua chung cuộc ở lượt thứ 1.000": "Người thắng lượt đầu có lợi thế điểm +1 nhẹ chứ không hề chắc chắn thua ở lượt 1.000."
+    },
+    "sourceId": "src-wi-131",
+    "assetId": "diag-wi-043-coin-streak-law"
+  },
+  {
+    "id": "quiz-wi-20-046-2",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-046",
+    "conceptId": "con-04-22",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Nguyên nhân trực tiếp khiến số lần đổi ngôi dẫn đầu trong 1.000 lượt tung đồng xu lại thưa thớt bất thường và thường tụ ở mức rất nhỏ là gì?",
+    "options": [
+      "Một khi chuỗi thắng ngẫu nhiên đẩy điểm số lệch xa điểm 0 (~sqrt(N)), các bước 50/50 tiếp theo chỉ dao động quanh vị trí mới chứ không có lực kéo quay lại 0",
+      "Đồng xu công bằng bị mòn dần một mặt sau mỗi trăm lần tung",
+      "Áp suất không khí đẩy người thua lùi sâu hơn sau mỗi lượt tung",
+      "Luật cộng điểm tự động nhân đôi mức thưởng cho người đang dẫn đầu"
+    ],
+    "correctAnswer": "Một khi chuỗi thắng ngẫu nhiên đẩy điểm số lệch xa điểm 0 (~sqrt(N)), các bước 50/50 tiếp theo chỉ dao động quanh vị trí mới chứ không có lực kéo quay lại 0",
+    "explanation": "Bước đi ngẫu nhiên không có tính hồi quy về điểm xuất phát (mean-reverting): nếu người A đang dẫn +25 điểm ở ván 300, điểm kỳ vọng sau 700 ván nữa vẫn là +25 chứ không phải 0.",
+    "keyTakeawayVi": "Đồng xu không nhớ tỷ số tích lũy để \"bù lại cho cân bằng\", nên khoảng cách lệch khỏi vạch 0 dễ giữ người dẫn ở trên suốt nhiều trăm lượt.",
+    "exampleVi": "Giá trị phổ biến nhất (mode) của số lần đổi ngôi trong cả trận tung xu nhiều khi chỉ bằng 0!",
+    "distractorRationales": {
+      "Đồng xu công bằng bị mòn dần một mặt sau mỗi trăm lần tung": "Đồng xu lý tưởng giữ nguyên xác suất 50/50 không hề biến dạng.",
+      "Áp suất không khí đẩy người thua lùi sâu hơn sau mỗi lượt tung": "Tính đối xứng bước tiến +1/-1 không tạo lực đẩy ưu tiên nào.",
+      "Luật cộng điểm tự động nhân đôi mức thưởng cho người đang dẫn đầu": "Mức cược giữ cố định +1/-1 ở mọi lượt; sự bám trụ một phía xuất phát thuần túy từ bản chất không ghi nhớ gốc 0 của bước đi ngẫu nhiên."
+    },
+    "sourceId": "src-wi-112",
+    "assetId": "diag-v12-06-normal-bayes"
+  },
+  {
+    "id": "quiz-wi-20-046-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-046",
+    "conceptId": "con-04-13",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Giả sử trong một giải đấu mô phỏng giữa 1.000 quỹ đầu tư hoàn toàn tung đồng xu ngẫu nhiên suốt 1.000 phiên, gần 410 quỹ nằm ở nhóm \"dẫn trên 90% thời gian\" hoặc \"thua trên 90% thời gian\". Một bình luận viên kết luận các quỹ đứng đầu nhóm đó chắc chắn sở hữu tài năng dự báo siêu việt. Đánh giá đúng theo Định luật Arcsine là gì?",
+    "options": [
+      "Kết luận đó vội vàng vì ngay cả bước đi ngẫu nhiên 50/50 thuần túy cũng tự sản sinh tới ~20,5% số người chơi dẫn dương >90% thời gian mà không cần kỹ năng nào",
+      "Bình luận viên hoàn toàn chính xác vì xác suất ngẫu nhiên dẫn >90% thời gian chỉ nhỏ hơn 1 trên 1 tỷ",
+      "Theo Định luật Arcsine, không một quỹ ngẫu nhiên nào có thể dương quá 55% thời gian",
+      "Chỉ có duy nhất 1 quỹ trên 1.000 quỹ có thể dẫn điểm quá nửa thời gian"
+    ],
+    "correctAnswer": "Kết luận đó vội vàng vì ngay cả bước đi ngẫu nhiên 50/50 thuần túy cũng tự sản sinh tới ~20,5% số người chơi dẫn dương >90% thời gian mà không cần kỹ năng nào",
+    "explanation": "Phân bố Arcsine chỉ ra rằng trong đám đông lớn các quỹ không có kỹ năng thực sự, việc xuất hiện tới ~20% người thắng dẫn bảng trên 90% thời gian chỉ là hệ quả toán học bình thường của bước đi ngẫu nhiên.",
+    "keyTakeawayVi": "Không nên lấy \"tỷ lệ số ngày đứng dương\" làm bằng chứng tài năng khi chưa kiểm định thống kê trước giả thuyết bước đi ngẫu nhiên.",
+    "exampleVi": "Kết hợp Định luật Arcsine với thiên kiến sống sót giải thích vì sao truyền thông luôn tìm được những \"huyền thoại thắng chuỗi dài\" mỗi mùa thị trường.",
+    "distractorRationales": {
+      "Bình luận viên hoàn toàn chính xác vì xác suất ngẫu nhiên dẫn >90% thời gian chỉ nhỏ hơn 1 trên 1 tỷ": "Theo công thức (2/pi)*arcsin(sqrt(0,1)) = 20,48%, khoảng 1/5 số người chơi ngẫu nhiên thuần túy vẫn dẫn trên 90% thời gian.",
+      "Theo Định luật Arcsine, không một quỹ ngẫu nhiên nào có thể dương quá 55% thời gian": "Ngược lại, Định luật Arcsine chứng minh xác suất dẫn >90% thời gian lên tới hơn 20% cho một phía.",
+      "Chỉ có duy nhất 1 quỹ trên 1.000 quỹ có thể dẫn điểm quá nửa thời gian": "Gần một nửa tổng số quỹ ngẫu nhiên có thời gian dẫn dương quá 50% tổng số phiên."
+    },
+    "sourceId": "src-openstax-intro-stats",
+    "assetId": "diag-wi-043-coin-streak-law"
+  },
+  {
+    "id": "quiz-wi-20-047-1",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-047",
+    "conceptId": "con-04-24",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Đứng trước một ván cược lặp lại nhiều vòng có xác suất thắng 60% và nhận thưởng gấp đôi tiền đặt (1 ăn 1), công thức Kelly xác định tỷ lệ tài sản đặt cược tối ưu mỗi vòng là bao nhiêu, và điều gì xảy ra nếu bạn đặt 100% tài sản?",
+    "options": [
+      "Tỷ lệ tối ưu Kelly là f* = 20% vốn để tăng trưởng kép nhanh nhất; đặt 100% tài sản dẫn tới phá sản gần như chắc chắn (0,6^n -> 0)",
+      "Tỷ lệ tối ưu Kelly là 100% vốn vì kèo có kỳ vọng thắng dương +20%",
+      "Tỷ lệ tối ưu Kelly là 0% vì xác suất thắng chưa đạt 100%",
+      "Đặt 100% tài sản giúp nhân đôi tài khoản vĩnh viễn mà không bao giờ lỗ"
+    ],
+    "correctAnswer": "Tỷ lệ tối ưu Kelly là f* = 20% vốn để tăng trưởng kép nhanh nhất; đặt 100% tài sản dẫn tới phá sản gần như chắc chắn (0,6^n -> 0)",
+    "explanation": "Áp dụng công thức Kelly f* = p-q/b = 0,60-0,40/1 = 0,20 (20% vốn). Đặt tất tay 100% khiến tài sản bị triệt tiêu về 0 ngay ở ván thua đầu tiên, xác suất sống sót sau n vòng là 0,6^n -> 0.",
+    "keyTakeawayVi": "Công thức Kelly (f* = 20%) tối đa hóa tăng trưởng kép dài hạn, còn đặt 100% tài sản vào kèo 60% vẫn tất yếu dẫn đến phá sản.",
+    "exampleVi": "Sau chỉ 10 vòng đặt 100% tài sản, xác suất còn sống sót chỉ là 0,6^10 = 0,60%, tức 99,4% nhà đầu tư đã cháy sạch vốn.",
+    "distractorRationales": {
+      "Tỷ lệ tối ưu Kelly là 100% vốn vì kèo có kỳ vọng thắng dương +20%": "100% tối đa hóa trung bình cộng một vòng nhưng dẫn thẳng tới diệt vong ở phép nhân nối tiếp chỉ sau lần thua đầu tiên.",
+      "Tỷ lệ tối ưu Kelly là 0% vì xác suất thắng chưa đạt 100%": "Kèo thắng 60% trả 1 ăn 1 có lợi thế dương rõ rệt nên Kelly dương ở mức 20%, không phải 0%.",
+      "Đặt 100% tài sản giúp nhân đôi tài khoản vĩnh viễn mà không bao giờ lỗ": "Chỉ một lần thua 40% khi đặt 100% vốn sẽ đưa tài khoản về 0 vĩnh viễn."
+    },
+    "sourceId": "src-v12-12",
+    "assetId": "diag-v12-17-compound-interest"
+  },
+  {
+    "id": "quiz-wi-20-047-2",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-047",
+    "conceptId": "con-04-25",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao cùng trên kèo thắng 60% (1 ăn 1), việc đặt quá tay tới mức f = 50% vốn (vượt xa Kelly 20%) lại làm tài sản dài hạn suy giảm dần thay vì tăng chậm hơn một chút?",
+    "options": [
+      "Vì tăng trưởng vốn là phép nhân nên sụt giảm tỷ lệ lớn làm sập trung bình hình học: vượt qua ngưỡng 2*f* = 40% khiến kỳ vọng logarit chuyển sang âm",
+      "Vì máy tính không cho phép nhân các số lớn hơn 0,4",
+      "Vì xác suất thắng 60% tự động giảm xuống 10% khi bạn đặt hơn 40% vốn",
+      "Vì tiền lãi kiếm được từ mức đặt 50% bị trừ thuế 100% theo quy tắc Kelly"
+    ],
+    "correctAnswer": "Vì tăng trưởng vốn là phép nhân nên sụt giảm tỷ lệ lớn làm sập trung bình hình học: vượt qua ngưỡng 2*f* = 40% khiến kỳ vọng logarit chuyển sang âm",
+    "explanation": "Tính thử tại f = 40%: G(0,40) = 0,6*ln(1,4) + 0,4*ln(0,6) = -0,0024 < 0. Vượt qua ngưỡng 2*f*, độ kéo biến động phá hủy hoàn toàn lợi thế +20% của ván cược.",
+    "keyTakeawayVi": "Đặt vượt quá 2 lần ngưỡng Kelly (40%) biến một trò chơi thắng tiền thành cỗ máy đốt sạch tài sản theo thời gian.",
+    "exampleVi": "Lỗ 50% phải kiếm lại +100% mới hòa vốn là minh họa trực quan nhất cho sự bất đối xứng này.",
+    "distractorRationales": {
+      "Vì máy tính không cho phép nhân các số lớn hơn 0,4": "Nguyên nhân nằm ở toán học hàm lồi-lõm của phép nhân tài sản ln(1+f) và ln(1-f), không phải giới hạn máy tính.",
+      "Vì xác suất thắng 60% tự động giảm xuống 10% khi bạn đặt hơn 40% vốn": "Xác suất thắng 60% giữ nguyên không đổi dù đặt tỷ lệ nào.",
+      "Vì tiền lãi kiếm được từ mức đặt 50% bị trừ thuế 100% theo quy tắc Kelly": "Không có loại thuế nào trong công thức Kelly thuần túy; sự sụt giảm đến từ độ kéo biến động (volatility drag)."
+    },
+    "sourceId": "src-wi-131",
+    "assetId": "diag-v12-17-compound-interest"
+  },
+  {
+    "id": "quiz-wi-20-047-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-047",
+    "conceptId": "con-04-24",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Một nhà giao dịch chuyên nghiệp đứng trước kèo ước lượng thắng 60% ăn gấp đôi (Full Kelly f* = 20%), nhưng lo ngại xác suất thật chỉ quanh 55% do sai số mô hình. Vì sao giới quản trị quỹ thường chọn chiến lược Half-Kelly (đặt 10% vốn mỗi vòng)?",
+    "options": [
+      "Half-Kelly vẫn giữ được tới 75% tốc độ tăng trưởng kép tối đa nhưng cắt giảm được phương sai xuống còn 1/4 và phòng thủ an toàn trước sai số ước lượng xác suất",
+      "Half-Kelly làm tăng tốc độ tăng trưởng kép gấp đôi so với Full Kelly",
+      "Half-Kelly giúp lợi nhuận ván đơn lẻ lớn gấp đôi khi thắng",
+      "Half-Kelly loại bỏ hoàn toàn khả năng xuất hiện ván thua trong chuỗi giao dịch"
+    ],
+    "correctAnswer": "Half-Kelly vẫn giữ được tới 75% tốc độ tăng trưởng kép tối đa nhưng cắt giảm được phương sai xuống còn 1/4 và phòng thủ an toàn trước sai số ước lượng xác suất",
+    "explanation": "Gần đỉnh parabol của hàm tăng trưởng G(f), giảm phân số cược xuống một nửa (f*/2) làm độ dốc tăng trưởng chỉ giảm 25% (còn 75% hiệu suất) nhưng giảm phương sai biến động tới 4 lần (1/2)^2 = 1/4.",
+    "keyTakeawayVi": "Half-Kelly (một nửa tỷ lệ Kelly) là điểm cân bằng vàng thực tế giúp giữ 75% tốc độ tăng trưởng với rủi ro sụt giảm thấp hơn hẳn.",
+    "exampleVi": "Ngay cả khi xác suất thật chỉ đạt 55% (f*_real = 10%), người đánh Half-Kelly 10% vẫn nằm đúng đỉnh tối ưu chứ không bị quá mức rủi ro.",
+    "distractorRationales": {
+      "Half-Kelly làm tăng tốc độ tăng trưởng kép gấp đôi so với Full Kelly": "Đỉnh tăng trưởng kép nằm tại Full Kelly (20%), nên Half-Kelly (10%) giữ ~75% tốc độ tối đa chứ không thể tăng gấp đôi.",
+      "Half-Kelly giúp lợi nhuận ván đơn lẻ lớn gấp đôi khi thắng": "Đặt 10% chỉ thu tiền lãi mỗi ván bằng một nửa so với đặt 20%.",
+      "Half-Kelly loại bỏ hoàn toàn khả năng xuất hiện ván thua trong chuỗi giao dịch": "Tỷ lệ thua mỗi ván vẫn là 40%, Half-Kelly chỉ giảm mức sụt giảm vốn (drawdown) mỗi khi thua."
+    },
+    "sourceId": "src-wi-112",
+    "assetId": "diag-wi-043-coin-streak-law"
+  },
+  {
+    "id": "quiz-wi-20-048-1",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-048",
+    "conceptId": "con-04-11",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Tính chất toán học kỳ lạ nào làm phân phối đuôi dày Cauchy trở nên nguy hiểm hoàn toàn khác biệt so với phân phối chuẩn hình chuông?",
+    "options": [
+      "Phân phối Cauchy không có giá trị trung bình và phương sai hữu hạn, nên dù thu thập hàng triệu mẫu thì trung bình cộng mẫu vẫn không hề hội tụ",
+      "Đồ thị phân phối Cauchy là một đường thẳng nằm ngang hoàn toàn",
+      "Phân phối Cauchy chỉ nhận duy nhất một giá trị hằng số bằng 0",
+      "Phân phối Cauchy khiến mọi số liệu đo được đều nằm chặt trong khoảng +/- 1 độ lệch chuẩn"
+    ],
+    "correctAnswer": "Phân phối Cauchy không có giá trị trung bình và phương sai hữu hạn, nên dù thu thập hàng triệu mẫu thì trung bình cộng mẫu vẫn không hề hội tụ",
+    "explanation": "Vì đuôi Cauchy suy giảm chậm như 1/x^2, tích phân kỳ vọng phân kỳ ra vô cực và trung bình cộng của N mẫu vẫn có phân phối y hệt 1 mẫu đơn lẻ, làm sụp đổ Luật số lớn.",
+    "keyTakeawayVi": "Trong thế giới phân phối Cauchy, giá trị trung bình mẫu vô nghĩa và không hề chính xác hơn khi bạn tăng cỡ mẫu lên hàng triệu lần.",
+    "exampleVi": "Chiếu tia laser góc quay ngẫu nhiên lên một bức tường phẳng cho tọa độ điểm sáng tuân theo đúng phân phối Cauchy.",
+    "distractorRationales": {
+      "Đồ thị phân phối Cauchy là một đường thẳng nằm ngang hoàn toàn": "Ở vùng trung tâm đồ thị Cauchy vẫn có đỉnh chuông đối xứng rất giống phân phối chuẩn, chỉ khác ở hai phần đuôi suy giảm chậm 1/x^2.",
+      "Phân phối Cauchy chỉ nhận duy nhất một giá trị hằng số bằng 0": "Biến ngẫu nhiên Cauchy nhận giá trị trải dài khắp trục số thực từ âm vô cực đến dương vô cực.",
+      "Phân phối Cauchy khiến mọi số liệu đo được đều nằm chặt trong khoảng +/- 1 độ lệch chuẩn": "Đuôi dày tạo ra các giá trị ngoại lai cực lớn thường xuyên (10,5% vượt quá +/- 6 đơn vị tỷ lệ)."
+    },
+    "sourceId": "src-wi-131",
+    "assetId": "diag-v12-06-normal-bayes"
+  },
+  {
+    "id": "quiz-wi-20-048-2",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-048",
+    "conceptId": "con-04-12",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Nếu bạn bắt buộc phải ước lượng tâm đối xứng x0 của một tập dữ liệu tuân theo phân phối Cauchy (như tọa độ các lần chiếu góc ngẫu nhiên lên tường), thước đo thống kê nào vẫn hội tụ đáng tin cậy khi tăng cỡ mẫu?",
+    "options": [
+      "Số trung vị (median) vì nó chỉ phụ thuộc thứ tự xếp hạng chứ không bị kéo lệch bởi độ lớn vô hạn của các điểm cực trị ở hai đuôi",
+      "Trung bình cộng số học vì cộng càng nhiều số thì sai số luôn tiến về 0",
+      "Độ lệch chuẩn mẫu vì nó đo chính xác khoảng cách trung bình tới tâm",
+      "Giá trị lớn nhất cộng giá trị nhỏ nhất chia đôi"
+    ],
+    "correctAnswer": "Số trung vị (median) vì nó chỉ phụ thuộc thứ tự xếp hạng chứ không bị kéo lệch bởi độ lớn vô hạn của các điểm cực trị ở hai đuôi",
+    "explanation": "Vì hàm mật độ Cauchy quanh tâm x0 dương liên tục f(x0) = 1/(pi*gamma) > 0, số trung vị mẫu vẫn hội tụ ổn định về x0 theo quy luật chuẩn tỷ lệ 1/sqrt(N).",
+    "keyTakeawayVi": "Với dữ liệu đuôi cực dày không có kỳ vọng hữu hạn, số trung vị (median) và khoảng tứ phân vị thay thế hoàn hảo cho trung bình và độ lệch chuẩn.",
+    "exampleVi": "Trong đo đạc thu nhập quốc dân hay tài sản có các siêu tỷ phú ngoại lai, trung vị thu nhập luôn phản ánh mức sống phổ biến chuẩn hơn trung bình cộng.",
+    "distractorRationales": {
+      "Trung bình cộng số học vì cộng càng nhiều số thì sai số luôn tiến về 0": "Với phân phối Cauchy, trung bình cộng mẫu có phân bố y hệt một quan sát đơn lẻ nên không hề tiến về x0.",
+      "Độ lệch chuẩn mẫu vì nó đo chính xác khoảng cách trung bình tới tâm": "Phương sai và độ lệch chuẩn của phân phối Cauchy tiến ra vô cực nên độ lệch chuẩn mẫu càng đo nhiều càng bùng nổ.",
+      "Giá trị lớn nhất cộng giá trị nhỏ nhất chia đôi": "Trung bình của min và max bị thống trị hoàn toàn bởi giá trị cực đoan nhảy vọt nhất ở hai đầu."
+    },
+    "sourceId": "src-openstax-intro-stats",
+    "assetId": "diag-v12-06-normal-bayes"
+  },
+  {
+    "id": "quiz-wi-20-048-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-048",
+    "conceptId": "con-04-13",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "interpretation",
+    "prompt": "Tại sao vào các đợt khủng hoảng tài chính lớn, nhiều mô hình quản trị rủi ro ngân hàng giả định phân phối chuẩn từng gọi ngày sập sàn là \"biến cố 10 sigma đáng lẽ không bao giờ xảy ra trong tuổi đời vũ trụ\", nhưng ngoài thực tế lại diễn ra vài lần mỗi thế kỷ?",
+    "options": [
+      "Vì biến động giá tài chính mang đuôi dày hàm lũy thừa (fat tail) chứ không phải đuôi hàm mũ e^(-x^2/2) của đường cong hình chuông Gaussian",
+      "Vì các máy tính ngân hàng quên nhân thêm số Pi vào độ lệch chuẩn",
+      "Vì xác suất 10 sigma trong phân phối chuẩn thực ra bằng 10%",
+      "Vì thị trường chứng khoán luôn đóng cửa trước khi độ lệch vượt quá 2 sigma"
+    ],
+    "correctAnswer": "Vì biến động giá tài chính mang đuôi dày hàm lũy thừa (fat tail) chứ không phải đuôi hàm mũ e^(-x^2/2) của đường cong hình chuông Gaussian",
+    "explanation": "Phân phối chuẩn đánh giá quá thấp xác suất các sự kiện cực đoan vì đuôi tắt cực nhanh theo e^(-x^2/2). Trong thế giới tài chính đuôi lũy thừa (1/x^3 đến 1/x^4), một cú sập lớn hơn 6 lần độ lệch xảy ra nhiều hơn hàng triệu lần dự báo chuẩn.",
+    "keyTakeawayVi": "Áp dụng đường cong hình chuông Gaussian cho dữ liệu đuôi dày tạo ra ảo giác an toàn chết người trước các sự kiện Thiên nga đen.",
+    "exampleVi": "Nghiên cứu của Benoit Mandelbrot về giá bông và chỉ số chứng khoán cho thấy mức nhảy vọt cực đoan luôn phá vỡ dự báo của đường cong chuẩn.",
+    "distractorRationales": {
+      "Vì các máy tính ngân hàng quên nhân thêm số Pi vào độ lệch chuẩn": "Các mô hình rủi ro VaR thời trước gặp lỗi nền tảng ở việc chọn sai phân phối Gaussian đuôi mỏng cho dữ liệu tài chính đuôi dày.",
+      "Vì xác suất 10 sigma trong phân phối chuẩn thực ra bằng 10%": "Trong phân phối chuẩn, biến cố vượt quá 10 sigma có xác suất cực nhỏ (~10^-23), hoàn toàn không phải 10%.",
+      "Vì thị trường chứng khoán luôn đóng cửa trước khi độ lệch vượt quá 2 sigma": "Những cú sập -10% đến -22% trong một ngày giao dịch (như Thứ Hai Đen 1987) thực sự đã xảy ra ngay trên thị trường thật."
+    },
+    "sourceId": "src-wi-112",
+    "assetId": "diag-wi-114-false-positive-city-scale"
+  },
+  {
+    "id": "quiz-wi-20-049-1",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-049",
+    "conceptId": "con-04-01",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Giả thuyết Goldbach (1742) phát biểu mệnh đề số học nào cho tới nay đã được kiểm chứng trên máy tính tới 4 x 10^18 nhưng vẫn chưa có chứng minh tổng quát?",
+    "options": [
+      "Mọi số nguyên chẵn lớn hơn 2 đều có thể viết thành tổng của hai số nguyên tố (ví dụ 4 = 2 + 2, 100 = 3 + 97)",
+      "Mọi số lẻ bất kỳ đều là số nguyên tố không có ước số nào khác",
+      "Tồn tại một số nguyên tố lớn nhất chấm dứt toàn bộ dãy số nguyên tố",
+      "Tích của hai số nguyên tố luôn là một số nguyên tố mới"
+    ],
+    "correctAnswer": "Mọi số nguyên chẵn lớn hơn 2 đều có thể viết thành tổng của hai số nguyên tố (ví dụ 4 = 2 + 2, 100 = 3 + 97)",
+    "explanation": "Đây là Giả thuyết Goldbach mạnh (hoặc nhị phân): mọi số chẵn > 2 đều là tổng 2 số nguyên tố; còn bản Goldbach yếu (mọi số lẻ > 5 là tổng 3 số nguyên tố) đã được Harald Helfgott chứng minh xong năm 2013.",
+    "keyTakeawayVi": "Giả thuyết Goldbach mạnh khẳng định mọi số chẵn > 2 bằng tổng 2 số nguyên tố, đã kiểm tra sạch tới 4 x 10^18.",
+    "exampleVi": "Số 28 = 5 + 23 = 11 + 17; khi số chẵn càng lớn lên, số lượng cặp tổng nguyên tố thực tế lại càng tăng vọt.",
+    "distractorRationales": {
+      "Mọi số lẻ bất kỳ đều là số nguyên tố không có ước số nào khác": "Rất nhiều số lẻ là hợp số (ví dụ 9 = 3 x 3, 15 = 3 x 5).",
+      "Tồn tại một số nguyên tố lớn nhất chấm dứt toàn bộ dãy số nguyên tố": "Từ thời Euclid cổ đại đã chứng minh được có vô hạn số nguyên tố.",
+      "Tích của hai số nguyên tố luôn là một số nguyên tố mới": "Tích của hai số nguyên tố luôn là hợp số vì nó chia hết cho cả hai thừa số đó."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-19-logic-methods"
+  },
+  {
+    "id": "quiz-wi-20-049-2",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-049",
+    "conceptId": "con-04-02",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao việc phát hiện dù chỉ MỘT phản ví dụ số chẵn N > 4 x 10^18 không viết được thành tổng hai số nguyên tố lại khiến giới lý thuyết số giải tích chấn động dữ dội?",
+    "options": [
+      "Vì ở cỡ 4 x 10^18, mô hình ngẫu nhiên Hardy-Littlewood dự kiến có tới hàng triệu tỷ cặp nguyên tố cộng thành N; mất sạch mọi cặp chứng tỏ dãy số nguyên tố có quy luật cản trở ẩn cực lạ",
+      "Vì khi đó toàn bộ bảng cửu chương tiểu học sẽ bị sai lệch từ số 2 trở đi",
+      "Vì phản ví dụ sẽ chứng minh 2 cộng 2 không còn bằng 4 nữa",
+      "Vì khi đó máy tính sẽ không thể cộng được hai số chẵn với nhau"
+    ],
+    "correctAnswer": "Vì ở cỡ 4 x 10^18, mô hình ngẫu nhiên Hardy-Littlewood dự kiến có tới hàng triệu tỷ cặp nguyên tố cộng thành N; mất sạch mọi cặp chứng tỏ dãy số nguyên tố có quy luật cản trở ẩn cực lạ",
+    "explanation": "Với N = 4 x 10^18, số cặp Goldbach ước tính r(N) ~ 2*Pi_2 * N / (ln N)^2 đạt gần 2,9 x 10^15 cặp! Việc toàn bộ ~3 triệu tỷ cặp này biến mất sạch chỉ có thể xảy ra nếu tồn tại cơ chế triệt tiêu phi ngẫu nhiên hoàn toàn mới.",
+    "keyTakeawayVi": "Phản ví dụ Goldbach sẽ lật đổ các giả định phân bố giả ngẫu nhiên cốt lõi trong lý thuyết số giải tích hiện đại.",
+    "exampleVi": "Trong toán học, kiểm tra tới 4 x 10^18 vẫn chưa bằng chứng minh vô hạn, vì lịch sử từng có giả thuyết như Pólya sai tại bậc 10^8.",
+    "distractorRationales": {
+      "Vì khi đó toàn bộ bảng cửu chương tiểu học sẽ bị sai lệch từ số 2 trở đi": "Phép cộng và bảng cửu chương cơ bản hoàn toàn không thay đổi khi có phản ví dụ về phân bố số nguyên tố.",
+      "Vì phản ví dụ sẽ chứng minh 2 cộng 2 không còn bằng 4 nữa": "2 + 2 = 4 vẫn đúng; phản ví dụ nếu có chỉ phủ nhận tính chất tổng 2 nguyên tố ở một số chẵn khổng lồ.",
+      "Vì khi đó máy tính sẽ không thể cộng được hai số chẵn với nhau": "Khả năng tính toán cộng trừ của máy tính không hề phụ thuộc vào Giả thuyết Goldbach."
+    },
+    "sourceId": "src-openstax-calculus-1",
+    "assetId": "diag-v12-25-evidence-pyramid"
+  },
+  {
+    "id": "quiz-wi-20-049-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-049",
+    "conceptId": "con-04-03",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Một bài báo giật tít rằng: \"Nếu Giả thuyết Goldbach bị bác bỏ ở con số khổng lồ 10^25, mọi hệ thống mã hóa thẻ tín dụng RSA bảo vệ Internet lập tức sụp đổ\". Đánh giá khoa học chính xác về nhận định này là gì?",
+    "options": [
+      "Sai: độ an toàn của RSA dựa vào độ khó phân tích thừa số nhân (n = p * q) chứ không phụ thuộc vào việc mọi số chẵn có bằng tổng p + q hay không",
+      "Đúng 100% vì khóa bí mật RSA chính là hai số nguyên tố cộng lại thành số chẵn 2048 bit",
+      "Đúng vì bác bỏ Goldbach làm biến mất toàn bộ số nguyên tố lớn hơn 10^25",
+      "Sai vì hệ thống ngân hàng ngày nay không còn dùng số nguyên tố nữa"
+    ],
+    "correctAnswer": "Sai: độ an toàn của RSA dựa vào độ khó phân tích thừa số nhân (n = p * q) chứ không phụ thuộc vào việc mọi số chẵn có bằng tổng p + q hay không",
+    "explanation": "Mã hóa RSA khai thác sự bất đối xứng tính toán giữa phép nhân hai số nguyên tố lớn (dễ) và phép phân tích ngược tích đó ra thừa số (cực khó), không liên quan gì đến giả thuyết cộng Goldbach.",
+    "keyTakeawayVi": "Bác bỏ Goldbach sẽ gây địa chấn trong lý thuyết số thuần túy chứ không làm gãy cấu trúc mật mã nhân thừa số RSA.",
+    "exampleVi": "Định lý Goldbach yếu (tổng 3 nguyên tố) và định lý Chen (p + P_2) cũng độc lập với các giao thức bảo mật RSA.",
+    "distractorRationales": {
+      "Đúng 100% vì khóa bí mật RSA chính là hai số nguyên tố cộng lại thành số chẵn 2048 bit": "RSA dùng tích hai số nguyên tố lớn N = p * q và toán học đồng dư Euler, hoàn toàn độc lập với bài toán cộng Goldbach.",
+      "Đúng vì bác bỏ Goldbach làm biến mất toàn bộ số nguyên tố lớn hơn 10^25": "Ngay cả khi một số chẵn không bằng p + q, tập số nguyên tố vẫn tồn tại vô hạn theo định lý Euclid.",
+      "Sai vì hệ thống ngân hàng ngày nay không còn dùng số nguyên tố nữa": "Hạ tầng TLS/HTTPS và chữ ký số hiện đại vẫn sử dụng mật mã khóa công khai (RSA hoặc đường cong elip) dựa trên lý thuyết số."
+    },
+    "sourceId": "src-wi-93",
+    "assetId": "diag-19-logic-methods"
+  },
+  {
+    "id": "quiz-wi-20-050-1",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-050",
+    "conceptId": "con-04-21",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Bài toán Collatz (3n + 1) sử dụng hai phép biến đổi đơn giản nào trên tập số nguyên dương và dự đoán mọi số cuối cùng đều rơi về đâu?",
+    "options": [
+      "Nếu n chẵn thì chia 2, nếu n lẻ thì tính 3n + 1; dự đoán mọi số đều rơi vào vòng lặp 4 -> 2 -> 1",
+      "Nếu n chẵn thì nhân 3, nếu n lẻ thì trừ 1; dự đoán mọi số đều dừng tại 0",
+      "Luôn cộng thêm 2 ở mỗi bước cho tới khi gặp một số nguyên tố",
+      "Nếu n chẵn thì lấy căn bậc hai, nếu n lẻ thì bình phương lên mãi mãi"
+    ],
+    "correctAnswer": "Nếu n chẵn thì chia 2, nếu n lẻ thì tính 3n + 1; dự đoán mọi số đều rơi vào vòng lặp 4 -> 2 -> 1",
+    "explanation": "Đề xuất năm 1937 bởi Lothar Collatz: f(n) = n/2 (n chẵn) và f(n) = 3n + 1 (n lẻ). Mọi số dưới 2^68 đã kiểm tra đều rơi về chu trình tầm thường 4 -> 2 -> 1.",
+    "keyTakeawayVi": "Quy tắc sơ cấp chia 2 khi chẵn, 3n + 1 khi lẻ của bài toán Collatz kéo mọi số đã kiểm tra tới 2^68 về vòng 4-2-1.",
+    "exampleVi": "Bắt đầu từ n = 6: 6 -> 3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1.",
+    "distractorRationales": {
+      "Nếu n chẵn thì nhân 3, nếu n lẻ thì trừ 1; dự đoán mọi số đều dừng tại 0": "Nếu nhân 3 cho số chẵn thì số chẵn đó lập tức phình to vô hạn chứ không phải bài toán Collatz.",
+      "Luôn cộng thêm 2 ở mỗi bước cho tới khi gặp một số nguyên tố": "Cộng thêm 2 liên tiếp chỉ đếm tiếp các số cùng tính chẵn lẻ lên vô cực.",
+      "Nếu n chẵn thì lấy căn bậc hai, nếu n lẻ thì bình phương lên mãi mãi": "Bài toán Collatz không dùng phép khai căn hay bình phương."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-19-logic-methods"
+  },
+  {
+    "id": "quiz-wi-20-050-2",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-050",
+    "conceptId": "con-04-22",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Theo phân tích xác suất rút gọn Syracuse, vì sao hầu hết các số dưới quy tắc 3n + 1 có xu hướng thu nhỏ dần về 1 thay vì tăng vọt lên vô cực?",
+    "options": [
+      "Vì sau mỗi bước 3n + 1 luôn ra số chẵn chia được cho 2 (trung bình chia 4 qua các lũy thừa của 2), tạo hệ số co rút trung bình 3/4 = 0,75 < 1 cho mỗi bước lẻ",
+      "Vì phép nhân 3 luôn nhỏ hơn phép cộng 1 ở các số lớn",
+      "Vì cứ sau 10 bước, máy tính tự động trừ đi 1.000 đơn vị để giữ dãy số nhỏ lại",
+      "Vì mọi số lẻ sau khi nhân 3 cộng 1 đều biến thành số nguyên tố chia hết cho 4"
+    ],
+    "correctAnswer": "Vì sau mỗi bước 3n + 1 luôn ra số chẵn chia được cho 2 (trung bình chia 4 qua các lũy thừa của 2), tạo hệ số co rút trung bình 3/4 = 0,75 < 1 cho mỗi bước lẻ",
+    "explanation": "Với số lẻ n, 3n + 1 chia hết cho 2 ít nhất 1 lần (1/2 cơ hội chia 2, 1/4 chia 4, 1/8 chia 8...), nên trung bình mẫu số chia bằng 2^2 = 4. Độ trôi hình học trung bình bằng 3/4 < 1.",
+    "keyTakeawayVi": "Lực chia đôi trung bình chia 4 sau mỗi bước nhân 3 tạo ra hệ số co rút 0,75 (< 1) kéo dãy số đi xuống.",
+    "exampleVi": "Nếu đổi nhẹ quy tắc thành 5n + 1 thì hệ số trôi nhảy lên 5/4 = 1,25 > 1, khiến đa số chuỗi tăng vọt lên vô cực.",
+    "distractorRationales": {
+      "Vì phép nhân 3 luôn nhỏ hơn phép cộng 1 ở các số lớn": "3n lớn hơn 1 rất nhiều nhưng phép chia 2 lặp đi lặp lại với kỳ vọng chia trung bình cho 4 mới là lực kéo co rút thực sự.",
+      "Vì cứ sau 10 bước, máy tính tự động trừ đi 1.000 đơn vị để giữ dãy số nhỏ lại": "Không có bước trừ 1.000 nào trong định nghĩa chuẩn của bài toán Collatz.",
+      "Vì mọi số lẻ sau khi nhân 3 cộng 1 đều biến thành số nguyên tố chia hết cho 4": "Số chia hết cho 4 là hợp số chẵn chứ không thể là số nguyên tố (trừ số 2 không chia hết cho 4)."
+    },
+    "sourceId": "src-wi-131",
+    "assetId": "diag-v12-17-compound-interest"
+  },
+  {
+    "id": "quiz-wi-20-050-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-20-050",
+    "conceptId": "con-04-23",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "critique",
+    "prompt": "Trong hai nhận định sau về tiến bộ của toán học hiện đại đối với bài toán Collatz (bao gồm chứng minh năm 2019 của Terence Tao và ngưỡng kiểm tra 2^68), nhận định nào là CHÍNH XÁC NHẤT?",
+    "options": [
+      "Mặc dù đã kiểm tra tới 2^68 và Terence Tao chứng minh \"hầu hết mọi\" số thu nhỏ lại, toán học vẫn chưa loại trừ hoàn toàn được khả năng tồn tại ngoại lệ ở một chu trình khổng lồ hoặc quỹ đạo phân kỳ",
+      "Định lý của Terence Tao năm 2019 đã chứng minh xong 100% không tồn tại bất kỳ ngoại lệ nào cho bài toán Collatz",
+      "Kiểm chứng tới 2^68 chứng tỏ mọi số lớn hơn 2^68 chắc chắn chỉ cần 5 bước là về 1",
+      "Chỉ cần đổi 3n + 1 thành 3n-1 thì vòng lặp 4-2-1 vẫn là vòng lặp duy nhất trên toàn bộ trục số nguyên"
+    ],
+    "correctAnswer": "Mặc dù đã kiểm tra tới 2^68 và Terence Tao chứng minh \"hầu hết mọi\" số thu nhỏ lại, toán học vẫn chưa loại trừ hoàn toàn được khả năng tồn tại ngoại lệ ở một chu trình khổng lồ hoặc quỹ đạo phân kỳ",
+    "explanation": "Collatz vẫn là bài toán mở: kiểm tra máy tính đạt 2^68 và kết quả \"almost all\" của Terence Tao (2019) chứng minh mật độ ngoại lệ nếu có bằng 0 theo thang logarit, nhưng một phản ví dụ cực hiếm vẫn chưa bị bác bỏ hoàn toàn.",
+    "keyTakeawayVi": "Từ kết quả \"đúng cho hầu hết mọi số\" tới chứng minh \"đúng cho 100% số nguyên dương\" vẫn là rào cản chưa ai vượt qua trong bài toán Collatz.",
+    "exampleVi": "Paul Erdős từng nhận xét rằng toán học đương đại có lẽ chưa sẵn sàng để giải quyết trọn vẹn bài toán nhỏ 3n + 1 này.",
+    "distractorRationales": {
+      "Định lý của Terence Tao năm 2019 đã chứng minh xong 100% không tồn tại bất kỳ ngoại lệ nào cho bài toán Collatz": "Terence Tao mới chứng minh tính hội tụ gần như bị chặn cho \"hầu hết mọi\" số theo mật độ logarit chứ chưa giải quyết hoàn toàn cho 100% số nguyên dương.",
+      "Kiểm chứng tới 2^68 chứng tỏ mọi số lớn hơn 2^68 chắc chắn chỉ cần 5 bước là về 1": "Ngay cả các số nhỏ như 27 đã cần tới 111 bước, và kiểm tra tới 2^68 không đảm bảo cho vô hạn số tiếp theo.",
+      "Chỉ cần đổi 3n + 1 thành 3n-1 thì vòng lặp 4-2-1 vẫn là vòng lặp duy nhất trên toàn bộ trục số nguyên": "Với quy tắc 3n-1 (tương ứng số âm trong 3n + 1), hệ thống xuất hiện tới 3 vòng lặp riêng biệt tại -1, -5 và -17."
+    },
+    "sourceId": "src-openstax-calculus-1",
+    "assetId": "diag-19-logic-methods"
+  }
+]

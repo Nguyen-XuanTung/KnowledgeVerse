@@ -1,0 +1,813 @@
+[
+  {
+    "id": "quiz-wi-23-041-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-041",
+    "conceptId": "con-20-07",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi bỏ hoàn toàn cơ chế ngắt phần cứng (IRQ) để CPU tự hỏi vòng liên tục (busy-wait polling), điều gì xảy ra với máy tính xách tay lúc người dùng không bấm phím hay di chuột?",
+    "options": [
+      "Nhân CPU vẫn chạy vòng lặp kiểm tra liên tục ở 100% tải khiến chip không vào được chế độ ngủ sâu, làm hao pin rất nhanh",
+      "CPU tự động tắt nguồn hoàn toàn sau 1 giây để tiết kiệm pin tuyệt đối",
+      "Bàn phím tự phát sóng vô tuyến đánh thức màn hình không cần dây nối CPU",
+      "Pin laptop tăng thời lượng gấp ba lần vì không phải cấp điện cho bộ điều khiển ngắt APIC"
+    ],
+    "correctAnswer": "Nhân CPU vẫn chạy vòng lặp kiểm tra liên tục ở 100% tải khiến chip không vào được chế độ ngủ sâu, làm hao pin rất nhanh",
+    "explanation": "Trong chế độ busy-wait polling, CPU liên tục đọc thanh ghi trạng thái thiết bị hàng tỷ lần mỗi giây nên bị khóa ở trạng thái hoạt động C0 thay vì ngủ tiết kiệm điện.",
+    "keyTakeawayVi": "Không có ngắt phần cứng, CPU phải tự hỏi liên tục kể cả khi rảnh rỗi, mất hoàn toàn khả năng ngủ sâu tiết kiệm năng lượng.",
+    "exampleVi": "Trình điều khiển chuột hay bàn phím máy tính thông thường dùng ngắt để CPU ngủ sâu hàng nghìn lần mỗi phút khi bạn đọc bài báo đứng yên.",
+    "distractorRationales": {
+      "CPU tự động tắt nguồn hoàn toàn sau 1 giây để tiết kiệm pin tuyệt đối": "Nếu tắt nguồn hẳn mà không có tín hiệu ngắt đánh thức, máy tính sẽ không bao giờ biết người dùng đã bấm phím trở lại.",
+      "Bàn phím tự phát sóng vô tuyến đánh thức màn hình không cần dây nối CPU": "Mọi tín hiệu đầu vào vẫn phải đi qua hệ thống ngắt hoặc giao tiếp ngoại vi để báo cho nhân hệ điều hành.",
+      "Pin laptop tăng thời lượng gấp ba lần vì không phải cấp điện cho bộ điều khiển ngắt APIC": "Mạch APIC chỉ tốn lượng điện siêu nhỏ (miliwatt), trong khi giữ cả nhân CPU thức polling đốt hàng chục watt."
+    },
+    "sourceId": "src-wi-133",
+    "assetId": "diag-wi-203-polling-vs-hardware-interrupts"
+  },
+  {
+    "id": "quiz-wi-23-041-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-041",
+    "conceptId": "con-20-08",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao các bộ định tuyến và card mạng tốc độ siêu cao 100 Gbps ngày nay lại chủ động tắt ngắt phần cứng (IRQ) tạm thời khi có bão gói tin để chuyển sang kỹ thuật hỏi vòng (NAPI polling)?",
+    "options": [
+      "Ở tốc độ tới ~148,8 triệu gói nhỏ mỗi giây, chi phí lưu thanh ghi và nhảy vector ngắt từng gói vượt xa khoảng cách giữa hai gói làm CPU bão hòa 100%",
+      "Vì cáp mạng 100 Gbps dùng quang học nên không truyền được điện áp ngắt vào bo mạch chủ",
+      "Vì cơ chế hỏi vòng không cần đọc bất kỳ dữ liệu nào từ bộ nhớ RAM",
+      "Vì ngắt phần cứng chỉ hỗ trợ tối đa 10 phím bấm, không nhận dạng được địa chỉ IP"
+    ],
+    "correctAnswer": "Ở tốc độ tới ~148,8 triệu gói nhỏ mỗi giây, chi phí lưu thanh ghi và nhảy vector ngắt từng gói vượt xa khoảng cách giữa hai gói làm CPU bão hòa 100%",
+    "explanation": "Một ngắt phần cứng tốn khoảng 500 đến 1.500 ns chuyển ngữ cảnh, trong khi gói 64 byte ở 100 Gbps đến cách nhau chỉ ~6,7 ns; NAPI chuyển sang polling gom theo lô để loại bỏ chi phí ngắt lặp lại.",
+    "keyTakeawayVi": "Ngắt phần cứng hiệu quả khi sự kiện thưa thớt, còn polling theo lô hiệu quả hơn hẳn khi tần suất sự kiện ập đến liên tục ở tốc độ cực cao.",
+    "exampleVi": "Nhân Linux sử dụng cơ chế NAPI: nhận IRQ đánh thức ở gói đầu tiên rồi tắt ngắt chạy vòng polling đọc 64 gói mỗi lượt khi tải nặng.",
+    "distractorRationales": {
+      "Vì cáp mạng 100 Gbps dùng quang học nên không truyền được điện áp ngắt vào bo mạch chủ": "Bộ thu phát quang SFP/QSFP giải mã tín hiệu quang sang điện trước khi giao tiếp PCIe với CPU; card 100G vẫn hỗ trợ MSI-X IRQ bình thường.",
+      "Vì cơ chế hỏi vòng không cần đọc bất kỳ dữ liệu nào từ bộ nhớ RAM": "Polling vẫn phải kiểm tra thanh ghi trạng thái và đọc các gói tin DMA nằm trong vùng nhớ ring buffer ở RAM.",
+      "Vì ngắt phần cứng chỉ hỗ trợ tối đa 10 phím bấm, không nhận dạng được địa chỉ IP": "IRQ là cơ chế báo tín hiệu phần cứng chung cho mọi thiết bị từ bàn phím đến card mạng NVMe/Ethernet, không liên quan giao thức IP."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-wi-203-polling-vs-hardware-interrupts"
+  },
+  {
+    "id": "quiz-wi-23-041-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-041",
+    "conceptId": "con-20-05",
+    "format": "chart_reading",
+    "difficulty": "deep",
+    "skillTested": "interpretation",
+    "prompt": "Quan sát sơ đồ \"Hỏi vòng liên tục (Polling) vs Ngắt phần cứng (IRQ)\", các thông số nào phản ánh đúng cơ chế kiến trúc IRQ / APIC và NAPI hiện đại?",
+    "options": [
+      "Khi rảnh CPU ngủ sâu C-states tiêu thụ <1% công suất đỉnh, thiết bị phát IRQ giúp nhảy vector xử lý trong vài microgiây, và chuyển polling ngắn khi bão gói 100 Gbps",
+      "Khi rảnh CPU ngủ sâu tiêu thụ 50% công suất đỉnh và nhảy vector xử lý mất đúng 10 giây cho mỗi phím bấm",
+      "Chế độ Busy-Wait Polling giúp pin laptop dùng lâu hơn nhờ chia đều khe CPU cho hàng trăm cổng I/O",
+      "Kiến trúc IRQ / APIC cấm hoàn toàn kỹ thuật polling kể cả khi đường truyền mạng đạt mức 100 Gbps"
+    ],
+    "correctAnswer": "Khi rảnh CPU ngủ sâu C-states tiêu thụ <1% công suất đỉnh, thiết bị phát IRQ giúp nhảy vector xử lý trong vài microgiây, và chuyển polling ngắn khi bão gói 100 Gbps",
+    "explanation": "Sơ đồ nêu rõ 3 điểm ở cột Kiến trúc Ngắt phần cứng: ngủ sâu C-states tiêu thụ <1% công suất đỉnh, thiết bị I/O phát ngắt xử lý trong vài microgiây, và kết hợp NAPI polling ngắn khi bão gói 100 Gbps.",
+    "keyTakeawayVi": "Kiến trúc máy tính hiện đại phối hợp C-states (<1% công suất đỉnh), IRQ xử lý nhanh theo sự kiện và NAPI polling khi bão gói 100 Gbps.",
+    "exampleVi": "Thay vì \"hỏi liên tục như trẻ nhỏ\", cơ chế ngắt biến CPU thành hệ thống \"nhận chuông báo mới thức dậy\".",
+    "distractorRationales": {
+      "Khi rảnh CPU ngủ sâu tiêu thụ 50% công suất đỉnh và nhảy vector xử lý mất đúng 10 giây cho mỗi phím bấm": "Sơ đồ ghi rõ C-states tiêu thụ <1% công suất đỉnh (không phải 50%) và lưu nhanh thanh ghi nhảy vector trong vài microgiây (không phải 10 giây).",
+      "Chế độ Busy-Wait Polling giúp pin laptop dùng lâu hơn nhờ chia đều khe CPU cho hàng trăm cổng I/O": "Ngược lại, cột trái của sơ đồ chỉ rõ Busy-Wait Polling đốt 100% tải làm pin laptop tụt hết rất nhanh và rơi sót sự kiện nếu bận xử lý nặng.",
+      "Kiến trúc IRQ / APIC cấm hoàn toàn kỹ thuật polling kể cả khi đường truyền mạng đạt mức 100 Gbps": "Ô thứ ba bên phải sơ đồ chỉ rõ hệ thống hiện đại kết hợp NAPI polling ngắn khi bão gói ở tốc độ 100 Gbps."
+    },
+    "sourceId": "src-wi-133",
+    "assetId": "diag-wi-203-polling-vs-hardware-interrupts"
+  },
+  {
+    "id": "quiz-wi-23-042-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-042",
+    "conceptId": "con-20-01",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Mỗi nucleotide trong chuỗi DNA có bốn loại bazơ (A, T, C, G), cho phép đạt mật độ lưu trữ lý thuyết tối đa bao nhiêu bit trên mỗi nucleotide và mật độ thực nghiệm có mã sửa lỗi khoảng bao nhiêu?",
+    "options": [
+      "Tối đa 2 bit mỗi nucleotide (lý thuyết ~455 EB/g) và đạt ~215 petabyte/gam trong thực nghiệm đã nhúng mã sửa lỗi",
+      "Tối đa 64 bit mỗi nucleotide nên 1 gam DNA chứa được gấp tỷ lần khối lượng Trái Đất",
+      "Chỉ 0,1 bit mỗi nucleotide nên nặng hơn băng từ LTO hàng nghìn lần",
+      "Đúng 8 bit mỗi nucleotide và đọc ghi tức thời trong 1 nano giây bằng kính lúp"
+    ],
+    "correctAnswer": "Tối đa 2 bit mỗi nucleotide (lý thuyết ~455 EB/g) và đạt ~215 petabyte/gam trong thực nghiệm đã nhúng mã sửa lỗi",
+    "explanation": "Với bảng chữ cái 4 ký tự, log2(4) = 2 bit/nucleotide; sau khi dành phần dư tránh chuỗi lặp homopolymer và gắn mã sửa lỗi kiểu DNA Fountain, mật độ thực tế đạt ~215 PB/g.",
+    "keyTakeawayVi": "DNA nén được khoảng 215 petabyte dữ liệu trong mỗi gam phân tử khô, đủ chứa cả thế giới số trong chưa đầy 1 kg.",
+    "exampleVi": "Toàn bộ gần 200 zettabyte dữ liệu toàn cầu chỉ cần chưa tới 1 kilogam DNA tinh khiết nếu áp dụng mật độ 215 PB/g.",
+    "distractorRationales": {
+      "Tối đa 64 bit mỗi nucleotide nên 1 gam DNA chứa được gấp tỷ lần khối lượng Trái Đất": "Mỗi vị trí chỉ chọn 1 trong 4 bazơ A, T, C, G nên giới hạn Shannon không thể vượt quá log2(4) = 2 bit/nucleotide.",
+      "Chỉ 0,1 bit mỗi nucleotide nên nặng hơn băng từ LTO hàng nghìn lần": "Thực nghiệm đã mã hóa hiệu quả khoảng 1,57 bit/nucleotide, nhẹ hơn và đặc hơn ổ cứng hay băng từ hàng triệu lần.",
+      "Đúng 8 bit mỗi nucleotide và đọc ghi tức thời trong 1 nano giây bằng kính lúp": "Thao tác tổng hợp hóa học và giải trình tự DNA mất hàng giờ đến nhiều ngày chứ không phải 1 nano giây."
+    },
+    "sourceId": "src-v12-12",
+    "assetId": "bio-dna-double-helix"
+  },
+  {
+    "id": "quiz-wi-23-042-2",
+    "domainId": "dom-05",
+    "lessonId": "wi-23-042",
+    "conceptId": "con-05-10",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao dữ liệu lưu bằng chuỗi DNA lại không thể thay thế ổ SSD để chạy hệ điều hành hoặc chỉnh sửa trực tiếp từng byte giữa một tệp lớn?",
+    "options": [
+      "Ghi DNA là tổng hợp hóa học từ đầu mất hàng giờ, đọc cần giải trình tự chậm và không có đầu ghi cơ học để sửa một bazơ riêng lẻ trong dung dịch",
+      "Vì phân tử DNA tự bốc cháy ngay khi tiếp xúc với ánh sáng màn hình máy tính",
+      "Vì chuỗi DNA không thể mã hóa được số 0 và số 1 của ngôn ngữ lập trình",
+      "Vì phân tử DNA chỉ tồn tại được tối đa 5 phút trước khi tan biến trong phòng thí nghiệm"
+    ],
+    "correctAnswer": "Ghi DNA là tổng hợp hóa học từ đầu mất hàng giờ, đọc cần giải trình tự chậm và không có đầu ghi cơ học để sửa một bazơ riêng lẻ trong dung dịch",
+    "explanation": "Tổng hợp phosphoramidite hoặc enzyme ghép tuần tự từng bazơ trong ống nghiệm, còn đọc phải khuếch đại PCR và chạy qua máy giải trình tự, khiến độ trễ chậm hơn SSD hàng chục triệu lần.",
+    "keyTakeawayVi": "DNA là kho lưu trữ lạnh bất biến lý tưởng hàng nghìn năm, nhưng tốc độ đọc ghi chậm và tính chất chỉ ghi một lần loại trừ vai trò bộ nhớ nóng.",
+    "exampleVi": "Khi muốn cập nhật một ảnh trong kho DNA, người ta tổng hợp một sợi DNA phiên bản mới có mã định danh khác thay vì sửa trực tiếp sợi cũ.",
+    "distractorRationales": {
+      "Vì phân tử DNA tự bốc cháy ngay khi tiếp xúc với ánh sáng màn hình máy tính": "DNA khá bền vững về mặt hóa học khi bảo quản khô lạnh bọc trong hạt silica.",
+      "Vì chuỗi DNA không thể mã hóa được số 0 và số 1 của ngôn ngữ lập trình": "Chỉ cần quy ước ánh xạ 2 bit sang 4 bazơ (như 00=A, 01=C, 10=G, 11=T), mọi tệp số đều mã hóa được sang DNA.",
+      "Vì phân tử DNA chỉ tồn tại được tối đa 5 phút trước khi tan biến trong phòng thí nghiệm": "Trái lại, DNA cổ đại hóa thạch trong băng vĩnh cửu vẫn đọc được sau hơn 1 triệu năm."
+    },
+    "sourceId": "src-wi-133",
+    "assetId": "bio-dna-cpk-model"
+  },
+  {
+    "id": "quiz-wi-23-042-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-042",
+    "conceptId": "con-20-02",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Nếu nhân loại có tổng 200 zettabyte (2 x 10^23 byte) dữ liệu số và đóng gói bằng công nghệ DNA đạt mật độ thực nghiệm 215 petabyte/gam (2,15 x 10^17 byte/gam), tổng khối lượng DNA khô cần dùng vào khoảng bao nhiêu?",
+    "options": [
+      "Khoảng 930 gam (chưa đầy 1 kilogam, thể tích khô khoảng nửa lít)",
+      "Khoảng 930.000 tấn cần chở bằng hàng chục đoàn tàu hỏa",
+      "Khoảng 0,001 miligam nhỏ hơn một hạt bụi mịn",
+      "Khoảng 465 triệu tấn ngang một dãy núi lớn"
+    ],
+    "correctAnswer": "Khoảng 930 gam (chưa đầy 1 kilogam, thể tích khô khoảng nửa lít)",
+    "explanation": "Chia tổng dữ liệu 2 x 10^23 byte cho mật độ 2,15 x 10^17 byte/g cho kết quả 2e23 / 2,15e17 ~ 930,2 gam DNA khô (cộng thêm vài bản sao dự phòng vẫn chỉ vài kg).",
+    "keyTakeawayVi": "Mật độ 215 PB/g thu nhỏ toàn bộ trung tâm dữ liệu nhân loại xuống kích thước vừa một chiếc hộp cầm tay.",
+    "exampleVi": "Ngay cả khi lưu dư phòng 10 bản sao và bọc trong hạt thủy tinh silica chống ẩm, cả kho dữ liệu toàn cầu cũng đặt vừa trên một bàn làm việc.",
+    "distractorRationales": {
+      "Khoảng 930.000 tấn cần chở bằng hàng chục đoàn tàu hỏa": "Nhầm bậc lũy thừa giữa petabyte (10^15) và gigabyte (10^9) khi chia số mũ.",
+      "Khoảng 0,001 miligam nhỏ hơn một hạt bụi mịn": "Nếu 0,001 mg chứa được 200 ZB thì mật độ sẽ vượt xa số nguyên tử hiện hữu trong mẫu vật.",
+      "Khoảng 465 triệu tấn ngang một dãy núi lớn": "Con số hàng triệu tấn ứng với ổ cứng từ tính truyền thống chứ không phải lưu trữ phân tử DNA."
+    },
+    "sourceId": "src-v12-12",
+    "assetId": "bio-dna-double-helix"
+  },
+  {
+    "id": "quiz-wi-23-043-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-043",
+    "conceptId": "con-20-01",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Theo nguyên lý Landauer trong nhiệt động lực học thông tin, thao tác nào trong một cổng logic truyền thống bắt buộc phải tỏa ra một lượng nhiệt tối thiểu k_B * T * ln(2) ở nhiệt độ T?",
+    "options": [
+      "Thao tác xóa hoặc ghi đè làm mất thông tin đầu vào không thể suy ngược lại (ví dụ cổng AND hay OR)",
+      "Mọi thao tác truyền dây tín hiệu từ cổng này sang cổng kia kể cả không xóa dữ liệu",
+      "Chỉ thao tác cộng hai số nguyên dương lớn hơn 1 triệu",
+      "Thao tác giữ nguyên dữ liệu trong thanh ghi mà không đọc hay viết gì"
+    ],
+    "correctAnswer": "Thao tác xóa hoặc ghi đè làm mất thông tin đầu vào không thể suy ngược lại (ví dụ cổng AND hay OR)",
+    "explanation": "Khi giảm không gian trạng thái từ 2 lựa chọn xuống 1 (xóa 1 bit), entropy thông tin giảm k_B*ln(2) nên entropy môi trường phải tăng ít nhất ngần ấy qua việc tỏa nhiệt E_L = k_B*T*ln(2).",
+    "keyTakeawayVi": "Bản thân tính toán không bắt buộc tốn nhiệt nếu thực hiện thuận nghịch; chính hành động xóa thông tin mới tạo ra giới hạn nhiệt Landauer.",
+    "exampleVi": "Biết kết quả của cổng AND là 0, bạn không thể biết cặp đầu vào trước đó là (0,0), (0,1) hay (1,0), nghĩa là thông tin đã bị xóa mất.",
+    "distractorRationales": {
+      "Mọi thao tác truyền dây tín hiệu từ cổng này sang cổng kia kể cả không xóa dữ liệu": "Truyền hay sao chép trạng thái đã biết một cách thuận nghịch về lý thuyết không có sàn nhiệt Landauer cố định.",
+      "Chỉ thao tác cộng hai số nguyên dương lớn hơn 1 triệu": "Giới hạn Landauer tính trên từng bit đơn lẻ bị xóa bất kể con số lớn hay nhỏ.",
+      "Thao tác giữ nguyên dữ liệu trong thanh ghi mà không đọc hay viết gì": "Giữ nguyên trạng thái (phép đồng nhất) bảo toàn 1-1 nên không làm giảm entropy thông tin."
+    },
+    "sourceId": "src-openstax-physics-v2",
+    "assetId": "com-mosfet-early-oxide"
+  },
+  {
+    "id": "quiz-wi-23-043-2",
+    "domainId": "dom-02",
+    "lessonId": "wi-23-043",
+    "conceptId": "con-02-07",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Tại sao mạch logic thuận nghịch chạy trong chip silicon ở nhiệt độ phòng 300 K lại không thể vừa chạy nhanh gấp 10 lần hiện nay vừa tỏa nhiệt bằng không?",
+    "options": [
+      "Để giảm tổn hao điện trở theo cơ chế đoạn nhiệt (adiabatic), thời gian nâng hạ điện áp phải kéo dài thật chậm, làm giảm mạnh tốc độ xung nhịp và làm tăng dòng rò tĩnh",
+      "Vì cổng Toffoli thuận nghịch phát ra tia phóng xạ gamma làm hỏng vỏ silicon nếu chạy nhanh",
+      "Vì định luật Ohm cấm dòng điện chạy qua hai cổng logic nối tiếp nhau trong thời gian dưới 1 giây",
+      "Vì cổng thuận nghịch chỉ tính được phép cộng, không hỗ trợ nhân hay logic bất kỳ"
+    ],
+    "correctAnswer": "Để giảm tổn hao điện trở theo cơ chế đoạn nhiệt (adiabatic), thời gian nâng hạ điện áp phải kéo dài thật chậm, làm giảm mạnh tốc độ xung nhịp và làm tăng dòng rò tĩnh",
+    "explanation": "Tổn hao mạch nạp đoạn nhiệt E_diss ~ (RC / t_ramp) * C * V^2 tỷ lệ nghịch với thời gian chuyển mạch t_ramp; chạy quá nhanh đốt nóng qua điện trở R, còn chạy quá chậm lại chịu dòng rò tĩnh kéo dài.",
+    "keyTakeawayVi": "Tính toán thuận nghịch đánh đổi tốc độ chuyển mạch lấy hiệu suất năng lượng: càng tiến sát mức nhiệt 0 thì xung nhịp phải càng chậm.",
+    "exampleVi": "Cổng Toffoli hay Fredkin có thể thực hiện mọi phép toán cổ điển (phổ quát), nhưng mạch thực tế phải cân bằng điểm tối ưu giữa tổn hao động và dòng rò.",
+    "distractorRationales": {
+      "Vì cổng Toffoli thuận nghịch phát ra tia phóng xạ gamma làm hỏng vỏ silicon nếu chạy nhanh": "Mạch bán dẫn dùng điện áp thấp (~1 V) hoàn toàn không tạo tia gamma hạt nhân.",
+      "Vì định luật Ohm cấm dòng điện chạy qua hai cổng logic nối tiếp nhau trong thời gian dưới 1 giây": "Chip hiện đại nối hàng chục tầng cổng trong dưới 0,3 nano giây; vấn đề là tổn hao nhiệt I^2*R tỷ lệ nghịch t_ramp.",
+      "Vì cổng thuận nghịch chỉ tính được phép cộng, không hỗ trợ nhân hay logic bất kỳ": "Cổng Toffoli và Fredkin đều là cổng phổ quát (universal), mô phỏng được mọi mạch logic Boolean bất kỳ."
+    },
+    "sourceId": "src-wi-102",
+    "assetId": "com-silicon-die-microscope"
+  },
+  {
+    "id": "quiz-wi-23-043-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-043",
+    "conceptId": "con-20-03",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Tính giới hạn nhiệt tối thiểu theo công thức Landauer E_L = k_B * T * ln(2) cho việc xóa 1 bit ở nhiệt độ phòng T = 300 K (với k_B = 1,38 x 10^-23 J/K), và so sánh với mức ~3 x 10^-16 J của một cổng CMOS hiện đại.",
+    "options": [
+      "E_L khoảng 2,87 x 10^-21 J/bit, nghĩa là cổng CMOS hiện đại vẫn đang tỏa nhiệt cao gấp khoảng 100.000 lần giới hạn Landauer",
+      "E_L khoảng 2,87 J/bit, cao gấp tỷ lần cổng CMOS hiện đại",
+      "E_L khoảng 3 x 10^-16 J/bit nên chip hiện nay đã chạm sát tuyệt đối giới hạn Landauer",
+      "E_L bằng đúng 0 J/bit ở nhiệt độ 300 K vì ln(2) = 0"
+    ],
+    "correctAnswer": "E_L khoảng 2,87 x 10^-21 J/bit, nghĩa là cổng CMOS hiện đại vẫn đang tỏa nhiệt cao gấp khoảng 100.000 lần giới hạn Landauer",
+    "explanation": "E_L = 1,38065e-23 * 300 * 0,69315 ~ 2,87 x 10^-21 J/bit. Chia 3e-16 J cho 2,87e-21 J ra tỷ số xấp xỉ 104.500 lần.",
+    "keyTakeawayVi": "Chip CMOS ngày nay vẫn còn dư địa cải thiện hiệu suất năng lượng khoảng 4 đến 5 bậc độ lớn trước khi đụng sàn nhiệt Landauer ở 300 K.",
+    "exampleVi": "Sàn năng lượng 2,87 zeptojoule ở 300 K giải thích vì sao ngay cả siêu máy tính cực tiết kiệm năng lượng cũng cần rất nhiều năm tiến bộ vật liệu mới tiệm cận Landauer.",
+    "distractorRationales": {
+      "E_L khoảng 2,87 J/bit, cao gấp tỷ lần cổng CMOS hiện đại": "Quên nhân hằng số Boltzmann rất nhỏ k_B = 1,38 x 10^-23 J/K; 2,87 J đủ nâng nhiệt 1 gam nước gần 0,7 độ C chỉ để xóa 1 bit!",
+      "E_L khoảng 3 x 10^-16 J/bit nên chip hiện nay đã chạm sát tuyệt đối giới hạn Landauer": "Nhầm mức tiêu hao thực tế của CMOS (do nạp xả điện dung tụ C*V^2) với sàn vật lý thống kê Landauer.",
+      "E_L bằng đúng 0 J/bit ở nhiệt độ 300 K vì ln(2) = 0": "Logarit tự nhiên ln(2) xấp xỉ 0,693 chứ không phải 0 (chỉ ln(1) mới bằng 0)."
+    },
+    "sourceId": "src-openstax-physics-v2",
+    "assetId": "com-mosfet-early-oxide"
+  },
+  {
+    "id": "quiz-wi-23-044-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-044",
+    "conceptId": "con-20-04",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Điểm mạnh nổi bật nhất giúp chip tính toán tương tự (analog crossbar) giải bài toán nhân ma trận hay phương trình vi phân nhanh hơn hẳn CPU nhị phân là gì?",
+    "options": [
+      "Sử dụng trực tiếp định luật Ohm và Kirchhoff để cộng dồn dòng điện trên toàn mảng song song tức thời không cần vòng lặp nạp-giải mã lệnh",
+      "Tính toán chính xác tuyệt đối tới 128 chữ số thập phân ở mọi nhiệt độ môi trường",
+      "Không cần nguồn điện vẫn tự sinh ra điện áp giải phương trình vô hạn",
+      "Có thể tự biên dịch trực tiếp trình duyệt web và hệ điều hành không cần thay đổi mã nguồn"
+    ],
+    "correctAnswer": "Sử dụng trực tiếp định luật Ohm và Kirchhoff để cộng dồn dòng điện trên toàn mảng song song tức thời không cần vòng lặp nạp-giải mã lệnh",
+    "explanation": "Trong mảng điện trở nhớ, điện áp hàng V_i nhân với độ dẫn G_ij tạo dòng điện I_ij cộng gộp đồng loạt theo cột I_j = sum(G_ij * V_i) trong một khoảng ổn định điện áp ngắn.",
+    "keyTakeawayVi": "Máy tính tương tự biến chính quy luật vật lý liên tục của dòng điện và điện tích thành cỗ máy tính song song tự nhiên.",
+    "exampleVi": "Các bộ tăng tốc AI tính trong bộ nhớ (Analog In-Memory Computing) đang tận dụng mảng crossbar để nhân ma trận trọng số với mức tiêu thụ điện cực thấp.",
+    "distractorRationales": {
+      "Tính toán chính xác tuyệt đối tới 128 chữ số thập phân ở mọi nhiệt độ môi trường": "Độ chính xác tương tự bị nhiễu nhiệt và dung sai chế tạo chặn chặt quanh mức 6 đến 10 bit (sai số ~0,1 đến 1%).",
+      "Không cần nguồn điện vẫn tự sinh ra điện áp giải phương trình vô hạn": "Mạch tương tự vẫn phải cấp nguồn cho bộ phát tín hiệu, khuếch đại thuật toán và mạch đọc ADC.",
+      "Có thể tự biên dịch trực tiếp trình duyệt web và hệ điều hành không cần thay đổi mã nguồn": "Mạch tương tự chuyên cho toán liên tục/ma trận, không thể thay thế bộ xử lý điều khiển rẽ nhánh và logic chính xác của hệ điều hành."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "com-eniac-programmers"
+  },
+  {
+    "id": "quiz-wi-23-044-2",
+    "domainId": "dom-02",
+    "lessonId": "wi-23-044",
+    "conceptId": "con-02-15",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao khi muốn tăng độ chính xác của máy tính tương tự từ 6 bit lên 16 bit, mức tiêu thụ năng lượng và diện tích tụ điện lại phình to vượt xa máy tính số nhị phân?",
+    "options": [
+      "Vì nhiễu nhiệt k_B*T/C bắt buộc năng lượng và điện dung tụ phải tăng gấp 4 lần cho mỗi bit chính xác tăng thêm (4^B), nhanh chóng đắt hơn quy luật B^2 của mạch số",
+      "Vì cứ thêm 1 bit thì máy tính tương tự phải gắn thêm 1 chiếc quạt tản nhiệt cơ học mới",
+      "Vì các số nhị phân 16 bit chỉ mất đúng 1 electron để lưu trữ không cần tụ điện",
+      "Vì mạch tương tự không cho phép dùng dây đồng, chỉ truyền tín hiệu bằng ống nước"
+    ],
+    "correctAnswer": "Vì nhiễu nhiệt k_B*T/C bắt buộc năng lượng và điện dung tụ phải tăng gấp 4 lần cho mỗi bit chính xác tăng thêm (4^B), nhanh chóng đắt hơn quy luật B^2 của mạch số",
+    "explanation": "Muốn giảm biên độ nhiễu nhiệt sqrt(kT/C) xuống một nửa để nhét vừa thêm 1 bit phân giải, điện dung C phải tăng 4 lần -> năng lượng 0,5*C*V^2 tăng theo hàm mũ 4^B.",
+    "keyTakeawayVi": "Mạch số chỉ tốn chi phí đa thức O(B^2) khi tăng số bit chính xác, còn mạch tương tự tốn chi phí hàm mũ 4^B để đè nhiễu nhiệt.",
+    "exampleVi": "Đây là lý do toán học cơ bản giải thích vì sao ngưỡng ~8 đến 10 bit là ranh giới thắng thua giữa tính toán tương tự và số.",
+    "distractorRationales": {
+      "Vì cứ thêm 1 bit thì máy tính tương tự phải gắn thêm 1 chiếc quạt tản nhiệt cơ học mới": "Giới hạn nằm ở vật lý nhiễu nhiệt thống kê trên tụ điện và linh kiện bán dẫn chứ không phải gắn thêm quạt cơ học.",
+      "Vì các số nhị phân 16 bit chỉ mất đúng 1 electron để lưu trữ không cần tụ điện": "Transistor số vẫn dùng hàng nghìn electron đóng mở kênh dẫn, nhưng nó không phân biệt 65.536 mức điện áp trên 1 dây mà tách thành 16 dây 0/1 riêng biệt.",
+      "Vì mạch tương tự không cho phép dùng dây đồng, chỉ truyền tín hiệu bằng ống nước": "Máy tính tương tự điện tử dùng hoàn toàn linh kiện mạch tích hợp op-amp, tụ, điện trở và dây dẫn đồng/nhôm bình thường."
+    },
+    "sourceId": "src-openstax-physics-v2",
+    "assetId": "com-silicon-die-microscope"
+  },
+  {
+    "id": "quiz-wi-23-044-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-044",
+    "conceptId": "con-20-06",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Áp dụng quy luật năng lượng theo độ phân giải bit (tương tự tỷ lệ với 4^B, số học nhị phân tỷ lệ với B^2), khi nâng yêu cầu độ chính xác từ 4 bit lên 12 bit, năng lượng mỗi phép toán thay đổi tương đối như thế nào?",
+    "options": [
+      "Mạch tương tự tăng năng lượng gấp 4^8 = 65.536 lần, trong khi bộ nhân nhị phân chỉ tăng khoảng (12/4)^2 = 9 lần",
+      "Cả hai mạch đều tăng năng lượng như nhau là gấp 3 lần",
+      "Mạch tương tự giảm năng lượng đi 65.536 lần còn mạch số tăng 9 lần",
+      "Mạch nhị phân tăng năng lượng gấp 65.536 lần vì phải dùng thêm nhiều dây nối"
+    ],
+    "correctAnswer": "Mạch tương tự tăng năng lượng gấp 4^8 = 65.536 lần, trong khi bộ nhân nhị phân chỉ tăng khoảng (12/4)^2 = 9 lần",
+    "explanation": "Tỷ số tương tự: 4^12 / 4^4 = 4^8 = 65.536 lần. Tỷ số mạch nhân số học B^2: 12^2 / 4^2 = 144 / 16 = 9 lần.",
+    "keyTakeawayVi": "Hàm mũ 4^B tăng bùng nổ khiến mạch tương tự chỉ giữ ưu thế ở vùng độ phân giải thấp (4 đến 8 bit).",
+    "exampleVi": "Đó là lý do chip AI tương tự chạy tốt các mô hình lượng tử hóa 4 đến 8 bit nhưng không ai dùng để tính số thực chuẩn 64 bit.",
+    "distractorRationales": {
+      "Cả hai mạch đều tăng năng lượng như nhau là gấp 3 lần": "Nhầm tăng tuyến tính theo số bit B với cơ chế kháng nhiễu hàm mũ 4^B của tương tự và ma trận cổng B^2 của bộ nhân số.",
+      "Mạch tương tự giảm năng lượng đi 65.536 lần còn mạch số tăng 9 lần": "Độ chính xác cao đòi hỏi tụ điện lớn hơn nhiều để triệt tiêu nhiễu chứ không thể nhỏ lại.",
+      "Mạch nhị phân tăng năng lượng gấp 65.536 lần vì phải dùng thêm nhiều dây nối": "Đảo ngược hoàn toàn hai quy luật tăng trưởng giữa tương tự và số."
+    },
+    "sourceId": "src-wi-133",
+    "assetId": "com-eniac-programmers"
+  },
+  {
+    "id": "quiz-wi-23-045-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-045",
+    "conceptId": "con-20-04",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Vì sao ở quy mô 1 chiếc laptop cá nhân hiếm khi thấy hậu quả của tia vũ trụ làm lật bit RAM, nhưng trên cụm 1 triệu máy chủ đám mây việc tắt ECC lại trở thành sự cố thảm họa hằng ngày?",
+    "options": [
+      "Vì cụm 1 triệu máy chủ nhân tổng số bit lên hơn 2 x 10^18 bit, biến xác suất cực hiếm trên 1 thanh RAM thành hàng nghìn đến hàng chục nghìn lần lật bit mỗi ngày",
+      "Vì trung tâm dữ liệu đám mây đặt ngoài vũ trụ nên không có bầu khí quyển che chắn",
+      "Vì RAM máy chủ hoạt động ở nhiệt độ 200 độ C làm bit tự đảo liên tục",
+      "Vì chip RAM máy chủ luôn thiếu một chân nối nguồn so với laptop cá nhân"
+    ],
+    "correctAnswer": "Vì cụm 1 triệu máy chủ nhân tổng số bit lên hơn 2 x 10^18 bit, biến xác suất cực hiếm trên 1 thanh RAM thành hàng nghìn đến hàng chục nghìn lần lật bit mỗi ngày",
+    "explanation": "Với 1 triệu máy x 256 GB = 2,048 tỷ Gbit và mức lỗi mềm 100 đến 1.000 FIT/Gbit, mỗi ngày cụm đám mây hứng chịu ~4.900 đến ~49.000 lỗi lật bit ngẫu nhiên.",
+    "keyTakeawayVi": "Xác suất nhỏ nhân với quy mô hàng tỷ gigabit tạo thành tần suất hỏng hóc xảy ra mỗi phút trên hệ thống đám mây.",
+    "exampleVi": "Theo nghiên cứu trên cụm máy chủ lớn, mỗi năm có tới hàng chục phần trăm máy chủ ghi nhận ít nhất một lỗi RAM được ECC bắt và sửa kịp thời.",
+    "distractorRationales": {
+      "Vì trung tâm dữ liệu đám mây đặt ngoài vũ trụ nên không có bầu khí quyển che chắn": "Các trung tâm dữ liệu đặt ngay trên mặt đất vẫn hứng mưa neutron thứ cấp sinh ra khi tia vũ trụ đập vào tầng khí quyển trên cao.",
+      "Vì RAM máy chủ hoạt động ở nhiệt độ 200 độ C làm bit tự đảo liên tục": "Trung tâm dữ liệu được làm mát chặt chẽ quanh 20 đến 35 độ C, nhiệt độ chip RAM thường dưới 85 độ C.",
+      "Vì chip RAM máy chủ luôn thiếu một chân nối nguồn so với laptop cá nhân": "Trái lại, thanh RAM máy chủ ECC còn có thêm chip nhớ và đường truyền dữ liệu để kiểm tra lỗi."
+    },
+    "sourceId": "src-wi-133",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-045-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-045",
+    "conceptId": "con-20-26",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong cơ chế RAM ECC chuẩn SECDED (72 bit cho 64 bit dữ liệu), 8 bit phụ thêm vào thực hiện được chức năng bảo vệ chính xác nào?",
+    "options": [
+      "Tự động phát hiện và sửa tức thì mọi lỗi lật 1 bit, đồng thời phát hiện (nhưng không sửa được) lỗi lật 2 bit để dừng máy an toàn thay vì ghi dữ liệu sai",
+      "Tự động tăng tốc độ xung nhịp RAM lên gấp 8 lần khi CPU chạy nặng",
+      "Sửa chữa vĩnh viễn mọi lỗi đứt dây vật lý trên bo mạch chủ hoặc hỏng toàn bộ thanh RAM",
+      "Mã hóa AES toàn bộ dữ liệu trên RAM để chống phần mềm gián điệp"
+    ],
+    "correctAnswer": "Tự động phát hiện và sửa tức thì mọi lỗi lật 1 bit, đồng thời phát hiện (nhưng không sửa được) lỗi lật 2 bit để dừng máy an toàn thay vì ghi dữ liệu sai",
+    "explanation": "Mã Hamming mở rộng SECDED có khoảng cách tối thiểu d=4, đủ sức định vị chính xác 1 bit bị lật trong 72 bit để sửa ngược lại và nhận diện chắc chắn trường hợp lật 2 bit.",
+    "keyTakeawayVi": "Chi phí thêm 12,5% dung lượng DRAM (8/64 bit) của SECDED chặn đứng tình trạng hỏng dữ liệu thầm lặng (silent data corruption).",
+    "exampleVi": "Khi gặp lỗi 1 bit, ECC âm thầm sửa trên đường truyền về CPU và ghi log để kỹ sư theo dõi sức khỏe thanh RAM; nếu gặp lỗi 2 bit, hệ thống báo lỗi nghiêm trọng dừng tác vụ thay vì lưu rác.",
+    "distractorRationales": {
+      "Tự động tăng tốc độ xung nhịp RAM lên gấp 8 lần khi CPU chạy nặng": "8 bit phụ làm nhiệm vụ kiểm lỗi toán học XOR chứ không tăng xung nhịp truyền tải.",
+      "Sửa chữa vĩnh viễn mọi lỗi đứt dây vật lý trên bo mạch chủ hoặc hỏng toàn bộ thanh RAM": "SECDED chỉ sửa lỗi 1 bit trên một từ 64 bit; nếu hỏng cả chip nhớ nhiều bit cùng lúc cần cơ chế cao hơn như Chipkill.",
+      "Mã hóa AES toàn bộ dữ liệu trên RAM để chống phần mềm gián điệp": "Bit chẵn lẻ Hamming bảo toàn tính đúng đắn dữ liệu trước nhiễu vật lý, không phải thuật toán mã hóa bảo mật."
+    },
+    "sourceId": "src-v12-12",
+    "assetId": "com-silicon-die-microscope"
+  },
+  {
+    "id": "quiz-wi-23-045-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-045",
+    "conceptId": "con-20-25",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Một cụm đám mây gồm 1.000.000 máy chủ, mỗi máy gắn 256 GB RAM (tổng 2,048 x 10^9 Gbit). Nếu tỷ lệ lỗi mềm trung bình là 1.000 FIT/Gbit (tức 10^-6 lỗi/Gbit/giờ), số lần lật bit xảy ra trên toàn cụm trong 24 giờ là bao nhiêu?",
+    "options": [
+      "Khoảng 49.152 lần lật bit mỗi ngày (gần 34 lần mỗi phút trên toàn cụm)",
+      "Chỉ khoảng 0,049 lần mỗi ngày, gần như 20 ngày mới có 1 lỗi",
+      "Khoảng 49 tỷ lần mỗi ngày làm mọi thanh RAM nổ tung",
+      "Đúng 12,5 lần mỗi ngày bằng đúng phần trăm chi phí ECC tiết kiệm được"
+    ],
+    "correctAnswer": "Khoảng 49.152 lần lật bit mỗi ngày (gần 34 lần mỗi phút trên toàn cụm)",
+    "explanation": "Tính N = (2,048 x 10^9 Gbit) * (10^-6 lỗi/Gbit/giờ) * 24 giờ = 2.048 * 24 = 49.152 lỗi lật bit/ngày.",
+    "keyTakeawayVi": "Ở quy mô 256 petabyte RAM đám mây, hàng chục nghìn lần lật bit xảy ra mỗi ngày là con số chắc chắn về mặt thống kê.",
+    "exampleVi": "Ngay cả khi tỷ lệ FIT thấp hơn 10 lần (100 FIT/Gbit), cụm máy vẫn chịu ~4.915 lỗi lật bit mỗi ngày, quá lớn để thả nổi không kiểm tra.",
+    "distractorRationales": {
+      "Chỉ khoảng 0,049 lần mỗi ngày, gần như 20 ngày mới có 1 lỗi": "Quên nhân số lượng 1 triệu máy chủ hoặc đổi sai từ byte sang bit khi tính quy mô Gbit.",
+      "Khoảng 49 tỷ lần mỗi ngày làm mọi thanh RAM nổ tung": "Nhầm đơn vị FIT (lỗi trên 10^9 giờ) thành lỗi mỗi giờ nên thổi phồng thêm 10^6 lần.",
+      "Đúng 12,5 lần mỗi ngày bằng đúng phần trăm chi phí ECC tiết kiệm được": "12,5% (8/64 bit) là phần cứng dư thêm cho SECDED, không liên quan gì tới số lỗi hàng ngày."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-wi-050-cpu-no-cache"
+  },
+  {
+    "id": "quiz-wi-23-046-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-046",
+    "conceptId": "con-20-13",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Tại sao bộ quy tắc lập trình an toàn hàng không vũ trụ (như NASA Power of 10) lại cấm đệ quy và cấm cấp phát bộ nhớ động sau khi khởi động?",
+    "options": [
+      "Để trình biên dịch tính chính xác tuyệt đối lượng RAM tối đa lúc biên dịch, loại bỏ 100% rủi ro tràn ngăn xếp hoặc hết bộ nhớ khi đang bay",
+      "Vì máy tính trên tàu vũ trụ chỉ chạy bằng bánh răng cơ khí không có bộ nhớ điện tử",
+      "Vì ngôn ngữ lập trình trên tên lửa chạy nhanh gấp 1.000 lần nếu không dùng biến tĩnh",
+      "Để ngăn phi hành gia cài thêm trò chơi điện tử vào máy tính điều hướng"
+    ],
+    "correctAnswer": "Để trình biên dịch tính chính xác tuyệt đối lượng RAM tối đa lúc biên dịch, loại bỏ 100% rủi ro tràn ngăn xếp hoặc hết bộ nhớ khi đang bay",
+    "explanation": "Khi không có đệ quy hay malloc động, đồ thị gọi hàm là DAG không chu trình và mọi không gian nhớ được đặt cố định tĩnh trước khi phóng.",
+    "keyTakeawayVi": "Phần mềm tối quan trọng hy sinh sự linh hoạt của bộ nhớ động để đổi lấy sự bảo đảm toán học rằng hệ thống không bao giờ cạn RAM.",
+    "exampleVi": "Tàu thăm dò Sao Hỏa Curiosity và Perseverance đều tuân thủ chặt chẽ quy tắc giới hạn vòng lặp và cấm cấp phát động trong mã điều khiển bay.",
+    "distractorRationales": {
+      "Vì máy tính trên tàu vũ trụ chỉ chạy bằng bánh răng cơ khí không có bộ nhớ điện tử": "Máy tính hàng không dùng vi xử lý bán dẫn chịu bức xạ (như RAD750) với RAM SRAM/DRAM đầy đủ.",
+      "Vì ngôn ngữ lập trình trên tên lửa chạy nhanh gấp 1.000 lần nếu không dùng biến tĩnh": "Biến tĩnh giảm nhẹ chi phí quản lý ngăn xếp nhưng mục đích cốt lõi là tính tất định và an toàn chứ không phải nhanh gấp 1.000 lần.",
+      "Để ngăn phi hành gia cài thêm trò chơi điện tử vào máy tính điều hướng": "Mục tiêu kỹ thuật hoàn toàn nằm ở kiểm chứng độ tin cậy phần mềm thời gian thực (DO-178C)."
+    },
+    "sourceId": "src-wi-133",
+    "assetId": "diag-wi-173-cpu-branch-mispredict-flush"
+  },
+  {
+    "id": "quiz-wi-23-046-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-046",
+    "conceptId": "con-20-14",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Khi bỏ hoàn toàn ngăn xếp động (call stack) để biến mọi biến cục bộ thành ô nhớ tĩnh cố định, vấn đề kỹ thuật gì xảy ra nếu một chương trình cố tình dùng lại cùng một hàm trong hai luồng hoặc trong trình xử lý ngắt?",
+    "options": [
+      "Hàm mất tính tái nhập (non-reentrant): lần gọi chen ngang từ ngắt sẽ ghi đè nát dữ liệu biến cục bộ tĩnh của lần gọi trước đó nếu không tách vùng nhớ riêng",
+      "CPU tự động chuyển đổi mã nguồn hàm đó sang tiếng Anh để xử lý song song",
+      "Tất cả dữ liệu trên đĩa cứng bị xóa sạch do trùng địa chỉ biến cục bộ",
+      "Tốc độ xung nhịp CPU tự động tăng gấp đôi để tránh đụng độ vùng nhớ"
+    ],
+    "correctAnswer": "Hàm mất tính tái nhập (non-reentrant): lần gọi chen ngang từ ngắt sẽ ghi đè nát dữ liệu biến cục bộ tĩnh của lần gọi trước đó nếu không tách vùng nhớ riêng",
+    "explanation": "Trong call stack, mỗi lượt gọi tạo một khung riêng độc lập; nếu dùng chung một ô nhớ tĩnh cố định cho hàm, hai lời gọi chồng lấn sẽ đè lên chính biến của nhau.",
+    "keyTakeawayVi": "Cấp phát tĩnh loại bỏ tràn ngăn xếp nhưng khiến hàm không tự tái nhập trừ khi trình biên dịch nhân bản ô nhớ riêng cho từng ngữ cảnh gọi.",
+    "exampleVi": "Các trình biên dịch cho vi điều khiển 8-bit cổ điển (như PIC không có ngăn xếp dữ liệu lớn) tự động nhân bản hoặc phân tích chồng lấn địa chỉ tĩnh lúc biên dịch.",
+    "distractorRationales": {
+      "CPU tự động chuyển đổi mã nguồn hàm đó sang tiếng Anh để xử lý song song": "CPU chỉ thực thi mã máy nhị phân, không có chức năng tự dịch hay tách bản sao mã nguồn.",
+      "Tất cả dữ liệu trên đĩa cứng bị xóa sạch do trùng địa chỉ biến cục bộ": "Lỗi ghi đè chỉ phá hỏng dữ liệu biến cục bộ trong RAM của hàm đang chạy, không tự ý xóa đĩa cứng.",
+      "Tốc độ xung nhịp CPU tự động tăng gấp đôi để tránh đụng độ vùng nhớ": "Xung nhịp đồng hồ không thay đổi dựa trên xung đột ô nhớ phần mềm."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "com-eniac-programmers"
+  },
+  {
+    "id": "quiz-wi-23-046-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-046",
+    "conceptId": "con-20-11",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Một máy chủ xử lý đồng thời 1.000 kết nối mà kích thước gói tin trung bình chỉ 500 byte nhưng gói lớn nhất có thể đạt 64 KB. Nếu buộc phải cấp phát tĩnh trước toàn bộ vùng đệm để cấm heap động, hệ thống phải dành bao nhiêu RAM so với mức dùng trung bình?",
+    "options": [
+      "Phải khóa cứng 64 MB RAM cố định thay vì chỉ ~0,5 MB trung bình, tức lãng phí gấp ~128 lần dung lượng bộ nhớ",
+      "Chỉ cần khóa cứng 500 KB và trình biên dịch tự co giãn thêm nếu gặp gói 64 KB",
+      "Tốn ít RAM hơn cấp phát động khoảng 128 lần",
+      "Phải khóa cứng đúng 64 KB dùng chung cho cả 1.000 kết nối song song mà không cần hàng đợi"
+    ],
+    "correctAnswer": "Phải khóa cứng 64 MB RAM cố định thay vì chỉ ~0,5 MB trung bình, tức lãng phí gấp ~128 lần dung lượng bộ nhớ",
+    "explanation": "1.000 kết nối x 64 KB (65.536 B) ~ 64 MB phải giữ thường trực cho tình huống xấu nhất, so với 1.000 x 500 B = 500 KB trung bình (~128 lần).",
+    "keyTakeawayVi": "Cấp phát tĩnh trả giá đắt về mức sử dụng bộ nhớ (N * đỉnh xấu nhất) mỗi khi kích thước đầu vào phân tán rộng.",
+    "exampleVi": "Đó là lý do phần mềm đám mây và web bắt buộc dùng bộ nhớ động co giãn theo tải, còn hệ thống nhúng bay dùng dữ liệu kích thước cố định.",
+    "distractorRationales": {
+      "Chỉ cần khóa cứng 500 KB và trình biên dịch tự co giãn thêm nếu gặp gói 64 KB": "Nếu hệ thống tự co giãn mở rộng thêm vùng nhớ lúc chạy thì đó chính là cấp phát bộ nhớ động chứ không còn thuần tĩnh.",
+      "Tốn ít RAM hơn cấp phát động khoảng 128 lần": "Cấp phát tĩnh luôn phải dự trữ cho biên trên tối đa nên luôn tốn nhiều RAM hơn mức trung bình động.",
+      "Phải khóa cứng đúng 64 KB dùng chung cho cả 1.000 kết nối song song mà không cần hàng đợi": "Nếu 1.000 kết nối xử lý đồng thời dùng chung 1 bộ đệm 64 KB sẽ ghi đè lẫn nhau phá hỏng toàn bộ gói tin."
+    },
+    "sourceId": "src-wi-91",
+    "assetId": "diag-wi-173-cpu-branch-mispredict-flush"
+  },
+  {
+    "id": "quiz-wi-23-047-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-047",
+    "conceptId": "con-20-04",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Hai rào cản vật lý lớn nhất nào đã chấm dứt cuộc đua đẩy xung nhịp một nhân CPU silicon lên 20 GHz từ giữa thập niên 2000, buộc ngành chip chuyển sang đa nhân?",
+    "options": [
+      "Bức tường nhiệt do công suất P = alpha*C*V^2*f tăng vọt sau khi điện áp hết giảm được, và giới hạn tốc độ ánh sáng khiến tín hiệu không đi hết chip trong 1 chu kỳ 50 ps",
+      "Vì các hãng bán dẫn hết cát thạch anh để làm đế silicon kích thước 1,5 cm",
+      "Vì mắt người không nhìn kịp giao diện màn hình nếu CPU chạy trên 5 GHz",
+      "Vì hệ điều hành Windows và Linux bị giới hạn cứng không đếm được quá 4 tỷ nhịp mỗi giây"
+    ],
+    "correctAnswer": "Bức tường nhiệt do công suất P = alpha*C*V^2*f tăng vọt sau khi điện áp hết giảm được, và giới hạn tốc độ ánh sáng khiến tín hiệu không đi hết chip trong 1 chu kỳ 50 ps",
+    "explanation": "Điện áp V bị kẹt quanh ~0,8 đến 1,1 V do rò rỉ lượng tử làm tỷ lệ Dennard gãy, khiến tăng xung lên 20 GHz đốt >1.000 W/cm²; đồng thời 1 chu kỳ 50 ps quá ngắn để sóng điện đi qua toàn đế chip.",
+    "keyTakeawayVi": "Thất bại của xung nhịp 20 GHz đơn nhân không phải do thiếu ý tưởng kỹ thuật mà do nhiệt động lực học và điện từ học trên đế silicon.",
+    "exampleVi": "Sau năm 2004, xung nhịp CPU giữ ổn định quanh 3 đến 5 GHz nhưng số nhân tăng từ 1 lên hàng chục và hàng trăm nhân.",
+    "distractorRationales": {
+      "Vì các hãng bán dẫn hết cát thạch anh để làm đế silicon kích thước 1,5 cm": "Silicon là nguyên tố phổ biến thứ hai trong vỏ Trái Đất, hoàn toàn không thiếu nguồn nguyên liệu thô.",
+      "Vì mắt người không nhìn kịp giao diện màn hình nếu CPU chạy trên 5 GHz": "Tốc độ xung nhịp CPU phục vụ tính toán khoa học, trí tuệ nhân tạo và mô phỏng vật lý chứ không phụ thuộc tốc độ chớp mắt người.",
+      "Vì hệ điều hành Windows và Linux bị giới hạn cứng không đếm được quá 4 tỷ nhịp mỗi giây": "Phần mềm đếm thời gian bằng bộ đếm 64-bit, không hề bị chặn ở ngưỡng GHz."
+    },
+    "sourceId": "src-computer-history-transistor",
+    "assetId": "com-cpu-evolution"
+  },
+  {
+    "id": "quiz-wi-23-047-2",
+    "domainId": "dom-02",
+    "lessonId": "wi-23-047",
+    "conceptId": "con-02-06",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Tại sao nếu mật độ tỏa nhiệt của chip bị ép vượt ngưỡng vài trăm đến 1.000 W/cm², ngay cả hệ thống tản nhiệt chất lỏng thông thường cũng có nguy cơ mất khả năng giải nhiệt đột ngột?",
+    "options": [
+      "Bề mặt quá nóng tạo lớp đệm hơi cách nhiệt liên tục (hiệu ứng sôi màng Leidenfrost) ngăn chất lỏng tiếp xúc trực tiếp, đẩy nhiệt độ silicon vọt qua mức phá hủy",
+      "Nước làm mát bị đóng băng tức thì thành nước đá khi chạm vào silicon nóng",
+      "Nhiệt lượng cao làm toàn bộ electron biến mất khỏi mạng tinh thể silicon trong 1 nano giây",
+      "Lực hấp dẫn trên đế chip tăng lên đẩy bay chất lỏng ra khỏi ống dẫn"
+    ],
+    "correctAnswer": "Bề mặt quá nóng tạo lớp đệm hơi cách nhiệt liên tục (hiệu ứng sôi màng Leidenfrost) ngăn chất lỏng tiếp xúc trực tiếp, đẩy nhiệt độ silicon vọt qua mức phá hủy",
+    "explanation": "Vượt ngưỡng thông lượng nhiệt tới hạn (Critical Heat Flux), bọt hơi hợp nhất thành màng khí dẫn nhiệt cực kém phủ kín mặt tản nhiệt, gây ra sốc nhiệt phá hỏng bán dẫn.",
+    "keyTakeawayVi": "Tản nhiệt lỏng có giới hạn thông lượng tới hạn (CHF): vượt ngưỡng sôi màng, khả năng thoát nhiệt sụt giảm đột ngột làm cháy chip.",
+    "exampleVi": "Lò phản ứng hạt nhân thương mại chỉ thiết kế mật độ nhiệt thanh nhiên liệu quanh 100 đến 150 W/cm² để tránh vượt giới hạn sôi màng.",
+    "distractorRationales": {
+      "Nước làm mát bị đóng băng tức thì thành nước đá khi chạm vào silicon nóng": "Chip 1.000 W/cm² quá nóng làm chất lỏng sôi bốc hơi chứ không thể đóng băng.",
+      "Nhiệt lượng cao làm toàn bộ electron biến mất khỏi mạng tinh thể silicon trong 1 nano giây": "Nhiệt độ cao thực tế kích thích thêm quá nhiều hạt tải tự do (nhiệt độ nội tại) làm transistor mất khả năng khóa tắt dòng.",
+      "Lực hấp dẫn trên đế chip tăng lên đẩy bay chất lỏng ra khỏi ống dẫn": "Nhiệt tỏa trên chip không làm thay đổi hằng số hay trường hấp dẫn."
+    },
+    "sourceId": "src-wi-102",
+    "assetId": "diag-wi-161-leidenfrost-boiling-curve"
+  },
+  {
+    "id": "quiz-wi-23-047-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-047",
+    "conceptId": "con-20-05",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Ở xung nhịp 20 GHz (chu kỳ T = 50 pico giây), khoảng cách tối đa ánh sáng chân không đi được trong một nhịp đồng hồ là bao nhiêu, và tín hiệu trong điện môi trên chip (epsilon_r ~ 3,5) đi được cỡ bao nhiêu?",
+    "options": [
+      "Ánh sáng chân không chỉ đi được 1,5 cm trong 1 chu kỳ, còn sóng điện trong chip chỉ đạt tối đa ~8 mm (ngắn hơn bề ngang một con chip lớn)",
+      "Ánh sáng chân không đi được 150 mét và tín hiệu trong chip đi hết cả bảng mạch chủ 30 cm",
+      "Ánh sáng chân không đi được 1,5 milimet còn tín hiệu đồng đi nhanh hơn ánh sáng đạt 10 cm",
+      "Chu kỳ 50 ps dài tới mức ánh sáng đi xuyên qua hết Trái Đất trong một nhịp"
+    ],
+    "correctAnswer": "Ánh sáng chân không chỉ đi được 1,5 cm trong 1 chu kỳ, còn sóng điện trong chip chỉ đạt tối đa ~8 mm (ngắn hơn bề ngang một con chip lớn)",
+    "explanation": "d_vac = 3e8 m/s * 50e-12 s = 0,015 m = 1,5 cm. Trong điện môi epsilon_r = 3,5, v = c / sqrt(3,5) ~ 1,6e8 m/s -> d_chip = 1,6e8 * 50e-12 = 0,008 m = 8 mm.",
+    "keyTakeawayVi": "Ở tần số hàng chục gigahertz, kích thước vài milimet của vi mạch đã đủ lớn để độ trễ ánh sáng phá vỡ đồng bộ xung nhịp toàn cục.",
+    "exampleVi": "Đó là lý do các chip xử lý hiện đại chia nhỏ mạng đồng bộ xung nhịp cục bộ và thêm trễ đường truyền giữa các khu vực xa nhau trên đế.",
+    "distractorRationales": {
+      "Ánh sáng chân không đi được 150 mét và tín hiệu trong chip đi hết cả bảng mạch chủ 30 cm": "Nhầm chu kỳ 50 ps với 0,5 microgiây (500 ns) nên sai bậc độ lớn 10.000 lần.",
+      "Ánh sáng chân không đi được 1,5 milimet còn tín hiệu đồng đi nhanh hơn ánh sáng đạt 10 cm": "Không có tín hiệu vật lý nào truyền nhanh hơn tốc độ ánh sáng chân không c.",
+      "Chu kỳ 50 ps dài tới mức ánh sáng đi xuyên qua hết Trái Đất trong một nhịp": "Ánh sáng cần ~42 ms để đi hết đường kính Trái Đất, lớn hơn gần 1 tỷ lần chu kỳ 50 ps."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "com-cpu-evolution"
+  },
+  {
+    "id": "quiz-wi-23-048-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-048",
+    "conceptId": "con-20-02",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Trong công nghệ lưu trữ quang học thủy tinh thạch anh 5D, con số \"5D\" mô tả năm thông số vật lý nào dùng để mã hóa thông tin tại mỗi điểm khắc nano?",
+    "options": [
+      "Ba tọa độ không gian (x, y, z) trong khối thủy tinh cộng thêm hai thuộc tính lưỡng chiết quang học: góc hướng trục chậm và độ trễ pha (cường độ)",
+      "Năm màu sơn phát quang khác nhau phun lên mặt ngoài đĩa nhựa CD",
+      "Ba tọa độ không gian cộng thêm nhiệt độ nóng chảy và khối lượng của đầu đọc laser",
+      "Năm lớp giấy chống cháy ép chồng lên nhau bên trong một hộp chân không"
+    ],
+    "correctAnswer": "Ba tọa độ không gian (x, y, z) trong khối thủy tinh cộng thêm hai thuộc tính lưỡng chiết quang học: góc hướng trục chậm và độ trễ pha (cường độ)",
+    "explanation": "Xung laser femto giây khắc khe nano lưỡng chiết tại vị trí (x,y,z) sâu trong thạch anh với hướng phân cực và cường độ điều khiển được để tăng số bit mỗi voxel.",
+    "keyTakeawayVi": "Mã hóa 5D kết hợp vị trí 3D với góc phân cực và độ trễ quang học giúp nhồi tới ~360 TB vào một đĩa thạch anh nhỏ.",
+    "exampleVi": "Nhờ lớp đọc đa chiều bên trong thủy tinh SiO2, một đĩa 12 cm dư sức chứa toàn bộ kho sách văn bản nén ~150 triệu đầu sách của thế giới.",
+    "distractorRationales": {
+      "Năm màu sơn phát quang khác nhau phun lên mặt ngoài đĩa nhựa CD": "Đĩa nhựa polycarbonate và lớp mực hữu cơ phân hủy rất nhanh trong vài chục năm, không thể tồn tại hàng tỷ năm hay chịu 1.000 °C.",
+      "Ba tọa độ không gian cộng thêm nhiệt độ nóng chảy và khối lượng của đầu đọc laser": "Nhiệt độ nóng chảy và khối lượng đầu đọc không phải kênh mã hóa dữ liệu tại điểm voxel.",
+      "Năm lớp giấy chống cháy ép chồng lên nhau bên trong một hộp chân không": "Giấy có mật độ lưu trữ thấp hơn quang khắc nano hàng trăm triệu lần."
+    },
+    "sourceId": "src-openstax-physics-v3",
+    "assetId": "diag-wi-059-global-library-size"
+  },
+  {
+    "id": "quiz-wi-23-048-2",
+    "domainId": "dom-02",
+    "lessonId": "wi-23-048",
+    "conceptId": "con-02-12",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Ngay cả khi chiếc đĩa thủy tinh thạch anh 5D còn nguyên vẹn không trầy xước sau 10.000 năm, thách thức lớn nhất khiến thế hệ tương lai có nguy cơ vẫn không đọc được dữ liệu là gì?",
+    "options": [
+      "Thiếu hệ thống kính hiển vi phân cực đặc thù để đọc chiều lưỡng chiết và mất tài liệu giải mã cấu trúc tệp, thuật toán nén hay ngôn ngữ",
+      "Vì sau 10.000 năm thủy tinh thạch anh tự biến thành nước lỏng ở nhiệt độ 20 độ C",
+      "Vì tốc độ ánh sáng thay đổi làm tia laser đọc đĩa không còn khúc xạ được",
+      "Vì toàn bộ chữ viết khắc trong đĩa sẽ tự động xóa sạch nếu có người mở hộp nhìn vào"
+    ],
+    "correctAnswer": "Thiếu hệ thống kính hiển vi phân cực đặc thù để đọc chiều lưỡng chiết và mất tài liệu giải mã cấu trúc tệp, thuật toán nén hay ngôn ngữ",
+    "explanation": "Độ bền vật chất không đồng nghĩa với khả năng giải mã thông tin; thế hệ sau cần biết định dạng nén, bảng mã ký tự và quang học phân cực để phục hồi dữ liệu.",
+    "keyTakeawayVi": "Lưu trữ di sản ngàn năm luôn phải giải quyết cả độ bền vật lý lẫn bài toán \"Phiến đá Rosetta\" hướng dẫn cách đọc định dạng tệp.",
+    "exampleVi": "Các đĩa lưu trữ dài hạn thường khắc trực tiếp hình minh họa quang học và bảng định nghĩa bit nhị phân bằng mắt thường/kính hiển vi thường ở lớp bề mặt.",
+    "distractorRationales": {
+      "Vì sau 10.000 năm thủy tinh thạch anh tự biến thành nước lỏng ở nhiệt độ 20 độ C": "Thạch anh SiO2 cực kỳ trơ hóa học và rắn chắc qua hàng tỷ năm lịch sử địa chất.",
+      "Vì tốc độ ánh sáng thay đổi làm tia laser đọc đĩa không còn khúc xạ được": "Các hằng số vật lý cơ bản như c và chiết suất thạch anh bất biến theo thời gian.",
+      "Vì toàn bộ chữ viết khắc trong đĩa sẽ tự động xóa sạch nếu có người mở hộp nhìn vào": "Chiếu ánh sáng thông thường công suất thấp không thể làm tan chảy cấu trúc nano SiO2."
+    },
+    "sourceId": "src-wi-43",
+    "assetId": "phy-prism-dispersion"
+  },
+  {
+    "id": "quiz-wi-23-048-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-048",
+    "conceptId": "con-20-21",
+    "format": "chart_reading",
+    "difficulty": "deep",
+    "skillTested": "interpretation",
+    "prompt": "Theo sơ đồ đối chiếu quy mô lưu trữ thư viện nhân loại (diag-wi-059), tổng dung lượng văn bản số thuần nén của ~150 triệu đầu sách trên thế giới khoảng bao nhiêu, và nó chiếm bao nhiêu phần của một đĩa 5D Quartz 360 TB?",
+    "options": [
+      "Dưới ~100 đến 150 TB (trung bình ~0,5 đến 1 MB/cuốn), chiếm chưa đến một nửa dung lượng của duy nhất 1 đĩa 5D Quartz 360 TB",
+      "Khoảng 360 triệu TB nên phải cần ít nhất 1 triệu đĩa thủy tinh 5D mới chứa hết phần văn bản thuần",
+      "Chỉ khoảng 100 KB nên nằm gọn trên một đĩa mềm 1,44 MB cổ điển",
+      "Khoảng 100 zettabyte ngang toàn bộ video 4K trên mạng Internet ngày nay"
+    ],
+    "correctAnswer": "Dưới ~100 đến 150 TB (trung bình ~0,5 đến 1 MB/cuốn), chiếm chưa đến một nửa dung lượng của duy nhất 1 đĩa 5D Quartz 360 TB",
+    "explanation": "150 triệu cuốn x 0,5 đến 1 MB văn bản nén = 75 đến 150 TB; một đĩa thạch anh 5D dung lượng 360 TB chứa thoải mái toàn bộ kho văn bản này vẫn còn thừa hơn nửa dung lượng.",
+    "keyTakeawayVi": "Văn bản thuần túy nén cực gọn (~75 đến 150 TB cho cả 150 triệu đầu sách), khác hẳn ảnh quét cổ và video vốn lớn hơn hàng nghìn lần.",
+    "exampleVi": "Sơ đồ nhấn mạnh hình ảnh, video và bản scan giữ nét chữ cổ mới là thứ khiến kho lưu trữ phình lên hàng chục petabyte hay exabyte.",
+    "distractorRationales": {
+      "Khoảng 360 triệu TB nên phải cần ít nhất 1 triệu đĩa thủy tinh 5D mới chứa hết phần văn bản thuần": "Nhầm dung lượng văn bản thuần (tối đa ~100 TB) với kho ảnh quét/video toàn cầu.",
+      "Chỉ khoảng 100 KB nên nằm gọn trên một đĩa mềm 1,44 MB cổ điển": "100 KB chỉ chứa nổi một truyện ngắn hoặc khoảng vài chục trang sách, không thể chứa 150 triệu cuốn sách.",
+      "Khoảng 100 zettabyte ngang toàn bộ video 4K trên mạng Internet ngày nay": "Sơ đồ phân biệt rõ văn bản thuần dưới 100 TB nhỏ hơn hàng nghìn lần so với dữ liệu hình ảnh và video."
+    },
+    "sourceId": "src-v12-12",
+    "assetId": "diag-wi-059-global-library-size"
+  },
+  {
+    "id": "quiz-wi-23-049-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-049",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Nếu bỏ giao thức BGP phân tán để giao toàn bộ bảng định tuyến Internet cho duy nhất một máy chủ trung tâm, ưu điểm lớn nhất và rủi ro chí mạng nhất lần lượt là gì?",
+    "options": [
+      "Ngăn chặn được tình trạng nhà mạng tự rao nhầm hoặc cướp đường định tuyến (BGP hijacking), nhưng tạo ra điểm lỗi đơn (SPOF) làm tê liệt toàn cầu hoặc vùng cô lập khi mất kết nối tới trung tâm",
+      "Tăng gấp đôi tốc độ ánh sáng trong cáp quang nhưng làm tăng gấp đôi giá tiền mua tên miền",
+      "Loại bỏ nhu cầu dùng dây cáp quang biển nhưng làm mất khả năng gửi email văn bản",
+      "Cho phép mọi máy tính dùng chung một địa chỉ IP duy nhất mà không gây xung đột"
+    ],
+    "correctAnswer": "Ngăn chặn được tình trạng nhà mạng tự rao nhầm hoặc cướp đường định tuyến (BGP hijacking), nhưng tạo ra điểm lỗi đơn (SPOF) làm tê liệt toàn cầu hoặc vùng cô lập khi mất kết nối tới trung tâm",
+    "explanation": "Máy chủ trung tâm đóng vai trò nguồn chân lý duy nhất chặn được rao khống tiền tố IP, nhưng biến toàn bộ mạng lưới toàn cầu thành phụ thuộc vào một đầu mối dễ đứt gãy khi chia cắt.",
+    "keyTakeawayVi": "Kiến trúc tập trung giải quyết bài toán kiểm soát sai sót cục bộ nhưng đánh mất khả năng tự chữa lành phân tán cốt lõi của Internet.",
+    "exampleVi": "Trong thực tế, BGP được giữ nguyên tính phân tán và gắn thêm chữ ký mật mã RPKI để vừa chống cướp tuyến vừa không có điểm lỗi đơn.",
+    "distractorRationales": {
+      "Tăng gấp đôi tốc độ ánh sáng trong cáp quang nhưng làm tăng gấp đôi giá tiền mua tên miền": "Giao thức định tuyến chỉ quyết định bảng đường đi của gói tin, không thay đổi tốc độ ánh sáng hay hệ thống giá tên miền DNS.",
+      "Loại bỏ nhu cầu dùng dây cáp quang biển nhưng làm mất khả năng gửi email văn bản": "Hạ tầng truyền dẫn vật lý vẫn cần cáp quang biển bất kể định tuyến tập trung hay phân tán.",
+      "Cho phép mọi máy tính dùng chung một địa chỉ IP duy nhất mà không gây xung đột": "Định danh địa chỉ IP duy nhất (hoặc NAT/Anycast theo quy ước) vẫn bắt buộc để phân phát gói tin tới đúng đích."
+    },
+    "sourceId": "src-v12-58",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-049-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-049",
+    "conceptId": "con-20-26",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong kịch bản toàn bộ Internet chỉ hỏi đường từ một máy chủ điều khiển trung tâm (hoặc cụm đồng thuận Raft toàn cầu), điều gì xảy ra với một châu lục khi đứt cáp biển làm vùng đó bị cô lập khỏi máy chủ trung tâm?",
+    "options": [
+      "Dù bên trong châu lục vẫn còn cáp nối giữa các thành phố, các router bị cô lập không thể cập nhật tuyến đường mới khi có thay đổi cục bộ vì mất liên lạc với trung tâm hoặc thiếu đa số phiếu đồng thuận",
+      "Các router tự động bật trí tuệ nhân tạo biến đường dây điện lực thành cáp quang tốc độ 1 Tbps",
+      "Mạng nội địa bên trong châu lục đó chạy nhanh hơn gấp 100 lần vì không cần định tuyến",
+      "Máy chủ trung tâm gửi gói tin qua sóng siêu âm xuyên qua tâm Trái Đất trong 1 nano giây"
+    ],
+    "correctAnswer": "Dù bên trong châu lục vẫn còn cáp nối giữa các thành phố, các router bị cô lập không thể cập nhật tuyến đường mới khi có thay đổi cục bộ vì mất liên lạc với trung tâm hoặc thiếu đa số phiếu đồng thuận",
+    "explanation": "Theo định lý CAP, khi phân tách mạng xảy ra, hệ điều khiển nhất quán tập trung buộc phần thiểu số bị cô lập ngừng mọi cập nhật mới; đồng thời vướng vòng lặp khởi động (phải có đường đi trước mới hỏi được đường đi).",
+    "keyTakeawayVi": "Giao thức phân tán BGP cho phép bất kỳ cụm mạng nào còn nối với nhau đều tự hội tụ bảng định tuyến độc lập khi phần còn lại của thế giới bị cắt đứt.",
+    "exampleVi": "Nhờ BGP phân tán, khi đứt cáp ngầm đi quốc tế, các trang web và dịch vụ ngân hàng đặt trong nước vẫn định tuyến bình thường qua các điểm trung chuyển nội địa (IXP).",
+    "distractorRationales": {
+      "Các router tự động bật trí tuệ nhân tạo biến đường dây điện lực thành cáp quang tốc độ 1 Tbps": "Không có cơ chế định tuyến nào biến đổi được vật liệu dây dẫn điện thành cáp quang.",
+      "Mạng nội địa bên trong châu lục đó chạy nhanh hơn gấp 100 lần vì không cần định tuyến": "Nếu thiếu bảng định tuyến cập nhật khi sự cố nội vùng xảy ra, gói tin sẽ rơi vào vòng lặp vô tận hoặc bị vứt bỏ (blackhole).",
+      "Máy chủ trung tâm gửi gói tin qua sóng siêu âm xuyên qua tâm Trái Đất trong 1 nano giây": "Sóng siêu âm không truyền qua chất lỏng nhân ngoài và nhanh chậm theo tốc độ âm thanh (~vài km/s), hoàn toàn không thay thế được mạng dữ liệu."
+    },
+    "sourceId": "src-v12-59",
+    "assetId": "diag-v12-20-tcp-packets"
+  },
+  {
+    "id": "quiz-wi-23-049-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-049",
+    "conceptId": "con-20-17",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Thế giới thực tế đã chọn giải pháp kỹ thuật nào để khắc phục lỗi cướp đường định tuyến BGP hijacking mà không cần từ bỏ tính chất phân tán của hơn 75.000 mạng tự trị?",
+    "options": [
+      "Triển khai hạ tầng khóa công khai tài nguyên RPKI (ký số ROA xác thực chủ sở hữu dải IP) để mọi router tự động lọc bỏ các thông báo BGP giả mạo tại chỗ",
+      "Cấm toàn bộ các nhà mạng kết nối trực tiếp với nhau và chuyển sang truyền thư bằng vệ tinh địa tĩnh",
+      "Xóa bỏ toàn bộ giao thức IP và quay về đánh số điện thoại quay tay thủ công",
+      "Tắt cơ chế kiểm tra đường dẫn AS-PATH để mọi router nhận bất kỳ gói tin nào không cần định tuyến"
+    ],
+    "correctAnswer": "Triển khai hạ tầng khóa công khai tài nguyên RPKI (ký số ROA xác thực chủ sở hữu dải IP) để mọi router tự động lọc bỏ các thông báo BGP giả mạo tại chỗ",
+    "explanation": "RPKI sử dụng mật mã khóa công khai để nhà quản lý IP ký chứng thư ROA (Route Origin Authorization) xác định AS nào được phép rao tiền tố nào, giúp chặn đường rao giả ngay tại router nhận.",
+    "keyTakeawayVi": "Xác thực mật mã RPKI trên nền BGP giữ được cả tính tự trị phân tán lẫn khả năng chặn đứng lỗi rao nhầm tiền tố IP.",
+    "exampleVi": "Ngày nay hàng loạt nhà mạng lớn và điểm trung chuyển IXP tự động hủy bỏ (drop invalid) mọi tuyến BGP không khớp chữ ký RPKI.",
+    "distractorRationales": {
+      "Cấm toàn bộ các nhà mạng kết nối trực tiếp với nhau và chuyển sang truyền thư bằng vệ tinh địa tĩnh": "Vệ tinh địa tĩnh có độ trễ rất cao (>500 ms) và không thể thay thế hạ tầng ngang hàng Internet.",
+      "Xóa bỏ toàn bộ giao thức IP và quay về đánh số điện thoại quay tay thủ công": "Chuyển mạch kênh thoại thủ công không thể vận hành mạng dữ liệu chuyển mạch gói toàn cầu.",
+      "Tắt cơ chế kiểm tra đường dẫn AS-PATH để mọi router nhận bất kỳ gói tin nào không cần định tuyến": "Tắt kiểm tra AS-PATH còn tạo ngay vòng lặp định tuyến vô tận làm sập mạng tức thì."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "diag-20-internet-packets"
+  },
+  {
+    "id": "quiz-wi-23-050-1",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-050",
+    "conceptId": "con-20-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Vì sao ở các tuyến liên lục địa rất dài (>4.000 km), đường truyền laser giữa các vệ tinh quỹ đạo thấp LEO lại có thể đạt độ trễ thấp hơn cả cáp quang biển thẳng tắp?",
+    "options": [
+      "Ánh sáng truyền trong chân không đạt ~299.792 km/s, nhanh hơn khoảng 47% so với tốc độ ~204.000 km/s trong lõi thủy tinh sợi quang (n ~ 1,47)",
+      "Vì vệ tinh LEO bay sâu hơn đáy đại dương nên đường đi ngắn hơn tâm Trái Đất",
+      "Vì sóng vô tuyến từ vệ tinh di chuyển nhanh gấp 10 lần tốc độ ánh sáng chân không",
+      "Vì vệ tinh LEO sử dụng đường hầm lượng tử bỏ qua hoàn toàn khoảng cách địa lý"
+    ],
+    "correctAnswer": "Ánh sáng truyền trong chân không đạt ~299.792 km/s, nhanh hơn khoảng 47% so với tốc độ ~204.000 km/s trong lõi thủy tinh sợi quang (n ~ 1,47)",
+    "explanation": "Chiết suất thủy tinh n ~ 1,47 làm tốc độ ánh sáng trong sợi quang tụt xuống c/n ~ 204.000 km/s; khi quãng đường vượt ~3.500 đến 4.000 km, lợi thế 47% tốc độ của chân không bù thừa quãng đường bay lên quỹ đạo 550 km.",
+    "keyTakeawayVi": "Tốc độ ánh sáng trong chân không nhanh hơn trong thủy tinh cáp quang ~47% giúp LEO thắng về ping trên những tuyến cực xa.",
+    "exampleVi": "Sơ đồ diag-wi-049 minh họa rõ tốc độ cáp quang ~204.000 km/s (chậm hơn chân không ~31%) so với ~300.000 km/s của vệ tinh LEO.",
+    "distractorRationales": {
+      "Vì vệ tinh LEO bay sâu hơn đáy đại dương nên đường đi ngắn hơn tâm Trái Đất": "Vệ tinh bay cao 550 km trên quỹ đạo nên quãng đường hình học dài hơn mặt đất chứ không ngắn hơn.",
+      "Vì sóng vô tuyến từ vệ tinh di chuyển nhanh gấp 10 lần tốc độ ánh sáng chân không": "Sóng vô tuyến và ánh sáng đều là sóng điện từ bị chặn trần nghiêm ngặt tại c = 299.792 km/s.",
+      "Vì vệ tinh LEO sử dụng đường hầm lượng tử bỏ qua hoàn toàn khoảng cách địa lý": "Vướng víu lượng tử không truyền thông tin nhanh hơn ánh sáng theo định lý no-communication."
+    },
+    "sourceId": "src-wi-29",
+    "assetId": "diag-wi-049-light-latency"
+  },
+  {
+    "id": "quiz-wi-23-050-2",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-050",
+    "conceptId": "con-20-18",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Dù có lợi thế độ trễ ở cự ly rất xa, vì sao chòm sao hàng chục nghìn vệ tinh quỹ đạo thấp LEO vẫn không thể thay thế cáp quang biển để gánh lưu lượng Internet toàn cầu?",
+    "options": [
+      "Tổng băng thông phổ vô tuyến hữu hạn phải chia sẻ trên mỗi vùng đô thị nhỏ hơn hàng nghìn lần so với hàng trăm tuyến cáp quang biển tải 200 đến 400 Tbps mỗi tuyến",
+      "Vì vệ tinh LEO chỉ truyền được duy nhất các tệp văn bản ASCII, không truyền được hình ảnh",
+      "Vì cáp quang biển tự sản xuất điện năng cung cấp cho toàn bộ thành phố ven biển",
+      "Vì sau 24 giờ hoạt động mọi vệ tinh LEO tự động rơi khỏi quỹ đạo xuống biển"
+    ],
+    "correctAnswer": "Tổng băng thông phổ vô tuyến hữu hạn phải chia sẻ trên mỗi vùng đô thị nhỏ hơn hàng nghìn lần so với hàng trăm tuyến cáp quang biển tải 200 đến 400 Tbps mỗi tuyến",
+    "explanation": "Tại mọi thời điểm, chỉ vài phần trăm vệ tinh trong chòm sao nằm ngay trên một thành phố lớn, chia chung phổ vô tuyến Ku/Ka và bị suy hao do mưa, thua xa mật độ tập trung hàng trăm Tbps của một sợi cáp ngầm.",
+    "keyTakeawayVi": "Cáp quang thắng tuyệt đối về tổng dung lượng tập trung và tính ổn định trước thời tiết, gánh >98% dữ liệu liên lục địa.",
+    "exampleVi": "Ngay cả 10.000 vệ tinh bay quanh Trái Đất cũng dành phần lớn thời gian bay qua đại dương vắng người thay vì tụ lại trên một trung tâm dữ liệu.",
+    "distractorRationales": {
+      "Vì vệ tinh LEO chỉ truyền được duy nhất các tệp văn bản ASCII, không truyền được hình ảnh": "Internet vệ tinh truyền mọi loại gói tin IP bình thường gồm cả video trực tuyến.",
+      "Vì cáp quang biển tự sản xuất điện năng cung cấp cho toàn bộ thành phố ven biển": "Trái lại, cáp quang biển cần cấp nguồn điện một chiều cao áp từ trạm bờ cho các bộ khuếch đại quang dọc đáy biển.",
+      "Vì sau 24 giờ hoạt động mọi vệ tinh LEO tự động rơi khỏi quỹ đạo xuống biển": "Vệ tinh LEO ở độ cao ~550 km hoạt động liên tục khoảng 5 đến 7 năm trước khi hết nhiên liệu điều chỉnh quỹ đạo."
+    },
+    "sourceId": "src-rfc-ietf",
+    "assetId": "com-fiber-optic"
+  },
+  {
+    "id": "quiz-wi-23-050-3",
+    "domainId": "dom-20",
+    "lessonId": "wi-23-050",
+    "conceptId": "con-20-17",
+    "format": "simulation_prediction",
+    "difficulty": "deep",
+    "skillTested": "interpretation",
+    "prompt": "Trong mô phỏng Truyền gói tin mạng (sim-56) với tốc độ ánh sáng trong sợi cáp quang là 200.000 km/s, khi thiết lập khoảng cách 5.000 km, băng thông 50 Mbps và tỷ lệ mất gói 2% (gói 1.500 byte), các chỉ số đầu ra nào đúng?",
+    "options": [
+      "Độ trễ lan truyền một chiều là 25,0 ms, độ trễ truyền gói 1.500 B là 0,240 ms và thông lượng hiệu dụng tụt xuống 45,0 Mbps",
+      "Độ trễ lan truyền giảm về 0,0 ms nhờ tăng băng thông lên 50 Mbps và thông lượng hiệu dụng tăng lên 100 Mbps",
+      "Độ trễ lan truyền là 250,0 ms và độ trễ truyền gói là 24,0 ms",
+      "Mất gói 2% làm thông lượng giữ nguyên 50,0 Mbps vì cáp quang bỏ qua mất gói"
+    ],
+    "correctAnswer": "Độ trễ lan truyền một chiều là 25,0 ms, độ trễ truyền gói 1.500 B là 0,240 ms và thông lượng hiệu dụng tụt xuống 45,0 Mbps",
+    "explanation": "Theo công thức trong sim-56: propDelayMs = (5000 / 200000) * 1000 = 25,0 ms; txDelayMs = (1500 * 8 / 50e6) * 1000 = 0,240 ms; effectiveThroughput = 50 * (1-2/20) = 45,0 Mbps.",
+    "keyTakeawayVi": "Tăng băng thông chỉ rút ngắn độ trễ đẩy gói lên dây (0,240 ms), không thể xóa bỏ độ trễ lan truyền vật lý (25,0 ms) và rất nhạy với mất gói.",
+    "exampleVi": "Nếu kết nối vệ tinh trong bão mưa bị rớt gói nặng hơn, giao thức TCP thu hẹp cửa sổ gửi làm thông lượng thực còn sụt mạnh hơn nữa.",
+    "distractorRationales": {
+      "Độ trễ lan truyền giảm về 0,0 ms nhờ tăng băng thông lên 50 Mbps và thông lượng hiệu dụng tăng lên 100 Mbps": "Băng thông (lượng nước qua ống) không làm tốc độ ánh sáng (vận tốc dòng chảy) nhanh hơn để triệt tiêu độ trễ lan truyền.",
+      "Độ trễ lan truyền là 250,0 ms và độ trễ truyền gói là 24,0 ms": "Sai bậc lũy thừa 10 lần khi quy đổi giây sang mili giây: 5000 / 200000 = 0,025 s = 25,0 ms.",
+      "Mất gói 2% làm thông lượng giữ nguyên 50,0 Mbps vì cáp quang bỏ qua mất gói": "Trong sim-56, effectiveThroughput = bandwidthMbps * max(0.1, 1-lossPct/20), tức 2% mất gói kéo hiệu dụng xuống còn 90% = 45,0 Mbps."
+    },
+    "sourceId": "src-wi-29",
+    "assetId": "diag-wi-049-light-latency",
+    "simulationId": "sim-56"
+  }
+]

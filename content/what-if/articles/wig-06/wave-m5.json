@@ -1,0 +1,1741 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-041",
+    "slug": "neu-phong-to-kim-khau-thanh-cot-thep-500-kg-giu-nguyen-mui-nhon",
+    "question": "Nếu phóng to một chiếc kim khâu thép thành cột nặng 500 kg nhưng vẫn giữ nguyên bán kính đầu mũi nhọn ~20 micromet, nó đâm xuyên sàn bê tông hay bẹp gãy ngay?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-22"
+    ],
+    "feasibilityCategory": "C",
+    "feasibilityLabelVi": "C · Thí nghiệm tưởng tượng cơ học vật liệu chứng minh giới hạn chảy kim loại và quy luật bình phương-lập phương",
+    "hypothesisSummary": "Chế tạo một chiếc kim khâu khổng lồ bằng thép hợp kim nặng 500 kg dựng thẳng mũi nhọn xuống nền bê tông cốt thép, giữ nguyên bán kính cong đỉnh mũi r_tip = 20 um như kim thật.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Toàn bộ 500 kg dồn lên diện tích đầu mũi 20 um sẽ tạo áp suất cực đại ~3,9 TPa vượt xa độ bền nén ~2 GPa của thép, làm mũi nhọn bẹp chùn biến dạng ngay tức thì?",
+        "verdictVi": "Đúng: trước khi kịp cắm sâu như kim may trên vải, đầu mũi 20 um lập tức chảy dẻo bẹp đầu cho đến khi diện tích tiếp xúc mở rộng tới mức chịu nổi tải.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nhờ thép cứng hơn bê tông nhiều lần, đầu mũi 20 um sẽ giữ nguyên hình dáng nguyên vẹn và đâm thủng sàn bê tông xuống đất?",
+        "verdictVi": "Sai: thép không giữ được hình dáng trước áp suất hàng nghìn gigapascal; quy luật bình phương-lập phương ở sim-wi-06 làm trọng lượng tăng nhanh hơn tiết diện chịu lực.",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu thu nhỏ lại quy mô cột dài mảnh đứng mũi nhọn, phần đỉnh thép chùn ra ở độ cao vài milimet kết hợp mô-men lệch tâm còn có thể gây uốn oằn gãy cột?",
+        "verdictVi": "Đúng: bê tông dưới mũi bị nghiền lõm cục bộ trong khi phần đầu kim chùn phẳng rộng ra và mất ổn định nghiêng đổ ngang.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Tăng trọng lượng kết cấu thép lên 500 kg (F = 4.905 N) nhưng giữ nguyên bán kính đầu mũi tiếp xúc nhỏ ở cấp độ 20 micromet."
+      ],
+      "unchanged": [
+        "Giữ nguyên giới hạn chảy nén của thép hợp kim (~1,5 đến 2,0 GPa), cường độ nén bê tông (~30 đến 50 MPa) và trọng trường g = 9,81 m/s^2."
+      ],
+      "parameters": [
+        {
+          "name": "Diện tích tiếp xúc danh nghĩa ở bán kính mũi 20 um",
+          "symbol": "A_tip",
+          "value": "1,257 x 10^-9",
+          "unit": "m^2",
+          "basis": "derived",
+          "sourceId": "src-openstax-physics",
+          "uncertainty": "tính theo pi r_tip^2 cho chỏm cầu mũi kim sắc"
+        },
+        {
+          "name": "Ứng suất nén danh nghĩa ở đỉnh mũi 20 um dưới tải 500 kg",
+          "symbol": "sigma_tip",
+          "value": "~ 3.900",
+          "unit": "GPa (3,9 TPa)",
+          "basis": "derived",
+          "sourceId": "src-wi-113",
+          "uncertainty": "cao hơn giới hạn chảy thép ~2 GPa gần 2.000 lần!"
+        },
+        {
+          "name": "Hệ số quá tải ứng suất khi phóng đại đồng dạng 3 lần trong sim-wi-06",
+          "symbol": "sigma/sigma_0",
+          "value": "3,00x",
+          "unit": "lần (trọng lượng 27,0x / tiết diện 9,0x)",
+          "basis": "derived",
+          "sourceId": "src-openstax-physics",
+          "uncertainty": "cho thấy mọi vật thể phóng đại kích thước đều suy giảm tỷ lệ an toàn cơ học"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định nghĩa ứng suất nén tiếp xúc Hertz-Cauchy: sigma = F / A",
+      "Tiêu chuẩn chảy dẻo kim loại von Mises / Tresca khi sigma >= sigma_yield (~2 GPa)",
+      "Quy luật bình phương-lập phương (sim-wi-06): trọng lượng tăng L^3 nhanh hơn tiết diện L^2"
+    ],
+    "shortAnswer": "Đầu mũi thép nhọn 20 um sẽ BẸP DÚM tức thì ngay khoảnh khắc vừa đặt tải 500 kg lên sàn bê tông, chứ không thể giữ nguyên độ sắc để đâm xuyên xuống lòng đất. Dồn lực 4.905 N lên diện tích chỉ 1,26 phần tỷ m^2 sinh ra ứng suất danh nghĩa ~3.900 GPa, vượt xa giới hạn bền nén của thép hợp kim (~2 GPa) gần 2.000 lần.\n\nVật lý tiếp xúc buộc cả mũi thép chảy dẻo chùn bẹt xuống và mặt bê tông vỡ vụn cục bộ cho tới khi bề rộng tiếp xúc nở ra cỡ ~1 mm, giảm ứng suất xuống cân bằng vật liệu. Kể cả phóng to đồng dạng vừa phải như hệ số 3x ở sim-wi-06, ứng suất kết cấu đã tăng 3,00 lần do trọng lượng tăng 27,0x so với tiết diện 9,0x.",
+    "quickLayer": "Một chiếc kim khâu nhỏ xíu lướt nhẹ qua vải dày nhờ lực ấn ngón tay dồn vào đầu mũi chỉ rộng vài phần trăm milimet. Vậy nếu đúc một chiếc kim bằng thép khổng lồ nặng nửa tấn nhưng giữ đầu mũi sắc bén y như chiếc kim may, sức nặng khủng khiếp ấy có biến nó thành mũi khoan xuyên thẳng xuống nền nhà không?\n\nCâu trả lời nằm ở giới hạn chịu đựng của chính các nguyên tử thép. Ở đầu mũi rộng 20 micromet, chỉ vài milimet thép trên đỉnh hoàn toàn không đỡ nổi sức nặng 500 kg đè xuống từ phía trên, khiến đầu mũi bẹp bẹt ngay tích tắc chạm sàn trước khi khối thép nghiêng đổ.",
+    "exploreLayer": {
+      "intuition": "Hãy hình dung bạn chống cả chiếc ô tô nặng 1 tấn lên đúng đầu ngọn của một chiếc bút chì gỗ: đầu than chì không thể giữ nguyên điểm nhọn nửa milimet để xuyên thủng mặt đường nhựa, mà gãy vụn đầu ngay tắp lự cho tới khi phần thân gỗ dày phía trên đỡ lấy trọng lượng.\n\nĐầu mũi thép 20 micromet dưới tải 500 kg cũng chịu cảnh tương tự: liên kết tinh thể kim loại ở đỉnh mũi bị nghiền chảy trước cả khi thép kịp đi sâu.",
+      "mechanism": "Ở bất kỳ kích thước L nào, khối lượng vật đồng chất tỷ lệ với thể tích L^3 (trong sim-wi-06 phóng to 3 lần làm trọng lượng nhảy vọt 27,0x), còn tiết diện chịu lực tại một lát cắt lại chỉ tăng theo L^2 (9,0x ở sim-wi-06), đẩy ứng suất tự trọng tăng tuyến tính 3,00x. Khi lại cố tình giữ nguyên bán kính đầu mũi r_tip = 20 um không phóng to theo, diện tích chịu lực bị thu hẹp thê thảm còn 1,257 x 10^-9 m^2.\n\nLực nén 4.905 N sinh ứng suất danh nghĩa gần 3,9 TPa (~3.900 GPa), gấp ~2.000 lần giới hạn chảy của thép tốt (~1,5 đến 2 GPa) và gấp ~80.000 lần độ bền bê tông! Cả hai vật liệu lập tức biến dạng dẻo và nghiền nát vùng tiếp xúc để mở rộng diện tích đỡ lên ít nhất ~2,5 x 10^-6 m^2 (bán kính chùn ~0,9 mm với thép, hay ~1 cm với bê tông vỡ vụn cục bộ), khiến đầu kim mất sạch hình dáng sắc nhọn và dễ uốn gãy lệch tâm.",
+      "consequences": "Hiệu ứng chảy dẻo giới hạn đầu mũi lý giải tại sao không một công trình, máy búa ép hay mũi tàu khoan địa chất nào làm mũi nhọn tuyệt đối cho tải trọng hàng trăm tấn mà phải bo cong đầu mũi hợp lý để phân tán ứng suất dưới ngưỡng chảy của hợp kim cacbua vonfram.\n\nĐồng thời, quy luật bình phương-lập phương này chi phối toàn bộ thiết kế chân cầu, thân tàu và bộ xương động vật: voi có chân trụ thô dày hơn hẳn chân mảnh khảnh của linh dương dù cùng là động vật có vú.",
+      "surprisingFinding": "Nếu lấy 3.900 GPa làm mốc, áp suất cực đại ngay tại mũi 20 um còn lớn hơn cả áp suất ~360 GPa tại tâm nhân sắt đặc của Trái Đất, nên nguyên tử thép tại đó không bao giờ đứng yên mà chảy ngang ra ngay lập tức!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi lực nén tĩnh của khối thép khối lượng $M = 500\\text{ kg}$ là $F = M g = 500\\times 9{,}81 = 4.905\\text{ N}$. Nếu phần đỉnh hình nón có bán kính chỏm cầu $r_0 = 20\\,\\mu\\text{m} = 2\\times 10^{-5}\\text{ m}$, diện tích tiếp xúc hình chiếu ngang ban đầu là:\n\n$$A_0 = \\pi\\,r_0^2 = \\pi\\,(2\\times 10^{-5})^2 \\approx 1{,}257\\times 10^{-9}\\text{ m}^2$$\n\nỨng suất danh nghĩa $\\sigma_0 = F / A_0 \\approx 3{,}90\\times 10^{12}\\text{ Pa} = 3.900\\text{ GPa}$. Đối với thép cường độ siêu cao có giới hạn chảy $\\sigma_y \\approx 2\\text{ GPa}$ (độ cứng vết lõm $\\approx 3\\sigma_y \\approx 6\\text{ GPa}$), vật liệu đạt ngưỡng chảy dẻo ngay tại tải trọng mới đạt $F_y = 6\\times 10^9 \\times 1{,}257\\times 10^{-9} \\approx 7{,}5\\text{ N}$ (chỉ $0{,}77\\text{ kg}$!).\n\nPhần còn lại của khối 500 kg tiếp tục ép đầu chỏm thép bẹp phẳng thành bán kính tiếp xúc $r_{\\text{flat}}$ thỏa mãn $F / (\\pi r_{\\text{flat}}^2) \\le 3\\sigma_y \\approx 6\\text{ GPa}$:\n\n$$r_{\\text{flat}} \\ge \\sqrt{\\frac{4.905}{\\pi\\times 6\\times 10^9}} \\approx 5{,}1\\times 10^{-4}\\text{ m} = 0{,}51\\text{ mm}$$\n\n(và nếu ứng suất giới hạn nén đơn trục là $2\\text{ GPa}$ thì $r_{\\text{flat}} \\approx 0{,}88\\text{ mm}$, tức đường kính mũi chùn lên gần $1{,}8\\text{ mm}$, gấp 44 lần ban đầu!). Xét thêm quy luật đồng dạng ở `sim-wi-06`: khi nhân kích thước $k = 3$, trọng lượng tăng $k^3 = 27{,}0\\text{x}$, diện tích mặt cắt tăng $k^2 = 9{,}0\\text{x}$, khiến ứng suất tĩnh tự thân tăng $3{,}00\\text{x}$.",
+      "sensitivityAndEdgeCases": "Nếu hạ khối 500 kg rơi tự do từ độ cao vài met thay vì đặt tĩnh, xung lực va chạm tức thời còn khuếch đại tải trọng gấp 10 đến 50 lần, làm vỡ giòn mảnh thép đầu mũi hoặc nứt toác bề mặt bê tông phía dưới nếu góc nón đủ tù (>30°).",
+      "alternativeScenarios": [
+        "Kịch bản A (Mở góc nón kim thành khối chùy góc tù 60° bằng hợp kim vonfram cacbua siêu cứng): Không bị uốn gãy thân; mặt bê tông dưới mũi bị vỡ nát vụn xuống vài cm cho tới khi diện tích đỡ bê tông đạt ~1 cm^2.",
+        "Kịch bản B (Thu nhỏ kích thước toàn bộ theo đúng tỷ lệ kim may 0,5 g): Đầu mũi 20 um chỉ chịu ~0,005 N -> ứng suất ~4 MPa (<0,2% giới hạn chảy), giữ nguyên độ sắc bén qua hàng nghìn mũi khâu."
+      ],
+      "limitations": "Mô hình tĩnh bỏ qua cơ chế hóa bền biến dạng nguội của kim loại khi chảy dẻo và độ nứt giòn cục bộ của cốt liệu đá trong bê tông."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-041",
+      "title": "Tính ứng suất đầu mũi 20 um dưới tải 500 kg và đối chiếu sim-wi-06",
+      "modelType": "scaling",
+      "formulaLatex": "\\sigma_0 = \\frac{M g}{\\pi r_0^2} \\quad ; \\quad r_{\\text{flat}} \\ge \\sqrt{\\frac{M g}{\\pi\\,\\sigma_{\\text{limit}}}}",
+      "steps": [
+        {
+          "label": "Tính ứng suất danh nghĩa nếu giữ mũi 20 um dưới tải 500 kg (4.905 N)",
+          "expression": "sigma_0 = 4.905 N / (pi x (2e-5 m)^2)",
+          "result": "~ 3.900 GPa (~3,9 TPa)",
+          "note": "Gấp ~1.950 lần giới hạn bền nén ~2 GPa của thép tốt"
+        },
+        {
+          "label": "Tính bán kính chùn phẳng tối thiểu khi mũi thép chảy dẻo đạt cân bằng",
+          "expression": "r_flat = sqrt(4.905 / (pi x 2e9 Pa))",
+          "result": "~ 0,88 mm (bẹp rộng gấp 44 lần so với 20 um ban đầu!)",
+          "note": "Quá trình chảy dẻo xảy ra ngay từ kg đầu tiên đặt lên mũi"
+        },
+        {
+          "label": "Đối chiếu quy luật phóng đại ở sim-wi-06 (scaleFactor = 3)",
+          "expression": "Weight = 3^3 = 27,0x ; Area = 3^2 = 9,0x => Stress = 27/9",
+          "result": "Ứng suất tăng 3,00x (27,0x trọng lượng / 9,0x diện tích)",
+          "note": "Vật càng phóng to đồng dạng càng dễ tự sập dưới chính trọng lượng mình"
+        }
+      ],
+      "outputLabel": "Ứng suất đầu mũi 20 um và bán kính bẹp mũi tối thiểu dưới tải 500 kg",
+      "outputUnit": "GPa và mm",
+      "uncertaintyRange": "Giới hạn chảy nén và độ cứng vết lõm của thép tôi dao động từ ~1,2 GPa tới ~6 GPa tùy thành phần hợp kim và nhiệt luyện.",
+      "independentCheck": "Kiểm chứng thứ nguyên: N / m^2 = Pa; sqrt(N / (N/m^2)) = m, khớp chuẩn xác."
+    },
+    "heroAssetId": "diag-wi-015-square-cube-giant",
+    "visualAssetIds": [
+      "diag-wi-015-square-cube-giant",
+      "diag-wi-076-square-cube-fall-impact"
+    ],
+    "videoIds": [
+      "MUWUHf-rzks"
+    ],
+    "simulationId": "sim-wi-06",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn tập áp suất tiếp xúc, ứng suất cơ học và độ bền vật liệu."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu định luật Newton và biến dạng đàn hồi-dẻo của vật rắn."
+      },
+      {
+        "lessonId": "les-04-03",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ quy luật bình phương-lập phương trong kỹ thuật kết cấu."
+      }
+    ],
+    "aliases": [
+      "kim khau phong to 500 kg",
+      "mui nhon 20 micromet bep dau",
+      "quy luat binh phuong lap phuong sim-wi-06"
+    ],
+    "tags": [
+      "ứng suất tiếp xúc",
+      "giới hạn chảy",
+      "bình phương-lập phương",
+      "sức bền vật liệu"
+    ],
+    "claimIds": [
+      "clm-wi-06-041-a",
+      "clm-wi-06-041-b"
+    ],
+    "sourceIds": [
+      "src-openstax-physics",
+      "src-wi-113"
+    ],
+    "cautionNotice": "Cảnh báo an toàn kết cấu: Phân tích chỉ mang tính mô hình ứng suất vật liệu; tuyệt đối không dựng hoặc thả tải trọng nặng mũi nhọn có nguy cơ văng mảnh kim loại vỡ và xuyên đâm gây thương tích.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-042",
+    "slug": "neu-xep-chong-gach-lego-thang-dung-len-troi-cao-bao-nhieu",
+    "question": "Nếu xếp chồng từng viên gạch LEGO tiêu chuẩn thẳng đứng lên trời (giả sử có vách dẫn chống đổ nghiêng), tháp cao bao nhiêu km thì viên đáy bị nghiền nát?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Phép thử nén nhựa ABS thực tế của gạch LEGO 2x2 chuẩn (BBC / Đại học Mở Anh, tải sập ~4.240 N)",
+    "hypothesisSummary": "Xếp chồng từng viên gạch nhựa ABS LEGO 2x2 chuẩn (khối lượng ~1,15 g, chiều cao hữu dụng 9,6 mm) thẳng đứng liên tục trên mặt phẳng cứng có ray dẫn vô hình ngăn đổ ngang.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Một viên gạch LEGO 2x2 chịu được tải nén tới ~4.240 N trước khi sập, tương ứng chồng được ~375.000 viên cao tới ~3,5 km?",
+        "verdictVi": "Đúng: chia tải gãy ~4.240 N cho trọng lượng 0,01128 N mỗi viên cho ~375.836 viên, cao xấp xỉ 3,5 đến 3,6 km (gần bằng đỉnh núi Phú Sĩ!).",
+        "isPlausible": true
+      },
+      {
+        "label": "Tháp LEGO chỉ cao khoảng 50 mét là viên đáy bẹp dí ngay vì nhựa đồ chơi rất giòn yếu?",
+        "verdictVi": "Sai: vách hộp rỗng bằng nhựa ABS của LEGO cực kỳ bền nén theo tỷ lệ khối lượng nhẹ; giới hạn sập đáy thực tế vượt quá 3,5 km!",
+        "isPlausible": false
+      },
+      {
+        "label": "Nếu dựng một cột gạch 2x2 đơn lẻ giữa trời không có khung giữ chống uốn dọc, nó sẽ đổ ngang do mất ổn định Euler từ lâu trước khi đạt tới 3,5 km?",
+        "verdictVi": "Đúng: cột rộng vài cm cao vài mét đã bị oằn uốn dọc (buckling) đổ rạp chứ không đợi đến độ cao sập vật liệu ~3,5 km.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Xếp chồng liên tục hàng trăm nghìn viên gạch LEGO 2x2 bằng nhựa ABS thẳng đứng tuyệt đối có vách dẫn chống đổ ngang (loại bỏ uốn dọc Euler)."
+      ],
+      "unchanged": [
+        "Giữ nguyên khối lượng viên gạch ~1,15 g (0,01128 N), chiều cao xếp chồng 9,6 mm/viên, tải gãy nén ~4.240 N và gia tốc g = 9,81 m/s^2."
+      ],
+      "parameters": [
+        {
+          "name": "Tải nén phá hủy trung bình của một viên LEGO 2x2 bằng nhựa ABS",
+          "symbol": "F_crush",
+          "value": "~ 4.240",
+          "unit": "N (~432 kg lực)",
+          "basis": "measured",
+          "sourceId": "src-wi-113",
+          "uncertainty": "đo trên máy nén thủy lực chuẩn; gạch trong suốt bằng polycarbonate có cơ tính khác nhẹ"
+        },
+        {
+          "name": "Số viên gạch xếp chồng trước khi viên đáy bị nghiền nát",
+          "symbol": "N_bricks",
+          "value": "~ 375.000",
+          "unit": "viên (~375.836)",
+          "basis": "derived",
+          "sourceId": "src-openstax-physics",
+          "uncertainty": "tính từ 4.240 N / (0,00115 kg x 9,81 m/s^2)"
+        },
+        {
+          "name": "Chiều cao tháp LEGO tới hạn tương ứng (sim-wi-21 đối chiếu cột 10 km)",
+          "symbol": "H_max",
+          "value": "~ 3,5 (đến 3,6)",
+          "unit": "km",
+          "basis": "derived",
+          "sourceId": "src-wi-113",
+          "uncertainty": "trong sim-wi-21, một cột đá/thép thẳng 10 km có bền 400 MPa chịu ứng suất đáy 770 MPa (quá tải ~1,93x, đòi hỏi tỷ số tiết diện đáy/đỉnh 6,86x)!"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Chiều cao giới hạn nén tự trọng: H_max = (F_crush / m g) x h_brick",
+      "Sự khác biệt giữa bền nén vật liệu ABS/polycarbonate và mất ổn định uốn dọc Euler",
+      "Quá tải ứng suất chân cột thẳng đứng không vót thon (sim-wi-21)"
+    ],
+    "shortAnswer": "Viên gạch LEGO dưới đáy chỉ bị nghiền nát khi tháp xếp cao tới khoảng ~3,5 km (gồm khoảng ~375.000 viên gạch 2x2 chồng lên nhau, gần ngang độ cao đỉnh núi Phú Sĩ!). Dù chỉ nặng ~1,15 g (0,01128 N), một viên gạch LEGO 2x2 bằng nhựa ABS ép phun chịu được tải nén thủy lực lên tới ~4.240 N (tương đương sức nặng 432 kg!) trước khi thành hộp sụp xuống.\n\nTuy nhiên, con số ~3,5 km giả định cột gạch không bị nghiêng đổ: ngoài đời thực, một tháp hẹp 1,6 cm sẽ bị uốn dọc Euler đổ rạp ở vài chục mét rất lâu trước khi kịp chạm giới hạn nghiền nát vật liệu.",
+    "quickLayer": "Ai từng dẫm chân trần lên một mảnh gạch LEGO rơi trên sàn đều thừa nhận nó cứng như đá. Nhưng liệu bức tường nhựa bé tẹo ấy khỏe đến mức nào nếu ta đem xếp chồng thành một tòa tháp khổng lồ thẳng lên bầu trời?\n\nCác kỹ sư đã cho viên gạch LEGO 2x2 vào máy ép thủy lực: nó gồng gánh được hơn 430 kg trước khi biến dạng bẹp rúm! Vì mỗi viên nặng chỉ hơn 1 gam, bạn có thể xếp khoảng 375.000 viên cao hơn 3,5 kilomet trước khi viên gạch nằm dưới cùng chịu không nổi sức nặng của chính tòa tháp phía trên.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn mang một chiếc ghế đẩu nhựa cực nhẹ chỉ nặng 100 gam nhưng thiết kế cấu trúc vòm hộp cực khéo khiến nó cõng được hai người lớn đứng lên trên. Nếu xếp nhiều chiếc ghế giống hệt nhau lên đầu nhau, vì bản thân mỗi chiếc rất nhẹ nên phải chồng tới hàng nghìn chiếc mới đạt ngưỡng sập của chiếc dưới cùng.\n\nNhựa ABS rỗng vách thẳng kết hợp ống trụ đỡ bên trong biến mỗi viên LEGO thành một hộp cột mini siêu nhẹ nhưng cực kỳ dai bền.",
+      "mechanism": "Sức chịu đựng tối đa của một cột thẳng đứng tiết diện đều không phụ thuộc vào độ cứng tuyệt đối mà phụ thuộc vào tỷ số giữa tải gãy nén và trọng lượng bản thân (strength-to-weight ratio). Với gạch LEGO 2x2 chuẩn dài 15,8 mm, cao thân 9,6 mm, nặng ~1,15 g (0,01128 N), kết quả thử nghiệm nén phá hủy đạt ~4.240 N (do BBC và Đại học Mở kiểm định trên máy nén chuẩn).\n\nChia tải gãy 4.240 N cho trọng lượng một viên cho ~375.836 viên (~375.000 viên), nhân 9,6 mm/viên đạt ~3,61 km (~3,5 km). Đối chiếu trên sim-wi-21: ngay cả vật liệu bền 400 MPa dựng cột thẳng 10 km đã chịu ứng suất chân cột tới 770 MPa (quá tải ~1,93x, đòi hỏi vót thon với tỷ số tiết diện đáy/đỉnh 6,86x như tháp Eiffel).",
+      "consequences": "Thực tế ngoài trời, kỷ lục tháp LEGO cao nhất thế giới dựng bằng giàn giáo thép giữ thăng bằng mới vượt qua mốc ~35 mét vì có hai rào cản khống chế trước ngưỡng 3,5 km: thứ nhất là lực uốn oằn Euler F_cr = pi^2 E I / (K L)^2 làm cột mảnh 1,6 cm uốn cong ngay khi mới cao hơn vài mét nếu không mở rộng chân đế hình tháp lớn.\n\nThứ hai, nhựa ABS vẫn bị hiện tượng 'chảy từ biến' (creep) biến dạng chậm nếu giữ tải nặng kéo dài nhiều tháng dưới nắng nóng so với bài test ép nhanh trong vài phút.",
+      "surprisingFinding": "Nếu bạn đổi từ gạch màu đục (nhựa ABS) sang gạch LEGO trong suốt (nhựa polycarbonate), khả năng chịu nén tức thời còn khác nhẹ do polycarbonate cứng giòn hơn, nhưng độ bền ma sát khớp nối lại kém hơn khi lắp rút nhiều lần!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi khối lượng mỗi viên gạch 2x2 là $m = 1{,}15\\text{ g} = 1{,}15\\times 10^{-3}\\text{ kg}$ (trọng lượng $w = m g = 0{,}01128\\text{ N}$), chiều cao xếp khít $h = 9{,}6\\text{ mm} = 9{,}6\\times 10^{-3}\\text{ m}$ và tải nén phá hủy thực nghiệm là $F_{\\text{crush}} \\approx 4.240\\text{ N}$. Số lượng viên tối đa xếp chồng trước khi viên đáy chịu tải vượt ngưỡng chảy dẻo ABS là:\n\n$$N_{\\max} = \\frac{F_{\\text{crush}}}{m\\,g} = \\frac{4.240}{0{,}00115\\times 9{,}81} \\approx 375.836\\text{ viên} \\;\\;(\\sim 375.000\\text{ viên})$$\n\nChiều cao tương ứng đạt $H_{\\max} = N_{\\max}\\,h \\approx 375.836\\times 0{,}0096 \\approx 3.608\\text{ m} \\approx 3{,}5\\text{ đến }3{,}6\\text{ km}$. Xét theo diện tích vách nhựa chịu tải thực tế của hộp thành mỏng 2x2 ($A_{\\text{wall}} \\approx 100\\text{ mm}^2 = 10^{-4}\\text{ m}^2$), ứng suất nén hiệu dụng trên thành nhựa khi đạt $4.240\\text{ N}$ đúng bằng $\\sigma_c \\approx 42{,}4\\text{ MPa}$, khớp sát giới hạn chảy nén của polymer ABS ($\\sim 40\\text{ đến }50\\text{ MPa}$, khối lượng riêng $\\rho \\approx 1.050\\text{ kg/m}^3$ -> $H \\approx \\sigma_c / (\\rho_{\\text{eff}} g)$!).\n\nĐối chiếu với `sim-wi-21` (mặc định chiều cao $10\\text{ km}$, độ bền $400\\text{ MPa}$): cột tiết diện đều gặp ứng suất chân cột $770\\text{ MPa}$ (hệ số quá tải tự trọng $\\sim 1{,}93\\text{x}$, đòi hỏi tỷ số tiết diện đáy/đỉnh vót thon $6{,}86\\text{x}$), minh họa vì sao mọi tòa tháp vượt cấp kilomet đều phải mở rộng đế vót thon lên đỉnh.",
+      "sensitivityAndEdgeCases": "Trái với gạch 2x2 đặc thành nhỏ, các viên LEGO 2x4 lớn hơn có khối lượng gần gấp đôi (~2,32 g) và thành chịu lực dày tương ứng, nên chiều cao tối đa tính bằng kilomet vẫn loanh quanh ~3,5 km do cùng vật liệu nhựa ABS và tỷ lệ rỗng/đặc tương đương.",
+      "alternativeScenarios": [
+        "Kịch bản A (Mở rộng chân đế theo đường cong hàm mũ giống tháp vót thon): Vì diện tích chân tăng tỷ lệ với tải trọng đè từ trên xuống, ứng suất tại mọi tầng đều giữ nguyên dưới ~10 MPa và bạn có thể xây tháp LEGO cao vượt 10 km nếu có đủ hàng tỷ tỷ viên gạch!",
+        "Kịch bản B (So sánh gạch ABS màu với gạch trong suốt bằng polycarbonate): Polycarbonate có độ bền nén tĩnh nhỉnh hơn đôi chút (~50 đến 65 MPa) nhưng dễ rạn nứt giòn khi có khuyết tật góc nhọn hơn nhựa ABS dẻo dai."
+      ],
+      "limitations": "Tính toán dùng giá trị ép tĩnh ngắn hạn trên một viên đơn lẻ (~4.240 N); ở quy mô xây dựng hàng năm trời, hiện tượng từ biến polymer và sai số lắp ráp lệch trục sẽ hạ ngưỡng an toàn thực tế xuống nhiều."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-042",
+      "title": "Tính số viên và chiều cao giới hạn sập đáy của tháp gạch LEGO 2x2",
+      "modelType": "scaling",
+      "formulaLatex": "N_{\\max} = \\frac{F_{\\text{crush}}}{m\\,g} \\quad ; \\quad H_{\\max} = N_{\\max}\\,h_{\\text{brick}}",
+      "steps": [
+        {
+          "label": "Tính trọng lượng một viên gạch LEGO 2x2 (1,15 g)",
+          "expression": "w = 0,00115 kg x 9,81 m/s^2",
+          "result": "0,01128 N mỗi viên",
+          "note": "Gạch nhựa ABS rỗng rất nhẹ giúp chịu chồng tầng rất cao"
+        },
+        {
+          "label": "Chia tải phá hủy nén ~4.240 N cho trọng lượng 1 viên",
+          "expression": "N_max = 4.240 N / 0,01128 N",
+          "result": "~ 375.836 viên (~375.000 viên)",
+          "note": "Cao xấp xỉ 375.836 x 9,6 mm = 3.608 m (~3,5 đến 3,6 km)"
+        },
+        {
+          "label": "Đối chiếu cột cao 10 km tiết diện đều trong sim-wi-21 (bền 400 MPa)",
+          "expression": "sim-wi-21 mặc định: heightKm=10, strength=400 MPa",
+          "result": "Ứng suất đáy 770 MPa (quá tải ~1,93x) | Tỷ số tiết diện vót thon 6,86x",
+          "note": "Chứng minh tháp tiết diện đều nhanh chóng vượt ngưỡng bền khi cao thêm"
+        }
+      ],
+      "outputLabel": "Số viên tối đa và chiều cao sập đáy của tháp LEGO 2x2 thẳng đứng",
+      "outputUnit": "viên và km (~375.000 viên | ~3,5 km)",
+      "uncertaintyRange": "Khối lượng từng lô gạch dao động nhẹ từ 1,15 đến 1,20 g và lực phá hủy tùy góc đặt tải ~4.000 đến 4.500 N.",
+      "independentCheck": "Kiểm chứng thứ nguyên: N / N cho số lượng không thứ nguyên; nhân mm/1.000 ra mét/km chuẩn xác."
+    },
+    "heroAssetId": "diag-wi-045-tower-taper",
+    "visualAssetIds": [
+      "diag-wi-045-tower-taper",
+      "diag-wi-015-square-cube-giant"
+    ],
+    "videoIds": [
+      "f7KSfjv4Oq0"
+    ],
+    "simulationId": "sim-wi-21",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn tập lực nén, ứng suất vật liệu và cấu trúc kết cấu rỗng."
+      },
+      {
+        "lessonId": "les-03-09",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu tính chất cơ học của polymer tổng hợp như ABS và polycarbonate."
+      },
+      {
+        "lessonId": "les-04-03",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách tỷ lệ kết cấu vót thon giải quyết bài toán tự trọng của tháp cao."
+      }
+    ],
+    "aliases": [
+      "thap lego cao bao nhieu thi sap",
+      "375000 vien lego cao 3.5 km",
+      "suc ben nen nhua abs lego 4240 n"
+    ],
+    "tags": [
+      "gạch LEGO",
+      "độ bền nén",
+      "nhựa ABS",
+      "chiều cao giới hạn"
+    ],
+    "claimIds": [
+      "clm-wi-06-042-a",
+      "clm-wi-06-042-b"
+    ],
+    "sourceIds": [
+      "src-wi-113",
+      "src-openstax-physics",
+      "src-openstax-chem-2e"
+    ],
+    "cautionNotice": "Lưu ý kỹ thuật: Giá trị ~3,5 km là chiều cao nghiền nén lý tưởng khi chống đổ ngang hoàn toàn; tháp gạch mảnh ngoài đời sẽ bị oằn đổ Euler ở vài mét nếu không có giàn giữ.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-043",
+    "slug": "neu-tha-soi-cap-thep-tu-dut-duoi-trong-luong-ban-than",
+    "question": "Nếu thả thõng một sợi dây cáp thép cường độ cao xuống vực sâu không đáy, nó tự đứt dưới trọng lượng chính mình ở chiều dài bao nhiêu và cáp dày gấp đôi có dài hơn không?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-22"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Giới hạn chiều dài tự đứt (breaking length) chi phối kỹ thuật giếng khoan sâu, cáp mỏ và thang máy vũ trụ",
+    "hypothesisSummary": "Treo thẳng đứng một sợi dây cáp thép tiết diện đều (độ bền kéo ~2 GPa, khối lượng riêng 7.850 kg/m^3) trong trường trọng lực đều g = 9,81 m/s^2 và tăng dần chiều dài cho tới khi phần đầu treo trên cùng tự đứt.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Sợi cáp thép cường độ cao ~2 GPa sẽ tự đứt ngay ở phần đỉnh treo khi dài tới khoảng ~26 km (L_max = sigma / (rho g))?",
+        "verdictVi": "Đúng: thay sigma = 2 x 10^9 Pa và rho = 7.850 kg/m^3 cho L_max = 25.971 m (~26 km), dù là sợi chỉ mảnh hay dây cáp lớn như cổ tay!",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu tăng đường kính sợi cáp thép lên gấp đôi (tiết diện tăng gấp 4 lần), chiều dài tối đa trước khi tự đứt cũng tăng gấp 4 lần lên ~104 km?",
+        "verdictVi": "Sai: diện tích tiết diện A vừa làm tăng lực chịu đứt lên 4 lần NHƯNG cũng làm khối lượng bản thân mỗi mét cáp nặng gấp 4 lần, nên A tự triệt tiêu sạch!",
+        "isPlausible": false
+      },
+      {
+        "label": "Cách duy nhất vượt qua ngưỡng ~26 km với cùng loại thép là vót thon nhỏ dần sợi cáp xuống dưới (hoặc dùng vật liệu nhẹ bền hơn như ống nano carbon)?",
+        "verdictVi": "Đúng: phần đỉnh phải mở rộng tiết diện theo hàm mũ e^(rho g z / sigma) để gánh trọng lượng phần dưới giống mô hình thang máy vũ trụ.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Tăng chiều dài thả treo thẳng đứng của sợi cáp thép tiết diện không đổi (A = const) dưới trọng lực đều 1g cho tới điểm đứt gãy."
+      ],
+      "unchanged": [
+        "Giữ nguyên giới hạn bền kéo thép hợp kim cao sigma_tensile = 2,0 GPa, khối lượng riêng rho = 7.850 kg/m^3 và gia tốc g = 9,81 m/s^2."
+      ],
+      "parameters": [
+        {
+          "name": "Chiều dài tự đứt giới hạn của cáp thép 2 GPa tiết diện đều",
+          "symbol": "L_max",
+          "value": "~ 26",
+          "unit": "km (25,97 km)",
+          "basis": "derived",
+          "sourceId": "src-wi-113",
+          "uncertainty": "với thép kết cấu thường ~400 đến 500 MPa (như ngưỡng sim-wi-21), L_max chỉ còn ~5,2 đến 6,5 km!"
+        },
+        {
+          "name": "Sự phụ thuộc của L_max vào diện tích tiết diện cáp A",
+          "symbol": "d(L_max)/dA",
+          "value": "0",
+          "unit": "độc lập với A",
+          "basis": "derived",
+          "sourceId": "src-openstax-physics",
+          "uncertainty": "tăng độ dày cáp đồng đều không làm dài thêm được một mét nào"
+        },
+        {
+          "name": "Chiều dài tự đứt nếu đổi sang sợi Kevlar hoặc ống nano carbon lý tưởng",
+          "symbol": "L_Kevlar, L_CNT",
+          "value": "~255 km | ~4.900 km",
+          "unit": "km",
+          "basis": "derived",
+          "sourceId": "src-nasa-glenn-propulsion",
+          "uncertainty": "do độ bền kéo riêng sigma/rho cao hơn thép hàng chục tới hàng trăm lần"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Chiều dài đứt giới hạn (breaking length / specific strength limit): L_max = sigma_tensile / (rho g)",
+      "Triệt tiêu diện tích tiết diện A trong cân bằng tải tự trọng đồng nhất",
+      "Thiết kế tiết diện vót thon hàm mũ (taper ratio) cho cáp siêu dài (diag-wi-095, sim-wi-21)"
+    ],
+    "shortAnswer": "Một sợi dây cáp thép siêu bền (~2 GPa, khối lượng riêng 7.850 kg/m^3) tiết diện đều sẽ tự đứt phăng ở đúng phần ngọn treo phía trên khi chiều dài đạt khoảng ~26 km (L_max = sigma_tensile / (rho g) = 25,97 km). Với thép xây dựng bình thường chỉ ~500 MPa thì giới hạn tụt xuống còn ~6,5 km.\n\nNghịch lý lớn nhất là việc làm sợi dây dày gấp đôi hay gấp 100 lần hoàn toàn VÔ ÍCH: diện tích tiết diện tăng bao nhiêu thì sức bền tăng bấy nhiêu nhưng trọng lượng sợi cáp cũng nặng lên đúng từng ấy, khiến tiết diện A triệt tiêu khỏi phương trình!",
+    "quickLayer": "Nếu muốn thả dây cáp xuống một giếng khoan sâu 30 km, phản xạ tự nhiên của hầu hết mọi người là dùng một sợi dây cáp thép thật to chắc bằng bắp chân thay cho sợi dây mảnh bằng chiếc đũa. Nhưng vật lý lại đưa ra một bản án phũ phàng cho dây cáp tiết diện đều.\n\nDù bạn dùng sợi thép mảnh như tóc hay sợi xích to bằng cả thân cây, cả hai đều tự đứt dưới trọng lượng chính mình ở cùng một chiều dài tối đa khoảng 26 kilomet. Cáp dày lên gấp 10 lần gánh khỏe hơn 10 lần, nhưng bản thân mỗi mét dây cũng nặng hơn đúng 10 lần nên chẳng đi thêm nổi một mét nào!",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng mười người lực sĩ khỏe như nhau xếp thành một dây leo đứng giữ tay nhau lơ lửng dưới vách núi: người đứng cao nhất trên cùng phải gánh sức nặng của cả 9 người bên dưới. Dù bây giờ bạn cho mỗi người biến thành gã khổng lồ khỏe gấp đôi và nặng gấp đôi, người trên cùng vẫn chỉ đỡ nổi đúng chừng ấy số người trước khi tuột tay.\n\nCấu trúc cáp đều cũng vậy: muốn treo dài hơn, phần trên cùng bắt buộc phải to khỏe hơn nhiều lần phần đuôi bên dưới.",
+      "mechanism": "Xét một sợi cáp chiều dài L có tiết diện không đổi A. Điểm chịu ứng suất kéo lớn nhất là ngàm treo trên đỉnh (z = L), nơi phải nâng trọn khối lượng M = rho A L của toàn sợi dây. Điều kiện không đứt tại ngàm đỉnh đòi hỏi sigma_max = (rho A L g) / A = rho g L <= sigma_tensile, suy ra L_max = sigma_tensile / (rho g).\n\nVới thép hợp kim bền kéo 2 GPa (rho = 7.850 kg/m^3), L_max = 2e9/(7.850 x 9,81) ~ 25.971 m (~26 km). Ở mô phỏng sim-wi-21 (cột 10 km, độ bền 400 MPa), kết cấu đồng nhất quá tải ~1,93x (770 MPa, đòi hỏi tỷ số tiết diện vót thon 6,86x). Muốn vượt ~26 km, buộc phải vót thon cáp theo hàm mũ e^(z/L_max) hoặc chuyển sang vật liệu bền nhẹ như Kevlar (~255 km) hay ống nano carbon.",
+      "consequences": "Giới hạn chiều dài tự đứt ~26 km (và ~6 đến 10 km khi tính thêm hệ số an toàn và tải trọng gàu múc!) là rào cản trực tiếp khiến kỹ sư khai thác mỏ sâu ở Nam Phi (sâu gần 4 km) không thể dùng một nhịp cáp thép đồng nhất từ mặt đất xuống đáy mà phải chia nhiều tầng thang máy, đồng thời dùng cáp thép vót thon nhỏ dần.\n\nĐó cũng là lý do giấc mơ thang máy vũ trụ nối Trái Đất lên quỹ đạo địa tĩnh 35.786 km không bao giờ làm được bằng thép hay Kevlar: thậm chí với thép vót thon, tỷ lệ tiết diện đỉnh trên tiết diện đáy cần tới mức không tưởng vượt quá số nguyên tử trong vũ trụ!",
+      "surprisingFinding": "Nếu bạn tính theo đúng tỷ lệ vót thon hàm mũ cho một sợi cáp thép 2 GPa vươn dài tới quỹ đạo địa tĩnh (~35.786 km tương đương chiều dài hiệu dụng ~4.900 km ở 1g), ngay cả với chiều dài hiệu dụng 26 km làm chuẩn, phần ngàm trên quỹ đạo phải to hơn đầu dưới gấp e^190 lần!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi trục $z$ hướng lên từ đầu tự do phía dưới ($z = 0$) tới ngàm treo đỉnh ($z = L$). Với sợi cáp tiết diện đồng nhất $A$ làm từ vật liệu khối lượng riêng $\\rho$ và giới hạn bền kéo $\\sigma_T$, lực căng tại độ cao $z$ là $T(z) = \\rho g A z$. Điều kiện bền tại ngàm treo $z = L$ cho:\n\n$$\\sigma(L) = \\frac{\\rho\\,g\\,A\\,L}{A} = \\rho\\,g\\,L \\le \\sigma_T \\implies L_{\\max} = \\frac{\\sigma_T}{\\rho\\,g}$$\n\nVới $\\sigma_T = 2{,}0\\times 10^9\\text{ Pa}$ (thép dây piano cường độ rất cao), $\\rho = 7.850\\text{ kg/m}^3$ và $g = 9{,}81\\text{ m/s}^2$, $A$ triệt tiêu hoàn toàn và ta thu được:\n\n$$L_{\\max} = \\frac{2{,}0\\times 10^9}{7.850\\times 9{,}81} \\approx 25.971\\text{ m} \\approx 26\\text{ km}$$\n\nĐể kéo dài vượt $L_{\\max}$ bằng cách giữ ứng suất không đổi $\\sigma(z) = \\sigma_T$ tại mọi điểm (thiết kế tiết diện vót thon tối ưu `diag-wi-045-tower-taper` & `diag-wi-095-space-elevator-tension`), biến thiên lực căng $dT = \\rho g A(z)\\,dz = \\sigma_T\\,dA$ cho nghiệm hàm mũ:\n\n$$A(z) = A_0\\,\\exp\\left(\\frac{\\rho\\,g\\,z}{\\sigma_T}\\right) = A_0\\,\\exp\\left(\\frac{z}{L_{\\max}}\\right)$$\n\nVí dụ muốn kéo sợi cáp thép 2 GPa dài $260\\text{ km}$ ($10\\,L_{\\max}$), ngàm treo trên cùng phải dày hơn đầu dưới đúng $e^{10} \\approx 22.026$ lần diện tích mặt cắt!",
+      "sensitivityAndEdgeCases": "Trong trường trọng lực Trái Đất thực tế khi vươn cao hàng chục nghìn kilomet hướng ra vũ trụ, $g(r) = GM_E/r^2$ giảm dần và lực ly tâm quay $\\omega^2 r$ trừ bớt sức nặng, nên chiều dài hiệu dụng tích phân từ mặt đất lên quỹ đạo địa tĩnh giảm xuống tương đương $\\approx 4.960\\text{ km}$ ở 1g (chỉ ống nano carbon mới cho tỷ lệ vót thon khả thi vài lần thay vì $e^{190}$ của thép!).",
+      "alternativeScenarios": [
+        "Kịch bản A (Đặt cùng sợi cáp thép 2 GPa lên Mặt Trăng nơi g = 1,62 m/s^2): Do g giảm 6 lần, chiều dài tự đứt của cáp thép đồng nhất tăng vọt 6 lần lên ~157 km!",
+        "Kịch bản B (So sánh trong nước biển cho cáp kéo tàu ngầm sâu): Lực đẩy Archimedes làm giảm trọng lượng hiệu dụng của thép trong nước từ 7.850 xuống còn (7.850-1.025) = 6.825 kg/m^3, kéo dài L_max dưới biển sâu thêm ~15% lên ~30 km."
+      ],
+      "limitations": "Ngưỡng 26 km là giới hạn đứt tức thời tuyệt đối (hệ số an toàn = 1,0); cáp nâng mỏ và giàn khoan thực tế dùng thép thường và hệ số an toàn 3 đến 5 lần nên hiếm khi vượt quá 3 đến 5 km một nhịp."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-043",
+      "title": "Tính chiều dài tự đứt L_max của cáp thép (2 GPa) và tỷ lệ vót thon",
+      "modelType": "scaling",
+      "formulaLatex": "L_{\\max} = \\frac{\\sigma_T}{\\rho\\,g} \\quad ; \\quad \\frac{A(L)}{A_0} = e^{L/L_{\\max}}",
+      "steps": [
+        {
+          "label": "Tính chiều dài tự đứt của cáp thép siêu bền sigma_T = 2 GPa, rho = 7.850 kg/m^3",
+          "expression": "L_max = 2e9 Pa / (7.850 kg/m^3 x 9,81 m/s^2)",
+          "result": "25.971 m (~26 km, hoàn toàn độc lập tiết diện A)",
+          "note": "Làm cáp dày gấp 2 hay 100 lần thì vẫn tự đứt tại đúng ~26 km"
+        },
+        {
+          "label": "So sánh với thép kết cấu phổ thông 400 MPa (ngưỡng vật liệu sim-wi-21)",
+          "expression": "L_max_400 = 4e8 / (7.850 x 9,81)",
+          "result": "~ 5,19 km (ngắn hơn chuẩn 10 km trong sim-wi-21 nơi quá tải ~1,93x và cần tỷ số tiết diện 6,86x)",
+          "note": "Phù hợp giới hạn an toàn cáp thang máy mỏ sâu vài km"
+        },
+        {
+          "label": "Tính tỷ lệ tiết diện đỉnh/đáy nếu dùng cáp vót thon để kéo dài 130 km (5 x L_max)",
+          "expression": "A(130 km)/A_0 = e^5",
+          "result": "~ 148,4 lần (bắt đầu phình to mất kiểm soát khi vượt vài chục km)",
+          "note": "Thang máy vũ trụ đòi hỏi độ bền riêng gấp hàng chục lần thép"
+        }
+      ],
+      "outputLabel": "Chiều dài tự đứt của cáp thép 2 GPa dưới trọng lượng bản thân",
+      "outputUnit": "km (~26 km)",
+      "uncertaintyRange": "Độ bền kéo thép thương mại dao động từ ~400 MPa (thép xây dựng) đến ~2,0 đến 2,5 GPa (cáp dây đàn piano kéo nguội).",
+      "independentCheck": "Kiểm chứng thứ nguyên: Pa / ((kg/m^3)(m/s^2)) = (kg/(m s^2)) / (kg/(m^2 s^2)) = m, chuẩn xác."
+    },
+    "heroAssetId": "diag-wi-095-space-elevator-tension",
+    "visualAssetIds": [
+      "diag-wi-095-space-elevator-tension",
+      "diag-wi-045-tower-taper"
+    ],
+    "videoIds": [
+      "xossR6eHv3I"
+    ],
+    "simulationId": "sim-wi-21",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-04-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Ôn tập ứng suất kéo, lực căng và giới hạn bền đứt gãy vật liệu."
+      },
+      {
+        "lessonId": "les-04-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Hiểu tại sao làm dày tiết diện đồng nhất không tăng được chiều dài tự treo."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "applies_principle",
+        "noteVi": "Xem bài toán thang máy vũ trụ và vật liệu siêu bền độ bền riêng cao."
+      }
+    ],
+    "aliases": [
+      "cap thep tu dut duoi trong luong ban than",
+      "chieu dai tu dut 26 km thep 2 gpa",
+      "thang may vu tru breaking length"
+    ],
+    "tags": [
+      "chiều dài tự đứt",
+      "cáp thép",
+      "sức bền riêng",
+      "quy luật tỷ lệ"
+    ],
+    "claimIds": [
+      "clm-wi-06-043-a",
+      "clm-wi-06-043-b"
+    ],
+    "sourceIds": [
+      "src-wi-113",
+      "src-openstax-physics",
+      "src-nasa-glenn-propulsion"
+    ],
+    "cautionNotice": "Cảnh báo an toàn tải kéo: Dây cáp chịu căng sát giới hạn chảy tích trữ năng lượng đàn hồi lớn và có thể quất mạnh gây nguy hiểm khi đứt; kết quả ~26 km là giới hạn tính toán lý thuyết (hệ số an toàn = 1).",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-044",
+    "slug": "neu-thu-nho-dong-co-dot-trong-4-ky-xuong-con-5-mm",
+    "question": "Nếu thu nhỏ đồng dạng toàn bộ một động cơ đốt trong 4 kỳ xuống kích thước chỉ 5 mm (bằng hạt gạo), nó có nổ máy chạy êm như động cơ ô tô không?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Giới hạn kỹ thuật vi cơ điện tử MEMS và khoảng cách dập tắt ngọn lửa (quenching distance) của nhiên liệu",
+    "hypothesisSummary": "Thu nhỏ đồng dạng 100 lần một động cơ đốt trong 4 kỳ (khối máy ~50 cm với đường kính xi-lanh ~8 cm thu xuống khối ~5 mm với xi-lanh ~0,8 mm) chạy bằng xăng hơi hoặc propan trong không khí 1 atm.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Xi-lanh thu nhỏ còn ~0,8 mm rơi xuống nhỏ hơn khoảng cách dập tắt ngọn lửa (~1,5 đến 2 mm) và tỷ lệ tản nhiệt S/V tăng 100 lần khiến ngọn lửa tắt ngấm ngay tức thì?",
+        "verdictVi": "Đúng: thành kim loại lạnh hút nhiệt và dập gốc tự do hóa học nhanh hơn tốc độ sinh nhiệt phản ứng cháy, làm động cơ không duy trì nổi chu trình nổ!",
+        "isPlausible": true
+      },
+      {
+        "label": "Động cơ 5 mm chạy vù vù với hiệu suất nhiệt cao hơn động cơ ô tô vì nhỏ gọn nhẹ hơn?",
+        "verdictVi": "Sai: ngược lại, tổn thất nhiệt qua vách tăng vọt gấp 100 lần, ma sát nhớt và lọt khí qua khe piston chiếm phần lớn công sinh ra khiến hiệu suất sụt xuống gần 0%.",
+        "isPlausible": false
+      },
+      {
+        "label": "Để chế tạo động cơ siêu nhỏ cỡ vài milimet hoạt động được, kỹ sư phải bỏ nhiên liệu hydrocarbon thường hoặc chuyển sang nhiên liệu hydro (khoảng dập tắt nhỏ hơn) và buồng đốt gốm cách nhiệt?",
+        "verdictVi": "Đúng: hoặc dùng phản ứng xúc tác không ngọn lửa và tuabin MEMS tốc độ triệu vòng/phút mới vượt qua rào cản dập tắt vách.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thu nhỏ đồng dạng kích thước hình học 100 lần (L -> L/100) từ khối động cơ ~50 cm xuống ~5 mm giữ nguyên vật liệu hợp kim và nhiên liệu xăng-không khí 1 atm."
+      ],
+      "unchanged": [
+        "Giữ nguyên khoảng cách dập tắt ngọn lửa hóa học của hydrocarbon (~1,5 đến 2,0 mm ở 1 atm), độ nhớt khí cháy và nhiệt động lực học cháy."
+      ],
+      "parameters": [
+        {
+          "name": "Mức tăng tỷ lệ diện tích bề mặt trên thể tích buồng đốt (S/V ~ 1/L)",
+          "symbol": "Delta(S/V)",
+          "value": "100x",
+          "unit": "lần",
+          "basis": "derived",
+          "sourceId": "src-openstax-physics-v2",
+          "uncertainty": "thể tích sinh nhiệt giảm 1.000.000x trong khi diện tích truyền nhiệt ra vách chỉ giảm 10.000x"
+        },
+        {
+          "name": "Khoảng cách dập tắt ngọn lửa hydrocarbon trong không khí 1 atm",
+          "symbol": "d_quench",
+          "value": "1,5 đến 2,0",
+          "unit": "mm",
+          "basis": "measured",
+          "sourceId": "src-openstax-chem-2e",
+          "uncertainty": "lớn hơn đường kính xi-lanh ~0,8 mm của động cơ thu nhỏ 5 mm!"
+        },
+        {
+          "name": "Khoảng cách dập tắt của hydro (H2) so với xăng/propan",
+          "symbol": "d_quench_H2",
+          "value": "~ 0,6",
+          "unit": "mm",
+          "basis": "measured",
+          "sourceId": "src-openstax-chem-2e",
+          "uncertainty": "nhỏ hơn ~3 lần giúp hydro cháy được trong khe hẹp hơn hydrocarbon"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Quy luật tỷ lệ diện tích-thể tích (S/V tỷ lệ với 1/L): thất thoát nhiệt tỷ lệ lớn hơn công sinh ra khi thu nhỏ",
+      "Khoảng cách dập tắt ngọn lửa (quenching distance): thất thoát nhiệt và gốc tự do ra vách lớn hơn tốc độ tỏa nhiệt cháy",
+      "Sức cản nhớt tương đối và lọt khí khe hở (blow-by) tăng mạnh ở kích thước milimet"
+    ],
+    "shortAnswer": "Động cơ đốt trong 4 kỳ thu nhỏ xuống cỡ 5 mm hoàn toàn KHÔNG THỂ nổ máy chạy bền vững bằng nhiên liệu xăng thông thường: ngay khi bugi đánh lửa, ngọn lửa lập tức tắt ngấm trước khi kịp đẩy piston. Khi thu nhỏ 100 lần, thể tích chứa nhiên liệu giảm một triệu lần nhưng diện tích thành vách hút nhiệt chỉ giảm mười nghìn lần, đẩy tốc độ thất thoát nhiệt tăng vọt gấp 100 lần.\n\nNghiêm trọng hơn, buồng đốt chỉ rộng ~0,8 đến 1 mm nhỏ hơn cả 'khoảng cách dập tắt ngọn lửa' chuẩn của hơi xăng (~1,5 đến 2,0 mm ở 1 atm), nên thành kim loại nguội rút nhiệt và dập chết các gốc tự do cháy ngay tức khắc.",
+    "quickLayer": "Trong phim khoa học viễn tưởng, những cỗ máy tí hon cỡ hạt gạo thường dùng động cơ nổ tí tách y như xe đua thu nhỏ. Nhưng khi kỹ sư vi cơ học thực sự thu nhỏ động cơ đốt trong xuống mức vài milimet, mọi thứ bỗng trở nên bất khả thi một cách kỳ lạ.\n\nNgọn lửa không thể thu nhỏ theo ý muốn giống chi tiết kim loại. Ở đường kính xi-lanh dưới 1 mm, bức tường kim loại xung quanh đóng vai như tấm lưới tản nhiệt khổng lồ: hơi xăng chưa kịp bùng cháy tạo áp suất đẩy piston đã bị thành xi-lanh hút sạch nhiệt làm tắt ngấm ngay lập tức.",
+    "exploreLayer": {
+      "intuition": "Hãy nhớ lại chiếc đèn an toàn thợ mỏ của Humphry Davy thế kỷ 19: chỉ cần bọc quanh ngọn lửa nến bằng một tấm lưới dây đồng đan dày có khe hở rộng chừng 1 mm, ngọn lửa không tài nào chui lọt qua mắt lưới để làm nổ khí mêtan bên ngoài.\n\nChiếc xi-lanh 0,8 mm trong động cơ 5 mm chính là một mắt lưới Davy đóng kín tứ phía, hút nhiệt nhanh hơn phản ứng cháy nên dập tắt luôn ngọn lửa ngay tại chỗ.",
+      "mechanism": "Thước đo sống còn thứ nhất là tỷ số S/V tỷ lệ nghịch với chiều dài L (minh họa trong diag-wi-016-ant-scale-heat): thu nhỏ động cơ 100 lần (từ 50 cm xuống 5 mm) khiến khối lượng nhiên liệu đốt mỗi chu kỳ giảm 10^6 lần nhưng diện tích truyền nhiệt ra vỏ thép chỉ giảm 10^4 lần, tăng cường thất thoát nhiệt tương đối lên 100 lần.\n\nThứ hai là khoảng cách dập tắt ngọn lửa (quenching distance d_q ~ 1,5 đến 2,0 mm cho xăng/propan ở 1 atm): khi đường kính buồng đốt ~0,8 mm nhỏ hơn d_q, thành kim loại lạnh hút nhiệt và khử gốc tự do làm tắt mặt sóng lửa ngay lập tức. Thêm vào đó, rò khí nén qua khe piston (blow-by) làm áp suất nén sụp giảm hoàn toàn.",
+      "consequences": "Chính vì rào cản thất thoát nhiệt và dập tắt ngọn lửa S/V ~ 1/L này, những động cơ máy bay mô hình đốt trong nhỏ nhất thế giới hoạt động ổn định (như động cơ 2 kỳ Cox 0,16 cm^3 dùng nhiên liệu nitromethane) vẫn phải có kích thước tổng vài centimet và quay tận 20.000 đến 30.000 vòng/phút để giảm thời gian mất nhiệt mỗi chu kỳ.\n\nCòn ở quy mô 5 mm (công nghệ MEMS), pin điện hóa lithium-ion cộng động cơ điện từ hoặc phản ứng đốt xúc tác bề mặt không ngọn lửa (catalytic micro-combustor đốt hydro) đánh bại hoàn toàn piston 4 kỳ truyền thống.",
+      "surprisingFinding": "Ngược lại với động cơ 5 mm bị chết lạnh do mất nhiệt quá nhanh, nếu bạn phóng to động cơ đốt trong lên cỡ tàu container khổng lồ (cao bằng tòa nhà 4 tầng!), S/V nhỏ xíu giúp hiệu suất nhiệt vọt vượt mức 50%, đứng đầu mọi động cơ đốt trong!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét một buồng đốt hình trụ bán kính $r$, chiều cao $h \\sim 2r$. Công suất tỏa nhiệt cực đại của phản ứng cháy tỷ lệ thuận với thể tích $V = 2\\pi r^3$, trong khi công suất truyền nhiệt qua vách $S = 6\\pi r^2$ tỷ lệ với gradient nhiệt độ $\\sim (T_f-T_w)/r$. Tỷ số thất thoát nhiệt trên tổng nhiệt tỏa ra trong một thời gian cháy $\\tau_c$ tỷ biến mạnh mẽ:\n\n$$\\frac{\\dot{Q}_{\\text{mất}}}{\\dot{Q}_{\\text{cháy}}} \\propto \\frac{k_{\\text{gas}}\\,S\\,(T_f-T_w)/r}{V\\,q_{\\text{react}}} \\propto \\frac{1}{r^2}$$\n\nChính quy luật $1/r^2$ này xác định ngưỡng đường kính dập tắt tối thiểu $d_q \\propto \\sqrt{\\alpha\\,\\tau_{\\text{chem}}}$ (ứng với số Peclet tới hạn $\\text{Pe}_c \\sim 40\\text{ đến }65$). Với nhiên liệu hydrocarbon (xăng, iso-octan, propan) trộn không khí ở $1\\text{ atm}$ và $300\\text{ K}$, thực nghiệm chuẩn ghi nhận:\n\n$$d_{q,\\text{hydrocarbon}} \\approx 1{,}5\\text{ đến }2{,}0\\text{ mm}$$\n\n(trong khi động cơ ô tô thu nhỏ $100\\text{ lần}$ xuống kích thước phủ bì $5\\text{ mm}$ chỉ có đường kính xi-lanh $D \\approx 0{,}8\\text{ mm} < d_q$!). Ngoài ra, rò rỉ khí qua khe hở piston $c$ có tổn thất tỷ lệ $c^3 / D^2$ theo dòng Poiseuille: ở kích thước vi mô chỉ cần khe hở dung sai $10\\,\\mu\\text{m}$ là phần lớn áp suất nén thoát sạch trước điểm chết trên.",
+      "sensitivityAndEdgeCases": "Có thể ép giảm khoảng cách dập tắt $d_q$ xuống một nửa bằng cách tăng mạnh áp suất buồng đốt lên $5\\text{ đến }10\\text{ atm}$ (vì $d_q \\propto P^{-0{,}8}$) hoặc làm nóng vách xi-lanh bằng gốm SiC lên $800\\text{ K}$, nhưng khi đó lại gây kích nổ sớm và mất độ bôi trơn dầu nhớt tức thì.",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng khí hydro H2 + xúc tác platin thay cho đánh lửa xăng trong buồng đốt 5 mm): Khoảng dập tắt của H2 chỉ ~0,6 mm và phản ứng xúc tác xảy ra ngay trên bề mặt vách nóng, cho phép micro-turbine MEMS sinh công vài watt.",
+        "Kịch bản B (So sánh động cơ diesel tàu thủy Wartsila khổng lồ cao 13,5 m): Tỷ lệ S/V cực nhỏ giúp tổn thất nhiệt vách thấp kỷ lục và đạt hiệu suất nhiệt thực tế tới ~52 đến 54%."
+      ],
+      "limitations": "Mô hình giả định giữ nguyên nhiên liệu không khí tự nhiên; nếu đốt nhiên liệu monopropellant tự mang oxy áp suất cực cao hoặc dùng động cơ điện MEMS thì rào cản dập tắt ngọn lửa được loại bỏ."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-044",
+      "title": "Tính hệ số tăng thất thoát nhiệt và đối chiếu khoảng dập tắt khi thu nhỏ 100x",
+      "modelType": "thermodynamic",
+      "formulaLatex": "\\frac{S}{V} = \\frac{3}{r} \\quad ; \\quad \\frac{\\dot{Q}_{\\text{mất}}}{\\dot{Q}_{\\text{cháy}}} \\propto \\frac{1}{r^2}",
+      "steps": [
+        {
+          "label": "Tính mức giảm thể tích sinh nhiệt và diện tích tản nhiệt khi thu nhỏ L đi 100x",
+          "expression": "V / V_0 = (1/100)^3 ; S / S_0 = (1/100)^2",
+          "result": "V giảm 1.000.000 lần | S giảm 10.000 lần => S/V tăng 100 lần",
+          "note": "Thất thoát nhiệt trên mỗi đơn vị khối lượng nhiên liệu tăng 100x"
+        },
+        {
+          "label": "So sánh đường kính xi-lanh động cơ 5 mm (~0,8 mm) với quenching distance",
+          "expression": "D_cyl ~ 0,8 mm so với d_quench(xăng/propan) ~ 1,5 đến 2,0 mm",
+          "result": "D_cyl < d_quench (chỉ bằng ~40 đến 50% ngưỡng duy trì ngọn lửa)",
+          "note": "Mặt sóng lửa bị dập tắt ngay tại thành xi-lanh lạnh"
+        },
+        {
+          "label": "Kiểm tra động cơ thực nhỏ nhất chạy ổn định bằng nitromethane (Cox 0,16 cc)",
+          "expression": "D_cyl ~ 5,5 mm > d_quench, quay > 25.000 vòng/phút",
+          "result": "Kích thước phủ bì vài cm (vẫn to gấp 6 đến 10 lần mức 5 mm)",
+          "note": "Phải quay cực nhanh để rút ngắn thời gian tiếp xúc tản nhiệt"
+        }
+      ],
+      "outputLabel": "Tỷ lệ S/V và ngưỡng đường kính buồng đốt tối thiểu (quenching distance)",
+      "outputUnit": "x100 S/V và mm",
+      "uncertaintyRange": "Giá trị d_quench thay đổi theo tỷ lệ hòa khí, nhiệt độ thành vách và áp suất nén (1,5 đến 2,0 mm tại điều kiện khí quyển 1 atm).",
+      "independentCheck": "Kiểm chứng thứ nguyên: diện tích/thể tích cho m^2/m^3 = m^-1, tỷ lệ nghịch đúng với kích thước L."
+    },
+    "heroAssetId": "diag-wi-016-ant-scale-heat",
+    "visualAssetIds": [
+      "diag-wi-016-ant-scale-heat",
+      "diag-wi-015-square-cube-giant"
+    ],
+    "videoIds": [
+      "H6q6pYZ9Fho"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn tập định luật nhiệt động lực học, hiệu suất động cơ nhiệt và truyền nhiệt."
+      },
+      {
+        "lessonId": "les-03-04",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ tốc độ phản ứng cháy, năng lượng hoạt hóa và dập tắt gốc tự do."
+      },
+      {
+        "lessonId": "les-04-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu quy luật tỷ lệ diện tích-thể tích S/V trong vi cơ học."
+      }
+    ],
+    "aliases": [
+      "thu nho dong co dot trong 5 mm",
+      "khoang cach dap tat ngon lua quenching distance",
+      "quy luat s chia v dong co sieu nho"
+    ],
+    "tags": [
+      "động cơ siêu nhỏ",
+      "tỷ lệ diện tích-thể tích",
+      "dập tắt ngọn lửa",
+      "nhiệt động lực học"
+    ],
+    "claimIds": [
+      "clm-wi-06-044-a",
+      "clm-wi-06-044-b"
+    ],
+    "sourceIds": [
+      "src-openstax-physics-v2",
+      "src-openstax-chem-2e"
+    ],
+    "cautionNotice": "Lưu ý an toàn thí nghiệm nhiệt: Thử nghiệm buồng đốt nhiên liệu hydrocarbon hoặc hydro áp suất cao trong không gian kín tiềm ẩn rủi ro bắt cháy và nổ vỡ vỏ buồng đốt.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-045",
+    "slug": "neu-thu-nghiem-mo-hinh-tau-1-m-cho-tau-100-m-theo-so-froude",
+    "question": "Nếu kéo một mô hình tàu dài 1 m trong bể thử để mô phỏng tàu thật dài 100 m chạy 20 m/s, cần kéo mô hình ở tốc độ 0,2 m/s (1/100) hay 2,0 m/s (1/10)?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-22"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Nguyên lý đồng dạng thủy động lực học chuẩn mực đang dùng tại tất cả các bể thử tàu biển (towing tank) trên thế giới",
+    "hypothesisSummary": "Chế tạo mô hình thu nhỏ đồng dạng tỷ lệ 1:100 (chiều dài 1 m) của một chiếc tàu viễn dương dài 100 m chạy vận tốc thiết kế 20 m/s và kéo chạy trên mặt nước ngọt trong bể thử.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Phải kéo mô hình 1 m ở tốc độ 2,0 m/s (bằng 1/10 tàu thật, tức sqrt(1/100)) để giữ nguyên số Froude Fr = v/sqrt(gL) tái tạo đúng hình dạng sóng mặt?",
+        "verdictVi": "Đúng: lực cản tạo sóng bị trọng lực g chi phối nên vận tốc phải giảm theo căn bậc hai của tỷ lệ chiều dài (1/sqrt(100) = 1/10).",
+        "isPlausible": true
+      },
+      {
+        "label": "Vì tàu nhỏ đi 100 lần nên vận tốc kéo chuẩn cũng phải chia đúng 100 lần xuống còn 0,2 m/s?",
+        "verdictVi": "Sai: ở 0,2 m/s tàu mẫu chạy quá chậm (Fr nhỏ hơn 10 lần), không tạo nổi hệ sóng mũi và sóng lái hình chữ V như tàu thật.",
+        "isPlausible": false
+      },
+      {
+        "label": "Tại tốc độ chuẩn Froude 2,0 m/s, mô hình vẫn không thể khớp đồng thời số Reynolds nên bị lệch lực cản nhớt và buộc phải hiệu chỉnh theo đường cong ITTC?",
+        "verdictVi": "Đúng: số Reynolds của mẫu 1 m ở 2 m/s nhỏ hơn tàu thật tới 1.000 lần (lệch L^1,5), buộc kỹ sư phải trừ lực cản ma sát nhớt trước khi nhân lên tàu thật.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thu nhỏ chiều dài thân tàu đi lambda = 100 lần (L_model = 1 m so với L_ship = 100 m) trong cùng trọng trường g = 9,81 m/s^2 và môi trường nước lỏng."
+      ],
+      "unchanged": [
+        "Giữ nguyên độ nhớt động học nước nu ~ 10^-6 m^2/s và gia tốc trọng trường g = 9,81 m/s^2."
+      ],
+      "parameters": [
+        {
+          "name": "Số Froude của tàu thật 100 m chạy ở 20 m/s",
+          "symbol": "Fr",
+          "value": "0,639",
+          "unit": "không thứ nguyên",
+          "basis": "derived",
+          "sourceId": "src-openstax-physics",
+          "uncertainty": "tính từ 20 / sqrt(9,81 x 100); đòi hỏi mô hình 1 m chạy đúng 2,0 m/s để Fr = 0,639"
+        },
+        {
+          "name": "Tỷ lệ sai lệch số Reynolds ở tốc độ khớp Froude 2,0 m/s",
+          "symbol": "Re_ship / Re_model",
+          "value": "1.000x (100^1,5)",
+          "unit": "lần",
+          "basis": "derived",
+          "sourceId": "src-nasa-glenn-propulsion",
+          "uncertainty": "Re_ship = 2 x 10^9 so với Re_model = 2 x 10^6 (cần dải kích nhiễu turbulence stud ở mũi mẫu)"
+        },
+        {
+          "name": "Điều kiện bất khả thi để khớp Reynolds trong nước",
+          "symbol": "v_Re_match",
+          "value": "2.000",
+          "unit": "m/s (~Mach 1,3 trong nước!)",
+          "basis": "derived",
+          "sourceId": "src-openstax-physics",
+          "uncertainty": "mâu thuẫn trực tiếp với yêu cầu 2,0 m/s của số Froude"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Đồng dạng số Froude (sóng trọng lực mặt thoáng): Fr = v / sqrt(g L)",
+      "Đồng dạng số Reynolds (ma sát nhớt): Re = v L / nu",
+      "Phương pháp phân tách Froude-ITTC 1957: C_T = C_W(Fr) + C_F(Re)"
+    ],
+    "shortAnswer": "Kỹ sư phải kéo mô hình tàu dài 1 m ở tốc độ 2,0 m/s (tức bằng 1/10 vận tốc tàu thật, theo tỷ lệ căn bậc hai sqrt(1/100)) chứ KHÔNG phải 0,2 m/s. Nếu chỉ chia tuyến tính cho 100 xuống 0,2 m/s, chiếc tàu mẫu trôi lững thững không đủ sức đẩy tạo ra các con sóng mũi và sóng lái hình chữ V như tàu thật.\n\nQuy tắc v_m / v_s = sqrt(L_m / L_s) giữ nguyên số Froude (Fr = v / sqrt(gL) = 0,639), bảo toàn chính xác hình học sóng mặt thoáng. Tuy nhiên ở 2,0 m/s, số Reynolds của mẫu lại thấp hơn tàu thật 1.000 lần nên kỹ sư bắt buộc phải trừ lực cản ma sát nhớt bằng công thức ITTC mới suy ra đúng công suất tàu thật.",
+    "quickLayer": "Trước khi đóng một con tàu dài hàng trăm mét trị giá hàng trăm triệu đô la, kỹ sư luôn đóng trước một phiên bản mô hình dài 1 đến 5 mét kéo thử trong bể nước dài hàng trăm mét. Nhưng quay thước phim tàu nhỏ rồi chạy nó với tốc độ nào mới giống thật?\n\nNếu thu nhỏ 100 lần rồi chạy chậm đi 100 lần (0,2 m/s), mặt nước quanh tàu mẫu phẳng lì sai bét. Vì sóng biển chịu lực kéo xuống của trọng lực Trái Đất không đổi, bạn chỉ được giảm tốc độ theo căn bậc hai (còn 1/10, tức 2,0 m/s); kết quả phim quay mẫu nếu chiếu chậm đi 10 lần sẽ giống hệt tàu thật ngoài khơi!",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng cảnh phim trường Hollywood quay mô hình tàu chiến dài 1 m trên hồ bơi giả làm cảnh đại dương: nếu cho mô hình chạy đúng 1/10 tốc độ thật (2 m/s), các con sóng tung bọt ở mũi tàu thu nhỏ có góc mở và chiều cao tương ứng hệt tàu 100 m.\n\nBí quyết tạo cảm giác nặng nề hùng vĩ trên màn ảnh chỉ là quay ở tốc độ khung hình nhanh gấp sqrt(100) = 10 lần rồi phát chậm lại bình thường (thời gian trôi tỷ lệ theo sqrt(L)!).",
+      "mechanism": "Lực cản chuyển động của tàu thủy gồm hai thành phần chính: lực cản tạo sóng mặt thoáng (chi phối bởi tỷ số giữa lực quán tính và trọng lực là số Froude Fr = v / sqrt(gL)) và lực cản ma sát nhớt dọc vỏ (chi phối bởi số Reynolds Re = v L / nu). Giữ Fr của tàu thật (L_s = 100 m, v_s = 20 m/s => Fr = 0,639) đòi hỏi mô hình L_m = 1 m chạy ở v_m = 20 x sqrt(1/100) = 2,0 m/s.\n\nTuy nhiên tại v_m = 2,0 m/s trong nước, số Reynolds mẫu là 2 x 10^6, nhỏ hơn 1.000 lần tàu thật (2 x 10^9); ép khớp Re đòi hỏi kéo mẫu tới 2.000 m/s bất khả thi! Phương pháp Froude giải quyết bằng cách đo tổng cản ở tốc độ Fr = 2,0 m/s, trừ phần ma sát nhớt tính riêng cho mẫu, giữ nguyên cản sóng C_W(Fr) rồi cộng lại ma sát nhớt ITTC ở Re tàu thật.",
+      "consequences": "Sự xung đột không thể hòa giải giữa số Froude (yêu cầu v ~ L^0,5) và số Reynolds (yêu cầu v ~ L^-1) trong cùng trọng lực g khiến việc làm bể thử quá tí hon (như 1:100) chịu sai số ngoại suy nhớt lớn hơn; do đó các viện thủy động lực học hàng đầu thường chế tạo mô hình dài tận 5 đến 8 m (tỷ lệ 1:20 đến 1:40) để giữ Re_m đủ lớn trong vùng chảy rối hoàn toàn.\n\nNghịch lý tương tự xuất hiện trong thử nghiệm khí động học hầm gió: hầm gió phải dùng khí nén áp suất cao hàng chục atm hoặc nitơ lạnh sâu để giảm độ nhớt nu, đẩy Re lên khớp máy bay thật.",
+      "surprisingFinding": "Nếu cố ép chạy một mô hình tỷ lệ 1:100 khớp đồng thời cả Froude lẫn Reynolds trên cùng một bể thử, bạn phải thay nước bằng một chất lỏng kỳ diệu có độ nhớt động học nhỏ hơn nước 1.000 lần (hoặc dùng siêu lỏng heli)!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi hệ số thu nhỏ hình học là $\\lambda = L_s / L_m = 100$. Bảo toàn số Froude đảm bảo tỷ số năng lượng sóng trọng lực trên động năng dòng chảy đồng nhất:\n\n$$\\text{Fr}_m = \\text{Fr}_s \\implies \\frac{v_m}{\\sqrt{g\\,L_m}} = \\frac{v_s}{\\sqrt{g\\,L_s}} \\implies v_m = \\frac{v_s}{\\sqrt{\\lambda}} = \\frac{20}{\\sqrt{100}} = 2{,}0\\text{ m/s}$$\n\n(với $\\text{Fr} = 20/\\sqrt{9{,}81\\times 100} \\approx 0{,}639$). Đồng thời thang thời gian sóng tỷ biến theo $\\tau_m / \\tau_s = \\sqrt{L_m/L_s} = 1/10$. Tuy nhiên khi kiểm tra số Reynolds ở cùng nhiệt độ nước ($\\nu_m = \\nu_s \\approx 10^{-6}\\text{ m}^2/\\text{s}$):\n\n$$\\text{Re}_m = \\frac{v_m\\,L_m}{\\nu} = \\frac{2{,}0\\times 1}{10^{-6}} = 2\\times 10^6 \\quad \\text{vs} \\quad \\text{Re}_s = \\frac{20\\times 100}{10^{-6}} = 2\\times 10^9 = \\lambda^{3/2}\\,\\text{Re}_m$$\n\nTheo đường cong ma sát ITTC-1957 $C_F(\\text{Re}) = \\frac{0{,}075}{(\\log_{10}\\text{Re}-2)^2}$, hệ số ma sát nhớt của mô hình là $C_{Fm} \\approx 4{,}05\\times 10^{-3}$ lớn gấp gần 3 lần tàu thật $C_{Fs} \\approx 1{,}40\\times 10^{-3}$! Kỹ sư trích hệ số cản dư (chủ yếu là sóng) $C_R(\\text{Fr}) = C_{Tm}-C_{Fm}$ rồi tính tổng cản tàu thật $C_{Ts} = C_R(\\text{Fr}) + C_{Fs}$.",
+      "sensitivityAndEdgeCases": "Đối với tàu ngầm chạy lặn sâu hoàn toàn không tạo sóng mặt tự do, lực cản tạo sóng $C_W = 0$ nên số Froude trở nên vô nghĩa; lúc đó hầm thử thủy động hay hầm gió chỉ tập trung đẩy số Reynolds $\\text{Re}$ lên càng cao càng tốt bằng tốc độ kéo tối đa.",
+      "alternativeScenarios": [
+        "Kịch bản A (Kéo mô hình ở 0,2 m/s tức 1/100 vận tốc thật): Số Froude rơi xuống 0,064, biên độ sóng tạo gần bằng 0 và dòng chảy chuyển sang quá độ chảy tầng, làm kết quả thí nghiệm vô giá trị.",
+        "Kịch bản B (Dùng mô hình lớn hơn dài 4 m tỷ lệ 1:25): Tốc độ thử Fr là 4,0 m/s, đẩy Re_m lên 1,6 x 10^7, thu hẹp hẳn khoảng cách ngoại suy ITTC và tăng độ chính xác dự báo công suất máy tàu."
+      ],
+      "limitations": "Phép ngoại suy Froude-ITTC giả định độc lập tuyến tính giữa sóng và lớp biên nhớt; ở đuôi tàu thực tế có thêm hệ số tương tác hình dáng (form factor 1+k) theo quy trình chuẩn ITTC."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-045",
+      "title": "Tính tốc độ kéo khớp số Froude và độ lệch số Reynolds cho mô hình 1:100",
+      "modelType": "scaling",
+      "formulaLatex": "v_m = \\frac{v_s}{\\sqrt{\\lambda}} \\quad ; \\quad \\frac{\\text{Re}_s}{\\text{Re}_m} = \\lambda^{3/2}",
+      "steps": [
+        {
+          "label": "Tính vận tốc kéo mô hình 1 m để khớp số Froude của tàu 100 m chạy 20 m/s",
+          "expression": "v_m = 20 m/s / sqrt(100 / 1)",
+          "result": "2,0 m/s (tương ứng Fr = 0,639 cho cả mẫu và tàu thật)",
+          "note": "Thang thời gian mẫu chạy nhanh gấp 10 lần tàu thật"
+        },
+        {
+          "label": "Tính độ lệch số Reynolds tại tốc độ 2,0 m/s này",
+          "expression": "Re_ship / Re_model = 100^(3/2) = 2e9 / 2e6",
+          "result": "Lệch 1.000 lần (C_F mẫu = 0,00405 so với C_F tàu = 0,00140)",
+          "note": "Không thể dùng trực tiếp lực đo trên mẫu nhân tỷ lệ mà phải hiệu chỉnh ITTC"
+        },
+        {
+          "label": "Kiểm tra tốc độ bất khả thi nếu ép khớp Reynolds trong nước",
+          "expression": "v_Re = 20 m/s x 100",
+          "result": "2.000 m/s (mâu thuẫn trực tiếp với 2,0 m/s của số Froude)",
+          "note": "Lý do bể thử phải tách riêng cản sóng (Fr) và cản nhớt (Re)"
+        }
+      ],
+      "outputLabel": "Tốc độ kéo mô hình 1 m chuẩn Froude và tỷ lệ sai lệch Reynolds",
+      "outputUnit": "m/s (2,0 m/s) và tỷ lệ 1.000x",
+      "uncertaintyRange": "Tàu thật ở tốc độ 20 m/s (~39 knots) thuộc dải tàu cao tốc; tàu chở hàng thường chạy ở Fr ~ 0,15 đến 0,25 nhưng tỷ lệ quy đổi sqrt(lambda) giữ nguyên.",
+      "independentCheck": "Kiểm chứng thứ nguyên: v/sqrt(g L) = (m/s)/sqrt((m/s^2).m) = 1 (số Froude không thứ nguyên)."
+    },
+    "heroAssetId": "diag-wi-185-golf-dimples-boundary-layer",
+    "visualAssetIds": [
+      "diag-wi-185-golf-dimples-boundary-layer",
+      "diag-wi-156-low-reynolds-scallop"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn tập động lực học chất lưu, số Reynolds và lực cản thân tàu."
+      },
+      {
+        "lessonId": "les-02-11",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu sự nổi và tương tác giữa vỏ tàu thủy với sóng nước."
+      },
+      {
+        "lessonId": "les-04-03",
+        "relation": "applies_principle",
+        "noteVi": "Áp dụng phân tích thứ nguyên và các số không thứ nguyên trong thiết kế kỹ thuật."
+      }
+    ],
+    "aliases": [
+      "thu nghiem mo hinh tau be thu froude",
+      "mo hinh 1 m cho tau 100 m toc do bao nhieu",
+      "xung dot so froude va so reynolds"
+    ],
+    "tags": [
+      "số Froude",
+      "số Reynolds",
+      "đồng dạng thủy động",
+      "bể thử tàu"
+    ],
+    "claimIds": [
+      "clm-wi-06-045-a",
+      "clm-wi-06-045-b"
+    ],
+    "sourceIds": [
+      "src-openstax-physics",
+      "src-nasa-glenn-propulsion"
+    ],
+    "lastReviewedDate": "2026-12-06",
+    "videoIds": []
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-046",
+    "slug": "neu-thay-cuc-da-100-g-nguyen-khoi-bang-da-dap-vun-1-mm",
+    "question": "Nếu thay một cục đá 100 g nguyên khối bằng 100 g đá đập vụn cỡ 1 mm thả vào cùng một cốc trà nóng, tổng độ giảm nhiệt độ và tốc độ làm lạnh khác nhau thế nào?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · So sánh nhiệt động lực học bảo toàn (tổng nhiệt thu) và động học truyền nhiệt bề mặt (quy luật 1/r)",
+    "hypothesisSummary": "Cho cùng khối lượng 100 g nước đá ở 0°C vào hai cốc trà nóng giống hệt nhau: một cốc nhận 1 khối lập phương đá 100 g (~4,78 cm cạnh), cốc kia nhận 100 g đá đập vụn cỡ 1 mm.",
+    "difficulty": "discovery",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 5,
+    "readingMinutesDeep": 11,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Khi tan hết hoàn toàn (cân bằng nhiệt cách nhiệt lý tưởng), cả hai cốc hạ nhiệt độ một lượng BẰNG NHAU vì tổng nhiệt nóng chảy vẫn là 33,4 kJ?",
+        "verdictVi": "Đúng: bảo toàn năng lượng chỉ phụ thuộc khối lượng 100 g và ẩn nhiệt nóng chảy 334 kJ/kg, không phụ thuộc kích thước mảnh đá.",
+        "isPlausible": true
+      },
+      {
+        "label": "Đá đập vụn 1 mm giải phóng nước lạnh nhiều hơn nên làm tổng nhiệt lượng hấp thụ tăng vọt lên gấp 48 lần?",
+        "verdictVi": "Sai: cái tăng gấp ~48 lần là diện tích tiếp xúc và TỐC ĐỘ làm lạnh tức thời (công suất truyền nhiệt dQ/dt), còn tổng năng lượng hấp thụ Q vẫn bằng nhau!",
+        "isPlausible": false
+      },
+      {
+        "label": "Nhờ diện tích tiếp xúc vọt từ ~0,0137 m^2 lên ~0,65 m^2 (~48 lần), cốc đá vụn tụt nhiệt độ cực nhanh ngay trong vài giây đầu rồi loãng nhanh?",
+        "verdictVi": "Đúng: dQ/dt tỷ lệ thuận với diện tích tiếp xúc bề mặt, nên đá vụn hạ nhiệt cốc trà tức thì nhưng mất khả năng giữ đá lâu như cục lớn.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Nghiền nhỏ khối đá lập phương 100 g (diện tích ~0,0137 m^2) thành các hạt vụn đường kính 1 mm (diện tích ~0,65 m^2) giữ nguyên khối lượng 0,1 kg."
+      ],
+      "unchanged": [
+        "Ẩn nhiệt nóng chảy nước đá L_f = 334 kJ/kg, khối lượng riêng đá 917 kg/m^3 và nhiệt độ ban đầu hai cốc trà giống hệt nhau."
+      ],
+      "parameters": [
+        {
+          "name": "Tổng nhiệt lượng nóng chảy của 100 g đá (cả hai trường hợp)",
+          "symbol": "Q_melt",
+          "value": "33,4",
+          "unit": "kJ",
+          "basis": "derived",
+          "sourceId": "src-openstax-physics-v2",
+          "uncertainty": "không đổi tuyệt đối theo khối lượng m = 0,1 kg"
+        },
+        {
+          "name": "Diện tích tiếp xúc bề mặt của cục đá 100 g nguyên khối",
+          "symbol": "A_cube",
+          "value": "~ 0,0137 (137 cm^2)",
+          "unit": "m^2",
+          "basis": "derived",
+          "sourceId": "src-openstax-calculus-1",
+          "uncertainty": "ứng với khối lập phương cạnh ~4,78 cm (thể tích 109 cm^3)"
+        },
+        {
+          "name": "Diện tích tiếp xúc của 100 g đá vụn kích thước 1 mm",
+          "symbol": "A_crushed",
+          "value": "~ 0,65",
+          "unit": "m^2 (tăng ~48 lần!)",
+          "basis": "derived",
+          "sourceId": "src-openstax-physics-v2",
+          "uncertainty": "nếu tính bằng hạt lập phương 1 mm hay hạt cầu 1 mm đều cho ~0,65 m^2"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật I nhiệt động lực học: Q = m L_f + m c Delta T (bảo toàn theo khối lượng)",
+      "Định luật truyền nhiệt đối lưu Newton: dQ/dt = h A (T_tea-T_ice) tỷ lệ với diện tích A",
+      "Quy luật chia nhỏ tỷ lệ nghịch bán kính: A = 6 V / d"
+    ],
+    "shortAnswer": "Tổng lượng lạnh tối đa làm mát cốc trà sau khi tan hết là HOÀN TOÀN BẰNG NHAU: cả hai cùng rút đi đúng 33,4 kJ ẩn nhiệt nóng chảy của 100 g nước đá (cộng phần làm ấm nước tan). Cái thay đổi dữ dội là TỐC ĐỘ làm lạnh tức thời.\n\nMột khối đá lập phương 100 g chỉ có diện tích bề mặt ~0,0137 m^2 (137 cm^2), nhưng khi đập vụn thành hạt 1 mm, diện tích tiếp xúc tăng vọt ~48 lần lên tới ~0,65 m^2! Đá vụn làm trà lạnh buốt chỉ trong tích tắc vài giây đầu rồi loãng hẳn, còn cục đá lớn tan từ tốn suốt nhiều chục phút.",
+    "quickLayer": "Trong quán cà phê, người pha chế biết rất rõ khi nào cần đá bào mịn và khi nào phải dùng một viên đá tròn khổng lồ cho ly đồ uống đặc biệt. Dù cân lên cùng đúng 100 gam nước đá, cảm giác trên đầu lưỡi khác nhau hoàn toàn.\n\nCân bằng năng lượng cho thấy 100 gam đá nguyên cục hay đập nát đều chỉ hút đi đúng một lượng nhiệt như nhau (33,4 kJ để tan hết). Nhưng đập thành vụn 1 milimet làm tăng diện tích tiếp xúc mặt ngoài lên gần 50 lần: tất cả cái lạnh được xả hết ra trong mấy giây đầu, kéo theo nước trà nhanh bị nhạt vị hơn hẳn.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn cần chuyển 1.000 cuốn sách ra khỏi một căn nhà kho qua ô cửa: dùng đúng 1 cánh cửa nhỏ thì phải mất hàng giờ mới vác xong, còn nếu phá cả bức tường mở thành 48 cánh cửa nối tiếp thì toàn bộ 1.000 cuốn được chuyển đi trong vài phút dù tổng số sách không hề thêm một quyển nào.\n\nDiện tích bề mặt của nước đá chính là độ rộng cánh cửa trao đổi nhiệt với cốc trà nóng.",
+      "mechanism": "Ở phương diện nhiệt động cân bằng (trạng thái cuối), tổng nhiệt lượng cốc trà bị rút đi bằng đúng m L_f + m c_w (T_eq-0) = 33,4 kJ + 0,418 T_eq kJ, hoàn toàn độc lập với việc cục đá bị đập thành bao nhiêu mảnh. Ở phương diện động học, định luật truyền nhiệt Newton viết dQ/dt = h A (T_tea-T_ice).\n\nThể tích của 100 g nước đá (rho = 917 kg/m^3) là V = 109,1 cm^3. Nếu đúc thành 1 khối lập phương cạnh 4,78 cm thì S = 6 a^2 = 0,0137 m^2. Khi đập vụn thành khoảng 200.000 hạt đường kính 1 mm (d = 0,001 m), S = 6 V / d = 6 x (1,091 x 10^-4) / 0,001 = 0,654 m^2, lớn gấp ~48 lần! Tốc độ tan chảy tức thời ban đầu tăng gần 48 lần (thực tế còn phụ thuộc sự phân tán trộn khuấy để các mảnh không dính kết thành tảng lại).",
+      "consequences": "Ứng dụng thực tế cực kỳ tinh tế: trong món sinh tố hay đá bào cần làm lạnh sốc tức thời xuống gần 0°C chỉ trong vài giây lắc bình, người ta phải dùng đá viên nhỏ hoặc đá xay diện tích A cực lớn; còn trong ly đồ uống cao cấp cần nhâm nhi 30 phút ở nhiệt độ mát vừa phải mà không lo bị loãng nhanh, viên đá cầu lớn nguyên khối diện tích tối thiểu lại thắng tuyệt đối.\n\nCùng một nguyên lý S = 6 V / d này xuất hiện ở tốc độ hòa tan đường mịn so với đường phèn tảng, hay tốc độ cháy bùng nổ của bụi bột mì so với ổ bánh mì.",
+      "surprisingFinding": "Nếu cốc trà thực tế đặt ở phòng 28°C không cách nhiệt (tỏa/hấp thụ nhiệt ra môi trường), cục đá to tan chậm đến mức một phần trà đã nguội tự nhiên ra không khí trước, khiến ly dùng đá vụn tan nhanh thực ra chịu độ loãng thấp hơn hoặc cao hơn tùy thời điểm bạn uống!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Gọi khối lượng đá $m = 0{,}100\\text{ kg}$, khối lượng riêng đá $\\rho_i = 917\\text{ kg/m}^3$, thể tích $V = m / \\rho_i = 1{,}0905\\times 10^{-4}\\text{ m}^3$. Với một khối lập phương nguyên khối cạnh $a = V^{1/3} = 0{,}04778\\text{ m}$:\n\n$$A_{\\text{nguyên khối}} = 6\\,a^2 = 6\\,(0{,}04778)^2 \\approx 0{,}01370\\text{ m}^2$$\n\nKhi chia đều cùng thể tích $V$ thành $N$ hạt hình cầu hoặc lập phương nhỏ kích thước đặc trưng $d = 1\\text{ mm} = 10^{-3}\\text{ m}$, diện tích bề mặt tổng cộng tuân theo đúng quy luật $1/d$:\n\n$$A_{\\text{vụn}} = \\frac{6\\,V}{d} = \\frac{6\\times 1{,}0905\\times 10^{-4}}{10^{-3}} \\approx 0{,}654\\text{ m}^2 \\implies \\frac{A_{\\text{vụn}}}{A_{\\text{nguyên khối}}} = \\frac{a}{d} \\approx 47{,}8\\text{ lần}$$\n\n(gần ~48 lần). Trong khi đó, ẩn nhiệt nóng chảy nước đá $L_f = 334\\text{ kJ/kg}$ cho tổng nhiệt lượng thu vào để hóa lỏng ở $0^\\circ\\text{C}$ giữ nguyên $Q_{\\text{melt}} = 0{,}1\\times 334 = 33{,}4\\text{ kJ}$ ở cả hai cốc (đủ làm nguội 250 ml trà từ $80^\\circ\\text{C}$ xuống khoảng $\\sim 34^\\circ\\text{C}$ sau cân bằng).",
+      "sensitivityAndEdgeCases": "Nếu đổ 100 g đá vụn vào cốc trà không khuấy trộn mà chúng nổi dồn khít thành một mảng trên mặt nước, các khe hẹp giữa những hạt đá bị nước lạnh $0^\\circ\\text{C}$ bọc lại làm giảm hệ số đối lưu $h$ hiệu dụng và có thể dính lại thành khối nhờ hiện tượng đóng băng tiếp xúc (regelation).",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng 1 viên đá hình CẦU 100 g thay cho hình lập phương): Hình cầu có diện tích bề mặt nhỏ nhất với cùng thể tích (A_sphere = 0,0110 m^2, ít hơn ~20% so với lập phương), nên tan chậm nhất và ít làm loãng đồ uống nhất.",
+        "Kịch bản B (Cùng bài toán với 100 g đường phèn tảng vs đường kính xay siêu mịn): Cả hai đều làm trà ngọt như nhau sau khi tan hết, nhưng đường bột tan xong nhanh hơn gấp hàng chục lần nhờ S/V."
+      ],
+      "limitations": "Tính toán giả định đá bắt đầu đúng 0°C không bị quá lạnh âm sâu (ở -18°C đá hấp thụ thêm nhiệt dung riêng c_ice = 2,1 kJ/kg.K làm tăng tổng lạnh khoảng +3,8 kJ nữa)."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-046",
+      "title": "Tính tỷ lệ diện tích tiếp xúc và tổng ẩn nhiệt nóng chảy của 100 g đá",
+      "modelType": "thermodynamic",
+      "formulaLatex": "Q_{\\text{melt}} = m\\,L_f \\quad ; \\quad \\frac{A_{\\text{vụn}}}{A_{\\text{khối}}} = \\frac{a}{d}",
+      "steps": [
+        {
+          "label": "Tính tổng nhiệt lượng hấp thụ nóng chảy cho 100 g đá (bất biến theo hình dạng)",
+          "expression": "Q_melt = 0,100 kg x 334 kJ/kg",
+          "result": "33,4 kJ (tổng độ lạnh cuối cùng bằng nhau hoàn toàn)",
+          "note": "Bảo toàn năng lượng chỉ phụ thuộc khối lượng m"
+        },
+        {
+          "label": "Tính diện tích khối lập phương 100 g (V = 109,1 cm^3, cạnh a = 4,78 cm)",
+          "expression": "A_cube = 6 x (0,04778 m)^2",
+          "result": "0,0137 m^2 (~137 cm^2)",
+          "note": "Diện tích nhỏ nên tốc độ tan chảy chậm rãi"
+        },
+        {
+          "label": "Tính diện tích khi đập thành hạt vụn 1 mm (d = 0,001 m)",
+          "expression": "A_crushed = 6 x 1,091e-4 m^3 / 0,001 m",
+          "result": "~ 0,654 m^2 (gấp ~48 lần cục đá nguyên khối!)",
+          "note": "Đá vụn hạ nhiệt cốc trà nhanh gần 48 lần nhưng cũng tan sạch rất sớm"
+        }
+      ],
+      "outputLabel": "Tổng nhiệt nóng chảy và độ tăng diện tích truyền nhiệt của 100 g đá",
+      "outputUnit": "kJ (33,4 kJ) và m^2 (0,0137 -> 0,65 m^2)",
+      "uncertaintyRange": "Tốc độ tan thực tế còn phụ thuộc cường độ khuấy đối lưu và sự đóng cụm các mảnh đá nổi sát nhau.",
+      "independentCheck": "Kiểm chứng thứ nguyên: m^3 / m = m^2; tỷ số cạnh a/d = 4,78 cm / 0,1 cm = 47,8 (~48 lần)."
+    },
+    "heroAssetId": "diag-wi-016-ant-scale-heat",
+    "visualAssetIds": [
+      "diag-wi-016-ant-scale-heat",
+      "diag-wi-186-dust-explosion-surface-area"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn tập ẩn nhiệt chuyển pha, nhiệt dung và định luật truyền nhiệt."
+      },
+      {
+        "lessonId": "les-03-04",
+        "relation": "applies_principle",
+        "noteVi": "Xem ảnh hưởng tương đồng của diện tích bề mặt lên tốc độ hòa tan và phản ứng."
+      },
+      {
+        "lessonId": "les-04-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu quy luật chia nhỏ bề mặt tỷ lệ 1/r."
+      }
+    ],
+    "aliases": [
+      "da vien va da vun tan nhanh hon",
+      "100 g da dap vun 1 mm lam lanh nhanh",
+      "an nhiet nong chay nuoc da 33.4 kj"
+    ],
+    "tags": [
+      "truyền nhiệt",
+      "ẩn nhiệt nóng chảy",
+      "diện tích bề mặt",
+      "nhiệt động lực học"
+    ],
+    "claimIds": [
+      "clm-wi-06-046-a",
+      "clm-wi-06-046-b"
+    ],
+    "sourceIds": [
+      "src-openstax-physics-v2",
+      "src-openstax-calculus-1"
+    ],
+    "lastReviewedDate": "2026-12-06",
+    "videoIds": []
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-047",
+    "slug": "neu-thoi-1-kg-bot-mi-thanh-dam-may-bui-20-um-gap-tia-lua",
+    "question": "Nếu một ổ bánh mì 1 kg rất khó bắt lửa, tại sao cùng 1 kg bột mì thổi tung thành đám mây bụi mịn 20 um gặp tia lửa nhỏ lại phát nổ dữ dội?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": [
+      "dom-03",
+      "dom-02"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Hiện tượng nổ bụi công nghiệp thực tế trong hầm chứa ngũ cốc, nhà máy bột mì, đường và than (Dust Explosion Pentagon)",
+    "hypothesisSummary": "Phân tán 1 kg bột mì khô thành đám mây lơ lửng trong không khí với đường kính hạt trung bình 20 um (bán kính r = 10 um) bên trong một không gian kín rồi tiếp xúc một tia lửa điện nhỏ.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Chia 1 kg bột thành các hạt mịn 20 um đẩy tổng diện tích tiếp xúc oxy từ ~0,05 m^2 vọt lên tới ~200 m^2/kg (lớn hơn hàng nghìn lần), khiến cháy nổ xảy ra trong vài chục mili giây?",
+        "verdictVi": "Đúng: theo quy luật S = 3 / (rho x r) ở sơ đồ diag-wi-186, diện tích phản ứng tăng hàng nghìn lần giải phóng ~16 đến 17 MJ nhiệt tức thời!",
+        "isPlausible": true
+      },
+      {
+        "label": "Bột mì nổ tung là vì không khí ép mạnh vào tạo ra phản ứng phân hạch hạt nhân bên trong tinh bột?",
+        "verdictVi": "Sai hoàn toàn: đó vẫn là phản ứng oxy hóa hóa học bình thường của tinh bột hữu cơ, chỉ tăng tốc độ cực đại nhờ diện tích bề mặt khổng lồ.",
+        "isPlausible": false
+      },
+      {
+        "label": "Ngũ giác nổ bụi đòi hỏi đồng thời 5 yếu tố: bụi cháy được, oxy không khí, nguồn đánh lửa, trạng thái phân tán lơ lửng và không gian giam kín?",
+        "verdictVi": "Đúng: thiếu một trong năm cạnh của Ngũ giác nổ bụi (như hút sạch bụi lắng hoặc mở thoáng áp suất), sóng nổ không thể bùng phát phá hủy nhà xưởng.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thay khối bột đặc/ổ bánh mì 1 kg (diện tích ~0,05 m^2) bằng đám mây hạt bụi 20 um (bán kính r = 10 um) lơ lửng trong không khí."
+      ],
+      "unchanged": [
+        "Giữ nguyên thành phần hóa học tinh bột/carbohydrate (~16 đến 17 MJ/kg nhiệt cháy) và không khí 21% oxy ở áp suất khí quyển."
+      ],
+      "parameters": [
+        {
+          "name": "Diện tích bề mặt của ổ bánh mì / khối bột đặc 1 kg (diag-wi-186)",
+          "symbol": "S_loaf",
+          "value": "~ 0,05",
+          "unit": "m^2",
+          "basis": "derived",
+          "sourceId": "src-openstax-chem-2e",
+          "uncertainty": "tương ứng khối đặc kích thước ~10 đến 12 cm; chỉ tiếp xúc oxy ở vỏ ngoài"
+        },
+        {
+          "name": "Diện tích bề mặt 1 kg đám mây bụi 20 um (S_cloud = 3 / (rho x r))",
+          "symbol": "S_cloud",
+          "value": "~ 200",
+          "unit": "m^2/kg (~4.000x so với 0,05 m^2!)",
+          "basis": "derived",
+          "sourceId": "src-openstax-chem-2e",
+          "uncertainty": "tăng > 2.500 đến 4.000 lần tùy mật độ đặc khối ban đầu (S_mây = 3/(rho x r) với r = 10 um, rho = 1.500 kg/m^3)"
+        },
+        {
+          "name": "Nồng độ bụi nổ tối thiểu điển hình của bột mì trong không khí",
+          "symbol": "MEC",
+          "value": "50 đến 60",
+          "unit": "g/m^3",
+          "basis": "measured",
+          "sourceId": "src-wi-113",
+          "uncertainty": "nằm gọn trong ngưỡng lơ lửng khi quét bụi sàn lên không trung trong silo"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Quy luật tỷ lệ diện tích bề mặt riêng theo nghịch đảo bán kính hạt: S = 3 / (rho x r)",
+      "Động học cháy dị thể: tốc độ tỏa nhiệt tỷ lệ thuận với diện tích tiếp xúc oxy",
+      "Ngũ giác nổ bụi (Dust Explosion Pentagon): Nhiên liệu + Oxy + Nguồn lửa + Phân tán + Giam kín"
+    ],
+    "shortAnswer": "Ổ bánh mì 1 kg chỉ có khoảng ~0,05 m^2 mặt vỏ tiếp xúc không khí nên khó cháy; nhưng cùng 1 kg bột mì đó khi thổi thành đám mây bụi 20 um (r = 10 um) lại có tổng diện tích tiếp xúc vọt lên tới ~200 m^2/kg theo công thức S_mây = 3 / (rho x r) (chi tiết trong sơ đồ diag-wi-186). Mặt phản ứng mở rộng hàng nghìn lần (~4.000x) biến quá trình cháy chậm hàng chục phút thành phản ứng oxy hóa bùng nổ trong vài phần trăm giây.\n\nKhi 5 yếu tố của Ngũ giác nổ bụi hội tụ (nhiên liệu + oxy + tia lửa + phân tán lơ lửng + không gian giam kín), nhiệt lượng ~16 đến 17 MJ/kg đốt nóng không khí tăng áp suất lên 6 đến 8 lần tạo sóng xung kích hủy diệt.",
+    "quickLayer": "Bạn có thể hơ bật lửa trực tiếp vào một bát bột mì đặt yên trên bàn mà nó chỉ cháy xém đen lấm tấm. Thế nhưng lịch sử công nghiệp đã ghi nhận hàng loạt thảm họa nổ sập cả những tòa tháp silo chứa ngũ cốc khổng lồ bằng bê tông cốt thép chỉ từ một tia lửa tĩnh điện nhỏ bé.\n\nBí mật không nằm ở chất liệu kỳ lạ nào, mà chỉ vì mỗi hạt bột đường kính 20 micromet (mỏng hơn sợi tóc) đứng tách rời và được bao bọc xung quanh bởi không khí giàu oxy. Diện tích tiếp xúc của 1 kg bột nổ bung từ vỏn vẹn cỡ nửa trang giấy (~0,05 m^2) lên tới diện tích cả một sân đấu (~200 m^2), khiến toàn bộ 1 kg nhiên liệu bốc cháy gần như cùng một lúc.",
+    "exploreLayer": {
+      "intuition": "Hãy thử so sánh việc đốt một khúc gỗ sồi nguyên cây nặng 5 kg với việc rắc 5 kg mùn cưa khô bay lơ lửng qua ngọn nến: khúc gỗ cần ngọn lửa to đốt âm ỉ suốt nhiều giờ vì oxy chỉ ăn dần từng lớp bên ngoài.\n\nNgược lại, từng hạt mùn cưa nhỏ li ti tự đóng vai như một vạn que diêm tẩm sẵn oxy vây kín bốn phía; một hạt bén lửa lập tức truyền nhiệt kích nổ ngay các hạt lân cận trong nháy mắt.",
+      "mechanism": "Sơ đồ diag-wi-186-dust-explosion-surface-area minh họa trực tiếp quy luật 1/r: một khối bột/bánh mì 1 kg dạng đặc (r ~ 6 cm) chỉ có tổng diện tích mặt ngoài khoảng ~0,05 m^2. Khi chia thành N hạt cầu mịn đường kính d = 20 um (r = 10^-5 m, mật độ hạt tinh bột đặc rho ~ 1.500 kg/m^3), diện tích bề mặt riêng trên 1 kg tuân theo đúng S_mây = 3 / (rho x r) = 3 / (1.500 x 10^-5) = 200 m^2/kg, tức gấp ~4.000 lần ổ bánh mì!\n\nMỗi hạt 20 um mỏng đến mức nhiệt từ tia lửa làm nó nóng lên nhiệt độ bốc hơi phân hủy nhiệt (pyrolysis) chỉ trong chưa tới 1 miligiây, giải phóng khí dễ cháy xung quanh và truyền sóng lửa sang hạt kế tiếp với tốc độ hàng chục đến hàng trăm mét/giây. Nếu bị giam trong phòng kín (yếu tố thứ 5 của Ngũ giác nổ bụi), khí cháy giãn nở làm áp suất tăng vọt lên 600 đến 900 kPa (6 đến 9 atm).",
+      "consequences": "Điều đáng sợ nhất trong các tai nạn nổ bụi công nghiệp (nhà máy đường Imperial Sugar 2008, hay kho bột mì và bụi nhôm) là hiện tượng 'nổ thứ cấp': vụ nổ nhỏ ban đầu chỉ rung nhẹ sàn nhà, hất tung lớp bụi mỏng vài milimet vốn đang nằm yên trên xà nhà, trần ống xuống không khí thành một đám mây bụi khổng lồ bao trùm cả nhà xưởng, rồi ngọn lửa từ vụ nổ đầu lập tức kích hoạt vụ nổ thứ hai hủy diệt toàn bộ công trình.\n\nBởi vậy kỹ sư an toàn nhà máy luôn tuân thủ nghiêm ngặt quy trình khống chế Ngũ giác nổ bụi: hút sạch bụi tích tụ dưới 1 mm, nối đất khử tĩnh điện thiết bị nghiền và lắp van xả nổ hướng lên trời.",
+      "surprisingFinding": "Không chỉ bột mì, tinh bột ngô hay đường mịn mới nổ: hầu như mọi chất rắn cháy được kể cả sữa bột, cà phê hòa tan, gỗ mùn cưa và cả bụi kim loại nhôm/magiê khi nghiền mịn 10 đến 30 um đều biến thành chất nổ bụi cực mạnh!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét khối lượng $M = 1\\text{ kg}$ vật chất có khối lượng riêng hạt đặc $\\rho$. Tổng thể tích đặc là $V = M / \\rho$. Nếu chia thành $N$ hạt cầu bán kính $r$, mỗi hạt có thể tích $V_1 = \\frac{4}{3}\\pi r^3$ và diện tích bề mặt $A_1 = 4\\pi r^2$, cho nên diện tích bề mặt tổng cộng trên $1\\text{ kg}$ là:\n\n$$S_{\\text{mây}} = N\\,A_1 = \\left(\\frac{M/\\rho}{\\frac{4}{3}\\pi r^3}\\right)\\,(4\\pi r^2) = \\frac{3\\,M}{\\rho\\,r}$$\n\nVới $M = 1\\text{ kg}$ tinh bột/bột mì ($\\rho \\approx 1.500\\text{ kg/m}^3$) và hạt bụi đường kính $20\\,\\mu\\text{m}$ ($r = 10\\,\\mu\\text{m} = 10^{-5}\\text{ m}$) đúng như sơ đồ `diag-wi-186-dust-explosion-surface-area`:\n\n$$S_{\\text{mây}} = \\frac{3\\times 1}{1.500\\times 10^{-5}} = 200\\text{ m}^2/\\text{kg}$$\n\n(so với $\\sim 0{,}05\\text{ m}^2$ của ổ bánh mì 1 kg đặc có bán kính hiệu dụng $r \\approx 6\\text{ cm}$, tức lớn gấp $\\sim 4.000$ lần, hay $> 2.500$ lần so với khối đặc không rỗng $\\sim 0{,}04\\text{ đến }0{,}08\\text{ m}^2$). Ở nồng độ tối ưu $C \\sim 150\\text{ đến }300\\text{ g/m}^3$ trong buồng kín, quá trình cháy đoạn nhiệt đẳng tích giải phóng năng lượng $Q \\approx 16{,}5\\text{ MJ/kg}$, nâng nhiệt độ khí từ $300\\text{ K}$ lên $> 2.000\\text{ K}$ và đẩy áp suất cực đại $P_{\\max} \\approx 7\\text{ đến }9\\text{ bar}$ ($700\\text{ đến }900\\text{ kPa}$), vượt xa sức chịu $0{,}2\\text{ bar}$ của tường gạch bê tông thông thường!",
+      "sensitivityAndEdgeCases": "Nếu thổi 1 kg bột mì ra ngoài khoảng không gian thoáng rộng không có vách ngăn (thiếu cạnh thứ 5 'không gian giam kín'), ngọn lửa vẫn bùng cháy thành quả cầu lửa sáng rực dữ dội (flash fire) nhưng khí nóng giãn nở tự do nên không tạo sóng xung kích áp suất cao phá tường.",
+      "alternativeScenarios": [
+        "Kịch bản A (Nghiền bột ẩm hoặc hạt thô kích thước 1 mm thay vì 20 um): Diện tích giảm 50 lần xuống còn ~4 m^2/kg và tốc độ hạt rơi lắng nhanh (tăng tốc độ lắng Stokes), khó duy trì mây lơ lửng bền vững để truyền sóng nổ.",
+        "Kịch bản B (Thay bằng bụi nhôm mịn 10 um): Nhiệt cháy của nhôm (~31 MJ/kg) gần gấp đôi tinh bột và nhiệt độ ngọn lửa vượt 3.000 K, tạo áp suất nổ cực đại tới > 11 bar."
+      ],
+      "limitations": "Ngưỡng nồng độ nổ thực tế (MEC ~ 50 đến 60 g/m^3) và năng lượng kích lửa tối thiểu (MIE ~ vài chục mJ) biến thiên nhạy theo độ ẩm hạt bột (trên 12% ẩm ức chế đáng kể) và phân bố kích thước hạt thực tế."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-047",
+      "title": "Tính quy luật diện tích bề mặt riêng 1/r của mây bụi 20 um (diag-wi-186)",
+      "modelType": "scaling",
+      "formulaLatex": "S_{\\text{mây}} = \\frac{3}{\\rho\\,r} \\quad ; \\quad \\frac{S_{\\text{mây}}}{S_{\\text{khối}}} \\propto \\frac{R_{\\text{khối}}}{r_{\\text{hạt}}}",
+      "steps": [
+        {
+          "label": "Tính tổng diện tích bề mặt 1 kg bụi 20 um (r = 10 um, rho = 1.500 kg/m^3)",
+          "expression": "S_cloud = 3 / (1.500 kg/m^3 x 1e-5 m)",
+          "result": "200 m^2/kg (khớp đúng sơ đồ diag-wi-186)",
+          "note": "Tương đương diện tích một mặt sàn căn nhà rộng lớn"
+        },
+        {
+          "label": "So sánh với diện tích ổ bánh mì 1 kg (r ~ 6 cm, S ~ 0,05 m^2)",
+          "expression": "Tỷ lệ = 200 m^2 / 0,05 m^2",
+          "result": "Gấp ~4.000 lần (lớn hơn 2.500 đến 4.000x diện tích tiếp xúc oxy)",
+          "note": "Cho phép toàn bộ 1 kg nhiên liệu oxy hóa gần như đồng thời"
+        },
+        {
+          "label": "Kiểm tra áp suất cực đại trong không gian kín nếu cháy hết ở 250 g/m^3",
+          "expression": "Tăng nhiệt T_f/T_0 ~ 2.100 K / 300 K",
+          "result": "Áp suất vọt lên 7 đến 8 bar (~700 đến 800 kPa)",
+          "note": "Đủ thổi bay tường và xô sập kết cấu silo công nghiệp"
+        }
+      ],
+      "outputLabel": "Diện tích bề mặt riêng 1 kg bụi 20 um và hệ số khuếch đại diện tích",
+      "outputUnit": "m^2/kg (~200 m^2/kg vs ~0,05 m^2)",
+      "uncertaintyRange": "Bột mì thực tế gồm nhiều dải kích thước hạt không đồng đều; phần hạt mịn dưới 75 um quyết định trực tiếp độ nhạy kích nổ K_st.",
+      "independentCheck": "Kiểm chứng thứ nguyên: 1 / ((kg/m^3).m) = m^2/kg, chuẩn xác đơn vị diện tích riêng theo diag-wi-186."
+    },
+    "heroAssetId": "diag-wi-186-dust-explosion-surface-area",
+    "visualAssetIds": [
+      "diag-wi-186-dust-explosion-surface-area",
+      "diag-wi-016-ant-scale-heat"
+    ],
+    "videoIds": [
+      "n-tD2bfj3Is"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-03-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn tập ảnh hưởng của diện tích bề mặt chất rắn đến tốc độ phản ứng hóa học."
+      },
+      {
+        "lessonId": "les-04-03",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu quy luật tỷ lệ hình học 1/r khi chia nhỏ vật chất thành hạt vi mô."
+      },
+      {
+        "lessonId": "les-02-03",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ năng lượng tỏa nhiệt phản ứng với áp suất khí giãn nở trong bình kín."
+      }
+    ],
+    "aliases": [
+      "no bui bot mi 200 m2 tren kg",
+      "ngu giac no bui dust explosion",
+      "tai sao bot mi no tung o banh mi khong no"
+    ],
+    "tags": [
+      "nổ bụi",
+      "diện tích bề mặt",
+      "ngũ giác nổ bụi",
+      "động học phản ứng"
+    ],
+    "claimIds": [
+      "clm-wi-06-047-a",
+      "clm-wi-06-047-b"
+    ],
+    "sourceIds": [
+      "src-openstax-chem-2e",
+      "src-wi-113"
+    ],
+    "cautionNotice": "Cảnh báo an toàn cháy nổ bụi dễ cháy: Tuyệt đối KHÔNG thổi bụi bột mì, tinh bột, đường mịn hay bột kim loại qua ngọn lửa trần, tia lửa điện hoặc trong phòng kín; mây bụi dễ cháy tạo sóng xung kích gây bỏng nặng và phá hủy công trình.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-048",
+    "slug": "neu-chia-nho-1-g-vang-khoi-thanh-hat-nano-10-nm",
+    "question": "Nếu chia nhỏ 1 g vàng khối thành các hạt cầu nano đường kính 10 nm, màu sắc vàng lấp lánh và điểm nóng chảy 1.064°C có giữ nguyên không?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": [
+      "dom-03",
+      "dom-02"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Vật lý lượng tử-nano thực nghiệm của hạt nano vàng (AuNPs) ứng dụng trong kính màu trung cổ và xét nghiệm y sinh",
+    "hypothesisSummary": "Phân tán 1 g vàng nguyên chất (thể tích 0,0518 cm^3) thành hàng tỷ tỷ hạt cầu nano đồng đều đường kính 10 nm lơ lửng trong dung dịch keo hoặc đặt trên đế trơ.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Dung dịch hạt nano vàng 10 nm mất màu vàng ánh kim và chuyển thành màu ĐỎ RUBY rực rỡ do cộng hưởng plasmon bề mặt hấp thụ ánh sáng lục (~520 nm)?",
+        "verdictVi": "Đúng: ở cỡ 10 nm, đám mây electron tự do dao động tập thể hấp thụ mạnh dải bước sóng ~520 nm, để lại ánh sáng đỏ truyền qua rực rỡ.",
+        "isPlausible": true
+      },
+      {
+        "label": "Vì bản chất hóa học vẫn là nguyên tố vàng (Au, Z = 79), hạt vàng 10 nm vẫn nóng chảy ở đúng 1.064°C và giữ nguyên màu vàng?",
+        "verdictVi": "Sai: ở thang nano tỷ lệ nguyên tử bề mặt tăng vọt (~17% ở 10 nm), làm hiệu ứng Gibbs-Thomson hạ điểm nóng chảy xuống hàng trăm độ và đổi hoàn toàn quang phổ.",
+        "isPlausible": false
+      },
+      {
+        "label": "Cùng 1 g vàng đó (vốn kéo dây 1 um dài 65,90 km hoặc dát lá 100 nm rộng 0,518 m^2 trong sim-wi-99), khi chia thành hạt 10 nm sẽ đạt tổng diện tích bề mặt ~31,1 m^2?",
+        "verdictVi": "Đúng: công thức S = 6 V / d cho thấy diện tích bề mặt của 1 g vàng tăng lên tới ~31,1 m^2 (gấp ~60 lần lá dát 100 nm)!",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Chia nhỏ 1 g vàng nguyên khối thành các hạt cầu đường kính d = 10 nm (r = 5 nm), làm tỷ lệ nguyên tử bề mặt và tương tác điện từ lượng tử thay đổi."
+      ],
+      "unchanged": [
+        "Giữ nguyên khối lượng 1,0 g vàng nguyên chất Au (rho = 19,3 g/cm^3, thể tích 0,0518 cm^3 ở sim-wi-99) và định luật quang-nhiệt."
+      ],
+      "parameters": [
+        {
+          "name": "Đỉnh hấp thụ cộng hưởng plasmon bề mặt (LSPR) của hạt vàng 10 nm",
+          "symbol": "lambda_LSPR",
+          "value": "~ 520",
+          "unit": "nm (màu xanh lục -> hiển thị đỏ ruby)",
+          "basis": "measured",
+          "sourceId": "src-openstax-chem-2e",
+          "uncertainty": "tăng hạt lên 50 đến 100 nm sẽ dịch đỉnh hấp thụ sang đỏ, chuyển dung dịch thành tím/xanh lam"
+        },
+        {
+          "name": "Mức hạ điểm nóng chảy Gibbs-Thomson (so với 1.064°C vàng khối)",
+          "symbol": "T_m(10nm)",
+          "value": "~ 850 đến 950",
+          "unit": "°C (tụt mạnh dưới 500°C ở 2 đến 3 nm)",
+          "basis": "measured",
+          "sourceId": "src-nobel-chemistry-prize",
+          "uncertainty": "do ~15 đến 17% nguyên tử nằm ngoài mặt vỏ thiếu liên kết lân cận"
+        },
+        {
+          "name": "Tổng diện tích bề mặt 1 g vàng ở hạt cầu 10 nm (so với sim-wi-99)",
+          "symbol": "S_10nm",
+          "value": "~ 31,1 m^2",
+          "unit": "m^2 (gấp 60x lá 100 nm rộng 0,518 m^2)",
+          "basis": "derived",
+          "sourceId": "src-openstax-chem-2e",
+          "uncertainty": "trong sim-wi-99, 1 g = 0,0518 cm^3 kéo dây 1 um dài tới 65,90 km"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Cộng hưởng plasmon bề mặt cục bộ (LSPR) trong hạt kim loại nhỏ hơn bước sóng ánh sáng",
+      "Hiệu ứng hạ điểm nóng chảy kích thước nano Gibbs-Thomson: T_m(r) = T_bulk (1-C/r)",
+      "Tăng vọt tỷ lệ nguyên tử bề mặt (~3 a / r) và diện tích riêng S = 6 V / d"
+    ],
+    "shortAnswer": "Cả màu sắc lẫn điểm nóng chảy của vàng đều thay đổi ngoạn mục: hạt nano vàng đường kính 10 nm mất hoàn toàn ánh kim vàng óng mà biến dung dịch thành màu ĐỎ RUBY rực rỡ, đồng thời nóng chảy thấp hơn mức 1.064°C hàng trăm độ C (còn ~850 đến 950°C ở 10 nm, và tụt dưới 500°C nếu còn 2 nm).\n\nĐó là vì ở kích thước 10 nm, đám mây electron tự do dao động cộng hưởng hấp thụ tia sáng xanh lục quanh 520 nm để lại sắc đỏ; còn ~17% nguyên tử nằm phơi ngoài bề mặt thiếu liên kết khiến mạng tinh thể dễ sụp tan chảy hơn nhiều (tổng diện tích 1 g vàng đạt ~31,1 m^2, gấp 60x lá dát 100 nm trong sim-wi-99).",
+    "quickLayer": "Vàng nổi tiếng là kim loại bền vững nhất trên bảng tuần hoàn: nghìn năm không gỉ sét, lúc nào cũng lấp lánh màu vàng quen thuộc và phải nung tới 1.064°C mới tan chảy. Nhưng quy tắc đó chỉ đúng khi cục vàng đủ lớn.\n\nKhi các nhà hóa học nghiền hoặc kết tủa 1 gam vàng thành hàng triệu tỷ viên bi cầu siêu nhỏ đường kính 10 nanomet (nhỏ hơn bước sóng ánh sáng gấp 50 lần), màu vàng biến mất nhường chỗ cho sắc đỏ ngọc ruby tuyệt đẹp. Không chỉ vậy, vì gần 1/6 số nguyên tử vàng nằm trần trụi ngoài mặt vỏ không được liên kết chặt từ bốn phía, hạt vàng 10 nm bị chảy lỏng sớm hơn vàng thỏi cả trăm độ.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng một quả bóng xây bằng nam châm nhỏ: các viên bi ở sâu trong lõi được hút chặt bởi 12 viên xung quanh nên rất vững; còn các viên nằm sát lớp vỏ ngoài cùng chỉ bám vào nửa bên trong nên dễ rung rụng ra nhất khi bạn lắc nhẹ quả bóng.\n\nỞ cục vàng nhẫn chỉ có 1 phần triệu nguyên tử nằm ở lớp vỏ, nhưng ở hạt 10 nm gần 17% toàn bộ nguyên tử nằm ở vỏ ngoài, làm cả khối hạt mềm chảy nhanh hơn hẳn.",
+      "mechanism": "Thứ nhất về quang học: ánh sáng đỏ (650 nm) và lục (520 nm) lớn hơn kích thước hạt vàng 10 nm hàng chục lần. Điện trường dao động của tia sáng đẩy đám mây electron dẫn trên bề mặt hạt cầu vàng dao động tập thể (cộng hưởng plasmon bề mặt cục bộ LSPR). Với hạt cầu 10 nm trong nước, tần số cộng hưởng trùng đúng bước sóng ~520 nm (màu xanh lục), làm hạt hút sạch ánh sáng lục và để lại tia sáng đỏ ruby rực rỡ đi tới mắt.\n\nThứ hai về nhiệt động học (phương trình Gibbs-Thomson): năng lượng bề mặt đóng góp tỷ phần nghịch với bán kính 1/r (trong sim-wi-99, 1 g vàng thể tích 0,0518 cm^3 kéo dây 1 um dài tới 65,90 km hoặc dát lá 100 nm rộng 0,518 m^2; khi thu nhỏ xuống hạt 10 nm, tổng diện tích mặt tăng vọt lên ~31,1 m^2). Thiếu liên kết bề mặt làm nhiệt độ nóng chảy hạ tuyến tính theo 1/r, xuống ~850 đến 950°C tại d = 10 nm và thậm chí ~300 đến 500°C tại d = 2 đến 3 nm!",
+      "consequences": "Hiệu ứng đổi màu quang học theo kích thước của nano vàng đã được nghệ nhân thời La Mã và Trung Cổ vô tình ứng dụng (như chiếc cốc Lycurgus thế kỷ 4 hay kính màu đỏ rực ở nhà thờ châu Âu) hàng trăm năm trước khi Michael Faraday giải thích vào năm 1857.\n\nNgày nay, chính dải màu đỏ nhạy cộng hưởng plasmon ở ~520 nm của hạt nano vàng là 'lõi hiển thị vạch đỏ' bên trong hàng tỷ bộ que thử nhanh y tế và que thử thai tại nhà, đồng thời giúp hạt nano vàng <5 nm đóng vai chất xúc tác oxy hóa CO ngay ở nhiệt độ thấp dù vàng thỏi trơ hoàn toàn!",
+      "surprisingFinding": "Nếu ghép các hạt nano vàng 10 nm tụ dính thành từng cụm 80 nm hoặc kéo giãn thành thanh nano (nanorod), đỉnh hấp thụ plasmon tự động trượt từ xanh lục 520 nm sang đỏ hay cận hồng ngoại, đổi màu dung dịch ngay lập tức từ đỏ ruby sang xanh tím!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Theo lý thuyết tán xạ Mie cho hạt cầu bán kính $r \\ll \\lambda$ có hàm điện môi $\\varepsilon(\\omega) = \\varepsilon_1 + i\\varepsilon_2$ đặt trong môi trường chiết suất $n_m$ ($\\varepsilon_m = n_m^2$), tiết diện tắt quang học đạt đỉnh cộng hưởng (LSPR) tại điều kiện:\n\n$$\\varepsilon_1(\\omega) \\approx -2\\,\\varepsilon_m$$\n\nĐối với vàng (Au) ngâm trong nước ($\\varepsilon_m \\approx 1{,}77$), điều kiện $\\varepsilon_1 \\approx -3{,}54$ rơi vào bước sóng $\\lambda_{\\text{LSPR}} \\approx 520\\text{ nm}$ (vùng xanh lục), làm màu truyền qua bổ sung là đỏ ruby! Về nhiệt động lực học nóng chảy, phương trình Gibbs-Thomson cho sự suy giảm điểm nóng chảy của hạt cầu đường kính $d = 2r$ là:\n\n$$T_m(d) = T_{\\text{bulk}}\\left(1-\\frac{4\\,\\sigma_{sl}}{\\rho_s\\,\\Delta H_f\\,d}\\right)$$\n\nVới $T_{\\text{bulk}} = 1.337\\text{ K}$ ($1.064^\\circ\\text{C}$) và hằng số kích thước thực nghiệm của vàng ($C_{\\text{Au}} \\approx 1{,}1\\text{ đến }1{,}8\\text{ nm}$ tùy mặt tinh thể), tại $d = 10\\text{ nm}$ điểm nóng chảy hạ xuống khoảng $\\sim 850\\text{ đến }950^\\circ\\text{C}$, và tại $d = 2\\text{ nm}$ tụt mạnh về vùng $\\sim 350\\text{ đến }500^\\circ\\text{C}$! Đối chiếu `sim-wi-99` ($m = 1\\text{ g}, V = 0{,}0518\\text{ cm}^3$): trong khi lá dát $100\\text{ nm}$ trải rộng $0{,}518\\text{ m}^2$ và dây $1\\,\\mu\\text{m}$ dài $65{,}90\\text{ km}$, diện tích của cùng $1\\text{ g}$ khi chia thành cầu $10\\text{ nm}$ là $S = 6V/d \\approx 31{,}1\\text{ m}^2$.",
+      "sensitivityAndEdgeCases": "Trạng thái nano vàng 10 nm có tính trơ điện tử yếu hơn hẳn vàng khối: các nguyên tử ở góc cạnh bậc thang của tinh thể nano thậm chí đủ hoạt tính để xúc tác oxy hóa khí CO ở nhiệt độ phòng khi gắn lên đế oxit kim loại!",
+      "alternativeScenarios": [
+        "Kịch bản A (Tăng kích thước hạt vàng từ 10 nm lên 80 đến 100 nm): Đỉnh cộng hưởng LSPR dịch đỏ sang 560 đến 580 nm và tăng phần tán xạ, đổi màu dung dịch từ đỏ ruby sang tím sẫm hay xanh xám.",
+        "Kịch bản B (So sánh với bạc nano 10 nm): Cộng hưởng plasmon của bạc nằm gần vùng tím ~400 nm nên dung dịch keo hạt nano bạc có màu vàng rực rỡ chứ không đỏ như vàng."
+      ],
+      "limitations": "Công thức Gibbs-Thomson liên tục xấp xỉ tốt xuống tới ~4 nm; dưới 2 nm cấu trúc vỏ nguyên tử đóng mở 'magic numbers' khiến nhiệt độ nóng chảy dao động phi tuyến từng bước."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-048",
+      "title": "Tính diện tích bề mặt và tỷ lệ nguyên tử vỏ của 1 g hạt nano vàng 10 nm (sim-wi-99)",
+      "modelType": "scaling",
+      "formulaLatex": "S = \\frac{6\\,V}{d} \\quad ; \\quad f_{\\text{surf}} \\approx \\frac{6\\,a_0}{d}",
+      "steps": [
+        {
+          "label": "Đọc thông số chuẩn 1 g vàng từ mô phỏng sim-wi-99",
+          "expression": "m = 1,0 g => V = 0,0518 cm^3 (5,18e-8 m^3)",
+          "result": "Dây 1 um dài 65,90 km | Lá 100 nm rộng 0,518 m^2",
+          "note": "Thể hiện độ dát mỏng và kéo dãn phi thường của vàng"
+        },
+        {
+          "label": "Tính tổng diện tích bề mặt khi chia 1 g vàng thành hạt cầu d = 10 nm",
+          "expression": "S_10nm = 6 x 5,18e-8 m^3 / 10e-9 m",
+          "result": "~ 31,1 m^2 (gấp 60 lần diện tích lá dát 100 nm!)",
+          "note": "Gấp hàng trăm nghìn lần diện tích ~0,7 cm^2 của viên vàng đặc 1 g"
+        },
+        {
+          "label": "Ước tính tỷ lệ nguyên tử bề mặt (độ dày vỏ nguyên tử a_0 ~ 0,29 nm)",
+          "expression": "f_surf ~ 6 x 0,29 nm / 10 nm",
+          "result": "~ 17% nguyên tử nằm ngay ngoài bề mặt",
+          "note": "Kéo hạ điểm nóng chảy từ 1.064°C xuống ~850 đến 950°C"
+        }
+      ],
+      "outputLabel": "Diện tích 1 g vàng nano 10 nm và tỷ lệ nguyên tử bề mặt",
+      "outputUnit": "m^2 (~31,1 m^2) và % (~17%)",
+      "uncertaintyRange": "Điểm nóng chảy đo thực tế phụ thuộc vào chất nền đỡ (carbon, oxit silic) và lớp chất hoạt động bề mặt bao quanh hạt.",
+      "independentCheck": "Kiểm chứng thứ nguyên: m^3 / m = m^2; tỷ lệ nm / nm cho đại lượng không thứ nguyên chính xác."
+    },
+    "heroAssetId": "diag-wi-149-gold-ductility-1gram-wire",
+    "visualAssetIds": [
+      "diag-wi-149-gold-ductility-1gram-wire",
+      "diag-wi-186-dust-explosion-surface-area"
+    ],
+    "simulationId": "sim-wi-99",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-03-10",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn tập vật liệu nano, hiệu ứng kích thước bề mặt và tính chất quang-nhiệt."
+      },
+      {
+        "lessonId": "les-03-08",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu cấu trúc mạng tinh thể kim loại và liên kết nguyên tử trong chất rắn."
+      },
+      {
+        "lessonId": "les-04-03",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách tỷ lệ nguyên tử bề mặt thay đổi theo quy luật nghịch đảo đường kính."
+      }
+    ],
+    "aliases": [
+      "hat nano vang 10 nm mau do ruby",
+      "ha diem nong chay vang nano gibbs thomson",
+      "1 g vang keo dai 65.9 km sim-wi-99"
+    ],
+    "tags": [
+      "hạt nano vàng",
+      "plasmon bề mặt",
+      "Gibbs-Thomson",
+      "vật liệu nano"
+    ],
+    "claimIds": [
+      "clm-wi-06-048-a",
+      "clm-wi-06-048-b"
+    ],
+    "sourceIds": [
+      "src-openstax-chem-2e",
+      "src-nobel-chemistry-prize"
+    ],
+    "cautionNotice": "Lưu ý an toàn hóa học và nano: Quá trình tổng hợp keo nano vàng sử dụng muối axit chloroauric và chất khử cần tuân thủ quy trình bảo hộ phòng thí nghiệm chuẩn.",
+    "lastReviewedDate": "2026-12-06",
+    "videoIds": []
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-049",
+    "slug": "neu-do-duong-bo-bien-bang-thuoc-100-km-va-thuoc-1-m",
+    "question": "Nếu đo chiều dài đường bờ biển bằng hai chiếc thước dài 100 km và dài 1 m, tại sao chiều dài đường bờ biển lại thay đổi vọt lên hàng chục lần (Nghịch lý đường bờ biển)?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": [
+      "dom-22",
+      "dom-02"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Nghịch lý hình học fractal kinh điển của Lewis Fry Richardson và Benoit Mandelbrot (1967) trong đo đạc địa lý",
+    "hypothesisSummary": "Đo liên tiếp một đường bờ biển khúc khuỷu điển hình có chiều fractal D = 1,25 (thông số chuẩn của sim-wi-92) bằng cách nối các đoạn thước thẳng độ dài lần lượt là 100 km, 1 km và 1 m.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Với chiều fractal D = 1,25 trong sim-wi-92, chiều dài đo được nhảy từ 2.400 km (thước 100 km) lên 7.589 km (thước 1 km) và vọt tới 42.679 km (thước 1 m)?",
+        "verdictVi": "Đúng: vì số mũ phân kỳ là 1-D = -0,25, rút thước nhỏ đi 100 lần làm chiều dài tăng 100^0,25 = 3,16 lần, và nhỏ đi 100.000 lần tăng gần 17,8 lần!",
+        "isPlausible": true
+      },
+      {
+        "label": "Vì bản đồ càng rõ thì số đo càng tiến sát một con số chính xác duy nhất của đường bờ biển ở thước 1 m?",
+        "verdictVi": "Sai: đối với đường tự đồng dạng fractal, thước càng nhỏ càng mở khóa thêm các vịnh, mũi đá và hốc sỏi mới nên chiều dài KHÔNG hội tụ!",
+        "isPlausible": false
+      },
+      {
+        "label": "Sự chênh lệch thước đo giải thích tại sao các quốc gia láng giềng hoặc sách giáo khoa khác nhau từng công bố chiều dài đường biên giới và bờ biển lệch nhau tới vài chục phần trăm?",
+        "verdictVi": "Đúng: Richardson phát hiện Tây Ban Nha báo cáo biên giới với Bồ Đào Nha dài 987 km trong khi Bồ Đào Nha đo là 1.214 km chỉ vì dùng thước bản đồ khác nhau!",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thu nhỏ độ dài bước thước đo chuẩn delta từ 100 km xuống 1 km và xuống 1 m (0,001 km) trên cùng đường bờ biển có chiều fractal D = 1,25."
+      ],
+      "unchanged": [
+        "Giữ nguyên cấu trúc tự đồng dạng thống kê của bờ biển trong dải thang đo địa lý (mô hình lũy thừa Richardson L ~ delta^(1-D) của sim-wi-92)."
+      ],
+      "parameters": [
+        {
+          "name": "Chiều fractal mặc định và số mũ phân kỳ (sim-wi-92)",
+          "symbol": "D, (1-D)",
+          "value": "D = 1,25 | (1-D) = -0,25",
+          "unit": "không thứ nguyên",
+          "basis": "measured",
+          "sourceId": "src-wi-92",
+          "uncertainty": "bờ biển Na Uy nhiều vịnh hẹp đạt D ~ 1,52; bờ biển Nam Phi trơn láng chỉ D ~ 1,02"
+        },
+        {
+          "name": "Chiều dài đo tại bước 100 km và bước 1 km trong sim-wi-92",
+          "symbol": "L(100km), L(1km)",
+          "value": "2.400 km | 7.589 km",
+          "unit": "km (tăng 3,16x)",
+          "basis": "derived",
+          "sourceId": "src-natural-earth",
+          "uncertainty": "tỷ lệ đúng bằng (100/1)^0,25 = 10^0,5 = 3,162x"
+        },
+        {
+          "name": "Chiều dài đo tại bước thước 1 m (0,001 km) trong sim-wi-92",
+          "symbol": "L(1m)",
+          "value": "42.679",
+          "unit": "km (~17,8x thước 100 km)",
+          "basis": "derived",
+          "sourceId": "src-wi-92",
+          "uncertainty": "tăng thêm một lần hệ số 1000^0,25 = 5,623x so với thước 1 km"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật lũy thừa Richardson cho đường cong fractal: L(delta) = C x delta^(1-D)",
+      "Chiều fractal Hausdorff-Mandelbrot của bờ biển (1 < D < 2)",
+      "Bất khả hội tụ chiều dài đường tự đồng dạng khi giảm bước thước đo"
+    ],
+    "shortAnswer": "Chiều dài đường bờ biển không phải một hằng số duy nhất mà tăng vọt theo hàm lũy thừa khi thước đo càng nhỏ lại: với cấu trúc tự đồng dạng fractal điển hình D = 1,25 (như trong sim-wi-92), một bờ biển đo bằng thước 100 km chỉ dài 2.400 km, nhưng đổi sang thước 1 km đã vọt lên 7.589 km (gấp 3,16 lần) và dùng thước 1 m đạt tới 42.679 km (gấp gần 17,8 lần!).\n\nNguyên nhân là thước 100 km nhảy băng qua vô số cửa vịnh, bán đảo và mũi đá; càng rút ngắn thước, ta càng phải men theo mọi nếp uốn khúc khuỷu nhỏ hơn ở số mũ phân kỳ 1-D = -0,25.",
+    "quickLayer": "Hồi nhỏ ta học hình tròn chu vi 2 pi R luôn là một con số chính xác không đổi dù bạn đo bằng thước mét hay thước milimet. Nhưng nếu mở bản đồ hỏi 'bờ biển đảo Anh hay Việt Nam dài chính xác bao nhiêu kilomet?', các nhà địa lý sẽ trả lời rằng câu hỏi ấy vô nghĩa nếu chưa nêu kèm... chiều dài cái thước bạn định dùng!\n\nThước càng ngắn càng len lỏi sâu vào từng vịnh hẹp, hốc đá và khúc quanh lồi lõm vốn bị thước dài 100 km bỏ qua thẳng tuột. Rút thước từ 100 km xuống 1 m không giúp bạn đo 'chính xác hơn' quanh một giá trị thật, mà đẩy con số kết quả vọt lên tới gần 18 lần!",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đi bộ từ góc này sang góc kia của một công viên có đường viền hình răng cưa: người đi khổng lồ bước mỗi bước dài 50 mét chỉ nhảy vèo qua 10 bước thẳng tắp; nhưng một chú kiến đi sát theo từng mép đá, kẽ gạch lát và góc cỏ lồi lõm phải đi quãng đường dài hơn người khổng lồ cả chục lần.\n\nĐường bờ biển tự nhiên mang vô tận các cấp độ răng cưa lồng vào nhau từ cỡ bán đảo trăm cây số đến cỡ tảng đá vài mét.",
+      "mechanism": "Thập niên 1950, nhà toán học Lewis Fry Richardson thống kê các bản đồ châu Âu và phát hiện một quy luật kỳ lạ: khi vẽ biểu đồ log(L) theo log(độ dài thước đo delta), đường biểu diễn là một đường thẳng dốc xuống âm chứ không nằm ngang tiệm cận một giới hạn như đường tròn trơn! Năm 1967, Benoit Mandelbrot đặt tên cho độ dốc đó là chiều fractal D.\n\nTheo công thức L(delta) = L_0 x delta^(1-D), một bờ biển trơn tuyệt đối có D = 1 nên số mũ 1-D = 0 (chiều dài giữ nguyên); nhưng một bờ biển phức tạp có D = 1,25 (mặc định của sim-wi-92) mang số mũ phân kỳ 1-D = -0,25. Rút thước từ 100 km xuống 1 km làm chiều dài nhân lên 100^0,25 = 3,16 lần (từ 2.400 km lên 7.589 km); rút tiếp xuống 1 m (0,001 km) nhân thêm 1.000^0,25 = 5,62 lần lên thành 42.679 km!",
+      "consequences": "Nghịch lý bờ biển là lý do các cơ quan bản đồ quốc gia bắt buộc phải quy chuẩn cùng một tỷ lệ bản đồ (ví dụ 1:1.000.000 hay 1:50.000) khi công bố chiều dài bờ biển hay đường biên giới quốc gia để tránh tranh cãi sai lệch do công cụ đo.\n\nNgoài ra, ở bờ biển có chiều fractal rất cao như Na Uy (D ~ 1,52 với vô số vịnh hẹp fjord sâu hàng chục km), số mũ phân kỳ lên tới -0,52 nên chỉ cần đổi độ phân giải vệ tinh thôi là chiều dài tính được đã nhảy vọt khủng khiếp hơn bờ biển thẳng như Nam Phi (D ~ 1,02).",
+      "surprisingFinding": "Nếu áp dụng toán học thuần túy tiếp tục thu nhỏ thước đo xuống kích thước một nguyên tử (10^-10 m), công thức fractal dự báo chiều dài bờ biển của một hòn đảo nhỏ cũng lớn hơn cả khoảng cách tới Mặt Trời, dù ngoài đời sóng thủy triều và kích thước hạt cát đặt ra ngưỡng cắt giới hạn tự nhiên!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Dùng thước đo bước thẳng dài $\\delta$ bước liên tiếp dọc theo đường bờ biển tạo thành đường gấp khúc gồm $N(\\delta)$ đoạn. Định nghĩa chiều Minkowski-Bouligand (fractal) $D$ qua giới hạn $N(\\delta) \\propto \\delta^{-D}$, suy ra tổng chiều dài đo được $L(\\delta) = N(\\delta)\\cdot\\delta$ tuân theo định luật lũy thừa Richardson-Mandelbrot:\n\n$$L(\\delta) = C\\,\\delta^{1-D}$$\n\n(với số mũ phân kỳ là $1-D$). Đối chiếu trực tiếp mô phỏng `sim-wi-92` với tham số mặc định $D = 1{,}25$ (số mũ phân kỳ $1-D = -0{,}25$) và chuẩn neo $L(1\\text{ km}) = 7.589\\text{ km}$:\n\nỞ $\\delta = 100\\text{ km}$: $L(100\\text{ km}) = 7.589\\times 100^{-0{,}25} = 7.589 / 3{,}1623 \\approx 2.400\\text{ km}$.\nCòn ở $\\delta = 1\\text{ m} = 10^{-3}\\text{ km}$: $L(1\\text{ m}) = 7.589\\times (10^{-3})^{-0{,}25} = 7.589\\times 10^{0{,}75} \\approx 42.679\\text{ km}$!\n\nMỗi lần rút ngắn độ chia thước đi 10 lần, chiều dài bờ biển có $D = 1{,}25$ lại tăng thêm $10^{0{,}25} \\approx 1{,}778$ lần (+77,8%), và hoàn toàn không tồn tại giá trị hội tụ toán học khi $\\delta \\to 0$.",
+      "sensitivityAndEdgeCases": "Trong thế giới vật lý thực tế, tính tự đồng dạng của đường bờ biển bị ngắt quãng bởi thủy triều lên xuống liên tục (làm mờ đường ranh nước theo từng giờ!) và bởi kích thước hạt cát sỏi nhỏ nhất cỡ vài phần trăm milimet đến centimet.",
+      "alternativeScenarios": [
+        "Kịch bản A (Đo đường bờ biển ít gấp khúc như bờ tây Nam Phi có D ~ 1,02): Số mũ phân kỳ chỉ -0,02 nên thu nhỏ thước từ 100 km xuống 1 m chỉ làm chiều dài tăng nhẹ ~26% (10^0,1).",
+        "Kịch bản B (Đo bờ biển vịnh hẹp Na Uy hoặc vùng đảo đá dày đặc D ~ 1,52): Thu nhỏ thước từ 100 km xuống 1 m làm chiều dài nhảy vọt gấp tới 100.000^0,52 ~ 398 lần!"
+      ],
+      "limitations": "Phép tính giả định $D$ là hằng số trên toàn dải từ 100 km xuống 1 m (monofractal); bờ biển tự nhiên thực tế có thể thay đổi nhẹ $D$ giữa thang kiến tạo địa chất lớn và thang sóng bào mòn bờ đá."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-049",
+      "title": "Tính phân kỳ chiều dài đường bờ biển D = 1,25 qua các thước đo (sim-wi-92)",
+      "modelType": "scaling",
+      "formulaLatex": "L(\\delta) = L(1\\text{ km})\\,\\delta^{1-D} \\quad (D = 1{,}25 \\implies 1-D = -0{,}25)",
+      "steps": [
+        {
+          "label": "Tính chiều dài tại thước 100 km so với chuẩn thước 1 km (7.589 km) ở sim-wi-92",
+          "expression": "L(100 km) = 7.589 x (100)^(-0,25) = 7.589 / 3,1623",
+          "result": "2.400 km (ngắn hơn 3,16 lần so với thước 1 km)",
+          "note": "Thước dài nhảy băng qua toàn bộ vịnh nhỏ và mũi đất"
+        },
+        {
+          "label": "Đọc giá trị chuẩn thước 1 km và tính tiếp thước 1 m (0,001 km) ở sim-wi-92",
+          "expression": "L(1 m) = 7.589 x (0,001)^(-0,25) = 7.589 x 5,6234",
+          "result": "42.679 km (tăng gần 17,8 lần so với thước 100 km!)",
+          "note": "Số mũ phân kỳ đúng bằng 1-D = -0,25 trong sim-wi-92"
+        },
+        {
+          "label": "Kiểm chứng với bờ biển có độ phức tạp cao hơn (Na Uy D ~ 1,52)",
+          "expression": "Tỷ lệ 100 km -> 1 m = 100.000^0,52",
+          "result": "Tăng gần 400 lần khi thu thước xuống 1 m",
+          "note": "Giải thích sự bất đồng số liệu chiều dài bờ biển giữa các nguồn địa lý"
+        }
+      ],
+      "outputLabel": "Chiều dài đường bờ biển đo tại 100 km, 1 km và 1 m (sim-wi-92)",
+      "outputUnit": "km (2.400 -> 7.589 -> 42.679 km)",
+      "uncertaintyRange": "Cấu trúc bờ biển thực thay đổi theo mùa thủy triều và mức làm trơn số hóa của ảnh vệ tinh hoặc bản đồ GIS.",
+      "independentCheck": "Kiểm chứng thứ nguyên: hệ số tỷ lệ delta^(1-D) không đổi đơn vị km khi quy chuẩn delta theo km."
+    },
+    "heroAssetId": "diag-wi-150-mercator-area-distortion",
+    "visualAssetIds": [
+      "diag-wi-150-mercator-area-distortion",
+      "diag-wi-015-square-cube-giant"
+    ],
+    "videoIds": [
+      "7dcDuVyzb8Y"
+    ],
+    "simulationId": "sim-wi-92",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-13",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn tập hình học fractal, quy luật lũy thừa và tính tự đồng dạng."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu hàm lũy thừa, logarit và giới hạn chuỗi trong giải tích."
+      },
+      {
+        "lessonId": "les-04-07",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ phép đo đạc địa lý và tỷ lệ bản đồ trong thực tế."
+      }
+    ],
+    "aliases": [
+      "nghich ly duong bo bien mandelbrot",
+      "do bo bien bang thuoc 100 km va 1 m",
+      "chieu fractal duong bo bien sim-wi-92"
+    ],
+    "tags": [
+      "nghịch lý bờ biển",
+      "hình học fractal",
+      "Mandelbrot",
+      "chiều phân dạng"
+    ],
+    "claimIds": [
+      "clm-wi-06-049-a",
+      "clm-wi-06-049-b"
+    ],
+    "sourceIds": [
+      "src-wi-92",
+      "src-natural-earth"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-06-050",
+    "slug": "neu-gap-fractal-vo-han-nhu-bong-tuyet-koch-de-tang-dien-tich",
+    "question": "Nếu lặp vô hạn quy trình bông tuyết Koch để chu vi dài vô tận trong diện tích hữu hạn, tự nhiên áp dụng quy tắc đóng gói fractal này vào phổi, não và rễ cây ra sao?",
+    "groupId": "wig-06",
+    "primaryDomainId": "dom-04",
+    "secondaryDomainIds": [
+      "dom-05",
+      "dom-22"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Cầu nối kinh điển giữa hình học fractal (sim-43) và tối ưu hóa bề mặt trao đổi chất trong sinh học tiến hóa",
+    "hypothesisSummary": "Khởi tạo tam giác đều diện tích A_0 và chu vi L_0 rồi lặp vô hạn thao tác thay đoạn giữa mỗi cạnh bằng hai cạnh tam giác đều 1/3 (bông tuyết Koch trong sim-43), đối chiếu với mạng phân nhánh phế nang phổi, vỏ não và rễ cây.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Bông tuyết Koch có chu vi tăng cấp số nhân (4/3)^n tiến ra vô cực (bậc depth=2 ở sim-43 đã cho 48 đoạn thẳng dài 1,78 x L_0) trong khi diện tích hội tụ đúng bằng 8/5 A_0 = 1,60 A_0?",
+        "verdictVi": "Đúng: mỗi lần thêm một lớp tam giác mới diện tích thêm giảm theo chuỗi 4/9 nên tổng diện tích khóa chặt trong hình tròn ngoại tiếp ban đầu.",
+        "isPlausible": true
+      },
+      {
+        "label": "Chu vi vô hạn của bông tuyết Koch đồng nghĩa diện tích bên trong nó cũng phải phình to vô hạn vượt qua biên giới ban đầu?",
+        "verdictVi": "Sai: vì phần tăng diện tích mỗi bước thu nhỏ theo cấp số nhân lùi vô hạn (tỷ số 4/9 < 1), đường biên uốn lượn mãnh liệt mà vẫn nằm gọn trong giới hạn 1,60 A_0!",
+        "isPlausible": false
+      },
+      {
+        "label": "Sinh vật áp dụng phiên bản fractal hữu hạn cắt ở bậc vi mô (như phế nang phổi ~70 đến 100 m^2 trong vài lít lồng ngực hay vỏ não ~2.400 cm^2) để tối đa hóa tốc độ trao đổi chất?",
+        "verdictVi": "Đúng: mạng phân nhánh tựa fractal giúp nhồi gói diện tích trao đổi khí/chất dinh dưỡng khổng lồ vào một thể tích cơ thể nhỏ gọn.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Áp dụng quy trình phân nhánh tự đồng dạng lặp bậc cao (giống bông tuyết Koch trong sim-43) thay cho bề mặt trơn nhẵn lồi đơn giản."
+      ],
+      "unchanged": [
+        "Giữ nguyên tổng thể tích bao chứa giới hạn (lồng ngực ~4 đến 6 lít, hộp sọ ~1,4 lít) và định luật khuếch tán Fick tỷ lệ với diện tích trao đổi."
+      ],
+      "parameters": [
+        {
+          "name": "Chu vi và số đoạn của bông tuyết Koch ở bậc depth = 2 (sim-43 mặc định)",
+          "symbol": "N_2, P_2",
+          "value": "48 đoạn | 1,78 x L_0",
+          "unit": "đoạn & tỷ lệ L_0",
+          "basis": "derived",
+          "sourceId": "src-wi-92",
+          "uncertainty": "chiều fractal D = ln(4)/ln(3) ~ 1,262; chu vi tiến tới vô cực khi n -> inf"
+        },
+        {
+          "name": "Giới hạn hội tụ diện tích bông tuyết Koch vô hạn",
+          "symbol": "A_inf",
+          "value": "8/5 A_0 = 1,60 A_0",
+          "unit": "lần tam giác gốc",
+          "basis": "derived",
+          "sourceId": "src-openstax-calculus-1",
+          "uncertainty": "luôn nằm trọn bên trong đường tròn ngoại tiếp tam giác gốc"
+        },
+        {
+          "name": "Diện tích trao đổi khí thực tế đóng gói trong phổi người (~23 bậc phân nhánh)",
+          "symbol": "A_lung",
+          "value": "70 đến 100",
+          "unit": "m^2 (lớn gấp >500x mặt cầu cùng thể tích 5 lít!)",
+          "basis": "measured",
+          "sourceId": "src-v12-05",
+          "uncertainty": "tương đương ~300 đến 500 triệu phế nang nhỏ li ti (đo lập thể hiện đại ~50 đến 75 m^2 và ~480 triệu phế nang; diag-wi-193)"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Chuỗi hình học phân kỳ chu vi P_n = L_0 (4/3)^n -> inf với D = ln(4)/ln(3) ~ 1,262",
+      "Chuỗi hình học hội tụ diện tích A_inf = A_0 (1 + 3/(9-4)) = 1,60 A_0",
+      "Định luật khuếch tán Fick và nguyên lý đóng gói bề mặt sinh học tự đồng dạng"
+    ],
+    "shortAnswer": "Bông tuyết Koch chứng minh một phép màu toán học: đường biên có thể kéo dài ra VÔ TẬN (P_n = L_0 (4/3)^n, ngay bậc 2 ở sim-43 đã đạt 48 đoạn dài 1,78 x L_0) trong khi diện tích bao bọc lại đứng im ở mức hữu hạn đúng 1,60 lần tam giác gốc! Chiều tăng thêm của đường biên nằm gọn ở chiều fractal D ~ 1,262.\n\nTiến hóa sinh học khai thác chính thủ thuật đóng gói fractal hữu hạn này để giải bài toán sinh tồn: phổi người phân nhánh 23 bậc nhồi 70 đến 100 m^2 bề mặt phế nang vào vỏn vẹn 5 lít lồng ngực, vỏ não gấp nếp nén ~2.400 cm^2 chất xám vào hộp sọ và mạng rễ nấm vươn dày đặc trong lòng đất.",
+    "quickLayer": "Nếu một sinh vật cần hấp thụ thật nhiều oxy hay chất dinh dưỡng qua bề mặt, cách ngây thơ nhất là phình to cơ thể lên như quả bóng khổng lồ, nhưng thế thì nặng nề và cồng kềnh chết mất. Tự nhiên có mẹo hay hơn nhiều lấy cảm hứng thẳng từ toán học fractal.\n\nGiống hệt bông tuyết Koch trong bài toán hình học (chu vi vọt dài vô tận trong khi cả hình không hề vượt khỏi khung tròn ban đầu), lá phổi người gập cuộn và chia nhánh tới 23 lần thành hàng trăm triệu túi phế nang siêu nhỏ, gói gọn diện tích trao đổi khí rộng bằng cả nửa sân tennis (70 đến 100 m^2) vào vừa khít lồng ngực bé xíu.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn muốn nhét một chiếc khăn lụa khổng lồ rộng 80 m^2 vào trong một chiếc túi áo khoác cỡ 5 lít: bạn không thể giữ nó căng phẳng như tấm ván, mà phải xếp ly gấp nếp và chia múi thật mịn cho tới khi vừa khít bên trong.\n\nVỏ não con người và các lá mang cá chính là những 'chiếc khăn lụa xếp ly fractal' cho phép trí thông minh lớn và tốc độ trao đổi khí cao nằm gọn trong hộp sọ hay mang cá tí hon.",
+      "mechanism": "Ở bông tuyết Koch (sim-43), mỗi bước biến 1 cạnh thành 4 đoạn 1/3 nhân chu vi thêm 4/3: tới depth = 2 của sim-43 thu được 48 đoạn với chu vi 16/9 ~ 1,78 x L_0, tiến ra vô cực khi n tăng mãi. Trái lại, số tam giác mới nhân 4 nhưng diện tích từng cái chia 9, tạo chuỗi tỷ số 4/9 < 1 hội tụ chặt chẽ về (8/5) A_0 = 1,60 A_0.\n\nSinh học sử dụng nguyên lý y hệt nhưng dừng lại ở bậc cắt tự nhiên nơi độ nhớt chất lưu hay kích thước tế bào đặt giới hạn (cỡ ~0,2 mm ở phế nang phổi trong `diag-wi-193` hay vài micromet ở sợi nấm rễ `diag-wi-077`). Nhờ độ phức tạp tựa fractal (`D ~ 2,5 đến 2,97` trong không gian 3D), diện tích trao đổi vọt lên hàng trăm lần mặt cầu láng.",
+      "consequences": "Đó là lý do vì sao bất kỳ bệnh lý nào làm mất cấu trúc chia nhỏ fractal (như khí phế thũng phá vỡ vách ngăn giữa các túi phế nang nhỏ để gộp chúng thành túi khí to hơn) đều ngay lập tức cắt giảm thảm hại diện tích trao đổi oxy từ 80 m^2 xuống còn vài chục m^2 dù tổng thể tích lá phổi không hề nhỏ đi!\n\nTương tự, hệ thống vi mạch máu (mạng lưới Murray) chia nhỏ fractal đảm bảo mọi tế bào trong cơ thể 70 kg luôn nằm cách một mao mạch chưa tới 50 micromet mà máu chỉ chiếm khoảng ~7% trọng lượng cơ thể.",
+      "surprisingFinding": "Nếu lấy một ống nhung mao ruột non, bỏ hết mọi nếp gấp và vi nhung mao chia nhỏ đi cho thẳng trơn như ống nước dài 7 mét, diện tích hấp thụ dinh dưỡng tụt từ hàng trăm m^2 xuống chỉ còn vỏn vẹn ~0,4 m^2, không đủ nuôi sống cơ thể!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xuất phát từ tam giác đều cạnh $s$, diện tích $A_0$, chu vi ban đầu $L_0 = 3s$. Sau $n$ bước biến đổi Koch (khớp mặc định `depth = 2` của `sim-43`), số đoạn thẳng là $N_n = 3\\cdot 4^n$ và độ dài mỗi đoạn là $s_n = s\\cdot 3^{-n}$, dẫn tới chu vi và chiều fractal Hausdorff:\n\n$$P_n = L_0\\left(\\frac{4}{3}\\right)^n \\xrightarrow{n\\to\\infty} \\infty \\quad ; \\quad D = \\frac{\\ln 4}{\\ln 3} \\approx 1{,}2619$$\n\n(Tại $n = 2$ như `sim-43`, $N_2 = 3\\times 16 = 48$ đoạn và $P_2 = \\frac{16}{9}L_0 \\approx 1{,}78\\,L_0$). Trong khi đó ở bước $k \\ge 1$, số tam giác mới gắn vào là $3\\cdot 4^{k-1}$, mỗi tam giác có diện tích $A_0\\cdot 9^{-k}$. Tổng diện tích toàn bộ chuỗi vô hạn là:\n\n$$A_{\\infty} = A_0 + \\sum_{k=1}^{\\infty} \\frac{3\\cdot 4^{k-1}}{9^k} A_0 = A_0 + \\frac{A_0}{3}\\cdot \\frac{1}{1-4/9} = \\left(1 + \\frac{3}{5}\\right)A_0 = \\frac{8}{5}\\,A_0 = 1{,}60\\,A_0$$\n\nMở rộng sang không gian 3D cho lá phổi người: một quả cầu thể tích $5\\text{ lít}$ ($0{,}005\\text{ m}^3$, bán kính $\\approx 10{,}6\\text{ cm}$) trơn nhẵn chỉ có diện tích bề mặt $4\\pi r^2 \\approx 0{,}14\\text{ m}^2$. Nhưng qua 23 thế hệ phân nhánh tựa fractal tạo $N \\sim 4\\times 10^8$ phế nang bán kính $\\sim 100\\,\\mu\\text{m}$ (`diag-wi-193`), tổng diện tích khuếch tán $A_{\\text{lung}} \\sim 70\\text{ đến }100\\text{ m}^2$ (gấp $>500$ lần mặt cầu láng!).",
+      "sensitivityAndEdgeCases": "Khác với bông tuyết Koch toán học lặp được tới quy mô nhỏ vô cùng ($n \\to \\infty$), cây phế quản và mao mạch sinh học bắt buộc phải dừng phân nhánh ở ngưỡng cắt vi mô vì theo định luật Poiseuille, lực cản thủy động tỷ lệ với $1/r^4$: chia ống quá mảnh sẽ đòi hỏi tim bơm áp suất vô cùng lớn!",
+      "alternativeScenarios": [
+        "Kịch bản A (Phổi bị khí phế thũng làm vỡ vách nhập các phế nang 0,2 mm thành kén lớn 2 mm): Diện tích trao đổi khí giảm ngay 10 lần theo quy luật 1/r, gây suy hô hấp nặng dù thể tích phổi vẫn lớn.",
+        "Kịch bản B (So sánh vỏ não người D_3D ~ 2,7 đến 2,8 với vỏ não chuột trơn nhẵn lissencephalic): Chuột não nhỏ chỉ ~1 cm không cần gấp nếp sâu, còn não người phải cuộn rãnh nhăn dày đặc (gyrification) nhồi ~2.400 cm^2 chất xám vào hộp sọ."
+      ],
+      "limitations": "Hệ sinh học là fractal ngẫu nhiên bị cắt giới hạn (truncated quasi-fractal) trong vài bậc thang kích thước chứ không tự đồng dạng chính xác vô hạn như bông tuyết Koch."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-06-050",
+      "title": "Tính chu vi phân kỳ, diện tích hội tụ bông tuyết Koch (sim-43) và diện tích phổi",
+      "modelType": "scaling",
+      "formulaLatex": "P_n = L_0\\left(\\frac{4}{3}\\right)^n \\quad ; \\quad A_\\infty = \\frac{8}{5}\\,A_0 = 1{,}60\\,A_0",
+      "steps": [
+        {
+          "label": "Tính số đoạn và chu vi bông tuyết Koch ở bậc depth = 2 (khớp sim-43)",
+          "expression": "N_2 = 3 x 4^2 ; P_2 / L_0 = (4/3)^2 = 16/9",
+          "result": "48 đoạn thẳng | Chu vi 1,78 x L_0 (D = ln4/ln3 ~ 1,262)",
+          "note": "Chu vi tiếp tục tăng vọt vô hạn khi lặp tiếp các bậc"
+        },
+        {
+          "label": "Tính diện tích giới hạn hội tụ sau vô hạn bước biến đổi Koch",
+          "expression": "A_inf = A_0 x (1 + (1/3) / (1-4/9))",
+          "result": "8/5 A_0 = 1,60 A_0 (diện tích luôn hữu hạn chặt chẽ)",
+          "note": "Bề mặt được gói gọn hoàn toàn trong vùng không gian ban đầu"
+        },
+        {
+          "label": "Đối chiếu hệ số đóng gói bề mặt sinh học của phổi người (5 lít)",
+          "expression": "A_lung (~80 m^2) / A_sphere_5L (~0,14 m^2)",
+          "result": "Đóng gói ~70 đến 100 m^2 (gấp >500 lần bề mặt trơn!)",
+          "note": "Tương tự vỏ não ~2.400 cm^2 và mạng nấm rễ cây trong đất"
+        }
+      ],
+      "outputLabel": "Thông số Koch depth=2 (sim-43), diện tích giới hạn 1,60 A_0 và diện tích phổi",
+      "outputUnit": "tỷ lệ và m^2",
+      "uncertaintyRange": "Diện tích trao đổi phổi người trưởng thành dao động ~70 đến 100 m^2 tùy thể trạng và phương pháp đo hình thái học phế nang.",
+      "independentCheck": "Kiểm chứng toán học: tổng chuỗi vô hạn có công bội r = 4/9 < 1 hội tụ tuyệt đối về đúng 1,60 A_0."
+    },
+    "heroAssetId": "diag-wi-193-alveoli-surfactant-laplace",
+    "visualAssetIds": [
+      "diag-wi-193-alveoli-surfactant-laplace",
+      "diag-wi-077-mycorrhizal-root-network"
+    ],
+    "videoIds": [
+      "Mrm8a8wt9vQ"
+    ],
+    "simulationId": "sim-43",
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-13",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn tập chuỗi hình học vô hạn và hình học fractal bông tuyết Koch."
+      },
+      {
+        "lessonId": "les-05-01",
+        "relation": "applies_principle",
+        "noteVi": "Xem cách cấu trúc sinh học tối ưu diện tích trao đổi chất cấp tế bào và cơ quan."
+      },
+      {
+        "lessonId": "les-22-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Hiểu sự hội tụ và phân kỳ của dãy số và chuỗi cấp số nhân."
+      }
+    ],
+    "aliases": [
+      "bong tuyet koch chu vi vo han dien tich huu han",
+      "dong goi fractal phoi 70 den 100 m2 vo nao",
+      "sim-43 koch snowflake 48 doan 1.78 l0"
+    ],
+    "tags": [
+      "bông tuyết Koch",
+      "hình học fractal",
+      "đóng gói sinh học",
+      "diện tích phổi"
+    ],
+    "claimIds": [
+      "clm-wi-06-050-a",
+      "clm-wi-06-050-b"
+    ],
+    "sourceIds": [
+      "src-wi-92",
+      "src-openstax-calculus-1",
+      "src-v12-05"
+    ],
+    "lastReviewedDate": "2026-12-06"
+  }
+]

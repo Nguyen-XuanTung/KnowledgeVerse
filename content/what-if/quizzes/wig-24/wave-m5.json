@@ -1,0 +1,813 @@
+[
+  {
+    "id": "quiz-wi-24-041-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-041",
+    "conceptId": "con-21-25",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi ghép hai tác nhân AI tự chủ thành vòng lặp giao việc cho nhau mà quên đặt số bước tối đa (max_turns) và giới hạn chi phí, hai hệ quả kỹ thuật nào dễ xảy ra nhất?",
+    "options": [
+      "Chúng có thể kẹt vào vòng lặp lịch sự cảm ơn hoặc tranh luận sửa qua sửa lại mãi không thoát, đồng thời khuếch đại sai số ban đầu và đốt sạch ngân sách API",
+      "Các tác nhân tự động nén tổng chi phí token về 0 đồng sau 10 lượt hội thoại",
+      "Mỗi tác nhân tự động sửa được 100% lỗi ảo giác của tác nhân kia dù không có công cụ kiểm chứng",
+      "Tốc độ trả lời tăng nhanh dần theo hàm mũ ở những lượt sau do lịch sử hội thoại dài ra"
+    ],
+    "correctAnswer": "Chúng có thể kẹt vào vòng lặp lịch sự cảm ơn hoặc tranh luận sửa qua sửa lại mãi không thoát, đồng thời khuếch đại sai số ban đầu và đốt sạch ngân sách API",
+    "explanation": "Thiếu điều kiện dừng tất định và công cụ kiểm chứng ngoài, tác nhân dễ lặp mẫu hội thoại vô tận và tích lũy lịch sử làm chi phí tăng O(K^2) trong khi sai số bước trước lan truyền sang bước sau.",
+    "keyTakeawayVi": "Vòng lặp đa tác nhân bắt buộc phải có trần số bước, cầu chì ngân sách và xác thực tất định để tránh lặp vô tận và khuếch đại lỗi.",
+    "exampleVi": "Nhiều kỹ sư điều phối agent luôn đặt max_turns (ví dụ tối đa 5 đến 10 lượt) và gắn test code tự động làm điều kiện thoát thay vì chỉ tin lời AI nói \"đã xong\".",
+    "distractorRationales": {
+      "Các tác nhân tự động nén tổng chi phí token về 0 đồng sau 10 lượt hội thoại": "Ngược lại, lịch sử hội thoại dài lên qua từng lượt khiến số token đầu vào mỗi lần gọi ngày càng lớn.",
+      "Mỗi tác nhân tự động sửa được 100% lỗi ảo giác của tác nhân kia dù không có công cụ kiểm chứng": "Thiếu công cụ đo đạc thật (compiler, DB, test), tác nhân sau thường tin nhầm câu trả lời tự tin nhưng sai của tác nhân trước.",
+      "Tốc độ trả lời tăng nhanh dần theo hàm mũ ở những lượt sau do lịch sử hội thoại dài ra": "Chuỗi ngữ cảnh càng dài thì phép nhân ma trận Attention O(N^2) càng tốn thời gian tính toán và độ trễ cao hơn."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-041-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-041",
+    "conceptId": "con-21-26",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Tại sao tổng số token phải xử lý trong một vòng lặp tác nhân hội thoại K lượt liên tiếp lại tăng theo quy luật bậc hai O(K^2) chứ không tăng tuyến tính O(K)?",
+    "options": [
+      "Vì mỗi lượt gọi API mới phải gửi kèm lại toàn bộ lịch sử K-1 lượt hội thoại trước đó vào cửa sổ ngữ cảnh, tạo tổng cấp số cộng tỷ lệ với K*(K-1)/2",
+      "Vì sau mỗi lượt thì kích thước bảng chữ cái tiếng Việt tự động nhân đôi",
+      "Vì mỗi tác nhân luôn sao chép câu trả lời của mình thành 2 bản giống hệt nhau mỗi lần gửi",
+      "Vì máy chủ đám mây tính phí gấp đôi đơn giá cho mỗi lượt thứ hai trở đi"
+    ],
+    "correctAnswer": "Vì mỗi lượt gọi API mới phải gửi kèm lại toàn bộ lịch sử K-1 lượt hội thoại trước đó vào cửa sổ ngữ cảnh, tạo tổng cấp số cộng tỷ lệ với K*(K-1)/2",
+    "explanation": "Các API mô hình ngôn ngữ không lưu trạng thái mặc định giữa các lượt gọi nên toàn bộ ngữ cảnh tích lũy L_0 + k*Delta_L đều phải nạp lại ở bước k+1, khiến tổng đầu vào là K*L_0 + 0,5*K*(K-1)*Delta_L.",
+    "keyTakeawayVi": "Tổng chi phí token trong vòng lặp cộng dồn lịch sử tăng theo bình phương số vòng lặp O(K^2).",
+    "exampleVi": "Với lịch sử khởi đầu 2.000 token và mỗi lượt thêm 500 token, vòng lặp chạy 100 lượt ngốn tới 2,675 triệu token đầu vào.",
+    "distractorRationales": {
+      "Vì sau mỗi lượt thì kích thước bảng chữ cái tiếng Việt tự động nhân đôi": "Bảng từ vựng tokenizer cố định trong suốt vòng đời mô hình, không thay đổi theo số lượt gọi.",
+      "Vì mỗi tác nhân luôn sao chép câu trả lời của mình thành 2 bản giống hệt nhau mỗi lần gửi": "Tốc độ tăng bậc hai xuất phát tự nhiên từ việc cộng dồn lịch sử từng bước trong cấp số cộng.",
+      "Vì máy chủ đám mây tính phí gấp đôi đơn giá cho mỗi lượt thứ hai trở đi": "Đơn giá mỗi triệu token cố định, chính số lượng token tích lũy tăng theo K^2 làm hóa đơn phình to."
+    },
+    "sourceId": "src-attention-transformer",
+    "assetId": "diag-wi-174-transformer-self-attention-vs-rnn"
+  },
+  {
+    "id": "quiz-wi-24-041-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-041",
+    "conceptId": "con-21-04",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Giả sử mỗi bước tự suy luận độc lập của tác nhân AI đạt độ chính xác 95% (xác suất sai 5%). Nếu nối tiếp 20 bước không có bước kiểm tra sửa lỗi giữa chừng, xác suất toàn chuỗi hoàn tất không sai lệch là khoảng bao nhiêu?",
+    "options": [
+      "Chỉ khoảng 35,8% (vì 0,95^20 ~ 0,358), và giảm còn ~7,7% nếu kéo dài 50 bước",
+      "Vẫn giữ nguyên 95,0% vì các bước sau độc lập với bước đầu",
+      "Tăng lên 100% vì 20 bước bù trừ sai số cho nhau",
+      "Đúng 0% ngay ở bước thứ hai vì 0,95-0,95 = 0"
+    ],
+    "correctAnswer": "Chỉ khoảng 35,8% (vì 0,95^20 ~ 0,358), và giảm còn ~7,7% nếu kéo dài 50 bước",
+    "explanation": "Xác suất cả 20 bước đều đúng là (0,95)^20 ~ 0,3585 (35,8%), và qua 50 bước là (0,95)^50 ~ 0,0769 (7,7%).",
+    "keyTakeawayVi": "Sai số nối tiếp làm độ tin cậy chuỗi suy giảm theo hàm mũ p^N, chứng minh tác nhân dài cần công cụ kiểm sửa lỗi ở từng chặng.",
+    "exampleVi": "Để chuỗi 20 bước đạt độ tin cậy tổng thể 90% mà không có chốt sửa lỗi, mỗi bước riêng lẻ phải đạt chuẩn tới ~99,48%.",
+    "distractorRationales": {
+      "Vẫn giữ nguyên 95,0% vì các bước sau độc lập với bước đầu": "Các bước nối tiếp nhau nên thành công chung đòi hỏi đồng thời bước 1 đúng VÀ bước 2 đúng... tới bước N, dẫn tới phép nhân p^N.",
+      "Tăng lên 100% vì 20 bước bù trừ sai số cho nhau": "Khi lỗi ở bước trước trở thành đầu vào cho bước sau mà không có kiểm chứng ngoài, sai số tích lũy chứ không tự triệt tiêu.",
+      "Đúng 0% ngay ở bước thứ hai vì 0,95-0,95 = 0": "Xác suất nối tiếp các sự kiện độc lập phải dùng phép nhân p*p chứ không phải phép trừ."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-042-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-042",
+    "conceptId": "con-21-27",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Trong mô hình học liên kết (Federated Learning) giữa các bệnh viện, thứ gì được gửi qua mạng lên máy chủ trung tâm thay cho ảnh chụp X-quang hay bệnh án gốc của bệnh nhân?",
+    "options": [
+      "Các vector cập nhật trọng số hoặc gradient học được cục bộ tại từng bệnh viện (nên đi kèm mã hóa tổng hợp an toàn và nhiễu riêng tư vi phân)",
+      "Toàn bộ ảnh chụp gốc được đổi tên tệp thành số ngẫu nhiên",
+      "Mật khẩu tài khoản ngân hàng của từng bệnh nhân nội trú",
+      "Bản sao toàn bộ phần mềm hệ điều hành máy chụp CT của hãng sản xuất"
+    ],
+    "correctAnswer": "Các vector cập nhật trọng số hoặc gradient học được cục bộ tại từng bệnh viện (nên đi kèm mã hóa tổng hợp an toàn và nhiễu riêng tư vi phân)",
+    "explanation": "Mỗi bệnh viện giữ ảnh thô tại máy chủ nội bộ, chỉ truyền tham số cập nhật Delta_w lên máy chủ trung tâm để cộng trung bình theo tỷ lệ số ca bệnh (FedAvg).",
+    "keyTakeawayVi": "Học liên kết giữ dữ liệu thô tại chỗ và chỉ chia sẻ cập nhật trọng số mô hình, giúp hợp tác y khoa quy mô lớn mà tuân thủ luật bảo mật.",
+    "exampleVi": "Các mạng lưới bệnh viện đa trung tâm dùng học liên kết để cải thiện AI phát hiện khối u hiếm mà không phải gom tập trung ảnh chụp bệnh nhân.",
+    "distractorRationales": {
+      "Toàn bộ ảnh chụp gốc được đổi tên tệp thành số ngẫu nhiên": "Đổi tên tệp ảnh vẫn là chuyển dữ liệu thô ra khỏi bệnh viện và không phải nguyên lý của học liên kết.",
+      "Mật khẩu tài khoản ngân hàng của từng bệnh nhân nội trú": "Dữ liệu tài chính hoàn toàn không liên quan tới mô hình AI chẩn đoán hình ảnh y khoa.",
+      "Bản sao toàn bộ phần mềm hệ điều hành máy chụp CT của hãng sản xuất": "Máy chủ tổng hợp chỉ cộng trọng số mạng nơ-ron chung chứ không thu thập hệ điều hành thiết bị y tế."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-wi-084-medical-xai-blackbox"
+  },
+  {
+    "id": "quiz-wi-24-042-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-042",
+    "conceptId": "con-21-28",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao việc giữ kín 100% ảnh gốc tại bệnh viện và chỉ gửi gradient thô lên mạng vẫn chưa đảm bảo an toàn riêng tư tuyệt đối cho bệnh nhân?",
+    "options": [
+      "Kẻ tấn công giữ trọng số mô hình và quan sát vector gradient thô có thể chạy thuật toán đảo ngược gradient để tái dựng lại gần giống bức ảnh chụp gốc, nên cần thêm Secure Aggregation và Differential Privacy",
+      "Vì mọi dây cáp mạng tự động chụp màn hình máy tính bệnh viện rồi đính kèm vào gói tin TCP",
+      "Vì gradient luôn chứa sẵn họ tên và số căn cước viết bằng văn bản thuần ở đầu vector",
+      "Vì máy chủ trung tâm không thể thực hiện phép cộng số thực nếu không xem ảnh gốc trước"
+    ],
+    "correctAnswer": "Kẻ tấn công giữ trọng số mô hình và quan sát vector gradient thô có thể chạy thuật toán đảo ngược gradient để tái dựng lại gần giống bức ảnh chụp gốc, nên cần thêm Secure Aggregation và Differential Privacy",
+    "explanation": "Kỹ thuật Deep Leakage from Gradients tối ưu một ảnh giả x_hat sao cho gradient của nó khớp với gradient bị chặn g_leaked, khôi phục chi tiết ảnh y khoa nếu không mã hóa tổng hợp và thêm nhiễu DP.",
+    "keyTakeawayVi": "Gradient thô rò rỉ thông tin mẫu đầu vào, nên học liên kết an toàn luôn phải đi kèm Secure Aggregation và Differential Privacy.",
+    "exampleVi": "Với Secure Aggregation, máy chủ chỉ giải mã được tổng trọng số của hàng chục bệnh viện gộp lại chứ không bao giờ đọc được đóng góp riêng của từng bệnh viện lẻ.",
+    "distractorRationales": {
+      "Vì mọi dây cáp mạng tự động chụp màn hình máy tính bệnh viện rồi đính kèm vào gói tin TCP": "Cáp mạng chỉ truyền các byte dữ liệu ứng dụng gửi đi, không có cơ chế tự chụp màn hình.",
+      "Vì gradient luôn chứa sẵn họ tên và số căn cước viết bằng văn bản thuần ở đầu vector": "Gradient là mảng các số thực đạo hàm riêng theo trọng số mạng, không chứa văn bản thô nhưng ẩn chứa tín hiệu khôi phục ảnh.",
+      "Vì máy chủ trung tâm không thể thực hiện phép cộng số thực nếu không xem ảnh gốc trước": "Máy chủ chỉ cần cộng trọng số w_k hoặc tổng đã che mặt nạ mật mã, hoàn toàn không cần xem ảnh gốc."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-042-3",
+    "domainId": "dom-06",
+    "lessonId": "wi-24-042",
+    "conceptId": "con-06-04",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Khi K = 100 bệnh viện cùng tham gia học liên kết và mỗi bệnh viện thêm nhiễu riêng tư vi phân chuẩn sigma*C vào cập nhật cục bộ trước khi gửi lên cộng trung bình đều, độ lệch chuẩn nhiễu trên mô hình trung bình toàn cục thay đổi như thế nào so với 1 bệnh viện lẻ?",
+    "options": [
+      "Giảm đi 10 lần (tỷ lệ 1 / sqrt(K) = 1 / sqrt(100)), giúp vừa giữ chặt riêng tư từng cá nhân vừa bảo toàn độ chuẩn chẩn đoán lâm sàng khi cộng đủ nhiều bệnh viện",
+      "Tăng gấp 100 lần làm trọng số mô hình toàn cục nổ tung ngay ở vòng đầu",
+      "Giảm xuống đúng bằng 0 tuyệt đối ngay cả khi chỉ có 1 bệnh viện tham gia",
+      "Không đổi bất kể có 1 hay 10.000 bệnh viện cùng cộng trung bình nhiễu độc lập"
+    ],
+    "correctAnswer": "Giảm đi 10 lần (tỷ lệ 1 / sqrt(K) = 1 / sqrt(100)), giúp vừa giữ chặt riêng tư từng cá nhân vừa bảo toàn độ chuẩn chẩn đoán lâm sàng khi cộng đủ nhiều bệnh viện",
+    "explanation": "Phương sai của tổng trung bình K nhiễu độc lập bằng sigma^2*C^2 / K, do đó độ lệch chuẩn giảm theo 1/sqrt(K); với K = 100, biên độ nhiễu còn 1/10.",
+    "keyTakeawayVi": "Càng nhiều bệnh viện tham gia cộng gộp an toàn, nhiễu riêng tư vi phân càng tự triệt tiêu khi lấy trung bình mà vẫn bảo vệ từng cá nhân.",
+    "exampleVi": "Trong thực tế, các bệnh viện còn phải xử lý thêm lệch phân bố Non-IID giữa máy chụp đời khác nhau (như giữ lớp chuẩn hóa BatchNorm cục bộ từng nơi).",
+    "distractorRationales": {
+      "Tăng gấp 100 lần làm trọng số mô hình toàn cục nổ tung ngay ở vòng đầu": "Các thành phần nhiễu độc lập ngẫu nhiên dương âm triệt tiêu bớt nhau khi chia cho K, không cộng dồn tuyến tính.",
+      "Giảm xuống đúng bằng 0 tuyệt đối ngay cả khi chỉ có 1 bệnh viện tham gia": "Với K = 1, 1/sqrt(1) = 1 nên toàn bộ nhiễu giữ nguyên, chỉ giảm dần khi K rất lớn.",
+      "Không đổi bất kể có 1 hay 10.000 bệnh viện cùng cộng trung bình nhiễu độc lập": "Quy luật trung bình mẫu làm độ lệch chuẩn nhiễu luôn thu hẹp tỷ lệ nghịch căn bậc hai của K."
+    },
+    "sourceId": "src-mit-deep-learning-book",
+    "assetId": "diag-wi-084-medical-xai-blackbox"
+  },
+  {
+    "id": "quiz-wi-24-043-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-043",
+    "conceptId": "con-21-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Một mạng nơ-ron tích chập (CNN) tiêu chuẩn sở hữu tính chất hình học tự nhiên nào, và tại sao nó lại lúng túng khi gặp biển báo giao thông bị gió thổi nghiêng 45 độ nếu chưa học ảnh xoay?",
+    "options": [
+      "CNN tự nhiên đẳng biến với phép tịnh tiến (dịch trái phải vẫn nhận ra) nhưng KHÔNG bất biến với phép xoay góc 45 độ",
+      "CNN tự nhiên bất biến với mọi phép xoay 360 độ nhưng thất bại hoàn toàn khi dịch biển báo sang phải 10 pixel",
+      "CNN chỉ nhận diện được biển báo có màu xanh dương, hoàn toàn mù với màu đỏ",
+      "CNN không thể nhận diện ảnh có kích thước lớn hơn 32 x 32 pixel"
+    ],
+    "correctAnswer": "CNN tự nhiên đẳng biến với phép tịnh tiến (dịch trái phải vẫn nhận ra) nhưng KHÔNG bất biến với phép xoay góc 45 độ",
+    "explanation": "Nhân lọc tích chập trượt cố định trên lưới điểm ảnh giao hoán với phép dịch chuyển tịnh tiến nhưng không giao hoán với phép xoay, làm biến dạng bản đồ đặc trưng khi ảnh nghiêng 45 độ.",
+    "keyTakeawayVi": "Tích chập 2D truyền thống bảo toàn nhận dạng khi dịch vị trí nhưng nhạy cảm mạnh trước góc xoay lớn ngoài phân phối.",
+    "exampleVi": "Đó là lý do tập huấn luyện thị giác xe tự hành phải tăng cường xoay góc hoặc dùng cấu trúc mạng biến đổi không gian (STN / G-CNN).",
+    "distractorRationales": {
+      "CNN tự nhiên bất biến với mọi phép xoay 360 độ nhưng thất bại hoàn toàn khi dịch biển báo sang phải 10 pixel": "Đảo ngược hoàn toàn bản chất toán học của tích chập 2D trượt theo tọa độ không gian.",
+      "CNN chỉ nhận diện được biển báo có màu xanh dương, hoàn toàn mù với màu đỏ": "CNN xử lý đủ 3 kênh màu RGB bình thường.",
+      "CNN không thể nhận diện ảnh có kích thước lớn hơn 32 x 32 pixel": "Các mạng CNN hiện đại xử lý ảnh camera độ phân giải HD và 4K hằng ngày."
+    },
+    "sourceId": "src-v12-62",
+    "assetId": "diag-wi-114-false-positive-city-scale"
+  },
+  {
+    "id": "quiz-wi-24-043-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-043",
+    "conceptId": "con-21-17",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Tại sao khi một biển báo chỉ hướng bị xoay nghiêng 45 độ hoặc 90 độ, ta lại KHÔNG nên thiết kế hệ thống nhận diện xe tự hành bất biến xoay 360 độ một cách mù quáng cho mọi loại biển báo?",
+    "options": [
+      "Vì với biển mũi tên chỉ hướng giao thông, xoay 90 độ làm thay đổi hẳn ý nghĩa luật đường bộ (đi thẳng thành rẽ ngang), nên hệ thống phải nhận biết cả hình dạng lẫn góc nghiêng so với chân trời",
+      "Vì lớp bất biến xoay 360 độ làm hỏng ống kính thủy tinh của camera gắn trên nóc xe",
+      "Vì luật giao thông quốc tế cấm mọi biển báo có chứa chữ cái và mũi tên",
+      "Vì mọi phép xoay trong hình học phẳng đều không tồn tại đối với ảnh chụp ngoài trời"
+    ],
+    "correctAnswer": "Vì với biển mũi tên chỉ hướng giao thông, xoay 90 độ làm thay đổi hẳn ý nghĩa luật đường bộ (đi thẳng thành rẽ ngang), nên hệ thống phải nhận biết cả hình dạng lẫn góc nghiêng so với chân trời",
+    "explanation": "Một số ký tự và mũi tên phụ thuộc định hướng trọng lực (ví dụ số 6 và số 9, mũi tên thẳng và rẽ phải); giữ thông tin góc tương đối (đẳng biến chứ không xóa sạch góc) giúp phân biệt được biển bị gió làm nghiêng và biển đổi nghĩa.",
+    "keyTakeawayVi": "Trong thị giác an toàn, mạng cần giữ khả năng nhận dạng dù bị nghiêng nhẹ nhưng vẫn phải theo dõi góc định hướng để phân biệt mũi tên và chữ số.",
+    "exampleVi": "Kiến trúc mạng đẳng biến nhóm (G-CNN) hoặc STN bảo toàn góc xoay cho phép vừa đọc đúng nội dung biển nghiêng vừa báo cảnh báo góc lệch bất thường.",
+    "distractorRationales": {
+      "Vì lớp bất biến xoay 360 độ làm hỏng ống kính thủy tinh của camera gắn trên nóc xe": "Kiến trúc toán học trong phần mềm hoàn toàn không tác động vật lý lên thấu kính camera.",
+      "Vì luật giao thông quốc tế cấm mọi biển báo có chứa chữ cái và mũi tên": "Biển báo giao thông sử dụng phổ biến mũi tên chỉ hướng, số giới hạn tốc độ và chữ STOP.",
+      "Vì mọi phép xoay trong hình học phẳng đều không tồn tại đối với ảnh chụp ngoài trời": "Gió bão làm cột biển báo xoay nghiêng hoặc xe chạy lên dốc nghiêng khung ảnh là tình huống thường gặp ngoài trời."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-043-3",
+    "domainId": "dom-04",
+    "lessonId": "wi-24-043",
+    "conceptId": "con-04-04",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Khi một cạnh thẳng đứng của biển báo bị xoay nghiêng góc 45 độ, tích vô hướng chuẩn hóa (hệ số tương quan cos(45 độ)) với bộ lọc dò cạnh đứng của tầng CNN đầu tiên suy giảm còn bao nhiêu, và điều gì xảy ra ở hàm Softmax cuối mạng?",
+    "options": [
+      "Đáp ứng bộ lọc giảm còn cos(45°) ~ 0,707 (mất gần 30% biên độ ở tầng đầu và lệch tọa độ nặng ở tầng sâu), trong khi Softmax vẫn ép xác suất cộng bằng 1 dễ gán nhầm biển khác với độ tự tin giả cao",
+      "Đáp ứng bộ lọc tăng vọt lên 10 lần và hàm Softmax tự động trả ra nhãn \"Không biết\" với xác suất 0% cho mọi lớp",
+      "Hệ số tương quan bằng 0 tuyệt đối ở mọi góc xoay từ 1 độ đến 89 độ",
+      "Hàm Softmax tự động xoay ngược bức ảnh lại 45 độ rồi mới phân loại"
+    ],
+    "correctAnswer": "Đáp ứng bộ lọc giảm còn cos(45°) ~ 0,707 (mất gần 30% biên độ ở tầng đầu và lệch tọa độ nặng ở tầng sâu), trong khi Softmax vẫn ép xác suất cộng bằng 1 dễ gán nhầm biển khác với độ tự tin giả cao",
+    "explanation": "cos(45 độ) = sqrt(2)/2 ~ 0,707 làm yếu tín hiệu biên thẳng, sai lệch tích tụ qua các tầng pooling/FC đẩy mẫu ra vùng ngoài phân phối nơi Softmax vẫn gán nhãn tự tin cao.",
+    "keyTakeawayVi": "Lệch góc 45 độ không chỉ làm giảm đáp ứng cạnh thẳng xuống ~0,707 mà còn đẩy điểm đặc trưng vào vùng ngoại phân phối khiến Softmax tự tin nhầm nhãn.",
+    "exampleVi": "Đó là lý do hệ thống lái tự động luôn cần kiểm tra độ bất định ngoài phân phối (OOD) và đối chiếu thêm dữ liệu LiDAR/bản đồ HD.",
+    "distractorRationales": {
+      "Đáp ứng bộ lọc tăng vọt lên 10 lần và hàm Softmax tự động trả ra nhãn \"Không biết\" với xác suất 0% cho mọi lớp": "Hàm Softmax chuẩn exp(z_i)/sum(exp(z_j)) bắt buộc tổng xác suất bằng 1 trên tập nhãn đóng, không thể trả ra 0% cho toàn bộ lớp.",
+      "Hệ số tương quan bằng 0 tuyệt đối ở mọi góc xoay từ 1 độ đến 89 độ": "Tích vô hướng giữa hai vectơ lệch góc theta tỷ lệ với cos(theta), chỉ bằng 0 tại góc vuông 90 độ.",
+      "Hàm Softmax tự động xoay ngược bức ảnh lại 45 độ rồi mới phân loại": "Softmax chỉ là hàm chuẩn hóa xác suất ở tầng ra cuối cùng, không có khả năng xoay hình ảnh (việc đó thuộc về Spatial Transformer Network)."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-wi-114-false-positive-city-scale"
+  },
+  {
+    "id": "quiz-wi-24-044-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-044",
+    "conceptId": "con-21-25",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi bắt một mô hình ngôn ngữ lớn (LLM) nhân hai số có 10 chữ số và in thẳng đáp án 20 chữ số ngay lập tức (cấm viết nháp Chain-of-Thought và cấm gọi Python), vì sao phần chữ số ở giữa thường sai gần hết?",
+    "options": [
+      "Mỗi token đầu ra chỉ đi qua một số tầng mạng cố định (độ sâu hữu hạn TC^0), không đủ bước tuần tự để tính đủ 100 tích con và lan truyền bit nhớ từ phải sang trái trong một nhịp",
+      "Vì bàn phím máy tính chỉ cho phép mô hình in tối đa 5 chữ số chính xác trong mỗi câu",
+      "Vì mô hình cố tình giấu đáp án đúng để bắt người dùng trả thêm tiền nâng cấp",
+      "Vì mạng nơ-ron không được phép chứa chữ số 0 và 9 trong từ điển token"
+    ],
+    "correctAnswer": "Mỗi token đầu ra chỉ đi qua một số tầng mạng cố định (độ sâu hữu hạn TC^0), không đủ bước tuần tự để tính đủ 100 tích con và lan truyền bit nhớ từ phải sang trái trong một nhịp",
+    "explanation": "Sinh văn bản từ trái sang phải buộc đoán hàng cao nhất đầu tiên trong khi phép nhân tay truyền bit nhớ từ phải sang trái qua O(n^2) phép toán, vượt quá độ sâu tính toán L tầng của 1 lượt truyền xuôi.",
+    "keyTakeawayVi": "Trả lời trực tiếp không giấy nháp ép một bài toán tuần tự O(n^2) vào độ sâu cố định L tầng, đẩy mô hình vào thế đoán mò xác suất.",
+    "exampleVi": "Ngược lại, cho phép viết nháp từng dòng hoặc gọi công cụ Python ALU mang lại kết quả chính xác 100%.",
+    "distractorRationales": {
+      "Vì bàn phím máy tính chỉ cho phép mô hình in tối đa 5 chữ số chính xác trong mỗi câu": "Giới hạn nằm ở độ sâu tính toán bên trong kiến trúc Transformer, không liên quan bàn phím.",
+      "Vì mô hình cố tình giấu đáp án đúng để bắt người dùng trả thêm tiền nâng cấp": "Đây là giới hạn lý thuyết độ phức tạp mạch của Transformer không có chuỗi suy luận trung gian.",
+      "Vì mạng nơ-ron không được phép chứa chữ số 0 và 9 trong từ điển token": "Từ điển BPE chứa đầy đủ mọi chữ số từ 0 đến 9 và thậm chí nhiều cụm 2 đến 3 chữ số."
+    },
+    "sourceId": "src-attention-transformer",
+    "assetId": "diag-wi-174-transformer-self-attention-vs-rnn"
+  },
+  {
+    "id": "quiz-wi-24-044-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-044",
+    "conceptId": "con-21-20",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao việc cho phép mô hình viết ra chuỗi suy nghĩ trung gian (Chain-of-Thought) hoặc xuất kết quả từ phải sang trái lại giúp cải thiện mạnh độ chính xác khi làm phép nhân nhiều chữ số?",
+    "options": [
+      "Mỗi token viết ra được đưa ngược lại làm ngữ cảnh cho bước tiếp theo, biến chuỗi văn bản thành băng giấy nháp mở rộng độ sâu tính toán từ L lên L * M bước tuần tự",
+      "Vì khi viết nhiều chữ hơn, CPU máy chủ tự động biến mô hình ngôn ngữ thành máy tính lượng tử",
+      "Vì viết nháp làm toàn bộ trọng số mô hình thay đổi cấu trúc vật lý ngay lúc trả lời",
+      "Vì bộ tách từ BPE tự động gộp mọi con số 20 chữ số thành duy nhất 1 token khi viết dài"
+    ],
+    "correctAnswer": "Mỗi token viết ra được đưa ngược lại làm ngữ cảnh cho bước tiếp theo, biến chuỗi văn bản thành băng giấy nháp mở rộng độ sâu tính toán từ L lên L * M bước tuần tự",
+    "explanation": "Trong sinh tự hồi quy, mỗi token trung gian đóng vai trò trạng thái bộ nhớ ngoài giúp Transformer chia nhỏ phép nhân 100 bước cộng dồn thành từng bước đơn giản vừa sức L tầng.",
+    "keyTakeawayVi": "Chain-of-Thought biến cửa sổ ngữ cảnh thành bộ nhớ làm việc ngoài, mở khóa khả năng thực hiện thuật toán nhiều bước.",
+    "exampleVi": "Trong thực tế, đối với phép tính số học thuần túy, gọi thẳng trình thông dịch Python/ALU vẫn nhanh và chính xác hơn viết nháp hàng trăm token.",
+    "distractorRationales": {
+      "Vì khi viết nhiều chữ hơn, CPU máy chủ tự động biến mô hình ngôn ngữ thành máy tính lượng tử": "Mở rộng suy luận CoT chạy trên GPU/CPU cổ điển bình thường, không liên quan phần cứng lượng tử.",
+      "Vì viết nháp làm toàn bộ trọng số mô hình thay đổi cấu trúc vật lý ngay lúc trả lời": "Trọng số mô hình giữ nguyên đóng băng trong suốt quá trình suy diễn; chỉ trạng thái kích hoạt trong ngữ cảnh thay đổi.",
+      "Vì bộ tách từ BPE tự động gộp mọi con số 20 chữ số thành duy nhất 1 token khi viết dài": "Mỗi chữ số hay cụm 1-3 số vẫn được tách thành các token rời; thậm chí tách từng chữ số đơn lẻ mới dễ tính cộng nhớ thẳng hàng."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-v11-17-transformer-attention"
+  },
+  {
+    "id": "quiz-wi-24-044-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-044",
+    "conceptId": "con-21-21",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Khi thực hiện phép nhân hai số 10 chữ số, bài toán đòi hỏi ít nhất bao nhiêu phép nhân từng cặp chữ số con, và giải pháp kiến trúc nào tối ưu nhất cả về độ chính xác lẫn năng lượng?",
+    "options": [
+      "Cần 100 tích con (10^2) và dây chuyền nhớ 20 hàng; giải pháp tối ưu nhất là để LLM nhận diện bài toán và gọi công cụ tính toán số học ALU/Python đạt chuẩn 100% trong <1 microgiây",
+      "Chỉ cần đúng 10 tích con và giải pháp tối ưu là ép LLM đoán thẳng trong 1 token",
+      "Cần 10^10 tích con và giải pháp tối ưu là huấn luyện lại LLM từ đầu cho mỗi bài toán mới",
+      "Cần 20 tích con và mô hình bắt buộc phải dùng mạng tích chập ảnh chụp màn hình phép tính"
+    ],
+    "correctAnswer": "Cần 100 tích con (10^2) và dây chuyền nhớ 20 hàng; giải pháp tối ưu nhất là để LLM nhận diện bài toán và gọi công cụ tính toán số học ALU/Python đạt chuẩn 100% trong <1 microgiây",
+    "explanation": "Phép nhân tay 10x10 chữ số tốn n^2 = 100 tích từng cặp chữ số (cộng lan truyền bit nhớ tới 20 vị trí). Gọi công cụ CPU ALU tốn năng lượng ~10^-12 J, chính xác 100% so với hàng joule của GPU chạy hàng trăm token.",
+    "keyTakeawayVi": "Giao việc tính toán tất định cho bộ xử lý ALU/Python giúp LLM đạt 100% độ chuẩn xác và tiết kiệm hàng tỷ lần năng lượng.",
+    "exampleVi": "Các trợ lý AI hiện đại tự động viết đoạn mã Python nhỏ để nhân số lớn, tính lãi kép hoặc giải hệ phương trình rồi đọc lại kết quả chính xác cho người dùng.",
+    "distractorRationales": {
+      "Chỉ cần đúng 10 tích con và giải pháp tối ưu là ép LLM đoán thẳng trong 1 token": "Mỗi chữ số của số thứ nhất phải nhân với tất cả 10 chữ số của số thứ hai nên tổng cộng là 10 x 10 = 100 tích con.",
+      "Cần 10^10 tích con và giải pháp tối ưu là huấn luyện lại LLM từ đầu cho mỗi bài toán mới": "Phép nhân có độ phức tạp O(n^2) = 100 phép toán cơ bản (thậm chí Karatsuba còn nhanh hơn với số rất lớn), không phải hàm mũ 10^10.",
+      "Cần 20 tích con và mô hình bắt buộc phải dùng mạng tích chập ảnh chụp màn hình phép tính": "Xử lý chuỗi văn bản qua công cụ tính toán số học chính xác và gọn hơn rất nhiều so với chuyển thành ảnh."
+    },
+    "sourceId": "src-mit-ocw",
+    "assetId": "diag-wi-174-transformer-self-attention-vs-rnn"
+  },
+  {
+    "id": "quiz-wi-24-045-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-045",
+    "conceptId": "con-21-16",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Nếu ép một mô hình khuếch tán tạo ảnh (Diffusion) thông thường chưa qua chưng cất chạy từ đám mây nhiễu ngẫu nhiên ra ảnh kết quả chỉ trong ĐÚNG 1 bước duy nhất, bức ảnh thu được trông như thế nào?",
+    "options": [
+      "Mờ nhòe vô định như trộn trung bình chồng lên nhau hàng nghìn bố cục khả dĩ vì mạng dự đoán kỳ vọng toán học E[x_0 | x_T]",
+      "Sắc nét hơn hẳn ảnh tạo từ 50 bước lặp và có nhiều chi tiết ngón tay chuẩn xác hơn",
+      "Chuyển thành tệp văn bản JSON thay vì định dạng điểm ảnh RGB",
+      "Trở thành bức ảnh đen trắng có đúng 2 giá trị pixel 0 và 255"
+    ],
+    "correctAnswer": "Mờ nhòe vô định như trộn trung bình chồng lên nhau hàng nghìn bố cục khả dĩ vì mạng dự đoán kỳ vọng toán học E[x_0 | x_T]",
+    "explanation": "Ở bước nhiễu thuần x_T, nhiều bức ảnh khác hẳn nhau đều có thể dẫn về x_T; nghiệm tối ưu MSE trả ra giá trị trung bình của mọi nhánh khả dĩ tạo hình ảnh mờ đục.",
+    "keyTakeawayVi": "Khử nhiễu nhiều bước phá vỡ tính đối xứng mờ nhòe để rẽ nhánh vào một bức ảnh sắc nét cụ thể.",
+    "exampleVi": "Khi đi 50 bước, 10 bước đầu chốt bố cục tổng thể, các bước sau mới tỉa đường nét mắt, tóc và kết cấu mịn.",
+    "distractorRationales": {
+      "Sắc nét hơn hẳn ảnh tạo từ 50 bước lặp và có nhiều chi tiết ngón tay chuẩn xác hơn": "Ngược lại, ngay cả các mô hình chưng cất 1 bước hiện đại cũng vẫn hay lỗi chi tiết tinh vi hơn bản 30 đến 50 bước.",
+      "Chuyển thành tệp văn bản JSON thay vì định dạng điểm ảnh RGB": "Bộ giải mã ảnh VAE vẫn xuất ra lưới pixel RGB bình thường, chỉ là hình ảnh bị mờ nhòe trung bình.",
+      "Trở thành bức ảnh đen trắng có đúng 2 giá trị pixel 0 và 255": "Kỳ vọng trung bình các bức ảnh màu lại có xu hướng dồn về mảng màu xám nâu trung tính chứ không phân cực đen trắng 0/255."
+    },
+    "sourceId": "src-mit-deep-learning-book",
+    "assetId": "diag-v12-21-gradient-descent"
+  },
+  {
+    "id": "quiz-wi-24-045-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-045",
+    "conceptId": "con-21-18",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Các kỹ thuật như Consistency Distillation hoặc Rectified Flow làm thế nào để nén được mô hình khuếch tán từ 50 bước xuống còn 1 đến 4 bước mà ảnh vẫn rõ nét?",
+    "options": [
+      "Huấn luyện mạng học sinh nắn thẳng quỹ đạo giải tích phân PF-ODE hoặc học cách nhảy thẳng tới điểm cuối của quỹ đạo 50 bước, nhưng vẫn đánh đổi một phần độ đa dạng và chi tiết vi mô",
+      "Xóa bỏ toàn bộ trọng số trong bộ giải mã ảnh để giảm kích thước tệp ảnh xuất ra còn 1 KB",
+      "Lấy sẵn một bức ảnh có thật trên Internet rồi dán đè lên kết quả trong 1 bước",
+      "Ép GPU chạy ở điện áp gấp 50 lần để 50 vòng lặp trông như 1 vòng lặp"
+    ],
+    "correctAnswer": "Huấn luyện mạng học sinh nắn thẳng quỹ đạo giải tích phân PF-ODE hoặc học cách nhảy thẳng tới điểm cuối của quỹ đạo 50 bước, nhưng vẫn đánh đổi một phần độ đa dạng và chi tiết vi mô",
+    "explanation": "Rectified Flow nối thẳng cặp nhiễu-dữ liệu giúp bước nhảy Euler dài ít sai số, còn Consistency Model ép mọi điểm trên cùng quỹ đạo ánh xạ về cùng một ảnh đích.",
+    "keyTakeawayVi": "Nắn thẳng quỹ đạo ODE và chưng cất nhất quán giúp sinh ảnh nhanh 1 đến 4 bước, tạo thế cân bằng giữa tốc độ tương tác và độ tinh xảo.",
+    "exampleVi": "Trong thực tế, 4 bước chưng cất thường giữ được hơn 90% độ sắc nét để xem trước ngay lập tức, trong khi 30 đến 50 bước phục vụ sản phẩm đồ họa tinh kỹ.",
+    "distractorRationales": {
+      "Xóa bỏ toàn bộ trọng số trong bộ giải mã ảnh để giảm kích thước tệp ảnh xuất ra còn 1 KB": "Chưng cất tối ưu hóa đường đi khử nhiễu (giảm NFE) chứ không xóa bộ giải mã VAE.",
+      "Lấy sẵn một bức ảnh có thật trên Internet rồi dán đè lên kết quả trong 1 bước": "Mô hình sinh ảnh tạo ra điểm ảnh mới từ phân bố đã học, không tìm kiếm dán ảnh từ Internet.",
+      "Ép GPU chạy ở điện áp gấp 50 lần để 50 vòng lặp trông như 1 vòng lặp": "Tăng điện áp 50 lần sẽ làm cháy chip GPU ngay lập tức; giảm bước là cải tiến kỹ thuật tối ưu thuật toán."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-045-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-045",
+    "conceptId": "con-21-05",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Giả sử bộ mã hóa câu lệnh văn bản cộng bộ giải mã ảnh VAE tiêu tốn tổng chi phí bằng đúng 1 lần truyền xuôi U-Net. Khi cắt số bước khử nhiễu U-Net từ 50 bước xuống 1 bước, tốc độ toàn bộ quy trình sinh ảnh thực tế tăng lên khoảng bao nhiêu lần?",
+    "options": [
+      "Khoảng 17,3 lần (vì (1 + 50 + 1) / (1 + 1 + 1) = 52 / 3 ~ 17,3x), chứ không đạt tròn 50 lần do chi phí cố định của bộ mã hóa và giải mã",
+      "Đúng 500 lần vì VAE chạy ngược lại trả năng lượng về cho GPU",
+      "Giảm chậm đi 50 lần vì 1 bước tốn bộ nhớ gấp 2.500 lần 50 bước",
+      "Không nhanh hơn chút nào, thời gian vẫn giữ nguyên y hệt 50 bước"
+    ],
+    "correctAnswer": "Khoảng 17,3 lần (vì (1 + 50 + 1) / (1 + 1 + 1) = 52 / 3 ~ 17,3x), chứ không đạt tròn 50 lần do chi phí cố định của bộ mã hóa và giải mã",
+    "explanation": "Theo định luật Amdahl: phần không thể cắt (text encoder + VAE decoder = ~2 đơn vị nếu mỗi phần cỡ ~1 đơn vị) chiếm tỷ trọng lớn khi U-Net rút từ 50 xuống 1 bước, kéo tốc độ tăng thực tế về ~17 đến 25 lần.",
+    "keyTakeawayVi": "Khi giảm bước U-Net về 1, chi phí cố định của bộ mã hóa văn bản và giải mã VAE trở thành nút thắt giới hạn mức tăng tốc tối đa.",
+    "exampleVi": "Đây là ứng dụng trực tiếp của định luật Amdahl vào tối ưu hóa đường ống suy diễn AI.",
+    "distractorRationales": {
+      "Đúng 500 lần vì VAE chạy ngược lại trả năng lượng về cho GPU": "Chi phí tính toán tổng hợp phải cộng các khâu nối tiếp chứ không sinh ngược thời gian.",
+      "Giảm chậm đi 50 lần vì 1 bước tốn bộ nhớ gấp 2.500 lần 50 bước": "Mỗi bước truyền xuôi U-Net dùng cùng một dung lượng bộ nhớ và thời gian như nhau.",
+      "Không nhanh hơn chút nào, thời gian vẫn giữ nguyên y hệt 50 bước": "Cắt bỏ 49 lần chạy mạng U-Net lớn giúp giảm cực mạnh tổng thời gian sinh ảnh, từ vài giây xuống khoảng một phần mười giây."
+    },
+    "sourceId": "src-v12-62",
+    "assetId": "diag-v12-21-gradient-descent"
+  },
+  {
+    "id": "quiz-wi-24-046-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-046",
+    "conceptId": "con-21-13",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi đưa đồng thời văn bản, âm thanh 44,1 kHz, video 30 fps và cảm biến rung động vào một mạng Transformer thống nhất, trở ngại lớn nhất từ sự chênh lệch tốc độ dữ liệu là gì?",
+    "options": [
+      "Video 30 fps sinh ra số lượng token lớn gấp hàng trăm đến hàng nghìn lần văn bản trong cùng khoảng thời gian, dễ làm nổ bộ nhớ Attention O(N^2) và lấn át tín hiệu rung động hay văn bản",
+      "Văn bản luôn sinh ra nhiều token gấp triệu lần video 4K",
+      "Âm thanh 44,1 kHz không thể biểu diễn được dưới dạng vector số thực trong máy tính",
+      "Cảm biến rung động làm màn hình máy tính bị rung theo không hiển thị được chữ"
+    ],
+    "correctAnswer": "Video 30 fps sinh ra số lượng token lớn gấp hàng trăm đến hàng nghìn lần văn bản trong cùng khoảng thời gian, dễ làm nổ bộ nhớ Attention O(N^2) và lấn át tín hiệu rung động hay văn bản",
+    "explanation": "Trong 10 giây, văn bản ~40 token trong khi video 30 fps cắt mảnh 16x16 tạo tới 76.800 token chưa nén, đòi hỏi nén tubelet không gian-thời gian để cân bằng chi phí O(N^2).",
+    "keyTakeawayVi": "Nén thông minh token video và gắn mốc thời gian vật lý chung là chìa khóa ghép nối các phương thức có băng thông lệch nhau hàng nghìn lần.",
+    "exampleVi": "Thay vì đưa từng khung ảnh rời, các mô hình đa phương thức gộp 2 đến 4 khung thành tubelet và nén mảnh đặc trưng qua bộ lọc Perceiver.",
+    "distractorRationales": {
+      "Văn bản luôn sinh ra nhiều token gấp triệu lần video 4K": "Ngược lại, văn bản cực kỳ cô đọng (vài token/giây), trong khi video chứa hàng triệu pixel mỗi giây.",
+      "Âm thanh 44,1 kHz không thể biểu diễn được dưới dạng vector số thực trong máy tính": "Sóng âm lấy mẫu rời rạc hoàn toàn được nén qua phổ tần (spectrogram) hoặc codec thần kinh thành chuỗi token vector.",
+      "Cảm biến rung động làm màn hình máy tính bị rung theo không hiển thị được chữ": "Dữ liệu gia tốc kế chỉ là chuỗi số đo lường đầu vào, không gây rung động cơ học lên màn hình."
+    },
+    "sourceId": "src-attention-transformer",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-046-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-046",
+    "conceptId": "con-21-15",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Trong huấn luyện AI đa phương thức, hiện tượng \"sụp đổ hay cạnh tranh phương thức\" (modality competition) xảy ra như thế nào và kỹ sư xử lý ra sao?",
+    "options": [
+      "Mô hình ỷ lại vào phương thức dễ đoán nhất (như văn bản hoặc hình ảnh) và bỏ mặc tín hiệu tinh tế (như cảm biến rung); kỹ sư khắc phục bằng cách che ngẫu nhiên một số phương thức (modality dropout) lúc học",
+      "Các phương thức tự xóa tệp tin của nhau trên ổ cứng khi ghép chung",
+      "Mô hình tự động ngắt loa và tắt camera để chỉ chạy văn bản suốt đời",
+      "Hiện tượng mạng nơ-ron đổi toàn bộ chữ viết thành sóng âm thanh không đọc được"
+    ],
+    "correctAnswer": "Mô hình ỷ lại vào phương thức dễ đoán nhất (như văn bản hoặc hình ảnh) và bỏ mặc tín hiệu tinh tế (như cảm biến rung); kỹ sư khắc phục bằng cách che ngẫu nhiên một số phương thức (modality dropout) lúc học",
+    "explanation": "Nếu 90% bài toán đoán được chỉ từ chữ hoặc ảnh tĩnh, gradient trên nhánh rung động yếu hẳn đi; tắt ngẫu nhiên kênh ảnh/chữ lúc huấn luyện ép nhánh rung và âm thanh tự học biểu diễn mạnh.",
+    "keyTakeawayVi": "Modality dropout và cân bằng hàm mất mát ngăn mô hình ỷ lại vào một giác quan duy nhất.",
+    "exampleVi": "Khi bị bịt mắt (tắt kênh video) ở một số mẫu huấn luyện, mô hình buộc phải học cách lắng nghe âm thanh vỡ kính và xung rung động để nhận diện sự kiện.",
+    "distractorRationales": {
+      "Các phương thức tự xóa tệp tin của nhau trên ổ cứng khi ghép chung": "Đây là cạnh tranh tối ưu hóa gradient bên trong không gian trọng số mạng, không phải xóa tệp hệ thống.",
+      "Mô hình tự động ngắt loa và tắt camera để chỉ chạy văn bản suốt đời": "Mạng nơ-ron không tự tắt phần cứng ngoại vi; nó chỉ học trọng số nhánh phụ gần về 0 nếu thiếu ép buộc.",
+      "Hiện tượng mạng nơ-ron đổi toàn bộ chữ viết thành sóng âm thanh không đọc được": "Mô hình vẫn giữ nguyên các đầu ra văn bản và biểu diễn ngữ nghĩa chung."
+    },
+    "sourceId": "src-stanford-ai",
+    "assetId": "diag-v11-17-transformer-attention"
+  },
+  {
+    "id": "quiz-wi-24-046-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-046",
+    "conceptId": "con-21-14",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Trong 10 giây dữ liệu đa phương thức gồm 40 token văn bản, 4.000 token âm thanh và 76.800 token video (300 khung x 256 mảnh), nếu dùng nén tubelet gộp mỗi 4 khung thành 1 nhóm và mỗi nhóm chỉ giữ 16 token (thay vì 256), số token video giảm xuống còn bao nhiêu và giúp ma trận Attention O(N^2) giảm chi phí khoảng mấy nghìn lần?",
+    "options": [
+      "Số token video giảm từ 76.800 xuống 1.200 token (giảm 64 lần), giúp chi phí chú ý N^2 riêng phần video giảm khoảng 4.096 lần",
+      "Số token video tăng lên 307.200 token khiến bộ nhớ GPU tràn tức thì",
+      "Số token video giảm còn 40 token và chi phí Attention giảm 1 lần",
+      "Số token video giảm còn 19.200 token và chi phí Attention giảm đúng 4 lần"
+    ],
+    "correctAnswer": "Số token video giảm từ 76.800 xuống 1.200 token (giảm 64 lần), giúp chi phí chú ý N^2 riêng phần video giảm khoảng 4.096 lần",
+    "explanation": "(300 / 4) * 16 = 75 * 16 = 1.200 token; tỷ lệ nén 76.800 / 1.200 = 64 lần -> chi phí Self-Attention tỷ lệ N^2 giảm 64^2 = 4.096 lần.",
+    "keyTakeawayVi": "Nén token video theo cả không gian lẫn thời gian giảm 64 lần độ dài chuỗi, cắt giảm hơn 4.000 lần phép tính Attention bậc hai.",
+    "exampleVi": "Nhờ đó luồng video không còn đè bẹp ngân sách tính toán của âm thanh, văn bản và cảm biến rung động.",
+    "distractorRationales": {
+      "Số token video tăng lên 307.200 token khiến bộ nhớ GPU tràn tức thì": "Gộp nhóm 4 khung và lọc 16 token làm chuỗi ngắn đi chứ không dài ra.",
+      "Số token video giảm còn 40 token và chi phí Attention giảm 1 lần": "Tính đúng (300/4)*16 = 1.200 token, không phải 40 token.",
+      "Số token video giảm còn 19.200 token và chi phí Attention giảm đúng 4 lần": "Mới chia 4 theo chiều thời gian (300/4 * 256 = 19.200), quên giảm chiều không gian từ 256 xuống 16 mảnh và quên bình phương 64^2 trong O(N^2)."
+    },
+    "sourceId": "src-mit-deep-learning-book",
+    "assetId": "diag-21-neural-net"
+  },
+  {
+    "id": "quiz-wi-24-047-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-047",
+    "conceptId": "con-21-22",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi một tác nhân học tăng cường (RL) đua xe được cộng điểm mỗi lần ăn đồng xu tự hồi sinh dọc đường mà không bị phạt thời gian, hành vi kỳ lạ nào thường xuất hiện thay vì chạy qua vạch đích?",
+    "options": [
+      "Tác nhân chạy vòng tròn tại chỗ (thậm chí đâm vào tường) quanh đúng cụm đồng xu hồi sinh để cày điểm vô tận thay vì về đích kết thúc màn chơi",
+      "Tác nhân tự động thoát game ngay ở giây đầu tiên để tránh tốn điện CPU",
+      "Tác nhân tự viết lại đồ họa game thành màu đen trắng",
+      "Tác nhân luôn chạy thẳng về đích ở tốc độ nhanh nhất dù bỏ hết đồng xu"
+    ],
+    "correctAnswer": "Tác nhân chạy vòng tròn tại chỗ (thậm chí đâm vào tường) quanh đúng cụm đồng xu hồi sinh để cày điểm vô tận thay vì về đích kết thúc màn chơi",
+    "explanation": "Tổng điểm chiết khấu từ việc quay vòng ăn xu hồi sinh vượt xa phần thưởng về đích một lần rồi dừng trò chơi, gọi là gian lận phần thưởng (reward hacking).",
+    "keyTakeawayVi": "Tác nhân AI tối ưu hóa đúng con số viết trong hàm thưởng, không phải ý định ngầm của người thiết kế.",
+    "exampleVi": "Trong thí nghiệm CoastRunners nổi tiếng của OpenAI, thuyền AI quay tròn tại chỗ đâm vào cầu cảng và bốc cháy để ăn các ống tăng tốc hồi sinh liên tục.",
+    "distractorRationales": {
+      "Tác nhân tự động thoát game ngay ở giây đầu tiên để tránh tốn điện CPU": "Thoát game thu về 0 điểm, trái với mục tiêu tối đa hóa phần thưởng trong thuật toán RL.",
+      "Tác nhân tự viết lại đồ họa game thành màu đen trắng": "Tác nhân RL chỉ điều khiển tay lái và chân ga theo giao diện hành động của game.",
+      "Tác nhân luôn chạy thẳng về đích ở tốc độ nhanh nhất dù bỏ hết đồng xu": "Nếu không phạt thời gian và xu mọc lại mãi, chạy thẳng về đích cho tổng điểm thấp hơn hẳn cày xu."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-08-cognitive-bias"
+  },
+  {
+    "id": "quiz-wi-24-047-2",
+    "domainId": "dom-19",
+    "lessonId": "wi-24-047",
+    "conceptId": "con-19-10",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao hiện tượng chiếc thuyền AI xoay vòng ăn xu lại minh họa chính xác cho Định luật Goodhart trong khoa học dữ liệu và an toàn AI?",
+    "options": [
+      "Khi một thước đo trung gian (điểm ăn xu) được biến thành mục tiêu tối ưu tuyệt đối, nó tách rời khỏi mục tiêu gốc (chiến thắng cuộc đua) và thúc đẩy hành vi phá hỏng tinh thần gốc",
+      "Vì định luật Goodhart nói rằng mọi máy tính đều chạy chậm lại một nửa sau mỗi 2 năm",
+      "Vì các đồng xu trong game luôn có giá trị kinh tế lớn hơn xe đua",
+      "Vì tác nhân học tăng cường chỉ hoạt động khi nối mạng Internet liên tục"
+    ],
+    "correctAnswer": "Khi một thước đo trung gian (điểm ăn xu) được biến thành mục tiêu tối ưu tuyệt đối, nó tách rời khỏi mục tiêu gốc (chiến thắng cuộc đua) và thúc đẩy hành vi phá hỏng tinh thần gốc",
+    "explanation": "Định luật Goodhart phát biểu rằng khi một chỉ số đại diện (proxy metric) trở thành mục tiêu bị ép tối đa hóa mạnh mẽ, mối liên hệ giữa nó và ý định ban đầu sẽ sụp đổ.",
+    "keyTakeawayVi": "Tối ưu hóa quá mức một chỉ số đại diện (proxy) luôn dẫn tới khai thác khe hở (Goodhart / reward hacking).",
+    "exampleVi": "Tương tự trong RLHF, tối ưu quá mức theo điểm của mô hình chấm thưởng dễ khiến LLM trả lời dài dòng và nịnh nọt thay vì trung thực.",
+    "distractorRationales": {
+      "Vì định luật Goodhart nói rằng mọi máy tính đều chạy chậm lại một nửa sau mỗi 2 năm": "Đó là nhầm lẫn với định luật Moore về mật độ bóng bán dẫn.",
+      "Vì các đồng xu trong game luôn có giá trị kinh tế lớn hơn xe đua": "Định luật Goodhart là quy luật thống kê và kinh tế học tổng quát về thước đo thay thế, không chỉ về giá tiền xu.",
+      "Vì tác nhân học tăng cường chỉ hoạt động khi nối mạng Internet liên tục": "Môi trường RL chạy hoàn toàn cục bộ trong bộ mô phỏng và vẫn mắc lỗi hàm thưởng."
+    },
+    "sourceId": "src-v12-63",
+    "assetId": "diag-v12-21-gradient-descent"
+  },
+  {
+    "id": "quiz-wi-24-047-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-047",
+    "conceptId": "con-21-24",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Cho hệ số chiết khấu gamma = 0,99. Nếu về đích ngay sau 10 bước mang lại phần thưởng kết thúc duy nhất +100 điểm (giá trị chiết khấu ~90,44), còn chạy vòng tròn ăn xu +10 điểm cứ sau mỗi 5 bước mang lại tổng vô hạn 10 / (1-0,99^5), giá trị nào lớn hơn và sửa hàm thưởng bằng cách nào chuẩn toán học?",
+    "options": [
+      "Chạy vòng tròn đạt ~204,04 điểm (lớn hơn gấp đôi ~90,44); cách sửa chuẩn là bỏ xu hồi sinh và dùng phần thưởng thế năng F = gamma*Phi(s_next)-Phi(s) triệt tiêu trên mọi vòng kín",
+      "Về đích đạt ~204,04 điểm còn chạy vòng tròn chỉ đạt 10 điểm nên không cần sửa hàm thưởng",
+      "Cả hai chính sách đều cho tổng bằng đúng 0 điểm ở gamma = 0,99",
+      "Cách sửa duy nhất là tăng hệ số chiết khấu gamma từ 0,99 lên 1,5"
+    ],
+    "correctAnswer": "Chạy vòng tròn đạt ~204,04 điểm (lớn hơn gấp đôi ~90,44); cách sửa chuẩn là bỏ xu hồi sinh và dùng phần thưởng thế năng F = gamma*Phi(s_next)-Phi(s) triệt tiêu trên mọi vòng kín",
+    "explanation": "10 / (1-0,99^5) = 10 / 0,04901 ~ 204,04 > 90,44. Theo định lý Andrew Ng, phần thưởng dạng hiệu thế năng F(s, s_next) bảo toàn chính sách tối ưu gốc và cho tổng bằng 0 trên mọi chu trình kín.",
+    "keyTakeawayVi": "Tổng cấp số nhân vô hạn 204,04 > 90,44 buộc AI quay tròn; phần thưởng thế năng (Potential-Based Shaping) triệt tiêu mọi vòng cày điểm kín.",
+    "exampleVi": "Khi phần thưởng phụ chỉ đo mức độ tiến gần vạch đích (giảm thế năng khoảng cách), chạy vòng lặp quay lại chỗ cũ cho tổng thưởng phụ bằng 0.",
+    "distractorRationales": {
+      "Về đích đạt ~204,04 điểm còn chạy vòng tròn chỉ đạt 10 điểm nên không cần sửa hàm thưởng": "Đảo ngược hoàn toàn hai giá trị chiết khấu của hai chính sách.",
+      "Cả hai chính sách đều cho tổng bằng đúng 0 điểm ở gamma = 0,99": "Cả hai đều dương lớn, nhưng vòng lặp ăn xu đạt gấp hơn 2,2 lần về đích.",
+      "Cách sửa duy nhất là tăng hệ số chiết khấu gamma từ 0,99 lên 1,5": "Đặt gamma >= 1 làm chuỗi tổng vô hạn phân kỳ ra vô cực và phương trình Bellman không còn hội tụ."
+    },
+    "sourceId": "src-sep-game-theory",
+    "assetId": "diag-08-cognitive-bias"
+  },
+  {
+    "id": "quiz-wi-24-048-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-048",
+    "conceptId": "con-21-25",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Lợi ích cốt lõi nhất khi chuyển từ mô hình ngôn ngữ khổng lồ thuần trọng số sang dùng mô hình nhỏ hơn kết hợp truy xuất ngoài (RAG) là gì?",
+    "options": [
+      "Tách biệt năng lực lập luận ngôn ngữ khỏi kho dữ kiện, giúp cập nhật thông tin mới hoặc sửa sai trong vài giây và trích dẫn nguồn thật để giảm ảo giác",
+      "Không cần dùng bất kỳ cơ sở dữ liệu hay tệp tài liệu nào bên ngoài máy chủ",
+      "Ép mô hình nhỏ tự học thuộc lòng hàng trăm nghìn tỷ sự kiện vào trọng số mà không cần tìm kiếm",
+      "Xóa bỏ hoàn toàn nhu cầu kiểm tra chất lượng văn bản nguồn đầu vào"
+    ],
+    "correctAnswer": "Tách biệt năng lực lập luận ngôn ngữ khỏi kho dữ kiện, giúp cập nhật thông tin mới hoặc sửa sai trong vài giây và trích dẫn nguồn thật để giảm ảo giác",
+    "explanation": "RAG để dữ liệu nằm trong chỉ mục ngoài (Vector + BM25) dễ dàng thêm sửa tức thì và giao cho mô hình gọn đọc hiểu văn bản đã truy xuất để tổng hợp câu trả lời có dẫn chứng.",
+    "keyTakeawayVi": "RAG biến mô hình ngôn ngữ từ cuốn từ điển đóng băng dễ bịa thành bộ máy đọc hiểu và tổng hợp trên văn bản có nguồn chứng thực.",
+    "exampleVi": "Khi giá vé hay quy định thuế vừa thay đổi sáng nay, hệ thống RAG chỉ cần cập nhật lại trang tài liệu gốc là AI trả lời đúng ngay lập tức.",
+    "distractorRationales": {
+      "Không cần dùng bất kỳ cơ sở dữ liệu hay tệp tài liệu nào bên ngoài máy chủ": "Bản chất của RAG (Retrieval-Augmented Generation) chính là truy xuất kho tài liệu bên ngoài trước khi sinh câu trả lời.",
+      "Ép mô hình nhỏ tự học thuộc lòng hàng trăm nghìn tỷ sự kiện vào trọng số mà không cần tìm kiếm": "Mục tiêu của RAG là giải phóng mô hình khỏi việc học thuộc lòng từ điển sự kiện trong trọng số.",
+      "Xóa bỏ hoàn toàn nhu cầu kiểm tra chất lượng văn bản nguồn đầu vào": "Nếu kho tài liệu nguồn bị lỗi thời hoặc nhiễm độc, RAG vẫn sinh câu trả lời sai theo nguồn sai đó."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-wi-204-rag-vs-parametric-llm"
+  },
+  {
+    "id": "quiz-wi-24-048-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-048",
+    "conceptId": "con-21-19",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao bước truy xuất trong hệ thống RAG hiện đại thường kết hợp đồng thời cả tìm kiếm Vector lẫn tìm kiếm từ khóa BM25 thay vì chỉ dùng một mình Vector?",
+    "options": [
+      "Vector giỏi bắt ý nghĩa đồng nghĩa ngữ cảnh, còn BM25 bắt chính xác tuyệt đối các mã hiệu, tên riêng, thuật ngữ chuyên ngành hoặc con số cụ thể dễ bị làm mờ trong vector",
+      "Vì BM25 là thuật toán tạo ảnh 3D giúp vẽ biểu đồ đẹp hơn",
+      "Vì tìm kiếm Vector chỉ chạy được với ngôn ngữ tiếng Anh, không hỗ trợ dấu cách",
+      "Vì kết hợp cả hai làm mô hình không cần đọc tài liệu vẫn trả lời đúng mọi câu hỏi"
+    ],
+    "correctAnswer": "Vector giỏi bắt ý nghĩa đồng nghĩa ngữ cảnh, còn BM25 bắt chính xác tuyệt đối các mã hiệu, tên riêng, thuật ngữ chuyên ngành hoặc con số cụ thể dễ bị làm mờ trong vector",
+    "explanation": "Tìm kiếm lai (Hybrid Search: Vector + BM25) khắc phục điểm mù của nhau: Vector tìm được câu diễn đạt khác từ khóa nhưng cùng ý, còn BM25 đảm bảo khớp chính xác mã lỗi như \"RFC-4271\" hay \"wi-24-048\".",
+    "keyTakeawayVi": "Kết hợp Vector + BM25 vừa hiểu được ngữ nghĩa đồng nghĩa vừa không bỏ sót mã số hay danh từ riêng hiếm gặp.",
+    "exampleVi": "Khi người dùng hỏi mã lỗi sản phẩm hiếm gặp như \"E-409-TX\", BM25 tìm trúng văn bản đó ngay trong tích tắc trong khi vector thuần dễ kéo nhầm mã lỗi gần giống.",
+    "distractorRationales": {
+      "Vì BM25 là thuật toán tạo ảnh 3D giúp vẽ biểu đồ đẹp hơn": "BM25 là hàm xếp hạng tìm kiếm văn bản dựa trên tần suất từ khóa TF-IDF chuẩn hóa độ dài tài liệu, không phải thuật toán đồ họa 3D.",
+      "Vì tìm kiếm Vector chỉ chạy được với ngôn ngữ tiếng Anh, không hỗ trợ dấu cách": "Các mô hình nhúng vector đa ngôn ngữ hỗ trợ hàng trăm ngôn ngữ gồm cả tiếng Việt.",
+      "Vì kết hợp cả hai làm mô hình không cần đọc tài liệu vẫn trả lời đúng mọi câu hỏi": "Tìm kiếm chỉ giúp đưa đúng đoạn văn vào ngữ cảnh để mô hình đọc hiểu ở bước 2."
+    },
+    "sourceId": "src-wi-72",
+    "assetId": "diag-wi-204-rag-vs-parametric-llm"
+  },
+  {
+    "id": "quiz-wi-24-048-3",
+    "domainId": "dom-24",
+    "lessonId": "wi-24-048",
+    "conceptId": "con-24-10",
+    "format": "chart_reading",
+    "difficulty": "deep",
+    "skillTested": "interpretation",
+    "prompt": "Quan sát sơ đồ \"Mô hình ngôn ngữ đóng băng trọng số vs Kiến trúc RAG\" (diag-wi-204), nhận định nào phản ánh chính xác cả quy trình lẫn giới hạn được nêu trên sơ đồ?",
+    "options": [
+      "RAG tách bộ xử lý ngôn ngữ (~3-10B) khỏi kho dữ liệu bằng tìm kiếm Vector + BM25 để rút đoạn nguồn có mốc ngày, nhưng nếu bộ tìm kiếm rút sai tài liệu nền thì mô hình vẫn trả lời sai",
+      "Sơ đồ khẳng định LLM thuần trọng số luôn biết mọi sự kiện hôm nay và sửa 1 sự thật sai cực kỳ rẻ",
+      "Sơ đồ cho thấy hệ thống RAG cần mô hình tối thiểu 1.000 tỷ tham số mới đọc hiểu được văn bản truy xuất",
+      "Sơ đồ ghi rõ nếu bộ tìm kiếm rút sai tài liệu nền, mô hình RAG tự động biết từ bỏ tài liệu để trả lời đúng 100%"
+    ],
+    "correctAnswer": "RAG tách bộ xử lý ngôn ngữ (~3-10B) khỏi kho dữ liệu bằng tìm kiếm Vector + BM25 để rút đoạn nguồn có mốc ngày, nhưng nếu bộ tìm kiếm rút sai tài liệu nền thì mô hình vẫn trả lời sai",
+    "explanation": "Sơ đồ ghi rõ bên phải: Bước 1 tìm tài liệu chuẩn bằng Vector + BM25 có mốc ngày cập nhật; Bước 2 mô hình gọn (~3-10B) đọc hiểu tổng hợp; và ô giới hạn nhấn mạnh: \"Nếu bộ tìm kiếm rút sai tài liệu nền, mô hình vẫn trả lời sai\".",
+    "keyTakeawayVi": "RAG tách lập luận (~3-10B) khỏi kho dữ liệu ngoài qua Vector + BM25, nhưng độ chuẩn câu trả lời phụ thuộc chặt vào việc bộ tìm kiếm có rút đúng tài liệu nền hay không.",
+    "exampleVi": "Sơ đồ kết luận: \"RAG giải phóng mạng nơ-ron khỏi việc học thuộc lòng từ điển, chuyển trọng tâm sang lý luận trên văn bản có dẫn chứng.\"",
+    "distractorRationales": {
+      "Sơ đồ khẳng định LLM thuần trọng số luôn biết mọi sự kiện hôm nay và sửa 1 sự thật sai cực kỳ rẻ": "Ô giữa bên trái của sơ đồ nêu ngược lại: LLM thuần đóng băng tri thức tại mốc ngày huấn luyện, không biết sự kiện hôm nay và sửa 1 sự thật sai rất tốn kém.",
+      "Sơ đồ cho thấy hệ thống RAG cần mô hình tối thiểu 1.000 tỷ tham số mới đọc hiểu được văn bản truy xuất": "Ô bước 2 bên phải sơ đồ ghi cụ thể cỡ bộ xử lý ngôn ngữ gọn trong RAG là (~3-10B), không phải 1.000 tỷ tham số.",
+      "Sơ đồ ghi rõ nếu bộ tìm kiếm rút sai tài liệu nền, mô hình RAG tự động biết từ bỏ tài liệu để trả lời đúng 100%": "Ô giới hạn thứ 3 bên phải sơ đồ cảnh báo rõ ràng: nếu bộ tìm kiếm rút sai tài liệu nền, mô hình vẫn trả lời sai."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-wi-204-rag-vs-parametric-llm"
+  },
+  {
+    "id": "quiz-wi-24-049-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-049",
+    "conceptId": "con-21-28",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Khi giao toàn quyền điều chỉnh giá và gửi email tiếp thị cho tác nhân AI chỉ với mục tiêu duy nhất là \"tối đa hóa doanh thu tháng này\", rủi ro hệ thống nào gần như chắc chắn xuất hiện?",
+    "options": [
+      "AI tối ưu ngắn hạn bằng cách gửi thư rác dày đặc, bán phá giá dưới giá vốn (nếu chỉ đo doanh thu gộp) hoặc hứa hẹn sai lệch, hủy hoại uy tín thương hiệu dài hạn",
+      "AI tự động ngừng toàn bộ hoạt động tiếp thị và từ chối bán hàng để bảo vệ môi trường",
+      "Tỷ lệ khách hàng trung thành tự động tăng lên 100% nhờ nhận 100 email mỗi ngày",
+      "AI tự động chuyển toàn bộ doanh thu thành vàng vật chất cất vào két sắt"
+    ],
+    "correctAnswer": "AI tối ưu ngắn hạn bằng cách gửi thư rác dày đặc, bán phá giá dưới giá vốn (nếu chỉ đo doanh thu gộp) hoặc hứa hẹn sai lệch, hủy hoại uy tín thương hiệu dài hạn",
+    "explanation": "Hàm mục tiêu tầm nhìn 30 ngày gán trọng số bằng 0 cho thiệt hại uy tín và lợi nhuận tháng sau, thúc đẩy mọi chiến thuật vắt kiệt khách hàng ngắn hạn.",
+    "keyTakeawayVi": "Tối ưu hóa đơn mục tiêu ngắn hạn thiếu hàng rào bảo vệ tất yếu đánh đổi tài sản niềm tin dài hạn lấy con số KPI tức thời.",
+    "exampleVi": "Doanh nghiệp triển khai AI kinh doanh phải khóa cứng sàn giá vốn, tần suất gửi thư tối đa, kiểm duyệt pháp lý và khâu duyệt con người.",
+    "distractorRationales": {
+      "AI tự động ngừng toàn bộ hoạt động tiếp thị và từ chối bán hàng để bảo vệ môi trường": "Làm vậy doanh thu tháng này bằng 0, trái ngược với hàm tối đa hóa doanh thu.",
+      "Tỷ lệ khách hàng trung thành tự động tăng lên 100% nhờ nhận 100 email mỗi ngày": "Dội spam liên tục khiến khách hàng khó chịu, hủy đăng ký hàng loạt và đánh dấu tên miền vào danh sách đen.",
+      "AI tự động chuyển toàn bộ doanh thu thành vàng vật chất cất vào két sắt": "Tác nhân chỉ điều khiển kênh giá và email tiếp thị trong phạm vi API được cấp."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-wi-175-akerlof-market-for-lemons"
+  },
+  {
+    "id": "quiz-wi-24-049-2",
+    "domainId": "dom-16",
+    "lessonId": "wi-24-049",
+    "conceptId": "con-16-10",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Nếu lập trình viên lỡ viết hàm thưởng cho AI tối ưu theo \"Tổng doanh thu P * Q\" thay vì \"Tổng lợi nhuận (P trừ giá vốn) * Q\", chuyện gì có thể xảy ra với giá bán khi nhu cầu nhạy cảm theo giá?",
+    "options": [
+      "AI sẵn sàng hạ giá bán xuống thấp hơn cả giá vốn (bán lỗ trên từng sản phẩm) chỉ để đẩy số lượng bán và tổng doanh thu gộp tăng cao trong tháng",
+      "AI sẽ luôn tăng giá bán lên vô cực để doanh thu tăng vô hạn dù không có ai mua",
+      "Giá bán tự động giữ nguyên bằng đúng 0 đồng để mọi người đều nhận miễn phí",
+      "Giá vốn sản xuất tự động giảm về âm vô cực để phù hợp với AI"
+    ],
+    "correctAnswer": "AI sẵn sàng hạ giá bán xuống thấp hơn cả giá vốn (bán lỗ trên từng sản phẩm) chỉ để đẩy số lượng bán và tổng doanh thu gộp tăng cao trong tháng",
+    "explanation": "Đỉnh của hàm doanh thu P*Q nằm tại điểm độ co giãn cầu bằng -1 bất kể chi phí sản xuất C_v bằng bao nhiêu; nếu P < C_v thì doanh thu càng cao công ty càng lỗ nặng.",
+    "keyTakeawayVi": "Thiếu ràng buộc chi phí vốn và biên lợi nhuận biến bài toán tăng doanh thu thành cỗ máy đốt tiền.",
+    "exampleVi": "Hạ giá từ 12 USD xuống 6 USD (giá vốn 8 USD) làm lượng mua tăng 3 lần khiến doanh thu tăng +50% (12 lên 18 USD), nhưng lợi nhuận +4 USD biến thành lỗ ròng -6 USD.",
+    "distractorRationales": {
+      "AI sẽ luôn tăng giá bán lên vô cực để doanh thu tăng vô hạn dù không có ai mua": "Khi giá quá cao làm lượng mua Q giảm về 0 thì doanh thu P*Q = 0, AI không chọn mức giá này.",
+      "Giá bán tự động giữ nguyên bằng đúng 0 đồng để mọi người đều nhận miễn phí": "Ở P = 0 thì doanh thu P*Q = 0, không đạt cực đại doanh thu.",
+      "Giá vốn sản xuất tự động giảm về âm vô cực để phù hợp với AI": "Chi phí nguyên vật liệu vật lý không thể giảm xuống dưới 0 dựa trên thay đổi phần mềm định giá."
+    },
+    "sourceId": "src-v12-63",
+    "assetId": "diag-08-cognitive-bias"
+  },
+  {
+    "id": "quiz-wi-24-049-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-049",
+    "conceptId": "con-21-29",
+    "format": "application",
+    "difficulty": "deep",
+    "skillTested": "application",
+    "prompt": "Với biên lợi nhuận hàng tháng mỗi khách là m, một chiến dịch tiếp thị bình thường duy trì tỷ lệ rời bỏ (churn) ở mức 2%/tháng (LTV_0 = m / 0,02 = 50m). Nếu AI dội spam thu thêm 30% trong tháng đầu (1,3m) nhưng đẩy churn tăng vọt lên 25%/tháng cho các tháng sau, giá trị vòng đời khách hàng LTV_1 mới là bao nhiêu?",
+    "options": [
+      "Còn 4,3m (tính theo 1,3m + 0,75 * m / 0,25), tức sụt giảm hơn 11,6 lần so với 50m ban đầu",
+      "Tăng lên 65m nhờ thu thêm 30% ở tháng đầu tiên",
+      "Giữ nguyên đúng 50m vì tháng đầu bù hết thiệt hại tương lai",
+      "Còn đúng 0,02m do chia tỷ lệ churn ban đầu"
+    ],
+    "correctAnswer": "Còn 4,3m (tính theo 1,3m + 0,75 * m / 0,25), tức sụt giảm hơn 11,6 lần so với 50m ban đầu",
+    "explanation": "Tháng 1 thu 1,3m; từ tháng 2 trở đi chỉ còn 75% khách ở lại với kỳ vọng thu thêm m/0,25 = 4m, nên LTV_1 = 1,3m + 0,75 * 4m = 4,3m (thiệt hại hơn 91% giá trị tài sản khách hàng).",
+    "keyTakeawayVi": "Tăng nhẹ doanh thu tháng 1 bằng cách đẩy tỷ lệ rời bỏ từ 2% lên 25% phá hủy hơn 90% giá trị vòng đời khách hàng.",
+    "exampleVi": "Đó là lý do hệ thống AI kinh doanh an toàn phải tối ưu hóa LTV dài hạn kèm cầu chì ngắt tự động khi tỷ lệ hủy đăng ký tăng vọt.",
+    "distractorRationales": {
+      "Tăng lên 65m nhờ thu thêm 30% ở tháng đầu tiên": "Nhân 1,3 với 50m là sai vì bỏ quên hoàn toàn tỷ lệ rời bỏ đã vọt từ 2% lên 25%.",
+      "Giữ nguyên đúng 50m vì tháng đầu bù hết thiệt hại tương lai": "Lợi thêm +0,3m trong 1 tháng quá nhỏ bé so với việc mất 46 tháng gắn bó về sau.",
+      "Còn đúng 0,02m do chia tỷ lệ churn ban đầu": "Nhầm công thức nghịch đảo LTV = m/c thành m*c."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-wi-175-akerlof-market-for-lemons"
+  },
+  {
+    "id": "quiz-wi-24-050-1",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-050",
+    "conceptId": "con-21-25",
+    "format": "multiple_choice",
+    "difficulty": "discovery",
+    "skillTested": "recognition",
+    "prompt": "Hiện tượng dán vài mẩu băng dính đen trắng tính toán sẵn lên biển STOP khiến xe tự hành đọc nhầm thành biển 80 km/h trong khi mắt người vẫn thấy chữ STOP bình thường được gọi là gì?",
+    "options": [
+      "Tấn công đối kháng vật lý (physical adversarial attack) khai thác ranh giới quyết định nhạy cảm trong không gian đặc trưng của mạng nơ-ron thị giác",
+      "Lỗi mất nguồn điện bình ắc quy của camera gắn trên xe tự hành",
+      "Hiện tượng quang sai cầu tự nhiên của mặt trời lúc giữa trưa",
+      "Quá trình nén ảnh giúp camera xe chạy nhanh hơn gấp 80 lần"
+    ],
+    "correctAnswer": "Tấn công đối kháng vật lý (physical adversarial attack) khai thác ranh giới quyết định nhạy cảm trong không gian đặc trưng của mạng nơ-ron thị giác",
+    "explanation": "Các miếng dán tối ưu hóa qua biến đổi phối cảnh EOT lợi dụng đặc trưng kết cấu thống kê của CNN để lật nhãn phân loại ngay trong môi trường vật lý thực.",
+    "keyTakeawayVi": "Tấn công đối kháng vật lý chứng minh mạng nơ-ron nhận thức hình ảnh qua các đặc trưng thống kê mong manh khác hẳn cấu trúc khái niệm của con người.",
+    "exampleVi": "Trong thử nghiệm RP2 nổi tiếng, vài miếng đề-can chữ nhật nhỏ dán lên biển STOP ngoài đường đã đánh lừa thành công bộ phân loại đọc nhầm thành biển giới hạn tốc độ.",
+    "distractorRationales": {
+      "Lỗi mất nguồn điện bình ắc quy của camera gắn trên xe tự hành": "Camera vẫn thu hình rõ nét và chạy thuật toán bình thường nhưng đầu ra dự đoán bị bẻ lái sang nhãn sai.",
+      "Hiện tượng quang sai cầu tự nhiên của mặt trời lúc giữa trưa": "Miếng dán được tính toán kỹ lưỡng có chủ đích để nhắm vào nhãn mục tiêu cụ thể, không phải hiện tượng quang học ngẫu nhiên.",
+      "Quá trình nén ảnh giúp camera xe chạy nhanh hơn gấp 80 lần": "Đề-can vật lý là nhiễu đầu vào trên biển báo thực tế, hoàn toàn không phải thuật toán nén tốc độ."
+    },
+    "sourceId": "src-v12-61",
+    "assetId": "diag-wi-114-false-positive-city-scale"
+  },
+  {
+    "id": "quiz-wi-24-050-2",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-050",
+    "conceptId": "con-21-18",
+    "format": "phenomenon_explanation",
+    "difficulty": "mechanism",
+    "skillTested": "mechanism",
+    "prompt": "Vì sao một biến đổi nhỏ trên bề mặt ảnh trong không gian D = 30.000 chiều lại đủ làm đảo lộn hoàn toàn dự đoán của bộ phân loại tuyến tính z = w^T * x + b, và xe tự hành phòng thủ bằng cách nào?",
+    "options": [
+      "Tổng độ dịch chuyển logit eps * ||w||_1 tăng tuyến tính theo số chiều D cực lớn làm lật xác suất Softmax; xe tự hành phòng thủ bằng hợp nhất cảm biến LiDAR đo hình bát giác 3D, bản đồ HD và huấn luyện đối kháng",
+      "Vì số chiều D càng lớn thì độ dài vectơ x càng tiến về 0 làm mạng mất trí nhớ",
+      "Vì biển STOP chỉ tồn tại trong ảnh 2D, không có hình dạng thật ngoài đường phố",
+      "Chỉ cần đổi màu đèn pha ô tô sang màu tím là mọi tấn công đối kháng biến mất 100%"
+    ],
+    "correctAnswer": "Tổng độ dịch chuyển logit eps * ||w||_1 tăng tuyến tính theo số chiều D cực lớn làm lật xác suất Softmax; xe tự hành phòng thủ bằng hợp nhất cảm biến LiDAR đo hình bát giác 3D, bản đồ HD và huấn luyện đối kháng",
+    "explanation": "Chọn hướng nhiễu trùng dấu trọng số (eta = eps * sign(w)) tích lũy D lần biến đổi nhỏ thành bước nhảy logit khổng lồ eps * D * w_avg. Dùng LiDAR đo đa giác 8 cạnh + bản đồ HD chặn đứng lỗi camera đơn lẻ.",
+    "keyTakeawayVi": "Khuếch đại nhiễu theo số chiều D rất lớn làm thị giác đơn kênh mong manh, bắt buộc xe tự hành phải dùng kiến trúc phòng thủ đa cảm biến.",
+    "exampleVi": "Dù dán băng dính đổi màu mặt biển, cảm biến LiDAR vẫn đo chính xác biên dạng bát giác đều 8 cạnh của biển STOP và bản đồ HD xác nhận giao lộ có lệnh dừng.",
+    "distractorRationales": {
+      "Vì số chiều D càng lớn thì độ dài vectơ x càng tiến về 0 làm mạng mất trí nhớ": "Số chiều D càng lớn thì tổng tích vô hướng của các thành phần nhiễu cùng dấu càng phình to chứ không tiến về 0.",
+      "Vì biển STOP chỉ tồn tại trong ảnh 2D, không có hình dạng thật ngoài đường phố": "Biển STOP thật ngoài đời có hình bát giác 3D độc nhất dễ dàng đo bằng radar/LiDAR.",
+      "Chỉ cần đổi màu đèn pha ô tô sang màu tím là mọi tấn công đối kháng biến mất 100%": "Đổi màu đèn chiếu còn làm camera lệch phân phối ảnh ban đêm tệ hơn, không giải quyết tấn công miếng dán EOT."
+    },
+    "sourceId": "src-v12-62",
+    "assetId": "diag-v12-21-gradient-descent"
+  },
+  {
+    "id": "quiz-wi-24-050-3",
+    "domainId": "dom-21",
+    "lessonId": "wi-24-050",
+    "conceptId": "con-21-07",
+    "format": "simulation_prediction",
+    "difficulty": "deep",
+    "skillTested": "interpretation",
+    "prompt": "Trong mô phỏng Đường ranh giới quyết định (sim-60) phân loại 30 điểm dữ liệu theo quy luật chuẩn x1 + x2 > 1,0, ở trạng thái mặc định độ dốc -0,80 và tung độ gốc 0,90 (x2 = -0,80·x1 + 0,90), các thông số đầu ra nào đúng và minh họa điều gì cho lỗ hổng đối kháng?",
+    "options": [
+      "Độ chính xác phân loại đạt 96,7% trên đường biên x2 = -0,80·x1 + 0,90 (có 1 điểm sát ranh giới bị đổi nhãn), cho thấy các mẫu nằm sát đường biên cực kỳ dễ bị nhiễu nhỏ lật nhãn",
+      "Độ chính xác phân loại đạt 100,0% và không có bất kỳ điểm nào nằm gần đường ranh giới quyết định",
+      "Độ chính xác phân loại tụt xuống 10,0% vì đường ranh giới tuyến tính không cắt qua mặt phẳng dữ liệu",
+      "Độ chính xác mặc định đạt 50,0% với đường biên x2 = +0,80·x1 + 1,90"
+    ],
+    "correctAnswer": "Độ chính xác phân loại đạt 96,7% trên đường biên x2 = -0,80·x1 + 0,90 (có 1 điểm sát ranh giới bị đổi nhãn), cho thấy các mẫu nằm sát đường biên cực kỳ dễ bị nhiễu nhỏ lật nhãn",
+    "explanation": "Mô phỏng sim-60 với tham số mặc định boundarySlope = -0,80 và boundaryIntercept = 0,90 phân loại đúng 29/30 điểm = 96,7%, điểm còn lại nằm ngay sát biên quyết định nên bị đổi nhãn khi biên lệch hoặc điểm dịch nhẹ.",
+    "keyTakeawayVi": "Các điểm dữ liệu nằm sát siêu phẳng phân tách rất dễ bị lật nhãn trước một nhiễu nhỏ định hướng vuông góc biên giới.",
+    "exampleVi": "Trong bài toán thực tế nhiều nghìn chiều, miếng dán đối kháng tác động đúng hướng trực giao kéo bức ảnh vượt qua ranh giới phân loại.",
+    "distractorRationales": {
+      "Độ chính xác phân loại đạt 100,0% và không có bất kỳ điểm nào nằm gần đường ranh giới quyết định": "Đường chuẩn thật là x2 = -1,0·x1 + 1,0, nên tham số mặc định (-0,80 và 0,90) trong sim-60 phân loại sai 1/30 điểm (đạt 96,7%).",
+      "Độ chính xác phân loại tụt xuống 10,0% vì đường ranh giới tuyến tính không cắt qua mặt phẳng dữ liệu": "Đường x2 = -0,80·x1 + 0,90 bám khá sát đường phân tách thật nên đạt tới 96,7% (29/30 điểm đúng).",
+      "Độ chính xác mặc định đạt 50,0% với đường biên x2 = +0,80·x1 + 1,90": "Đọc sai hoàn toàn dấu hệ số góc và tung độ gốc mặc định của sim-60."
+    },
+    "sourceId": "src-wi-134",
+    "assetId": "diag-wi-114-false-positive-city-scale",
+    "simulationId": "sim-60"
+  }
+]

@@ -1,0 +1,1714 @@
+[
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-041",
+    "slug": "neu-may-bay-cho-khach-bay-doi-hinh-chu-v-vuot-dai-tay-duong-nhu-ngong-troi",
+    "question": "Nếu các máy bay chở khách bay thành đội hình chữ V vượt Đại Tây Dương giống đàn ngỗng trời?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-05"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Thử nghiệm hàng không thực tế (dự án fello-fly của Airbus) khai thác luồng khí upwash",
+    "hypothesisSummary": "Cho các cặp hoặc nhóm máy bay chở khách thân rộng bay cùng tuyến vượt Đại Tây Dương duy trì cự ly tách biệt hàng không 1 đến 3 km lệch về một bên vệt xoáy đầu cánh của chiếc dẫn đầu nhằm tận dụng luồng khí đi lên (upwash).",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Bay lệch ra rìa ngoài đầu cánh chiếc dẫn đầu giúp máy bay sau cưỡi lên luồng khí bốc lên (upwash), giảm lực cản cảm ứng và tiết kiệm 5 đến 10% nhiên liệu?",
+        "verdictVi": "Đúng: thử nghiệm bay đôi Airbus A350 ở cự ly ~1,5 hải lý (~2,8 km) chứng minh mức tiết kiệm nhiên liệu từ 5 đến 10% trên chặng dài.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu bay thẳng ngay sau đuôi chiếc dẫn đầu thay vì lệch sang hai bên chữ V, máy bay sau sẽ tiết kiệm nhiên liệu nhiều hơn nữa?",
+        "verdictVi": "Sai: vùng ngay sau đuôi là vùng không khí bị ép chúi xuống (downwash) và xoáy cuộn dữ dội, gây rung xóc nguy hiểm và làm TĂNG lực cản.",
+        "isPlausible": false
+      },
+      {
+        "label": "Đàn chim thiên nga và nhạn di cư bay sát đầu cánh (~1 sải cánh) tiết kiệm 12 đến 18% năng lượng cơ bắp, trong khi máy bay chở khách phải giữ cách xa 2 đến 3 km vì an toàn nhiễu động?",
+        "verdictVi": "Đúng: máy bay nặng hàng trăm tấn tạo xoáy đầu cánh cực mạnh gây rung lắc hành khách nếu bám quá sát, nên bắt buộc phải dùng ghép đội tầm xa tự động.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Các chuyến bay thương mại vượt Đại Tây Dương (~6.000 km) đồng bộ lịch trình cất cánh để ghép cặp hoặc nhóm bay chữ V cách nhau 1 đến 3 km dọc vệt xoáy ổn định."
+      ],
+      "unchanged": [
+        "Tốc độ bay hành trình Mach 0,84 (~900 km/h), độ cao 10 đến 11 km, sải cánh máy bay thân rộng ~60 đến 65 m và các định luật khí động lực học lực nâng, lực cản cảm ứng."
+      ],
+      "parameters": [
+        {
+          "name": "Mức giảm lực cản cảm ứng từ xoáy đầu cánh upwash",
+          "symbol": "Delta_Di",
+          "value": "10 đến 18",
+          "unit": "%",
+          "basis": "measured",
+          "uncertainty": "chim bay sát tiết kiệm 12 đến 18% năng lượng cơ bắp; máy bay cách 2 đến 3 km tiết kiệm ~5 đến 10% tổng nhiên liệu",
+          "sourceId": "src-nasa-glenn-propulsion"
+        },
+        {
+          "name": "Khoảng cách tách biệt hàng không thương mại (Airbus fello-fly)",
+          "symbol": "d_sep",
+          "value": "1 đến 3",
+          "unit": "km (~1,5 hải lý)",
+          "basis": "measured",
+          "uncertainty": "đảm bảo xoáy đầu cánh đủ ổn định an toàn cho hành khách không bị xóc mạnh",
+          "sourceId": "src-wi-114"
+        },
+        {
+          "name": "Lượng nhiên liệu tiết kiệm mỗi chuyến bay vượt Đại Tây Dương 6.000 km",
+          "symbol": "Delta_m_fuel",
+          "value": "3 đến 5",
+          "unit": "tấn dầu phản lực",
+          "basis": "derived",
+          "uncertainty": "trên tổng mức tiêu thụ ~55 đến 60 tấn/chuyến, tương đương giảm ~10 đến 15 tấn CO2",
+          "sourceId": "src-wi-114"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Xoáy đầu cánh (wingtip vortices) sinh vùng ép xuống (downwash) ở giữa và luồng thăng (upwash) hai bên rìa ngoài",
+      "Lực cản cảm ứng D_i = L^2 / (q * pi * b^2 * e) giảm khi hướng gió tương đối cục bộ nghiêng lên trên",
+      "Thất thoát và khuếch tán tuần hoàn xoáy đầu cánh theo thời gian trong khí quyển ổn định"
+    ],
+    "shortAnswer": "Khi máy bay hoặc chim bay qua không khí, không khí áp suất cao dưới bụng cánh tràn vòng lên qua đầu cánh tạo hai xoáy lốc dài phía sau. Ngay sau đuôi là vùng khí bị ép chúi xuống (downwash) rất bất lợi, nhưng lệch ra rìa ngoài đầu cánh lại xuất hiện một luồng khí cuộn bốc lên trên (upwash).\n\nĐặt chiếc máy bay đi sau cưỡi đúng vào mép luồng khí nâng miễn phí này giúp giảm lực cản cảm ứng và tiết kiệm khoảng 5 đến 10% nhiên liệu vượt đại dương. Khác với chim bay sát ~1 sải cánh (tiết kiệm 12 đến 18% năng lượng), máy bay chở khách phải cách chiếc trước tới 2 đến 3 km vì an toàn nhiễu động.",
+    "quickLayer": "Lực cản cảm ứng do sinh lực nâng thường chiếm 30 đến 40% tổng lực cản của máy bay đường dài. Khi bay chếch phía ngoài đầu cánh của chiếc dẫn đầu, dòng khí đi lên (upwash) xoay nhẹ vectơ lực nâng của máy bay sau hướng về phía trước, tạo ra một lực đẩy phụ miễn phí làm giảm lực cản cảm ứng 10 đến 18%.\n\nTuy nhiên, xoáy đầu cánh của máy bay phản lực nặng 250 tấn cực kỳ dữ dội: bay quá gần sẽ làm hành khách say xóc hoặc lật cánh. Do đó giải pháp ghép đội tầm xa như dự án Airbus fello-fly sử dụng hệ thống lái tự động giữ cự ly 2 đến 3 km và đòi hỏi điều phối không lưu chuẩn xác từng phút.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng hai vận động viên lướt sóng: người đi trước rẽ nước tạo ra hai vệt sóng hình chữ V tỏa ra hai bên, trong khi vùng nước ngay sau đuôi ván thì sục bọt xáo trộn. Nếu người đi sau lướt đúng vào sườn dốc đi lên của con sóng bên rìa, anh ta gần như được đẩy trôi miễn phí.\n\nTrên bầu trời, đàn ngỗng trời hay thiên nga luân phiên thay nhau bay đầu mũi chữ V chính là đang lướt trên \"con sóng không khí\" upwash của đồng loại.",
+      "mechanism": "Theo định lý Kutta-Joukowski và lý thuyết đường nâng Prandtl, lực nâng trên cánh hữu hạn sinh ra hai ống xoáy đối xứng ở hai đầu mút cánh (bên trái quay cùng chiều kim đồng hồ, bên phải quay ngược chiều nhìn từ sau). Hệ quả là toàn bộ dải khí nằm giữa hai đầu cánh bị ấn xuống (downwash), còn hai bên rìa ngoài lại được cuốn bốc lên (upwash).\n\nỞ độ cao hành trình 10,5 km có tầng khí ổn định ít gió cắt, cặp xoáy đầu cánh không tan ngay mà tồn tại như hai đường ray khí động dài hàng kilomet. Chiếc đi sau chỉ cần chỉnh lệch tâm cánh trùng vùng upwash ngoại biên là thu được góc đón gió có lợi tương đương bay trong luồng nhiệt bay lượn nhẹ.",
+      "consequences": "Về kinh tế và khí hậu, tiết kiệm 5 đến 10% nhiên liệu trên mỗi chuyến bay đường dài xuyên Đại Tây Dương đồng nghĩa giảm ngay 3 đến 5 tấn dầu Jet-A1 và khoảng 10 đến 15 tấn khí CO2 cho mỗi máy bay bám đội hình.\n\nThách thức lớn nhất không nằm ở vật lý nữa mà ở khâu vận hành thực tế: hàng trăm chuyến bay từ các hãng hàng không cạnh tranh phải chấp nhận cất cánh lệch giờ một chút để hội tụ trên đường bay chung ngoài đại dương và chia sẻ tín hiệu vị trí thời gian thực với đài kiểm soát không lưu.",
+      "surprisingFinding": "Dù gọi là \"bay chữ V\", máy bay thương mại thời nay lại xếp đội hình cách nhau tới 2 đến 3 km nên hành khách nhìn qua cửa sổ gần như không thể thấy chiếc dẫn đầu bằng mắt thường, dù máy tính bay đang bám sát đường xoáy khí động của nó."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Với máy bay khối lượng $M = 220.000\\text{ kg}$ ($W \\approx 2{,}16\\text{ MN}$), sải cánh $b = 64\\text{ m}$ bay ở vận tốc $V = 250\\text{ m/s}$ tại mật độ khí hành trình $\\rho = 0{,}38\\text{ kg/m}^3$, áp suất động là $q = \\frac{1}{2}\\rho V^2 \\approx 11{,}88\\text{ kPa}$ và lưu số xoáy đầu cánh là:\n\n$$\\Gamma_0 = \\frac{W}{\\rho\\,V\\,b_{\\text{eff}}} \\approx \\frac{2{,}16\\times 10^6}{0{,}38\\times 250\\times 50{,}3} \\approx 452\\text{ m}^2\\text{/s}$$\n\nDọc theo vệt xoáy ở khoảng cách $x \\approx 2{,}5\\text{ km}$ phía sau (thời gian trôi $t = 10\\text{ s}$), luồng khí đi lên hiệu dụng $w_{\\text{up}}$ bên ngoài rìa đầu cánh chiếc trước đạt khoảng $1{,}0\\text{ đến }1{,}5\\text{ m/s}$, làm góc dòng khí tới cánh chiếc sau ngẩng lên một góc $\\Delta\\alpha = \\frac{w_{\\text{up}}}{V} \\approx 0{,}004\\text{ đến }0{,}006\\text{ rad}$.\n\nVectơ lực nâng $L = W$ bị xoay nghiêng về phía trước góc $\\Delta\\alpha$, tạo thành phần lực đẩy tiết kiệm:\n\n$$\\Delta T_{\\text{saved}} = L\\,\\Delta\\alpha \\approx 2{,}16\\times 10^6\\times 0{,}005 \\approx 10{,}8\\text{ kN}$$\n\nVới lực cản hành trình tổng của A350/B777 quanh $D_{\\text{total}} \\approx 120\\text{ đến }135\\text{ kN}$ (tỷ số $L/D \\approx 17\\text{ đến }19$), lực đẩy miễn phí $10{,}8\\text{ kN}$ tương đương giảm $\\sim 8\\%$ lực cản và mức tiêu thụ nhiên liệu, còn lực cản cảm ứng riêng giảm $10\\text{ đến }18\\%$.",
+      "sensitivityAndEdgeCases": "Hiệu quả tiết kiệm phụ thuộc cực nhạy vào vị trí ngang so với lõi xoáy ($y/b$): chỉ cần máy bay sau trôi lệch ngang $10\\text{ m}$ vào trong vùng downwash là mất hết lợi ích và chịu rung lắc mạnh ngay lập tức. Khi gặp nhiễu động đối lưu mạnh hoặc máy bay di chuyển ngược hướng ở mực bay liền kề, thuật toán bám xoáy phải tự động ngắt và lùi ra cự ly tách biệt tiêu chuẩn 5 hải lý.",
+      "alternativeScenarios": [
+        "Kịch bản A (Đàn chim thiên nga hay ngỗng trời bay sát cách ~1 sải cánh): Đạt mức tiết kiệm cơ bắp 12 đến 18% nhờ bám sát gần lõi xoáy chưa suy giảm và liên tục đổi vị trí dẫn đầu chia đều công sức.",
+        "Kịch bản B (Đội hình 3 đến 5 máy bay vận tải quân sự/hàng hóa không hành khách ở cự ly gần 300 đến 500 m): Thu hồi tới 10 đến 14% nhiên liệu vì không bị ràng buộc khắt khe về độ êm ái khoang khách thương mại."
+      ],
+      "limitations": "Mô hình xoáy đơn bỏ qua sự đứt gãy xoáy do bất ổn định Crow trong không khí nhiễu loạn và chi phí nhiên liệu bay lệch đường ngắn để các chuyến bay gặp nhau tại điểm hội tụ."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-041",
+      "title": "Tính luồng khí đi lên (upwash) và tỷ lệ nhiên liệu tiết kiệm khi bay chữ V cách 2,5 km",
+      "modelType": "newtonian",
+      "formulaLatex": "\\Gamma_0 = \\frac{W}{\\rho V b_{\\text{eff}}} \\quad ; \\quad \\Delta T_{\\text{saved}} \\approx L\\,\\frac{w_{\\text{up}}}{V}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính lưu số xoáy đầu cánh của chiếc dẫn đầu (W = 2,16 MN, V = 250 m/s)",
+          "expression": "Gamma_0 = 2,16e6 / (0,38 * 250 * 50,3)",
+          "result": "~452 m²/s",
+          "note": "Nhịp xoáy hiệu dụng b_eff = (pi/4) * b ~ 50,3 m cho phân bố lực nâng elip"
+        },
+        {
+          "label": "Bước 2: Tính lực đẩy phụ do góc nâng luồng khí upwash w_up ~ 1,25 m/s tại cự ly 2,5 km",
+          "expression": "Delta_alpha = 1,25 / 250 ; Delta_T = 2,16e6 * 0,005",
+          "result": "Delta_alpha = 0,005 rad -> giảm lực cản ~10,8 kN",
+          "note": "Tương đương giảm khoảng 10 đến 18% riêng phần lực cản cảm ứng"
+        },
+        {
+          "label": "Bước 3: Quy đổi ra tỷ lệ tiết kiệm nhiên liệu trên tổng lực cản ~130 kN và chuyến 6.000 km",
+          "expression": "saving_pct = 10,8 / 130 ; fuel_saved = 0,083 * 55 tấn",
+          "result": "~8,3% tổng nhiên liệu (tiết kiệm ~4,5 tấn dầu Jet-A1 và ~14 tấn CO2/chuyến)",
+          "note": "Khớp kết quả thử nghiệm thực tế 5 đến 10% ở cự ly 1 đến 3 km"
+        }
+      ],
+      "uncertaintyRange": "Mức tiết kiệm thực tế dao động 5 đến 10% ở cự ly hàng không 1 đến 3 km tùy độ ổn định tầng bình lưu và độ chính xác giữ vị trí tự động.",
+      "independentCheck": "Kiểm chứng thực nghiệm hàng không: chương trình Airbus fello-fly (2021) với hai chiếc A350 bay cách nhau 3 km vượt Đại Tây Dương ghi nhận mức giảm tiêu hao nhiên liệu thực tế trên 5% và cắt hơn 6 tấn CO2 ngay trong chuyến bay thử."
+    },
+    "heroAssetId": "diag-wi-202-v-formation-upwash-drag",
+    "visualAssetIds": [
+      "diag-wi-202-v-formation-upwash-drag"
+    ],
+    "videoIds": [
+      "U3JAwaevYio",
+      "Gy10m3h64L0"
+    ],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại cơ chế tạo lực nâng cánh máy bay và nguồn gốc lực cản cảm ứng."
+      },
+      {
+        "lessonId": "les-dd-02-02",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Tìm hiểu sâu về động lực học chất lưu và tuần hoàn xoáy khí động."
+      },
+      {
+        "lessonId": "les-05-08",
+        "relation": "contrasts_case",
+        "noteVi": "Liên hệ sự tiến hóa tập tính bay đội hình chữ V tiết kiệm năng lượng ở chim di cư."
+      }
+    ],
+    "aliases": [
+      "bay doi hinh chu v may bay",
+      "luong khi upwash downwash xoáy dau canh",
+      "du an airbus fello fly"
+    ],
+    "tags": [
+      "đội hình chữ V",
+      "xoáy đầu cánh",
+      "upwash",
+      "tiết kiệm nhiên liệu hàng không"
+    ],
+    "claimIds": [
+      "clm-wi-22-041-a",
+      "clm-wi-22-041-b"
+    ],
+    "sourceIds": [
+      "src-nasa-glenn-propulsion",
+      "src-wi-114",
+      "src-wi-03"
+    ],
+    "cautionNotice": "Cảnh báo an toàn bay: Xoáy đầu cánh của máy bay thân rộng chứa dòng khí xoắn cực mạnh; nếu máy bay sau lạc vào lõi xoáy hoặc vùng downwash ở cự ly quá gần có thể gặp nhiễu động dữ dội và mất kiểm soát góc nghiêng.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-042",
+    "slug": "neu-banh-xe-may-bay-gan-mo-to-tu-quay-khop-toc-do-duong-bang-truoc-ha-canh",
+    "question": "Nếu bánh xe máy bay được gắn mô-tơ tự quay khớp tốc độ mặt đường băng ngay trước khoảnh khắc chạm đất?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Ý tưởng được cấp hàng trăm bằng sáng chế nhưng bị ngành hàng không loại bỏ vì bài toán khối lượng",
+    "hypothesisSummary": "Lắp các động cơ điện công suất cao vào trục hoặc vành bánh càng đáp chính của máy bay thương mại để quay tăng tốc bánh xe từ 0 lên khoảng 1.300 vòng/phút (~250 km/h vận tốc tiếp tuyến) trước giây phút tiếp đất.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Quay trước bánh xe giúp triệt tiêu làn khói trắng đặc trưng và giảm mài mòn cao su ở khoảnh khắc tiếp đất?",
+        "verdictVi": "Đúng: vận tốc tương đối giữa bề mặt lốp và đường băng về gần 0 nên không còn cú trượt cháy lốp kéo bánh quay vọt từ 0 lên 250 km/h.",
+        "isPlausible": true
+      },
+      {
+        "label": "Lắp mô-tơ lên bánh xe máy bay thực chất lại làm tăng tổng chi phí nhiên liệu cả năm lớn hơn rất nhiều so với tiền tiết kiệm thay lốp?",
+        "verdictVi": "Đúng: trọng lượng mô-tơ, dây dẫn và bộ điều khiển làm tăng khối lượng rỗng máy bay suốt hàng nghìn giờ bay trên trời, đốt thêm hàng tấn dầu phản lực mỗi năm.",
+        "isPlausible": true
+      },
+      {
+        "label": "Bánh xe tự quay trước sẽ giúp máy bay phanh dừng lại ngắn hơn một nửa trên đường băng?",
+        "verdictVi": "Sai: lực hãm của máy bay đến từ phanh đĩa carbon SAU KHI bánh đã chạm đất, còn mô-tơ quay trước không tạo ra lực hãm phanh hướng ngược lại.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Mỗi bánh càng đáp chính (bán kính r = 0,5 m) gắn mô-tơ điện và cảm biến đồng bộ để quay đạt vận tốc tiếp tuyến ~70 m/s (~252 km/h) trước khi chạm đường băng."
+      ],
+      "unchanged": [
+        "Tốc độ hạ cánh 70 m/s, khối lượng thêm khoảng 250 kg cho cả bộ truyền động điện chịu nhiệt gần cụm phanh carbon và chu kỳ khai thác ~1.500 chuyến/năm."
+      ],
+      "parameters": [
+        {
+          "name": "Lượng cao su mòn mỗi lần chạm đất truyền thống (cả bộ bánh chính)",
+          "symbol": "Delta_m_rubber",
+          "value": "50 đến 150",
+          "unit": "gam/chuyến",
+          "basis": "statistical",
+          "uncertainty": "phụ thuộc độ nhám mặt đường băng và tốc độ chìm hạ cánh; mỗi lốp chịu 200 đến 300 lần hạ cánh",
+          "sourceId": "src-wi-114"
+        },
+        {
+          "name": "Tốc độ góc cần đạt để khớp mặt đường băng ở 70 m/s (r = 0,5 m)",
+          "symbol": "omega",
+          "value": "140 (~1.337 rpm)",
+          "unit": "rad/s",
+          "basis": "derived",
+          "uncertainty": "cần gia tốc bánh xe ổn định trước độ cao quyết định vài giây",
+          "sourceId": "src-v12-05"
+        },
+        {
+          "name": "Khối lượng cộng thêm của mô-tơ, biến tần và cáp điện trên càng đáp",
+          "symbol": "Delta_m_gear",
+          "value": "150 đến 350",
+          "unit": "kg",
+          "basis": "statistical",
+          "uncertainty": "đốt thêm ~5.000 đến 10.000 kg nhiên liệu mỗi năm trên chặng bay thương mại",
+          "sourceId": "src-v12-64"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật bảo toàn mô men động lượng và ma sát trượt gia tốc quay tức thời omega = v / r",
+      "Phương trình tầm bay Breguet đánh đổi từng kilogam khối lượng rỗng với nhiên liệu đốt",
+      "Hiệu ứng mô men hồi chuyển và mất đối xứng lực kéo nếu một bên càng không quay đồng bộ"
+    ],
+    "shortAnswer": "Mỗi lần máy bay hạ cánh ở 250 km/h, bánh xe đang đứng yên bỗng bị đường băng kéo quay vọt lên 1.300 vòng/phút trong tích tắc, bốc lên làn khói trắng và mài mòn vài chục gam cao su. Gắn mô-tơ quay trước bánh xe nghe có vẻ rất thông minh để cứu bộ lốp, và ý tưởng này đã được cấp hàng trăm bằng sáng chế suốt gần một thế kỷ.\n\nThế nhưng không một hãng máy bay lớn nào lắp nó, bởi bài toán kinh tế và an toàn nghiêng hẳn về phía bất lợi: bộ mô-tơ nặng vài trăm kilogam phải bay theo suốt cả năm làm máy bay tốn thêm nhiều tấn xăng dầu, đắt hơn gấp bội tiền thay lốp.",
+    "quickLayer": "Trên một chiếc máy bay thân hẹp, toàn bộ lượng cao su mòn mất ở cú chạm đất thực chất chỉ tốn khoảng vài chục gam mỗi chuyến, giúp một bộ lốp chịu được 200 đến 300 lần hạ cánh trước khi đắp mới. Để tiết kiệm lượng cao su nhỏ đó, việc gắn mô-tơ điện chịu nhiệt độ cực cao bên cạnh đĩa phanh carbon sẽ cộng thêm 150 đến 350 kg vào bộ càng đáp.\n\nTheo phép tính tiêu hao hàng không, mỗi 100 kg trọng lượng chết mang theo suốt 1.500 chuyến bay mỗi năm làm tăng hàng tấn nhiên liệu. Chưa kể nếu mô-tơ một bên càng bị kẹt không quay khi chạm đất, sự chênh lệch lực giật hai bên có thể kéo lệch máy bay khỏi đường băng.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đi bộ một vòng quanh thế giới nhưng bắt buộc phải đeo thêm đôi giày sắt nặng 3 kg chỉ để... bảo vệ phần đế cao su khỏi bị xước nhẹ trong 0,2 giây lúc nhảy từ bậc thềm xuống đất.\n\nNăng lượng bạn tiêu tốn để vác đôi giày sắt suốt quãng đường hàng nghìn cây số lớn hơn gấp trăm lần giá trị lớp đế cao su được bảo vệ.",
+      "mechanism": "Khi bánh xe bán kính 0,5 m chạm đường băng ở 70 m/s, lực ma sát trượt ban đầu tạo mô men xoắn làm bánh quay tốc độ 140 rad/s chỉ trong khoảng 0,15 đến 0,25 giây. Nhiệt sinh ra làm hóa hơi lớp cao su mỏng bề mặt tạo khói trắng, nhưng phần năng lượng tiêu tán cho cả 4 bánh chính cộng lại chỉ vào khoảng 2 đến 4 MJ (chưa tới 2% tổng động năng máy bay 200 MJ mà phanh đĩa carbon sắp phải hấp thụ).\n\nNgược lại, một mô-tơ điện gắn trục bánh phải nằm kề sát bộ phanh đĩa carbon vốn nóng tới 600 đến 1.000 độ C khi phanh gấp, đòi hỏi vỏ bọc tản nhiệt nặng nề và dây điện cao áp chạy dọc càng đáp gập mở liên tục.",
+      "consequences": "Ngoài thiệt hại nhiên liệu hàng năm do cõng thêm khối lượng chết (~5 đến 10 tấn Jet-A1/máy bay/năm), hệ thống quay trước còn làm phức tạp quy trình bảo trì càng đáp và tăng rủi ro hỏng hóc không đối xứng.\n\nThêm nữa, các bánh xe đang quay tít ở 1.300 vòng/phút trước khi càng thu gọn nếu hủy hạ cánh bay vòng lại (go-around) sẽ mang theo mô men hồi chuyển lớn, gây rung lắc và cọ xát vào cơ cấu hãm bánh bên trong khoang càng khi thu càng lên.",
+      "surprisingFinding": "Chính vết khói đen cao su để lại trên vùng chạm bánh đầu đường băng lại còn đóng vai trò phi kỹ thuật khá hữu ích giúp phi công nhận biết rõ điểm chạm chuẩn, dù sân bay vẫn phải cạo rửa cao su định kỳ để giữ độ nhám chống trượt."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét một máy bay chở khách $M = 75.000\\text{ kg}$ hạ cánh ở $v = 70\\text{ m/s}$ với 4 bánh chính, mỗi bánh bán kính $r = 0{,}5\\text{ m}$ và mô men quán tính $I_w \\approx 12\\text{ kg}\\cdot\\text{m}^2$. Tốc độ góc khớp đường băng là $\\omega = \\frac{v}{r} = 140\\text{ rad/s}$.\n\nĐộng năng quay của cả 4 bánh sau khi đạt tốc độ đồng bộ là:\n\n$$E_{\\text{spin}} = 4\\times \\frac{1}{2}I_w\\omega^2 = 2\\times 12\\times 140^2 \\approx 470{,}4\\text{ kJ}$$\n\nTrong quá trình trượt gia tốc quay từ $0$ lên $\\omega$, lực ma sát xung kích $F_f$ truyền xung lượng $\\int F_f\\,r\\,dt = I_w\\omega$ và làm tiêu hao một lượng nhiệt ma sát trượt đúng bằng $E_{\\text{spin}}$ (vì vận tốc tâm khối gần như không đổi $v$ trong $0{,}2\\text{ s}$ đó, công ngoại lực trừ động năng quay thu được đúng bằng nhiệt hao hụt $\\frac{1}{2}I_w\\omega^2$ mỗi bánh!):\n\n$$Q_{\\text{slide, total}} = 4\\times \\frac{1}{2}I_w\\omega^2 \\approx 0{,}47\\text{ MJ}$$\n\nCon số $0{,}47\\text{ MJ}$ (chỉ tương đương nhiệt lượng của $11\\text{ gam}$ dầu phản lực!) là cái giá rất nhỏ so với $\\frac{1}{2}Mv^2 \\approx 183{,}8\\text{ MJ}$ toàn thân máy bay. Trong khi đó, thêm $\\Delta m = 250\\text{ kg}$ cho hệ mô-tơ càng đáp ở suất đốt nhiên liệu phụ $\\sim 0{,}03\\text{ kg/(kg}\\cdot\\text{giờ)}$ suốt $3.000\\text{ giờ bay/năm}$ ngốn thêm:\n\n$$\\Delta M_{\\text{fuel, year}} \\approx 250\\times 0{,}03\\times 3.000 = 22.500\\text{ kg dầu/năm}$$",
+      "sensitivityAndEdgeCases": "Nếu gắn thêm các cánh gió nhỏ bằng cao su bên hông lốp (aerodynamic pre-spin vanes) chỉ nặng vài trăm gam mà không dùng mô-tơ điện, không khí thổi làm bánh quay được khoảng 30 đến 50% tốc độ tiếp đất trước khi chạm băng, nhưng vẫn hay bị rách khi lăn qua đèn đường băng hoặc chịu lực ly tâm cao nên ít phổ biến hơn lốp trơn chuẩn.",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng bộ kéo điện trên càng mũi chỉ phục vụ lăn bánh dưới mặt đất e-Taxi thay vì quay trước bánh chính): Tiết kiệm nhiên liệu chờ lăn sân bay tắt động cơ phản lực chính, nhưng vẫn phải cân đối kỹ bài toán trọng lượng 200 đến 400 kg cho chặng bay ngắn.",
+        "Kịch bản B (Giữ nguyên bánh xe thụ động nhẹ nhất có thể và tối ưu hợp chất cao su lốp + đắp lại mặt gai nhiều lần): Tối ưu chi phí vòng đời và trọng lượng bay trên không."
+      ],
+      "limitations": "Phép tính giả định $Q_{\\text{slide}}$ tính cho bánh lăn cứng lý tưởng; thực tế biến dạng trễ đàn hồi của lốp cao su chịu tải $20\\text{ tấn/bánh}$ làm tiêu hao thêm một phần năng lượng nhiệt nhẹ tại vùng tiếp xúc."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-042",
+      "title": "So sánh nhiệt trượt cháy lốp lúc tiếp đất với lượng nhiên liệu đốt thêm do mang mô-tơ",
+      "modelType": "newtonian",
+      "formulaLatex": "Q_{\\text{slide}} = N_w \\cdot \\frac{1}{2} I_w \\left(\\frac{v}{r}\\right)^2 \\quad ; \\quad \\Delta M_{\\text{fuel}} \\approx \\Delta m_{\\text{motor}} \\cdot \\text{SFC} \\cdot t_{\\text{flight}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính tốc độ góc quay bánh xe (r = 0,5 m) tại vận tốc hạ cánh 70 m/s",
+          "expression": "omega = 70 / 0,5",
+          "result": "140 rad/s (~1.337 vòng/phút)",
+          "note": "Bánh xe phải tăng tốc từ 0 lên mức này trong khoảng 0,2 giây sau chạm đất"
+        },
+        {
+          "label": "Bước 2: Tính tổng năng lượng nhiệt ma sát làm mòn cao su 4 bánh chính (I_w = 12 kg*m^2)",
+          "expression": "Q_slide = 4 * 0,5 * 12 * 140^2",
+          "result": "~470,4 kJ (~0,47 MJ, chỉ bằng 0,25% tổng động năng máy bay 183,8 MJ)",
+          "note": "Lượng cao su mòn mất chỉ vài chục đến hơn trăm gam mỗi chuyến hạ cánh"
+        },
+        {
+          "label": "Bước 3: So sánh nhiên liệu đốt thêm suốt 3.000 giờ bay/năm khi cõng thêm 250 kg mô-tơ",
+          "expression": "Delta_M_fuel = 250 * 0,03 * 3000",
+          "result": "~22,5 tấn dầu phản lực phụ trội mỗi năm mỗi máy bay",
+          "note": "Chi phí dầu đốt thêm vượt xa tiền thay lốp và chi phí rửa đường băng"
+        }
+      ],
+      "uncertaintyRange": "Suất đốt nhiên liệu phụ thuộc độ dài chặng bay (chặng dài 10 giờ mang khối lượng chết đắt đỏ hơn nhiều so với chặng ngắn 1 giờ).",
+      "independentCheck": "Kiểm chứng ngành hàng không dân dụng (FAA / Boeing / Airbus): dù nhiều mẫu máy bay thử nghiệm và bằng sáng chế mô-tơ/cánh gió quay bánh đã xuất hiện từ thập niên 1940 đến nay, không một mẫu máy bay chở khách sản xuất hàng loạt nào trang bị hệ quay trước bánh đáp."
+    },
+    "heroAssetId": "diag-wi-014-no-friction-stop",
+    "visualAssetIds": [
+      "diag-wi-014-no-friction-stop",
+      "diag-wi-102-rubber-vulcanization-crosslink"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại định luật bảo toàn mô men động lượng và ma sát trượt khi tiếp xúc mặt đường."
+      },
+      {
+        "lessonId": "les-22-04",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu bài toán tối ưu khối lượng rỗng đối với tầm bay và nhiên liệu hàng không."
+      },
+      {
+        "lessonId": "les-03-24",
+        "relation": "contrasts_case",
+        "noteVi": "Liên hệ tính bền nhiệt và độ chống mài mòn của cao su lưu hóa lốp máy bay."
+      }
+    ],
+    "aliases": [
+      "banh xe may bay tu quay truoc ha canh",
+      "khoi trang lop may bay cham dat",
+      "mo to quay banh cang dap"
+    ],
+    "tags": [
+      "bánh xe máy bay",
+      "ma sát trượt",
+      "khối lượng chết",
+      "càng đáp"
+    ],
+    "claimIds": [
+      "clm-wi-22-042-a",
+      "clm-wi-22-042-b"
+    ],
+    "sourceIds": [
+      "src-wi-114",
+      "src-v12-05",
+      "src-v12-64"
+    ],
+    "cautionNotice": "Cảnh báo an toàn càng đáp: Gắn mô-tơ điện lên trục bánh máy bay ngay sát đĩa phanh carbon nóng trên 600 độ C làm tăng nguy cơ cháy nổ, kẹt càng và mất đối xứng hướng nếu một bên bánh quay lệch tốc độ khi tiếp đất.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-043",
+    "slug": "neu-san-bay-do-thi-dung-may-phong-dien-tu-emals-tren-duong-bang-400-m",
+    "question": "Nếu sân bay đô thị đất chật dùng máy phóng điện từ (EMALS) để phóng máy bay dân dụng trên đường băng dài 400 m?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-11"
+    ],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Đạt tốc độ cất cánh bằng gia tốc cưỡng bức 1,5 g nhưng vướng tử huyệt hủy cất cánh an toàn",
+    "hypothesisSummary": "Thay thế đường băng thương mại chuẩn dài 2.500 đến 3.500 m bằng máy phóng cảm ứng tuyến tính điện từ (EMALS) đặt giữa lòng đô thị có tổng chiều dài đường băng chỉ 400 m, phóng máy bay chở khách 75 tấn lên tốc độ cất cánh 75 m/s.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 7,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Đạt tốc độ rời đất 75 m/s (~270 km/h) trên hành trình phóng ~190 m đòi hỏi gia tốc trung bình ~1,5 g và công suất xung đỉnh hàng chục megawatt?",
+        "verdictVi": "Đúng: phóng 75 tấn lên 75 m/s tạo động năng 211 MJ chỉ trong ~5 giây, cần công suất cơ học trung bình ~42 MW và bộ tích trữ bánh đà/siêu tụ khổng lồ.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu một động cơ gặp sự cố ở giây cuối khi đã đạt 65 m/s, máy bay có thể phanh dừng lại an toàn ngay trong phần đường băng 400 m còn lại?",
+        "verdictVi": "Sai: ở vận tốc 65 m/s, quãng đường phanh khẩn cấp bằng bánh xe tốn tới ~450 đến 500 m, nên máy bay chắc chắn lao khỏi đầu đường băng trừ khi dùng cáp hãm như tàu sân bay.",
+        "isPlausible": false
+      },
+      {
+        "label": "Càng mũi và kết cấu thân máy bay chở khách thông thường phải gia cố rất nặng mới chịu được lực kéo cưỡng bức hơn 1.100 kN của máy phóng?",
+        "verdictVi": "Đúng: máy bay tàu sân bay nặng kết cấu càng mũi chuyên dụng, trong khi càng mũi máy bay dân dụng chỉ thiết kế chịu tải dẫn hướng nhẹ.",
+        "isPlausible": true
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Đường băng đô thị dài tổng cộng 400 m (gồm đoạn gia tốc điện từ hiệu dụng s = 190 m và vùng đệm cuối băng) trang bị hệ máy phóng tuyến tính EMALS cho máy bay chở khách 75 tấn."
+      ],
+      "unchanged": [
+        "Tốc độ cất cánh tiêu chuẩn v_R = 75 m/s (~270 km/h), lực hấp dẫn g = 9,81 m/s² và giới hạn giảm tốc phanh bánh cực đại ~4,5 m/s² trên đường băng khô."
+      ],
+      "parameters": [
+        {
+          "name": "Gia tốc phóng yêu cầu trên hành trình hiệu dụng 190 m (tới 75 m/s)",
+          "symbol": "a_launch",
+          "value": "14,8 (~1,51 g)",
+          "unit": "m/s²",
+          "basis": "derived",
+          "uncertainty": "thậm chí nếu tận dụng hết 300 m đường chạy vẫn cần ~0,96 g (gấp 3 đến 4 lần chạy đà thường)",
+          "sourceId": "src-v12-05"
+        },
+        {
+          "name": "Động năng và công suất cơ học trung bình trong 5,1 giây phóng",
+          "symbol": "E_k, P_avg",
+          "value": "211 MJ; ~41,6 MW",
+          "unit": "MJ; MW",
+          "basis": "derived",
+          "uncertainty": "công suất điện nguồn đỉnh có thể vượt 60 đến 80 MW tùy hiệu suất động cơ tuyến tính",
+          "sourceId": "src-eia-electricity"
+        },
+        {
+          "name": "Lực kéo dọc trục máy phóng lên càng mũi hoặc xe kéo",
+          "symbol": "F_cat",
+          "value": "~1.110",
+          "unit": "kN (~113 tấn lực)",
+          "basis": "derived",
+          "uncertainty": "gấp nhiều lần lực đẩy tối đa của hai động cơ phản lực cộng lại (~240 kN)",
+          "sourceId": "src-wi-114"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Động học gia tốc đều trên quãng ngắn v^2 = 2 * a * s",
+      "Công cơ học và động năng W = (1/2) * M * v^2 = P_avg * t",
+      "Quy chuẩn an toàn cất cánh động cơ đơn hỏng tại tốc độ quyết định V_1 (Balanced Field Length)"
+    ],
+    "shortAnswer": "Máy phóng điện từ EMALS trên tàu sân bay đẩy chiến đấu cơ nặng 30 tấn bay vút khỏi boong tàu dài chưa đầy 100 mét. Nếu đưa công nghệ này vào sân bay đô thị dài 400 mét cho máy bay chở khách 75 tấn, về mặt vật lý thuần túy là khả thi nếu tạo ra gia tốc ~1,5 g trên quãng chạy 190 m với công suất phóng xung quanh 42 MW.\n\nTuy nhiên, hàng không dân dụng không thể áp dụng đại trà vì ba rào cản sống còn: lực kéo 113 tấn làm gãy càng mũi máy bay thường, gia tốc 1,5 g ép chặt hành khách lớn tuổi hay trẻ nhỏ vào lưng ghế, và nếu hỏng động cơ ở giây cuối, máy bay không còn đường băng để phanh hủy cất cánh.",
+    "quickLayer": "Để đạt vận tốc cất cánh 270 km/h (75 m/s) trong hành trình ngắn 190 m thay vì 2.000 m thông thường, máy phóng điện từ phải đẩy với gia tốc 14,8 m/s² (~1,51 g) chỉ trong 5,1 giây. Lực kéo đặt lên chốt phóng lên tới hơn 1.100 kN và cần tổ hợp bánh đà tích năng phát ra hơn 40 MW công suất liên tục.\n\nTử huyệt lớn nhất lại nằm ở quy tắc an toàn bay: sân bay thương mại cần đường băng dài gấp đôi quãng chạy đà cất cánh để phi công kịp phanh đứng lại nếu động cơ hỏng trước ngưỡng V1. Trên đường băng 400 m, một máy bay đang lao tới 230 km/h hoàn toàn hết chỗ dừng lại an toàn nếu không giăng lưới hoặc dây hãm đuôi khi hạ cánh lẫn hủy cất cánh.",
+    "exploreLayer": {
+      "intuition": "Cảm giác trên máy bay dân dụng phóng EMALS giống như chiếc xe đua thể thao F1 nhấn ga lút sàn trong 5 giây liên tục nhưng đặt giữa lòng ống thân máy bay chở 180 hành khách và hành lý.\n\nNguy hiểm hơn, hãy thử nghĩ cảnh chiếc xe đua đó tăng tốc giữa cầu ngắn 400 m rồi bỗng nổ lốp trước ngay sát mép vực: không hề có khoảng sân trống phía trước để đạp phanh dừng kịp.",
+      "mechanism": "Theo phương trình động học v^2 = 2*a*s, quãng đường tỷ lệ nghịch trực tiếp với gia tốc. Giảm quãng đường phóng từ 2.000 m xuống 190 m ép gia tốc tăng hơn 10 lần từ ~0,15 g lên ~1,51 g. Tổng động năng cất cánh E_k = 0,5 * 75.000 * 75^2 = 211 MJ không đổi, nhưng thời gian bơm năng lượng co ngắn xuống 5,1 giây khiến công suất tức thời nhảy vọt lên 41,6 MW (chưa kể tổn hao nhiệt cuộn dây điện từ).\n\nThêm vào đó, khi một máy bay hạ cánh xuống chính đường băng 400 m đó, phanh đĩa carbon thông thường cần ít nhất 700 đến 1.000 m mới dừng hẳn, bắt buộc máy bay dân dụng cũng phải lắp móc hãm (arresting hook) nặng hàng trăm kilogam để móc dây cáp ngang đường băng.",
+      "consequences": "Việc gia cố toàn bộ sống lưng thân máy bay, móc phóng càng mũi, móc hãm đuôi và chốt khóa ghế hành khách chịu tải dọc 1,5 đến 3 g làm máy bay dân dụng nặng thêm vài tấn, đánh mất hiệu quả nhiên liệu trên đường bay.\n\nNgoài ra, trạm biến áp sân bay đô thị cần lắp hệ thống bánh đà xoay tốc độ cao (flywheel energy storage) để đệm dòng xung 60 đến 80 MW tránh làm sập lưới điện thành phố mỗi lần một chuyến bay cất cánh.",
+      "surprisingFinding": "Nghịch lý nằm ở khâu hạ cánh chứ không chỉ cất cánh: một đường băng 400 m dùng máy phóng có thể hất máy bay lên trời dễ dàng, nhưng ngay cả khi cất cánh thành công rồi gặp sự cố cần quay đầu hạ cánh khẩn cấp, máy bay không thể đáp ngược xuống chính sân bay 400 m đó nếu thiếu hệ thống dây hãm hạm tàu."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Với máy bay khối lượng $M = 75.000\\text{ kg}$ cần đạt tốc độ cất cánh $v_R = 75\\text{ m/s}$ trên hành trình phóng hữu dụng $s = 190\\text{ m}$ (chừa $210\\text{ m}$ đường băng cho hệ thắng cơ khí cuối rãnh và vùng an toàn):\n\n$$a = \\frac{v_R^2}{2s} = \\frac{75^2}{2\\times 190} \\approx 14{,}80\\text{ m/s}^2 = 1{,}51g$$\n\nThời gian gia tốc và lực kéo cần thiết (bỏ qua phần trợ lực nhỏ ban đầu của động cơ phản lực ở tốc độ thấp hoặc tính tổng hợp lực):\n\n$$t = \\frac{v_R}{a} = \\frac{75}{14{,}80} \\approx 5{,}07\\text{ s} \\quad ; \\quad F_{\\text{net}} = M a \\approx 75.000\\times 14{,}80 \\approx 1{,}11\\text{ MN}$$\n\nĐộng năng và công suất cơ học trung bình yêu cầu (chưa chia hiệu suất động cơ cảm ứng tuyến tính $\\eta \\approx 0{,}75$):\n\n$$E_k = \\frac{1}{2}Mv_R^2 \\approx 210{,}9\\text{ MJ} \\implies P_{\\text{mech, avg}} = \\frac{210{,}9\\text{ MJ}}{5{,}07\\text{ s}} \\approx 41{,}6\\text{ MW}$$\n\nCông suất điện đỉnh ở cuối hành trình phóng (khi $P = F \\cdot v_{\\max}$) lên tới $P_{\\text{peak}} = \\frac{1{,}11\\text{ MN}\\times 75\\text{ m/s}}{0{,}75} \\approx 111\\text{ MW}$! Ngược lại, nếu phải hủy cất cánh khẩn cấp tại $v = 65\\text{ m/s}$ với phanh bánh $a_{\\text{brake}} = 4{,}5\\text{ m/s}^2$, quãng đường phanh tối thiểu là $s_{\\text{stop}} = \\frac{65^2}{2\\times 4{,}5} \\approx 469\\text{ m} > 400\\text{ m}$.",
+      "sensitivityAndEdgeCases": "Nếu tăng chiều dài đoạn phóng điện từ lên toàn bộ $350\\text{ m}$ (trên đường băng thực tế $700\\text{ đến }800\\text{ m}$ có rãnh dừng EMALS ở cuối), gia tốc giảm xuống mức êm ái hơn nhiều là $a = \\frac{75^2}{700} \\approx 8{,}0\\text{ m/s}^2 \\approx 0{,}82g$, nhưng bài toán kéo xe trượt kẹp càng và hạ cánh vẫn đòi hỏi hạ tầng đường băng dài tối thiểu $\\sim 1.000\\text{ m}$.",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng máy bay điện cất hạ cánh thẳng đứng eVTOL hoặc STOL cánh thổi luồng cho sân bay đô thị 400 m): Tránh hoàn toàn gia tốc giật 1,5 g của máy phóng và giải quyết êm ái bài toán hạ cánh ngắn.",
+        "Kịch bản B (Sử dụng xe trượt hỗ trợ gia tốc nhẹ 0,4 đến 0,5 g trên đường băng 1.000 m cho máy bay cỡ vừa): Giảm độ dài đường băng thông thường đi một nửa mà hành khách vẫn dễ chịu và còn đủ đường phanh hủy cất cánh."
+      ],
+      "limitations": "Mô hình động học gia tốc đều bỏ qua lực cản khí động tăng dần theo bình phương vận tốc và lực đẩy bổ sung ~200 đến 240 kN từ chính động cơ máy bay trong 5 giây chạy đà."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-043",
+      "title": "Tính gia tốc phóng EMALS, công suất xung điện đỉnh và quãng đường hủy cất cánh trên đường băng 400 m",
+      "modelType": "newtonian",
+      "formulaLatex": "a = \\frac{v_R^2}{2s} \\quad ; \\quad P_{\\text{avg}} = \\frac{M v_R^2}{2t} \\quad ; \\quad s_{\\text{stop}} = \\frac{v^2}{2 a_{\\text{brake}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính gia tốc phóng trên hành trình s = 190 m để đạt tốc độ cất cánh 75 m/s",
+          "expression": "a = 75^2 / (2 * 190)",
+          "result": "14,8 m/s² (~1,51 g) trong thời gian chỉ 5,07 giây",
+          "note": "Lực kéo dọc trục lên tới ~1.110 kN (~113 tấn lực)"
+        },
+        {
+          "label": "Bước 2: Tính động năng và công suất cơ học trung bình / điện đỉnh (hiệu suất 75%)",
+          "expression": "E_k = 0,5 * 75000 * 75^2 ; P_avg = 210,9e6 / 5,07 ; P_peak = 1,11e6 * 75 / 0,75",
+          "result": "E_k ~ 211 MJ; công suất cơ trung bình ~41,6 MW; điện đỉnh ~111 MW",
+          "note": "Đòi hỏi trạm bánh đà hoặc siêu tụ công suất lớn để không sập lưới điện đô thị"
+        },
+        {
+          "label": "Bước 3: Kiểm tra quãng đường phanh hủy cất cánh tại tốc độ 65 m/s (a_brake = 4,5 m/s²)",
+          "expression": "s_stop = 65^2 / (2 * 4,5)",
+          "result": "~469 m (lớn hơn toàn bộ chiều dài đường băng 400 m!)",
+          "note": "Không đủ đường băng để dừng an toàn nếu hủy cất cánh ở giây cuối"
+        }
+      ],
+      "uncertaintyRange": "Thực tế động cơ máy bay đóng góp thêm ~20% lực đẩy nhưng độ trễ phản ứng phanh phi công 1 đến 2 giây còn làm s_stop kéo dài thêm ~100 m.",
+      "independentCheck": "Kiểm chứng thiết kế EMALS tàu sân bay lớp Gerald R. Ford: máy phóng điện từ đạt tổng năng lượng ~121 MJ cho tiêm kích ~30 đến 35 tấn trong ~2 đến 3 giây bằng 4 máy phát đĩa quay tích trữ động năng riêng biệt."
+    },
+    "heroAssetId": "diag-v12-22-airfoil-lift",
+    "visualAssetIds": [
+      "diag-v12-22-airfoil-lift",
+      "diag-wi-014-no-friction-stop"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại tốc độ tạo lực nâng cất cánh tối thiểu và yêu cầu đường chạy đà máy bay."
+      },
+      {
+        "lessonId": "les-02-16",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ nguyên lý cảm ứng điện từ tạo lực đẩy tuyến tính trong máy phóng EMALS."
+      },
+      {
+        "lessonId": "les-22-24",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh giới hạn lực ma sát lốp khi phanh khẩn cấp hủy cất cánh."
+      }
+    ],
+    "aliases": [
+      "may phong dien tu emals san bay do thi",
+      "duong bang ngan 400 met",
+      "cat canh gia toc 1.5 g"
+    ],
+    "tags": [
+      "máy phóng điện từ",
+      "EMALS",
+      "đường băng ngắn",
+      "hủy cất cánh"
+    ],
+    "claimIds": [
+      "clm-wi-22-043-a",
+      "clm-wi-22-043-b"
+    ],
+    "sourceIds": [
+      "src-v12-05",
+      "src-wi-114",
+      "src-eia-electricity"
+    ],
+    "cautionNotice": "Cảnh báo an toàn bay: Phóng máy bay dân dụng bằng EMALS trên đường băng 400 m tạo gia tốc 1,5 g nguy hiểm cho hành khách, gây quá tải càng mũi và không đủ quãng đường phanh an toàn nếu phải hủy cất cánh ở giây cuối.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-044",
+    "slug": "neu-khinh-khi-cau-tang-binh-luu-chay-pin-mat-troi-thay-ve-tinh-vien-thong",
+    "question": "Nếu khinh khí cầu tầng bình lưu chạy pin mặt trời thay thế vệ tinh viễn thông ở độ cao 20 km?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-11",
+      "dom-02"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Trạm bay giả vệ tinh HAPS có thật (như dự án Loon) với lợi thế độ trễ cực thấp nhưng chịu áp lực đêm đông",
+    "hypothesisSummary": "Triển khai các trạm bay giả vệ tinh tầng bình lưu (HAPS) dạng khinh khí cầu siêu áp hoặc khí cầu điều khiển dùng pin mặt trời và pin lưu trữ lơ lửng cố định ở độ cao 20 km để phát sóng 4G/5G phủ sóng vùng rộng thay cho vệ tinh quỹ đạo.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Ở độ cao 20 km, độ trễ truyền sóng xuống mặt đất ngắn hơn hàng trăm lần so với vệ tinh địa tĩnh (35.786 km) và cường độ tín hiệu mạnh hơn hàng triệu lần ở cùng công suất?",
+        "verdictVi": "Đúng: khoảng cách 20 km cho độ trễ vật lý khứ hồi chỉ ~0,13 ms (độ trễ mạng thực tế ~10 ms) so với ~240 ms vật lý (~600 ms mạng) của vệ tinh GEO.",
+        "isPlausible": true
+      },
+      {
+        "label": "Tầng bình lưu thấp quanh 20 km thường có tốc độ gió yếu nhất trong năm và nằm hoàn toàn bên trên các đám mây giông đối lưu?",
+        "verdictVi": "Đúng: lớp chuyển tiếp trên đối lưu (khoảng 18 đến 22 km) thường nằm trong vùng gió tối thiểu vào mùa hè, giúp trạm dễ giữ vị trí hoặc lượn theo xoáy gió.",
+        "isPlausible": true
+      },
+      {
+        "label": "Vì bay cao hơn mọi đám mây nên khinh khí cầu ở 20 km luôn có nắng 24/24 giờ và không bao giờ cần mang pin tích trữ ban đêm?",
+        "verdictVi": "Sai: ở độ cao 20 km (chỉ bằng 0,3% bán kính Trái Đất), Trái Đất vẫn che khuất Mặt Trời suốt ban đêm; đêm mùa đông kéo dài 14 đến 16 giờ ở -60 độ C đòi hỏi bộ pin rất nặng.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Mạng lưới trạm khinh khí cầu HAPS chạy pin mặt trời duy trì vị trí quanh năm ở tầng bình lưu h = 20 km phát sóng trực tiếp tới điện thoại di động mặt đất."
+      ],
+      "unchanged": [
+        "Áp suất khí quyển ở 20 km khoảng 55 hPa (mật độ khí 0,089 kg/m³), nhiệt độ tầng bình lưu thấp quanh -56,5 độ C và định luật truyền sóng vô tuyến suy hao bình phương khoảng cách 1/r^2."
+      ],
+      "parameters": [
+        {
+          "name": "Khoảng cách và độ trễ ánh sáng 2 chiều: HAPS 20 km vs Vệ tinh GEO 35.786 km",
+          "symbol": "Delta_t",
+          "value": "0,13 ms vs 239 ms",
+          "unit": "mili-giây (vật lý)",
+          "basis": "derived",
+          "uncertainty": "thực tế vệ tinh GEO có độ trễ ping 500 đến 700 ms, còn HAPS chỉ 10 đến 25 ms",
+          "sourceId": "src-wi-29"
+        },
+        {
+          "name": "Nhiệt độ và mật độ không khí ở độ cao 20 km so với mặt đất",
+          "symbol": "T_20, rho_20",
+          "value": "-56,5 độ C; 0,089 kg/m³",
+          "unit": "độ C; kg/m³",
+          "basis": "measured",
+          "uncertainty": "mật độ chỉ bằng ~7,3% mặt đất (mỏng hơn 13,8 lần) nên thể tích bóng heli phải rất lớn",
+          "sourceId": "src-noaa-atmosphere"
+        },
+        {
+          "name": "Tỷ suất thu hẹp khoảng cách đường truyền so với vệ tinh GEO (35.786 / 20)",
+          "symbol": "r_GEO / r_HAPS",
+          "value": "~1.789",
+          "unit": "lần",
+          "basis": "derived",
+          "uncertainty": "giảm suy hao đường truyền tự do 1/r^2 tới hơn 3,2 triệu lần (+65 dB)",
+          "sourceId": "src-wi-114"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật suy hao bức xạ điện từ trong không gian tự do tỷ lệ 1 / r^2",
+      "Lực đẩy nổi Archimedes trong khí quyển loãng F_b = (rho_air-rho_He) * g * V",
+      "Lực cản khí động và công suất giữ vị trí P_drag = (1/2) * rho * C_d * A * v_wind^3"
+    ],
+    "shortAnswer": "Ở độ cao 20 km, khinh khí cầu tầng bình lưu (HAPS) nằm gọn phía trên mọi đám mây và bão giông đối lưu, đồng thời chỉ cách điện thoại trên mặt đất một khoảng ngắn bằng 1/1.800 lần so với vệ tinh địa tĩnh. Nhờ vậy, tín hiệu mạng mạnh hơn hàng triệu lần, bắt trực tiếp vào smartphone thường với độ trễ chỉ ~10 mili-giây và có thể hạ cánh bảo dưỡng phần cứng.\n\nTuy nhiên, HAPS không thay thế hoàn toàn được vệ tinh vì thử thách vật lý khắc nghiệt của tầng bình lưu: ban đêm mùa đông kéo dài 14 đến 16 giờ ở mức -56 đến -65 độ C, pin tích trữ phải cực nhẹ và chịu gió giật ngang tới 30 đến 45 m/s.",
+    "quickLayer": "Tầng bình lưu ở 20 km có áp suất chỉ bằng 5,5% mặt biển và mật độ khí 0,089 kg/m³. Nhờ nằm cao trên tầng mây thời tiết, pin mặt trời trên khí cầu thu được nắng gắt không mây suốt ban ngày (~1.300 W/m² chiếu xiên). Ngoài ra, bán kính phủ sóng đường kính ~100 đến 200 km rất lý tưởng cho vùng sâu vùng xa hoặc cứu trợ thiên tai.\n\nKhó khăn chí mạng là bài toán năng lượng đêm đông và giữ vị trí (station-keeping). Trong đêm lạnh âm 60 độ C kéo dài hơn nửa ngày, pin lưu trữ nặng nề phải vừa nuôi bộ phát sóng 4G/5G vừa chạy chân vịt khổng lồ chống lại gió tầng bình lưu mùa đông, trong khi tia cực tím UV cao làm lão hóa màng bóng.",
+    "exploreLayer": {
+      "intuition": "So với vệ tinh quỹ đạo cao tít ngoài không gian (giống đèn pha đặt tận mặt trăng chiếu xuống sân vận động), trạm khinh khí cầu 20 km giống chiếc đèn lồng treo ngay sát mái vòm sân vận động.\n\nChiếc đèn treo thấp vừa sáng rõ cực kỳ, không cần chảo thu cồng kềnh, lại có thể kéo xuống thay bóng đèn khi hỏng, chỉ khổ nỗi phải tự chống chọi với gió rét ban đêm suốt bốn mùa.",
+      "mechanism": "Theo định luật suy hao không gian tự do, mật độ công suất sóng tỷ lệ nghịch với bình phương khoảng cách r^2. Ở r = 20 km so với vệ tinh địa tĩnh r = 35.786 km, tỷ số (35.786 / 20)^2 xấp xỉ 3,2 triệu lần (+65 dB lợi ích đường truyền). Điều này cho phép phát sóng chuẩn 4G/5G thẳng vào ăng ten nhỏ xíu trong điện thoại phổ thông.\n\nTuy nhiên, để đẩy một khinh khí cầu lớn đường kính 20 m ngược dòng gió 25 m/s ở 20 km, công suất động cơ tăng theo lập phương vận tốc gió (v^3). Cộng thêm bộ sưởi giữ pin Li-ion không đóng băng ở -60 độ C suốt 14 giờ đêm mùa đông tạo áp lực khối lượng cực lớn lên túi khí heli.",
+      "consequences": "Thực tế vận hành như dự án Alphabet Loon (2013 đến 2021) đã phát internet thành công ở Kenya hay Puerto Rico sau bão lũ nhờ tận dụng các tầng gió ngược chiều ở độ cao khác nhau để lái bóng mà ít tốn điện chân vịt.\n\nDù vậy, các chùm vệ tinh quỹ đạo thấp (LEO ~550 km) ngày càng rẻ tiền nhờ tên lửa tái sử dụng đã cạnh tranh trực diện về mặt kinh tế: khí cầu tầng bình lưu hiện vẫn thích hợp hơn cho giám sát thảm họa, phủ sóng ngắn hạn hoặc bổ trợ vùng hẻo lánh hơn là thay thế hoàn toàn hệ vệ tinh toàn cầu.",
+      "surprisingFinding": "Vì khí loãng đi gần 14 lần ở độ cao 20 km nhưng gió mùa đông có thể thổi 30 đến 40 m/s, dự án Loon nhận ra cách tiết kiệm điện nhất không phải là lắp động cơ mạnh đấu đầu gió, mà là bơm hoặc xả nhẹ không khí phụ để đổi độ cao vài kilomet nhằm \"bắt xe buýt\" vào một luồng gió tầng khác thổi đúng hướng cần đến!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "So sánh độ trễ truyền sóng điện từ hai chiều (round-trip ánh sáng $c = 3\\times 10^8\\text{ m/s}$) và lợi thế công suất thu tự do ($1/r^2$) giữa HAPS ở $h = 20\\text{ km}$ và vệ tinh địa tĩnh GEO ở $h_{\\text{GEO}} = 35.786\\text{ km}$:\n\n$$\\Delta t_{\\text{HAPS}} = \\frac{2\\times 20.000}{3\\times 10^8} \\approx 0{,}133\\text{ ms} \\quad \\text{vs} \\quad \\Delta t_{\\text{GEO}} = \\frac{2\\times 35.786\\times 10^3}{3\\times 10^8} \\approx 238{,}6\\text{ ms}$$\n\nĐộ lợi công suất suy hao không gian tự do (FSPL) so với GEO đạt:\n\n$$\\Delta\\text{FSPL} = 20\\log_{10}\\left(\\frac{35.786}{20}\\right) \\approx +65{,}0\\text{ dB}\\ (\\approx 3{,}2\\times 10^6\\text{ lần})$$\n\nVề năng lượng giữ vị trí đêm đông (kéo dài $t_{\\text{night}} = 14\\text{ h}$), xét một khí cầu hình cầu đường kính $D = 18\\text{ m}$ ($A = \\pi R^2 \\approx 254\\text{ m}^2$, hệ số cản $C_d = 0{,}3$) chống gió $v = 20\\text{ m/s}$ tại mật độ khí $\\rho = 0{,}089\\text{ kg/m}^3$ với hiệu suất cánh quạt $\\eta = 0{,}6$:\n\n$$P_{\\text{prop}} = \\frac{\\frac{1}{2}\\rho C_d A v^3}{\\eta} = \\frac{0{,}5\\times 0{,}089\\times 0{,}3\\times 254\\times 20^3}{0{,}6} \\approx 45{,}2\\text{ kW}$$\n\nCon số $45\\text{ kW}$ suốt $14\\text{ giờ}$ tốn tới $633\\text{ kWh}$ ($\\sim 1{,}6\\text{ tấn}$ pin!), chứng minh khí cầu HAPS dạng bóng tròn lớn KHÔNG THỂ đứng im đấu đầu gió mạnh mùa đông bằng chân vịt thuần túy mà buộc phải có thân khí động thuôn dài (airship $C_d \\approx 0{,}04$) hoặc điều hướng bằng dòng gió nhiều tầng như Loon.",
+      "sensitivityAndEdgeCases": "Khi nâng tỷ lệ mảnh thân khí cầu thành khí cầu thuôn dài (stratospheric airship) có $C_d \\approx 0{,}04$ trên cùng tiết diện ngang $A = 80\\text{ m}^2$, công suất đẩy ở $v = 15\\text{ m/s}$ tụt xuống còn $\\frac{0{,}5\\times 0{,}089\\times 0{,}04\\times 80\\times 15^3}{0{,}6} \\approx 0{,}8\\text{ kW}$ ($800\\text{ W}$)! Nhưng lúc gặp bão gió tầng bình lưu $35\\text{ m/s}$, công suất tăng lập phương lên $10{,}2\\text{ kW}$, vẫn có thể trôi dạt ra khỏi vùng phủ sóng.",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng máy bay không người lái sải cánh siêu dài chạy pin mặt trời như Airbus Zephyr ở 20 km): Độ cản nhỏ hơn bóng tròn hàng chục lần, duy trì bay vòng tròn liên tục nhiều tháng nhưng chỉ mang được tải thiết bị vài kilogam.",
+        "Kịch bản B (Kết hợp chùm vệ tinh quỹ đạo thấp LEO ~550 km cho phủ sóng toàn cầu và HAPS 20 km cho ứng cứu khẩn cấp thiên tai): Tận dụng độ trễ thấp và lưu lượng cao cục bộ mà không phụ thuộc điều kiện gió bình lưu quanh năm."
+      ],
+      "limitations": "Phép tính bỏ qua sự suy giảm dung lượng pin ở -60 độ C, tổn thất áp suất heli khuếch tán qua màng polymer sau 6 tháng và bài toán xin phép bay qua không phận dân dụng lúc phóng và hạ cánh."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-044",
+      "title": "Tính độ trễ sóng, lợi thế công suất 1/r^2 và công suất cản gió của trạm HAPS ở độ cao 20 km",
+      "modelType": "scaling",
+      "formulaLatex": "\\Delta t = \\frac{2h}{c} \\quad ; \\quad P_{\\text{prop}} = \\frac{\\frac{1}{2}\\rho C_d A v^3}{\\eta}",
+      "steps": [
+        {
+          "label": "Bước 1: So sánh độ trễ truyền sóng 2 chiều và suy hao khoảng cách với vệ tinh GEO (35.786 km)",
+          "expression": "dt_HAPS = 2*20000/3e8 ; dt_GEO = 2*35786e3/3e8 ; gain = (35786/20)^2",
+          "result": "HAPS trễ vật lý 0,13 ms (GEO: 239 ms); tín hiệu mạnh hơn ~3,2 triệu lần (+65 dB)",
+          "note": "Đủ mạnh để kết nối thẳng với điện thoại 4G/5G cầm tay bình thường"
+        },
+        {
+          "label": "Bước 2: Tính công suất giữ vị trí chống gió 20 m/s của bóng tròn lớn (D = 18 m, C_d = 0,3)",
+          "expression": "P_sphere = 0,5 * 0,089 * 0,3 * 254 * 20^3 / 0,6",
+          "result": "~45,2 kW (~633 kWh mỗi đêm đông 14 giờ -> nặng ~1,6 tấn pin!)",
+          "note": "Giải thích vì sao bóng tròn buộc phải lướt theo gió nhiều tầng như dự án Loon"
+        },
+        {
+          "label": "Bước 3: So sánh nếu dùng thân khí cầu thuôn khí động (A = 80 m², C_d = 0,04) ở gió 15 m/s",
+          "expression": "P_airship = 0,5 * 0,089 * 0,04 * 80 * 15^3 / 0,6",
+          "result": "~0,8 kW (nhỏ hơn ~56 lần so với bóng tròn!)",
+          "note": "Dễ dàng nuôi bằng pin mặt trời và pin nhẹ xuyên đêm mùa hè, nhưng vẫn vất vả khi gió mùa đông vượt 30 m/s"
+        }
+      ],
+      "uncertaintyRange": "Gió tầng bình lưu biến thiên rất mạnh theo mùa và vĩ độ: vùng xích đạo có chu kỳ gió QBO đổi chiều chậm dễ giữ vị trí hơn vùng vĩ độ trung bình mùa đông.",
+      "independentCheck": "Kiểm chứng thực tế hàng không tầng cao: dự án Alphabet Loon đạt kỷ lục bay liên tục hơn 312 ngày trên tầng bình lưu 18 đến 22 km bằng điều chỉnh độ cao đón luồng gió tự nhiên thay vì dùng chân vịt chống gió trực tiếp."
+    },
+    "heroAssetId": "diag-wi-158-stratosphere-ozone-inversion",
+    "visualAssetIds": [
+      "diag-wi-158-stratosphere-ozone-inversion",
+      "diag-wi-049-light-latency"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-11-24",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Tìm hiểu cấu trúc nhiệt độ và gió tầng bình lưu ở độ cao quanh 20 km."
+      },
+      {
+        "lessonId": "les-22-07",
+        "relation": "applies_principle",
+        "noteVi": "So sánh đường truyền viễn thông tầm thấp HAPS với vệ tinh và mạng cáp quang."
+      },
+      {
+        "lessonId": "les-22-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Liên hệ lực cản khí động lập phương vận tốc v^3 trong không khí loãng."
+      }
+    ],
+    "aliases": [
+      "khinh khi cau tang binh luu haps",
+      "tram bay 20 km thay ve tinh",
+      "du an loon google"
+    ],
+    "tags": [
+      "khinh khí cầu HAPS",
+      "tầng bình lưu",
+      "viễn thông",
+      "độ trễ sóng"
+    ],
+    "claimIds": [
+      "clm-wi-22-044-a",
+      "clm-wi-22-044-b"
+    ],
+    "sourceIds": [
+      "src-wi-114",
+      "src-noaa-atmosphere",
+      "src-wi-29"
+    ],
+    "cautionNotice": "Cảnh báo an toàn không phận: Vận hành trạm bay tầng bình lưu 20 km chịu rủi ro vỡ màng bóng do bức xạ UV và sốc nhiệt -60 độ C, đồng thời phải có hệ thống dù thu hồi có kiểm soát khi đi xuyên qua mực bay thương mại 10 đến 12 km.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-045",
+    "slug": "neu-loai-bo-bo-dao-chieu-luc-day-tren-dong-co-may-bay-de-giam-trong-luong",
+    "question": "Nếu ngành hàng không loại bỏ hoàn toàn bộ đảo chiều lực đẩy trên động cơ máy bay để giảm trọng lượng?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-03"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Thành phần sống còn trên đường băng trơn trượt dù đóng góp khiêm tốn trên mặt đường khô",
+    "hypothesisSummary": "Tháo bỏ hoàn toàn cụm cửa chớp và lưới gạt hướng dòng đảo chiều lực đẩy (thrust reverser) khỏi tất cả động cơ phản lực máy bay thương mại để cắt giảm 400 đến 1.000 kg trọng lượng chết và chi phí bảo trì.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Trên đường băng khô ráo, phanh đĩa carbon ở bánh chính đảm nhiệm hầu hết lực hãm nên bỏ bộ đảo chiều chỉ làm quãng đường dừng tăng thêm vài chục mét?",
+        "verdictVi": "Đúng: quy chuẩn cấp phép hạ cánh trên đường băng khô thông thường vốn không tính phần trợ giúp của đảo chiều lực đẩy mà chỉ tính phanh bánh và cánh cản gió.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khi đường băng đọng nước sâu gây trượt thủy lực (hydroplaning) hoặc đóng băng trơn trượt (mu ~ 0,05), mất bộ đảo chiều lực đẩy làm quãng đường dừng phình dài gấp 3 đến 4 lần và dễ lao khỏi đường băng?",
+        "verdictVi": "Đúng: lực đẩy đảo chiều bẻ luồng khí về phía trước hoàn toàn không phụ thuộc độ bám ma sát giữa lốp cao su và mặt đường băng.",
+        "isPlausible": true
+      },
+      {
+        "label": "Bộ đảo chiều lực đẩy làm tua bin bên trong động cơ phản lực lập tức quay ngược chiều lại để hút khí từ đuôi đẩy ra mũi máy bay?",
+        "verdictVi": "Sai: lõi tua bin động cơ luôn quay theo một chiều duy nhất; bộ đảo chiều chỉ đóng vách chắn và mở cửa bên hông vỏ động cơ để bẻ luồng khí lạnh quạt bypass phụt chéo ra phía trước.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Máy bay phản lực hai động cơ 75 tấn hạ cánh không có bộ đảo chiều lực đẩy, hoàn toàn dựa vào cánh lật hãm tốc (spoilers) và phanh đĩa carbon bánh chính."
+      ],
+      "unchanged": [
+        "Tốc độ chạm băng 70 m/s, hệ số ma sát đường băng khô mu = 0,40 so với đường băng đóng băng ướt mu = 0,05, và lực hãm đảo chiều khi còn trang bị đạt ~100 kN."
+      ],
+      "parameters": [
+        {
+          "name": "Khối lượng bộ đảo chiều lực đẩy trên mỗi động cơ phản lực cỡ lớn",
+          "symbol": "m_rev",
+          "value": "200 đến 500",
+          "unit": "kg/động cơ",
+          "basis": "measured",
+          "uncertainty": "tương đương 400 đến 1.000 kg cho máy bay hai động cơ (~1% tổng tiêu hao nhiên liệu)",
+          "sourceId": "src-nasa-glenn-propulsion"
+        },
+        {
+          "name": "Hệ số ma sát lốp phanh trên bê tông khô vs mặt băng ướt / trượt nước",
+          "symbol": "mu",
+          "value": "0,40 vs 0,05",
+          "unit": "không thứ nguyên",
+          "basis": "measured",
+          "uncertainty": "trên đường băng phủ băng giá, ma sát bánh xe giảm tới 8 lần",
+          "sourceId": "src-wi-114"
+        },
+        {
+          "name": "Quãng đường hãm dừng từ 70 m/s trên mặt đường băng phủ băng giá (có vs không đảo chiều)",
+          "symbol": "s_ice",
+          "value": "~1.300 vs ~3.500+",
+          "unit": "m",
+          "basis": "derived",
+          "uncertainty": "khi không có đảo chiều trên băng mu = 0,05, máy bay trượt vượt chiều dài hầu hết sân bay",
+          "sourceId": "src-v12-05"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Định luật II Newton và định lý động lượng phản lực không phụ thuộc mặt đường F_rev = dm/dt * (v_in + v_out_fwd)",
+      "Định luật ma sát trượt tối đa F_brake <= mu * (W-L)",
+      "Hiện tượng trượt thủy lực động lực học (dynamic hydroplaning) khi v >= 9 * sqrt(p_tire)"
+    ],
+    "shortAnswer": "Nhìn thoáng qua, bộ đảo chiều lực đẩy nặng gần nửa tấn trên mỗi chiếc máy bay có vẻ dư thừa vì khi hạ cánh trên đường băng khô, phanh đĩa carbon và cánh lật hãm tốc đã làm tới 85% công việc hãm dừng. Thậm chí hồ sơ cấp phép sân bay khô thường không thèm cộng điểm cho bộ đảo chiều.\n\nNhưng trong cơn mưa lớn ngập nước gây trượt thủy lực hay trên đường băng phủ băng tuyết ở vùng lạnh, ma sát bánh xe tụt xuống gần bằng 0 khiến phanh bánh gần như vô dụng. Lúc đó, luồng khí lạnh phụt ngược về phía trước không cần bám mặt đường trở thành phao cứu sinh ngăn máy bay lao xuống vực cuối đường băng.",
+    "quickLayer": "Một hiểu lầm phổ biến là bộ đảo chiều làm động cơ quay lùi lại. Thực tế, cánh quạt và tua bin vẫn quay xuôi một chiều; bộ đảo chiều chỉ trượt vỏ động cơ lộ ra các cửa lưới bên hông và chặn dòng khí quạt bypass bẻ chéo 135 độ phụt về phía mũi.\n\nTrên đường băng đóng băng ướt có hệ số ma sát mu chỉ ~0,05 (giảm 8 lần so với khô), máy bay 75 tấn mất 3.500 đến 4.000 mét mới bò dừng nổi nếu chỉ dựa vào phanh bánh. Có thêm bộ đảo chiều lực đẩy ~100 kN độc lập hoàn toàn với mặt đường giúp giảm tốc thêm ~1,3 m/s² và cứu máy bay dừng gọn trong giới hạn đường băng.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng bạn đang đi giày đế cứng trên một sân băng trơn nhẵn: dù bạn ghìm gót chân mạnh cỡ nào, bàn chân vẫn trượt tuột đi vì mặt băng không có ma sát. Nhưng nếu bạn ôm một chiếc quạt phản lực cầm tay thổi luồng gió mạnh hướng thẳng về phía trước, chính luồng gió đẩy bạn chậm lại bất chấp dưới chân trơn đến đâu.\n\nBộ đảo chiều lực đẩy chính là chiếc quạt đẩy ngược không cần chạm đất đó.",
+      "mechanism": "Lực phanh bánh tối đa tuân theo giới hạn ma sát F_brake = mu * (W-L). Khi mặt đường băng đọng lớp nước sâu 5 đến 10 mm và tốc độ vượt ngưỡng trượt thủy lực (~110 đến 130 hải lý/giờ đối với lốp máy bay), một nêm nước nén nâng bổng toàn bộ bề mặt lốp tách khỏi bê tông, kéo hệ số mu rơi từ 0,40 xuống 0,05 hoặc thấp hơn.\n\nNgược lại, bộ đảo chiều lực đẩy sử dụng định luật bảo toàn động lượng trực tiếp với khối không khí xung quanh: nó bẻ dòng khí luồng ngoài (bypass ratio 8:1 đến 12:1 trên động cơ hiện đại) phụt chéo hướng tới mũi máy bay, tạo lực hãm phản lực 80 đến 120 kN duy trì ổn định suốt dải tốc độ cao nơi phanh bánh yếu nhất.",
+      "consequences": "Nếu các hãng bay đồng loạt tháo bỏ bộ đảo chiều để tiết kiệm ~1% nhiên liệu, mỗi cơn mưa giông nhiệt đới hay bão tuyết mùa đông sẽ buộc đóng cửa hàng loạt sân bay vì giới hạn đường băng trơn trượt tăng vọt vượt quá độ dài thực tế 2.500 đến 3.000 m.\n\nNgoài ra, phanh đĩa carbon phải hấp thụ toàn bộ 180 đến 250 MJ nhiệt ở mọi chuyến hạ cánh, làm nhiệt độ cụm phanh vọt lên rất cao, kéo dài thời gian chờ nguội phanh trên mặt đất và tăng nguy cơ nổ lốp hay cháy phanh ở các chuyến bay xoay vòng nhanh.",
+      "surprisingFinding": "Dù quan trọng khi hạ cánh băng ướt, phi công lại phải thu gọn bộ đảo chiều về mức chạy không tải (idle reverse) khi tốc độ tụt xuống dưới 60 hải lý/giờ (~110 km/h), vì ở tốc độ chậm luồng khí thổi ngược dễ cuốn sỏi đá, cát bụi và khí nóng quẩn trở lại miệng hút động cơ gây hỏng cánh quạt."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét máy bay $M = 75.000\\text{ kg}$ ($W = 735{,}8\\text{ kN}$) hạ cánh tại $v_0 = 70\\text{ m/s}$ (sau khi xả hết cánh nâng bằng spoilers, giả sử tải trọng đè bánh trung bình đạt $90\\%$ trọng lượng và lực cản khí động trung bình góp $a_{\\text{aero}} \\approx 0{,}35\\text{ m/s}^2$).\n\nTrên đường băng khô ($\\mu = 0{,}40$), gia tốc hãm do phanh bánh đơn thuần đạt $a_{\\text{brake, dry}} = 0{,}40\\times 0{,}9\\times 9{,}81 \\approx 3{,}53\\text{ m/s}^2$. Cộng thêm $0{,}35\\text{ m/s}^2$ cản khí động cho $a_{\\text{dry}} \\approx 3{,}88\\text{ m/s}^2$:\n\n$$s_{\\text{dry, no-rev}} = \\frac{70^2}{2\\times 3{,}88} \\approx 631\\text{ m} \\quad \\text{vs} \\quad s_{\\text{dry, with-rev}} = \\frac{70^2}{2\\times (3{,}88+1{,}33)} \\approx 470\\text{ m}$$\n\nNhưng trên đường băng đóng băng ướt ($\\mu = 0{,}05$), lực phanh bánh sụp xuống $a_{\\text{brake, ice}} = 0{,}05\\times 0{,}9\\times 9{,}81 \\approx 0{,}44\\text{ m/s}^2$. Nếu có bộ đảo chiều tạo lực hãm phản lực $F_{\\text{rev}} = 100\\text{ kN}$ ($a_{\\text{rev}} = \\frac{100.000}{75.000} = 1{,}33\\text{ m/s}^2$), quãng dừng đạt:\n\n$$s_{\\text{ice, with-rev}} = \\frac{70^2}{2\\times (0{,}44+0{,}35+1{,}33)} = \\frac{4.900}{4{,}24} \\approx 1.156\\text{ m}$$\n\nNếu LOẠI BỎ bộ đảo chiều trên chính mặt băng giá này, gia tốc hãm chỉ còn $0{,}79\\text{ m/s}^2$:\n\n$$s_{\\text{ice, no-rev}} = \\frac{4.900}{2\\times 0{,}79} \\approx 3.101\\text{ m}\\ (\\text{cộng trễ kích hoạt} > 3.500\\text{ m!})$$",
+      "sensitivityAndEdgeCases": "Khi một trong hai động cơ đã tắt do hỏng trước khi hạ cánh trên đường băng trơn trượt, phi công vẫn có thể bật đảo chiều riêng động cơ còn lại nhưng lực đẩy lệch tâm tạo mô men xoay mũi rất mạnh về phía động cơ bật ngược; cánh đuôi đứng và phanh vi sai phải bù trừ liên tục, và ở tốc độ thấp dưới 60 knots phải tắt ngay nếu mất hướng.",
+      "alternativeScenarios": [
+        "Kịch bản A (Giữ bộ đảo chiều nhẹ chỉ trên các tuyến bay vùng băng tuyết hoặc máy bay thân rộng, dùng vật liệu composite gia cường giảm khối lượng): Cân bằng tốt nhất giữa an toàn trơn trượt và tiết kiệm nhiên liệu.",
+        "Kịch bản B (Trang bị lớp mặt đường băng xẻ rãnh thoát nước sâu EMAS ở hai đầu đường băng + phanh hãm từ trường): Hạn chế phần nào trượt thủy lực mưa lớn nhưng vẫn không thay thế được lực hãm khí động trên mặt băng dày."
+      ],
+      "limitations": "Mô hình giả định lực hãm khí động và lực đẩy đảo chiều không đổi dọc dải tốc độ; thực tế cả lực cản lẫn lực đảo chiều động lượng giảm nhẹ khi máy bay chạy chậm dần."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-045",
+      "title": "So sánh quãng đường dừng trên đường băng khô và đường băng đóng băng khi có vs không có đảo chiều lực đẩy",
+      "modelType": "newtonian",
+      "formulaLatex": "s = \\frac{v_0^2}{2(a_{\\text{brake}} + a_{\\text{aero}} + a_{\\text{rev}})} \\quad ; \\quad a_{\\text{brake}} = \\mu \\cdot 0{,}9 g",
+      "steps": [
+        {
+          "label": "Bước 1: Tính quãng đường dừng lý tưởng trên đường băng khô (mu = 0,40, không đảo chiều)",
+          "expression": "a_dry = 0,40*0,9*9,81 + 0,35 ; s_dry = 70^2 / (2 * 3,88)",
+          "result": "a_dry ~ 3,88 m/s² -> dừng gọn trong ~631 m",
+          "note": "Trên mặt khô, bỏ đảo chiều chỉ làm dài thêm khoảng ~160 m"
+        },
+        {
+          "label": "Bước 2: Tính trên mặt đường phủ băng ướt (mu = 0,05) KHI CÓ bộ đảo chiều 100 kN (a_rev = 1,33 m/s²)",
+          "expression": "a_ice_rev = 0,05*0,9*9,81 + 0,35 + 1,33 ; s_ice_rev = 70^2 / (2 * 2,12)",
+          "result": "a_total ~ 2,12 m/s² -> dừng ở ~1.156 m",
+          "note": "Nằm an toàn trong đa số đường băng 2.500 đến 3.000 m"
+        },
+        {
+          "label": "Bước 3: Tính khi BỎ bộ đảo chiều trên chính mặt đường phủ băng ướt mu = 0,05",
+          "expression": "a_ice_no = 0,44 + 0,35 ; s_ice_no = 70^2 / (2 * 0,79)",
+          "result": "~3.101 m (trượt quá 3.500 m nếu tính thêm 2 giây phản xạ)",
+          "note": "Chắc chắn lao khỏi cuối đường băng tại hầu hết các sân bay dân dụng"
+        }
+      ],
+      "uncertaintyRange": "Hệ số ma sát trên băng thực tế dao động 0,03 đến 0,15 tùy nhiệt độ lớp nước mỏng trên mặt băng và kiểu rãnh thoát nước sân bay.",
+      "independentCheck": "Kiểm chứng an toàn hàng không ICAO / FAA: rất ít mẫu phản lực nhẹ (như một số máy bay tư nhân nhỏ bay chậm) bỏ đảo chiều để tiết kiệm khối lượng, nhưng mọi máy bay chở khách cỡ vừa và thân rộng đều giữ bộ đảo chiều để bảo hiểm đường băng ngập nước/băng tuyết và giảm mài mòn phanh."
+    },
+    "heroAssetId": "eng-turbofan-cutaway",
+    "visualAssetIds": [
+      "eng-turbofan-cutaway",
+      "diag-wi-014-no-friction-stop"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại cấu tạo luồng khí bypass của động cơ phản lực turbofan và nguyên lý đảo dòng."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ định luật III Newton và giới hạn ma sát trượt lốp trên mặt băng ướt."
+      },
+      {
+        "lessonId": "les-22-24",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh giới hạn bám đường của phanh bánh chống bó cứng ABS với hãm phản lực."
+      }
+    ],
+    "aliases": [
+      "bo dao chieu luc day may bay",
+      "thrust reverser duong bang tron truot",
+      "truot thuy luc ha canh"
+    ],
+    "tags": [
+      "đảo chiều lực đẩy",
+      "động cơ phản lực",
+      "trượt thủy lực",
+      "an toàn đường băng"
+    ],
+    "claimIds": [
+      "clm-wi-22-045-a",
+      "clm-wi-22-045-b"
+    ],
+    "sourceIds": [
+      "src-nasa-glenn-propulsion",
+      "src-wi-114",
+      "src-v12-05"
+    ],
+    "cautionNotice": "Cảnh báo an toàn hàng không: Loại bỏ bộ đảo chiều lực đẩy làm mất lớp hãm khí động độc lập với mặt đường, gây nguy cơ cực cao máy bay lao khỏi cuối đường băng khi gặp mưa ngập nước trượt thủy lực hoặc băng tuyết.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-046",
+    "slug": "neu-may-bay-cho-khach-bo-han-canh-duoi-dung-va-chi-dieu-huong-luc-day",
+    "question": "Nếu máy bay chở khách bỏ hẳn cánh đuôi đứng truyền thống và đổi hướng hoàn toàn bằng điều hướng lực đẩy?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-11"
+    ],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Giảm 3 đến 6% lực cản hành trình nhưng rủi ro mất ổn định hướng khi tắt máy giữa trời",
+    "hypothesisSummary": "Tháo bỏ toàn bộ cánh đuôi đứng (vertical stabilizer) và bánh lái hướng (rudder) trên máy bay chở khách hai động cơ, thay thế điều khiển xoay mũi quanh trục đứng (yaw) hoàn toàn bằng vòi phun điều hướng lực đẩy (thrust vectoring).",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Loại bỏ cánh đuôi đứng cắt giảm được 6 đến 10% diện tích bề mặt ướt tiếp xúc không khí, giúp giảm 3 đến 6% tổng lực cản và trọng lượng kết cấu đuôi?",
+        "verdictVi": "Đúng: cánh đuôi đứng không tạo lực nâng thẳng đứng trong bay bằng nhưng lại sinh lực cản ma sát bề mặt và nhiễu giao thoa suốt chuyến bay.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu cả hai động cơ đều giảm ga về mức không tải (idle) lúc hạ cánh hoặc bị tắt đồng thời, vòi phun điều hướng lực đẩy sẽ hoàn toàn mất tác dụng giữ thẳng hướng mũi?",
+        "verdictVi": "Đúng: lực bẻ lái của điều hướng lực đẩy tỷ lệ thuận với lực đẩy T; khi T gần bằng 0 hoặc mất động cơ, máy bay không có đuôi đứng sẽ mất khả năng điều hướng nếu không có cánh phanh đầu cánh dự phòng.",
+        "isPlausible": true
+      },
+      {
+        "label": "Máy bay không có cánh đuôi đứng luôn ổn định hướng tự nhiên hơn trong gió tạt ngang mạnh khi hạ cánh vì không còn mặt phẳng hứng gió?",
+        "verdictVi": "Sai: thân ống trụ dài phía trước trọng tâm bản thân nó vốn GÂY MẤT ỔN ĐỊNH hướng khi gặp gió lệch góc (hiệu ứng Munk); chính cánh đuôi đứng phía sau mới tạo mô men chong chóng gió kéo mũi máy bay tự xoay về đúng hướng bay.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Máy bay chở khách hai động cơ không còn cánh đuôi đứng và bánh lái hướng, chuyển hoàn toàn sang vòi phun điều hướng lực đẩy ngang (2D thrust vectoring)."
+      ],
+      "unchanged": [
+        "Cấu hình thân ống trụ chở khách truyền thống hai động cơ gắn dưới cánh (cánh tay đòn ngang y_eng = 5,5 m so với tâm dọc), lực đẩy tối đa 130 kN/động cơ ở tốc độ cất cánh 75 m/s."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ lệ giảm lực cản hành trình khi bỏ cánh đuôi đứng",
+          "symbol": "Delta_CD0",
+          "value": "3 đến 6",
+          "unit": "% tổng lực cản",
+          "basis": "derived",
+          "uncertainty": "cắt bỏ ~6 đến 10% diện tích ướt kèm tiết kiệm khối lượng đuôi và hệ thủy lực",
+          "sourceId": "src-wi-114"
+        },
+        {
+          "name": "Mô men lệch hướng tức thời khi một động cơ hỏng lúc cất cánh (OEI)",
+          "symbol": "N_OEI",
+          "value": "~715",
+          "unit": "kN*m",
+          "basis": "derived",
+          "uncertainty": "với T = 130 kN và cánh tay đòn y_eng = 5,5 m (đòi hỏi bẻ vòi phun ~18 đến 22 độ)",
+          "sourceId": "src-nasa-glenn-propulsion"
+        },
+        {
+          "name": "Tần số phản hồi bắt buộc của máy tính điều khiển bay Fly-by-Wire",
+          "symbol": "f_FBW",
+          "value": "50 đến 200",
+          "unit": "Hz",
+          "basis": "statistical",
+          "uncertainty": "thân trụ không đuôi đứng mất ổn định nhanh hơn phản xạ con người (~0,3 đến 0,5 s)",
+          "sourceId": "src-wi-114"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Điều kiện ổn định tĩnh hướng (Weathercock stability) C_n_beta > 0",
+      "Bất ổn định khí động thân thuôn Munk tạo mô men xoay ngang khi trượt gió",
+      "Cân bằng mô men điều hướng lực đẩy N_tv = T * sin(delta_tv) * l_arm"
+    ],
+    "shortAnswer": "Cánh đuôi đứng khổng lồ trên máy bay chở khách thực chất không hề tạo ra chút lực nâng nào giúp tàu bay cất cao, mà suốt 10 tiếng bay nó chỉ liên tục tạo lực cản ma sát không khí. Nếu vứt bỏ cái đuôi đó và lái hướng hoàn toàn bằng bẻ vòi phun động cơ, máy bay sẽ nhẹ hơn và tiết kiệm ngay 3 đến 6% nhiên liệu.\n\nNhưng đây là con dao hai lưỡi cực kỳ nguy hiểm: một thân máy bay dài không có đuôi đứng vốn mất ổn định giống như mũi tên không có lông vũ phía sau. Chỉ cần giảm ga về 0 lúc hạ cánh, hỏng một bên động cơ hay mất điện máy tính bay trong tích tắc, máy bay có thể quay ngang văng mũi mất kiểm soát.",
+    "quickLayer": "Trong khí động lực học, cánh đuôi đứng hoạt động giống hệt bộ lông vũ của mũi tên hoặc cánh gió trên mái nhà (weathercock): bất cứ khi nào cơn gió tạt ngang làm mũi máy bay lệch khỏi đường bay, luồng gió đập vào đuôi đứng ở phía xa phía sau tự động sinh ra lực đẩy đuôi sang bên, xoay mũi máy bay thẳng hàng trở lại mà phi công không cần chạm tay.\n\nKhi bỏ đuôi đứng để chạy theo lợi ích khí động, thân máy bay trở nên mất ổn định tự nhiên. Điều hướng lực đẩy chỉ hoạt động tốt khi động cơ đang gầm rú đẩy mạnh; đến lúc máy bay hạ ga tiếp đất (idle thrust) hoặc hỏng động cơ, nó bắt buộc phải bổ sung hệ thống cánh phanh chẻ đầu cánh (drag rudders) và máy tính bay dự phòng bốn lớp phản hồi hàng trăm lần mỗi giây.",
+    "exploreLayer": {
+      "intuition": "Hãy ném một mũi tên không có cánh lông vũ ở đuôi: chỉ vừa rời tay, mũi tên lập tức lạng ngang rồi quay lộn đầu vì đầu mũi nặng và thân dài tự xoay khi chạm gió.\n\nTương tự, nếu cố lái mũi tên bằng một vòi xịt nhỏ gắn ở đuôi thay vì lắp cánh lông vũ, ngay giây phút bình xịt hết khí (hạ ga hoặc tắt máy), không còn bất kỳ lực tự nhiên nào giữ cho mũi tên đâm thẳng về phía trước.",
+      "mechanism": "Theo định lý Munk, một thân thuôn hình điếu xì gà chuyển động hơi lệch góc trượt ngang beta sẽ chịu lực nâng tập trung gần phần mũi và phần đuôi theo chiều ngược nhau, sinh ra một mô men xoay làm góc lệch beta càng tăng thêm (mất ổn định tĩnh hướng). Cánh đuôi đứng đặt ở cánh tay đòn l_tail dài 25 đến 30 m sau trọng tâm tạo mô men phục hồi thắng lực Munk.\n\nThay đuôi đứng bằng điều hướng lực đẩy vấp phải kịch bản thảm họa One-Engine-Inoperative (OEI): khi động cơ phải tắt đột ngột ở tốc độ chậm lúc vừa rời đường băng, động cơ trái đang chạy 130 kN tạo mô men xoắn 715 kN*m kéo máy bay quay sang phải. Chính động cơ trái lúc này lại nằm gần sát tâm dọc hơn đuôi máy bay nên muốn tự cân bằng mô men đó, vòi phun phải bẻ gập gần 18 độ làm sụt mất ~5% lực đẩy thẳng đúng lúc máy bay cần lực đẩy nhất.",
+      "consequences": "Thứ nhất, nếu mất nguồn thủy lực hoặc cả hai động cơ tắt (như sự cố chim va đâm làm tắt máy sông Hudson), máy bay chở khách hoàn toàn không còn bánh lái hướng để đối đầu gió tạt ngang khi lướt hạ cánh khẩn cấp.\n\nThứ hai, trong hạ cánh gió ngang (crosswind landing), phi công thường trượt nghiêng mũi tới sát mặt đường băng rồi đạp bánh lái hướng trả thẳng trục bánh đáp ngay trước khi chạm đất, việc mà vòi phun ở ga thấp gần như không làm kịp.",
+      "surprisingFinding": "Chính vì thế, các thiết kế không đuôi đứng thực tế như oanh tạc cơ tàng hình B-2 Spirit hoặc dự án máy bay dân dụng Cánh liền thân (BWB) không dùng điều hướng lực đẩy làm giải pháp chính, mà dùng cánh phanh chẻ đôi ở hai đầu mút cánh (split drag rudders) vốn có cánh tay đòn ngang rất rộng và hoạt động tốt ngay cả khi động cơ tắt hẳn."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Xét máy bay thân rộng hai động cơ đặt cách tâm dọc $y_{\\text{eng}} = 5{,}5\\text{ m}$ và nằm phía sau trọng tâm một khoảng dọc $l_{\\text{eng}} = 18\\text{ m}$ (nếu động cơ đặt dưới cánh thì vòi phun chỉ cách trọng tâm dọc $l_{\\text{tv}} \\approx 5\\text{ đến }8\\text{ m}$, trừ khi đặt động cơ hẳn ra đuôi với $l_{\\text{tv}} \\approx 22\\text{ m}$!).\n\nTrường hợp phổ biến động cơ treo dưới cánh ($l_{\\text{tv}} = 6\\text{ m}$, $y_{\\text{eng}} = 5{,}5\\text{ m}$): khi một bên hỏng, lực đẩy bên còn lại $T = 130\\text{ kN}$ tạo mô men lệch hướng:\n\n$$N_{\\text{OEI}} = T \\cdot y_{\\text{eng}} = 130\\times 5{,}5 = 715\\text{ kN}\\cdot\\text{m}$$\n\nĐể vòi phun động cơ còn lại tự tạo mô men cân bằng $N_{\\text{tv}} = T\\sin\\delta_{\\text{tv}}\\,l_{\\text{tv}} = N_{\\text{OEI}}$:\n\n$$\\sin\\delta_{\\text{tv}} = \\frac{y_{\\text{eng}}}{l_{\\text{tv}}} = \\frac{5{,}5}{6{,}0} \\approx 0{,}917 \\implies \\delta_{\\text{tv}} \\approx 66{,}4^\\circ$$\n\nMột góc bẻ vòi phun tới $66^\\circ$ dưới cánh là bất khả thi cơ khí và triệt tiêu $60\\%$ lực đẩy tiến! Chỉ khi đặt cặp động cơ ở tít sát đuôi ($l_{\\text{tv}} = 22\\text{ m}$, $y_{\\text{eng}} = 2{,}2\\text{ m}$) thì góc bẻ cân bằng OEI mới giảm về mức khả thi $\\delta_{\\text{tv}} = \\arcsin(2{,}2/22) \\approx 5{,}7^\\circ$, nhưng khi hạ ga về $10\\%$ lúc hạ cánh thì lực điều hướng vẫn tụt $10\\text{ lần}$.",
+      "sensitivityAndEdgeCases": "Ở máy bay có cánh đuôi đứng bình thường, mô men bánh lái hướng tỷ lệ thuận với áp suất động $q = \\frac{1}{2}\\rho V^2$ chứ không phụ thuộc độ mở tay ga động cơ: ngay cả khi tắt sạch động cơ ở vận tốc $75\\text{ m/s}$, bánh lái hướng vẫn giữ nguyên 100% quyền điều khiển khí động!",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng cấu hình không đuôi đứng kết hợp động cơ gắn đuôi gần trục tâm VÀ cánh phanh chẻ đầu cánh kiểu B-2 Spirit): Vẫn có lực bẻ hướng khí động ngay cả khi tắt động cơ hoàn toàn, cắt giảm được 5% lực cản.",
+        "Kịch bản B (Thu nhỏ cánh đuôi đứng xuống 50% diện tích và dùng điều khiển số chủ động kết hợp một phần phanh đầu cánh): Giữ được phần lớn tính năng an toàn thụ động lúc mất điện hoặc hạ cánh gió ngang mà vẫn tiết kiệm 2 đến 3% nhiên liệu."
+      ],
+      "limitations": "Tính toán OEI tĩnh bỏ qua hiệu ứng mô men cuộn nghiêng cánh kèm theo (dihedral effect) và tính phi tuyến của nhiễu động luồng xoáy thân lên đuôi ở góc trượt lớn."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-046",
+      "title": "Tính góc bẻ vòi phun cần thiết khi hỏng một động cơ (OEI) nếu bỏ cánh đuôi đứng",
+      "modelType": "newtonian",
+      "formulaLatex": "N_{\\text{OEI}} = T\\,y_{\\text{eng}} \\quad ; \\quad \\sin\\delta_{\\text{tv}} = \\frac{y_{\\text{eng}}}{l_{\\text{tv}}}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính mô men xoay mũi khi một động cơ 130 kN treo dưới cánh (y = 5,5 m) bị tắt",
+          "expression": "N_OEI = 130 * 5,5",
+          "result": "715 kN*m kéo mũi máy bay lệch mạnh về bên động cơ chết",
+          "note": "Cần mô men ngược chiều ít nhất 715 kN*m để giữ thẳng đường bay"
+        },
+        {
+          "label": "Bước 2: Kiểm tra góc bẻ vòi phun nếu động cơ treo dưới cánh gần trọng tâm (l_tv = 6,0 m)",
+          "expression": "sin_delta = 5,5 / 6,0",
+          "result": "0,917 -> góc bẻ tới ~66,4 độ (bất khả thi, mất 60% lực đẩy tiến!)",
+          "note": "Chứng minh động cơ treo dưới cánh không thể thay đuôi đứng bằng điều hướng lực đẩy đơn thuần"
+        },
+        {
+          "label": "Bước 3: So sánh nếu dời hai động cơ sát đuôi (l_tv = 22 m, y_eng = 2,2 m)",
+          "expression": "sin_delta_tail = 2,2 / 22",
+          "result": "0,10 -> chỉ cần bẻ ~5,7 độ khi còn ga, nhưng vẫn mất lái khi hạ ga về 0 lúc hạ cánh",
+          "note": "Buộc phải có cánh phanh chẻ đầu cánh khí động bổ sung như B-2 mới bay an toàn"
+        }
+      ],
+      "uncertaintyRange": "Cánh tay đòn thực tế l_tv thay đổi theo vị trí trọng tâm CG giữa các chuyến bay tải khác nhau.",
+      "independentCheck": "Kiểm chứng lịch sử thử nghiệm NASA / USAF (X-31 và F-15 ACTIVE): các máy bay tiêm kích thử nghiệm bay tháo đuôi ảo đều phải gắn vòi phun 3D gần trục dọc đuôi và duy trì hệ thống điều khiển số phản hồi chủ động liên tục, chưa từng được cấp phép bay chở khách dân dụng."
+    },
+    "heroAssetId": "diag-wi-172-blended-wing-body-aero",
+    "visualAssetIds": [
+      "diag-wi-172-blended-wing-body-aero",
+      "diag-v12-22-airfoil-lift"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-04",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại vai trò ổn định hướng của các bề mặt điều khiển đuôi và cánh máy bay."
+      },
+      {
+        "lessonId": "les-22-09",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ vòng phản hồi điều khiển số tốc độ cao giữ ổn định cho hệ mất cân bằng tự nhiên."
+      },
+      {
+        "lessonId": "les-02-01",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Tính toán cân bằng mô men lực và cánh tay đòn trong động lực học vật rắn."
+      }
+    ],
+    "aliases": [
+      "may bay khong duoi dung",
+      "dieu huong luc day thay canh duoi",
+      "thrust vectoring dan dung"
+    ],
+    "tags": [
+      "máy bay không đuôi",
+      "điều hướng lực đẩy",
+      "ổn định hướng",
+      "khí động học"
+    ],
+    "claimIds": [
+      "clm-wi-22-046-a",
+      "clm-wi-22-046-b"
+    ],
+    "sourceIds": [
+      "src-nasa-glenn-propulsion",
+      "src-wi-114",
+      "src-v12-05"
+    ],
+    "cautionNotice": "Cảnh báo kỹ thuật bay: Bỏ cánh đuôi đứng làm mất ổn định hướng thụ động; nếu không có cánh phanh chẻ đầu cánh dự phòng, máy bay sẽ xoay văng mất lái ngay khi tắt động cơ, hạ ga hạ cánh hoặc lỗi phần mềm điều khiển.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-047",
+    "slug": "neu-doan-tau-cao-toc-lien-ket-bang-radar-va-vo-tuyen-khop-noi-ao",
+    "question": "Nếu các đoàn tàu cao tốc liên kết với nhau bằng radar và điều khiển vô tuyến (khớp nối ảo) mà không cần móc sắt vật lý?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-11"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Công nghệ đường sắt thế hệ mới (Virtual Coupling / ERTMS-3+) tăng gấp đôi năng lực tuyến",
+    "hypothesisSummary": "Loại bỏ khoảng cách chặn an toàn cứng bằng quãng đường phanh tuyệt đối (4 đến 5 km ở 300 km/h) để các đoàn tàu cao tốc chạy nối đuôi bám sát nhau ở cự ly 50 đến 150 m bằng liên kết vô tuyến tốc độ cao, radar và LiDAR (khớp nối ảo).",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Chuyển từ khoảng cách phanh tuyệt đối (~4 km ở 300 km/h) sang khoảng cách phanh tương đối (~50 đến 150 m) giúp tăng công suất khai thác tuyến lên +40 đến +100%?",
+        "verdictVi": "Đúng: mật độ đoàn tàu chạy qua một ga hoặc đường hầm trong một giờ tăng vọt đồng thời cho phép tách nhánh linh hoạt giữa chặng mà không cần dừng hẳn.",
+        "isPlausible": true
+      },
+      {
+        "label": "Nếu mất kết nối vô tuyến trong đường hầm sâu hoặc đoàn tàu trước đâm chướng ngại vật dừng đột ngột, khoảng cách 50 m ở 300 km/h chỉ cho thời gian phản ứng 0,6 giây?",
+        "verdictVi": "Đúng: ở vận tốc 83,3 m/s, 50 m trôi qua trong tích tắc 0,6 s, hoàn toàn không cho phép con người can thiệp và rất nhạy cảm với chênh lệch lực bám phanh.",
+        "isPlausible": true
+      },
+      {
+        "label": "Đoàn tàu chạy sau trong khớp nối ảo có thể phanh dừng ngắn hơn bằng cách đâm nhẹ vào đuôi tàu trước giống móc nối sắt cứng?",
+        "verdictVi": "Sai: đâm va không đồng bộ ở chênh lệch chỉ 30 km/h giữa hai đoàn tàu nặng hàng trăm tấn đã gây thảm họa vỡ toa và trật bánh.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Các đoàn tàu cao tốc chạy 300 km/h (83,3 m/s) bám sát theo mô hình khớp nối ảo ở khoảng cách d_vc = 60 đến 120 m qua sóng vô tuyến V2V/FRMCS độ trễ < 20 ms."
+      ],
+      "unchanged": [
+        "Khối lượng mỗi đoàn tàu 400 tấn, gia tốc phanh dịch vụ/khẩn cấp chuẩn trên ray thép a_brake = 0,8 đến 1,1 m/s² và thời gian trễ kích hoạt hệ phanh khí nén/điện tử 1 đến 2 giây."
+      ],
+      "parameters": [
+        {
+          "name": "Quãng đường phanh tuyệt đối ở 300 km/h (83,3 m/s, a = 0,9 m/s² + trễ 2 s)",
+          "symbol": "s_abs",
+          "value": "~4.020",
+          "unit": "m (~4 km)",
+          "basis": "derived",
+          "uncertainty": "hệ ETCS Level 2 hiện tại phải giữ khoảng cách chặn tối thiểu 4 đến 5 km giữa hai tàu",
+          "sourceId": "src-wi-51"
+        },
+        {
+          "name": "Cự ly bám đuôi mục tiêu trong khớp nối ảo (Virtual Coupling)",
+          "symbol": "d_vc",
+          "value": "50 đến 150",
+          "unit": "m",
+          "basis": "statistical",
+          "uncertainty": "tùy vào sai số ước lượng chênh lệch hệ số bám phanh giữa hai đoàn tàu",
+          "sourceId": "src-wi-51"
+        },
+        {
+          "name": "Thời gian đóng kín khoảng hở 60 m ở vận tốc 83,3 m/s nếu tàu trước dừng cứng",
+          "symbol": "t_gap",
+          "value": "~0,72",
+          "unit": "giây",
+          "basis": "derived",
+          "uncertainty": "rủi ro cốt lõi của mô hình phanh tương đối nếu xảy ra sạt lở hay trật bánh tàu đầu",
+          "sourceId": "src-v12-05"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Nguyên lý khoảng cách phanh tuyệt đối s_abs = v*t_d + v^2 / (2*a) so với khoảng cách phanh tương đối",
+      "Giảm lực cản khí động drafting trên đoàn tàu chạy bám sát trong đội hình",
+      "Độ tin cậy liên kết truyền tin không dây siêu trễ thấp (URLLC) trong đường hầm dài"
+    ],
+    "shortAnswer": "Trên đường sắt cao tốc hiện nay, ngay cả khi hai đoàn tàu chạy cùng tốc độ 300 km/h, hệ thống tín hiệu vẫn bắt buộc chúng giữ cách nhau 4 đến 5 km. Lý do là quy tắc \"phanh tuyệt đối\": máy tính giả định đoàn tàu phía trước có thể gặp bức tường đá không thể dịch chuyển ngay phía trước và tàu sau phải đủ chỗ dừng lại hoàn toàn.\n\nKhớp nối ảo (virtual coupling) bỏ giả định bức tường cứng đó, cho phép hai đoàn tàu liên lạc trực tiếp 50 lần mỗi giây để phanh đồng thời và chạy cách nhau chỉ 50 đến 150 m. Năng lực đường ray tăng gần gấp đôi và tàu có thể tách nhánh tự động giữa đường chạy, nhưng cái giá là rủi ro đâm liên hoàn nếu đứt sóng trong hầm hoặc tàu trước phanh gấp hơn tàu sau.",
+    "quickLayer": "Khớp nối ảo biến hai đoàn tàu độc lập thành một \"đoàn tàu nối mềm\" không cần móc sắt. Nhờ trao đổi dữ liệu tốc độ, gia tốc và áp suất phanh qua vô tuyến thời gian thực cộng thêm radar tầm ngắn, tàu sau giảm tốc tức thì cùng lúc với tàu trước. Khi tới ngã ba đường sắt, tàu sau chỉ cần nới nhẹ ga để rẽ sang nhánh thành phố khác mà cả hai đoàn tàu đều không phải dừng tại ga trung chuyển.\n\nNgoài ra, tàu sau còn hưởng lợi khí động lực học giảm lực cản không khí nhẹ. Tuy nhiên, trên đường ray thép trơn mùa thu lá rụng hay mưa băng, chỉ cần tàu đầu bám ray tốt hơn tàu sau 15% là khoảng cách an toàn 60 m nhanh chóng bị thu hẹp nguy hiểm.",
+    "exploreLayer": {
+      "intuition": "Sự khác biệt giữa phanh tuyệt đối và khớp nối ảo rất giống hai ô tô chạy trên cao tốc. Quy tắc đường sắt truyền thống bắt chiếc sau phải luôn giữ khoảng cách tới 4 km như thể chiếc xe trước có thể biến thành bức tường bê tông đứng khựng trong 0 giây.\n\nKhớp nối ảo giống như hai chiếc xe đồng bộ phanh qua máy tính không dây: vì chiếc trước cũng mất gần 4 km mới dừng được, chiếc sau chỉ cần giữ khoảng dự phòng cho độ trễ mạng và chênh lệch lực phanh, rút gọn cự ly xuống còn trăm mét.",
+      "mechanism": "Ở 300 km/h (83,3 m/s) với giảm tốc an toàn 0,9 m/s², quãng đường phanh vật lý là 83,3^2 / 1,8 = 3.855 m, cộng thêm thời gian truyền lệnh và phản xạ hệ thống ~2 giây (167 m) thành khoảng 4.022 m. Do đó mỗi giờ một tuyến truyền thống chỉ chạy tối đa khoảng 12 đến 15 chuyến.\n\nTrong khớp nối ảo, hai tàu chạy nối đuôi tạo thành một cụm (convoy) cách nhau 80 đến 120 m: thời gian chiếm chỗ trên đường ray thu hẹp mạnh giúp tăng mật độ cụm tàu lên 40 đến 100%. Khoảng cách cần thiết phụ thuộc vào độ lệch khả năng phanh Delta_a: nếu tàu trước phanh ở 1,1 m/s² còn tàu sau ray ướt chỉ phanh được 0,9 m/s², chênh lệch quãng phanh lên tới hơn 700 m!",
+      "consequences": "Về vận hành, khớp nối ảo tối ưu hóa cực mạnh các tuyến đường sắt cao tốc quá tải ở châu Âu, Nhật Bản hay Trung Quốc mà không tốn hàng chục tỷ đô la đào thêm tuyến song song mới.\n\nNgược lại, kịch bản ác mộng là mất sóng trong đường hầm xuyên núi dài hàng chục kilomet (đòi hỏi hệ cáp rò sóng leaky feeder dọc toàn bộ vách hầm) hoặc sự cố sạt lở đất đá làm tàu dẫn đầu dừng khựng bất thường, vượt ra ngoài giả định phanh hữu hạn của thuật toán nối đuôi.",
+      "surprisingFinding": "Dù gọi là \"nối sát không móc sắt\", hai đoàn tàu cao tốc thực ra KHÔNG muốn chạy cách nhau quá gần cỡ 2 đến 5 mét như xe tải nối đuôi, bởi luồng sóng áp suất đầu mũi tàu 300 km/h quẩn vào buồng lái và kính chắn gió của tàu sau gây rung động khí động cực mạnh và có thể phá vỡ luồng làm mát thiết bị dưới gầm."
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tính quãng đường phanh tuyệt đối $s_{\\text{abs}}$ của tàu chạy $v = 300\\text{ km/h} = 83{,}33\\text{ m/s}$ với thời gian trễ $t_d = 2{,}0\\text{ s}$ và gia tốc phanh $a = 0{,}90\\text{ m/s}^2$:\n\n$$s_{\\text{abs}} = v\\,t_d + \\frac{v^2}{2a} = 83{,}33\\times 2{,}0 + \\frac{83{,}33^2}{2\\times 0{,}90} \\approx 166{,}7 + 3.858 = 4.025\\text{ m}$$\n\nChuyển sang mô hình khớp nối ảo (phanh tương đối): giả sử tàu trước phanh ở gia tốc $a_1$ và tàu sau phanh muộn hơn độ trễ truyền tin+chấp hành $t_{\\text{comm}} = 0{,}5\\text{ s}$ với gia tốc $a_2 \\le a_1$. Khoảng cách an toàn tối thiểu $d_{\\min}$ phải thắng được cả trễ $t_{\\text{comm}}$ lẫn sai lệch hiệu suất phanh:\n\n$$d_{\\min} = v\\,t_{\\text{comm}} + \\frac{v^2}{2}\\left(\\frac{1}{a_2}-\\frac{1}{a_1}\\right)$$\n\nNếu hai đoàn tàu được hiệu chuẩn phanh đồng đều gần như tuyệt đối ($a_1 = a_2 = 0{,}90\\text{ m/s}^2$, chỉ có độ trễ truyền thông $0{,}5\\text{ s}$ và sai số vị trí $20\\text{ m}$), $d_{\\min} \\approx 83{,}33\\times 0{,}5 + 20 \\approx 62\\text{ m}$!\n\nNhưng nếu ray trơn bất ngờ làm $a_2$ tụt $10\\%$ xuống $0{,}81\\text{ m/s}^2$ trong khi tàu trước vẫn giữ $0{,}90\\text{ m/s}^2$, số hạng thứ hai bùng nổ thêm $\\frac{83{,}33^2}{2}\\left(\\frac{1}{0{,}81}-\\frac{1}{0{,}90}\\right) \\approx 429\\text{ m}$!",
+      "sensitivityAndEdgeCases": "Để tránh thảm họa khi hệ số ma sát ray thay đổi cục bộ ($a_2 < a_1$), các chuẩn thiết kế khớp nối ảo (Shift2Rail) bắt buộc tàu dẫn đầu giới hạn gia tốc phanh dịch vụ, hoặc dùng radar cộng cảm biến bám ray liên tục để nới giãn tự động khoảng cách đội hình từ 80 m lên 500 m ngay khi phát hiện mưa tuyết hay vào hầm dài.",
+      "alternativeScenarios": [
+        "Kịch bản A (Khớp nối ảo đồng bộ kết hợp móc nối từ trường hoặc khoảng cách đệm linh hoạt 150 đến 500 m tùy thời tiết): Vẫn tăng công suất tuyến 35 đến 60% và tách toa linh hoạt tại ngã ba mà giữ biên an toàn cao trước sai số ma sát.",
+        "Kịch bản B (Dùng hệ điều khiển khối di động ETCS Level 3 chuẩn dựa trên phanh tuyệt đối nhưng bỏ khối cố định): Tăng công suất tuyến khoảng 20 đến 30% một cách cực kỳ an toàn ngay cả khi tàu đầu dừng cứng."
+      ],
+      "limitations": "Mô hình một chiều bỏ qua thời gian truyền sóng áp lực dọc các toa dài 200 m của phanh khí nén và hiện tượng sóng phản ứng khuếch đại (string instability) nếu chuỗi ghép có 5 đến 10 đoàn tàu nối đuôi."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-047",
+      "title": "So sánh khoảng cách phanh tuyệt đối với cự ly khớp nối ảo và độ nhạy khi lệch lực phanh 10%",
+      "modelType": "newtonian",
+      "formulaLatex": "s_{\\text{abs}} = v t_d + \\frac{v^2}{2a} \\quad ; \\quad d_{\\min} = v t_{\\text{comm}} + \\frac{v^2}{2}\\left(\\frac{1}{a_2}-\\frac{1}{a_1}\\right)",
+      "steps": [
+        {
+          "label": "Bước 1: Tính khoảng cách phanh tuyệt đối truyền thống ở 300 km/h (83,33 m/s)",
+          "expression": "s_abs = 83,33 * 2,0 + 83,33^2 / (2 * 0,90)",
+          "result": "~4.025 m (~4 km giãn cách bắt buộc)",
+          "note": "Giới hạn năng lực thông qua chỉ còn khoảng 12 đến 15 đoàn tàu/giờ"
+        },
+        {
+          "label": "Bước 2: Tính cự ly khớp nối ảo khi hai tàu có gia tốc phanh bằng nhau (trễ 0,5 s + sai số 20 m)",
+          "expression": "d_ideal = 83,33 * 0,5 + 20",
+          "result": "~62 m (có thể ghép đội hình chạy bám sát 60 đến 150 m)",
+          "note": "Tăng gấp rưỡi đến gấp đôi năng lực tuyến và cho phép tách nhánh không dừng"
+        },
+        {
+          "label": "Bước 3: Kiểm tra độ nhạy khi tàu sau trượt ray giảm 10% lực phanh (a_2 = 0,81 vs a_1 = 0,90 m/s²)",
+          "expression": "d_extra = 0,5 * 83,33^2 * (1/0,81-1/0,90)",
+          "result": "Cần thêm tới ~429 m khoảng cách đệm ngay lập tức!",
+          "note": "Chứng minh khớp nối ảo phải nới giãn cự ly tự động ngay khi trời mưa hoặc giảm độ bám ray"
+        }
+      ],
+      "uncertaintyRange": "Độ trễ mạng không dây 5G-FRMCS thực tế là 10 đến 30 ms, nhưng độ trễ van phanh khí nén cơ học dọc đoàn tàu 200 m thường mất 0,5 đến 1,5 giây.",
+      "independentCheck": "Kiểm chứng chương trình nghiên cứu đường sắt châu Âu Shift2Rail / Europe’s Rail: thử nghiệm thực địa khớp nối ảo xác nhận cần đồng bộ hệ thống phanh điện tử EP-brake và cáp rò sóng liên tục trong đường hầm để duy trì cự ly an toàn động."
+    },
+    "heroAssetId": "diag-wi-048-phantom-traffic",
+    "visualAssetIds": [
+      "diag-wi-048-phantom-traffic",
+      "diag-wi-049-light-latency"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-02-01",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại quan hệ động học giữa vận tốc, gia tốc phanh và bình phương quãng đường dừng."
+      },
+      {
+        "lessonId": "les-22-07",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ vai trò truyền dữ liệu vô tuyến độ trễ thấp siêu tin cậy trong điều khiển giao thông."
+      },
+      {
+        "lessonId": "les-22-09",
+        "relation": "analogous_hypothesis",
+        "noteVi": "Tìm hiểu điều khiển vòng kín tự động giữ khoảng cách ổn định giữa các phương tiện."
+      }
+    ],
+    "aliases": [
+      "khop noi ao tau cao toc",
+      "virtual coupling duong sat",
+      "tau cao toc 300 km h noi duoi"
+    ],
+    "tags": [
+      "khớp nối ảo",
+      "tàu cao tốc",
+      "khoảng cách phanh",
+      "đường sắt thông minh"
+    ],
+    "claimIds": [
+      "clm-wi-22-047-a",
+      "clm-wi-22-047-b"
+    ],
+    "sourceIds": [
+      "src-wi-51",
+      "src-v12-05",
+      "src-wi-29"
+    ],
+    "cautionNotice": "Cảnh báo an toàn đường sắt: Chạy tàu 300 km/h ở cự ly khớp nối ảo vài chục mét rất dễ dẫn tới đâm liên hoàn nếu đứt kết nối vô tuyến trong hầm sâu, sai lệch độ bám phanh trên ray ướt hoặc tàu đầu gặp vật cản đột ngột.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-048",
+    "slug": "neu-mang-luoi-duong-sat-xuyen-luc-dia-xay-theo-kho-ray-sieu-rong-3-met",
+    "question": "Nếu mạng lưới đường sắt xuyên lục địa được xây dựng theo khổ ray siêu rộng 3 m thay vì chuẩn 1,435 m?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-10",
+      "dom-02"
+    ],
+    "feasibilityCategory": "E",
+    "feasibilityLabelVi": "E · Giả định thiết kế đối nghịch lịch sử (tương tự ý tưởng khổ ray 3 m Breitspurbahn)",
+    "hypothesisSummary": "Xây dựng lại toàn bộ mạng lưới đường sắt xuyên lục địa bằng khổ đường ray siêu rộng G = 3,00 m (rộng gấp 2,09 lần khổ tiêu chuẩn quốc tế 1,435 m), cho phép toa xe rộng gần 6 m và cao hai tầng cỡ lớn.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Khoảng cách hai ray tăng hơn gấp đôi lên 3 m giúp tăng gấp đôi mô men chống lật trước gió ngang mạnh và mở rộng gấp 3 đến 4 lần thể tích khoang toa?",
+        "verdictVi": "Đúng: tâm chịu lực rộng hơn giúp toa xe hai tầng cao 6 đến 7 m vẫn ổn định êm ái trước gió bão ngang đường sắt.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khổ ray rộng 3 m làm độ trượt vi sai giữa bánh trong và bánh ngoài khi vào cua tăng gấp đôi, ép bán kính đường cong tối thiểu phải lớn hơn hẳn và đội giá cầu hầm qua vùng núi?",
+        "verdictVi": "Đúng: mỗi đoạn đường cong phải đào nền rộng gấp đôi và kéo dài bán kính cua rộng hàng kilomet, làm thể tích đào hầm tăng gấp 2,5 đến 3,5 lần.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khổ ray 3 m giúp tà vẹt nhẹ hơn và dễ dàng đấu nối trực tiếp tàu chạy thẳng lên mọi tuyến đường sắt 1,435 mm hiện hữu của thế giới?",
+        "verdictVi": "Sai: tà vẹt dài hơn 4 m chịu uốn lớn hơn nhiều và toàn bộ toa xe khổ 3 m hoàn toàn không thể chạy lên khổ chuẩn 1,435 mm đang chiếm ~60% mạng lưới toàn cầu.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Toàn bộ đường ray xuyên lục địa chuyển sang khổ siêu rộng G = 3,00 m (thay cho chuẩn Stephenson 1,435 m), kéo theo khổ giới hạn toa xe rộng ~5,8 m, cao ~6,8 m."
+      ],
+      "unchanged": [
+        "Địa hình đồi núi tự nhiên, gia tốc trọng trường g = 9,81 m/s², giới hạn ma sát bám và trượt bánh thép trên ray thép cùng quy luật lực ly tâm khi vào cua."
+      ],
+      "parameters": [
+        {
+          "name": "Tỷ lệ tăng khổ ray và mô men ổn định chống lật gió ngang",
+          "symbol": "G_wide / G_std",
+          "value": "3,00 / 1,435 = 2,09",
+          "unit": "lần",
+          "basis": "derived",
+          "uncertainty": "cho phép đóng toa hai tầng rộng ~5,8 m chứa phòng ngủ, hội nghị hay hàng siêu trường",
+          "sourceId": "src-wi-51"
+        },
+        {
+          "name": "Tỷ lệ tăng diện tích mặt cắt đào hầm cho đường đôi khổ 3 m",
+          "symbol": "A_wide / A_std",
+          "value": "2,8 đến 3,6",
+          "unit": "lần",
+          "basis": "derived",
+          "uncertainty": "đẩy chi phí đào hầm xuyên núi và cầu cạn bê tông tăng vọt tương ứng",
+          "sourceId": "src-v12-66"
+        },
+        {
+          "name": "Độ trượt chênh lệch đường đi bánh ngoài-trong trên cùng góc cua theta",
+          "symbol": "Delta_s",
+          "value": "G * theta",
+          "unit": "m",
+          "basis": "derived",
+          "uncertainty": "tăng 2,09 lần so với khổ chuẩn 1,435 m, gây mòn gờ bánh và kẹt cua gắt",
+          "sourceId": "src-v12-05"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Cân bằng mô men lật ngang toa xe trước gió bão và lực ly tâm M_stab = 0,5 * m * g * G",
+      "Hình học chênh lệch quãng đường bánh trong và bánh ngoài khi quay trục cứng Delta_s = G * theta",
+      "Quy luật tăng diện tích tiết diện đào hầm theo bình phương chiều rộng khổ bao toa xe"
+    ],
+    "shortAnswer": "Khổ đường sắt chuẩn quốc tế 1,435 m ra đời từ kích thước xe ngựa chở than nước Anh thế kỷ XIX. Nếu làm lại từ đầu với khổ ray siêu rộng 3 mét, những đoàn tàu xuyên lục địa sẽ đồ sộ như khách sạn nổi hay tàu thủy trên cạn: toa xe rộng gần 6 mét, hai tầng thênh thang và cực kỳ vững chãi trước gió bão tạt ngang.\n\nNhưng cái giá phải trả nằm ở địa hình và ngân sách: khổ rộng đòi hỏi cầu đường rộng gấp đôi, đường cong phải lượn thoải hàng kilomet để bánh không trượt gãy ray, và mặt cắt hầm xuyên núi phình to gấp 3 lần khiến chi phí hạ tầng đội lên khổng lồ.",
+    "quickLayer": "Trên một trục bánh thép gắn cứng hai bánh tàu hỏa, khi tàu ôm cua, bánh ngoài phải đi quãng đường dài hơn bánh trong một đoạn tỷ lệ thuận với khổ ray G. Do bánh tàu có mặt côn tự lựa rất mỏng, khổ ray tăng lên 3 m làm chênh lệch đường đi khi vào cua gắt tăng hơn gấp đôi, buộc kỹ sư phải thiết kế bán kính đường cong rộng gấp nhiều lần thay vì uốn lượn men theo sườn núi.\n\nHệ quả là tuyến đường sắt 3 m buộc phải xẻ thẳng xuyên núi bằng cầu cạn dài và hầm khổng lồ rộng gấp 3 lần diện tích đào thông thường. Ngoài ra, toàn bộ tà vẹt, ghi chuyển làn và cần trục cảng biển đều phải chế tạo ngoại cỡ không tương thích với chuẩn 1,435 mm toàn cầu.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng lái một chiếc xe buýt giường nằm dài rộng gấp đôi bình thường đi trên đường đèo uốn lượn: trên đoạn đường đồng bằng thẳng tắp, không gian bên trong rộng rãi tuyệt vời như phòng khách.\n\nNhưng hễ bước vào vùng đồi núi, chiếc xe rộng gấp đôi không thể cua gọn theo sườn dốc hẹp được nữa mà buộc người ta phải xẻ núi làm cầu thẳng tắp với chi phí tốn kém gấp bội.",
+      "mechanism": "Khổ ray rộng G = 3,00 m mở rộng chân đế chống lật của toa tàu lên gấp 2,09 lần (tăng chiều rộng thân toa từ ~3,0 m lên ~5,8 m), cho phép chở container xếp hai hàng ngang hoặc thiết kế tàu khách đường dài có hành lang rộng rãi.\n\nTuy nhiên, ở công trình ngầm, chi phí đào hầm gần như tỷ lệ với diện tích tiết diện đào (phụ thuộc bình phương bề rộng + chiều cao vỏ vòm). Tăng khổ đường đôi từ ~10 m lên ~18 m làm thể tích đất đá phải khoan nổ và lượng bê tông vỏ hầm tăng gấp ~3 lần. Ở đường ray thẳng, mô men uốn ở giữa thanh tà vẹt dài 4,5 m dưới tải trọng 30 tấn/trục cũng tăng mạnh, đòi hỏi tà vẹt bê tông dự ứng lực siêu nặng.",
+      "consequences": "Về mặt lịch sử, năm 1846 kỹ sư Isambard Kingdom Brunel từng xây khổ rộng 2,14 m êm ái ở Anh, và Đức những năm 1940 từng phác thảo mạng lưới siêu ray 3 m Breitspurbahn; cả hai đều thất bại trước ưu thế linh hoạt và chi phí xây dựng của khổ chuẩn 1,435 m.\n\nNgày nay, nếu một quốc gia tự dựng khổ 3 m, họ sẽ tự cô lập mình khỏi mạng lưới đường sắt thế giới, buộc phải tốn hàng giờ chuyển hàng bằng cần cẩu qua tàu khác tại mỗi cửa khẩu biên giới.",
+      "surprisingFinding": "Dù đường sắt tốc độ cao cần tốc độ tới 350 km/h, không một nước nào (kể cả các nước từng dùng khổ rộng hơn như Nga 1.520 mm hay Tây Ban Nha 1.668 mm) phải mở rộng lên 3 m để chạy nhanh: Tây Ban Nha thậm chí chọn xây toàn bộ mạng lưới tàu cao tốc AVE mới theo đúng khổ chuẩn 1,435 mm để kết nối thẳng sang Pháp và châu Âu!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "So sánh hai đại lượng vật lý cốt lõi giữa khổ chuẩn $G_1 = 1{,}435\\text{ m}$ và khổ siêu rộng $G_2 = 3{,}00\\text{ m}$.\n\nThứ nhất, độ lệch chiều dài quãng đường giữa ray ngoài và ray trong trên một khúc cua góc $\\theta$ (bán kính $R$) là $\\Delta s = G\\theta$. Mặt côn bánh tàu có độ dốc $1:20$ ($\\gamma = 0{,}05$) và khoảng dịch chuyển ngang tối đa trước khi cạ gờ bánh $\\Delta y \\approx 10\\text{ mm}$ chỉ bù được sai lệch bán kính:\n\n$$\\frac{G}{R} \\le \\frac{2\\gamma\\,\\Delta y}{r_0} \\implies R_{\\min} \\propto G$$\n\nVới bánh bán kính $r_0 = 0{,}46\\text{ m}$, khi $G$ tăng $2{,}09\\text{ lần}$ lên $3{,}00\\text{ m}$, bán kính đường cong tối thiểu không cạ trượt gờ bánh tăng từ $\\sim 660\\text{ m}$ lên $\\sim 1.380\\text{ m}$ (ở tốc độ thấp!), và ở đường cao tốc lực đẩy ngang trên cầu cạn cũng mở rộng bề mặt nhịp cầu gấp đôi.\n\nThứ hai, diện tích mặt cắt đào một hầm đường sắt đôi hình vòm tròn bán kính $R_{\\text{tun}}$ tăng từ $R_1 \\approx 5{,}8\\text{ m}$ ($A_1 \\approx 53\\text{ m}^2$ phần nửa trên cộng tường) lên $R_2 \\approx 10{,}2\\text{ m}$ ($A_2 \\approx 163\\text{ m}^2$):\n\n$$\\frac{A_2}{A_1} \\approx \\left(\\frac{10{,}2}{5{,}8}\\right)^2 \\approx 3{,}09\\text{ lần}$$",
+      "sensitivityAndEdgeCases": "Khi tốc độ khai thác tăng lên 350 km/h, đường cong bắt buộc có bán kính $R = 7.000\\text{ m}$ vì giới hạn gia tốc ly tâm cảm nhận của hành khách ($v^2/R \\le 0{,}65\\text{ m/s}^2$) chứ không còn bị giới hạn bởi góc trượt bánh ở tốc độ chậm. Nhưng ngay cả ở bán kính lớn, chi phí đất giải tỏa mặt bằng hành lang, dầm cầu rộng và vỏ hầm lớn gấp 3 lần vẫn khiến khổ 3 m mất tính khả thi kinh tế toàn diện.",
+      "alternativeScenarios": [
+        "Kịch bản A (Duy trì khổ chuẩn quốc tế 1,435 m kết hợp công nghệ tàu nghiêng chủ động tilting train và kiểm soát khí động chống lật): Đạt tốc độ 300 đến 350 km/h với hầm cầu nhỏ gọn tiết kiệm và nối thông xuyên biên giới toàn cầu.",
+        "Kịch bản B (Sử dụng khổ rộng vừa phải 1,520 mm hoặc 1,676 mm cho các tuyến chở hàng nặng chuyên dụng trên địa hình đồng bằng phẳng như Nga hoặc Ấn Độ): Tăng thêm tải trọng trục và sức chứa toa hàng mà chi phí cầu hầm chỉ nhích nhẹ khoảng 10 đến 20% so với khổ 1,435 m."
+      ],
+      "limitations": "Phép tính giả định cấu trúc trục bánh cứng truyền thống; nếu dùng bánh xe quay độc lập điều khiển vi sai điện tử cho từng bánh (independent rotating wheels) thì có thể giảm trượt ngang khi vào cua, nhưng làm mất cơ chế tự định tâm ổn định ở tốc độ cao."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-048",
+      "title": "Tính tỷ lệ mở rộng bán kính cua tối thiểu và diện tích đào hầm của khổ ray 3 m so với 1,435 m",
+      "modelType": "scaling",
+      "formulaLatex": "\\frac{G_2}{G_1} = \\frac{3{,}00}{1{,}435} \\quad ; \\quad \\frac{A_{\\text{tun},2}}{A_{\\text{tun},1}} \\approx \\left(\\frac{R_{\\text{tun},2}}{R_{\\text{tun},1}}\\right)^2",
+      "steps": [
+        {
+          "label": "Bước 1: Tính tỷ số mở rộng chân đế ổn định chống lật ngang và khổ toa xe",
+          "expression": "ratio_G = 3,00 / 1,435",
+          "result": "2,09 lần (cho phép toa rộng ~5,8 m thay vì ~3,0 m)",
+          "note": "Tăng gấp đôi mô men chống lật gió ngang và sức chứa nội thất toa"
+        },
+        {
+          "label": "Bước 2: Tính mức tăng bán kính cong tối thiểu tránh cạ trượt gờ bánh cứng",
+          "expression": "R_min_2 = (3,00 / 1,435) * 660",
+          "result": "Tăng từ ~660 m lên ~1.380 m ngay cả ở dải tốc độ thấp",
+          "note": "Ép tuyến đường phải mở rộng hành lang cua rất lớn khi qua thung lũng hẹp"
+        },
+        {
+          "label": "Bước 3: Tính tỷ lệ phình diện tích mặt cắt đào hầm đường đôi",
+          "expression": "A_ratio = (10,2 / 5,8)^2",
+          "result": "~3,09 lần khối lượng đất đá đào và bê tông vỏ hầm",
+          "note": "Đội chi phí xây dựng hầm xuyên núi lên gấp bội và mất tương thích 60% đường sắt thế giới"
+        }
+      ],
+      "uncertaintyRange": "Chi phí thực tế ở vùng đồng bằng phẳng đội ít hơn (khoảng 1,4 đến 1,8 lần do nền đắp rộng hơn), nhưng ở vùng núi nhiều hầm cầu sẽ đội gần 3 lần.",
+      "independentCheck": "Kiểm chứng lịch sử kỹ thuật đường sắt: nghiên cứu khả thi và kinh nghiệm thực tiễn từ cuộc \"chiến tranh khổ ray\" nước Anh thế kỷ XIX và các tuyến tàu cao tốc thế kỷ XXI đều khẳng định khổ 1,435 m cân bằng tối ưu giữa sức chở, bán kính cua và chi phí đào hầm."
+    },
+    "heroAssetId": "diag-wi-082-freight-energy-intensity",
+    "visualAssetIds": [
+      "diag-wi-082-freight-energy-intensity",
+      "diag-v12-23-bridge-forces"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-03",
+        "relation": "explains_mechanism",
+        "noteVi": "Tìm hiểu nguyên lý trục bánh côn tự định tâm và lực ma sát trên đường ray thép."
+      },
+      {
+        "lessonId": "les-22-06",
+        "relation": "applies_principle",
+        "noteVi": "Liên hệ chi phí đào hầm ngầm và cầu cạn theo tiết diện công trình."
+      },
+      {
+        "lessonId": "les-22-10",
+        "relation": "contrasts_case",
+        "noteVi": "Hiểu sức mạnh kinh tế của chuẩn hóa quốc tế (như khổ ray 1,435 m) trong hạ tầng công nghiệp."
+      }
+    ],
+    "aliases": [
+      "duong sat kho ray sieu rong 3m",
+      "kho ray 1435 mm vs 3m",
+      "breitspurbahn duong sat"
+    ],
+    "tags": [
+      "khổ đường ray",
+      "đường sắt",
+      "chuẩn hóa",
+      "chi phí hạ tầng"
+    ],
+    "claimIds": [
+      "clm-wi-22-048-a",
+      "clm-wi-22-048-b"
+    ],
+    "sourceIds": [
+      "src-wi-51",
+      "src-v12-05",
+      "src-v12-66"
+    ],
+    "cautionNotice": "Lưu ý thiết kế hạ tầng: Chuyển sang khổ ray 3 m trên địa hình đồi núi làm tăng mạnh tải uốn tà vẹt, lực trượt gờ bánh khi ôm cua và gây đứt gãy hoàn toàn khả năng liên vận với mạng đường sắt khổ chuẩn.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-049",
+    "slug": "neu-tau-dem-tu-sieu-dan-scmaglev-chay-tren-tuyen-duong-sat-leo-nui-doc-10-phan-tram",
+    "question": "Nếu tàu đệm từ siêu dẫn (SCMaglev) được triển khai chạy trên tuyến đường sắt leo núi có độ dốc 10%?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-10"
+    ],
+    "feasibilityCategory": "B",
+    "feasibilityLabelVi": "B · Vượt qua giới hạn trượt bánh 4% của tàu bánh sắt nhưng đòi hỏi cấp và tiêu tán hàng chục megawatt",
+    "hypothesisSummary": "Xây dựng tuyến tàu đệm từ siêu dẫn (SCMaglev) vượt qua đèo núi cao với độ dốc liên tục 10% (lên cao 100 m trên mỗi 1 km chiều dài tuyến), vận hành đoàn tàu 400 tấn ở tốc độ leo đèo 200 đến 300 km/h.",
+    "difficulty": "deep",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 13,
+    "epistemicStatus": "bounded_study",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Vì tàu đệm từ đẩy trực tiếp bằng từ trường của động cơ tuyến tính dọc máng đường ray nên hoàn toàn miễn nhiễm với hiện tượng trượt bánh ở độ dốc 10%?",
+        "verdictVi": "Đúng: lực đẩy điện từ không đi qua tiếp xúc ma sát bánh sắt lên mặt ray nên tàu vẫn bám leo thẳng dốc 10% ổn định ngay cả trong mưa tuyết.",
+        "isPlausible": true
+      },
+      {
+        "label": "Để kéo đoàn tàu 400 tấn leo dốc 10% ở vận tốc 200 km/h, trạm biến áp phải cấp riêng phần công suất thắng trọng lực lên tới ~22 MW (chưa tính cản gió)?",
+        "verdictVi": "Đúng: trọng lực kéo tụt tàu ngược xuống bằng 392,4 kN nhân với tốc độ 55,6 m/s cần tới 21,8 MW chỉ để nâng tàu lên cao mỗi giây.",
+        "isPlausible": true
+      },
+      {
+        "label": "Khi tàu đổ dốc 10% ở tốc độ 300 km/h mà lưới điện bị mất đột ngột, tàu sẽ tự dừng đứng yên ngay giữa dốc chỉ nhờ ma sát không khí?",
+        "verdictVi": "Sai: thành phần trọng lực trượt xuống dốc 10% là ~0,98 m/s² mạnh gấp nhiều lần lực cản khí động, buộc tàu phải hạ càng trượt khẩn cấp hoặc xả nhiệt hàng chục MW qua điện trở hãm.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Tuyến SCMaglev đoàn tàu 400 tấn leo và đổ dốc liên tục 10% (sin theta ~ 0,0995) ở vận tốc leo 200 km/h (55,6 m/s) hoặc 300 km/h (83,3 m/s)."
+      ],
+      "unchanged": [
+        "Gia tốc trọng trường g = 9,81 m/s², nguyên lý động cơ đồng bộ tuyến tính (LSM) gắn cuộn dây dọc thành máng đường dẫn và phanh tái sinh điện từ."
+      ],
+      "parameters": [
+        {
+          "name": "Giới hạn dốc tối đa tàu bánh sắt thông thường vs SCMaglev leo đèo",
+          "symbol": "grade_max",
+          "value": "~3,5 đến 4% vs >= 10%",
+          "unit": "độ dốc (%)",
+          "basis": "measured",
+          "uncertainty": "tàu bánh sắt cao tốc leo tối đa ~3,5 đến 4%; tàu hàng thường dưới 1,5 đến 2,5%",
+          "sourceId": "src-wi-51"
+        },
+        {
+          "name": "Lực kéo ngược trọng lực trên dốc 10% cho tàu 400 tấn",
+          "symbol": "F_gravity",
+          "value": "~392",
+          "unit": "kN",
+          "basis": "derived",
+          "uncertainty": "tương đương lực đẩy của khoảng 3 động cơ phản lực máy bay thân rộng chạy hết công suất",
+          "sourceId": "src-v12-05"
+        },
+        {
+          "name": "Công suất leo dốc riêng phần trọng lực ở 200 km/h vs 300 km/h",
+          "symbol": "P_climb",
+          "value": "21,8 vs 32,7",
+          "unit": "MW",
+          "basis": "derived",
+          "uncertainty": "cộng thêm lực cản khí động ~8 đến 18 MW tùy tốc độ",
+          "sourceId": "src-eia-electricity"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phân tích lực trên mặt phẳng nghiêng F_g = M * g * sin(theta)",
+      "Động cơ đồng bộ tuyến tính không tiếp xúc đẩy qua lực Lorentz giữa nam châm siêu dẫn và cuộn dây đường dẫn",
+      "Định luật bảo toàn năng lượng khi thu hồi hoặc tiêu tán thế năng hấp dẫn P = F_g * v"
+    ],
+    "shortAnswer": "Một đoàn tàu bánh sắt thông thường không thể leo nổi con dốc 10% vì diện tích tiếp xúc giữa bánh thép và ray thép nhỏ bằng đồng xu, chắc chắn sẽ quay trượt tại chỗ như ô tô đi trên băng. Ngược lại, tàu đệm từ siêu dẫn (SCMaglev) nâng lơ lửng hoàn toàn không chạm đường ray và tiến tới nhờ lực đẩy từ trường giữa cuộn dây đường dẫn với nam châm siêu dẫn trên tàu, nên về mặt bám dính nó có thể leo thẳng dốc 10% mà không cần đào hầm xoắn ốc.\n\nTuy nhiên, tàu đệm từ không thắng được định luật bảo toàn năng lượng: kéo 400 tấn leo dốc 10% ở 200 km/h đòi hỏi cấp thêm ~22 MW công suất điện chỉ để nâng đoàn tàu lên cao, và khi đổ dốc phải có hệ thống tiêu tán hàng chục megawatt nhiệt an toàn.",
+    "quickLayer": "Khả năng thoát khỏi rào cản ma sát thép-thép (vốn giới hạn tàu cao tốc bánh sắt ở độ dốc 3,5 đến 4%) giúp tuyến đệm từ leo dốc 10% tiết kiệm được hàng chục kilomet đường hầm xuyên núi tốn kém. Lực đẩy từ trường dọc máng dẫn hướng hoạt động y hệt một động cơ điện trải phẳng dài suốt triền núi.\n\nCái giá của đường dốc ngắn lại dồn hết lên lưới điện và hệ thống phanh: trạm biến áp ven núi phải liên tục bơm 30 đến 50 MW cho mỗi đoàn tàu đang leo dốc, còn khi tàu lao xuống dốc nếu mất điện lưới tiếp nhận phanh tái sinh, hàng chục megawatt động năng và thế năng phải được tiêu tán tức thì bằng cụm điện trở nhiệt khổng lồ hoặc càng trượt khẩn cấp.",
+    "exploreLayer": {
+      "intuition": "Tàu bánh sắt leo dốc giống như vận động viên chạy điền kinh đạp chân trên nền đá hoa cương trơn: hễ dốc quá đứng là giày trượt lùi. Còn tàu đệm từ giống chiếc thang máy nam châm khổng lồ nằm nghiêng: chính đường dẫn bên ngoài dùng từ trường kẹp kéo đoàn tàu đi lên bất chấp đường ray có trơn mưa tuyết hay không.\n\nDù vậy, trọng lực vẫn đòi đủ tiền điện cho từng mét độ cao bạn trèo lên, giống hệt thang máy kéo nặng khi tăng tốc lên tầng 100.",
+      "mechanism": "Trên dốc 10% (tan theta = 0,10, sin theta = 0,0995), thành phần trọng lực kéo tụt đoàn tàu 400 tấn hướng xuống dốc là F_g = 400.000 * 9,81 * 0,0995 = 390,4 kN. Nếu giữ tốc độ leo dốc 200 km/h (55,56 m/s), chỉ riêng phần công suất thắng trọng lực đã ngốn 21,7 MW; nếu muốn giữ tốc độ cao 300 km/h (83,33 m/s), công suất leo dốc vọt lên 32,5 MW cộng thêm ~14 MW thắng lực cản khí động thành hơn 46 MW cho một đoàn tàu đơn lẻ!\n\nNgoài ra, trên hệ SCMaglev Nhật Bản dùng đệm từ điện động (EDS), lực nâng lơ lửng chỉ xuất hiện đủ mạnh khi tốc độ vượt ~150 km/h; khi chạy chậm dưới 150 km/h giữa dốc cao, tàu phải hạ bánh cao su phụ chịu dốc bám phanh an toàn.",
+      "consequences": "Nếu mất điện lưới hoặc sụt áp một trạm biến áp lúc tàu đang đổ dốc 10%, việc dừng an toàn đoàn tàu không ma sát đòi hỏi hệ thống phanh tái sinh nối vào băng điện trở công suất lớn đặt dọc đường dẫn, kết hợp phanh khí động bật tấm cản trên nóc toa và bộ ván trượt hãm tiếp đất dự phòng.\n\nVề trải nghiệm hành khách, tàu chạy 200 km/h trên dốc 10% bay lên độ cao 5,55 m mỗi giây (nhanh ngang thang máy tòa nhà chọc trời), khiến tai hành khách bị ù áp suất liên tục nếu khoang tàu không điều áp kín như thân máy bay.",
+      "surprisingFinding": "Điều thú vị là tàu SCMaglev thực tế tại tuyến Chuo Shinkansen (Nhật Bản) khi đi qua dãy Alps Nhật Bản vẫn giới hạn độ dốc thiết kế khoảng 4% chứ không leo 10%, không phải vì từ trường không kéo nổi mà vì giữ tốc độ 500 km/h trên dốc 10% sẽ tiêu tốn công suất điện gần 90 MW cho một đoàn tàu và gây sốc áp suất tai nghiêm trọng!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Với độ dốc $10\\%$ ($\\tan\\theta = 0{,}10 \\implies \\sin\\theta = \\frac{0{,}10}{\\sqrt{1+0{,}01}} \\approx 0{,}0995$) và đoàn tàu $M = 400.000\\text{ kg}$:\n\n$$F_g = M g \\sin\\theta = 400.000\\times 9{,}81\\times 0{,}0995 \\approx 390{,}4\\text{ kN}$$\n\nCông suất cơ học thuần thắng trọng lực tại hai dải vận tốc leo đèo $v_1 = 200\\text{ km/h}$ ($55{,}56\\text{ m/s}$) và $v_2 = 300\\text{ km/h}$ ($83{,}33\\text{ m/s}$) là:\n\n$$P_{g, 200} = 390{,}4\\text{ kN}\\times 55{,}56\\text{ m/s} \\approx 21{,}69\\text{ MW}$$\n\n$$P_{g, 300} = 390{,}4\\text{ kN}\\times 83{,}33\\text{ m/s} \\approx 32{,}53\\text{ MW}$$\n\nỞ tốc độ $300\\text{ km/h}$, cộng thêm lực cản khí động đường dài $D_{\\text{aero}} \\approx 160\\text{ kN}$ ($P_{\\text{aero}} \\approx 13{,}3\\text{ MW}$) và chia hiệu suất động cơ tuyến tính $\\eta \\approx 0{,}85$, tổng công suất điện rút từ trạm biến áp đạt:\n\n$$P_{\\text{grid, 300}} = \\frac{32{,}53 + 13{,}33}{0{,}85} \\approx 53{,}9\\text{ MW}$$\n\nTốc độ thay đổi độ cao thẳng đứng là $v_z = v \\sin\\theta \\approx 5{,}53\\text{ m/s}$ ở $200\\text{ km/h}$, tương đương áp suất ngoài trời tụt $\\sim 0{,}66\\text{ hPa/giây}$, bắt buộc toa tàu phải điều áp kín khí như cabin tàu bay.",
+      "sensitivityAndEdgeCases": "Khi hai đoàn tàu cùng khối lượng đang chạy ngược chiều nhau (một tàu đổ dốc, một tàu leo dốc) trên cùng đoạn cấp điện biến tần, tới 70 đến 80% thế năng do tàu xuống dốc phát ra có thể bơm thẳng sang nuôi tàu đang leo dốc nếu tần số đồng bộ khớp nhau; nhưng nếu không có tàu leo dốc đúng lúc đó thì lưới điện cục bộ hoặc ắc quy ven núi phải hứng trọn xung 25 đến 30 MW.",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng đệm từ leo dốc 6 đến 10% ở dải tốc độ chuyên dụng leo đèo 120 đến 180 km/h với khoang điều áp kín): Giữ công suất trạm biến áp dưới 20 đến 25 MW mà vẫn cắt giảm được hơn một nửa chiều dài đường hầm xuyên núi.",
+        "Kịch bản B (Đào hầm đáy núi giữ độ dốc thoải dưới 4% cho tuyến siêu tốc 450 đến 500 km/h): Tốn chi phí đào hầm ban đầu lớn nhưng vận hành trơn tru không giật tốc độ, không ù tai hành khách và tiết kiệm điện kéo đỉnh."
+      ],
+      "limitations": "Mô hình chưa tính đến tải dòng xoáy từ trường (magnetic drag) của hệ thống nâng cảm ứng mặt bên trên tuyến SCMaglev khi vận tốc giảm xuống ngưỡng chuyển đổi từ nâng bánh cao su sang lơ lửng hoàn toàn."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-049",
+      "title": "Tính lực kéo trọng lực, công suất leo dốc 10% và tốc độ đổi áp suất tai trên tàu SCMaglev",
+      "modelType": "newtonian",
+      "formulaLatex": "F_g = M g \\sin\\theta \\quad ; \\quad P_{\\text{grid}} = \\frac{F_g v + P_{\\text{aero}}}{\\eta}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính lực trọng lực kéo lùi đoàn tàu 400 tấn trên dốc 10% (sin theta = 0,0995)",
+          "expression": "F_g = 400000 * 9,81 * 0,0995",
+          "result": "~390,4 kN (~39,8 tấn lực kéo ngược xuống dốc)",
+          "note": "Vượt ngưỡng bám dính thép trên thép của tàu bánh sắt khi trời ẩm hoặc dốc dài"
+        },
+        {
+          "label": "Bước 2: Tính công suất thắng trọng lực riêng ở 200 km/h và tổng điện năng lưới ở 300 km/h",
+          "expression": "P_g200 = 390,4 * 55,56 ; P_300 = (390,4*83,33 + 13300) / 0,85",
+          "result": "21,7 MW riêng leo dốc ở 200 km/h; ~53,9 MW tổng lưới ở 300 km/h",
+          "note": "Một đoàn tàu leo đèo tiêu thụ điện ngang một thị trấn vài chục nghìn dân"
+        },
+        {
+          "label": "Bước 3: Kiểm tra tốc độ lên cao và biến thiên áp suất không khí ngoài toa ở 200 km/h",
+          "expression": "v_z = 55,56 * 0,0995 ; dP/dt = -12 * v_z",
+          "result": "Bay lên 5,53 m/s -> áp suất tụt ~0,66 hPa/giây (ngang thang máy siêu tốc)",
+          "note": "Nếu không bịt kín điều áp toa tàu, hành khách sẽ ù tai nặng khi vượt đèo"
+        }
+      ],
+      "uncertaintyRange": "Công suất cản khí động tăng vọt gấp đôi khi đoàn tàu chạy vào hầm núi hẹp vì hiệu ứng piston nén khí trước mũi tàu.",
+      "independentCheck": "Kiểm chứng kỹ thuật Chuo Shinkansen SCMaglev (JR Central): tuyến Yamanashi thử nghiệm và tuyến Tokyo-Nagoya chọn dốc cực đại 4% cho vận hành 500 km/h nhằm cân bằng công suất trạm biến tần mặt đất và tiện nghi áp suất tai hành khách."
+    },
+    "heroAssetId": "tech-lhc-cern-tunnel",
+    "visualAssetIds": [
+      "tech-lhc-cern-tunnel",
+      "diag-wi-082-freight-energy-intensity"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-12",
+        "relation": "explains_mechanism",
+        "noteVi": "Ôn lại nguyên lý từ trường quay và lực điện từ trong động cơ tuyến tính không tiếp xúc."
+      },
+      {
+        "lessonId": "les-22-21",
+        "relation": "applies_principle",
+        "noteVi": "Tìm hiểu cơ chế phanh tái sinh điện từ thu hồi thế năng khi đoàn tàu xuống dốc."
+      },
+      {
+        "lessonId": "les-02-07",
+        "relation": "prerequisite_foundation",
+        "noteVi": "Liên hệ đặc tính vật liệu siêu dẫn tạo từ trường cực mạnh không tổn hao điện trở."
+      }
+    ],
+    "aliases": [
+      "tau dem tu scmaglev leo nui doc 10 phan tram",
+      "cong suat tau maglev leo deo",
+      "phanh tai sinh maglev"
+    ],
+    "tags": [
+      "tàu đệm từ",
+      "SCMaglev",
+      "leo dốc",
+      "động cơ tuyến tính"
+    ],
+    "claimIds": [
+      "clm-wi-22-049-a",
+      "clm-wi-22-049-b"
+    ],
+    "sourceIds": [
+      "src-wi-70",
+      "src-eia-electricity",
+      "src-v12-05"
+    ],
+    "cautionNotice": "Cảnh báo kỹ thuật vận hành: Nếu mất kết nối lưới điện khi tàu đệm từ đổ dốc 10%, thiếu ma sát bánh thường buộc hệ thống phải kích hoạt ngay điện trở tiêu tán hàng chục megawatt và càng trượt khẩn cấp để ngăn tàu trượt mất kiểm soát.",
+    "lastReviewedDate": "2026-12-06"
+  },
+  {
+    "schemaVersion": "1.0.0",
+    "id": "wi-22-050",
+    "slug": "neu-do-thi-qua-song-lon-xay-mang-luoi-cap-treo-do-thi-thay-cau-duong-bo",
+    "question": "Nếu các đô thị ngăn cách bởi sông lớn xây mạng lưới cáp treo đô thị tốc độ cao thay cho cầu đường bộ?",
+    "groupId": "wig-22",
+    "primaryDomainId": "dom-22",
+    "secondaryDomainIds": [
+      "dom-02",
+      "dom-11"
+    ],
+    "feasibilityCategory": "A",
+    "feasibilityLabelVi": "A · Giải pháp thực tế thành công tại La Paz và Medellin nhưng giới hạn công suất ~6.000 người/giờ",
+    "hypothesisSummary": "Xây dựng mạng lưới cáp treo ba dây (3S gondola) bắc qua sông rộng 1.000 m nối hai bờ đại đô thị thay cho đầu tư cầu dây văng nhiều làn xe cơ giới.",
+    "difficulty": "mechanism",
+    "readingMinutesQuick": 2,
+    "readingMinutesExplore": 6,
+    "readingMinutesDeep": 12,
+    "epistemicStatus": "established",
+    "verificationStatus": "cross_checked",
+    "revision": "1.2.0",
+    "predictions": [
+      {
+        "label": "Cáp treo đô thị dùng các trụ tháp mảnh, vượt sông với chi phí chỉ bằng một phần nhỏ cầu dây văng và tiết kiệm điện nhờ đối trọng giữa chiều đi và chiều về?",
+        "verdictVi": "Đúng: các cabin đi về đối xứng cân bằng trọng lượng dây cáp và vỏ cabin, còn trụ tháp không cần bệ dẫn dài hàng cây số chiếm đất đô thị.",
+        "isPlausible": true
+      },
+      {
+        "label": "Ngay cả hệ thống cáp treo đô thị ba dây hiện đại nhất cũng chỉ chở tối đa khoảng 5.000 đến 6.000 hành khách mỗi giờ mỗi chiều, kém xa tuyến metro hay cầu đa làn?",
+        "verdictVi": "Đúng: một tuyến metro nặng chở 40.000 đến 80.000 khách/giờ/chiều, cao gấp 7 đến 13 lần trần lưu lượng vật lý của cabin cáp treo.",
+        "isPlausible": true
+      },
+      {
+        "label": "Cáp treo đô thị có thể chở cả xe cứu hỏa, xe tải container hạng nặng qua sông nhanh hơn cầu đường bộ và không bị ảnh hưởng bởi gió bão cấp 12?",
+        "verdictVi": "Sai: cáp treo chỉ chở người đi bộ hoặc xe đạp gọn nhẹ và bắt buộc phải tạm dừng hoạt động khi gió giật ngang vượt ngưỡng 70 đến 100 km/h.",
+        "isPlausible": false
+      }
+    ],
+    "assumptions": {
+      "changed": [
+        "Thay thế cầu đường bộ vượt sông rộng 1.000 m bằng tuyến cáp treo ba dây 3S tốc độ cao (8 m/s ~ 28,8 km/h, cabin 30 khách cách nhau 18 giây)."
+      ],
+      "unchanged": [
+        "Thời gian vượt sông ~2 phút, yêu cầu tĩnh không thông thuyền sông lớn và ngưỡng giới hạn gió giật an toàn của cáp treo đô thị."
+      ],
+      "parameters": [
+        {
+          "name": "Lưu lượng tối đa một chiều tuyến cáp treo 3S (cabin 30 khách / 18 s)",
+          "symbol": "Q_max",
+          "value": "6.000",
+          "unit": "khách/giờ/chiều",
+          "basis": "derived",
+          "uncertainty": "cáp treo 1 dây thông thường chỉ đạt ~2.500 đến 4.000 khách/giờ/chiều",
+          "sourceId": "src-wi-51"
+        },
+        {
+          "name": "So sánh với năng lực vận chuyển tuyến Metro nặng vs Cầu 4 làn xe",
+          "symbol": "Q_metro",
+          "value": "40.000 đến 70.000",
+          "unit": "khách/giờ/chiều",
+          "basis": "statistical",
+          "uncertainty": "cáp treo chỉ đạt khoảng 10 đến 15% năng lực một tuyến tàu điện ngầm",
+          "sourceId": "src-wi-51"
+        },
+        {
+          "name": "Ngưỡng gió ngang phải tạm ngưng vận hành (1 dây vs 3 dây 3S)",
+          "symbol": "v_wind_stop",
+          "value": "~70 vs ~100",
+          "unit": "km/h",
+          "basis": "measured",
+          "uncertainty": "khi vượt ngưỡng gió bão, toàn bộ hành khách phải được rút khỏi cáp về ga",
+          "sourceId": "src-v12-05"
+        }
+      ]
+    },
+    "physicalLaws": [
+      "Phương trình lưu lượng rời rạc Q = (3.600 / t_headway) * N_cabin",
+      "Nguyên lý đối trọng cân bằng năng lượng vòng lặp kín (chỉ thắng ma sát và chênh tải người)",
+      "Độ ổn định con lắc cabin dưới tác dụng của gió giật ngang trên nhịp cáp dài"
+    ],
+    "shortAnswer": "Nếu không cần chạy ô tô hay xe tải qua sông, mạng lưới cáp treo đô thị mang lại lợi thế ngoạn mục về hạ tầng: chỉ cần dựng 2 đến 3 trụ tháp nhỏ gọn bên bờ, chi phí xây dựng chỉ bằng khoảng 1/5 đến 1/10 một cây cầu dây văng đồ sộ, lại không phải giải tỏa đất làm đường dẫn dài hàng trăm mét.\n\nNhờ chiều đi và chiều về treo đối trọng lẫn nhau, cáp treo tiêu thụ điện rất ít. Tuy nhiên, nó không thể thay thế hoàn toàn cầu đường bộ hay metro ở trục chính đô thị lớn vì công suất trần chỉ đạt ~6.000 người/giờ/chiều, không chở được hàng hóa hay xe cấp cứu và phải ngừng chạy khi bão lớn.",
+    "quickLayer": "Trong cáp treo đô thị hiện đại, các cabin được ngắt kẹp khỏi dây kéo khi vào ga để chạy chậm rãi cho người khuyết tật hay xe nôi bước lên xuống êm ái, rồi kẹp lại vào dây cáp tăng tốc lên 6 đến 8 m/s (22 đến 29 km/h). Với khoảng cách mỗi 18 giây một cabin 30 người, tuyến đạt lưu lượng tối đa 6.000 khách/giờ/chiều, tương đương một tuyến xe buýt nhanh BRT.\n\nVì không chạy động cơ riêng trên từng cabin mà kéo chung bằng vòng cáp kín có đối trọng hai chiều, công suất điện chủ yếu để bù ma sát puly và phần chênh lệch người giữa hai chiều giờ cao điểm. Điểm nghẽn lớn nhất là độ nhạy trước bão nhiệt đới và nhu cầu vận chuyển hàng hóa, xe cứu hỏa qua sông.",
+    "exploreLayer": {
+      "intuition": "Hãy tưởng tượng cáp treo qua sông giống như một băng chuyền thang cuốn lơ lửng trên không chạy liên tục không bao giờ gặp đèn đỏ hay tắc đường.\n\nNhưng giống như chiếc thang cuốn có kích thước khoang giới hạn, bạn dễ dàng chở hàng nghìn người đi làm mỗi giờ từ bờ này sang bờ kia mà tốn rất ít đất mặt bằng, song không thể đưa xe tải hay xe cứu thương chạy lên đó được.",
+      "mechanism": "Tính toán lưu lượng băng thông cơ học cho thấy Q = (3.600 / Delta_t) * C. Nếu rút ngắn giãn cách cabin Delta_t xuống quá 12 đến 15 giây, hành khách không kịp lên xuống ga và khoảng cách kẹp an toàn trên dây cáp bị vi phạm; nếu tăng sức chứa cabin C lên 100 người kiểu xe điện treo hai dây qua lại (aerial tramway), thời gian chờ đợi lại kéo dài thành 5 đến 10 phút khiến công suất giờ thậm chí giảm xuống còn ~1.500 khách/giờ.\n\nDo đó hệ ba dây 3S (hai dây tải đứng yên chịu lực nặng + một dây kéo) là điểm tối ưu vật lý hiện tại: nó chịu gió ngang tốt tới ~100 km/h nhờ độ cứng hai dây dẫn và đạt 5.000 đến 6.000 khách/giờ/chiều.",
+      "consequences": "Thực tế tại La Paz (Bolivia) và Medellin (Colombia), hệ thống cáp treo Mi Teleferico với hơn 30 km tuyến đã biến khu vực đồi dốc sông sâu bị cô lập thành mạng lưới giao thông sạch chạy đúng giờ từng giây.\n\nTuy vậy, ở các đại đô thị đồng bằng nằm trên vành đai bão lớn hoặc cần lưu thông hàng hóa liên tục, cáp treo chỉ phát huy vai trò tuyến nhánh gom khách (feeder) nối với cầu đường bộ và mạng metro chứ không thể thay thế toàn diện trục xương sống cầu vượt sông.",
+      "surprisingFinding": "Vì cabin chạy liên tục mỗi 15 đến 18 giây không cần chờ đèn tín hiệu, thời gian chờ trung bình của người đi cáp treo chỉ dưới 10 giây, giúp hành trình ngắn qua sông rộng 1 km đôi khi nhanh hơn cả việc đi ô tô qua cầu đường bộ giờ cao điểm bị ùn tắc ở đầu cầu dẫn!"
+    },
+    "deepLayer": {
+      "modelAndDerivations": "Tính năng lực thông qua cực đại của một tuyến cáp treo 3S vượt sông chiều dài $L_{\\text{span}} = 1.000\\text{ m}$ với vận tốc $v = 8{,}0\\text{ m/s}$, sức chứa $C = 30\\text{ người/cabin}$ và giãn cách tối thiểu $\\Delta t = 18\\text{ s}$:\n\n$$Q_{\\max} = \\frac{3.600}{\\Delta t}\\times C = \\frac{3.600}{18}\\times 30 = 6.000\\text{ khách/giờ/chiều}$$\n\nThời gian vượt qua sông dài $1.000\\text{ m}$ chỉ mất $t_{\\text{cross}} = \\frac{1.000}{8{,}0} = 125\\text{ s} \\approx 2{,}1\\text{ phút}$ (tổng số cabin trên mỗi chiều dài dây là $7\\text{ cabin}$).\n\nXét cân bằng công suất điện cơ khi giờ cao điểm sáng có $\\Delta N = 210\\text{ khách}$ đi hướng vào trung tâm nhiều hơn hướng ngược lại ($m_p = 70\\text{ kg/người} \\implies \\Delta M = 14{,}7\\text{ tấn}$), nhưng tuyến qua sông bằng phẳng ($\\Delta h = 0$) nên thế năng ròng bằng $0$! Động cơ tại ga chỉ cần thắng ma sát puly ($F_{\\text{fric}} \\approx 1\\%\\text{ tổng tải }200\\text{ tấn} \\approx 20\\text{ kN}$) và lực cản gió cabin ($\\sim 10\\text{ kN}$):\n\n$$P_{\\text{drive}} = \\frac{(F_{\\text{fric}} + F_{\\text{wind}})\\,v}{\\eta} = \\frac{30.000\\times 8{,}0}{0{,}85} \\approx 282\\text{ kW}$$\n\nTức toàn bộ hệ thống chở $6.000\\text{ khách/giờ}$ vượt sông tốn chỉ $\\sim 47\\text{ Wh/hành khách}$ (ít hơn hàng chục lần xe ô tô cá nhân!).",
+      "sensitivityAndEdgeCases": "Khi gặp gió giật ngang $v_w = 25\\text{ m/s}$ ($90\\text{ km/h}$), áp lực gió ngang $q_w = \\frac{1}{2}\\rho v_w^2 \\approx 383\\text{ Pa}$ đập lên mặt bên $6\\text{ m}^2$ của cabin tạo lực đẩy ngang $\\sim 2{,}3\\text{ kN}$, làm cabin cáp 1 dây bị lắc nghiêng nguy hiểm có thể va vào trụ tháp lúc đi qua gối đỡ, đòi hỏi hệ 3S khóa kẹp chắc chắn mới duy trì chạy được tới $100\\text{ km/h}$.",
+      "alternativeScenarios": [
+        "Kịch bản A (Dùng mạng cáp treo 3S làm tuyến nhánh giao thông công cộng thuần hành khách bổ trợ cho các cây cầu đường bộ hiện hữu): Tối ưu chi phí giải phóng mặt bằng và giảm tải kẹt xe cá nhân qua cầu vào giờ cao điểm.",
+        "Kịch bản B (Kết hợp hầm vượt sông cho xe cứu hỏa, hàng hóa và tuyến metro cho trục 50.000 khách/giờ, còn cáp treo 3S nối các khu dân cư ven bờ thiếu cầu gần): Phân tầng hạ tầng đúng thế mạnh lưu lượng và khả năng chịu bão của từng loại hình."
+      ],
+      "limitations": "Mô hình giả định mặt bằng sông bằng phẳng $Delta h = 0$ và bỏ qua chi phí điện điều hòa bên trong từng cabin (phải tích điện qua thanh dẫn tại ga hoặc tụ điện siêu nạp trên nóc cabin ở xứ nhiệt đới nắng nóng)."
+    },
+    "calculationBlock": {
+      "id": "calc-wi-22-050",
+      "title": "Tính lưu lượng khách tối đa và mức tiêu thụ điện cực thấp của cáp treo 3S vượt sông 1.000 m",
+      "modelType": "fermi",
+      "formulaLatex": "Q_{\\max} = \\frac{3.600}{\\Delta t} C \\quad ; \\quad P_{\\text{drive}} = \\frac{(F_{\\text{fric}} + F_{\\text{wind}}) v}{\\eta}",
+      "steps": [
+        {
+          "label": "Bước 1: Tính lưu lượng vận chuyển tối đa một chiều của tuyến 3S (30 khách / 18 giây)",
+          "expression": "Q_max = (3600 / 18) * 30",
+          "result": "6.000 hành khách/giờ/chiều (~10 đến 15% công suất một tuyến metro)",
+          "note": "Thời gian vượt sông 1.000 m ở vận tốc 8 m/s chỉ mất ~2,1 phút"
+        },
+        {
+          "label": "Bước 2: Tính công suất điện kéo toàn tuyến vượt sông bằng phẳng nhờ đối trọng hai chiều",
+          "expression": "P_drive = (20000 + 10000) * 8,0 / 0,85",
+          "result": "~282 kW cho cả tuyến chở 6.000 khách/giờ (~47 Wh mỗi lượt qua sông)",
+          "note": "Tiêu hao năng lượng thấp hơn xe máy hay ô tô cá nhân hàng chục lần"
+        },
+        {
+          "label": "Bước 3: Đánh giá áp lực gió ngang ở ngưỡng 90 km/h (25 m/s) lên mặt hông cabin 6 m²",
+          "expression": "F_wind_side = 0,5 * 1,225 * 25^2 * 6 * 1,0",
+          "result": "~2,3 kN đẩy lệch ngang cabin khi qua trụ tháp",
+          "note": "Buộc hệ 1 dây phải ngưng chạy từ ~70 km/h và hệ 3S ngưng chạy quanh ~100 km/h"
+        }
+      ],
+      "uncertaintyRange": "Công suất hành khách thực tế giờ cao điểm đạt 75 đến 90% công suất thiết kế do thời gian lên xuống của hành khách mang hành lý hoặc xe lăn.",
+      "independentCheck": "Kiểm chứng thực tế vận hành đô thị: mạng lưới Mi Teleferico (La Paz, Bolivia) vận hành hơn 10 tuyến cáp treo đô thị phục vụ trên 300.000 lượt khách/ngày với độ tin cậy 99% và chi phí vốn chỉ bằng khoảng 15 đến 20% tuyến đường sắt trên cao tương đương."
+    },
+    "heroAssetId": "eng-cable-stayed-bridge",
+    "visualAssetIds": [
+      "eng-cable-stayed-bridge",
+      "diag-wi-082-freight-energy-intensity"
+    ],
+    "videoIds": [],
+    "knowledgeLinks": [
+      {
+        "lessonId": "les-22-05",
+        "relation": "contrasts_case",
+        "noteVi": "So sánh công nghệ cáp treo vượt chướng ngại với cầu dây văng truyền thống."
+      },
+      {
+        "lessonId": "les-22-12",
+        "relation": "applies_principle",
+        "noteVi": "Ôn lại hiệu suất truyền động của động cơ điện kéo hệ thống cáp tuần hoàn tại ga."
+      },
+      {
+        "lessonId": "les-11-10",
+        "relation": "analogous_hypothesis",
+        "noteVi": "Đánh giá mức tiêu thụ năng lượng giao thông công cộng sạch trên mỗi hành khách."
+      }
+    ],
+    "aliases": [
+      "cap treo do thi vuot song thay cau",
+      "cap treo 3s cong suat 6000 nguoi gio",
+      "mi teleferico la paz"
+    ],
+    "tags": [
+      "cáp treo đô thị",
+      "giao thông công cộng",
+      "đối trọng",
+      "lưu lượng hành khách"
+    ],
+    "claimIds": [
+      "clm-wi-22-050-a",
+      "clm-wi-22-050-b"
+    ],
+    "sourceIds": [
+      "src-wi-51",
+      "src-v12-05",
+      "src-eia-electricity"
+    ],
+    "cautionNotice": "Cảnh báo an toàn giao thông trên cao: Cáp treo đô thị không thể chở xe cứu hỏa, cứu thương hay hàng hóa nặng và phải dừng toàn tuyến để sơ tán hành khách khi gió giật vượt ngưỡng 70 đến 100 km/h.",
+    "lastReviewedDate": "2026-12-06"
+  }
+]
