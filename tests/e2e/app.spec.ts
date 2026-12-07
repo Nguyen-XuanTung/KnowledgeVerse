@@ -12,10 +12,10 @@ test.describe('KnowledgeVerse End-to-End Acceptance', () => {
     });
 
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Hôm nay khám phá gì?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mỗi ngày, hiểu thêm một chút về thế giới.' })).toBeVisible();
 
-    await page.getByRole('button', { name: '5 phút', exact: true }).click();
-    await expect(page.getByRole('button', { name: '5 phút', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Đọc nhanh 2 phút' }).click();
+    await expect(page.getByRole('button', { name: 'Đọc nhanh 2 phút' })).toHaveAttribute('aria-pressed', 'true');
 
     // Open Rayleigh Sky lesson directly
     await page.goto('/lesson/les-02-01');
@@ -134,7 +134,7 @@ test.describe('KnowledgeVerse End-to-End Acceptance', () => {
     // Dark mode toggle & Settings backup export + import round-trip
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/settings');
-    await page.getByRole('button', { name: 'Nền tối' }).click();
+    await page.getByRole('button', { name: 'Tối Mực sâu' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
     const [download] = await Promise.all([

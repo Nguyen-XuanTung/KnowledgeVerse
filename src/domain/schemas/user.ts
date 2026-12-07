@@ -10,6 +10,8 @@ export const MasteryStageSchema = z.enum([
 ]);
 
 export const ContentItemTypeSchema = z.enum([
+  'story',
+  'anthology',
   'lesson',
   'deep_dive',
   'what_if',
@@ -74,7 +76,15 @@ export const UserCollectionSchema = z.object({
 
 export const BookmarkEntrySchema = z.object({
   id: z.string().min(2).max(120),
-  kind: z.enum(['lesson', 'what_if', 'video', 'question', 'myth', 'big_question']),
+  kind: z.enum(['story', 'anthology', 'lesson', 'what_if', 'video', 'question', 'myth', 'big_question']),
+  updatedAt: z.string().max(40),
+});
+
+export const AudioStateEntrySchema = z.object({
+  storyId: z.string().min(3).max(120),
+  chunkIndex: z.number().int().min(0).max(5000),
+  totalChunks: z.number().int().min(1).max(5000),
+  rate: z.number().min(0.6).max(2.5),
   updatedAt: z.string().max(40),
 });
 
@@ -95,7 +105,7 @@ export const QuizAttemptEntrySchema = z.object({
 });
 
 export const UserPreferencesSchema = z.object({
-  theme: z.enum(['system', 'light', 'dark']),
+  theme: z.enum(['system', 'light', 'paper', 'dark']),
   fontSize: z.enum(['sm', 'md', 'lg', 'xl']),
   srsEnabled: z.boolean(),
   dailyMinutes: z.union([
@@ -112,6 +122,9 @@ export const UserPreferencesSchema = z.object({
   autoMarkRead: z.boolean().optional(),
   readerSurface: z.enum(['default', 'sepia']).optional(),
   readerWidth: z.enum(['standard', 'wide']).optional(),
+  readerFontFamily: z.enum(['editorial_serif', 'book_serif', 'sans']).optional(),
+  readerLineHeight: z.enum(['compact', 'comfortable', 'airy']).optional(),
+  audioRate: z.number().min(0.7).max(2.0).optional(),
   zenMode: z.boolean().optional(),
   randomFilterMode: z.string().max(40).optional(),
   allowRevisitRead: z.boolean().optional(),
@@ -120,7 +133,7 @@ export const UserPreferencesSchema = z.object({
 });
 
 export const UserBackupBundleSchema = z.object({
-  backupVersion: z.enum(['1.0.0', '1.1.0']),
+  backupVersion: z.enum(['1.0.0', '1.1.0', '2.0.0']),
   exportedAt: z.string().max(40),
   preferences: UserPreferencesSchema,
   progress: z.array(LessonProgressSchema).max(10000),
@@ -131,7 +144,10 @@ export const UserBackupBundleSchema = z.object({
   watchLaterVideoIds: z.array(z.string().max(40)).max(5000),
   watchedVideoIds: z.array(z.string().max(40)).max(5000),
   quizAttempts: z.array(QuizAttemptEntrySchema).max(50000).default([]),
+  audioStates: z.array(AudioStateEntrySchema).max(5000).default([]),
 });
+
+export type AudioStateEntry = z.infer<typeof AudioStateEntrySchema>;
 
 export type MasteryStage = z.infer<typeof MasteryStageSchema>;
 export type QuizAttemptEntry = z.infer<typeof QuizAttemptEntrySchema>;

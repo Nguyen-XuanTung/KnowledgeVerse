@@ -16,7 +16,7 @@ test.describe('What If? Hub, Reader, Reading State & Responsive Accessibility', 
     });
 
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { name: 'Hôm nay khám phá gì?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mỗi ngày, hiểu thêm một chút về thế giới.' })).toBeVisible();
 
     await page.goto('/what-if');
     await expect(page.getByRole('heading', { name: 'Nếu như... (What If?)' })).toBeVisible();
@@ -144,7 +144,8 @@ test.describe('What If? Hub, Reader, Reading State & Responsive Accessibility', 
     const hubAxe = await new AxeBuilder({ page }).analyze();
     expect(hubAxe.violations).toEqual([]);
 
-    await page.getByRole('button', { name: /Chuyển sang giao diện tối/i }).click();
+    await page.getByRole('button', { name: /Chuyển sang giao diện Giấy ấm/i }).click();
+    await page.getByRole('button', { name: /Chuyển sang giao diện Tối/i }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
     await page.goto(FLAGSHIP_URL);

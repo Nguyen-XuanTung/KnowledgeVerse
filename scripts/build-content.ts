@@ -4,6 +4,7 @@ import path from 'node:path';
 import { SIMULATION_CATALOG } from '../src/simulations/catalog.ts';
 import { loadCorpus, ROOT_DIR } from './lib/contentLoader.ts';
 import { computeCanonicalStats } from './lib/corpusStats.ts';
+import { loadV2Data } from './validate-v2.ts';
 
 function removeDiacritics(input: string): string {
   return input
@@ -298,10 +299,89 @@ function main() {
     ),
   }));
 
-  const searchDocs = [...coreSearchDocs, ...whatIfSearchDocs];
+  // Build KnowledgeVerse 2.0 sharded bundles & search docs
+  const v2 = loadV2Data();
+  const publishedV2Stories = v2.stories.filter(
+    (s) => s.editorialStatus === 'published' && s.verificationStatus === 'verified',
+  );
+  const v2Dir = path.join(outDir, 'v2');
+  const v2SummaryList = publishedV2Stories.map((s) => ({
+    id: s.id,
+    slug: s.slug,
+    title: s.title,
+    dek: s.dek,
+    categoryId: s.categoryId,
+    topics: s.topics,
+    searchTags: s.searchTags,
+    format: s.format,
+    readingMinutes: s.readingMinutes,
+    wordCount: s.wordCount,
+    heroAssetId: s.heroAssetId,
+    anthologyIds: s.anthologyIds,
+    hasSimulation: s.blocks.some((b) => b.type === 'simulation'),
+    totalScore: s.review.totalScore,
+    updatedAt: s.updatedAt,
+    legacyOriginId: s.legacyOriginId,
+  }));
 
-  // Emit sharded search index for fast streaming + maintain unified fallback for benchmarks
+  writeJson(path.join(v2Dir, 'index.json'), {
+    version: '2.0.0',
+    categories: v2.categories,
+    stories: v2SummaryList,
+    anthologies: v2.anthologies,
+  });
+
+  writeJson(path.join(v2Dir, 'anthologies.json'), v2.anthologies);
+
+  for (const cat of v2.categories) {
+    const catStories = publishedV2Stories.filter((s) => s.categoryId === cat.id);
+    writeJson(path.join(v2Dir, 'categories', `${cat.id}.json`), {
+      category: cat,
+      stories: catStories,
+    });
+  }
+
+  const v2SearchDocs = [
+    ...publishedV2Stories.map((s) => {
+      const proseSnippet = s.blocks
+        .filter((b) => b.type === 'paragraph' || b.type === 'callout')
+        .map((b) => (b as { text: string }).text)
+        .join(' ');
+      return {
+        id: s.id,
+        kind: 'story' as const,
+        title: s.title,
+        titleNorm: removeDiacritics(s.title),
+        domainId: '',
+        categoryId: s.categoryId,
+        route: `/story/${s.slug}`,
+        snippet: s.dek,
+        keywords: removeDiacritics(
+          [s.title, s.dek, ...s.topics, ...s.searchTags, proseSnippet.slice(0, 600)].join(' '),
+        ),
+      };
+    }),
+    ...v2.anthologies.map((a) => ({
+      id: a.id,
+      kind: 'anthology' as const,
+      title: a.title,
+      titleNorm: removeDiacritics(a.title),
+      domainId: '',
+      route: `/anthology/${a.slug}`,
+      snippet: a.subtitle,
+      keywords: removeDiacritics([a.title, a.subtitle, a.editorialIntro].join(' ')),
+    })),
+  ];
+
+  const searchDocs = [...v2SearchDocs, ...coreSearchDocs, ...whatIfSearchDocs];
+
+  // Emit sharded search index for fast streaming (v2 first) + maintain unified fallback
   const shardPaths: string[] = [];
+  if (v2SearchDocs.length > 0) {
+    const v2ShardRel = '/content/search/v2-1.json';
+    writeJson(path.join(outDir, 'search', 'v2-1.json'), v2SearchDocs);
+    shardPaths.push(v2ShardRel);
+  }
   const CORE_SHARD_SIZE = 700;
   for (let i = 0; i < coreSearchDocs.length; i += CORE_SHARD_SIZE) {
     const idx = Math.floor(i / CORE_SHARD_SIZE) + 1;
@@ -327,6 +407,8 @@ function main() {
     .createHash('sha256')
     .update(
       JSON.stringify({
+        v2Stories: publishedV2Stories.map((s) => `${s.id}:${s.version}:${s.updatedAt}`),
+        v2Anthologies: v2.anthologies.map((a) => `${a.id}:${a.storyIds.length}`),
         lessons: stats.publishedLessons,
         whatIf: stats.whatIfPublished,
         assets: stats.assetsPublished,
@@ -342,10 +424,14 @@ function main() {
     .slice(0, 12);
 
   writeJson(path.join(ROOT_DIR, 'public', 'version.json'), {
-    appVersion: '1.3.0',
+    appVersion: '2.0.0',
     contentVersion: contentHash,
     builtAt: new Date().toISOString(),
     stats: {
+      v2Stories: publishedV2Stories.length,
+      v2Anthologies: v2.anthologies.length,
+      v2Categories: v2.categories.length,
+      v2BacklogTopics: v2.backlog.items.length,
       lessons: stats.publishedLessons,
       discoveryLessons: stats.publishedDiscoveryLessons,
       deepDives: stats.publishedDeepDives,
@@ -360,7 +446,7 @@ function main() {
   });
 
   console.log(
-    `Built public/content/: ${publishedLessons.length} core lessons + ${publishedWhatIf.length} What If? across ${corpus.domains.length} domains & ${corpus.whatIfGroups.length} groups, ${searchDocs.length} search documents (${shardPaths.length} shards), ${publishedAssets.length} assets (version ${contentHash}).`,
+    `Built public/content/: ${publishedV2Stories.length} v2 stories across ${v2.categories.length} categories & ${v2.anthologies.length} anthologies + ${publishedLessons.length} v1 lessons + ${publishedWhatIf.length} v1 What If?, ${searchDocs.length} search documents (${shardPaths.length} shards), version ${contentHash}.`,
   );
 }
 

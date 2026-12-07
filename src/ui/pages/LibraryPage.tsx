@@ -3,9 +3,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { computeReadingOverviewStats, resolveReadingStatus } from '../../domain/reading/readingStateEngine.ts';
 import type { LessonSummary } from '../../domain/recommendation/discoveryEngine.ts';
-import type { EditorialCollection, LessonProgress, UserCollection, UserNote } from '../../domain/schemas/index.ts';
+import type { AnthologyV2, EditorialCollection, LessonProgress, UserCollection, UserNote } from '../../domain/schemas/index.ts';
 import { stripVietnameseDiacritics } from '../../domain/search/searchEngine.ts';
-import { contentClient, type WhatIfSummary } from '../../infrastructure/contentClient.ts';
+import { contentClient, type StoryV2Summary, type WhatIfSummary } from '../../infrastructure/contentClient.ts';
 import {
   clearPersonalizationHistory,
   ensureDefaultLocalState,
@@ -24,7 +24,7 @@ import { markReadManual, markUnreadManual, toggleContentReadAgain } from '../../
 import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
 
 type LibTab = 'in_progress' | 'bookmarks' | 'read' | 'read_again' | 'collections' | 'notes' | 'history' | 'offline';
-type KindFilter = 'all' | 'lesson' | 'what_if' | 'video';
+type KindFilter = 'all' | 'story' | 'anthology' | 'lesson' | 'what_if' | 'video';
 type SortKey = 'recent' | 'title' | 'duration';
 
 export function LibraryPage() {
@@ -43,6 +43,8 @@ export function LibraryPage() {
   const [storageEst, setStorageEst] = useState<{ usageBytes: number; quotaBytes: number }>({ usageBytes: 0, quotaBytes: 0 });
   const [lessons, setLessons] = useState<LessonSummary[]>([]);
   const [whatIfArticles, setWhatIfArticles] = useState<WhatIfSummary[]>([]);
+  const [v2Stories, setV2Stories] = useState<StoryV2Summary[]>([]);
+  const [v2Anthologies, setV2Anthologies] = useState<AnthologyV2[]>([]);
   const [hideStats, setHideStats] = useState(false);
   const [newCollectionTitle, setNewCollectionTitle] = useState('');
 
@@ -71,15 +73,20 @@ export function LibraryPage() {
     Promise.all([
       contentClient.getLessonIndex(),
       contentClient.getWhatIfIndex().catch(() => ({ groups: [], articles: [], collections: [] })),
-    ]).then(([lesIdx, wiIdx]) => {
+      contentClient.getV2Index().catch(() => ({ version: '2.0.0', categories: [], stories: [], anthologies: [] })),
+    ]).then(([lesIdx, wiIdx, v2Idx]) => {
       setLessons(lesIdx);
       setWhatIfArticles(wiIdx.articles);
       setEditorialCollections(wiIdx.collections);
+      setV2Stories(v2Idx.stories);
+      setV2Anthologies(v2Idx.anthologies);
     });
   }, []);
 
   const lessonsById = useMemo(() => new Map(lessons.map((l) => [l.id, l])), [lessons]);
   const whatIfById = useMemo(() => new Map(whatIfArticles.map((w) => [w.id, w])), [whatIfArticles]);
+  const v2StoriesById = useMemo(() => new Map(v2Stories.map((s) => [s.id, s])), [v2Stories]);
+  const v2AnthologiesById = useMemo(() => new Map(v2Anthologies.map((a) => [a.id, a])), [v2Anthologies]);
   const progressById = useMemo(() => new Map(progress.map((p) => [p.lessonId, p])), [progress]);
 
   const stats = useMemo(
@@ -89,6 +96,26 @@ export function LibraryPage() {
 
   const resolveItemMeta = useCallback(
     (id: string, bmKind?: string) => {
+      const st = v2StoriesById.get(id);
+      if (st) {
+        return {
+          id,
+          kind: 'story' as const,
+          title: st.title,
+          route: `/story/${st.slug}`,
+          duration: st.readingMinutes,
+        };
+      }
+      const ant = v2AnthologiesById.get(id);
+      if (ant) {
+        return {
+          id,
+          kind: 'anthology' as const,
+          title: ant.title,
+          route: `/anthology/${ant.slug}`,
+          duration: ant.estimatedMinutes,
+        };
+      }
       const wi = whatIfById.get(id);
       if (wi) {
         return {
@@ -114,13 +141,25 @@ export function LibraryPage() {
       }
       return {
         id,
-        kind: id.startsWith('wi-') ? ('what_if' as const) : ('lesson' as const),
+        kind: id.startsWith('st-')
+          ? ('story' as const)
+          : id.startsWith('ant-')
+            ? ('anthology' as const)
+            : id.startsWith('wi-')
+              ? ('what_if' as const)
+              : ('lesson' as const),
         title: id,
-        route: id.startsWith('wi-') ? `/what-if/${id}` : `/lesson/${id}`,
+        route: id.startsWith('st-')
+          ? `/story/${id}`
+          : id.startsWith('ant-')
+            ? `/anthology/${id}`
+            : id.startsWith('wi-')
+              ? `/what-if/${id}`
+              : `/lesson/${id}`,
         duration: 5,
       };
     },
-    [lessonsById, whatIfById],
+    [lessonsById, v2AnthologiesById, v2StoriesById, whatIfById],
   );
 
   const filterAndSort = useCallback(
@@ -281,8 +320,10 @@ export function LibraryPage() {
           />
           <select className="input" aria-label="Lọc loại nội dung" value={kindFilter} onChange={(e) => setKindFilter(e.target.value as KindFilter)} style={{ width: 'auto' }}>
             <option value="all">Tất cả nội dung</option>
-            <option value="lesson">Kiến thức nền</option>
-            <option value="what_if">Nếu như (What If?)</option>
+            <option value="story">Câu chuyện 2.0</option>
+            <option value="anthology">Tuyển tập</option>
+            <option value="lesson">Lưu trữ v1: Kiến thức nền</option>
+            <option value="what_if">Lưu trữ v1: Nếu như</option>
             <option value="video">Video</option>
           </select>
           <select className="input" aria-label="Sắp xếp thư viện" value={sortBy} onChange={(e) => setSortBy(e.target.value as SortKey)} style={{ width: 'auto' }}>
@@ -458,13 +499,26 @@ export function LibraryPage() {
                 const meta = resolveItemMeta(n.lessonId);
                 return (
                   <div key={n.id} className="editorial-row">
-                    <Link to={meta.route} style={{ fontWeight: 600 }}>
-                      {meta.title}
-                    </Link>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                      <Link to={meta.route} style={{ fontWeight: 600 }}>
+                        {meta.title}
+                      </Link>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-ghost"
+                        aria-label="Xóa ghi chú"
+                        onClick={async () => {
+                          await kvDb.notes.delete(n.id);
+                          await reloadLocal();
+                        }}
+                      >
+                        <Trash2 size={14} aria-hidden="true" />
+                      </button>
+                    </div>
                     {n.highlightText && (
-                      <div style={{ fontSize: '0.85rem', color: 'var(--ink-secondary)', fontStyle: 'italic' }}>
+                      <blockquote style={{ margin: '0.2rem 0', fontSize: '0.88rem', color: 'var(--ink-secondary)', fontStyle: 'italic', borderLeft: '3px solid var(--highlight-border)', paddingLeft: '0.6rem' }}>
                         "{n.highlightText}"
-                      </div>
+                      </blockquote>
                     )}
                     <p style={{ margin: 0 }}>{n.noteText}</p>
                   </div>

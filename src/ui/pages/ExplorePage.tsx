@@ -1,181 +1,243 @@
-import {
-  BookOpen,
-  Clock,
-  Compass,
-  FlaskConical,
-  Globe,
-  HelpCircle,
-  Layers,
-  Network,
-  PlaySquare,
-  Route,
-  ShieldAlert,
-  Sparkles,
-} from 'lucide-react';
+import { Archive, ArrowRight, Compass, FlaskConical } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { resolveReadingStatus } from '../../domain/reading/readingStateEngine.ts';
-import type { LessonSummary } from '../../domain/recommendation/discoveryEngine.ts';
-import type { Domain, EditorialCollection, LessonProgress } from '../../domain/schemas/index.ts';
-import { contentClient } from '../../infrastructure/contentClient.ts';
-import { kvDb } from '../../infrastructure/db.ts';
-
-const QUESTION_MODES = [
-  { to: '/what-if', title: 'Nếu như... (What If?)', desc: 'Hàng loạt câu hỏi giả định kỳ lạ được giải thích bằng khoa học và ước lượng Fermi.', icon: Sparkles },
-  { to: '/myths', title: 'Hiểu lầm và sự thật', desc: 'Giải mã những ngộ nhận phổ biến bằng bằng chứng khoa học cụ thể.', icon: ShieldAlert },
-  { to: '/questions', title: 'Những câu hỏi lớn', desc: 'Phân biệt rạch ròi điều đã biết, giả thuyết và câu hỏi chưa có đáp án.', icon: HelpCircle },
-  { to: '/paths', title: 'Hiện tượng đời sống & Lộ trình', desc: 'Đi từ câu hỏi gần gũi hằng ngày đến nguyên lý tự nhiên phía sau.', icon: BookOpen },
-];
-
-const VISUAL_MODES = [
-  { to: '/videos', title: 'Thư viện Video tuyển chọn', desc: 'Video giải thích đã xác minh nguồn, có tóm tắt tiếng Việt và nhãn phụ đề trung thực.', icon: PlaySquare },
-  { to: '/labs', title: 'Phòng thí nghiệm tương tác', desc: 'Điều chỉnh tham số để tự kiểm chứng quỹ đạo, xác suất, sóng và hiện tượng.', icon: FlaskConical },
-  { to: '/maps', title: 'Bản đồ chuyên đề', desc: 'Địa lý tự nhiên, khí hậu, lịch sử văn minh và chủ quyền Việt Nam trực quan.', icon: Globe },
-  { to: '/timelines', title: 'Dòng thời gian (Time Machine)', desc: 'Từ Vụ Nổ Lớn đến lịch sử Việt Nam, khoa học và công nghệ hiện đại.', icon: Clock },
-];
-
-const SYSTEMATIC_MODES = [
-  { to: '/paths', title: '72 Lộ trình học có thứ tự', desc: 'Chuỗi bài được sắp xếp từ trực giác ban đầu đến cơ chế chuyên sâu.', icon: Route },
-  { to: '/graph', title: 'Đồ thị tri thức', desc: 'Quan sát 648 khái niệm liên kết xuyên suốt 24 lĩnh vực.', icon: Network },
-  { to: '/review', title: 'Ôn tập và Kiểm tra', desc: 'Củng cố hiểu biết qua thẻ nhớ SRS và bài chữa lỗi chi tiết 5 phần.', icon: Layers },
-];
+import type { CategoryV2, LessonProgress, StoryFormat } from '../../domain/schemas/index.ts';
+import { audioEngine } from '../../infrastructure/audioEngine.ts';
+import { contentClient, type StoryV2Summary } from '../../infrastructure/contentClient.ts';
+import { ensureDefaultLocalState, kvDb } from '../../infrastructure/db.ts';
+import { StoryCard } from '../components/StoryCard.tsx';
 
 export function ExplorePage() {
-  const [domains, setDomains] = useState<Domain[]>([]);
-  const [lessons, setLessons] = useState<LessonSummary[]>([]);
-  const [collections, setCollections] = useState<EditorialCollection[]>([]);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialFormat = (searchParams.get('format') as StoryFormat | null) ?? 'all';
+  const [categories, setCategories] = useState<CategoryV2[]>([]);
+  const [stories, setStories] = useState<StoryV2Summary[]>([]);
   const [progress, setProgress] = useState<LessonProgress[]>([]);
+  const [formatFilter, setFormatFilter] = useState<'all' | StoryFormat>(initialFormat);
+  const [selectedTopic, setSelectedTopic] = useState<string>('all');
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.all([
-      contentClient.getTaxonomy(),
-      contentClient.getLessonIndex(),
-      contentClient.getWhatIfIndex().catch(() => ({ groups: [], articles: [], collections: [] })),
-      kvDb.progress.toArray(),
-    ]).then(([tax, idx, wi, prog]) => {
-      setDomains(tax.domains);
-      setLessons(idx);
-      setCollections(wi.collections);
-      setProgress(prog);
-    });
+    let active = true;
+    void ensureDefaultLocalState()
+      .then(() => Promise.all([contentClient.getV2Index(), kvDb.progress.toArray()]))
+      .then(([v2, prog]) => {
+        if (!active) return;
+        setCategories(v2.categories);
+        setStories(v2.stories);
+        setProgress(prog);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const progressMap = useMemo(() => new Map(progress.map((p) => [p.lessonId, p])), [progress]);
+  const categoryById = useMemo(() => new Map<string, CategoryV2>(categories.map((c) => [c.id, c])), [categories]);
+  const progressById = useMemo(() => new Map(progress.map((p) => [p.lessonId, p])), [progress]);
 
-  const domainCounts = useMemo(() => {
-    const map: Record<string, { total: number; unread: number; read: number }> = {};
-    for (const l of lessons) {
-      const st = resolveReadingStatus(progressMap.get(l.id));
-      const cur = map[l.domainId] ?? { total: 0, unread: 0, read: 0 };
-      cur.total += 1;
-      if (st === 'read') cur.read += 1;
-      else if (st === 'unread') cur.unread += 1;
-      map[l.domainId] = cur;
+  const countByCategory = useMemo(() => {
+    const counts = new Map<string, { total: number; read: number }>();
+    for (const s of stories) {
+      const cur = counts.get(s.categoryId) ?? { total: 0, read: 0 };
+      cur.total++;
+      if (resolveReadingStatus(progressById.get(s.id)) === 'read') cur.read++;
+      counts.set(s.categoryId, cur);
     }
-    return map;
-  }, [lessons, progressMap]);
+    return counts;
+  }, [stories, progressById]);
 
-  const renderCardGrid = (items: typeof QUESTION_MODES) => (
-    <div className="grid-2">
-      {items.map((m) => {
-        const Icon = m.icon;
-        return (
-          <Link
-            key={`${m.to}-${m.title}`}
-            to={m.to}
-            className="surface-panel"
-            style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent-primary)', fontWeight: 600 }}>
-              <Icon size={18} aria-hidden="true" />
-              <span>{m.title}</span>
-            </div>
-            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>{m.desc}</p>
-          </Link>
-        );
-      })}
-    </div>
-  );
+  const topTopics = useMemo(() => {
+    const freq = new Map<string, number>();
+    for (const s of stories) {
+      for (const t of s.topics) {
+        freq.set(t, (freq.get(t) ?? 0) + 1);
+      }
+    }
+    return Array.from(freq.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 12)
+      .map(([t]) => t);
+  }, [stories]);
+
+  const filteredStories = useMemo(() => {
+    if (formatFilter === 'all' && selectedTopic === 'all') return [];
+    return stories
+      .filter((s) => {
+        if (formatFilter !== 'all' && s.format !== formatFilter) return false;
+        if (selectedTopic !== 'all' && !s.topics.includes(selectedTopic)) return false;
+        return true;
+      })
+      .slice(0, 24);
+  }, [stories, formatFilter, selectedTopic]);
+
+  const handleListenStory = async (storyId: string) => {
+    const loaded = await contentClient.getV2StoryBySlugOrId(storyId);
+    if (loaded) await audioEngine.playStory(loaded.story);
+  };
+
+  if (loading) {
+    return <div className="surface-panel" role="status">Đang tải 16 chuyên mục khám phá...</div>;
+  }
 
   return (
-    <div style={{ display: 'grid', gap: '1.75rem' }}>
+    <div style={{ display: 'grid', gap: '2rem' }}>
       <header className="page-header" style={{ marginBottom: 0 }}>
-        <h1 className="page-title">Khám phá vũ trụ tri thức</h1>
+        <div className="magazine-kicker">
+          <Compass size={14} aria-hidden="true" />
+          <span>Khám phá tri thức</span>
+        </div>
+        <h1 className="page-title">16 chuyên mục theo dòng tò mò tự nhiên</h1>
         <p className="page-subtitle">
-          Chọn cách tiếp cận phù hợp với bạn: đọc theo câu hỏi giả định, xem trực quan, học có lộ trình hay duyệt theo 24 lĩnh vực.
+          Không chia theo môn học hay lớp học cứng nhắc. Chọn bất kỳ cánh cửa nào bạn thấy hứng thú nhất ngay lúc này.
         </p>
+
+        <div className="chip-row" style={{ marginTop: '1rem' }} role="group" aria-label="Lọc theo định dạng đọc">
+          {([
+            { id: 'all', label: 'Tất cả định dạng' },
+            { id: 'quick_read', label: 'Đọc nhanh (2 phút)' },
+            { id: 'story', label: 'Câu chuyện (3 đến 5 phút)' },
+            { id: 'deep_explore', label: 'Khám phá sâu (6 đến 8 phút)' },
+          ] as const).map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              className="chip"
+              aria-pressed={formatFilter === opt.id}
+              onClick={() => {
+                setFormatFilter(opt.id);
+                if (opt.id === 'all') searchParams.delete('format');
+                else searchParams.set('format', opt.id);
+                setSearchParams(searchParams);
+              }}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+
+        {topTopics.length > 0 && (
+          <div className="chip-row" style={{ marginTop: '0.6rem' }} role="group" aria-label="Chủ đề liên ngành">
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={selectedTopic === 'all'}
+              onClick={() => setSelectedTopic('all')}
+            >
+              Mọi chủ đề
+            </button>
+            {topTopics.map((topic) => (
+              <button
+                key={topic}
+                type="button"
+                className="chip"
+                aria-pressed={selectedTopic === topic}
+                onClick={() => setSelectedTopic(topic)}
+              >
+                {topic}
+              </button>
+            ))}
+          </div>
+        )}
       </header>
 
-      <section aria-labelledby="exp-questions">
-        <h2 id="exp-questions" className="section-heading">1. Khám phá theo câu hỏi</h2>
-        {renderCardGrid(QUESTION_MODES)}
-      </section>
-
-      <section aria-labelledby="exp-visual">
-        <h2 id="exp-visual" className="section-heading">2. Khám phá trực quan</h2>
-        {renderCardGrid(VISUAL_MODES)}
-      </section>
-
-      <section aria-labelledby="exp-system">
-        <h2 id="exp-system" className="section-heading">3. Học có hệ thống</h2>
-        {renderCardGrid(SYSTEMATIC_MODES)}
-      </section>
-
-      {collections.length > 0 && (
-        <section aria-labelledby="exp-collections">
+      {/* Filtered Story Results if filter active */}
+      {filteredStories.length > 0 && (
+        <section style={{ display: 'grid', gap: '0.9rem' }}>
           <div className="section-heading">
-            <h2 id="exp-collections" style={{ margin: 0, fontSize: '1.1rem' }}>Bộ sưu tập theo sở thích</h2>
-            <Link to="/what-if" style={{ fontSize: '0.88rem' }}>Xem tất cả ({collections.length})</Link>
+            <span>Kết quả lọc ({filteredStories.length} câu chuyện)</span>
+            <button
+              type="button"
+              className="btn btn-sm btn-ghost"
+              onClick={() => {
+                setFormatFilter('all');
+                setSelectedTopic('all');
+                searchParams.delete('format');
+                setSearchParams(searchParams);
+              }}
+            >
+              Bỏ lọc
+            </button>
           </div>
-          <div className="grid-3">
-            {collections.slice(0, 6).map((c) => (
-              <Link
-                key={c.id}
-                to={`/what-if?collection=${c.id}`}
-                className="surface-panel"
-                style={{ textDecoration: 'none', color: 'inherit', display: 'grid', gap: '0.25rem' }}
-              >
-                <strong>{c.title}</strong>
-                <span style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>{c.subtitle}</span>
-              </Link>
+          <div className="grid-2">
+            {filteredStories.map((st) => (
+              <StoryCard
+                key={st.id}
+                story={st}
+                category={categoryById.get(st.categoryId)}
+                progress={progressById.get(st.id)}
+                onListen={(id) => void handleListenStory(id)}
+              />
             ))}
           </div>
         </section>
       )}
 
-      <section aria-labelledby="domains-heading">
-        <h2 id="domains-heading" className="section-heading">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <Compass size={18} aria-hidden="true" /> 4. Kiến thức nền theo 24 lĩnh vực
-          </span>
+      {/* 16 Curiosity Categories Grid */}
+      <section style={{ display: 'grid', gap: '1rem' }}>
+        <h2 className="section-heading" style={{ margin: 0 }}>
+          <span>Tất cả 16 chuyên mục</span>
         </h2>
         <div className="grid-2">
-          {domains.map((dom) => {
-            const c = domainCounts[dom.id] ?? { total: 0, unread: 0, read: 0 };
+          {categories.map((cat) => {
+            const c = countByCategory.get(cat.id) ?? { total: 0, read: 0 };
             return (
               <Link
-                key={dom.id}
-                to={`/domain/${dom.id}`}
-                className="surface-panel"
-                style={{
-                  textDecoration: 'none',
-                  color: 'inherit',
-                  borderLeft: `4px solid ${dom.accentHue}`,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.35rem',
-                }}
+                key={cat.id}
+                to={`/category/${cat.slug}`}
+                className="category-tile"
+                style={{ borderTopColor: cat.accentColor }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <strong style={{ fontSize: '1.02rem' }}>{dom.order}. {dom.title}</strong>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--ink-secondary)' }}>
+                    Chuyên mục {cat.order}
+                  </span>
                   <span className="badge tabular-nums">
                     {c.total} bài{c.read > 0 ? ` | Đã đọc ${c.read}` : ''}
                   </span>
                 </div>
-                <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>{dom.summary}</p>
+                <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '1.22rem', color: 'var(--ink-primary)' }}>
+                  {cat.title}
+                </strong>
+                <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--ink-secondary)', lineHeight: 1.55 }}>
+                  {cat.tagline}
+                </p>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.84rem', fontWeight: 600, color: 'var(--accent-primary)', marginTop: '0.25rem' }}>
+                  <span>Vào chuyên mục</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </div>
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      {/* Secondary Archive & Simulation Tools */}
+      <section className="surface-panel" style={{ display: 'grid', gap: '0.85rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600 }}>
+          <FlaskConical size={18} aria-hidden="true" style={{ color: 'var(--accent-primary)' }} />
+          <span>Phòng mô phỏng và Kho lưu trữ phiên bản 1.x</span>
+        </div>
+        <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--ink-secondary)' }}>
+          Toàn bộ phòng thí nghiệm mô phỏng trực quan và kho học liệu nền 1.x vẫn được giữ nguyên vẹn để tra cứu khi bạn cần.
+        </p>
+        <div className="chip-row">
+          <Link to="/labs" className="chip">Phòng mô phỏng tương tác (60+)</Link>
+          <Link to="/what-if" className="chip">Kho Nếu như 1.x</Link>
+          <Link to="/timelines" className="chip">Dòng thời gian</Link>
+          <Link to="/maps" className="chip">Bản đồ chuyên đề</Link>
+          <Link to="/graph" className="chip">Đồ thị khái niệm</Link>
+          <Link to="/myths" className="chip">Kho Hiểu lầm 1.x</Link>
+          <Link to="/questions" className="chip">Câu hỏi lớn 1.x</Link>
+          <Link to="/videos" className="chip">Video chọn lọc</Link>
+          <Link to="/paths" className="chip">
+            <Archive size={13} aria-hidden="true" />
+            <span>Kho giáo trình nền 1.x</span>
+          </Link>
         </div>
       </section>
     </div>

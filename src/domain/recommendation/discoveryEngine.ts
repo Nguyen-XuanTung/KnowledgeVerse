@@ -301,3 +301,70 @@ export function pickRandomContent(params: {
     availableCount: pool.length,
   };
 }
+
+export interface V2SurpriseCandidate {
+  id: string;
+  slug: string;
+  title: string;
+  dek: string;
+  categoryId: string;
+  format: 'quick_read' | 'story' | 'deep_explore';
+  readingMinutes: number;
+  heroAssetId?: string;
+}
+
+export interface PickSurpriseStoryParams<T extends V2SurpriseCandidate> {
+  stories: T[];
+  recentStoryIds: string[];
+  readStoryIds: Set<string>;
+  categoryId?: string | 'all';
+  format?: 'quick_read' | 'story' | 'deep_explore' | 'all';
+  maxMinutes?: number;
+  seed: string;
+}
+
+/** Pick an intriguing unread KnowledgeVerse 2.0 story across categories, preferring variety. */
+export function pickSurpriseStory<T extends V2SurpriseCandidate>(
+  params: PickSurpriseStoryParams<T>,
+): { story: T | null; exhaustedFilter: boolean } {
+  const { stories, recentStoryIds, readStoryIds, categoryId, format, maxMinutes, seed } = params;
+  const filtered = stories.filter((s) => {
+    if (categoryId && categoryId !== 'all' && s.categoryId !== categoryId) return false;
+    if (format && format !== 'all' && s.format !== format) return false;
+    if (typeof maxMinutes === 'number' && s.readingMinutes > maxMinutes) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    return { story: null, exhaustedFilter: true };
+  }
+
+  const recentSet = new Set(recentStoryIds);
+  const recentCategories = new Set(
+    recentStoryIds
+      .map((id) => stories.find((s) => s.id === id)?.categoryId)
+      .filter((c): c is string => Boolean(c)),
+  );
+
+  const unreadFresh = filtered.filter((s) => !readStoryIds.has(s.id) && !recentSet.has(s.id));
+  const unreadAny = filtered.filter((s) => !readStoryIds.has(s.id));
+  const unseenAny = filtered.filter((s) => !recentSet.has(s.id));
+
+  const basePool =
+    unreadFresh.length > 0
+      ? unreadFresh
+      : unreadAny.length > 0
+        ? unreadAny
+        : unseenAny.length > 0
+          ? unseenAny
+          : filtered;
+
+  const diversePool = basePool.filter((s) => !recentCategories.has(s.categoryId));
+  const finalPool = diversePool.length > 0 ? diversePool : basePool;
+
+  const idx = Math.floor(deterministicHash(seed) * finalPool.length);
+  return {
+    story: finalPool[idx] ?? finalPool[0] ?? null,
+    exhaustedFilter: false,
+  };
+}

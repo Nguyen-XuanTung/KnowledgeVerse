@@ -1,10 +1,16 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ensureDefaultLocalState, getUserPreferences, saveUserPreferences } from './infrastructure/db.ts';
-import { Layout } from './ui/components/Layout.tsx';
+import { Layout, type ResolvedTheme } from './ui/components/Layout.tsx';
+
+export type ThemePreference = 'system' | 'light' | 'paper' | 'dark';
 
 const TodayPage = lazy(() => import('./ui/pages/TodayPage.tsx').then((m) => ({ default: m.TodayPage })));
 const ExplorePage = lazy(() => import('./ui/pages/ExplorePage.tsx').then((m) => ({ default: m.ExplorePage })));
+const CategoryPage = lazy(() => import('./ui/pages/CategoryPage.tsx').then((m) => ({ default: m.CategoryPage })));
+const StoryReaderPage = lazy(() => import('./ui/pages/StoryReaderPage.tsx').then((m) => ({ default: m.StoryReaderPage })));
+const AnthologiesPage = lazy(() => import('./ui/pages/AnthologiesPage.tsx').then((m) => ({ default: m.AnthologiesPage })));
+const AnthologyDetailPage = lazy(() => import('./ui/pages/AnthologyDetailPage.tsx').then((m) => ({ default: m.AnthologyDetailPage })));
 const WhatIfPage = lazy(() => import('./ui/pages/WhatIfPage.tsx').then((m) => ({ default: m.WhatIfPage })));
 const WhatIfReaderPage = lazy(() => import('./ui/pages/WhatIfReaderPage.tsx').then((m) => ({ default: m.WhatIfReaderPage })));
 const DomainPage = lazy(() => import('./ui/pages/DomainPage.tsx').then((m) => ({ default: m.DomainPage })));
@@ -23,18 +29,18 @@ const SearchPage = lazy(() => import('./ui/pages/SearchPage.tsx').then((m) => ({
 const LibraryPage = lazy(() => import('./ui/pages/LibraryPage.tsx').then((m) => ({ default: m.LibraryPage })));
 const SettingsPage = lazy(() => import('./ui/pages/SettingsPage.tsx').then((m) => ({ default: m.SettingsPage })));
 
-function resolveTheme(pref: 'system' | 'light' | 'dark'): 'light' | 'dark' {
-  if (pref === 'light' || pref === 'dark') return pref;
+function resolveTheme(pref: ThemePreference): ResolvedTheme {
+  if (pref === 'light' || pref === 'paper' || pref === 'dark') return pref;
   if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     return 'dark';
   }
   return 'light';
 }
 
-function getInitialThemePref(): 'system' | 'light' | 'dark' {
+function getInitialThemePref(): ThemePreference {
   if (typeof window !== 'undefined') {
     const saved = localStorage.getItem('kv_theme');
-    if (saved === 'light' || saved === 'dark') {
+    if (saved === 'light' || saved === 'paper' || saved === 'dark') {
       return saved;
     }
   }
@@ -42,7 +48,7 @@ function getInitialThemePref(): 'system' | 'light' | 'dark' {
 }
 
 export function App() {
-  const [themePref, setThemePref] = useState<'system' | 'light' | 'dark'>(getInitialThemePref);
+  const [themePref, setThemePref] = useState<ThemePreference>(getInitialThemePref);
   const effectiveTheme = resolveTheme(themePref);
 
   useEffect(() => {
@@ -51,10 +57,12 @@ export function App() {
         const storedTheme = localStorage.getItem('kv_theme');
         if (prefs.theme !== 'system') {
           setThemePref(prefs.theme);
-        } else if (storedTheme !== 'light' && storedTheme !== 'dark') {
+        } else if (storedTheme !== 'light' && storedTheme !== 'paper' && storedTheme !== 'dark') {
           setThemePref(prefs.theme);
         }
         document.documentElement.setAttribute('data-font-size', prefs.fontSize);
+        document.documentElement.setAttribute('data-reader-font', prefs.readerFontFamily ?? 'editorial_serif');
+        document.documentElement.setAttribute('data-reader-lh', prefs.readerLineHeight ?? 'comfortable');
         if (prefs.readerSurface && prefs.readerSurface !== 'default') {
           document.documentElement.setAttribute('data-reader-surface', prefs.readerSurface);
         }
@@ -74,10 +82,16 @@ export function App() {
         void import('./infrastructure/syncClient.ts').then((mod) => mod.tryAutoCloudSync(true));
       }
     };
+    const handleThemeEvent = (e: Event) => {
+      const detail = (e as CustomEvent<ThemePreference>).detail;
+      if (detail) setThemePref(detail);
+    };
+    window.addEventListener('kv:theme-changed', handleThemeEvent);
     window.addEventListener('online', runAutoSync);
     document.addEventListener('visibilitychange', handleVisibility);
     runAutoSync();
     return () => {
+      window.removeEventListener('kv:theme-changed', handleThemeEvent);
       window.removeEventListener('online', runAutoSync);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
@@ -86,7 +100,7 @@ export function App() {
   useEffect(() => {
     const resolved = resolveTheme(themePref);
     document.documentElement.setAttribute('data-theme', resolved);
-    if (themePref === 'light' || themePref === 'dark') {
+    if (themePref === 'light' || themePref === 'paper' || themePref === 'dark') {
       localStorage.setItem('kv_theme', themePref);
     } else {
       localStorage.removeItem('kv_theme');
@@ -94,9 +108,12 @@ export function App() {
   }, [themePref]);
 
   const handleToggleTheme = async () => {
-    const next = effectiveTheme === 'dark' ? 'light' : 'dark';
+    const next: ResolvedTheme =
+      effectiveTheme === 'light' ? 'paper' : effectiveTheme === 'paper' ? 'dark' : 'light';
+    localStorage.setItem('kv_theme', next);
+    document.documentElement.setAttribute('data-theme', next);
     setThemePref(next);
-    await saveUserPreferences({ theme: next });
+    await saveUserPreferences({ theme: next, readerSurface: next === 'paper' ? 'sepia' : 'default' });
   };
 
   return (
@@ -106,6 +123,10 @@ export function App() {
           <Routes>
             <Route path="/" element={<TodayPage />} />
             <Route path="/explore" element={<ExplorePage />} />
+            <Route path="/category/:slug" element={<CategoryPage />} />
+            <Route path="/story/:slugOrId" element={<StoryReaderPage />} />
+            <Route path="/anthologies" element={<AnthologiesPage />} />
+            <Route path="/anthology/:slugOrId" element={<AnthologyDetailPage />} />
             <Route path="/what-if" element={<WhatIfPage />} />
             <Route path="/what-if/:slugOrId" element={<WhatIfReaderPage />} />
             <Route path="/domain/:domainId" element={<DomainPage />} />

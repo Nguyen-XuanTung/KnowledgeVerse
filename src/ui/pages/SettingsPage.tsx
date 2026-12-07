@@ -18,7 +18,7 @@ import {
 } from '../../infrastructure/syncClient.ts';
 
 interface SettingsPageProps {
-  onThemePreferenceChange: (theme: 'system' | 'light' | 'dark') => void;
+  onThemePreferenceChange: (theme: 'system' | 'light' | 'paper' | 'dark') => void;
 }
 
 export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
@@ -127,21 +127,77 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
       <section className="surface-panel" style={{ display: 'grid', gap: '0.85rem' }}>
         <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Giao diện và đọc bài</h2>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          {(['system', 'light', 'dark'] as const).map((t) => (
+          {(['system', 'light', 'paper', 'dark'] as const).map((t) => (
             <button
               key={t}
               type="button"
               className="chip"
               aria-pressed={prefs.theme === t}
               onClick={async () => {
-                const updated = await saveUserPreferences({ theme: t });
+                const updated = await saveUserPreferences({
+                  theme: t,
+                  readerSurface: t === 'paper' ? 'sepia' : 'default',
+                });
+                document.documentElement.setAttribute('data-reader-surface', t === 'paper' ? 'sepia' : 'default');
                 setPrefs(updated);
                 onThemePreferenceChange(t);
               }}
             >
-              {t === 'system' ? 'Theo hệ thống' : t === 'light' ? 'Nền sáng' : 'Nền tối'}
+              {t === 'system' ? 'Theo hệ thống' : t === 'light' ? 'Sáng Ngà' : t === 'paper' ? 'Giấy ấm' : 'Tối Mực sâu'}
             </button>
           ))}
+        </div>
+
+        <div style={{ display: 'grid', gap: '0.6rem' }}>
+          <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>Phông chữ đọc mặc định</div>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            {([
+              { id: 'editorial_serif', label: 'Newsreader (Báo chí)' },
+              { id: 'book_serif', label: 'Lora (Sách)' },
+              { id: 'sans', label: 'Be Vietnam Pro (Hiện đại)' },
+            ] as const).map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                className="chip"
+                aria-pressed={(prefs.readerFontFamily ?? 'editorial_serif') === f.id}
+                onClick={async () => {
+                  document.documentElement.setAttribute('data-reader-font', f.id);
+                  setPrefs(await saveUserPreferences({ readerFontFamily: f.id }));
+                }}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gap: '0.6rem' }}>
+          <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>Giãn dòng mặc định</div>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            {([
+              { id: 'compact', label: 'Gọn' },
+              { id: 'comfortable', label: 'Thoáng' },
+              { id: 'airy', label: 'Rộng rãi' },
+            ] as const).map((lh) => (
+              <button
+                key={lh.id}
+                type="button"
+                className="chip"
+                aria-pressed={(prefs.readerLineHeight ?? 'comfortable') === lh.id}
+                onClick={async () => {
+                  document.documentElement.setAttribute('data-reader-lh', lh.id);
+                  setPrefs(await saveUserPreferences({ readerLineHeight: lh.id }));
+                }}
+              >
+                {lh.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="notice-box" style={{ fontSize: '0.86rem' }}>
+          <strong>Về chế độ Nghe bài viết miễn phí:</strong> Trình đọc giọng nói sử dụng trực tiếp API giọng đọc có sẵn trên trình duyệt và thiết bị (Web Speech API) nên hoàn toàn miễn phí và giữ riêng tư. Một số trình duyệt trên điện thoại (như Safari trên iOS) có thể dừng đọc khi bạn khóa màn hình.
         </div>
 
         <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}>

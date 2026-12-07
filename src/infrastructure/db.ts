@@ -2,6 +2,7 @@ import Dexie, { type Table } from 'dexie';
 import { mergeSyncRecords, type SyncRecord } from '../domain/sync/syncEngine.ts';
 import {
   UserBackupBundleSchema,
+  type AudioStateEntry,
   type LessonProgress,
   type SrsCardState,
   type UserBackupBundle,
@@ -13,7 +14,7 @@ import { parseBoundedJson } from '../domain/security/safeJson.ts';
 
 export interface BookmarkEntry {
   id: string;
-  kind: 'lesson' | 'what_if' | 'video' | 'question' | 'myth' | 'big_question';
+  kind: 'story' | 'anthology' | 'lesson' | 'what_if' | 'video' | 'question' | 'myth' | 'big_question';
   updatedAt: string;
 }
 
@@ -27,7 +28,7 @@ export interface VideoStateEntry {
 export interface OfflinePackEntry {
   packId: string;
   title: string;
-  kind: 'lesson' | 'path' | 'collection' | 'domain';
+  kind: 'story' | 'anthology' | 'lesson' | 'path' | 'collection' | 'domain';
   urls: string[];
   bytesEstimate: number;
   downloadedAt: string;
@@ -53,6 +54,9 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   autoMarkRead: false,
   readerSurface: 'default',
   readerWidth: 'standard',
+  readerFontFamily: 'editorial_serif',
+  readerLineHeight: 'comfortable',
+  audioRate: 1.0,
   zenMode: false,
   randomFilterMode: 'any',
   allowRevisitRead: false,
@@ -115,6 +119,7 @@ class KnowledgeVerseDatabase extends Dexie {
   preferences!: Table<UserPreferences & { key: string }, string>;
   offlinePacks!: Table<OfflinePackEntry, string>;
   quizAttempts!: Table<QuizAttemptEntry, string>;
+  audioStates!: Table<AudioStateEntry, string>;
 
   constructor() {
     super('knowledgeverse_local_v1');
@@ -128,6 +133,18 @@ class KnowledgeVerseDatabase extends Dexie {
       preferences: 'key',
       offlinePacks: 'packId, kind, downloadedAt',
       quizAttempts: 'id, questionId, lessonId, answeredAt',
+    });
+    this.version(2).stores({
+      progress: 'lessonId, stage, readCompleted, updatedAt',
+      srsCards: 'questionId, lessonId, conceptId, nextReviewAt',
+      notes: 'id, lessonId, updatedAt',
+      collections: 'id, updatedAt',
+      bookmarks: 'id, kind, updatedAt',
+      videoStates: 'videoId, watchLater, watched, updatedAt',
+      preferences: 'key',
+      offlinePacks: 'packId, kind, downloadedAt',
+      quizAttempts: 'id, questionId, lessonId, answeredAt',
+      audioStates: 'storyId, updatedAt',
     });
 
     const syncedTables = [
@@ -217,16 +234,18 @@ export async function saveUserPreferences(patch: Partial<UserPreferences>): Prom
 
 export async function exportUserBackup(): Promise<UserBackupBundle> {
   await ensureDefaultLocalState();
-  const [preferences, progress, srsCards, notes, collections, bookmarks, videoStates, quizAttempts] = await Promise.all([
-    getUserPreferences(),
-    kvDb.progress.toArray(),
-    kvDb.srsCards.toArray(),
-    kvDb.notes.toArray(),
-    kvDb.collections.toArray(),
-    kvDb.bookmarks.toArray(),
-    kvDb.videoStates.toArray(),
-    kvDb.quizAttempts.toArray(),
-  ]);
+  const [preferences, progress, srsCards, notes, collections, bookmarks, videoStates, quizAttempts, audioStates] =
+    await Promise.all([
+      getUserPreferences(),
+      kvDb.progress.toArray(),
+      kvDb.srsCards.toArray(),
+      kvDb.notes.toArray(),
+      kvDb.collections.toArray(),
+      kvDb.bookmarks.toArray(),
+      kvDb.videoStates.toArray(),
+      kvDb.quizAttempts.toArray(),
+      kvDb.audioStates.toArray().catch(() => []),
+    ]);
 
   return {
     backupVersion: '1.1.0',
@@ -240,6 +259,7 @@ export async function exportUserBackup(): Promise<UserBackupBundle> {
     watchLaterVideoIds: videoStates.filter((v) => v.watchLater).map((v) => v.videoId),
     watchedVideoIds: videoStates.filter((v) => v.watched).map((v) => v.videoId),
     quizAttempts,
+    audioStates,
   };
 }
 
@@ -255,6 +275,7 @@ export function mergeBackupData(
     bookmarks: BookmarkEntry[];
     videoStates: VideoStateEntry[];
     quizAttempts: QuizAttemptEntry[];
+    audioStates?: AudioStateEntry[];
   },
   incoming: UserBackupBundle,
 ): {
@@ -266,6 +287,7 @@ export function mergeBackupData(
   bookmarks: BookmarkEntry[];
   videoStates: VideoStateEntry[];
   quizAttempts: QuizAttemptEntry[];
+  audioStates: AudioStateEntry[];
 } {
   // 1. Merge progress & notes via conflict-safe mergeSyncRecords (respecting manualStatusAt & dual note edits)
   const localProgRecs: SyncRecord[] = current.progress.map((p) => ({
@@ -370,6 +392,12 @@ export function mergeBackupData(
     updatedAt: now,
   };
 
+  const audioMap = new Map<string, AudioStateEntry>((current.audioStates ?? []).map((a) => [a.storyId, a]));
+  for (const a of incoming.audioStates ?? []) {
+    const prev = audioMap.get(a.storyId);
+    if (!prev || a.updatedAt >= prev.updatedAt) audioMap.set(a.storyId, a);
+  }
+
   return {
     preferences: mergedPreferences,
     progress: mergedProgress,
@@ -379,6 +407,7 @@ export function mergeBackupData(
     bookmarks: Array.from(bmMap.values()),
     videoStates: Array.from(vsMap.values()),
     quizAttempts: Array.from(qaMap.values()),
+    audioStates: Array.from(audioMap.values()),
   };
 }
 
@@ -405,6 +434,7 @@ export async function importUserBackup(
       kvDb.bookmarks,
       kvDb.videoStates,
       kvDb.quizAttempts,
+      kvDb.audioStates,
     ],
     async () => {
       if (mode === 'replace') {
@@ -416,6 +446,7 @@ export async function importUserBackup(
           kvDb.bookmarks.clear(),
           kvDb.videoStates.clear(),
           kvDb.quizAttempts.clear(),
+          kvDb.audioStates.clear(),
         ]);
         await kvDb.preferences.put({ key: 'user', ...DEFAULT_PREFERENCES, ...bundle.preferences });
         if (bundle.progress.length) await kvDb.progress.bulkPut(bundle.progress);
@@ -424,6 +455,7 @@ export async function importUserBackup(
         if (bundle.collections.length) await kvDb.collections.bulkPut(bundle.collections);
         if (bundle.bookmarks.length) await kvDb.bookmarks.bulkPut(bundle.bookmarks);
         if (bundle.quizAttempts.length) await kvDb.quizAttempts.bulkPut(bundle.quizAttempts);
+        if (bundle.audioStates?.length) await kvDb.audioStates.bulkPut(bundle.audioStates);
 
         const now = new Date().toISOString();
         const videoMap = new Map<string, VideoStateEntry>();
@@ -443,7 +475,7 @@ export async function importUserBackup(
         return;
       }
 
-      const [curPrefRow, curProg, curSrs, curNotes, curCols, curBms, curVs, curQa] = await Promise.all([
+      const [curPrefRow, curProg, curSrs, curNotes, curCols, curBms, curVs, curQa, curAudio] = await Promise.all([
         kvDb.preferences.get('user'),
         kvDb.progress.toArray(),
         kvDb.srsCards.toArray(),
@@ -452,6 +484,7 @@ export async function importUserBackup(
         kvDb.bookmarks.toArray(),
         kvDb.videoStates.toArray(),
         kvDb.quizAttempts.toArray(),
+        kvDb.audioStates.toArray(),
       ]);
       const curPref = curPrefRow
         ? (() => {
@@ -471,6 +504,7 @@ export async function importUserBackup(
           bookmarks: curBms,
           videoStates: curVs,
           quizAttempts: curQa,
+          audioStates: curAudio,
         },
         bundle,
       );
@@ -483,6 +517,7 @@ export async function importUserBackup(
       if (merged.bookmarks.length) await kvDb.bookmarks.bulkPut(merged.bookmarks);
       if (merged.videoStates.length) await kvDb.videoStates.bulkPut(merged.videoStates);
       if (merged.quizAttempts.length) await kvDb.quizAttempts.bulkPut(merged.quizAttempts);
+      if (merged.audioStates.length) await kvDb.audioStates.bulkPut(merged.audioStates);
     },
   );
 

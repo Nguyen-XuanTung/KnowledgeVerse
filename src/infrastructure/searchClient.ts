@@ -61,7 +61,9 @@ class SearchClient {
     query: string,
     options: {
       kind?: SearchEntityKind;
+      kinds?: SearchEntityKind[];
       domainId?: string;
+      categoryId?: string;
       limit?: number;
       readingStatus?: 'unread' | 'in_progress' | 'read';
       readingStatusById?: Record<string, 'unread' | 'in_progress' | 'read'>;

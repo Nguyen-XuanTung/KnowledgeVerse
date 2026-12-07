@@ -517,5 +517,60 @@ describe('Worker API Integration, Security & User Isolation', () => {
       env,
     );
     expect(wiReport.status).toBe(201);
+
+    const v2SyncWrite = await app.request(
+      '/api/v1/sync/items',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: cookie, 'X-CSRF-Token': csrf },
+        body: JSON.stringify({
+          items: [
+            {
+              itemKey: 'progress:st-001',
+              itemType: 'progress',
+              payloadJson: JSON.stringify({
+                lessonId: 'st-001',
+                contentType: 'story',
+                readingStatus: 'in_progress',
+                stage: 'unread',
+                lastLayer: 'quick',
+                scrollRatio: 0.45,
+                readCompleted: false,
+                updatedAt: '2026-12-07T09:00:00.000Z',
+              }),
+              updatedAt: '2026-12-07T09:00:00.000Z',
+            },
+            {
+              itemKey: 'bookmark:ant-01',
+              itemType: 'bookmark',
+              payloadJson: JSON.stringify({
+                id: 'ant-01',
+                kind: 'anthology',
+                updatedAt: '2026-12-07T09:01:00.000Z',
+              }),
+              updatedAt: '2026-12-07T09:01:00.000Z',
+            },
+          ],
+        }),
+      },
+      env,
+    );
+    expect(v2SyncWrite.status).toBe(200);
+
+    const storyReport = await app.request(
+      '/api/v1/reports',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '10.20.30.41' },
+        body: JSON.stringify({
+          targetType: 'story',
+          targetId: 'st-001',
+          category: 'unclear_explanation',
+          description: 'Đề xuất bổ sung minh họa vùng bóng râm cho xích đạo.',
+        }),
+      },
+      env,
+    );
+    expect(storyReport.status).toBe(201);
   });
 });

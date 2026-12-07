@@ -1,7 +1,9 @@
 import type {
+  AnthologyV2,
   AssetRecord,
   BigQuestion,
   Branch,
+  CategoryV2,
   ClaimRecord,
   ConceptEdge,
   ConceptNode,
@@ -14,6 +16,8 @@ import type {
   MythFact,
   QuizQuestion,
   SourceRecord,
+  StoryFormat,
+  StoryV2,
   ThematicMap,
   Timeline,
   VideoRecord,
@@ -43,6 +47,37 @@ export interface DomainShard {
   lessons: Lesson[];
   quizzes: QuizQuestion[];
   claims?: ClaimRecord[];
+}
+
+export interface StoryV2Summary {
+  id: string;
+  slug: string;
+  title: string;
+  dek: string;
+  categoryId: string;
+  topics: string[];
+  searchTags: string[];
+  format: StoryFormat;
+  readingMinutes: number;
+  wordCount: number;
+  heroAssetId?: string;
+  anthologyIds: string[];
+  hasSimulation: boolean;
+  totalScore: number;
+  updatedAt: string;
+  legacyOriginId?: string;
+}
+
+export interface V2IndexBundle {
+  version: string;
+  categories: CategoryV2[];
+  stories: StoryV2Summary[];
+  anthologies: AnthologyV2[];
+}
+
+export interface V2CategoryShard {
+  category: CategoryV2;
+  stories: StoryV2[];
 }
 
 export interface WhatIfSummary {
@@ -149,5 +184,29 @@ export const contentClient = {
     const quizzes = shard.quizzes.filter((q) => q.lessonId === article.id);
     const claims = shard.claims.filter((c) => c.lessonId === article.id);
     return { article, group: shard.group, quizzes, claims };
+  },
+
+  getV2Index(): Promise<V2IndexBundle> {
+    return fetchJsonCached<V2IndexBundle>('/content/v2/index.json');
+  },
+
+  getV2CategoryShard(categoryId: string): Promise<V2CategoryShard> {
+    return fetchJsonCached<V2CategoryShard>(`/content/v2/categories/${categoryId}.json`);
+  },
+
+  getV2Anthologies(): Promise<AnthologyV2[]> {
+    return fetchJsonCached<AnthologyV2[]>('/content/v2/anthologies.json');
+  },
+
+  async getV2StoryBySlugOrId(
+    slugOrId: string,
+  ): Promise<{ story: StoryV2; category: CategoryV2; summary: StoryV2Summary } | null> {
+    const v2Idx = await this.getV2Index();
+    const summary = v2Idx.stories.find((s) => s.id === slugOrId || s.slug === slugOrId);
+    if (!summary) return null;
+    const shard = await this.getV2CategoryShard(summary.categoryId);
+    const story = shard.stories.find((s) => s.id === summary.id);
+    if (!story) return null;
+    return { story, category: shard.category, summary };
   },
 };

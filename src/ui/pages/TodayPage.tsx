@@ -1,537 +1,389 @@
-import { ArrowRight, Bookmark, Clock, Compass, RefreshCw, Shuffle, Sparkles, VolumeX } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock, Compass, Headphones, Shuffle } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { resolveReadingStatus } from '../../domain/reading/readingStateEngine.ts';
-import {
-  buildDailyDiscoverySession,
-  pickRandomContent,
-  type DiscoveryFilterMode,
-  type LessonSummary,
-  type UniversalDiscoveryItem,
-} from '../../domain/recommendation/discoveryEngine.ts';
-import { getDueSrsCards } from '../../domain/memory/memoryEngine.ts';
-import type { Domain, EditorialCollection, LessonProgress, UserPreferences, VideoRecord } from '../../domain/schemas/index.ts';
-import { contentClient, type WhatIfSummary } from '../../infrastructure/contentClient.ts';
-import { DEFAULT_PREFERENCES, kvDb, saveUserPreferences } from '../../infrastructure/db.ts';
-import { SIMULATION_CATALOG } from '../../simulations/catalog.ts';
-import { PrivacyVideoPlayer } from '../components/PrivacyVideoPlayer.tsx';
-import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
+import { pickSurpriseStory } from '../../domain/recommendation/discoveryEngine.ts';
+import type { AnthologyV2, CategoryV2, LessonProgress, StoryFormat } from '../../domain/schemas/index.ts';
+import { audioEngine } from '../../infrastructure/audioEngine.ts';
+import { contentClient, type StoryV2Summary } from '../../infrastructure/contentClient.ts';
+import { ensureDefaultLocalState, kvDb } from '../../infrastructure/db.ts';
+import { formatLabelVi } from '../components/storyLabels.ts';
+import { StoryCard } from '../components/StoryCard.tsx';
 
-const TIME_BUDGETS: Array<3 | 5 | 10 | 15 | 30 | 60> = [3, 5, 10, 15, 30, 60];
-
-const RANDOM_FILTER_LABELS: Array<{ id: DiscoveryFilterMode; label: string }> = [
-  { id: 'any', label: 'Bất kỳ' },
-  { id: 'what_if_only', label: 'Chỉ Nếu như' },
-  { id: 'unread_only', label: 'Chỉ bài chưa đọc' },
-  { id: 'under_5min', label: 'Dưới 5 phút' },
-  { id: 'has_video', label: 'Có video' },
-  { id: 'has_simulation', label: 'Có mô phỏng' },
-  { id: 'preferred_domain', label: 'Lĩnh vực yêu thích' },
-  { id: 'unexplored_domain', label: 'Lĩnh vực chưa khám phá' },
-];
+function getTodaySeed(): string {
+  return new Date().toISOString().slice(0, 10);
+}
 
 export function TodayPage() {
-  const navigate = useNavigate();
-  const [domains, setDomains] = useState<Domain[]>([]);
-  const [lessons, setLessons] = useState<LessonSummary[]>([]);
-  const [whatIfArticles, setWhatIfArticles] = useState<WhatIfSummary[]>([]);
-  const [collections, setCollections] = useState<EditorialCollection[]>([]);
-  const [videos, setVideos] = useState<VideoRecord[]>([]);
+  const [categories, setCategories] = useState<CategoryV2[]>([]);
+  const [stories, setStories] = useState<StoryV2Summary[]>([]);
+  const [anthologies, setAnthologies] = useState<AnthologyV2[]>([]);
   const [progress, setProgress] = useState<LessonProgress[]>([]);
-  const [prefs, setPrefs] = useState<UserPreferences>(DEFAULT_PREFERENCES);
-  const [dueCount, setDueCount] = useState(0);
-  const [excludedIds, setExcludedIds] = useState<string[]>([]);
-  const [seedOffset, setSeedOffset] = useState(0);
-  const [randomMode, setRandomMode] = useState<DiscoveryFilterMode>('any');
-  const [randomRecentIds, setRandomRecentIds] = useState<string[]>([]);
-  const [randomNotice, setRandomNotice] = useState('');
-  const [allowRevisitRead, setAllowRevisitRead] = useState(false);
+  const [surpriseFormat, setSurpriseFormat] = useState<'all' | StoryFormat>('all');
+  const [surpriseSeedCount, setSurpriseSeedCount] = useState(0);
+  const [recentSurpriseIds, setRecentSurpriseIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    let mounted = true;
-    Promise.all([
-      contentClient.getTaxonomy(),
-      contentClient.getLessonIndex(),
-      contentClient.getWhatIfIndex().catch(() => ({ groups: [], articles: [], collections: [] })),
-      contentClient.getRegistries(),
-      kvDb.progress.toArray(),
-      kvDb.srsCards.toArray(),
-      kvDb.preferences.get('user'),
-    ])
-      .then(([tax, idx, wiIdx, reg, prog, srs, savedPref]) => {
-        if (!mounted) return;
-        setDomains(tax.domains);
-        setLessons(idx);
-        setWhatIfArticles(wiIdx.articles);
-        setCollections(wiIdx.collections);
-        setVideos(reg.videos);
-        setProgress(prog);
-        setDueCount(getDueSrsCards(srs, new Date().toISOString()).length);
-        if (savedPref) {
-          const { key: _k, ...rest } = savedPref;
-          void _k;
-          const merged = { ...DEFAULT_PREFERENCES, ...rest };
-          setPrefs(merged);
-          if (merged.randomFilterMode && RANDOM_FILTER_LABELS.some((r) => r.id === merged.randomFilterMode)) {
-            setRandomMode(merged.randomFilterMode as DiscoveryFilterMode);
-          }
-          if (typeof merged.allowRevisitRead === 'boolean') {
-            setAllowRevisitRead(merged.allowRevisitRead);
-          }
-        }
-        setLoading(false);
-      })
-      .catch(() => {
-        if (mounted) setLoading(false);
-      });
+    let active = true;
+    const load = async () => {
+      try {
+        await ensureDefaultLocalState();
+        const [v2, progRows] = await Promise.all([
+          contentClient.getV2Index(),
+          kvDb.progress.toArray(),
+        ]);
+        if (!active) return;
+        setCategories(v2.categories);
+        setStories(v2.stories);
+        setAnthologies(v2.anthologies);
+        setProgress(progRows);
+      } catch (err) {
+        if (active) setErrorMsg(err instanceof Error ? err.message : 'Không tải được mục Hôm nay.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    void load();
     return () => {
-      mounted = false;
+      active = false;
     };
   }, []);
 
-  const progressMap = useMemo(() => new Map(progress.map((p) => [p.lessonId, p])), [progress]);
-  const domainMap = useMemo(() => new Map(domains.map((d) => [d.id, d])), [domains]);
+  const categoryById = useMemo(() => new Map<string, CategoryV2>(categories.map((c) => [c.id, c])), [categories]);
+  const progressById = useMemo(() => new Map(progress.map((p) => [p.lessonId, p])), [progress]);
 
-  const dateKey = `${new Date().toISOString().slice(0, 10)}:${seedOffset}`;
-  const session = useMemo(
-    () =>
-      buildDailyDiscoverySession({
-        lessons,
-        domains,
-        progress,
-        preferences: prefs,
-        dueReviewCount: dueCount,
-        dateKey,
-        excludeIds: excludedIds,
-      }),
-    [lessons, domains, progress, prefs, dueCount, dateKey, excludedIds],
+  const readStoryIds = useMemo(
+    () => new Set(progress.filter((p) => resolveReadingStatus(p) === 'read').map((p) => p.lessonId)),
+    [progress],
   );
 
-  // 1. Continue Reading across both What If? and Core Lessons
-  const continueReading = useMemo(() => {
-    const inProg = progress
+  const inProgressStories = useMemo(() => {
+    const storyById = new Map(stories.map((s) => [s.id, s]));
+    return progress
       .filter((p) => resolveReadingStatus(p) === 'in_progress')
-      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-    for (const p of inProg) {
-      const wi = whatIfArticles.find((w) => w.id === p.lessonId);
-      if (wi) {
-        return {
-          id: wi.id,
-          title: wi.question,
-          summary: wi.shortAnswer,
-          route: `/what-if/${wi.slug}`,
-          progress: p,
-          kindLabel: 'Nếu như (What If?)',
-        };
-      }
-      const les = lessons.find((l) => l.id === p.lessonId);
-      if (les) {
-        return {
-          id: les.id,
-          title: les.title,
-          summary: les.quickSummary,
-          route: `/lesson/${les.id}`,
-          progress: p,
-          kindLabel: 'Bài học nền',
-        };
-      }
-    }
-    return null;
-  }, [progress, whatIfArticles, lessons]);
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+      .map((p) => storyById.get(p.lessonId))
+      .filter((s): s is StoryV2Summary => Boolean(s))
+      .slice(0, 4);
+  }, [progress, stories]);
 
-  // 2. Highlighted unread What If?
-  const featuredWhatIf = useMemo(() => {
-    const unread = whatIfArticles.find((w) => resolveReadingStatus(progressMap.get(w.id)) === 'unread');
-    return unread ?? whatIfArticles[0] ?? null;
-  }, [whatIfArticles, progressMap]);
+  const heroStory = useMemo(() => {
+    if (stories.length === 0) return null;
+    const picked = pickSurpriseStory({
+      stories: stories.filter((s) => s.format !== 'quick_read').length > 0
+        ? stories.filter((s) => s.format !== 'quick_read')
+        : stories,
+      recentStoryIds: [],
+      readStoryIds,
+      seed: `hero:${getTodaySeed()}`,
+    });
+    return picked.story ?? stories[0] ?? null;
+  }, [stories, readStoryIds]);
 
-  const featuredVideo = useMemo(() => {
-    if (videos.length === 0) return null;
-    const dayIdx = new Date().getDate() % videos.length;
-    return videos[dayIdx] ?? videos[0] ?? null;
-  }, [videos]);
+  const surprisePick = useMemo(() => {
+    if (stories.length === 0) return null;
+    const excludeHero = heroStory ? [heroStory.id, ...recentSurpriseIds] : recentSurpriseIds;
+    return pickSurpriseStory({
+      stories,
+      recentStoryIds: excludeHero,
+      readStoryIds,
+      format: surpriseFormat,
+      seed: `surprise:${getTodaySeed()}:${surpriseFormat}:${surpriseSeedCount}`,
+    }).story;
+  }, [stories, heroStory, recentSurpriseIds, readStoryIds, surpriseFormat, surpriseSeedCount]);
 
-  const freshlyUpdatedWhatIf = useMemo(() => {
-    const unread = whatIfArticles.filter((w) => resolveReadingStatus(progressMap.get(w.id)) === 'unread');
-    const pool = unread.length > 0 ? unread : whatIfArticles;
-    return pool.filter((w) => w.id !== featuredWhatIf?.id).slice(0, 3);
-  }, [whatIfArticles, progressMap, featuredWhatIf]);
-
-  const featuredSimulation = useMemo(() => {
-    const wiSims = SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if');
-    if (wiSims.length === 0) return SIMULATION_CATALOG[0] ?? null;
-    const idx = new Date().getDate() % wiSims.length;
-    return wiSims[idx] ?? wiSims[0] ?? null;
-  }, []);
-
-  const universalPool: UniversalDiscoveryItem[] = useMemo(
-    () => [
-      ...whatIfArticles.map((w) => ({
-        id: w.id,
-        kind: 'what_if' as const,
-        title: w.question,
-        route: `/what-if/${w.slug}`,
-        domainId: w.primaryDomainId,
-        readingMinutesExplore: w.readingMinutesExplore,
-        videoCount: w.videoCount,
-        hasSimulation: Boolean(w.simulationId),
-        summary: w.shortAnswer,
-      })),
-      ...lessons.map((l) => ({
-        id: l.id,
-        kind: 'lesson' as const,
-        title: l.title,
-        route: `/lesson/${l.id}`,
-        domainId: l.domainId,
-        readingMinutesExplore: l.readingMinutesExplore,
-        videoCount: l.videoCount,
-        hasSimulation: Boolean(l.simulationId),
-        summary: l.quickSummary,
-      })),
-    ],
-    [whatIfArticles, lessons],
+  const quickReads = useMemo(
+    () => stories.filter((s) => s.format === 'quick_read' && s.id !== heroStory?.id).slice(0, 4),
+    [stories, heroStory],
   );
 
-  const handleBudgetChange = async (minutes: 3 | 5 | 10 | 15 | 30 | 60) => {
-    const updated = await saveUserPreferences({ dailyMinutes: minutes });
-    setPrefs(updated);
-  };
+  const featuredStories = useMemo(() => {
+    const picked: StoryV2Summary[] = [];
+    const seenCats = new Set<string>();
+    for (const s of stories) {
+      if (s.id === heroStory?.id || seenCats.has(s.categoryId)) continue;
+      seenCats.add(s.categoryId);
+      picked.push(s);
+      if (picked.length >= 6) break;
+    }
+    return picked;
+  }, [stories, heroStory]);
 
-  const handleRandom = () => {
-    const outcome = pickRandomContent({
-      items: universalPool,
-      progress,
-      preferences: prefs,
-      filter: randomMode,
-      recentSessionIds: randomRecentIds,
-      seed: `${Date.now()}:${seedOffset}`,
-      allowRevisitRead,
-    });
-    if (outcome.item) {
-      setRandomNotice('');
-      setRandomRecentIds((prev) => [...prev.slice(-20), outcome.item!.id]);
-      navigate(outcome.item.route);
-    } else {
-      setRandomNotice(outcome.message ?? 'Không còn bài phù hợp trong bộ lọc này.');
+  const handleListenStory = async (storyId: string) => {
+    const loaded = await contentClient.getV2StoryBySlugOrId(storyId);
+    if (loaded) {
+      await audioEngine.playStory(loaded.story);
     }
   };
 
   if (loading) {
     return (
-      <div style={{ display: 'grid', gap: '1.25rem' }}>
-        <header className="page-header" style={{ marginBottom: 0 }}>
-          <h1 className="page-title">Hôm nay khám phá gì?</h1>
-          <p className="page-subtitle">Đang chuẩn bị phiên khám phá tri thức hôm nay...</p>
-        </header>
+      <div className="surface-panel" role="status">
+        Đang bày số tạp chí hôm nay...
       </div>
     );
   }
 
-  return (
-    <div style={{ display: 'grid', gap: '1.75rem' }}>
-      <header className="page-header" style={{ marginBottom: 0 }}>
-        <h1 className="page-title">Hôm nay khám phá gì?</h1>
-        <p className="page-subtitle">
-          Mở một câu hỏi giả định thú vị hoặc bài giải thích khoa học dễ hiểu trong một chạm.
-        </p>
+  if (errorMsg) {
+    return (
+      <div className="surface-panel" role="alert">
+        {errorMsg}
+      </div>
+    );
+  }
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '1rem', alignItems: 'center' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
-            <Clock size={15} aria-hidden="true" /> Quỹ thời gian:
-          </span>
-          {TIME_BUDGETS.map((min) => (
-            <button
-              key={min}
-              type="button"
-              className="chip"
-              aria-pressed={prefs.dailyMinutes === min}
-              onClick={() => void handleBudgetChange(min)}
-            >
-              {min} phút
-            </button>
-          ))}
-          <button type="button" className="btn btn-sm btn-primary" onClick={handleRandom} style={{ marginLeft: 'auto' }}>
-            <Shuffle size={15} aria-hidden="true" />
-            <span>Đọc một điều bất ngờ</span>
-          </button>
+  const heroCat = heroStory ? categoryById.get(heroStory.categoryId) : undefined;
+
+  return (
+    <div style={{ display: 'grid', gap: '2rem' }}>
+      {/* Editorial Masthead */}
+      <header className="page-header" style={{ marginBottom: 0 }}>
+        <div className="magazine-kicker">
+          <Compass size={14} aria-hidden="true" />
+          <span>KnowledgeVerse 2.0</span>
         </div>
+        <h1 className="page-title">Mỗi ngày, hiểu thêm một chút về thế giới.</h1>
+        <p className="page-subtitle">
+          Không giáo trình, không bài tập bắt buộc, không cảm giác phải đi học. Chỉ là những câu chuyện tò mò được kiểm chứng kỹ để đọc lúc rảnh hoặc nghe khi đang di chuyển.
+        </p>
       </header>
 
-      {/* 1. Continue Reading */}
-      {continueReading && (
-        <section aria-labelledby="continue-heading" className="surface-panel">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <div style={{ flex: '1 1 260px' }}>
-              <div className="chip-row">
-                <ReadingStatusBadge progress={continueReading.progress} />
-                <span className="badge">{continueReading.kindLabel}</span>
-              </div>
-              <h2 id="continue-heading" style={{ margin: '0.45rem 0 0.25rem 0', fontSize: '1.15rem' }}>
-                {continueReading.title}
-              </h2>
-              <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>
-                {continueReading.summary}
-              </p>
+      {/* Hero Lead Story */}
+      {heroStory && (
+        <section
+          className="magazine-hero"
+          aria-label="Câu chuyện mở đầu hôm nay"
+          style={heroCat ? { borderTop: `4px solid ${heroCat.accentColor}` } : undefined}
+        >
+          <div style={{ display: 'grid', gap: '0.75rem' }}>
+            <div className="story-meta-line">
+              {heroCat && (
+                <Link
+                  to={`/category/${heroCat.slug}`}
+                  className="badge"
+                  style={{ color: 'var(--ink-primary)', textDecoration: 'none', gap: '6px' }}
+                >
+                  <span aria-hidden="true" style={{ width: '8px', height: '8px', borderRadius: '999px', background: heroCat.accentColor, flexShrink: 0 }} />
+                  <span>{heroCat.title}</span>
+                </Link>
+              )}
+              <span className="badge">{formatLabelVi(heroStory.format)}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <Clock size={14} aria-hidden="true" />
+                <span>{heroStory.readingMinutes} phút đọc</span>
+              </span>
             </div>
-            <Link to={continueReading.route} className="btn btn-primary">
-              <span>Tiếp tục đọc</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+
+            <h2 className="magazine-hero-title">
+              <Link to={`/story/${heroStory.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                {heroStory.title}
+              </Link>
+            </h2>
+
+            <p className="magazine-hero-dek">{heroStory.dek}</p>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '0.4rem' }}>
+              <Link to={`/story/${heroStory.slug}`} className="btn btn-primary">
+                <BookOpen size={16} aria-hidden="true" />
+                <span>Đọc ngay</span>
+              </Link>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => void handleListenStory(heroStory.id)}
+              >
+                <Headphones size={16} aria-hidden="true" />
+                <span>Nghe bài viết</span>
+              </button>
+            </div>
           </div>
         </section>
       )}
 
-      {/* 2. Featured Unread What If? */}
-      {featuredWhatIf && (
-        <section aria-labelledby="whatif-today-heading" className="surface-panel" style={{ borderLeft: '4px solid var(--accent-primary)' }}>
-          <div className="chip-row" style={{ marginBottom: '0.45rem' }}>
-            <span className="badge badge-info">Nếu như hôm nay</span>
-            <ReadingStatusBadge progress={progressMap.get(featuredWhatIf.id)} currentRevision={featuredWhatIf.revision} compact />
-            <span className="badge">{featuredWhatIf.readingMinutesExplore} phút đọc</span>
+      {/* Interactive Surprise Picker */}
+      <section className="surprise-bar" aria-label="Gợi ý ngẫu nhiên thú vị">
+        <div style={{ display: 'grid', gap: '0.45rem', flex: '1 1 320px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <strong style={{ fontSize: '0.96rem' }}>Đổi món ngẫu nhiên:</strong>
+            {([
+              { id: 'all', label: 'Mọi độ dài' },
+              { id: 'quick_read', label: 'Đọc nhanh 2 phút' },
+              { id: 'story', label: 'Câu chuyện 4 phút' },
+              { id: 'deep_explore', label: 'Khám phá sâu' },
+            ] as const).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                className="chip"
+                aria-pressed={surpriseFormat === opt.id}
+                onClick={() => setSurpriseFormat(opt.id)}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
-          <h2 id="whatif-today-heading" style={{ margin: '0.15rem 0 0.35rem 0', fontFamily: 'var(--font-serif)', fontSize: '1.35rem' }}>
-            <Link to={`/what-if/${featuredWhatIf.slug}`} style={{ color: 'var(--ink-primary)', textDecoration: 'none' }}>
-              {featuredWhatIf.question}
-            </Link>
-          </h2>
-          <p style={{ margin: '0 0 0.8rem 0', fontSize: '0.94rem', color: 'var(--ink-secondary)', maxWidth: '68ch' }}>
-            {featuredWhatIf.hypothesisSummary}
-          </p>
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <Link to={`/what-if/${featuredWhatIf.slug}`} className="btn btn-sm btn-primary">
-              <span>Đọc câu hỏi này</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-            <Link to="/what-if" className="btn btn-sm">
-              Xem chuyên mục Nếu như
-            </Link>
-          </div>
-        </section>
-      )}
 
-      {/* Random Discovery Scope Controls */}
-      <section className="surface-panel" aria-label="Khám phá ngẫu nhiên theo tiêu chí">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
-          <strong style={{ fontSize: '0.95rem' }}>Lọc khi bấm "Đọc một điều bất ngờ"</strong>
-          <label style={{ fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--ink-secondary)' }}>
-            <input
-              type="checkbox"
-              checked={allowRevisitRead}
-              onChange={(e) => {
-                setAllowRevisitRead(e.target.checked);
-                void saveUserPreferences({ allowRevisitRead: e.target.checked });
-              }}
-            />
-            <span>Cho phép lặp lại bài đã đọc khi hết kho mới</span>
-          </label>
+          {surprisePick && (
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <Link
+                to={`/story/${surprisePick.slug}`}
+                style={{ fontFamily: 'var(--font-serif)', fontSize: '1.12rem', fontWeight: 600, color: 'var(--ink-primary)' }}
+              >
+                {surprisePick.title}
+              </Link>
+              <span style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
+                ({categoryById.get(surprisePick.categoryId)?.shortLabel}, {surprisePick.readingMinutes} phút)
+              </span>
+            </div>
+          )}
         </div>
-        <div className="chip-row">
-          {RANDOM_FILTER_LABELS.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              className="chip"
-              aria-pressed={randomMode === opt.id}
-              onClick={() => {
-                setRandomMode(opt.id);
-                setRandomNotice('');
-                void saveUserPreferences({ randomFilterMode: opt.id });
-              }}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-        {randomNotice && (
-          <div className="notice-box" role="status" style={{ marginTop: '0.65rem' }}>
-            {randomNotice}
-          </div>
-        )}
+
+        <button
+          type="button"
+          className="btn"
+          onClick={() => {
+            if (surprisePick) {
+              setRecentSurpriseIds((prev) => [surprisePick.id, ...prev].slice(0, 12));
+            }
+            setSurpriseSeedCount((c) => c + 1);
+          }}
+        >
+          <Shuffle size={16} aria-hidden="true" />
+          <span>Ngẫu nhiên thú vị</span>
+        </button>
       </section>
 
-      {prefs.srsEnabled && dueCount > 0 && (
-        <section className="notice-box" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-          <div>
-            <strong>Ôn kiến thức:</strong> Bạn có {dueCount} câu hỏi đến hạn ôn tập theo lịch nhớ dài hạn.
+      {/* Continue Reading Strip */}
+      {inProgressStories.length > 0 && (
+        <section style={{ display: 'grid', gap: '0.85rem' }}>
+          <div className="section-heading">
+            <span>Đọc tiếp từ chỗ bạn dừng lại</span>
+            <Link to="/library" style={{ fontSize: '0.88rem', color: 'var(--accent-primary)' }}>
+              Mở Thư viện
+            </Link>
           </div>
-          <Link to="/review" className="btn btn-sm btn-primary">
-            Ôn ngay ({dueCount})
-          </Link>
+          <div className="grid-2">
+            {inProgressStories.map((st) => (
+              <StoryCard
+                key={st.id}
+                story={st}
+                category={categoryById.get(st.categoryId)}
+                progress={progressById.get(st.id)}
+                onListen={(id) => void handleListenStory(id)}
+              />
+            ))}
+          </div>
         </section>
       )}
 
-      {/* 4. Freshly Updated What If? Reads */}
-      {freshlyUpdatedWhatIf.length > 0 && (
-        <section aria-labelledby="fresh-whatif-heading">
+      {/* Quick Reads 2-minute Snack */}
+      {quickReads.length > 0 && (
+        <section style={{ display: 'grid', gap: '0.85rem' }}>
           <div className="section-heading">
-            <h2 id="fresh-whatif-heading" style={{ margin: 0, fontSize: '1.1rem' }}>
-              Bài Nếu như mới cập nhật
-            </h2>
-            <Link to="/what-if" style={{ fontSize: '0.88rem' }}>
-              Xem toàn bộ ({whatIfArticles.length})
+            <span>Đọc nhanh trong hai phút</span>
+            <Link to="/explore?format=quick_read" style={{ fontSize: '0.88rem', color: 'var(--accent-primary)' }}>
+              Xem tất cả bài ngắn
+            </Link>
+          </div>
+          <div className="grid-2">
+            {quickReads.map((st) => (
+              <StoryCard
+                key={st.id}
+                story={st}
+                category={categoryById.get(st.categoryId)}
+                progress={progressById.get(st.id)}
+                onListen={(id) => void handleListenStory(id)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Curated Editorial Picks across Categories */}
+      {featuredStories.length > 0 && (
+        <section style={{ display: 'grid', gap: '0.85rem' }}>
+          <div className="section-heading">
+            <span>Gợi mở hôm nay từ nhiều thế giới khác nhau</span>
+            <Link to="/explore" style={{ fontSize: '0.88rem', color: 'var(--accent-primary)' }}>
+              Khám phá 16 chuyên mục
             </Link>
           </div>
           <div className="grid-3">
-            {freshlyUpdatedWhatIf.map((w) => (
+            {featuredStories.map((st) => (
+              <StoryCard
+                key={st.id}
+                story={st}
+                category={categoryById.get(st.categoryId)}
+                progress={progressById.get(st.id)}
+                onListen={(id) => void handleListenStory(id)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Anthologies Showcase */}
+      {anthologies.length > 0 && (
+        <section style={{ display: 'grid', gap: '0.85rem' }}>
+          <div className="section-heading">
+            <span>Tuyển tập nên đọc liền mạch</span>
+            <Link to="/anthologies" style={{ fontSize: '0.88rem', color: 'var(--accent-primary)' }}>
+              Tất cả {anthologies.length} tuyển tập
+            </Link>
+          </div>
+          <div className="grid-3">
+            {anthologies.slice(0, 3).map((ant) => (
               <Link
-                key={w.id}
-                to={`/what-if/${w.slug}`}
-                className="surface-panel"
-                style={{ textDecoration: 'none', color: 'inherit', display: 'grid', gap: '0.4rem' }}
+                key={ant.id}
+                to={`/anthology/${ant.slug}`}
+                className="anthology-card"
+                style={{ borderLeftColor: ant.accentTone }}
               >
-                <div className="chip-row">
-                  <ReadingStatusBadge progress={progressMap.get(w.id)} currentRevision={w.revision} compact />
-                  <span className="badge">{w.readingMinutesExplore}p</span>
+                <div style={{ display: 'grid', gap: '0.4rem' }}>
+                  <div className="story-meta-line">
+                    <span className="badge">{ant.storyIds.length} chương</span>
+                    <span>{ant.estimatedMinutes} phút trọn bộ</span>
+                  </div>
+                  <h3 className="story-card-title">{ant.title}</h3>
+                  <p className="story-card-dek">{ant.subtitle}</p>
                 </div>
-                <strong style={{ fontSize: '0.98rem' }}>{w.question}</strong>
-                <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>{w.shortAnswer.slice(0, 110)}...</p>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--accent-primary)', fontSize: '0.88rem', fontWeight: 600 }}>
+                  <span>Mở tuyển tập</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </div>
               </Link>
             ))}
           </div>
         </section>
       )}
 
-      {/* 5. Time-Budgeted Discovery Recommendations & Favorite Topics */}
-      <section aria-labelledby="session-heading">
+      {/* 16 Curiosity Categories Quick Directory */}
+      <section style={{ display: 'grid', gap: '0.85rem' }}>
         <div className="section-heading">
-          <h2 id="session-heading" style={{ margin: 0, fontSize: '1.1rem' }}>
-            Gợi ý cho phiên {session.budgetMinutes} phút (ước tính {session.totalEstimatedMinutes} phút)
-          </h2>
-          <button type="button" className="btn btn-sm btn-ghost" onClick={() => setSeedOffset((s) => s + 1)}>
-            <RefreshCw size={15} aria-hidden="true" />
-            <span>Đổi bộ bài</span>
-          </button>
-        </div>
-
-        <div className="editorial-list">
-          {session.items.map(({ lesson, estimatedMinutes, reasonText }) => {
-            const dom = domainMap.get(lesson.domainId);
-            const p = progressMap.get(lesson.id);
-            return (
-              <article key={lesson.id} className="editorial-row">
-                <div className="chip-row">
-                  <ReadingStatusBadge progress={p} compact />
-                  <span className="badge">{dom?.title ?? 'Tri thức nền'}</span>
-                  <span className="badge">{estimatedMinutes} phút đọc</span>
-                  {lesson.simulationId && <span className="badge badge-success">Có mô phỏng</span>}
-                </div>
-
-                <h3 style={{ margin: '0.2rem 0', fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 600 }}>
-                  <Link to={`/lesson/${lesson.id}`} style={{ color: 'var(--ink-primary)', textDecoration: 'none' }}>
-                    {lesson.title}
-                  </Link>
-                </h3>
-                <p style={{ margin: 0, color: 'var(--ink-secondary)', fontSize: '0.94rem', maxWidth: '68ch' }}>
-                  {lesson.quickSummary}
-                </p>
-                <div style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
-                  Lý do gợi ý: {reasonText}
-                </div>
-
-                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.25rem' }}>
-                  <Link to={`/lesson/${lesson.id}`} className="btn btn-sm btn-primary">
-                    <span>Đọc bài</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
-                  <button
-                    type="button"
-                    className="btn btn-sm"
-                    onClick={() =>
-                      void kvDb.bookmarks.put({ id: lesson.id, kind: 'lesson', updatedAt: new Date().toISOString() })
-                    }
-                  >
-                    <Bookmark size={14} aria-hidden="true" />
-                    <span>Lưu đọc sau</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-ghost"
-                    onClick={() => setExcludedIds((prev) => [...prev, lesson.id])}
-                  >
-                    <span>Đổi bài khác</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-ghost"
-                    onClick={async () =>
-                      setPrefs(
-                        await saveUserPreferences({
-                          boostedTopicIds: Array.from(new Set([...prefs.boostedTopicIds, lesson.domainId])),
-                        }),
-                      )
-                    }
-                  >
-                    <Sparkles size={14} aria-hidden="true" />
-                    <span>Quan tâm hơn</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-ghost"
-                    onClick={async () =>
-                      setPrefs(
-                        await saveUserPreferences({
-                          mutedTopicIds: Array.from(new Set([...prefs.mutedTopicIds, lesson.id])),
-                        }),
-                      )
-                    }
-                  >
-                    <VolumeX size={14} aria-hidden="true" />
-                    <span>Ẩn</span>
-                  </button>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 6. Curated Video & Simulation */}
-      {(featuredVideo || featuredSimulation) && (
-        <section aria-labelledby="video-today-heading" style={{ display: 'grid', gap: '1rem' }}>
-          {featuredSimulation && (
-            <div className="surface-panel" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-              <div>
-                <span className="badge badge-success">Phòng thí nghiệm thú vị hôm nay</span>
-                <h2 style={{ margin: '0.35rem 0 0.2rem 0', fontSize: '1.08rem' }}>{featuredSimulation.title}</h2>
-                <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>{featuredSimulation.explorationQuestion}</p>
-              </div>
-              <Link to={`/labs/${featuredSimulation.id}`} className="btn btn-sm btn-primary">
-                <span>Mở mô phỏng</span>
-                <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          )}
-          {featuredVideo && (
-            <div>
-              <div className="section-heading">
-                <h2 id="video-today-heading" style={{ margin: 0, fontSize: '1.1rem' }}>
-                  Video đáng xem hôm nay
-                </h2>
-                <Link to="/videos" style={{ fontSize: '0.88rem' }}>
-                  Xem thư viện video
-                </Link>
-              </div>
-              <PrivacyVideoPlayer video={featuredVideo} />
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* 5. Quick Shortcuts to Collections & Topics */}
-      <section aria-label="Lối tắt khám phá">
-        <div className="section-heading">
-          <h2 style={{ margin: 0, fontSize: '1.08rem' }}>Lối tắt nhanh</h2>
-          <Link to="/explore" style={{ fontSize: '0.88rem', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-            <Compass size={14} aria-hidden="true" /> Mở toàn bộ bản đồ chuyên mục
+          <span>Đi theo dòng tò mò riêng của bạn</span>
+          <Link to="/search" style={{ fontSize: '0.88rem', color: 'var(--accent-primary)' }}>
+            Tìm theo từ khóa
           </Link>
         </div>
-        <div className="chip-row">
-          {collections.slice(0, 6).map((c) => (
-            <Link key={c.id} to={`/what-if?collection=${c.id}`} className="chip" style={{ textDecoration: 'none' }}>
-              {c.title}
+        <div className="grid-3">
+          {categories.slice(0, 6).map((cat) => (
+            <Link
+              key={cat.id}
+              to={`/category/${cat.slug}`}
+              className="category-tile"
+              style={{ borderTopColor: cat.accentColor }}
+            >
+              <strong style={{ fontSize: '1.02rem', color: 'var(--ink-primary)' }}>{cat.title}</strong>
+              <span style={{ fontSize: '0.86rem', color: 'var(--ink-secondary)', lineHeight: 1.5 }}>{cat.tagline}</span>
             </Link>
           ))}
+        </div>
+        <div>
+          <Link to="/explore" className="btn btn-sm">
+            Xem đầy đủ 16 chuyên mục khám phá
+          </Link>
         </div>
       </section>
     </div>

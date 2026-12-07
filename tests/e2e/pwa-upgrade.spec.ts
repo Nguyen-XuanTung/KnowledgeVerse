@@ -9,7 +9,7 @@ test.describe('PWA Safe Upgrade & Responsive Mobile Layout', () => {
       contentVersion: string;
       stats: { lessons: number; whatIfArticles: number; collections: number; assets: number; videos: number; quizzes: number; simulations: number };
     };
-    expect(versionJson.appVersion).toBe('1.3.0');
+    expect(versionJson.appVersion).toBe('2.0.0');
     expect(versionJson.stats.lessons).toBeGreaterThanOrEqual(720);
     expect(versionJson.stats.whatIfArticles).toBeGreaterThanOrEqual(180);
     expect(versionJson.stats.simulations).toBeGreaterThanOrEqual(90);

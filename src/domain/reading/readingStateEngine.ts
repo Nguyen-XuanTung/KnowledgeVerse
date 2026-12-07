@@ -20,6 +20,8 @@ const STAGE_RANK: Record<MasteryStage, number> = {
 };
 
 export function inferContentType(contentId: string): ContentItemType {
+  if (contentId.startsWith('st-')) return 'story';
+  if (contentId.startsWith('ant-')) return 'anthology';
   if (contentId.startsWith('wi-')) return 'what_if';
   if (contentId.startsWith('les-dd-')) return 'deep_dive';
   if (contentId.startsWith('myth-')) return 'myth';

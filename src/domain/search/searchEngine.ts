@@ -1,4 +1,6 @@
 export type SearchEntityKind =
+  | 'story'
+  | 'anthology'
   | 'what_if'
   | 'lesson'
   | 'myth'
@@ -16,6 +18,7 @@ export interface SearchDocument {
   title: string;
   titleNorm: string;
   domainId: string;
+  categoryId?: string;
   groupId?: string;
   route: string;
   snippet: string;
@@ -179,7 +182,9 @@ export class KnowledgeSearchIndex {
     rawQuery: string,
     options: {
       kind?: SearchEntityKind;
+      kinds?: SearchEntityKind[];
       domainId?: string;
+      categoryId?: string;
       limit?: number;
       readingStatus?: 'unread' | 'in_progress' | 'read';
       readingStatusById?: Record<string, 'unread' | 'in_progress' | 'read'>;
@@ -188,6 +193,7 @@ export class KnowledgeSearchIndex {
     const queryNorm = stripNaturalQuestionNoise(rawQuery);
     if (!queryNorm) return [];
 
+    const allowedKinds = options.kinds ? new Set(options.kinds) : null;
     const baseTokens = tokenizeNormalized(queryNorm);
     const expandedTokens = expandQueryWithSynonyms(rawQuery);
     const limit = options.limit ?? 30;
@@ -209,7 +215,9 @@ export class KnowledgeSearchIndex {
         for (const { idx, tf } of directList) {
           const doc = this.docs[idx]!;
           if (options.kind && doc.kind !== options.kind) continue;
+          if (allowedKinds && !allowedKinds.has(doc.kind)) continue;
           if (options.domainId && doc.domainId !== options.domainId) continue;
+          if (options.categoryId && doc.categoryId !== options.categoryId) continue;
           const len = this.docLengths[idx] ?? 1;
           const bm25 = (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * (len / this.avgLen)));
           scores.set(idx, (scores.get(idx) ?? 0) + idf * bm25 * weight);
@@ -237,7 +245,9 @@ export class KnowledgeSearchIndex {
           for (const { idx, tf } of post) {
             const doc = this.docs[idx]!;
             if (options.kind && doc.kind !== options.kind) continue;
+            if (allowedKinds && !allowedKinds.has(doc.kind)) continue;
             if (options.domainId && doc.domainId !== options.domainId) continue;
+            if (options.categoryId && doc.categoryId !== options.categoryId) continue;
             const len = this.docLengths[idx] ?? 1;
             const effTf = tf * factor;
             const bm25 = (effTf * (k1 + 1)) / (effTf + k1 * (1 - b + b * (len / this.avgLen)));
@@ -266,6 +276,9 @@ export class KnowledgeSearchIndex {
       else if (doc.titleNorm.includes(queryNorm)) score += 14;
       else if (doc.keywords.includes(queryNorm)) score += 6;
 
+      if (doc.kind === 'story' || doc.kind === 'anthology') {
+        score += 3.5;
+      }
       if (doc.kind === 'what_if' && stripVietnameseDiacritics(rawQuery).includes('neu')) {
         score += 1.5;
       }

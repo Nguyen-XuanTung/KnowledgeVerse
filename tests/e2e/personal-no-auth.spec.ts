@@ -17,7 +17,7 @@ test.describe('Personal Reading Mode Without Authentication', () => {
 
     // 1. Homepage loads immediately with 4 tabs, zero onboarding gate or login prompt
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { name: 'Hôm nay khám phá gì?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mỗi ngày, hiểu thêm một chút về thế giới.' })).toBeVisible();
     await expect(page.locator('a[href="https://lifehub.hanpath.workers.dev"]')).toBeVisible();
     await expect(page.getByPlaceholder('Mật khẩu (>= 8 ký tự)')).toHaveCount(0);
 
@@ -116,7 +116,7 @@ test.describe('Personal Reading Mode Without Authentication', () => {
   test('keeps private sync API protected on mobile and shows zero login walls at 375px', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { name: 'Hôm nay khám phá gì?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mỗi ngày, hiểu thêm một chút về thế giới.' })).toBeVisible();
     await expect(page.getByText(/Đăng nhập để tiếp tục/i)).toHaveCount(0);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     expect(overflow).toBe(false);

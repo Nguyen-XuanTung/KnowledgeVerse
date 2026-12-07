@@ -1,75 +1,33 @@
-# KnowledgeVerse | Vũ trụ tri thức
+# KnowledgeVerse 2.0
 
-Nền tảng khám phá tri thức phổ thông bằng tiếng Việt: kết hợp bài giải thích trực giác theo tầng độ sâu, công thức toán học KaTeX, hình ảnh tư liệu kiểm chứng bản quyền, video tôn trọng quyền riêng tư và 60 phòng thí nghiệm khoa học tương tác.
+**Mỗi ngày, hiểu thêm một chút về thế giới.**
 
-- **Trang web production (Cloudflare Workers Free)**: https://knowledgeverse.hanpath.workers.dev
-- **Kho mã nguồn**: https://github.com/Nguyen-XuanTung/KnowledgeVerse.git
+KnowledgeVerse 2.0 là nền tảng tạp chí khám phá tri thức phổ thông mã nguồn mở dành cho người đọc tò mò, chạy mặc định không cần đăng nhập (local-first PWA) trên IndexedDB, Cloudflare Workers và Cloudflare Static Assets.
 
-## Giao diện thực tế
+## 1. Điểm mới trong phiên bản 2.0
 
-| Khám phá hằng ngày (Desktop) | Giao diện di động (390px) | Chế độ nền tối (Dark Mode) |
-| --- | --- | --- |
-| ![Trang chủ Desktop](docs/screenshots/01-desktop-homepage.png) | ![Trang chủ Di động](docs/screenshots/02-mobile-homepage.png) | ![Trang chủ nền tối](docs/screenshots/03-dark-mode.png) |
+- **Triết lý tạp chí khám phá, không giáo trình áp lực**: Không yêu cầu học theo thứ tự, không bắt buộc làm bài kiểm tra, không chuỗi ngày gây tội lỗi. Mở bài viết bất kỳ trong bữa sáng, lúc đi đường hoặc trước giờ ngủ.
+- **16 chuyên mục theo dòng tò mò tự nhiên**: Từ *Nếu như?*, *Tại sao lại thế?*, *Thế giới vận hành thế nào?*, *Thế giới đã từng*, *Bộ não kỳ lạ*, *Nghe vô lý nhưng có thật* đến *Những nghịch lý kỳ lạ*, *Tiền bạc và cuộc sống*, *Thế giới vô hình*, *Những sinh vật kỳ lạ* và *Những thứ bình thường không hề bình thường*.
+- **105 câu chuyện được viết và kiểm chứng độc lập + 10 Tuyển tập đọc liền mạch**: Kết nối cùng kho dự trữ 1.581 chủ đề đã khử trùng lặp và giữ nguyên vẹn kho lưu trữ 1.x (`/lesson`, `/what-if`, `/labs`, `/maps`, `/timelines`, `/graph`).
+- **Trình đọc tạp chí 3 nền và chế độ Nghe miễn phí**: Nền Sáng Ngà, Giấy ấm và Tối Mực sâu; tùy chỉnh `Aa` với 3 phông chữ (`Newsreader`, `Lora`, `Be Vietnam Pro`), 4 cỡ chữ, 3 độ giãn dòng; tô sáng đoạn văn trực tiếp; nghe bài viết và trọn bộ Tuyển tập bằng Web Speech API cục bộ miễn phí có lưu vị trí nghe.
 
-| Trình đọc bài học theo nhu cầu | Bản đồ chủ quyền Việt Nam | Phòng thí nghiệm xác suất |
-| --- | --- | --- |
-| ![Bài đọc tri thức](docs/screenshots/06-article-reader.png) | ![Bản đồ Việt Nam](docs/screenshots/15-world-explorer.png) | ![Mô phỏng Nghịch lý sinh nhật](docs/screenshots/18-math-sim.png) |
-
-## Quy mô tri thức trong phiên bản hiện tại
-
-<!-- STATS:START -->
-| Thành phần | Số lượng đã kiểm chứng | Ghi chú phạm vi |
-| --- | --- | --- |
-| Lĩnh vực tri thức | 24 | Bao phủ Vũ trụ, Vật lý, Hóa học, Toán học, Sinh học, Y học, Não bộ, Tâm lý, Lịch sử, Địa lý, Kinh tế, AI |
-| Nhánh kiến thức & Lộ trình | 240 nhánh, 72 lộ trình | Phân bổ đều 10 nhánh và 3 lộ trình cho mỗi lĩnh vực |
-| Bài học nền xuất bản | 720 bài (600 khám phá + 120 chuyên sâu) | Vượt kiểm tra trùng lặp Jaccard 4-gram và chống AI slop |
-| Chuyên mục What If? / Nếu như | 2100 bài xuất bản trên 30 nhóm chủ đề | Kèm 5000 câu hỏi dự phòng đã phân loại và 100 bộ sưu tập |
-| Đồ thị tri thức | 648 khái niệm, 1401 liên kết | Đảm bảo cấu trúc DAG không vòng lặp |
-| Câu hỏi kiểm tra hiểu biết | 8101 câu (1800 nền + 6301 What If?) | Giải thích phản hồi 5 phần và phân tích phương án nhiễu |
-| Hiểu lầm vs Sự thật & Câu hỏi lớn | 300 hiểu lầm, 30 câu hỏi lớn | Phân tách rõ kiến thức xác lập, giả thuyết và vấn đề còn tranh luận |
-| Dòng thời gian & Bản đồ chuyên đề | 40 dòng thời gian, 30 bản đồ | Thể hiện rõ Quần đảo Hoàng Sa, Quần đảo Trường Sa và Biển Đông |
-| Phòng thí nghiệm tương tác | 160 mô phỏng (60 nền + 100 What If?) | 152 mô hình định lượng và 8 mô hình minh họa cơ chế |
-| Hình ảnh & Video | 472 ảnh/sơ đồ (300 mới What If?), 612 video | 93 ảnh tư liệu, 8 sơ đồ raster, 371 SVG |
-<!-- STATS:END -->
-
-## Kiến trúc kỹ thuật
-
-- **Lõi nghiệp vụ thuần TypeScript (`src/domain`)**: Tìm kiếm BM25 không dấu tiếng Việt, tìm đường đồ thị tri thức BFS, gợi ý đa lĩnh vực theo quỹ thời gian, ôn tập ngắt quãng SM-2 và hợp nhất đồng bộ LWW.
-- **60 bộ mô phỏng (`src/simulations`)**: 6 nhóm động cơ độc lập (`astronomyPhysics`, `chemBio`, `earthEnv`, `mathProb`, `econFinance`, `techAi`) chạy hoàn toàn ở phía trình duyệt với độ trễ trung bình 0,0426 ms mỗi khung hình.
-- **Lưu trữ cục bộ trước (`src/infrastructure`)**: IndexedDB qua Dexie cho phép đọc ngoại tuyến, ghi chú, lưu bộ sưu tập và xuất/nhập sao lưu JSON dưới 5 MB mà không bắt buộc đăng nhập.
-- **Tối ưu Cloudflare Free (`worker/`)**: `wrangler.jsonc` dùng `run_worker_first: ["/api/*"]` để phục vụ giao diện, ảnh và 24 mảnh nội dung JSON qua Cloudflare Static Assets miễn phí. API Hono + D1 chỉ xử lý xác thực PBKDF2-SHA256, CSRF và đồng bộ khi `AUTH_SECRET` được thiết lập.
-
-![Hiệu năng tìm kiếm và mô phỏng](docs/benchmarks/latency-benchmark.svg)
-
-## Lệnh phát triển và kiểm thử
+## 2. Lệnh phát triển và kiểm định nhanh
 
 ```bash
 npm install
-npm run content:validate   # Kiểm tra Zod schema, DAG, chống AI slop và trùng lặp
-npm run test:unit          # Chạy unit test lõi nghiệp vụ và mô phỏng
-npm run test:integration   # Chạy test Worker API và cô lập dữ liệu D1
-npm run build              # Dựng dữ liệu tĩnh phân mảnh và gói Vite production
-npm run test:e2e           # Chạy 21 kịch bản Playwright và kiểm tra trợ năng axe-core
-npm run benchmark          # Đo hiệu năng tìm kiếm, đồ thị và 60 mô phỏng
-npx wrangler deploy        # Triển khai lên Cloudflare Workers Free
+npm run content:validate   # Kiểm tra học liệu v1, toán học What If, anti-slop và nội dung 2.0
+npm run typecheck          # Kiểm tra TypeScript toàn bộ dự án
+npm run lint               # Kiểm tra ESLint (src, worker, scripts, tests)
+npm run test               # Chạy kiểm thử đơn vị và Worker API (Vitest)
+npm run build              # Biên dịch phân mảnh nội dung JSON và Vite bundle
+npm run test:e2e           # Chạy kiểm thử trình duyệt Playwright toàn diện
 ```
 
-## Tài liệu kỹ thuật và kiểm định đi kèm
+## 3. Tài liệu kiến trúc và quy chuẩn biên tập
 
-- Kiến trúc hệ thống: [ARCHITECTURE.md](ARCHITECTURE.md)
-- Bản đồ chương trình học: [CURRICULUM_MAP.md](CURRICULUM_MAP.md)
-- Kiểm định chất lượng học liệu: [CONTENT_QUALITY_REPORT.md](CONTENT_QUALITY_REPORT.md)
-- Nguồn học thuật và bản quyền: [SOURCE_AND_LICENSE_REPORT.md](SOURCE_AND_LICENSE_REPORT.md), [CONTENT_LICENSES.md](CONTENT_LICENSES.md), [IMAGE_CREDITS.md](IMAGE_CREDITS.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
-- Phủ sóng hình ảnh và video: [MEDIA_COVERAGE_REPORT.md](MEDIA_COVERAGE_REPORT.md)
-- Kiểm thử 60 mô phỏng: [SIMULATION_VALIDATION_REPORT.md](SIMULATION_VALIDATION_REPORT.md)
-- Báo cáo kiểm thử phần mềm: [TEST_REPORT.md](TEST_REPORT.md)
-- Báo cáo hiệu năng: [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md)
-- Đánh giá bảo mật và riêng tư: [SECURITY_REVIEW.md](SECURITY_REVIEW.md)
-- Hướng dẫn triển khai tiếng Việt: [DEPLOYMENT_GUIDE_VI.md](DEPLOYMENT_GUIDE_VI.md)
-- Tổng kết phát hành v1.0: [FINAL_RELEASE_REPORT.md](FINAL_RELEASE_REPORT.md)
-
-## Tuyên bố trách nhiệm và phạm vi v1.0
-
-- Nội dung thuộc các lĩnh vực Y học (`dom-06`), Não bộ và Giấc ngủ (`dom-07`), Tâm lý học (`dom-08`) chỉ nhằm mục đích giáo dục phổ thông, không thay thế chẩn đoán hoặc chỉ định y khoa cá nhân.
-- Nội dung Tài chính cá nhân (`dom-17`) chỉ trình bày nguyên lý tài chính, không phải lời khuyên đầu tư.
-- Phiên bản v1.0 tập trung vào 264 bài học biên soạn chọn lọc (thay vì tạo hàng loạt theo mẫu), 55 tài nguyên hình ảnh và 72 video đã xác minh; dữ liệu hiện đánh dấu `human_reviewed: 0` và phụ đề video ở trạng thái `unverified`.
+- Tầm nhìn sản phẩm 2.0: [`docs/PRODUCT_VISION.md`](docs/PRODUCT_VISION.md)
+- Quy chuẩn kể chuyện và chống văn phong máy tạo: [`docs/EDITORIAL_GUIDELINES_VI.md`](docs/EDITORIAL_GUIDELINES_VI.md)
+- Quy chuẩn kiểm chứng khoa học: [`docs/SCIENTIFIC_FACT_CHECKING.md`](docs/SCIENTIFIC_FACT_CHECKING.md)
+- Kiểm toán kho v1 và bảng mở rộng 1.000 bài: [`docs/CONTENT_AUDIT_REPORT.md`](docs/CONTENT_AUDIT_REPORT.md) và [`docs/CONTENT_TASK_BOARD.md`](docs/CONTENT_TASK_BOARD.md)
+- Thiết kế và kiến trúc kỹ thuật: [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) và [`ARCHITECTURE.md`](ARCHITECTURE.md)
+- Báo cáo kiểm thử và phát hành: [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) và [`docs/FINAL_RELEASE_REPORT.md`](docs/FINAL_RELEASE_REPORT.md)

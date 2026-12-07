@@ -2,7 +2,7 @@
   try {
     var saved = localStorage.getItem('kv_theme');
     var theme =
-      saved === 'dark' || saved === 'light'
+      saved === 'dark' || saved === 'light' || saved === 'paper'
         ? saved
         : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
           ? 'dark'

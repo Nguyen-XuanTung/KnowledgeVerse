@@ -1,10 +1,14 @@
-import { Compass, ExternalLink, Home, Library, Moon, RefreshCw, Search, Settings, Sparkles, Sun } from 'lucide-react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { BookOpen, Compass, ExternalLink, FileText, Home, Library, Moon, RefreshCw, Search, Settings, Sun } from 'lucide-react';
+import { type ReactNode, useEffect, useState, useSyncExternalStore } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { audioEngine } from '../../infrastructure/audioEngine.ts';
 import { applyPwaUpdate, subscribePwaUpdate } from '../../infrastructure/pwaUpdater.ts';
+import { AudioPlayerBar } from './AudioPlayerBar.tsx';
+
+export type ResolvedTheme = 'light' | 'paper' | 'dark';
 
 interface LayoutProps {
-  theme: 'light' | 'dark';
+  theme: ResolvedTheme;
   onToggleTheme: () => void;
   children: ReactNode;
 }
@@ -12,17 +16,22 @@ interface LayoutProps {
 const NAV_ITEMS = [
   { to: '/', label: 'Hôm nay', icon: Home, end: true },
   { to: '/explore', label: 'Khám phá', icon: Compass, end: false },
-  { to: '/what-if', label: 'Nếu như', icon: Sparkles, end: false },
+  { to: '/anthologies', label: 'Tuyển tập', icon: BookOpen, end: false },
   { to: '/library', label: 'Thư viện', icon: Library, end: false },
 ];
 
 export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
   const location = useLocation();
   const [updateVersion, setUpdateVersion] = useState<string | null>(null);
+  const audioSnap = useSyncExternalStore(audioEngine.subscribe, audioEngine.getSnapshot, audioEngine.getSnapshot);
+  const hasAudioBar = audioSnap.status !== 'idle' && Boolean(audioSnap.currentStory);
 
   useEffect(() => subscribePwaUpdate((v) => setUpdateVersion(v)), []);
   const isExploreGroup =
     location.pathname.startsWith('/explore') ||
+    location.pathname.startsWith('/category') ||
+    location.pathname.startsWith('/story') ||
+    location.pathname.startsWith('/what-if') ||
     location.pathname.startsWith('/domain') ||
     location.pathname.startsWith('/lesson') ||
     location.pathname.startsWith('/labs') ||
@@ -34,8 +43,17 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
     location.pathname.startsWith('/questions') ||
     location.pathname.startsWith('/paths');
 
+  const isAnthologyGroup = location.pathname.startsWith('/antholog');
+
+  const nextThemeLabel =
+    theme === 'light'
+      ? 'Chuyển sang giao diện Giấy ấm'
+      : theme === 'paper'
+        ? 'Chuyển sang giao diện Tối'
+        : 'Chuyển sang giao diện Sáng';
+
   return (
-    <div className="app-shell">
+    <div className={`app-shell${hasAudioBar ? ' has-audio-bar' : ''}`}>
       <header className="app-header">
         <div className="app-header-inner">
           <Link to="/" className="brand-link" aria-label="KnowledgeVerse Trang chủ">
@@ -49,9 +67,11 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
               const active =
                 item.to === '/explore'
                   ? isExploreGroup
-                  : item.end
-                    ? location.pathname === item.to
-                    : location.pathname.startsWith(item.to);
+                  : item.to === '/anthologies'
+                    ? isAnthologyGroup
+                    : item.end
+                      ? location.pathname === item.to
+                      : location.pathname.startsWith(item.to);
               return (
                 <NavLink
                   key={item.to}
@@ -75,11 +95,18 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
               type="button"
               className="icon-btn"
               onClick={onToggleTheme}
-              aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+              aria-label={nextThemeLabel}
+              title={nextThemeLabel}
             >
-              {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+              {theme === 'dark' ? (
+                <Moon size={18} aria-hidden="true" />
+              ) : theme === 'paper' ? (
+                <FileText size={18} aria-hidden="true" />
+              ) : (
+                <Sun size={18} aria-hidden="true" />
+              )}
             </button>
-            <Link to="/settings" className="icon-btn" aria-label="Cài đặt và đồng bộ">
+            <Link to="/settings" className="icon-btn" aria-label="Cài đặt và sao lưu">
               <Settings size={18} aria-hidden="true" />
             </Link>
             <a
@@ -113,7 +140,7 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
               fontSize: '0.88rem',
             }}
           >
-            <span>Phiên bản học liệu mới ({updateVersion}) đã sẵn sàng. Tiến độ cục bộ vẫn được giữ nguyên.</span>
+            <span>Phiên bản học liệu mới ({updateVersion}) đã sẵn sàng. Tiến độ đọc cục bộ vẫn được giữ nguyên.</span>
             <button type="button" className="btn btn-sm btn-primary" onClick={applyPwaUpdate}>
               <RefreshCw size={14} aria-hidden="true" />
               <span>Cập nhật ngay</span>
@@ -123,15 +150,19 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
         {children}
       </main>
 
+      <AudioPlayerBar />
+
       <nav className="bottom-nav" aria-label="Điều hướng di động">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active =
             item.to === '/explore'
               ? isExploreGroup
-              : item.end
-                ? location.pathname === item.to
-                : location.pathname.startsWith(item.to);
+              : item.to === '/anthologies'
+                ? isAnthologyGroup
+                : item.end
+                  ? location.pathname === item.to
+                  : location.pathname.startsWith(item.to);
           return (
             <NavLink
               key={item.to}

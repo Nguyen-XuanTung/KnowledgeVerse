@@ -10,6 +10,8 @@ import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
 
 const KIND_LABELS: Record<SearchEntityKind | 'all', string> = {
   all: 'Tất cả',
+  story: 'Câu chuyện 2.0',
+  anthology: 'Tuyển tập',
   what_if: 'Nếu như (What If?)',
   lesson: 'Bài học',
   myth: 'Hiểu lầm',
@@ -22,7 +24,7 @@ const KIND_LABELS: Record<SearchEntityKind | 'all', string> = {
   asset: 'Hình ảnh',
 };
 
-const READABLE_KINDS = new Set<SearchEntityKind>(['what_if', 'lesson', 'myth', 'big_question']);
+const READABLE_KINDS = new Set<SearchEntityKind>(['story', 'anthology', 'what_if', 'lesson', 'myth', 'big_question']);
 
 export function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -32,6 +34,7 @@ export function SearchPage() {
   const [progressById, setProgressById] = useState<Record<string, LessonProgress>>({});
   const [results, setResults] = useState<SearchResult[]>([]);
   const [searching, setSearching] = useState(false);
+  const [showArchive, setShowArchive] = useState(true);
 
   useEffect(() => {
     void kvDb.progress.toArray().then((rows) => {
@@ -56,10 +59,12 @@ export function SearchPage() {
       return;
     }
     setSearching(true);
+    const v2OnlyKinds: SearchEntityKind[] = ['story', 'anthology'];
     const timer = setTimeout(() => {
       searchClient
         .search(q, {
           kind: kind === 'all' ? undefined : kind,
+          kinds: kind === 'all' && !showArchive ? v2OnlyKinds : undefined,
           limit: 40,
           readingStatus: statusFilter === 'all' ? undefined : statusFilter,
           readingStatusById,
@@ -71,7 +76,7 @@ export function SearchPage() {
         .catch(() => setSearching(false));
     }, 100);
     return () => clearTimeout(timer);
-  }, [query, kind, statusFilter, readingStatusById]);
+  }, [query, kind, showArchive, statusFilter, readingStatusById]);
 
   return (
     <div style={{ display: 'grid', gap: '1.25rem' }}>
@@ -92,11 +97,22 @@ export function SearchPage() {
               setQuery(e.target.value);
               setSearchParams(e.target.value ? { q: e.target.value } : {});
             }}
-            placeholder="Thử gõ: mọi người cùng nhảy, ho den, neu mat trang bien mat, cao 10 met..."
+            placeholder="Thử gõ: vanh dai sao tho, giong noi ghi am, nap cong tron, nghich ly sinh nhat..."
           />
         </div>
 
         <div className="chip-row" style={{ marginTop: '0.75rem' }}>
+          <button
+            type="button"
+            className="chip"
+            aria-pressed={!showArchive}
+            onClick={() => setShowArchive((v) => !v)}
+          >
+            Chỉ hiện Câu chuyện 2.0
+          </button>
+        </div>
+
+        <div className="chip-row" style={{ marginTop: '0.5rem' }}>
           {(Object.keys(KIND_LABELS) as Array<SearchEntityKind | 'all'>).map((k) => (
             <button key={k} type="button" className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>
               {KIND_LABELS[k]}
@@ -134,12 +150,12 @@ export function SearchPage() {
           </div>
           <div className="chip-row">
             {[
-              'mọi người cùng nhảy',
+              'vành đai sao thổ',
+              'giọng nói bản ghi âm',
+              'nắp cống hình tròn',
+              'nghịch lý sinh nhật',
+              'hội an thế kỷ 17',
               'ho den',
-              'time dilation',
-              'nếu mặt trăng biến mất',
-              'tại sao cây không cao vô hạn',
-              'ca the nguoi cao 10 met',
             ].map((sample) => (
               <button key={sample} type="button" className="chip" onClick={() => setQuery(sample)}>
                 {sample}
