@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { ensureDefaultLocalState, getUserPreferences, saveUserPreferences } from './infrastructure/db.ts';
+import { audioEngine } from './infrastructure/audioEngine.ts';
+import { ensureDefaultLocalState, getUserPreferences, kvDb, requestPersistentStorage, saveUserPreferences } from './infrastructure/db.ts';
+import { initializeReadingProfile, isReadOnlyProfile, recheckAccountProfile, watchReadingProfile } from './infrastructure/readingProfile.ts';
 import { Layout, type ResolvedTheme } from './ui/components/Layout.tsx';
 
 export type ThemePreference = 'system' | 'light' | 'paper' | 'dark';
@@ -38,28 +40,50 @@ function resolveTheme(pref: ThemePreference): ResolvedTheme {
 }
 
 function getInitialThemePref(): ThemePreference {
-  if (typeof window !== 'undefined') {
-    const saved = localStorage.getItem('kv_theme');
-    if (saved === 'light' || saved === 'paper' || saved === 'dark') {
-      return saved;
-    }
+  if (typeof window === 'undefined') return 'system';
+  try {
+    const saved = window.localStorage.getItem('kv_theme');
+    return saved === 'light' || saved === 'paper' || saved === 'dark' ? saved : 'system';
+  } catch {
+    return 'system';
   }
-  return 'system';
 }
 
 export function App() {
   const [themePref, setThemePref] = useState<ThemePreference>(getInitialThemePref);
+  const [storageUnavailable, setStorageUnavailable] = useState(false);
+  const [profileReady, setProfileReady] = useState(false);
+  const [profileProblem, setProfileProblem] = useState(false);
   const effectiveTheme = resolveTheme(themePref);
 
   useEffect(() => {
+    let mounted = true;
+    const stopAudio = () => audioEngine.stop();
+    window.addEventListener('pagehide', stopAudio);
+    const unwatch = watchReadingProfile(() => {
+      stopAudio();
+      setProfileReady(false);
+      setProfileProblem(true);
+    });
+    void initializeReadingProfile().then(() => {
+      if (!mounted) return;
+      setProfileReady(true);
+      if (!isReadOnlyProfile()) void requestPersistentStorage();
+    }).catch(() => {
+      if (mounted) setProfileProblem(true);
+    });
+    return () => {
+      mounted = false;
+      unwatch();
+      window.removeEventListener('pagehide', stopAudio);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!profileReady) return;
     void ensureDefaultLocalState().then(() =>
       getUserPreferences().then((prefs) => {
-        const storedTheme = localStorage.getItem('kv_theme');
-        if (prefs.theme !== 'system') {
-          setThemePref(prefs.theme);
-        } else if (storedTheme !== 'light' && storedTheme !== 'paper' && storedTheme !== 'dark') {
-          setThemePref(prefs.theme);
-        }
+        if (kvDb.accountId || prefs.theme !== 'system') setThemePref(prefs.theme);
         document.documentElement.setAttribute('data-font-size', prefs.fontSize);
         document.documentElement.setAttribute('data-reader-font', prefs.readerFontFamily ?? 'editorial_serif');
         document.documentElement.setAttribute('data-reader-lh', prefs.readerLineHeight ?? 'comfortable');
@@ -70,16 +94,19 @@ export function App() {
           document.documentElement.setAttribute('data-reader-width', prefs.readerWidth);
         }
       }),
-    );
-  }, []);
+    ).catch(() => setStorageUnavailable(true));
+  }, [profileReady]);
 
   useEffect(() => {
+    if (!profileReady) return;
     const runAutoSync = () => {
-      void import('./infrastructure/syncClient.ts').then((mod) => mod.tryAutoCloudSync());
+      if (kvDb.accountId) {
+        void import('./infrastructure/syncClient.ts').then((mod) => mod.tryAutoCloudSync(true));
+      }
     };
     const handleVisibility = () => {
       if (document.visibilityState === 'visible') {
-        void import('./infrastructure/syncClient.ts').then((mod) => mod.tryAutoCloudSync(true));
+        void recheckAccountProfile().then(runAutoSync).catch(() => {});
       }
     };
     const handleThemeEvent = (e: Event) => {
@@ -95,30 +122,54 @@ export function App() {
       window.removeEventListener('online', runAutoSync);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, []);
+  }, [profileReady]);
 
   useEffect(() => {
     const resolved = resolveTheme(themePref);
     document.documentElement.setAttribute('data-theme', resolved);
-    if (themePref === 'light' || themePref === 'paper' || themePref === 'dark') {
-      localStorage.setItem('kv_theme', themePref);
-    } else {
-      localStorage.removeItem('kv_theme');
+    if (!profileReady || kvDb.accountId || isReadOnlyProfile()) return;
+    try {
+      if (themePref === 'system') {
+        window.localStorage.removeItem('kv_theme');
+      } else {
+        window.localStorage.setItem('kv_theme', themePref);
+      }
+    } catch {
+      // The startup cache is optional; preferences are saved in IndexedDB.
     }
-  }, [themePref]);
+  }, [profileReady, themePref]);
 
   const handleToggleTheme = async () => {
     const next: ResolvedTheme =
       effectiveTheme === 'light' ? 'paper' : effectiveTheme === 'paper' ? 'dark' : 'light';
-    localStorage.setItem('kv_theme', next);
     document.documentElement.setAttribute('data-theme', next);
     setThemePref(next);
-    await saveUserPreferences({ theme: next, readerSurface: next === 'paper' ? 'sepia' : 'default' });
+    try {
+      await saveUserPreferences({ theme: next, readerSurface: next === 'paper' ? 'sepia' : 'default' });
+    } catch {
+      setStorageUnavailable(true);
+    }
   };
+
+  if (!profileReady) {
+    return (
+      <main className="surface-panel">
+        <p role="status">{profileProblem ? 'Chưa mở được hồ sơ đọc. Dữ liệu trên máy vẫn được giữ.' : 'Đang mở hồ sơ đọc…'}</p>
+        {profileProblem && (
+          <button className="btn" type="button" onClick={() => window.location.reload()}>Tải lại</button>
+        )}
+      </main>
+    );
+  }
 
   return (
     <BrowserRouter>
       <Layout theme={effectiveTheme} onToggleTheme={() => void handleToggleTheme()}>
+        {storageUnavailable && (
+          <p className="surface-panel" role="status">
+            Bạn vẫn có thể đọc, nhưng trình duyệt đang không cho lưu tiến độ và ghi chú.
+          </p>
+        )}
         <Suspense fallback={<div className="surface-panel">Đang tải trang...</div>}>
           <Routes>
             <Route path="/" element={<TodayPage />} />

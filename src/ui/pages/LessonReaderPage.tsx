@@ -24,9 +24,9 @@ import type {
   SourceRecord,
   VideoRecord,
 } from '../../domain/schemas/index.ts';
-import { contentClient } from '../../infrastructure/contentClient.ts';
+import { contentClient, isContentUnavailableOffline } from '../../infrastructure/contentClient.ts';
 import { kvDb, saveUserPreferences } from '../../infrastructure/db.ts';
-import { downloadOfflinePack } from '../../infrastructure/offlineManager.ts';
+import { downloadOfflinePack, isOfflinePackAvailable } from '../../infrastructure/offlineManager.ts';
 import {
   markReadManual,
   markUnreadManual,
@@ -92,6 +92,10 @@ export function LessonReaderPage() {
   const [notes, setNotes] = useState<Array<{ id: string; noteText: string; updatedAt: string }>>([]);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [offlineSaved, setOfflineSaved] = useState(false);
+  const [offlineBusy, setOfflineBusy] = useState(false);
+  const [offlineError, setOfflineError] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [reportOpen, setReportOpen] = useState(false);
   const [reportText, setReportText] = useState('');
   const [reportStatus, setReportStatus] = useState('');
@@ -109,6 +113,8 @@ export function LessonReaderPage() {
   useEffect(() => {
     let mounted = true;
     setLoading(true);
+    setLoadError(null);
+    setOfflineSaved(false);
     setActiveDeepen(null);
 
     Promise.all([
@@ -156,6 +162,9 @@ export function LessonReaderPage() {
         setProgress(savedProg);
         setBookmarked(Boolean(bm));
         setNotes(savedNotes);
+        void kvDb.offlinePacks.get(`lesson:${res.lesson.id}`).then(isOfflinePackAvailable).then((available) => {
+          if (mounted) setOfflineSaved(available);
+        }).catch(() => {});
         if (savedProg?.lastLayer) setMode(savedProg.lastLayer);
         setLoading(false);
 
@@ -170,14 +179,19 @@ export function LessonReaderPage() {
           }, 120);
         }
       })
-      .catch(() => {
-        if (mounted) setLoading(false);
+      .catch((error: unknown) => {
+        if (!mounted) return;
+        setLesson(null);
+        setLoadError(isContentUnavailableOffline(error)
+          ? 'Bài này chưa có trên thiết bị. Kết nối mạng để mở và lưu ngoại tuyến.'
+          : 'Chưa mở được bài học. Kiểm tra kết nối và thử lại.');
+        setLoading(false);
       });
 
     return () => {
       mounted = false;
     };
-  }, [lessonId]);
+  }, [lessonId, loadAttempt]);
 
   // Track scroll progress & active foreground time cleanly
   useEffect(() => {
@@ -298,7 +312,7 @@ export function LessonReaderPage() {
     if (!lesson || !noteInput.trim()) return;
     const now = new Date().toISOString();
     const entry = {
-      id: `${lesson.id}-${Date.now()}`,
+      id: `${lesson.id}-${crypto.randomUUID()}`,
       lessonId: lesson.id,
       noteText: noteInput.trim(),
       createdAt: now,
@@ -310,15 +324,23 @@ export function LessonReaderPage() {
   };
 
   const handleDownloadOffline = async () => {
-    if (!lesson) return;
-    await downloadOfflinePack({
-      packId: `lesson:${lesson.id}`,
-      title: lesson.title,
-      kind: 'lesson',
-      domainIds: [lesson.domainId],
-      assetIds: [lesson.heroAssetId, ...lesson.visualAssetIds],
-    });
-    setOfflineSaved(true);
+    if (!lesson || offlineBusy) return;
+    setOfflineBusy(true);
+    setOfflineError(false);
+    try {
+      await downloadOfflinePack({
+        packId: `lesson:${lesson.id}`,
+        title: lesson.title,
+        kind: 'lesson',
+        domainIds: [lesson.domainId],
+        assetIds: [lesson.heroAssetId, ...lesson.visualAssetIds, ...quizzes.flatMap((quiz) => quiz.assetId ? [quiz.assetId] : [])],
+      });
+      setOfflineSaved(true);
+    } catch {
+      setOfflineError(true);
+    } finally {
+      setOfflineBusy(false);
+    }
   };
 
   const handleCopyGeminiPrompt = async () => {
@@ -353,7 +375,8 @@ export function LessonReaderPage() {
   if (!lesson) {
     return (
       <div className="surface-panel">
-        <p>Không tìm thấy bài học này.</p>
+        <p>{loadError ?? 'Không tìm thấy bài học này.'}</p>
+        {loadError && <button type="button" className="btn" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>Thử lại</button>}
         <Link to="/explore" className="btn btn-primary">Về trang Khám phá</Link>
       </div>
     );
@@ -411,12 +434,14 @@ export function LessonReaderPage() {
             <Bookmark size={15} aria-hidden="true" />
             <span>{bookmarked ? 'Đã lưu' : 'Lưu'}</span>
           </button>
-          <button type="button" className="btn btn-sm" onClick={() => void handleDownloadOffline()}>
+          <button type="button" className="btn btn-sm" disabled={offlineBusy} onClick={() => void handleDownloadOffline()}>
             {offlineSaved ? <Check size={15} aria-hidden="true" /> : <Download size={15} aria-hidden="true" />}
-            <span>{offlineSaved ? 'Đã tải offline' : 'Lưu offline'}</span>
+            <span>{offlineSaved ? 'Đã lưu ngoại tuyến' : offlineBusy ? 'Đang tải…' : 'Lưu ngoại tuyến'}</span>
+
           </button>
         </div>
       </div>
+      {offlineError && <p role="status">Chưa lưu đủ nội dung để đọc ngoại tuyến. Thử lại nhé.</p>}
 
       <header className="page-header">
         <div className="chip-row" style={{ marginBottom: '0.6rem' }}>

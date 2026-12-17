@@ -14,8 +14,8 @@ test.describe('KnowledgeVerse End-to-End Acceptance', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Mỗi ngày, hiểu thêm một chút về thế giới.' })).toBeVisible();
 
-    await page.getByRole('button', { name: 'Đọc nhanh 2 phút' }).click();
-    await expect(page.getByRole('button', { name: 'Đọc nhanh 2 phút' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Đọc nhanh', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Đọc nhanh', exact: true })).toHaveAttribute('aria-pressed', 'true');
 
     // Open Rayleigh Sky lesson directly
     await page.goto('/lesson/les-02-01');
@@ -33,8 +33,8 @@ test.describe('KnowledgeVerse End-to-End Acceptance', () => {
 
     // Bookmark, save note, and download offline pack
     await page.getByRole('button', { name: 'Lưu', exact: true }).click();
-    await page.getByRole('button', { name: 'Lưu offline' }).click();
-    await expect(page.getByRole('button', { name: 'Đã tải offline' })).toBeVisible();
+    await page.getByRole('button', { name: 'Lưu ngoại tuyến' }).click();
+    await expect(page.getByRole('button', { name: 'Đã lưu ngoại tuyến' })).toBeVisible();
 
     await page.getByPlaceholder(/Ghi lại ý chính/i).fill('Tán xạ Rayleigh tỷ lệ nghịch lũy thừa 4 của bước sóng.');
     await page.getByRole('button', { name: 'Lưu ghi chú' }).click();
@@ -42,8 +42,8 @@ test.describe('KnowledgeVerse End-to-End Acceptance', () => {
 
     // Verify offline pack in Library
     await page.goto('/library');
-    await page.getByRole('button', { name: /Quản lý Offline/i }).click();
-    await expect(page.getByText(/bầu trời có màu xanh/i)).toBeVisible();
+    await page.getByRole('button', { name: /Quản lý ngoại tuyến/i }).click();
+    await expect(page.getByRole('region', { name: 'Đọc ngoại tuyến' }).getByText(/bầu trời có màu xanh/i)).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
   });
@@ -146,7 +146,8 @@ test.describe('KnowledgeVerse End-to-End Acceptance', () => {
     expect(fs.existsSync(backupFile)).toBe(true);
 
     await page.locator('input[type="file"]').setInputFiles(backupFile);
-    await expect(page.getByRole('status')).toContainText(/Đã khôi phục/i);
+    await page.getByRole('button', { name: 'Xác nhận hợp nhất bản sao' }).click();
+    await expect(page.getByRole('status').filter({ hasText: /Đã khôi phục/i })).toBeVisible();
     fs.rmSync(backupFile, { force: true });
   });
 

@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { getDefaultParams, runSimulation, SIMULATION_CATALOG } from '../../src/simulations/catalog.ts';
 import { birthdayExactProbability } from '../../src/simulations/engines/mathProb.ts';
 
-describe('160 Interactive Science Labs Verification (60 core + 100 What If?)', () => {
-  it('registers all 160 distinct simulations and runs every lab without NaN or errors', () => {
-    expect(SIMULATION_CATALOG).toHaveLength(160);
-    expect(SIMULATION_CATALOG.filter((s) => s.originScope !== 'what_if')).toHaveLength(60);
+describe('162 Interactive Science Labs Verification (62 core/v3 + 100 What If?)', () => {
+  it('registers all 162 distinct simulations and runs every lab without NaN or errors', () => {
+    expect(SIMULATION_CATALOG).toHaveLength(162);
+    expect(SIMULATION_CATALOG.filter((s) => s.originScope !== 'what_if')).toHaveLength(62);
     expect(SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if')).toHaveLength(100);
     const ids = new Set(SIMULATION_CATALOG.map((s) => s.id));
-    expect(ids.size).toBe(160);
+    expect(ids.size).toBe(162);
 
     for (const spec of SIMULATION_CATALOG) {
       const defaults = getDefaultParams(spec);
@@ -317,5 +317,20 @@ describe('160 Interactive Science Labs Verification (60 core + 100 What If?)', (
     expect(Number(phoneThick5W.readouts[3]?.value)).toBeGreaterThan(Number(phoneThin5W.readouts[3]?.value));
     expect(Number(phoneThick8W.readouts[3]?.value)).toBeCloseTo(65.8, 1);
     expect(Number(phoneThick8W.readouts[3]?.value)).toBeGreaterThan(Number(phoneThin8W.readouts[3]?.value));
+
+    // 39. V3 sim-v3-01: Mariana trench depth pressure (~1086 atm at 10,935 m) & red extinguishes faster than blue
+    const oceanShallow = runSimulation('sim-v3-01', { depthM: 20, clarity: 1.0 });
+    const oceanDeep = runSimulation('sim-v3-01', { depthM: 10935, clarity: 1.0 });
+    const redShallow = Number(oceanShallow.readouts.find((r) => r.label.includes('650nm'))?.value);
+    const blueShallow = Number(oceanShallow.readouts.find((r) => r.label.includes('470nm'))?.value);
+    const atmDeep = Number(oceanDeep.readouts.find((r) => r.label.includes('thủy tĩnh'))?.value);
+    expect(redShallow).toBeLessThan(blueShallow);
+    expect(atmDeep).toBeGreaterThan(1050);
+
+    // 40. V3 sim-v3-02: Moon at 0.5x distance => 8.00x tidal force, 4.00x sky area, ~9.66 day orbital period
+    const moonHalf = runSimulation('sim-v3-02', { distanceRatio: 0.5 });
+    expect(Number(moonHalf.readouts.find((r) => r.label.includes('thủy triều'))?.value)).toBeCloseTo(8.0, 2);
+    expect(Number(moonHalf.readouts.find((r) => r.label.includes('Diện tích'))?.value)).toBeCloseTo(4.0, 2);
+    expect(Number(moonHalf.readouts.find((r) => r.label.includes('Chu kỳ'))?.value)).toBeCloseTo(9.7, 1);
   });
 });

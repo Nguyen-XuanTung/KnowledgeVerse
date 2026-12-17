@@ -11,6 +11,8 @@ import {
   type UserPreferences,
 } from '../domain/schemas/index.ts';
 import { parseBoundedJson } from '../domain/security/safeJson.ts';
+import type { SyncMutation, SyncVersion } from '../domain/sync/syncProtocol.ts';
+import { ignoreCurrentSyncTransaction, installSyncJournal, type LocalChange } from './syncJournal.ts';
 
 export interface BookmarkEntry {
   id: string;
@@ -75,39 +77,19 @@ export const DEFAULT_COLLECTION_TITLES: Array<{ id: string; title: string }> = [
   { id: 'col-formulas', title: 'Công thức thú vị' },
 ];
 
-export const SYNC_DIRTY_KEY = 'kv_sync_dirty';
-let dirtyTrackingSuppressed = false;
-
-export function setSyncDirtySuppressed(suppressed: boolean): void {
-  dirtyTrackingSuppressed = suppressed;
-}
-
-export function markSyncDirty(): void {
-  if (dirtyTrackingSuppressed || typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(SYNC_DIRTY_KEY, '1');
-  } catch {
-    // Ignore storage quota errors in restricted browsing modes
-  }
-}
-
-export function clearSyncDirty(): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.removeItem(SYNC_DIRTY_KEY);
-  } catch {
-    // Ignore storage access errors
-  }
-}
-
-export function isSyncDirty(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    return window.localStorage.getItem(SYNC_DIRTY_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
+const LEGACY_DATABASE_NAME = 'knowledgeverse_local_v1';
+const DATA_STORES = {
+  progress: 'lessonId, stage, readCompleted, updatedAt',
+  srsCards: 'questionId, lessonId, conceptId, nextReviewAt',
+  notes: 'id, lessonId, updatedAt',
+  collections: 'id, updatedAt',
+  bookmarks: 'id, kind, updatedAt',
+  videoStates: 'videoId, watchLater, watched, updatedAt',
+  preferences: 'key',
+  offlinePacks: 'packId, kind, downloadedAt',
+  quizAttempts: 'id, questionId, lessonId, answeredAt',
+  audioStates: 'storyId, updatedAt',
+};
 
 class KnowledgeVerseDatabase extends Dexie {
   progress!: Table<LessonProgress, string>;
@@ -121,56 +103,77 @@ class KnowledgeVerseDatabase extends Dexie {
   quizAttempts!: Table<QuizAttemptEntry, string>;
   audioStates!: Table<AudioStateEntry, string>;
 
-  constructor() {
-    super('knowledgeverse_local_v1');
-    this.version(1).stores({
-      progress: 'lessonId, stage, readCompleted, updatedAt',
-      srsCards: 'questionId, lessonId, conceptId, nextReviewAt',
-      notes: 'id, lessonId, updatedAt',
-      collections: 'id, updatedAt',
-      bookmarks: 'id, kind, updatedAt',
-      videoStates: 'videoId, watchLater, watched, updatedAt',
-      preferences: 'key',
-      offlinePacks: 'packId, kind, downloadedAt',
-      quizAttempts: 'id, questionId, lessonId, answeredAt',
-    });
-    this.version(2).stores({
-      progress: 'lessonId, stage, readCompleted, updatedAt',
-      srsCards: 'questionId, lessonId, conceptId, nextReviewAt',
-      notes: 'id, lessonId, updatedAt',
-      collections: 'id, updatedAt',
-      bookmarks: 'id, kind, updatedAt',
-      videoStates: 'videoId, watchLater, watched, updatedAt',
-      preferences: 'key',
-      offlinePacks: 'packId, kind, downloadedAt',
-      quizAttempts: 'id, questionId, lessonId, answeredAt',
-      audioStates: 'storyId, updatedAt',
-    });
+  profileMeta!: Table<{ key: string }, string>;
+  syncChanges!: Table<LocalChange, string>;
+  syncOutbox!: Table<SyncMutation, string>;
+  syncVersions!: Table<{ itemKey: string; revision: number }, string>;
+  syncConflicts!: Table<{ mutationId: string; local: SyncMutation; remote: SyncVersion }, string>;
 
-    const syncedTables = [
-      this.progress,
-      this.srsCards,
-      this.notes,
-      this.collections,
-      this.bookmarks,
-      this.videoStates,
-      this.preferences,
-    ];
-    for (const table of syncedTables) {
-      table.hook('creating', () => {
-        markSyncDirty();
-      });
-      table.hook('updating', () => {
-        markSyncDirty();
-      });
-      table.hook('deleting', () => {
-        markSyncDirty();
+  constructor(name: string, readonly accountId?: string) {
+    super(name);
+    this.version(2).stores(DATA_STORES);
+    if (name !== LEGACY_DATABASE_NAME) {
+      this.version(3).stores({
+        ...DATA_STORES,
+        profileMeta: 'key',
+        syncChanges: 'itemKey',
+        syncOutbox: 'itemKey',
+        syncVersions: 'itemKey',
+        syncConflicts: 'mutationId',
       });
     }
+    if (accountId) installSyncJournal(this);
   }
 }
 
-export const kvDb = new KnowledgeVerseDatabase();
+// Chosen before any reader is mounted; subsequent profile switches reload the
+// document rather than letting an async callback write into a different user's DB.
+export let kvDb = new KnowledgeVerseDatabase('knowledgeverse_guest_v3');
+
+export async function selectAccountDatabase(userId: string): Promise<void> {
+  const target = new KnowledgeVerseDatabase(`knowledgeverse_account_v3_${userId}`, userId);
+  if (!await target.profileMeta.get('legacy-checked')) {
+    if (await Dexie.exists(LEGACY_DATABASE_NAME)) {
+      // Dynamic schema access is read-only here: never upgrade the old database
+      // or guess an owner for historical account data without an ownership marker.
+      const legacy = new Dexie(LEGACY_DATABASE_NAME);
+      try {
+        await legacy.open();
+        const legacyPrefs = legacy.table<(UserPreferences & { key: string }) | { key: string; userId: string }, string>('preferences');
+        const owner = await legacyPrefs.get('cloud-owner');
+        if (owner && 'userId' in owner && owner.userId === userId) {
+          const oldNames = legacy.tables.map(table => table.name);
+          const names = Object.keys(DATA_STORES).filter(name => oldNames.includes(name));
+          const snapshot = await legacy.transaction('r', names, () => Promise.all(names.map(async name => {
+            const rows = name === 'preferences' ? [await legacyPrefs.get('user')].filter(Boolean)
+              : await legacy.table(name).toArray();
+            return { name, rows };
+          })));
+          await target.transaction('rw', [...names, 'profileMeta'], async () => {
+            if (await target.profileMeta.get('legacy-checked')) return;
+            for (const { name, rows } of snapshot) await target.table(name).bulkPut(rows);
+            await target.profileMeta.put({ key: 'legacy-checked' });
+          });
+        }
+      } finally {
+        legacy.close();
+      }
+    }
+    await target.profileMeta.put({ key: 'legacy-checked' });
+  }
+  kvDb = target;
+}
+
+export async function hasUnassignedLegacyData(): Promise<boolean> {
+  if (!await Dexie.exists(LEGACY_DATABASE_NAME)) return false;
+  const old = new Dexie(LEGACY_DATABASE_NAME);
+  try {
+    await old.open();
+    return !await old.table('preferences').get('cloud-owner');
+  } finally {
+    old.close();
+  }
+}
 
 export async function requestPersistentStorage(): Promise<{ supported: boolean; persisted: boolean }> {
   if (typeof navigator === 'undefined' || !navigator.storage?.persisted) {
@@ -190,26 +193,20 @@ export async function requestPersistentStorage(): Promise<{ supported: boolean; 
 }
 
 export async function ensureDefaultLocalState(): Promise<void> {
-  void requestPersistentStorage();
-  const existingPref = await kvDb.preferences.get('user');
-  if (!existingPref) {
-    await kvDb.preferences.put({ key: 'user', ...DEFAULT_PREFERENCES });
-  }
-  const existingCols = await kvDb.collections.count();
-  if (existingCols === 0) {
-    const now = new Date().toISOString();
-    await kvDb.collections.bulkPut(
-      DEFAULT_COLLECTION_TITLES.map((c) => ({
-        id: c.id,
-        title: c.title,
-        isDefault: true,
-        lessonIds: [],
-        videoIds: [],
-        questionIds: [],
-        updatedAt: now,
-      })),
-    );
-  }
+  await kvDb.transaction('rw', [kvDb.profileMeta, kvDb.preferences, kvDb.collections], async () => {
+    if (await kvDb.profileMeta.get('initialized')) return;
+    ignoreCurrentSyncTransaction();
+    if (!await kvDb.preferences.get('user')) {
+      await kvDb.preferences.put({ key: 'user', ...DEFAULT_PREFERENCES });
+    }
+    if (!await kvDb.collections.count()) {
+      const now = new Date().toISOString();
+      await kvDb.collections.bulkPut(DEFAULT_COLLECTION_TITLES.map(({ id, title }) => ({
+        id, title, isDefault: true, lessonIds: [], videoIds: [], questionIds: [], updatedAt: now,
+      })));
+    }
+    await kvDb.profileMeta.put({ key: 'initialized' });
+  });
 }
 
 export async function getUserPreferences(): Promise<UserPreferences> {
@@ -222,14 +219,16 @@ export async function getUserPreferences(): Promise<UserPreferences> {
 }
 
 export async function saveUserPreferences(patch: Partial<UserPreferences>): Promise<UserPreferences> {
-  const cur = await getUserPreferences();
-  const next: UserPreferences = {
-    ...cur,
-    ...patch,
-    updatedAt: new Date().toISOString(),
-  };
-  await kvDb.preferences.put({ key: 'user', ...next });
-  return next;
+  await ensureDefaultLocalState();
+  return kvDb.transaction('rw', kvDb.preferences, async () => {
+    const current = await kvDb.preferences.get('user');
+    const { key: _key, ...next } = {
+      ...DEFAULT_PREFERENCES, ...current, ...patch, updatedAt: new Date().toISOString(),
+    };
+    void _key;
+    await kvDb.preferences.put({ key: 'user', ...next });
+    return next;
+  });
 }
 
 export async function exportUserBackup(): Promise<UserBackupBundle> {
@@ -264,6 +263,11 @@ export async function exportUserBackup(): Promise<UserBackupBundle> {
 }
 
 export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
+export const SYNC_CONSENT_KEY = 'cloud-consent-v2';
+
+export function profileSyncLockName(accountId: string): string {
+  return `knowledgeverse:sync:${accountId}`;
+}
 
 export function mergeBackupData(
   current: {
@@ -411,18 +415,40 @@ export function mergeBackupData(
   };
 }
 
-export async function importUserBackup(
-  rawJson: string,
-  mode: 'merge' | 'replace' = 'merge',
-): Promise<{ importedItems: number; mode: 'merge' | 'replace' }> {
-  const parsedJson = parseBoundedJson(rawJson, {
+export function parseUserBackup(rawJson: string): UserBackupBundle {
+  return UserBackupBundleSchema.parse(parseBoundedJson(rawJson, {
     maxBytes: MAX_BACKUP_BYTES,
     maxDepth: 10,
     maxKeys: 250_000,
     maxArrayLength: 30_000,
-  });
-  const bundle = UserBackupBundleSchema.parse(parsedJson);
+  }));
+}
 
+export async function importUserBackup(
+  bundle: UserBackupBundle,
+  mode: 'merge' | 'replace',
+  assertDestination: () => void,
+): Promise<{ importedItems: number; mode: 'merge' | 'replace' }> {
+  assertDestination();
+  const owner = kvDb.accountId;
+  if (!owner) return restoreParsedBackup(bundle, mode, assertDestination);
+  if (mode !== 'merge') throw new Error('Hồ sơ tài khoản chỉ hỗ trợ hợp nhất bản sao lưu.');
+  if (!navigator.locks) throw new Error('Trình duyệt không hỗ trợ khôi phục an toàn vào tài khoản.');
+
+  // Use the same lock as sync. A running upload cannot include any restored records.
+  return navigator.locks.request(profileSyncLockName(owner), { ifAvailable: true }, lock => {
+    if (!lock) throw new Error('Đang đồng bộ hồ sơ này. Hãy thử khôi phục lại khi đồng bộ xong.');
+    return restoreParsedBackup(bundle, mode, assertDestination);
+  });
+}
+
+async function restoreParsedBackup(
+  bundle: UserBackupBundle,
+  mode: 'merge' | 'replace',
+  assertDestination: () => void,
+) {
+  assertDestination();
+  await ensureDefaultLocalState();
   await kvDb.transaction(
     'rw',
     [
@@ -435,8 +461,12 @@ export async function importUserBackup(
       kvDb.videoStates,
       kvDb.quizAttempts,
       kvDb.audioStates,
+      kvDb.profileMeta,
     ],
     async () => {
+      assertDestination();
+      // Commit the pause and the restored data together (or neither on failure).
+      if (kvDb.accountId) await kvDb.profileMeta.delete(SYNC_CONSENT_KEY);
       if (mode === 'replace') {
         await Promise.all([
           kvDb.progress.clear(),
@@ -472,6 +502,7 @@ export async function importUserBackup(
           });
         }
         if (videoMap.size > 0) await kvDb.videoStates.bulkPut(Array.from(videoMap.values()));
+        assertDestination();
         return;
       }
 
@@ -518,6 +549,7 @@ export async function importUserBackup(
       if (merged.videoStates.length) await kvDb.videoStates.bulkPut(merged.videoStates);
       if (merged.quizAttempts.length) await kvDb.quizAttempts.bulkPut(merged.quizAttempts);
       if (merged.audioStates.length) await kvDb.audioStates.bulkPut(merged.audioStates);
+      assertDestination();
     },
   );
 
@@ -537,10 +569,15 @@ export async function clearPersonalizationHistory(): Promise<void> {
   await kvDb.transaction('rw', [kvDb.progress, kvDb.quizAttempts, kvDb.preferences], async () => {
     await kvDb.progress.clear();
     await kvDb.quizAttempts.clear();
-    await saveUserPreferences({
+    const current = await kvDb.preferences.get('user');
+    await kvDb.preferences.put({
+      ...DEFAULT_PREFERENCES,
+      ...current,
+      key: 'user',
       preferredDomainIds: [],
       mutedTopicIds: [],
       boostedTopicIds: [],
+      updatedAt: new Date().toISOString(),
     });
   });
 }

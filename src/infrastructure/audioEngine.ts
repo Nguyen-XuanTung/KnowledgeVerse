@@ -187,10 +187,8 @@ class LocalAudioEngine {
     this.cancelSpeech();
     const myEpoch = this.epoch;
     const utt = new SpeechSynthesisUtterance(chunk.text);
-    utt.lang = 'vi-VN';
-    if (this.selectedVoice && this.selectedVoice.lang.toLowerCase().startsWith('vi')) {
-      utt.voice = this.selectedVoice;
-    }
+    utt.lang = this.selectedVoice?.lang ?? 'vi-VN';
+    if (this.selectedVoice) utt.voice = this.selectedVoice;
     utt.rate = rate;
     utt.pitch = 1.0;
 

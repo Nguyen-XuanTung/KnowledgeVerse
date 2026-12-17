@@ -16,7 +16,29 @@ function notifyReadingStateChanged(contentId: string): void {
   }
 }
 
-export async function saveReadingProgress(params: {
+const pendingWrites = new Set<Promise<LessonProgress>>();
+
+function updateProgress(contentId: string, derive: (previous?: LessonProgress) => LessonProgress): Promise<LessonProgress> {
+  const db = kvDb;
+  const write = db.transaction('rw', db.progress, async () => {
+    const next = derive(await db.progress.get(contentId));
+    await db.progress.put(next);
+    return next;
+  }).then((next) => {
+    notifyReadingStateChanged(contentId);
+    return next;
+  });
+  pendingWrites.add(write);
+  const settled = () => pendingWrites.delete(write);
+  void write.then(settled, settled);
+  return write;
+}
+
+export async function waitForReadingProgressWrites(): Promise<void> {
+  await Promise.all(pendingWrites);
+}
+
+export function saveReadingProgress(params: {
   contentId: string;
   contentType?: ContentItemType;
   layer: ReadingLayer;
@@ -25,49 +47,29 @@ export async function saveReadingProgress(params: {
   contentRevision?: string;
   autoMarkRead?: boolean;
 }): Promise<LessonProgress> {
-  const prev = await kvDb.progress.get(params.contentId);
-  const next = recordReadingSessionProgress(prev, params);
-  await kvDb.progress.put(next);
-  notifyReadingStateChanged(params.contentId);
-  return next;
+  return updateProgress(params.contentId, (previous) => recordReadingSessionProgress(previous, params));
 }
 
-export async function markReadManual(params: {
+export function markReadManual(params: {
   contentId: string;
   contentType?: ContentItemType;
   layer?: ReadingLayer;
   contentRevision?: string;
 }): Promise<LessonProgress> {
-  const prev = await kvDb.progress.get(params.contentId);
-  const next = markContentAsRead(prev, params);
-  await kvDb.progress.put(next);
-  notifyReadingStateChanged(params.contentId);
-  return next;
+  return updateProgress(params.contentId, (previous) => markContentAsRead(previous, params));
 }
 
-export async function markUnreadManual(params: {
+export function markUnreadManual(params: {
   contentId: string;
   contentType?: ContentItemType;
 }): Promise<LessonProgress> {
-  const prev = await kvDb.progress.get(params.contentId);
-  const next = markContentAsUnread(prev, params);
-  await kvDb.progress.put(next);
-  notifyReadingStateChanged(params.contentId);
-  return next;
+  return updateProgress(params.contentId, (previous) => markContentAsUnread(previous, params));
 }
 
-export async function toggleContentReadAgain(contentId: string): Promise<LessonProgress> {
-  const prev = await kvDb.progress.get(contentId);
-  const next = toggleReadAgain(prev, contentId);
-  await kvDb.progress.put(next);
-  notifyReadingStateChanged(contentId);
-  return next;
+export function toggleContentReadAgain(contentId: string): Promise<LessonProgress> {
+  return updateProgress(contentId, (previous) => toggleReadAgain(previous, contentId));
 }
 
-export async function toggleContentFavorite(contentId: string): Promise<LessonProgress> {
-  const prev = await kvDb.progress.get(contentId);
-  const next = toggleFavorite(prev, contentId);
-  await kvDb.progress.put(next);
-  notifyReadingStateChanged(contentId);
-  return next;
+export function toggleContentFavorite(contentId: string): Promise<LessonProgress> {
+  return updateProgress(contentId, (previous) => toggleFavorite(previous, contentId));
 }

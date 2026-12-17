@@ -69,6 +69,20 @@ export const StoryBlockSchema = z.discriminatedUnion('type', [
     simulationId: z.string().min(3),
     captionVi: z.string().min(8),
   }),
+  z.object({
+    id: z.string().min(2),
+    type: z.literal('video'),
+    videoId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+    captionVi: z.string().min(8),
+    highlightMoments: z
+      .array(
+        z.object({
+          time: z.string().min(3),
+          label: z.string().min(4),
+        }),
+      )
+      .optional(),
+  }),
 ]);
 
 export const StorySourceRefSchema = z.object({
@@ -112,7 +126,21 @@ export const StoryV2Schema = z.object({
   topics: z.array(z.string().min(2)).min(1),
   searchTags: z.array(z.string().min(2)).min(2),
   format: StoryFormatSchema,
-  readingMinutes: z.number().int().min(1).max(25),
+  edition: z.enum(['2.0', '3.0']).optional(),
+  storytellingMode: z
+    .enum([
+      'journey',
+      'historical_scene',
+      'everyday_mystery',
+      'paradox',
+      'scientist_detective',
+      'micro_to_macro',
+      'deep_time',
+      'thought_experiment',
+      'system_trace',
+    ])
+    .optional(),
+  readingMinutes: z.number().int().min(1).max(35),
   wordCount: z.number().int().min(100),
   heroAssetId: z.string().min(3).optional(),
   heroCaptionVi: z.string().min(6).optional(),
@@ -130,7 +158,7 @@ export const StoryV2Schema = z.object({
   version: z.string().min(3).default('2.0.0'),
   audioMeta: z
     .object({
-      estimatedMinutes: z.number().min(1).max(30),
+      estimatedMinutes: z.number().min(1).max(45),
       voiceHint: z.string().optional(),
     })
     .optional(),
@@ -142,7 +170,9 @@ export const AnthologyV2Schema = z.object({
   title: z.string().min(6).max(100),
   subtitle: z.string().min(12).max(240),
   editorialIntro: z.string().min(30),
+  edition: z.enum(['2.0', '3.0']).optional(),
   storyIds: z.array(z.string().regex(/^st-[a-z0-9-]+$/)).min(5).max(15),
+  chapterTransitions: z.record(z.string(), z.string().min(15)).optional(),
   estimatedMinutes: z.number().int().min(5).max(180),
   heroAssetId: z.string().min(3).optional(),
   accentTone: z.string().regex(/^#[0-9A-Fa-f]{6}$/),

@@ -1,54 +1,47 @@
-# Bảng theo dõi tiến độ học liệu KnowledgeVerse 2.0
+# Bảng theo dõi tiến độ học liệu KnowledgeVerse 3.0
 
-Ngày cập nhật: `2026-12-07` (`checkpoint.json` phiên bản `2.0.0`).
+Ngày cập nhật: `2026-12-11` (`checkpoint.json` phiên bản `3.0.0`).
 
-## 1. Tổng quan tiến độ mở rộng kho truyện (mục tiêu dài hạn 1.000 bài)
+## 1. Tổng quan tiến độ mở rộng kho truyện (mục tiêu dài hạn 1.000 bài chất lượng cao)
 
-- Tổng ý tưởng đã khử trùng lặp trong `content/v2/topic-backlog.json`: **1.581** chủ đề (`docs/CONTENT_CATALOG.md`).
-- Tổng câu chuyện đã viết, kiểm chứng nguồn độc lập và xuất bản ở phiên bản 2.0.0: **105** câu chuyện (`batch-00-golden.json`: 30, `batch-01.json`: 25, `batch-02.json`: 25, `batch-03.json`: 25).
-- Phân bố định dạng hiện tại: **77** `story` (3 đến 5 phút), **20** `quick_read` (2 phút), **8** `deep_explore` (6 đến 8 phút).
-- Tổng tuyển tập đọc liền mạch đã xuất bản (`content/v2/anthologies.json`): **10** tuyển tập (bao phủ đủ 105/105 câu chuyện).
-- Số ý tưởng đang xếp hàng biên tập tiếp (`queued`): **1.483** chủ đề (trong đó 98 mục backlog khớp trực tiếp với 105 câu chuyện đã xuất bản; 7 câu chuyện bổ sung được tuyển mới gồm các lát cắt lịch sử và thiên nhiên Việt Nam).
+- Tổng ý tưởng đã tuyển chọn trong `content/v2/topic-backlog.json`: **1.619** chủ đề (`docs/CONTENT_CATALOG.md`, kèm đủ 7 trường tuyển chọn 3.0).
+- Tổng câu chuyện đã xuất bản: **124** câu chuyện (`batch-00-golden.json`: 30, `batch-01.json`: 25 gồm `st-040` viết lại toàn diện theo chuẩn 3.0, `batch-02.json`: 25, `batch-03.json`: 25, `batch-04-v3-earth-cosmos.json`: 5, `batch-05-v3-invisible-systems.json`: 4, `batch-06-v3-senses-mind.json`: 5, `batch-07-v3-civilization-intuition.json`: 5).
+- Đợt bài viết mẫu KnowledgeVerse 3.0: **20** câu chuyện (`st-040` và `st-106` đến `st-124`), tổng **26.399 từ**, tích hợp **121** lượt ảnh và sơ đồ minh họa, **29** lượt video xác minh, và **6** mô phỏng tương tác.
+- Phân bố định dạng toàn bộ 124 bài: **88** `story`, **24** `quick_read`, **12** `deep_explore`.
+- Tổng tuyển tập đọc liền mạch (`content/v2/anthologies.json`): **14** tuyển tập, gồm **10** tuyển tập nền 2.0 (`ant-01` đến `ant-10`) và **4** tuyển tập sách mẫu 3.0 (`ant-11` đến `ant-14`, mỗi bộ 5 chương có lời mở đầu và cầu nối chuyển chương tự nhiên).
+- Kho ý tưởng đang xếp hàng biên tập tiếp (`queued`): **1.502** chủ đề (trong tổng số 1.619, đã gắn xuất bản **117** mục; 7 bài 2.0 bổ sung không ánh xạ trực tiếp ID backlog cũ).
 
 ## 2. Phân bố chi tiết theo 16 chuyên mục khám phá
 
-| Mã chuyên mục | Tên chuyên mục | Đã xuất bản | Khớp backlog đã xuất bản | Còn xếp hàng biên tập |
-|---|---|---:|---:|---:|
-| `neu-nhu` | Nếu như? | 7 | 7 | 91 |
-| `tai-sao-lai-the` | Tại sao lại thế? | 6 | 6 | 90 |
-| `the-gioi-van-hanh` | Thế giới vận hành thế nào? | 6 | 6 | 94 |
-| `the-gioi-da-tung` | Thế giới đã từng | 7 | 5 | 92 |
-| `bo-nao-ky-la` | Bộ não kỳ lạ | 6 | 6 | 93 |
-| `nghe-vo-ly` | Nghe vô lý nhưng có thật | 6 | 5 | 95 |
-| `hieu-sai` | Những điều chúng ta hiểu sai | 7 | 7 | 97 |
-| `chua-co-loi-giai` | Những câu hỏi chưa có lời giải | 7 | 7 | 91 |
-| `phat-minh-tinh-co` | Những phát minh tình cờ | 7 | 7 | 96 |
-| `nghich-ly` | Những nghịch lý kỳ lạ | 7 | 7 | 91 |
-| `tien-bac-cuoc-song` | Tiền bạc và cuộc sống | 7 | 7 | 91 |
-| `tuong-lai` | Tương lai của chúng ta | 6 | 6 | 92 |
-| `the-gioi-vo-hinh` | Thế giới vô hình | 7 | 5 | 93 |
-| `sinh-vat-ky-la` | Những sinh vật kỳ lạ | 6 | 5 | 93 |
-| `vu-tru-ton-tai` | Vũ trụ và sự tồn tại | 6 | 6 | 92 |
-| `binh-thuong-la-thuong` | Những thứ bình thường không hề bình thường | 7 | 6 | 92 |
-
-## 3. Danh sách 10 Tuyển tập đọc liền mạch
-
-| Mã | Tên tuyển tập | Số chương | Tổng thời gian |
+| Mã chuyên mục | Tên chuyên mục | Tổng đã xuất bản | Trong đó bài mẫu 3.0 |
 |---|---|---:|---:|
-| `ant-01` | Nếu quy luật hơi lệch đi một chút | 7 | 31 phút |
-| `ant-02` | Bộ não tự đánh lừa mình ra sao | 11 | 42 phút |
-| `ant-03` | Hạ tầng vô hình sau một cú chạm | 8 | 35 phút |
-| `ant-04` | Dấu ấn Việt Nam và nhịp sống xưa | 9 | 38 phút |
-| `ant-05` | Đồ vật bình thường và những phát minh tình cờ | 11 | 40 phút |
-| `ant-06` | Khi trực giác va chạm trực diện với nghịch lý | 7 | 29 phút |
-| `ant-07` | Những hiểu lầm êm ái và sự thật khó tin | 12 | 31 phút |
-| `ant-08` | Từ bầu trời xanh đến rìa hố đen | 13 | 59 phút |
-| `ant-09` | Những kỹ sư tý hon và thế giới vô hình | 12 | 38 phút |
-| `ant-10` | Tiền bạc tỉnh táo và ranh giới ngày mai | 15 | 69 phút |
+| `neu-nhu` | Nếu như? | 9 | 2 |
+| `tai-sao-lai-the` | Tại sao lại thế? | 7 | 1 |
+| `the-gioi-van-hanh` | Thế giới vận hành thế nào? | 7 | 2 |
+| `the-gioi-da-tung` | Thế giới đã từng | 9 | 2 |
+| `bo-nao-ky-la` | Bộ não kỳ lạ | 7 | 1 |
+| `nghe-vo-ly` | Nghe vô lý nhưng có thật | 7 | 1 |
+| `hieu-sai` | Những điều chúng ta hiểu sai | 8 | 1 |
+| `chua-co-loi-giai` | Những câu hỏi chưa có lời giải | 8 | 1 |
+| `phat-minh-tinh-co` | Những phát minh tình cờ | 8 | 1 |
+| `nghich-ly` | Những nghịch lý kỳ lạ | 8 | 1 |
+| `tien-bac-cuoc-song` | Tiền bạc và cuộc sống | 8 | 1 |
+| `tuong-lai` | Tương lai của chúng ta | 7 | 1 |
+| `the-gioi-vo-hinh` | Thế giới vô hình | 8 | 1 |
+| `sinh-vat-ky-la` | Những sinh vật kỳ lạ | 8 | 2 |
+| `vu-tru-ton-tai` | Vũ trụ và sự tồn tại | 7 | 1 |
+| `binh-thuong-la-thuong` | Những thứ bình thường không hề bình thường | 8 | 1 |
 
-## 4. Kế hoạch lô biên tập kế tiếp (Batch 04+)
+## 3. Bốn Tuyển tập sách mẫu KnowledgeVerse 3.0 (`ant-11` đến `ant-14`)
 
-Để mở rộng chất lượng ổn định từ 105 bài lên 500 rồi 1.000 bài theo đúng cổng thẩm định rubric >= 85/100 (`scripts/validate-v2.ts`), mỗi lô kế tiếp nên xuất bản theo từng đợt 25 câu chuyện ưu tiên:
+| Mã | Tên tuyển tập | Số chương | Tổng thời gian đọc |
+|---|---|---:|---:|
+| `ant-11` | Từ đáy đại dương đến rìa vũ trụ | 5 | 31 phút |
+| `ant-12` | Một ngày của nền văn minh hiện đại | 5 | 30 phút |
+| `ant-13` | Những thế giới vượt ngoài giác quan | 5 | 23 phút |
+| `ant-14` | Dấu ấn văn minh, nghịch lý và hậu thế | 5 | 41 phút |
 
-1. Batch 04: Bổ sung 25 câu chuyện cho 10 chuyên mục đang có 6 bài (`tai-sao-lai-the`, `the-gioi-van-hanh`, `bo-nao-ky-la`, `nghe-vo-ly`, `tuong-lai`, `sinh-vat-ky-la`, `vu-tru-ton-tai`) và câu chuyện lịch sử, thiên nhiên Việt Nam.
-2. Batch 05 trở đi: Chuyển dần danh sách `full_rewrite` từ `content/v2/audit/v1-content-audit.json` (531 mục v1 giàu tò mò) kết hợp các chủ đề mới đang xếp hàng trong `topic-backlog.json`.
+## 4. Điểm dừng chờ nghiệm thu trước khi mở rộng
+
+- Theo đúng giai đoạn 3 trong kế hoạch triển khai KnowledgeVerse 3.0, quá trình mở rộng hàng loạt được dừng lại sau 20 bài viết mẫu và 4 tuyển tập sách nhỏ để người dùng trực tiếp đọc, kiểm tra văn phong, tính chính xác, ảnh, video, mô phỏng và trải nghiệm đọc trên máy tính lẫn điện thoại.
+- Chỉ mở rộng theo từng đợt tiếp theo lên 100, 300 rồi 500 và 1.000 bài sau khi đợt mẫu 20 bài đầu tiên được xác nhận đạt chuẩn.

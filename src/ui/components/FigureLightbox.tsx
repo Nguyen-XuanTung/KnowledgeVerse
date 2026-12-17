@@ -1,19 +1,32 @@
 import { Expand, X, ZoomIn, ZoomOut } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import './figure-lightbox.css';
 import type { AssetRecord } from '../../domain/schemas/index.ts';
+import coverManifest from '../pages/today-covers.json';
 
-export function FigureLightbox({ asset }: { asset: AssetRecord }) {
+const coverVariants: Record<string, string> = coverManifest;
+
+export function FigureLightbox({ asset, responsive = false }: { asset: AssetRecord; responsive?: boolean }) {
   const [open, setOpen] = useState(false);
   const [zoom, setZoom] = useState(1);
+  const [failedVariant, setFailedVariant] = useState<string>();
+  // A downloaded pack contains the original, not every responsive variant.
+  const srcSet = responsive && failedVariant !== asset.localPath ? coverVariants[asset.localPath] : undefined;
+
+  const trigger = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    dialog.current?.showModal();
+    closeButton.current?.focus();
   }, [open]);
+
+  const showImage = () => {
+    setZoom(1);
+    setOpen(true);
+  };
 
   return (
     <figure style={{ margin: '1.25rem 0' }}>
@@ -28,24 +41,24 @@ export function FigureLightbox({ asset }: { asset: AssetRecord }) {
       >
         <img
           src={asset.localPath}
+          srcSet={srcSet}
+          sizes={srcSet ? '(min-width: 752px) 720px, calc(100vw - 2rem)' : undefined}
+          onError={srcSet ? () => setFailedVariant(asset.localPath) : undefined}
+          fetchPriority={srcSet ? 'high' : undefined}
           alt={asset.altVi}
           width={asset.dimensions.width}
           height={asset.dimensions.height}
           loading="lazy"
           decoding="async"
           style={{ width: '100%', maxHeight: '420px', objectFit: 'contain', margin: '0 auto', cursor: 'zoom-in' }}
-          onClick={() => {
-            setZoom(1);
-            setOpen(true);
-          }}
+          onClick={showImage}
         />
         <button
+          ref={trigger}
           type="button"
           className="btn btn-sm"
-          onClick={() => {
-            setZoom(1);
-            setOpen(true);
-          }}
+          aria-haspopup="dialog"
+          onClick={showImage}
           aria-label={`Phóng to hình: ${asset.title}`}
           style={{ position: 'absolute', right: '10px', bottom: '10px' }}
         >
@@ -62,53 +75,46 @@ export function FigureLightbox({ asset }: { asset: AssetRecord }) {
       </figcaption>
 
       {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={dialog}
+          className="figure-lightbox"
           aria-label={`Xem toàn màn hình: ${asset.title}`}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 100,
-            background: 'rgba(11, 15, 23, 0.92)',
-            color: '#FFFFFF',
-            display: 'flex',
-            flexDirection: 'column',
-            padding: '1rem',
+          onClose={() => {
+            setOpen(false);
+            trigger.current?.focus({ preventScroll: true });
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== 'Tab') return;
+            // A modal makes the background inert; wrap Tab before it leaves for browser chrome.
+            const stops = event.currentTarget.querySelectorAll<HTMLElement>('button, [tabindex="0"]');
+            const first = stops[0];
+            const last = stops[stops.length - 1];
+            if (event.target === (event.shiftKey ? first : last)) {
+              event.preventDefault();
+              (event.shiftKey ? last : first)?.focus();
+            }
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
-            <div style={{ fontSize: '0.95rem', fontWeight: 600 }}>{asset.title}</div>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button type="button" className="btn btn-sm" onClick={() => setZoom((z) => Math.max(1, Number((z - 0.5).toFixed(1))))} aria-label="Thu nhỏ">
-                <ZoomOut size={16} aria-hidden="true" />
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => setZoom((z) => Math.min(3, Number((z + 0.5).toFixed(1))))} aria-label="Phóng to thêm">
-                <ZoomIn size={16} aria-hidden="true" />
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => setOpen(false)} aria-label="Đóng xem ảnh">
-                <X size={16} aria-hidden="true" />
-                <span>Đóng</span>
-              </button>
-            </div>
+          <div className="figure-lightbox-controls">
+            <strong>{asset.title}</strong>
+            <button type="button" className="btn" onClick={() => setZoom((z) => Math.max(1, z - 0.5))} aria-label="Thu nhỏ">
+              <ZoomOut size={18} aria-hidden="true" />
+            </button>
+            <button type="button" className="btn" onClick={() => setZoom((z) => Math.min(3, z + 0.5))} aria-label="Phóng to thêm">
+              <ZoomIn size={18} aria-hidden="true" />
+            </button>
+            <button type="button" className="btn" ref={closeButton} onClick={() => dialog.current?.close()} aria-label="Đóng xem ảnh">
+              <X size={18} aria-hidden="true" />
+              <span>Đóng</span>
+            </button>
           </div>
-          <div style={{ flex: 1, overflow: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center', touchAction: 'pinch-zoom pan-x pan-y' }}>
-            <img
-              src={asset.localPath}
-              alt={asset.altVi}
-              style={{
-                transform: `scale(${zoom})`,
-                transformOrigin: 'center',
-                transition: 'transform 150ms ease',
-                maxHeight: '82vh',
-                objectFit: 'contain',
-              }}
-            />
+          <div className="figure-lightbox-viewport" tabIndex={zoom > 1 ? 0 : -1}>
+            <img src={asset.localPath} alt={asset.altVi} style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }} />
           </div>
-          <div style={{ marginTop: '0.75rem', fontSize: '0.84rem', color: '#CBD5E1', textAlign: 'center' }}>
+          <div className="figure-lightbox-caption">
             {asset.captionVi} ({asset.attribution})
           </div>
-        </div>
+        </dialog>
       )}
     </figure>
   );

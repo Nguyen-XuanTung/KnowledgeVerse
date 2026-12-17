@@ -1,14 +1,8 @@
 import { Hono, type Context } from 'hono';
 import { z } from 'zod';
 import {
-  BookmarkEntrySchema,
-  LessonProgressSchema,
-  SrsCardStateSchema,
-  UserCollectionSchema,
-  UserNoteSchema,
-  UserPreferencesSchema,
-  VideoStateEntrySchema,
-} from '../src/domain/schemas/user.ts';
+  readSyncValue, SYNC_READ_PAGE, SyncMutationBatchSchema, type SyncVersion,
+} from '../src/domain/sync/syncProtocol.ts';
 import {
   BoundedJsonError,
   PayloadTooLargeError,
@@ -21,20 +15,29 @@ import {
   hashPassword,
   isCloudAuthConfigured,
   readSession,
+  sha256Hex,
   verifyPassword,
 } from './auth.ts';
 import { applyApiSecurityHeaders, checkAllowedOrigin, checkRateLimit } from './securityHeaders.ts';
 import type { Env } from './types.ts';
 
-const SYNC_PAYLOAD_SCHEMAS = {
-  progress: LessonProgressSchema,
-  srs: SrsCardStateSchema,
-  note: UserNoteSchema,
-  collection: UserCollectionSchema,
-  bookmark: BookmarkEntrySchema,
-  preferences: UserPreferencesSchema,
-  video_state: VideoStateEntrySchema,
-} as const;
+type SyncRow = {
+  item_key: string;
+  item_type: SyncVersion['itemType'];
+  payload_json: string;
+  deleted: number;
+  revision: number;
+};
+
+function versionFromRow(row: SyncRow): SyncVersion {
+  return {
+    itemKey: row.item_key,
+    itemType: row.item_type,
+    payloadJson: row.deleted ? 'null' : row.payload_json,
+    deleted: Boolean(row.deleted),
+    revision: row.revision,
+  };
+}
 
 async function readBoundedJsonBody(
   c: Context<{ Bindings: Env }>,
@@ -64,20 +67,6 @@ const CredentialsSchema = z.object({
   username: z.string().trim().min(3).max(48).regex(/^[a-zA-Z0-9_.-]+$/),
   password: z.string().min(8).max(128),
   displayName: z.string().trim().min(2).max(60).optional(),
-});
-
-const SyncUpsertSchema = z.object({
-  items: z
-    .array(
-      z.object({
-        itemKey: z.string().min(2).max(160),
-        itemType: z.enum(['progress', 'srs', 'note', 'collection', 'bookmark', 'preferences', 'video_state']),
-        payloadJson: z.string().max(16384),
-        updatedAt: z.string().min(10).max(40),
-        deleted: z.boolean().default(false),
-      }),
-    )
-    .max(200),
 });
 
 const ReportSchema = z.object({
@@ -239,113 +228,114 @@ export function createWorkerApp() {
   });
 
   app.post('/api/v1/auth/logout', async (c) => {
+    const session = await readSession(c);
+    if (!session) return c.json({ error: 'UNAUTHORIZED' }, 401);
+    if (c.req.header('X-CSRF-Token') !== session.csrfToken) {
+      return c.json({ error: 'INVALID_CSRF_TOKEN' }, 403);
+    }
     await destroySession(c);
     return c.json({ ok: true });
   });
 
-  // Strict user-isolated sync endpoints
-  app.get('/api/v1/sync/items', async (c) => {
-    if (!isCloudAuthConfigured(c.env)) {
-      return c.json({ error: 'CLOUD_AUTH_NOT_CONFIGURED' }, 503);
-    }
+  // Do not let a cached legacy client merge data into a shared browser store.
+  app.all('/api/v1/sync/items', async (c) => {
+    if (!isCloudAuthConfigured(c.env)) return c.json({ error: 'CLOUD_AUTH_NOT_CONFIGURED' }, 503);
+    if (!await readSession(c)) return c.json({ error: 'UNAUTHORIZED' }, 401);
+    return c.json({ error: 'SYNC_UPGRADE_REQUIRED' }, 426);
+  });
+
+  app.get('/api/v2/sync/items', async (c) => {
+    if (!isCloudAuthConfigured(c.env)) return c.json({ error: 'CLOUD_AUTH_NOT_CONFIGURED' }, 503);
     const session = await readSession(c);
     if (!session) return c.json({ error: 'UNAUTHORIZED' }, 401);
-
-    const since = c.req.query('since') ?? '';
-    const rows = since
-      ? await c.env.DB!
-          .prepare(
-            'SELECT item_key, item_type, payload_json, updated_at, deleted FROM user_sync_items WHERE user_id = ? AND updated_at > ? ORDER BY updated_at ASC',
-          )
-          .bind(session.userId, since)
-          .all<{ item_key: string; item_type: string; payload_json: string; updated_at: string; deleted: number }>()
-      : await c.env.DB!
-          .prepare(
-            'SELECT item_key, item_type, payload_json, updated_at, deleted FROM user_sync_items WHERE user_id = ? ORDER BY updated_at ASC',
-          )
-          .bind(session.userId)
-          .all<{ item_key: string; item_type: string; payload_json: string; updated_at: string; deleted: number }>();
-
+    if (c.req.header('X-CSRF-Token') !== session.csrfToken) {
+      return c.json({ error: 'INVALID_CSRF_TOKEN' }, 403);
+    }
+    const after = c.req.query('after') ?? '';
+    if (after.length > 160) return c.json({ error: 'INVALID_CURSOR' }, 400);
+    const { results } = await c.env.DB!.prepare(
+      `SELECT item_key, item_type, payload_json, deleted, revision
+       FROM user_sync_items WHERE user_id = ? AND item_key > ? ORDER BY item_key LIMIT ?`,
+    ).bind(session.userId, after, SYNC_READ_PAGE + 1).all<SyncRow>();
+    const items = results.slice(0, SYNC_READ_PAGE).map(versionFromRow);
     return c.json({
-      items: rows.results.map((r) => ({
-        itemKey: r.item_key,
-        itemType: r.item_type,
-        payloadJson: r.payload_json,
-        updatedAt: r.updated_at,
-        deleted: r.deleted === 1,
-      })),
+      userId: session.userId,
+      items,
+      nextAfter: results.length > SYNC_READ_PAGE ? items[SYNC_READ_PAGE - 1]!.itemKey : null,
     });
   });
 
-  app.post('/api/v1/sync/items', async (c) => {
-    if (!isCloudAuthConfigured(c.env)) {
-      return c.json({ error: 'CLOUD_AUTH_NOT_CONFIGURED' }, 503);
-    }
+  app.post('/api/v2/sync/items', async (c) => {
+    if (!isCloudAuthConfigured(c.env)) return c.json({ error: 'CLOUD_AUTH_NOT_CONFIGURED' }, 503);
     const session = await readSession(c);
     if (!session) return c.json({ error: 'UNAUTHORIZED' }, 401);
-
-    const rl = await checkRateLimit(c.env.DB, `sync:${session.userId}`, 60, 900);
-    if (!rl.allowed) return c.json({ error: 'RATE_LIMITED' }, 429);
-
-    const csrfHeader = c.req.header('X-CSRF-Token');
-    if (!csrfHeader || csrfHeader !== session.csrfToken) {
+    if (c.req.header('X-CSRF-Token') !== session.csrfToken) {
       return c.json({ error: 'INVALID_CSRF_TOKEN' }, 403);
     }
-
-    const bodyRes = await readBoundedJsonBody(c, {
-      maxBytes: 524_288,
-      maxDepth: 8,
-      maxKeys: 10_000,
-      maxArrayLength: 200,
-    });
-    if (!bodyRes.ok) return c.json({ error: bodyRes.error }, bodyRes.status);
-
-    const parsed = SyncUpsertSchema.safeParse(bodyRes.data);
-    if (!parsed.success) {
-      return c.json({ error: 'INVALID_SYNC_PAYLOAD', details: parsed.error.issues }, 400);
+    const rl = await checkRateLimit(c.env.DB, `sync:${session.userId}`, 60, 900);
+    if (!rl.allowed) return c.json({ error: 'RATE_LIMITED' }, 429);
+    const body = await readBoundedJsonBody(c, { maxBytes: 524_288, maxDepth: 8, maxKeys: 500, maxArrayLength: 32 });
+    if (!body.ok) return c.json({ error: body.error }, body.status);
+    const parsed = SyncMutationBatchSchema.safeParse(body.data);
+    if (!parsed.success) return c.json({ error: 'INVALID_SYNC_PAYLOAD' }, 400);
+    const { items } = parsed.data;
+    if (new Set(items.map(item => item.itemKey)).size !== items.length ||
+        new Set(items.map(item => item.mutationId)).size !== items.length) {
+      return c.json({ error: 'DUPLICATE_SYNC_OP' }, 400);
     }
-
-    for (const item of parsed.data.items) {
-      let innerPayload: unknown;
+    for (const item of items) {
       try {
-        innerPayload = parseBoundedJson(item.payloadJson, {
-          maxBytes: 16_384,
-          maxDepth: 6,
-          maxKeys: 1000,
-          maxArrayLength: 2000,
-        });
-      } catch (err) {
-        return c.json(
-          { error: 'INVALID_SYNC_ITEM_JSON', itemKey: item.itemKey, detail: err instanceof Error ? err.message : 'ERR' },
-          400,
-        );
-      }
-      const schema = SYNC_PAYLOAD_SCHEMAS[item.itemType];
-      const itemRes = schema.safeParse(innerPayload);
-      if (!itemRes.success) {
-        return c.json({ error: 'INVALID_SYNC_ITEM_SCHEMA', itemKey: item.itemKey }, 400);
+        readSyncValue(item);
+      } catch {
+        return c.json({ error: 'INVALID_SYNC_ITEM', itemKey: item.itemKey }, 400);
       }
     }
 
-    if (parsed.data.items.length > 0) {
-      const statements = parsed.data.items.map((item) =>
-        c.env.DB!
-          .prepare(
-            `INSERT INTO user_sync_items (user_id, item_key, item_type, payload_json, updated_at, deleted)
-             VALUES (?, ?, ?, ?, ?, ?)
-             ON CONFLICT(user_id, item_key) DO UPDATE SET
-               item_type = excluded.item_type,
-               payload_json = excluded.payload_json,
-               updated_at = excluded.updated_at,
-               deleted = excluded.deleted
-             WHERE excluded.updated_at >= user_sync_items.updated_at`,
-          )
-          .bind(session.userId, item.itemKey, item.itemType, item.payloadJson, item.updatedAt, item.deleted ? 1 : 0),
-      );
-      await c.env.DB!.batch(statements);
-    }
-
-    return c.json({ ok: true, count: parsed.data.items.length, syncedAt: new Date().toISOString() });
+    const db = c.env.DB!;
+    const uid = session.userId;
+    const hashes = await Promise.all(items.map(item =>
+      sha256Hex(JSON.stringify([item.itemKey, item.itemType, item.payloadJson, item.deleted, item.baseRevision])),
+    ));
+    const now = new Date().toISOString();
+    const statements = items.flatMap((item, index) => [
+      db.prepare(
+        `INSERT INTO user_sync_items
+           (user_id, item_key, item_type, payload_json, updated_at, deleted, revision, mutation_id)
+         SELECT ?, ?, ?, ?, ?, ?, ?, ?
+         WHERE (? = 0 OR EXISTS (SELECT 1 FROM user_sync_items WHERE user_id = ? AND item_key = ?))
+           AND NOT EXISTS (SELECT 1 FROM user_sync_receipts WHERE user_id = ? AND mutation_id = ?)
+         ON CONFLICT(user_id, item_key) DO UPDATE SET
+           payload_json = excluded.payload_json, updated_at = excluded.updated_at, deleted = excluded.deleted,
+           revision = excluded.revision, mutation_id = excluded.mutation_id
+         WHERE user_sync_items.revision = ? AND user_sync_items.item_type = excluded.item_type
+           AND NOT (user_sync_items.item_type = 'note' AND user_sync_items.deleted = 1 AND excluded.deleted = 0)`,
+      ).bind(uid, item.itemKey, item.itemType, item.payloadJson, now, Number(item.deleted),
+        item.baseRevision + 1, item.mutationId, item.baseRevision, uid, item.itemKey,
+        uid, item.mutationId, item.baseRevision),
+      db.prepare(
+        `INSERT OR IGNORE INTO user_sync_receipts (user_id, mutation_id, request_hash, revision)
+         SELECT user_id, mutation_id, ?, revision FROM user_sync_items
+         WHERE user_id = ? AND item_key = ? AND mutation_id = ?`,
+      ).bind(hashes[index]!, uid, item.itemKey, item.mutationId),
+      db.prepare(
+        `SELECT item_key, item_type, payload_json, deleted, user_sync_items.revision,
+                user_sync_receipts.revision AS accepted_revision, request_hash
+         FROM user_sync_items LEFT JOIN user_sync_receipts
+           ON user_sync_receipts.user_id = user_sync_items.user_id AND user_sync_receipts.mutation_id = ?
+         WHERE user_sync_items.user_id = ? AND item_key = ?`,
+      ).bind(item.mutationId, uid, item.itemKey),
+    ]);
+    // D1 batches are atomic. A retry can see its receipt even after a later mutation.
+    const batch = await db.batch<SyncRow & { accepted_revision: number | null; request_hash: string | null }>(statements);
+    const results = items.map((item, index) => {
+      const row = batch[index * 3 + 2]?.results[0];
+      return {
+        mutationId: item.mutationId,
+        acceptedRevision: row && row.request_hash === hashes[index] ? row.accepted_revision : null,
+        current: row ? versionFromRow(row) : null,
+      };
+    });
+    return c.json({ userId: uid, results });
   });
 
   app.delete('/api/v1/account', async (c) => {

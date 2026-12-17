@@ -41,11 +41,16 @@ class SearchClient {
           });
           return;
         } catch {
+          this.worker?.terminate();
           this.worker = null;
+          this.pending.clear();
         }
       }
       this.fallbackIndex = new KnowledgeSearchIndex(docs);
-    })();
+    })().catch((error: unknown) => {
+      this.initPromise = null;
+      throw error;
+    });
     return this.initPromise;
   }
 

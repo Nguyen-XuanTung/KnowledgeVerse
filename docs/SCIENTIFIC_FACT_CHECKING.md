@@ -1,19 +1,25 @@
-# Quy chuẩn kiểm chứng khoa học KnowledgeVerse 2.0
+# Quy chuẩn kiểm chứng khoa học KnowledgeVerse 3.0
 
-Hấp dẫn không bao giờ đồng nghĩa với chính xác. Mọi câu chuyện xuất bản trên KnowledgeVerse 2.0 phải vượt qua bốn lớp kiểm chứng độc lập trước khi gắn `verificationStatus: "verified"`.
+Hấp dẫn không bao giờ được phép đánh đổi bằng sự thiếu chính xác. Mọi câu chuyện xuất bản trên KnowledgeVerse 3.0 phải vượt qua bốn lớp kiểm chứng trước khi gắn `verificationStatus: "verified"`.
 
-## 1. Quy chuẩn nguồn tham khảo
+## 1. Quy chuẩn nguồn tham khảo cụ thể
 
-- Mỗi bài xuất bản phải có tối thiểu một (khuyến nghị từ hai trở lên) tài liệu tham chiếu xác thực thuộc các loại: cơ quan khoa học/tiêu chuẩn (`agency`: NASA, NIH, NIST, CDC, ESA, NOAA, UNESCO), tạp chí bình duyệt (`journal`: Nature, Science, PNAS, BMJ, JAMA, PLOS ONE), trường đại học (`university`), lưu trữ lịch sử (`archive`: British Museum, Smithsonian, Bảo tàng Lịch sử), sách chuyên khảo (`book`) hoặc chuẩn kỹ thuật (`technical_spec`: IETF, ISO, EMVCo).
-- Liên kết nguồn (`url`) phải dẫn thẳng tới bài viết hoặc tài liệu cụ thể (bộ kiểm tra tự động cấm các URL trang chủ trần như `https://example.com/`).
-- Không tự bịa số DOI, tên bài báo hoặc giai thoại lịch sử truyền miệng chưa được tư liệu gốc xác nhận (ví dụ tách bạch vai trò của Fleming năm 1928 với nhóm Florey, Chain và Heatley tại Oxford trong việc tinh chế Penicillin, hay tách bạch giả thuyết tuổi vành đai Sao Thổ đang còn nghiên cứu thêm).
+- Mỗi bài viết 3.0 phải có tối thiểu hai nguồn tham chiếu xác thực (cơ quan khoa học như NASA, ESA, NOAA, USGS, NIH, NIST, WHO; tạp chí bình duyệt như Nature, Science, PNAS, eLife, BMJ; bảo tàng và lưu trữ như Smithsonian, Bảo tàng Khảo cổ Pompeii, The Met; sách chuyên khảo uy tín hoặc chuẩn kỹ thuật IETF, ITU, ISO).
+- Liên kết nguồn (`url`) phải trỏ tới trang tài liệu, bài báo hoặc hồ sơ cụ thể phục vụ cho chính luận điểm trong bài, tuyệt đối không dùng trang chủ chung chung hay bịa đặt DOI, tên bài báo hoặc trích dẫn giả.
+- Mọi sự kiện lịch sử chỉ được kể dựa trên tư liệu khảo cổ, sử liệu hoặc ghi chép đương thời xác thực; không tự bịa lời thoại, suy nghĩ hay cảm xúc của nhân vật lịch sử.
 
-## 2. Ranh giới nhận thức luận theo chuyên mục
+## 2. Phân biệt rạch ròi mức độ chắc chắn của tri thức
 
-- **Nếu như? (`neu-nhu`)**: Bắt buộc có khối `whatIfAssumptions` ghi rõ điều gì bị thay đổi, quy luật tự nhiên nào vẫn giữ nguyên, bậc độ lớn ước tính và giới hạn của mô hình suy diễn.
-- **Những câu hỏi chưa có lời giải (`chua-co-loi-giai`)**: Phải trình bày tách bạch ba phần: điều khoa học đã đo được chắc chắn, điều còn chưa biết, và các giả thuyết đang cạnh tranh; không kết luận chắc chắn cho câu hỏi mở.
-- **Bộ não kỳ lạ, Tiền bạc và cuộc sống, Y học, Sức khỏe, Giấc ngủ**: Bắt buộc có hộp `epistemicNote` nêu rõ ranh giới giữa đồng thuận khoa học, nghiên cứu tâm lý hành vi có điều kiện tái lập và phạm vi thông tin tham khảo (không thay thế tư vấn y khoa hay tài chính cá nhân).
+Trong văn bản bài viết và trường `epistemicNote` khi cần thiết, tác giả phải nêu rõ đâu là:
 
-## 3. Liên kết hình ảnh và mô phỏng đã kiểm định
+- **Sự kiện đã đo đạc và xác nhận** (ví dụ áp suất ở đáy rãnh Mariana, độ lệch đồng hồ tương đối tính trên vệ tinh GPS).
+- **Kết quả nghiên cứu có điều kiện mẫu** (ví dụ thử nghiệm nhận diện hình ảnh nội tâm ở nhóm người aphantasia).
+- **Giả thuyết khoa học hoặc tranh luận chưa ngã ngũ** (ví dụ tranh luận về mức độ truyền dinh dưỡng qua mạng nấm rễ trong rừng tự nhiên hay cơ chế chủ quan của ý thức).
+- **Ước tính bậc độ lớn và kịch bản giả định** (bắt buộc khai báo giả định thay đổi, quy luật giữ nguyên và giới hạn mô hình trong `whatIfAssumptions` đối với chuyên mục `neu-nhu`).
+- **Chi tiết tái dựng hoặc ảnh minh họa**: Phải ghi chú rõ ràng trong chú thích, không đánh tráo ảnh tái dựng hay mô hình minh họa thành ảnh chụp hiện trường thật.
 
-Hình ảnh (`heroAssetId`, `figure`) và mô phỏng (`simulationId`) chỉ được tham chiếu từ danh mục tài sản đã kiểm duyệt bản quyền (Public Domain, CC0, CC BY, CC BY-SA hoặc sơ đồ SVG nội bộ của dự án) và tồn tại tệp thực trên ổ đĩa trong `public/`.
+## 3. Kiểm chứng tài nguyên đa phương tiện ở cấp từng tệp
+
+- **Hình ảnh**: Kiểm tra giấy phép ở cấp từng tệp trên Wikimedia Commons, NASA, NOAA, USGS, Smithsonian hoặc kho lưu trữ bảo tàng. Chỉ chấp nhận `public_domain`, `cc0`, `cc_by`, `cc_by_sa`; loại bỏ hoàn toàn tài nguyên phi thương mại (NC), cấm phái sinh (ND) hoặc không rõ bản quyền. Đối với sơ đồ SVG nội bộ, kiểm tra đúng tỷ lệ, đơn vị và mũi tên cơ chế trước khi xuất bản.
+- **Video**: Chạy kiểm tra trực tiếp bằng `scripts/verify-videos.ts` để xác minh video tồn tại (oEmbed HTTP 200), tiêu đề gốc, kênh sản xuất, thời lượng thực tế, quyền nhúng (`embeddable` hay `external_only`) và trạng thái phụ đề tiếng Việt thực tế (`manual_vi`, `auto_vi`, `auto_translate_only`, `none`, `unverified`). Tuyệt đối không bịa thời lượng, phụ đề hay mốc thời gian.
+- **Mô phỏng**: Mọi mô phỏng định lượng phải có phương trình vật lý hoặc toán học công khai trong mã nguồn, kiểm thử biên tham số và đơn vị đo rõ ràng; mô phỏng minh họa phải gắn nhãn phân biệt rõ.

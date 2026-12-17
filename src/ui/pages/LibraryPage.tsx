@@ -1,11 +1,11 @@
-import { EyeOff, Settings, Trash2 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowRight, EyeOff, Settings, Trash2 } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { computeReadingOverviewStats, resolveReadingStatus } from '../../domain/reading/readingStateEngine.ts';
 import type { LessonSummary } from '../../domain/recommendation/discoveryEngine.ts';
-import type { AnthologyV2, EditorialCollection, LessonProgress, UserCollection, UserNote } from '../../domain/schemas/index.ts';
+import type { LessonProgress, UserCollection, UserNote } from '../../domain/schemas/index.ts';
 import { stripVietnameseDiacritics } from '../../domain/search/searchEngine.ts';
-import { contentClient, type StoryV2Summary, type WhatIfSummary } from '../../infrastructure/contentClient.ts';
+import { contentClient, type V2IndexBundle, type WhatIfIndexBundle } from '../../infrastructure/contentClient.ts';
 import {
   clearPersonalizationHistory,
   ensureDefaultLocalState,
@@ -15,17 +15,52 @@ import {
   type BookmarkEntry,
   type OfflinePackEntry,
 } from '../../infrastructure/db.ts';
-import {
-  clearAllOfflinePacks,
-  getStorageEstimateInfo,
-  removeOfflinePack,
-} from '../../infrastructure/offlineManager.ts';
-import { markReadManual, markUnreadManual, toggleContentReadAgain } from '../../infrastructure/readingStateStore.ts';
 import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
+import styles from './library.module.css';
 
 type LibTab = 'in_progress' | 'bookmarks' | 'read' | 'read_again' | 'collections' | 'notes' | 'history' | 'offline';
-type KindFilter = 'all' | 'story' | 'anthology' | 'lesson' | 'what_if' | 'video';
+type KindFilter = 'all' | BookmarkEntry['kind'];
 type SortKey = 'recent' | 'title' | 'duration';
+
+interface Entry {
+  id: string;
+  updatedAt: string;
+  kind?: BookmarkEntry['kind'];
+}
+
+function inferKind(id: string): BookmarkEntry['kind'] {
+  if (id.startsWith('st-')) return 'story';
+  if (id.startsWith('ant-')) return 'anthology';
+  if (id.startsWith('wi-')) return 'what_if';
+  if (id.startsWith('bq-')) return 'big_question';
+  if (id.startsWith('my-')) return 'myth';
+  return 'lesson';
+}
+
+const labels: Record<BookmarkEntry['kind'], string> = {
+  story: 'Bài khám phá',
+  anthology: 'Tuyển tập',
+  lesson: 'Kho 1.x · Kiến thức nền',
+  what_if: 'Kho 1.x · Nếu như',
+  video: 'Video',
+  question: 'Câu hỏi',
+  myth: 'Kho 1.x · Hiểu lầm',
+  big_question: 'Kho 1.x · Câu hỏi lớn',
+};
+
+function resumeRoute(kind: BookmarkEntry['kind'], route: string): string {
+  return kind === 'story' ? route + '?resume=1' : route;
+}
+
+function EmptyShelf({ title, children }: { title: string; children: string }) {
+  return (
+    <div className={styles.empty}>
+      <strong>{title}</strong>
+      <p>{children}</p>
+      <Link className="btn" to="/explore">Khám phá bài viết <ArrowRight size={16} aria-hidden="true" /></Link>
+    </div>
+  );
+}
 
 export function LibraryPage() {
   const [tab, setTab] = useState<LibTab>('bookmarks');
@@ -33,552 +68,460 @@ export function LibraryPage() {
   const [sortBy, setSortBy] = useState<SortKey>('recent');
   const [searchTerm, setSearchTerm] = useState('');
   const [confirmClearHistory, setConfirmClearHistory] = useState(false);
+  const [statsOpen, setStatsOpen] = useState(false);
+  const shelf = useRef<HTMLDivElement>(null);
+  const [localStatus, setLocalStatus] = useState<'loading' | 'ready' | 'unavailable'>('loading');
+  const [catalogAttempt, setCatalogAttempt] = useState(0);
 
   const [bookmarks, setBookmarks] = useState<BookmarkEntry[]>([]);
   const [collections, setCollections] = useState<UserCollection[]>([]);
-  const [editorialCollections, setEditorialCollections] = useState<EditorialCollection[]>([]);
   const [notes, setNotes] = useState<UserNote[]>([]);
   const [progress, setProgress] = useState<LessonProgress[]>([]);
   const [offlinePacks, setOfflinePacks] = useState<OfflinePackEntry[]>([]);
-  const [storageEst, setStorageEst] = useState<{ usageBytes: number; quotaBytes: number }>({ usageBytes: 0, quotaBytes: 0 });
-  const [lessons, setLessons] = useState<LessonSummary[]>([]);
-  const [whatIfArticles, setWhatIfArticles] = useState<WhatIfSummary[]>([]);
-  const [v2Stories, setV2Stories] = useState<StoryV2Summary[]>([]);
-  const [v2Anthologies, setV2Anthologies] = useState<AnthologyV2[]>([]);
+  const [storageUsage, setStorageUsage] = useState<number>();
+  const [packAvailability, setPackAvailability] = useState(new Map<string, boolean>());
+  const [lessons, setLessons] = useState<LessonSummary[] | null>();
+  const [whatIf, setWhatIf] = useState<WhatIfIndexBundle | null>();
+  const [currentIndex, setCurrentIndex] = useState<V2IndexBundle | null>();
   const [hideStats, setHideStats] = useState(false);
   const [newCollectionTitle, setNewCollectionTitle] = useState('');
+  const [actionFailed, setActionFailed] = useState(false);
 
-  const reloadLocal = async () => {
-    await ensureDefaultLocalState();
-    const [bm, col, nt, pr, op, est, prefs] = await Promise.all([
-      kvDb.bookmarks.toArray(),
-      kvDb.collections.toArray(),
-      kvDb.notes.toArray(),
-      kvDb.progress.toArray(),
-      kvDb.offlinePacks.toArray(),
-      getStorageEstimateInfo(),
-      getUserPreferences(),
-    ]);
-    setBookmarks(bm.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)));
-    setCollections(col);
-    setNotes(nt.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)));
-    setProgress(pr.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)));
-    setOfflinePacks(op);
-    setStorageEst(est);
-    setHideStats(Boolean(prefs.hideReadingStats));
-  };
-
-  useEffect(() => {
-    void reloadLocal();
-    Promise.all([
-      contentClient.getLessonIndex(),
-      contentClient.getWhatIfIndex().catch(() => ({ groups: [], articles: [], collections: [] })),
-      contentClient.getV2Index().catch(() => ({ version: '2.0.0', categories: [], stories: [], anthologies: [] })),
-    ]).then(([lesIdx, wiIdx, v2Idx]) => {
-      setLessons(lesIdx);
-      setWhatIfArticles(wiIdx.articles);
-      setEditorialCollections(wiIdx.collections);
-      setV2Stories(v2Idx.stories);
-      setV2Anthologies(v2Idx.anthologies);
-    });
+  const reloadLocal = useCallback(async () => {
+    try {
+      await ensureDefaultLocalState();
+      const [bm, col, nt, pr, op, prefs] = await Promise.all([
+        kvDb.bookmarks.toArray(), kvDb.collections.toArray(), kvDb.notes.toArray(),
+        kvDb.progress.toArray(), kvDb.offlinePacks.toArray(), getUserPreferences(),
+      ]);
+      setBookmarks(bm.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)));
+      setCollections(col);
+      setNotes(nt.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)));
+      setProgress(pr.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)));
+      setOfflinePacks(op);
+      setHideStats(Boolean(prefs.hideReadingStats));
+      setLocalStatus('ready');
+    } catch {
+      setLocalStatus('unavailable');
+    }
   }, []);
 
-  const lessonsById = useMemo(() => new Map(lessons.map((l) => [l.id, l])), [lessons]);
-  const whatIfById = useMemo(() => new Map(whatIfArticles.map((w) => [w.id, w])), [whatIfArticles]);
-  const v2StoriesById = useMemo(() => new Map(v2Stories.map((s) => [s.id, s])), [v2Stories]);
-  const v2AnthologiesById = useMemo(() => new Map(v2Anthologies.map((a) => [a.id, a])), [v2Anthologies]);
-  const progressById = useMemo(() => new Map(progress.map((p) => [p.lessonId, p])), [progress]);
+  useEffect(() => { void reloadLocal(); }, [reloadLocal]);
 
-  const stats = useMemo(
-    () => computeReadingOverviewStats({ progress, lessons, whatIfItems: whatIfArticles }),
-    [progress, lessons, whatIfArticles],
+  const inProgress = useMemo(() => progress.filter((row) => resolveReadingStatus(row) === 'in_progress'), [progress]);
+  const read = useMemo(() => progress.filter((row) => resolveReadingStatus(row) === 'read'), [progress]);
+  const readAgain = useMemo(() => progress.filter((row) => row.readAgain), [progress]);
+  const activeProgress = tab === 'in_progress' ? inProgress
+    : tab === 'read' ? read
+      : tab === 'read_again' ? readAgain
+        : tab === 'history' ? progress : undefined;
+  const resume = inProgress[0];
+  const relevantKinds = new Set<BookmarkEntry['kind']>();
+  if (resume) relevantKinds.add(inferKind(resume.lessonId));
+  if (tab === 'bookmarks') bookmarks.forEach((bookmark) => relevantKinds.add(bookmark.kind));
+  if (tab === 'notes') notes.forEach((note) => relevantKinds.add(inferKind(note.lessonId)));
+  activeProgress?.forEach((row) => relevantKinds.add(inferKind(row.lessonId)));
+  const showStats = statsOpen && !hideStats;
+  const needsCurrent = showStats || relevantKinds.has('story') || relevantKinds.has('anthology');
+  const needsLessons = showStats || relevantKinds.has('lesson');
+  const needsWhatIf = showStats || tab === 'collections' || relevantKinds.has('what_if');
+
+  useEffect(() => {
+    if (!needsCurrent) return;
+    let active = true;
+    void contentClient.getV2Index().then(
+      (index) => { if (active) setCurrentIndex(index); },
+      () => { if (active) setCurrentIndex(null); },
+    );
+    return () => { active = false; };
+  }, [needsCurrent, catalogAttempt]);
+
+  useEffect(() => {
+    if (!needsLessons) return;
+    let active = true;
+    void contentClient.getLessonIndex().then(
+      (items) => { if (active) setLessons(items); },
+      () => { if (active) setLessons(null); },
+    );
+    return () => { active = false; };
+  }, [needsLessons, catalogAttempt]);
+
+  useEffect(() => {
+    if (!needsWhatIf) return;
+    let active = true;
+    void contentClient.getWhatIfIndex().then(
+      (index) => { if (active) setWhatIf(index); },
+      () => { if (active) setWhatIf(null); },
+    );
+    return () => { active = false; };
+  }, [needsWhatIf, catalogAttempt]);
+
+  useEffect(() => {
+    if (tab !== 'offline') return;
+    let active = true;
+    void import('../../infrastructure/offlineManager.ts').then(async ({ getStorageEstimateInfo, isOfflinePackAvailable }) => {
+      const [estimate, checks] = await Promise.all([
+        getStorageEstimateInfo().catch(() => null),
+        Promise.all(offlinePacks.map(async (pack) => [pack.packId, await isOfflinePackAvailable(pack)] as const)),
+      ]);
+      if (!active) return;
+      setStorageUsage(estimate?.usageBytes);
+      setPackAvailability(new Map(checks));
+    }).catch(() => { if (active) setStorageUsage(undefined); });
+    return () => { active = false; };
+  }, [tab, offlinePacks]);
+
+  const lessonsById = useMemo(() => new Map(lessons?.map((item) => [item.id, item])), [lessons]);
+  const whatIfById = useMemo(() => new Map(whatIf?.articles.map((item) => [item.id, item])), [whatIf]);
+  const storiesById = useMemo(() => new Map(currentIndex?.stories.map((item) => [item.id, item])), [currentIndex]);
+  const anthologiesById = useMemo(() => new Map(currentIndex?.anthologies.map((item) => [item.id, item])), [currentIndex]);
+  const progressById = useMemo(() => new Map(progress.map((row) => [row.lessonId, row])), [progress]);
+
+  const resolveItemMeta = (id: string, kind = inferKind(id)) => {
+    const story = storiesById.get(id);
+    const anthology = anthologiesById.get(id);
+    const question = whatIfById.get(id);
+    const lesson = lessonsById.get(id);
+    const key = encodeURIComponent(id);
+    switch (kind) {
+      case 'story': return { kind, title: story?.title ?? id, route: `/story/${story?.slug ?? key}`, duration: story?.readingMinutes };
+      case 'anthology': return { kind, title: anthology?.title ?? id, route: `/anthology/${anthology?.slug ?? key}`, duration: anthology?.estimatedMinutes };
+      case 'what_if': return { kind, title: question?.question ?? id, route: `/what-if/${question?.slug ?? key}`, duration: question?.readingMinutesExplore };
+      case 'video': return { kind, title: `Video ${id}`, route: `/videos?v=${key}`, duration: undefined };
+      case 'myth': return { kind, title: id, route: '/myths', duration: undefined };
+      case 'big_question': return { kind, title: id, route: '/questions', duration: undefined };
+      default: return { kind, title: lesson?.title ?? id, route: `/lesson/${key}`, duration: lesson?.readingMinutesExplore };
+    }
+  };
+
+  const activeEntries: Entry[] = tab === 'bookmarks' ? bookmarks : activeProgress?.map((row) => ({
+    id: row.lessonId,
+    updatedAt: tab === 'read' ? row.completedAt ?? row.updatedAt
+      : tab === 'history' ? row.lastOpenedAt ?? row.updatedAt : row.updatedAt,
+  })) ?? [];
+  const search = stripVietnameseDiacritics(searchTerm.trim());
+  const entries = activeEntries
+    .map((row) => ({ row, meta: resolveItemMeta(row.id, row.kind) }))
+    .filter(({ meta }) => (kindFilter === 'all' || kindFilter === meta.kind)
+      && (!search || stripVietnameseDiacritics(meta.title).includes(search)))
+    .sort((a, b) => {
+      if (sortBy === 'title') return a.meta.title.localeCompare(b.meta.title, 'vi');
+      if (sortBy === 'duration') return (a.meta.duration ?? Number.MAX_SAFE_INTEGER) - (b.meta.duration ?? Number.MAX_SAFE_INTEGER);
+      return b.row.updatedAt.localeCompare(a.row.updatedAt);
+    });
+
+  const stats = showStats ? computeReadingOverviewStats({
+    progress, lessons: lessons ?? [], whatIfItems: whatIf?.articles ?? [], stories: currentIndex?.stories ?? [],
+  }) : undefined;
+  const readCount = (items: Array<{ id: string }> | undefined | null) =>
+    items ? `${items.filter(({ id }) => resolveReadingStatus(progressById.get(id)) === 'read').length} / ${items.length}` : 'Chưa có mục lục';
+  const hasCatalogError = (needsCurrent && currentIndex === null) || (needsLessons && lessons === null) || (needsWhatIf && whatIf === null);
+  const resumeMeta = resume ? resolveItemMeta(resume.lessonId) : undefined;
+
+  const runAction = async (action: () => Promise<unknown>) => {
+    setActionFailed(false);
+    try {
+      await action();
+      await reloadLocal();
+    } catch {
+      setActionFailed(true);
+    }
+  };
+
+  const selectTab = (next: LibTab) => {
+    setTab(next);
+    setConfirmClearHistory(false);
+    setActionFailed(false);
+    if (next !== 'bookmarks' && next !== 'in_progress' && next !== 'notes') shelf.current?.focus();
+  };
+
+  const tabButton = (key: LibTab, label: string, count?: number) => (
+    <button key={key} type="button" className={styles.tab} aria-pressed={tab === key} onClick={() => selectTab(key)}>
+      {label}{count === undefined ? '' : ` (${count})`}
+    </button>
   );
 
-  const resolveItemMeta = useCallback(
-    (id: string, bmKind?: string) => {
-      const st = v2StoriesById.get(id);
-      if (st) {
-        return {
-          id,
-          kind: 'story' as const,
-          title: st.title,
-          route: `/story/${st.slug}`,
-          duration: st.readingMinutes,
-        };
-      }
-      const ant = v2AnthologiesById.get(id);
-      if (ant) {
-        return {
-          id,
-          kind: 'anthology' as const,
-          title: ant.title,
-          route: `/anthology/${ant.slug}`,
-          duration: ant.estimatedMinutes,
-        };
-      }
-      const wi = whatIfById.get(id);
-      if (wi) {
-        return {
-          id,
-          kind: 'what_if' as const,
-          title: wi.question,
-          route: `/what-if/${wi.slug}`,
-          duration: wi.readingMinutesExplore,
-        };
-      }
-      const les = lessonsById.get(id);
-      if (les) {
-        return {
-          id,
-          kind: 'lesson' as const,
-          title: les.title,
-          route: `/lesson/${les.id}`,
-          duration: les.readingMinutesExplore,
-        };
-      }
-      if (bmKind === 'video') {
-        return { id, kind: 'video' as const, title: `Video ${id}`, route: `/videos?v=${id}`, duration: 5 };
-      }
-      return {
-        id,
-        kind: id.startsWith('st-')
-          ? ('story' as const)
-          : id.startsWith('ant-')
-            ? ('anthology' as const)
-            : id.startsWith('wi-')
-              ? ('what_if' as const)
-              : ('lesson' as const),
-        title: id,
-        route: id.startsWith('st-')
-          ? `/story/${id}`
-          : id.startsWith('ant-')
-            ? `/anthology/${id}`
-            : id.startsWith('wi-')
-              ? `/what-if/${id}`
-              : `/lesson/${id}`,
-        duration: 5,
-      };
-    },
-    [lessonsById, v2AnthologiesById, v2StoriesById, whatIfById],
-  );
-
-  const filterAndSort = useCallback(
-    <T extends { id: string; updatedAt: string; kind?: string }>(items: T[]) => {
-      const qNorm = stripVietnameseDiacritics(searchTerm).trim();
-      const mapped = items
-        .map((item) => ({ item, meta: resolveItemMeta(item.id, item.kind) }))
-        .filter(({ meta }) => {
-          if (kindFilter !== 'all' && meta.kind !== kindFilter) return false;
-          if (qNorm && !stripVietnameseDiacritics(meta.title).includes(qNorm)) return false;
-          return true;
-        });
-      if (sortBy === 'title') {
-        mapped.sort((a, b) => a.meta.title.localeCompare(b.meta.title, 'vi'));
-      } else if (sortBy === 'duration') {
-        mapped.sort((a, b) => a.meta.duration - b.meta.duration);
-      } else {
-        mapped.sort((a, b) => b.item.updatedAt.localeCompare(a.item.updatedAt));
-      }
-      return mapped;
-    },
-    [kindFilter, resolveItemMeta, searchTerm, sortBy],
-  );
-
-  const inProgressRows = useMemo(
-    () =>
-      filterAndSort(
-        progress
-          .filter((p) => resolveReadingStatus(p) === 'in_progress')
-          .map((p) => ({ id: p.lessonId, updatedAt: p.updatedAt, prog: p })),
-      ),
-    [progress, filterAndSort],
-  );
-
-  const readRows = useMemo(
-    () =>
-      filterAndSort(
-        progress
-          .filter((p) => resolveReadingStatus(p) === 'read')
-          .map((p) => ({ id: p.lessonId, updatedAt: p.completedAt ?? p.updatedAt, prog: p })),
-      ),
-    [progress, filterAndSort],
-  );
-
-  const readAgainRows = useMemo(
-    () =>
-      filterAndSort(
-        progress
-          .filter((p) => Boolean(p.readAgain))
-          .map((p) => ({ id: p.lessonId, updatedAt: p.updatedAt, prog: p })),
-      ),
-    [progress, filterAndSort],
-  );
-
-  const bookmarkRows = useMemo(() => filterAndSort(bookmarks), [bookmarks, filterAndSort]);
-
-  const historyRows = useMemo(
-    () => filterAndSort(progress.map((p) => ({ id: p.lessonId, updatedAt: p.lastOpenedAt ?? p.updatedAt, prog: p }))),
-    [progress, filterAndSort],
-  );
-
-  const handleCreateCollection = async () => {
+  const handleCreateCollection = () => {
     const title = newCollectionTitle.trim();
     if (title.length < 2) return;
-    await kvDb.collections.put({
-      id: `col-${Date.now()}`,
-      title,
-      isDefault: false,
-      lessonIds: [],
-      videoIds: [],
-      questionIds: [],
-      updatedAt: new Date().toISOString(),
+    void runAction(async () => {
+      await kvDb.collections.put({
+        id: `col-${crypto.randomUUID()}`,
+        title, isDefault: false, lessonIds: [], videoIds: [], questionIds: [],
+        updatedAt: new Date().toISOString(),
+      });
+      setNewCollectionTitle('');
     });
-    setNewCollectionTitle('');
-    await reloadLocal();
   };
 
   return (
-    <div style={{ display: 'grid', gap: '1.25rem' }}>
-      <header className="page-header" style={{ marginBottom: 0 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
-          <div>
-            <h1 className="page-title">Thư viện cá nhân và dữ liệu offline</h1>
-            <p className="page-subtitle">
-              Theo dõi bài đang đọc, đã lưu, đã đọc, muốn đọc lại, ghi chú, bộ sưu tập và gói đọc ngoại tuyến trên cùng một hệ thống.
-            </p>
-          </div>
-          <Link to="/settings" className="btn btn-sm">
-            <Settings size={15} aria-hidden="true" />
-            <span>Cài đặt và đồng bộ</span>
-          </Link>
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <div>
+          <p className={styles.kicker}>Góc đọc của bạn</p>
+          <h1 className="page-title">Thư viện</h1>
         </div>
-
-        <div className="chip-row" style={{ marginTop: '1rem' }}>
-          <button type="button" className="chip" aria-pressed={tab === 'bookmarks'} onClick={() => setTab('bookmarks')}>Đã lưu ({bookmarks.length})</button>
-          <button type="button" className="chip" aria-pressed={tab === 'in_progress'} onClick={() => setTab('in_progress')}>Đang đọc ({stats.totalInProgress})</button>
-          <button type="button" className="chip" aria-pressed={tab === 'read'} onClick={() => setTab('read')}>Đã đọc ({stats.totalRead})</button>
-          <button type="button" className="chip" aria-pressed={tab === 'read_again'} onClick={() => setTab('read_again')}>Muốn đọc lại ({stats.readAgainCount})</button>
-          <button type="button" className="chip" aria-pressed={tab === 'collections'} onClick={() => setTab('collections')}>Bộ sưu tập ({collections.length + editorialCollections.length})</button>
-          <button type="button" className="chip" aria-pressed={tab === 'notes'} onClick={() => setTab('notes')}>Ghi chú ({notes.length})</button>
-          <button type="button" className="chip" aria-pressed={tab === 'history'} onClick={() => setTab('history')}>Lịch sử ({progress.length})</button>
-          <button type="button" className="chip" aria-pressed={tab === 'offline'} onClick={() => setTab('offline')}>Quản lý Offline ({offlinePacks.length})</button>
-        </div>
+        <Link to="/settings" className="btn">
+          <Settings size={16} aria-hidden="true" /> Cài đặt
+        </Link>
       </header>
 
-      {/* Calm Optional Reading Statistics */}
-      {!hideStats ? (
-        <section className="surface-panel" aria-label="Thống kê đọc nhẹ nhàng">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
-            <strong style={{ fontSize: '0.95rem' }}>Nhật ký đọc thực tế của bạn</strong>
-            <button
-              type="button"
-              className="btn btn-sm btn-ghost"
-              onClick={async () => {
-                setHideStats(true);
-                await saveUserPreferences({ hideReadingStats: true });
-              }}
-            >
-              <EyeOff size={14} aria-hidden="true" />
-              <span>Ẩn thống kê</span>
-            </button>
-          </div>
-          <div className="chip-row" style={{ fontSize: '0.86rem' }}>
-            <span className="badge tabular-nums">Đã đọc: {stats.totalRead} / {stats.totalCatalogItems} bài</span>
-            <span className="badge tabular-nums">Nếu như (What If?): {stats.whatIfRead} / {stats.whatIfTotal}</span>
-            <span className="badge tabular-nums">Đang đọc: {stats.totalInProgress}</span>
-            <span className="badge tabular-nums">Lĩnh vực đã chạm tới: {stats.exploredDomainCount}</span>
-            <span className="badge tabular-nums">Đọc trong tuần: {stats.readLast7Days} bài</span>
-            <span className="badge tabular-nums">Thời gian đọc chủ động: ~{stats.estimatedActiveMinutes} phút</span>
-          </div>
-        </section>
-      ) : (
-        <div>
-          <button
-            type="button"
-            className="btn btn-sm btn-ghost"
-            onClick={async () => {
-              setHideStats(false);
-              await saveUserPreferences({ hideReadingStats: false });
-            }}
-          >
-            Hiện lại nhật ký đọc
-          </button>
+      {localStatus === 'loading' && <p role="status">Đang mở thư viện...</p>}
+      {localStatus === 'unavailable' && (
+        <div className="surface-panel">
+          <p role="alert">Trình duyệt chưa cho phép mở dữ liệu đã lưu trên thiết bị này.</p>
+          <button type="button" className="btn" onClick={() => void reloadLocal()}>Thử lại</button>
         </div>
       )}
 
-      {/* Search & Filter Controls inside Library */}
-      {(tab === 'bookmarks' || tab === 'in_progress' || tab === 'read' || tab === 'read_again' || tab === 'history') && (
-        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
-          <input
-            type="search"
-            className="input"
-            aria-label="Tìm trong thư viện"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Tìm bài trong thư viện..."
-            style={{ flex: '1 1 200px' }}
-          />
-          <select className="input" aria-label="Lọc loại nội dung" value={kindFilter} onChange={(e) => setKindFilter(e.target.value as KindFilter)} style={{ width: 'auto' }}>
-            <option value="all">Tất cả nội dung</option>
-            <option value="story">Câu chuyện 2.0</option>
-            <option value="anthology">Tuyển tập</option>
-            <option value="lesson">Lưu trữ v1: Kiến thức nền</option>
-            <option value="what_if">Lưu trữ v1: Nếu như</option>
-            <option value="video">Video</option>
-          </select>
-          <select className="input" aria-label="Sắp xếp thư viện" value={sortBy} onChange={(e) => setSortBy(e.target.value as SortKey)} style={{ width: 'auto' }}>
-            <option value="recent">Gần đây nhất</option>
-            <option value="title">Theo tên bài (A-Z)</option>
-            <option value="duration">Theo thời lượng</option>
-          </select>
-        </div>
-      )}
-
-      {tab === 'bookmarks' && (
-        <section className="surface-panel">
-          {bookmarkRows.length === 0 ? (
-            <p style={{ margin: 0, color: 'var(--ink-secondary)' }}>Chưa có mục nào được lưu phù hợp bộ lọc. Bạn có thể bấm "Lưu" trong bất kỳ bài học hoặc câu hỏi Nếu như nào.</p>
-          ) : (
-            <div className="editorial-list">
-              {bookmarkRows.map(({ item, meta }) => (
-                <div key={item.id} className="editorial-row" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  <div style={{ display: 'grid', gap: '0.25rem' }}>
-                    <Link to={meta.route} style={{ fontWeight: 600 }}>{meta.title}</Link>
-                    <ReadingStatusBadge progress={progressById.get(item.id)} compact />
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-ghost"
-                    onClick={async () => {
-                      await kvDb.bookmarks.delete(item.id);
-                      await reloadLocal();
-                    }}
-                    aria-label="Xóa khỏi danh sách lưu"
-                  >
-                    <Trash2 size={15} aria-hidden="true" />
-                  </button>
-                </div>
-              ))}
-            </div>
+      {localStatus === 'ready' && (
+        <>
+          {resume && resumeMeta && (
+            <section className={styles.resume} aria-labelledby="library-resume">
+              <h2 className={styles.kicker} id="library-resume">Đọc tiếp</h2>
+              <Link to={resumeRoute(resumeMeta.kind, resumeMeta.route)} className={styles.resumeTitle}>{resumeMeta.title}</Link>
+              <ReadingStatusBadge progress={resume} compact />
+            </section>
           )}
-        </section>
-      )}
 
-      {(tab === 'in_progress' || tab === 'read' || tab === 'read_again' || tab === 'history') && (
-        <section className="surface-panel" style={{ display: 'grid', gap: '0.75rem' }}>
-          {tab === 'history' && progress.length > 0 && (
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', flexWrap: 'wrap' }}>
-              {!confirmClearHistory ? (
-                <button type="button" className="btn btn-sm" onClick={() => setConfirmClearHistory(true)}>
-                  Xóa toàn bộ lịch sử đọc
-                </button>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-primary"
-                    onClick={async () => {
-                      await clearPersonalizationHistory();
-                      setConfirmClearHistory(false);
-                      await reloadLocal();
-                    }}
-                  >
-                    Xác nhận xóa vĩnh viễn lịch sử đọc
-                  </button>
-                  <button type="button" className="btn btn-sm" onClick={() => setConfirmClearHistory(false)}>
-                    Hủy
-                  </button>
-                </>
+          <div className={styles.grid}>
+            <div className={styles.primary} tabIndex={-1} ref={shelf}>
+              <div className={styles.tabs} role="group" aria-label="Mục thường dùng">
+                {tabButton('bookmarks', 'Đã lưu', bookmarks.length)}
+                {tabButton('in_progress', 'Đang đọc', inProgress.length)}
+                {tabButton('notes', 'Ghi chú', notes.length)}
+              </div>
+
+              {actionFailed && <p role="alert">Chưa lưu được thay đổi. Hãy thử lại.</p>}
+              {hasCatalogError && (
+                <p className={styles.meta} role="status">
+                  Chưa tải đủ mục lục. Mục đã lưu vẫn còn trên thiết bị.{' '}
+                  <button type="button" className="btn btn-sm" onClick={() => setCatalogAttempt((n) => n + 1)}>Tải lại mục lục</button>
+                </p>
+              )}
+
+              {activeEntries.length > 0 && (
+                <details className={styles.filter}>
+                  <summary>Lọc và sắp xếp</summary>
+                  <div className={styles.filterFields}>
+                    <input type="search" className="input" aria-label="Tìm trong thư viện" value={searchTerm}
+                      onChange={(event) => setSearchTerm(event.target.value)} placeholder="Tìm tên bài..." />
+                    <select className="input" aria-label="Lọc loại nội dung" value={kindFilter}
+                      onChange={(event) => setKindFilter(event.target.value as KindFilter)}>
+                      <option value="all">Tất cả nội dung</option>
+                      <optgroup label="Kho hiện hành">
+                        <option value="story">Bài khám phá</option>
+                        <option value="anthology">Tuyển tập</option>
+                      </optgroup>
+                      <optgroup label="Kho lưu trữ 1.x">
+                        <option value="lesson">Kiến thức nền</option>
+                        <option value="what_if">Nếu như</option>
+                      </optgroup>
+                      <option value="video">Video</option>
+                    </select>
+                    <select className="input" aria-label="Sắp xếp thư viện" value={sortBy}
+                      onChange={(event) => setSortBy(event.target.value as SortKey)}>
+                      <option value="recent">Gần đây nhất</option>
+                      <option value="title">Theo tên bài</option>
+                      <option value="duration">Theo thời lượng</option>
+                    </select>
+                  </div>
+                </details>
+              )}
+
+              {tab === 'history' && progress.length > 0 && (
+                <div className={styles.actions}>
+                  {!confirmClearHistory ? (
+                    <button type="button" className="btn btn-sm" onClick={() => setConfirmClearHistory(true)}>Xóa toàn bộ lịch sử đọc</button>
+                  ) : (
+                    <>
+                      <button type="button" className="btn btn-sm btn-primary" onClick={() => void runAction(async () => {
+                        await clearPersonalizationHistory();
+                        setConfirmClearHistory(false);
+                      })}>Xác nhận xóa vĩnh viễn lịch sử đọc</button>
+                      <button type="button" className="btn btn-sm" onClick={() => setConfirmClearHistory(false)}>Hủy</button>
+                    </>
+                  )}
+                </div>
+              )}
+
+              {(tab === 'bookmarks' || activeProgress) && (
+                <section aria-label={tab === 'bookmarks' ? 'Bài đã lưu' : 'Danh sách đọc'}>
+                  {entries.length > 0 ? (
+                    <ul className={styles.items}>
+                      {entries.map(({ row, meta }) => {
+                        const record = progressById.get(row.id);
+                        const isRead = resolveReadingStatus(record) === 'read';
+                        return (
+                          <li key={row.id} className={styles.row}>
+                            <div>
+                              <p className={styles.meta}>{labels[meta.kind]}</p>
+                              <Link className={styles.itemTitle} to={tab === 'in_progress' ? resumeRoute(meta.kind, meta.route) : meta.route}>{meta.title}</Link>
+                              {record && <div><ReadingStatusBadge progress={record} compact /></div>}
+                            </div>
+                            {tab === 'bookmarks' ? (
+                              <button type="button" className="btn btn-ghost" aria-label="Xóa khỏi danh sách lưu"
+                                onClick={() => void runAction(() => kvDb.bookmarks.delete(row.id))}>
+                                <Trash2 size={16} aria-hidden="true" />
+                              </button>
+                            ) : (
+                              <div className={styles.actions}>
+                                <button type="button" className="btn btn-sm" onClick={() => void runAction(async () => {
+                                  const { markReadManual, markUnreadManual } = await import('../../infrastructure/readingStateStore.ts');
+                                  await (isRead ? markUnreadManual : markReadManual)({ contentId: row.id });
+                                })}>
+                                  {isRead ? 'Bỏ đánh dấu đã đọc' : 'Đánh dấu đã đọc'}
+                                </button>
+                                <button type="button" className="btn btn-sm btn-ghost" onClick={() => void runAction(async () => {
+                                  const { toggleContentReadAgain } = await import('../../infrastructure/readingStateStore.ts');
+                                  await toggleContentReadAgain(row.id);
+                                })}>
+                                  {record?.readAgain ? 'Bỏ đọc lại' : 'Đọc lại'}
+                                </button>
+                              </div>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : activeEntries.length ? (
+                    <p className={styles.meta}>Không tìm thấy mục phù hợp. Thử đổi từ khóa hoặc bỏ bớt bộ lọc.</p>
+                  ) : tab === 'bookmarks' ? (
+                    <EmptyShelf title="Chưa có bài nào được lưu">Bấm Lưu khi gặp một bài muốn giữ lại. Bài đó sẽ có mặt ở đây.</EmptyShelf>
+                  ) : (
+                    <EmptyShelf title="Mục này chưa có bài viết">Chọn một bài để đọc. Tiến độ trên thiết bị sẽ tự lưu khi bạn đọc dở.</EmptyShelf>
+                  )}
+                </section>
+              )}
+
+              {tab === 'notes' && (
+                <section aria-label="Ghi chú đã lưu">
+                  {notes.length === 0 ? (
+                    <EmptyShelf title="Chưa có ghi chú">Bôi đen một đoạn hoặc ghi lại điều bạn muốn nhớ trong khi đọc bài.</EmptyShelf>
+                  ) : (
+                    <ul className={styles.items}>
+                      {notes.map((note) => {
+                        const meta = resolveItemMeta(note.lessonId);
+                        return (
+                          <li key={note.id} className={styles.row}>
+                            <div>
+                              <p className={styles.meta}>{labels[meta.kind]}</p>
+                              <Link className={styles.itemTitle} to={meta.route}>{meta.title}</Link>
+                              {note.highlightText && <blockquote className={styles.quote}>{note.highlightText}</blockquote>}
+                              {note.noteText && <p className={styles.note}>{note.noteText}</p>}
+                            </div>
+                            <button type="button" className="btn btn-ghost" aria-label="Xóa ghi chú"
+                              onClick={() => void runAction(() => kvDb.notes.delete(note.id))}>
+                              <Trash2 size={16} aria-hidden="true" />
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </section>
+              )}
+
+              {tab === 'collections' && (
+                <section aria-label="Bộ sưu tập" className={styles.primary}>
+                  <div className={styles.actions}>
+                    <input type="text" className="input" value={newCollectionTitle} aria-label="Tên bộ sưu tập"
+                      onChange={(event) => setNewCollectionTitle(event.target.value)} placeholder="Tên bộ sưu tập mới" />
+                    <button type="button" className="btn btn-primary" onClick={handleCreateCollection}>Tạo bộ sưu tập</button>
+                  </div>
+                  <h2 className={styles.subhead}>Bộ sưu tập của bạn</h2>
+                  <ul className={styles.items}>
+                    {collections.map((collection) => (
+                      <li key={collection.id} className={styles.row}>
+                        <div><strong>{collection.title}</strong>
+                          <p className={styles.meta}>{collection.lessonIds.length} bài · {collection.videoIds.length} video</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                  {whatIf?.collections.length ? (
+                    <>
+                      <h2 className={styles.subhead}>Bộ sưu tập Nếu như, kho 1.x</h2>
+                      <ul className={styles.items}>
+                        {whatIf.collections.slice(0, 24).map((collection) => (
+                          <li key={collection.id} className={styles.row}>
+                            <div>
+                              <Link className={styles.itemTitle} to={`/what-if?collection=${collection.id}`}>{collection.title}</Link>
+                              <p className={styles.meta}>{collection.subtitle} ({collection.itemIds.length} bài)</p>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : null}
+                </section>
+              )}
+
+              {tab === 'offline' && (
+                <section aria-labelledby="library-offline" className={styles.primary}>
+                  <h2 className={styles.subhead} id="library-offline">Đọc ngoại tuyến</h2>
+                  <p className={styles.meta}>Video YouTube vẫn cần mạng. Bỏ gói khỏi danh sách không làm mất tiến độ hay ghi chú. Tệp dùng chung có thể còn trong bộ nhớ trình duyệt.</p>
+                  {storageUsage !== undefined && <p className={styles.meta}>Dung lượng đang dùng: {(storageUsage / 1048576).toLocaleString('vi-VN', { maximumFractionDigits: 2 })} MB</p>}
+                  {offlinePacks.length ? (
+                    <>
+                      <div><button type="button" className="btn btn-sm" onClick={() => void runAction(async () => {
+                        const { clearAllOfflinePacks } = await import('../../infrastructure/offlineManager.ts');
+                        await clearAllOfflinePacks();
+                      })}>Bỏ tất cả gói khỏi danh sách</button></div>
+                      <ul className={styles.items}>
+                        {offlinePacks.map((pack) => (
+                          <li key={pack.packId} className={styles.row}>
+                            <div><strong>{pack.title}</strong>
+                              <p className={styles.meta}>{Math.round(pack.bytesEstimate / 1024)} KB · {pack.urls.length} tệp</p>
+                              {packAvailability.get(pack.packId) === false && <p className={styles.meta}>Cần tải lại. Hãy mở nội dung khi có mạng để lưu lại.</p>}
+                            </div>
+                            <button type="button" className="btn btn-sm" onClick={() => void runAction(async () => {
+                              const { removeOfflinePack } = await import('../../infrastructure/offlineManager.ts');
+                              await removeOfflinePack(pack.packId);
+                            })}>Bỏ khỏi danh sách</button>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : <p className={styles.meta}>Chưa có gói đọc ngoại tuyến. Mở một bài rồi chọn lưu để đọc khi mất mạng.</p>}
+                </section>
               )}
             </div>
-          )}
 
-          {(() => {
-            const list = tab === 'in_progress' ? inProgressRows : tab === 'read' ? readRows : tab === 'read_again' ? readAgainRows : historyRows;
-            if (list.length === 0) {
-              return <p style={{ margin: 0, color: 'var(--ink-secondary)' }}>Chưa có bài viết nào trong mục này.</p>;
-            }
-            return (
-              <div className="editorial-list">
-                {list.map(({ item, meta }) => {
-                  const prog = progressById.get(item.id);
-                  const isRead = resolveReadingStatus(prog) === 'read';
-                  return (
-                    <div key={item.id} className="editorial-row">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                        <div style={{ display: 'grid', gap: '0.25rem' }}>
-                          <Link to={meta.route} style={{ fontWeight: 600 }}>{meta.title}</Link>
-                          <ReadingStatusBadge progress={prog} />
-                        </div>
-                        <div className="chip-row">
-                          <button
-                            type="button"
-                            className="btn btn-sm"
-                            onClick={async () => {
-                              if (isRead) await markUnreadManual({ contentId: item.id });
-                              else await markReadManual({ contentId: item.id });
-                              await reloadLocal();
-                            }}
-                          >
-                            {isRead ? 'Bỏ đánh dấu đã đọc' : 'Đánh dấu đã đọc'}
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-ghost"
-                            onClick={async () => {
-                              await toggleContentReadAgain(item.id);
-                              await reloadLocal();
-                            }}
-                          >
-                            {prog?.readAgain ? 'Bỏ đọc lại' : 'Đọc lại'}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
+            <aside className={styles.secondary} aria-label="Sắp xếp thư viện">
+              <div className={styles.tools} role="group" aria-label="Các mục khác">
+                {tabButton('read', 'Đã đọc', read.length)}
+                {tabButton('read_again', 'Muốn đọc lại', readAgain.length)}
+                {tabButton('collections', 'Bộ sưu tập', collections.length)}
+                {tabButton('history', 'Lịch sử', progress.length)}
+                {tabButton('offline', 'Quản lý ngoại tuyến', offlinePacks.length)}
               </div>
-            );
-          })()}
-        </section>
-      )}
-
-      {tab === 'collections' && (
-        <section style={{ display: 'grid', gap: '1rem' }}>
-          <div className="surface-panel" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <input
-              type="text"
-              className="input"
-              value={newCollectionTitle}
-              onChange={(e) => setNewCollectionTitle(e.target.value)}
-              placeholder="Tên bộ sưu tập cá nhân mới..."
-              style={{ flex: '1 1 220px' }}
-            />
-            <button type="button" className="btn btn-primary" onClick={() => void handleCreateCollection()}>
-              Tạo bộ sưu tập
-            </button>
-          </div>
-
-          <h2 className="section-heading" style={{ margin: 0 }}>Bộ sưu tập cá nhân của bạn</h2>
-          <div className="grid-2">
-            {collections.map((c) => (
-              <div key={c.id} className="surface-panel">
-                <strong>{c.title}</strong>
-                <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)', marginTop: '4px' }}>
-                  {c.lessonIds.length} bài viết | {c.videoIds.length} video
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {editorialCollections.length > 0 && (
-            <>
-              <h2 className="section-heading" style={{ margin: '0.5rem 0 0 0' }}>Bộ sưu tập biên tập ({editorialCollections.length})</h2>
-              <div className="grid-2">
-                {editorialCollections.slice(0, 24).map((ec) => (
-                  <Link key={ec.id} to={`/what-if?collection=${ec.id}`} className="surface-panel" style={{ textDecoration: 'none', color: 'inherit' }}>
-                    <strong>{ec.title}</strong>
-                    <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)', marginTop: '4px' }}>
-                      {ec.subtitle} ({ec.itemIds.length} bài)
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </>
-          )}
-        </section>
-      )}
-
-      {tab === 'notes' && (
-        <section className="surface-panel">
-          {notes.length === 0 ? (
-            <p style={{ margin: 0, color: 'var(--ink-secondary)' }}>Chưa có ghi chú hoặc highlight nào.</p>
-          ) : (
-            <div className="editorial-list">
-              {notes.map((n) => {
-                const meta = resolveItemMeta(n.lessonId);
-                return (
-                  <div key={n.id} className="editorial-row">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                      <Link to={meta.route} style={{ fontWeight: 600 }}>
-                        {meta.title}
-                      </Link>
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-ghost"
-                        aria-label="Xóa ghi chú"
-                        onClick={async () => {
-                          await kvDb.notes.delete(n.id);
-                          await reloadLocal();
-                        }}
-                      >
-                        <Trash2 size={14} aria-hidden="true" />
-                      </button>
-                    </div>
-                    {n.highlightText && (
-                      <blockquote style={{ margin: '0.2rem 0', fontSize: '0.88rem', color: 'var(--ink-secondary)', fontStyle: 'italic', borderLeft: '3px solid var(--highlight-border)', paddingLeft: '0.6rem' }}>
-                        "{n.highlightText}"
-                      </blockquote>
-                    )}
-                    <p style={{ margin: 0 }}>{n.noteText}</p>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
-      )}
-
-      {tab === 'offline' && (
-        <section className="surface-panel" style={{ display: 'grid', gap: '0.9rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-            <div>
-              <strong>Dung lượng bộ nhớ thiết bị:</strong>{' '}
-              {(storageEst.usageBytes / (1024 * 1024)).toFixed(2)} MB đang dùng
-            </div>
-            {offlinePacks.length > 0 && (
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={async () => {
-                  await clearAllOfflinePacks();
-                  await reloadLocal();
-                }}
-              >
-                Xóa tất cả gói offline
-              </button>
-            )}
-          </div>
-          <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
-            Lưu ý: Video nhúng từ YouTube cần kết nối Internet để phát trực tiếp; xóa gói tải offline không làm mất tiến độ đọc, ghi chú hay dấu trang của bạn.
-          </p>
-          {offlinePacks.length === 0 ? (
-            <p style={{ margin: 0, color: 'var(--ink-muted)' }}>Chưa có gói học liệu nào được tải về thiết bị.</p>
-          ) : (
-            <div className="editorial-list">
-              {offlinePacks.map((pack) => (
-                <div key={pack.packId} className="editorial-row" style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div>
-                    <strong>{pack.title}</strong>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
-                      ~{(pack.bytesEstimate / 1024).toFixed(0)} KB | {pack.urls.length} tệp
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn-sm"
-                    onClick={async () => {
-                      await removeOfflinePack(pack.packId);
-                      await reloadLocal();
-                    }}
-                  >
-                    Xóa
+              {hideStats ? (
+                <button type="button" className="btn btn-sm btn-ghost"
+                  onClick={() => void runAction(() => saveUserPreferences({ hideReadingStats: false }))}>Hiện lại nhật ký đọc</button>
+              ) : (
+                <details className={styles.stats} onToggle={(event) => setStatsOpen(event.currentTarget.open)}>
+                  <summary>Thống kê đọc</summary>
+                  <dl>
+                    <dt>Bài khám phá đã đọc</dt><dd>{readCount(currentIndex?.stories)}</dd>
+                    <dt>Kho 1.x · Kiến thức nền</dt><dd>{readCount(lessons)}</dd>
+                    <dt>Kho 1.x · Nếu như</dt><dd>{readCount(whatIf?.articles)}</dd>
+                    <dt>Lĩnh vực đã khám phá trong kho 1.x</dt><dd>{stats?.exploredDomainCount ?? 0}</dd>
+                    <dt>Đã đọc trong tuần</dt><dd>{stats?.readLast7Days ?? 0} bài</dd>
+                    <dt>Thời gian đọc chủ động</dt>
+                    <dd>{stats && stats.estimatedActiveMinutes > 0 ? `Khoảng ${stats.estimatedActiveMinutes} phút`
+                      : progress.some((row) => (row.activeSeconds ?? 0) > 0) ? 'Chưa tới một phút' : 'Chưa ghi nhận'}</dd>
+                  </dl>
+                  <p className={styles.meta}>Mỗi hàng là số bài đã đọc trên tổng số bài trong riêng kho đó.</p>
+                  <button type="button" className="btn btn-sm btn-ghost"
+                    onClick={() => void runAction(() => saveUserPreferences({ hideReadingStats: true }))}>
+                    <EyeOff size={15} aria-hidden="true" /> Ẩn thống kê
                   </button>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
+                </details>
+              )}
+            </aside>
+          </div>
+        </>
       )}
     </div>
   );

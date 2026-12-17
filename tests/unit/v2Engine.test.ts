@@ -197,4 +197,46 @@ describe('KnowledgeVerse 2.0 Domain & Backup Integration', () => {
     expect(merged.audioStates).toHaveLength(2);
     expect(merged.audioStates.find((a) => a.storyId === 'st-001')?.chunkIndex).toBe(8);
   });
+
+  it('supports KnowledgeVerse 3.0 edition fields, video blocks in audio text, and chapter transitions', () => {
+    const v3Story = createSampleStory({
+      id: 'st-999',
+      slug: 'bai-mau-v3',
+      edition: '3.0',
+      storytellingMode: 'journey',
+      heroAssetId: 'v3-mariana-bathymetry',
+      heroCaptionVi: 'Ảnh minh họa đầu bài mẫu 3.0.',
+      blocks: [
+        { id: 'b1', type: 'paragraph', text: 'Mở đầu bài kể chuyện trực quan.' },
+        { id: 'b2', type: 'figure', assetId: 'v3-diag-mariana-zones', captionVi: 'Sơ đồ độ sâu.' },
+        { id: 'b3', type: 'video', videoId: 'Y2tm40uMhDI', captionVi: 'Video tư liệu đại dương sâu.', highlightMoments: [{ time: '0:40', label: 'Tắt ánh sáng' }] },
+      ],
+    });
+    const parsedStory = StoryV2Schema.parse(v3Story);
+    expect(parsedStory.edition).toBe('3.0');
+    expect(parsedStory.storytellingMode).toBe('journey');
+
+    const speechChunks = buildSpeechChunks(parsedStory);
+    expect(speechChunks.some((c) => c.text.includes('Y2tm40uMhDI'))).toBe(false);
+    expect(speechChunks.some((c) => c.text.includes('Mở đầu bài kể chuyện trực quan'))).toBe(true);
+
+    const v3Anthology = AnthologyV2Schema.parse({
+      id: 'ant-99',
+      slug: 'tuyen-tap-mau-v3',
+      title: 'Tuyển tập sách nhỏ mẫu 3.0',
+      subtitle: 'Hành trình nối mạch từng chương.',
+      editorialIntro: 'Giới thiệu tuyển tập sách mẫu.',
+      storyIds: ['st-106', 'st-107', 'st-110', 'st-109', 'st-108'],
+      chapterTransitions: {
+        'st-106': 'Chuyển tiếp sang chương hai về khí hậu cổ đại.',
+      },
+      estimatedMinutes: 22,
+      heroAssetId: 'v3-hubble-udf',
+      accentTone: '#0F4C5C',
+      updatedAt: '2026-12-11',
+      edition: '3.0',
+    });
+    expect(v3Anthology.edition).toBe('3.0');
+    expect(v3Anthology.chapterTransitions?.['st-106']).toContain('chương hai');
+  });
 });

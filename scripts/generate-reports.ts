@@ -1,12 +1,50 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import type { AnthologyV2, StoryV2 } from '../src/domain/schemas/index.ts';
 import { getDefaultParams, runSimulation, SIMULATION_CATALOG } from '../src/simulations/catalog.ts';
-import { loadCorpus, ROOT_DIR } from './lib/contentLoader.ts';
+import { listJsonFiles, loadCorpus, readJsonSafe, ROOT_DIR } from './lib/contentLoader.ts';
 import { computeCanonicalStats } from './lib/corpusStats.ts';
+
+function computeV2Metrics() {
+  const v2Dir = path.join(ROOT_DIR, 'content', 'v2');
+  const stories: StoryV2[] = [];
+  for (const file of listJsonFiles(path.join(v2Dir, 'stories'))) {
+    const items = readJsonSafe<StoryV2[]>(file, []);
+    if (Array.isArray(items)) stories.push(...items);
+  }
+  const anthologies = readJsonSafe<AnthologyV2[]>(path.join(v2Dir, 'anthologies.json'), []);
+  const backlog = readJsonSafe<{ items: Array<{ topicId: string }> }>(
+    path.join(v2Dir, 'topic-backlog.json'),
+    { items: [] },
+  );
+  const v3Flagship = stories.filter((s) => s.edition === '3.0');
+  const v3VisualCount = v3Flagship.reduce((sum, s) => {
+    const ids = new Set<string>();
+    if (s.heroAssetId) ids.add(s.heroAssetId);
+    for (const b of s.blocks) if (b.type === 'figure') ids.add(b.assetId);
+    return sum + ids.size;
+  }, 0);
+  const v3VideoCount = v3Flagship.reduce(
+    (sum, s) => sum + s.blocks.filter((b) => b.type === 'video').length,
+    0,
+  );
+  const v3Anthologies = anthologies.filter((a) => a.edition === '3.0');
+  return {
+    totalStories: stories.length,
+    publishedStories: stories.filter((s) => s.editorialStatus === 'published').length,
+    v3FlagshipCount: v3Flagship.length,
+    v3VisualCount,
+    v3VideoCount,
+    anthologiesCount: anthologies.length,
+    v3AnthologiesCount: v3Anthologies.length,
+    backlogCount: backlog.items.length,
+  };
+}
 
 function main() {
   const corpus = loadCorpus();
   const stats = computeCanonicalStats(corpus);
+  const v2Stats = computeV2Metrics();
   const benchPath = path.join(ROOT_DIR, 'docs', 'benchmarks', 'benchmark-results.json');
   const bench = fs.existsSync(benchPath) ? JSON.parse(fs.readFileSync(benchPath, 'utf8')) : null;
 
@@ -199,6 +237,7 @@ function main() {
       `- Tài nguyên hình ảnh đã xuất bản: ${stats.assetsPublished} (${stats.assetsCorePublished} nền + ${stats.assetsNewWhatIf} mới cho What If?, tái sử dụng ${stats.assetsReusedInWhatIf} tài nguyên nền; ${stats.assetsPhotoRaster} ảnh tư liệu, ${stats.assetsDiagramRaster} sơ đồ raster, ${stats.assetsSvgVector} SVG; kiểm định ngữ nghĩa: ${stats.assetsSemanticallyAudited}/${stats.assetsPublished}).`,
       `- Thư viện video: ${stats.videosAvailable} video khả dụng (${stats.videosCoreAvailable} nền + ${stats.videosNewWhatIf} bổ sung What If?; Tiếng Việt: ${stats.videosVietnamese}, Tiếng Anh: ${stats.videosEnglish}; phụ đề Việt thủ công: ${stats.videosWithManualViCaptions}, ASR: ${stats.videosWithAutoViCaptions}, chỉ dịch tự động: ${stats.videosWithAutoTranslateViOnly}).`,
       `- Nguồn và tuyên bố: ${stats.sources} nguồn, ${stats.claims} tuyên bố đối chiếu (${stats.whatIfClaims} cho What If?; ${stats.humanReviewedCount} \`human_reviewed\`).`,
+      `- Kho biên tập kể chuyện 2.0 & 3.0: ${v2Stats.publishedStories} bài xuất bản (gồm ${v2Stats.v3FlagshipCount} bài mẫu 3.0 tích hợp ${v2Stats.v3VisualCount} lượt hình ảnh minh họa và ${v2Stats.v3VideoCount} lượt video), ${v2Stats.anthologiesCount} tuyển tập (gồm ${v2Stats.v3AnthologiesCount} tuyển tập sách 3.0) và ${v2Stats.backlogCount} chủ đề trong hàng đợi biên tập.`,
       '',
       '## 3. Kết quả kiểm thử và giới hạn minh bạch',
       '',
@@ -229,6 +268,7 @@ function main() {
       `| Dòng thời gian & Bản đồ chuyên đề | ${stats.timelines} dòng thời gian, ${stats.maps} bản đồ | Thể hiện rõ Quần đảo Hoàng Sa, Quần đảo Trường Sa và Biển Đông |`,
       `| Phòng thí nghiệm tương tác | ${stats.simulationsTotal} mô phỏng (${stats.simulationsCoreTotal} nền + ${stats.simulationsWhatIfTotal} What If?) | ${stats.simulationsQuantitative} mô hình định lượng và ${stats.simulationsIllustrative} mô hình minh họa cơ chế |`,
       `| Hình ảnh & Video | ${stats.assetsPublished} ảnh/sơ đồ (${stats.assetsNewWhatIf} mới What If?), ${stats.videosAvailable} video | ${stats.assetsPhotoRaster} ảnh tư liệu, ${stats.assetsDiagramRaster} sơ đồ raster, ${stats.assetsSvgVector} SVG |`,
+      `| Kho kể chuyện 2.0 & 3.0 | ${v2Stats.publishedStories} bài xuất bản (${v2Stats.v3FlagshipCount} bài mẫu 3.0), ${v2Stats.anthologiesCount} tuyển tập | ${v2Stats.backlogCount} chủ đề tuyển chọn trong backlog biên tập 3.0 |`,
       '<!-- STATS:END -->',
     ].join('\n');
     const updated = readme.replace(/<!-- STATS:START -->[\s\S]*?<!-- STATS:END -->/, statsBlock);

@@ -4,6 +4,7 @@ import { earthEnvEngines } from './engines/earthEnv.ts';
 import { econFinanceEngines } from './engines/econFinance.ts';
 import { mathProbEngines } from './engines/mathProb.ts';
 import { techAiEngines } from './engines/techAi.ts';
+import { v3Engines } from './engines/v3Engines.ts';
 import { whatIfEngines } from './engines/whatIfEngines.ts';
 import { whatIfEnginesBatch2 } from './engines/whatIfEnginesBatch2.ts';
 import { whatIfEnginesBatch3 } from './engines/whatIfEnginesBatch3.ts';
@@ -21,6 +22,7 @@ export const ALL_SIM_ENGINES: Record<string, SimComputeFn> = {
   ...mathProbEngines,
   ...econFinanceEngines,
   ...techAiEngines,
+  ...v3Engines,
   ...whatIfEngines,
   ...whatIfEnginesBatch2,
   ...whatIfEnginesBatch3,
@@ -1241,6 +1243,45 @@ export const SIMULATION_CATALOG: SimSpec[] = [
     limitations: ['Ranh giới thẳng không thể phân loại chính xác dữ liệu xoắn ốc hoặc lồng nhau'],
     challengePrompt: 'Tinh chỉnh độ dốc về -1.0 và điểm cắt về 1.0 để đạt độ chính xác 100% trên tập điểm mẫu.',
     relatedLessonIds: ['les-21-02'],
+  },
+  {
+    id: 'sim-v3-01',
+    order: 61,
+    title: 'Áp suất thủy tĩnh và tắt sáng theo độ sâu đại dương',
+    category: 'earth_environment',
+    modelType: 'quantitative',
+    animated: false,
+    explorationQuestion: 'Áp suất tăng nhanh cỡ nào và màu sắc biến mất theo thứ tự nào khi lặn từ mặt biển xuống rãnh Mariana?',
+    modelExplanation: 'Tính áp suất thủy tĩnh P = P0 + rho*g*h (kèm hiệu chỉnh nén nhẹ của nước biển sâu) và độ suy giảm từng bước sóng ánh sáng theo định luật Beer-Lambert.',
+    parameters: [
+      { key: 'depthM', label: 'Độ sâu lặn h', min: 0, max: 11000, step: 50, defaultValue: 3800, unit: 'm' },
+      { key: 'clarity', label: 'Độ trong của nước (1.0: đại dương mở)', min: 0.5, max: 2.0, step: 0.1, defaultValue: 1.0 },
+    ],
+    formulaLatex: 'P(h) = P_0 + \\rho g h \\quad ; \\quad I(\\lambda, h) = I_0 e^{-k_\\lambda h}',
+    formulaMeaning: 'Cứ xuống thêm 10 mét nước biển, áp suất tăng xấp xỉ 1 atm; ánh sáng đỏ bị hấp thụ nhanh gấp gần 20 lần ánh sáng xanh lam.',
+    assumptions: ['Khối lượng riêng nước biển bề mặt rho = 1.025 kg/m³ có hiệu chỉnh nén tuyến tính +2,5% ở 11.000 m', 'Hệ số tắt sáng đại dương mở chuẩn hóa theo bước sóng 650, 530 và 470 nm'],
+    limitations: ['Không mô phỏng lớp sinh vật phát quang sinh học hay dòng nước đục cục bộ ven bờ'],
+    challengePrompt: 'Kéo độ sâu từ 20 m lên 200 m rồi tới 10.935 m để quan sát ánh sáng đỏ tắt trước ánh sáng lam và áp suất vượt 1.080 atm.',
+    relatedLessonIds: ['st-106'],
+  },
+  {
+    id: 'sim-v3-02',
+    order: 62,
+    title: 'Khoảng cách Mặt Trăng và lực thủy triều Trái Đất',
+    category: 'astronomy_physics',
+    modelType: 'quantitative',
+    animated: false,
+    explorationQuestion: 'Nếu Mặt Trăng tiến gần Trái Đất gấp đôi, lực thủy triều, kích thước đĩa trăng và độ dài một tháng thay đổi ra sao?',
+    modelExplanation: 'Tính lực thủy triều vi phân tỷ lệ 1/d³, đường kính góc biểu kiến 2*arctan(R/d) và chu kỳ quỹ đạo theo định luật Kepler thứ ba.',
+    parameters: [
+      { key: 'distanceRatio', label: 'Tỷ lệ khoảng cách d / d0', min: 0.25, max: 1.5, step: 0.05, defaultValue: 0.5 },
+    ],
+    formulaLatex: 'F_{\\text{triều}} \\propto \\frac{1}{d^3} \\quad ; \\quad T = T_0 \\left(\\frac{d}{d_0}\\right)^{3/2}',
+    formulaMeaning: 'Lực thủy triều tăng theo lập phương khoảng cách nghịch đảo nên giảm một nửa khoảng cách sẽ làm lực thủy triều tăng gấp 8 lần.',
+    assumptions: ['Quỹ đạo tròn đồng phẳng quanh khối tâm Trái Đất', 'Khoảng cách trung bình hiện tại d0 = 384.400 km, bán kính Mặt Trăng = 1.737,4 km'],
+    limitations: ['Không mô phỏng địa hình thềm lục địa khuếch đại biên độ triều cục bộ'],
+    challengePrompt: 'Thử đặt tỷ lệ khoảng cách về 0,50 để kiểm chứng lực thủy triều tăng 8,00 lần và tháng âm lịch rút còn gần 9,7 ngày.',
+    relatedLessonIds: ['st-110'],
   },
   ...WHAT_IF_SIMULATION_CATALOG,
   ...WHAT_IF_SIMULATION_CATALOG_BATCH2,

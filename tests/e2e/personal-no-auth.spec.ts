@@ -33,11 +33,11 @@ test.describe('Personal Reading Mode Without Authentication', () => {
     await page.getByRole('button', { name: 'Đánh dấu đã đọc' }).first().click();
     await expect(page.getByRole('button', { name: 'Bỏ đánh dấu đã đọc' })).toBeVisible();
     await page.getByRole('button', { name: 'Lưu bài' }).click();
-    await expect(page.getByRole('button', { name: 'Đã lưu' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Đã lưu', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Yêu thích' }).click();
     await expect(page.getByRole('button', { name: 'Đã thích' })).toBeVisible();
-    await page.getByRole('button', { name: 'Lưu offline' }).click();
-    await expect(page.getByRole('button', { name: 'Đã tải offline' })).toBeVisible();
+    await page.getByRole('button', { name: 'Lưu ngoại tuyến' }).click();
+    await expect(page.getByRole('button', { name: 'Đã lưu ngoại tuyến' })).toBeVisible();
     await page.getByPlaceholder(/Ghi chú ý tưởng hoặc thắc mắc/i).fill('Ghi chú cá nhân không cần đăng nhập.');
     await page.getByRole('button', { name: 'Lưu ghi chú' }).click();
     await expect(page.getByText('Ghi chú cá nhân không cần đăng nhập.')).toBeVisible();
@@ -50,7 +50,7 @@ test.describe('Personal Reading Mode Without Authentication', () => {
     await page.evaluate(() => window.dispatchEvent(new Event('kv:flush-progress')));
     await page.reload({ waitUntil: 'networkidle' });
     await expect(page.getByRole('button', { name: 'Bỏ đánh dấu đã đọc' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Đã lưu' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Đã lưu', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Đã thích' })).toBeVisible();
     await expect(page.getByText('Ghi chú cá nhân không cần đăng nhập.')).toBeVisible();
 
@@ -66,8 +66,8 @@ test.describe('Personal Reading Mode Without Authentication', () => {
     await reopened.goto('/library', { waitUntil: 'networkidle' });
     await reopened.getByRole('button', { name: /^Đã đọc \(/ }).click();
     await expect(reopened.getByRole('link', { name: /toàn bộ nhân loại cùng nhảy một lúc/i }).first()).toBeVisible();
-    await reopened.getByRole('button', { name: /^Quản lý Offline \(/ }).click();
-    await expect(reopened.getByText(/toàn bộ nhân loại cùng nhảy một lúc/i).first()).toBeVisible();
+    await reopened.getByRole('button', { name: /^Quản lý ngoại tuyến \(/ }).click();
+    await expect(reopened.getByRole('region', { name: 'Đọc ngoại tuyến' }).getByText(/toàn bộ nhân loại cùng nhảy một lúc/i)).toBeVisible();
 
     // 5. Visit Settings: verify collapsed cloud sync & zero auth/sync API calls while unauthenticated
     await reopened.goto('/settings', { waitUntil: 'networkidle' });
@@ -107,7 +107,8 @@ test.describe('Personal Reading Mode Without Authentication', () => {
 
     // Valid backup import in Merge mode restores cleanly
     await page.locator('input[type="file"]').setInputFiles(backupFile);
-    await expect(page.getByRole('status')).toContainText(/hợp nhất an toàn/i);
+    await page.getByRole('button', { name: 'Xác nhận hợp nhất bản sao' }).click();
+    await expect(page.getByRole('status').filter({ hasText: /hợp nhất an toàn/i })).toBeVisible();
 
     fs.rmSync(backupFile, { force: true });
     fs.rmSync(badFile, { force: true });

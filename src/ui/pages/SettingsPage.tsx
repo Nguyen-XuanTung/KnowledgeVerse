@@ -1,21 +1,42 @@
-import { useEffect, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import type { UserBackupBundle } from '../../domain/schemas/user.ts';
 import {
   clearPersonalizationHistory,
   DEFAULT_PREFERENCES,
   exportUserBackup,
   getUserPreferences,
+  hasUnassignedLegacyData,
   importUserBackup,
+  MAX_BACKUP_BYTES,
+  parseUserBackup,
   requestPersistentStorage,
   saveUserPreferences,
 } from '../../infrastructure/db.ts';
 import {
-  fetchCloudSession,
-  isCloudActive,
-  loginCloudAccount,
-  logoutCloudAccount,
-  runCloudDeltaSync,
-  type CloudSessionState,
+  assertCurrentProfile, fetchCloudSession, getProfileUser, isReadOnlyProfile,
+  loginReadingProfile, logoutReadingProfile, recheckAccountProfile,
+} from '../../infrastructure/readingProfile.ts';
+import {
+  exportSyncConflicts, getCloudSyncStatus, runCloudDeltaSync, setCloudSyncEnabled,
 } from '../../infrastructure/syncClient.ts';
+
+function downloadJson(data: unknown, filename: string): void {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+interface BackupPreview {
+  bundle: UserBackupBundle;
+  filename: string;
+  mode: 'merge' | 'replace';
+  accountId?: string;
+  destination: string;
+}
 
 interface SettingsPageProps {
   onThemePreferenceChange: (theme: 'system' | 'light' | 'paper' | 'dark') => void;
@@ -25,89 +46,137 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
   const [prefs, setPrefs] = useState(DEFAULT_PREFERENCES);
   const [storagePersisted, setStoragePersisted] = useState<boolean | null>(null);
   const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
-  const [cloud, setCloud] = useState<CloudSessionState>({ cloudConfigured: false, authenticated: false });
-  const [cloudChecked, setCloudChecked] = useState(false);
+  const user = getProfileUser();
+  const [cloudConfigured, setCloudConfigured] = useState<boolean | null>(null);
+  const [sync, setSync] = useState({ enabled: false, conflicts: 0, pending: 0, blocked: 0 });
+  const [unassignedLegacy, setUnassignedLegacy] = useState(false);
+  const [backupPreview, setBackupPreview] = useState<BackupPreview | null>(null);
+  const [restoring, setRestoring] = useState(false);
+  const restoreSelection = useRef(0);
+  const [cloudBusy, setCloudBusy] = useState(false);
+  const [cloudMessage, setCloudMessage] = useState('');
+  const [confirmClear, setConfirmClear] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [statusMsg, setStatusMsg] = useState('');
 
   useEffect(() => {
-    void getUserPreferences().then(setPrefs);
+    void getUserPreferences().then(setPrefs).catch(() => {});
     void requestPersistentStorage().then((res) => {
       if (res.supported) setStoragePersisted(res.persisted);
     });
-    if (isCloudActive()) {
-      void fetchCloudSession().then((s) => {
-        setCloud(s);
-        setCloudChecked(true);
-      });
-    }
+    void hasUnassignedLegacyData().then(setUnassignedLegacy).catch(() => {});
   }, []);
 
-  const ensureCloudChecked = () => {
-    if (!cloudChecked) {
-      void fetchCloudSession().then((s) => {
-        setCloud(s);
-        setCloudChecked(true);
-      });
+  const checkCloud = async () => {
+    if (user) {
+      setSync(await getCloudSyncStatus());
+    } else {
+      setCloudConfigured((await fetchCloudSession()).cloudConfigured);
     }
   };
 
   const handleExport = async () => {
-    const bundle = await exportUserBackup();
-    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `knowledgeverse-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    setStatusMsg('Đã xuất bản sao lưu JSON sạch (không chứa mật khẩu hay mã phiên). Bạn có thể lưu tệp vào máy hoặc Google Drive qua hộp thoại thiết bị.');
+    try {
+      downloadJson(await exportUserBackup(), `knowledgeverse-backup-${new Date().toISOString().slice(0, 10)}.json`);
+      setStatusMsg('Đã xuất bản sao lưu của hồ sơ đang mở.');
+    } catch {
+      setStatusMsg('Chưa thể xuất bản sao lưu. Dữ liệu trên máy vẫn được giữ.');
+    }
+  };
+
+  const restore = async (preview: BackupPreview) => {
+    setRestoring(true);
+    setStatusMsg('');
+    try {
+      const res = await importUserBackup(preview.bundle, preview.mode, () => assertCurrentProfile(preview.accountId));
+      const modeLabel = res.mode === 'merge' ? 'hợp nhất an toàn' : 'ghi đè';
+      const syncNotice = preview.accountId ? ' Đồng bộ đang tạm dừng. Dữ liệu chỉ lưu trên máy cho tới khi bạn bật lại.' : '';
+      setStatusMsg(`Đã khôi phục ${res.importedItems} mục (${modeLabel}) vào hồ sơ ${preview.destination}.${syncNotice}`);
+      setBackupPreview(null);
+      void getUserPreferences().then(setPrefs).catch(() => {});
+      if (preview.accountId) void getCloudSyncStatus().then(setSync).catch(() => {});
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : 'không ghi được bản sao';
+      setStatusMsg(`Không thể khôi phục bản sao (${detail}). Dữ liệu hiện tại được giữ nguyên.`);
+    } finally {
+      setRestoring(false);
+    }
   };
 
   const handleImport = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
+    const selection = ++restoreSelection.current;
+    const mode = user ? 'merge' : importMode;
+    const accountId = user?.id;
+    const destination = user?.username ?? 'Khách';
+    setBackupPreview(null);
+    setStatusMsg('');
     try {
-      const text = await file.text();
-      const res = await importUserBackup(text, importMode);
-      const modeLabel = res.mode === 'merge' ? 'hợp nhất an toàn' : 'ghi đè thay thế';
-      setStatusMsg(`Đã khôi phục ${res.importedItems} mục từ bản sao lưu theo chế độ ${modeLabel}.`);
-      setPrefs(await getUserPreferences());
-    } catch (err) {
-      const detail = err instanceof Error ? err.message : 'INVALID';
-      setStatusMsg(`Tệp sao lưu không hợp lệ (${detail}). Dữ liệu hiện tại được giữ nguyên vẹn.`);
-    } finally {
-      e.target.value = '';
+      if (file.size > MAX_BACKUP_BYTES) throw new Error('tệp vượt quá 5 MB');
+      const bundle = parseUserBackup(await file.text());
+      if (restoreSelection.current !== selection) return;
+      assertCurrentProfile(accountId);
+      setBackupPreview({ bundle, filename: file.name, mode, accountId, destination });
+    } catch {
+      if (restoreSelection.current === selection) {
+        setStatusMsg('Không thể đọc bản sao. Hãy chọn tệp JSON KnowledgeVerse hợp lệ, tối đa 5 MB. Dữ liệu hiện tại được giữ nguyên.');
+      }
     }
   };
 
   const handleAuthSubmit = async () => {
+    setCloudBusy(true);
+    setCloudMessage('');
     try {
-      const next = await loginCloudAccount(authMode, username, password);
-      setCloud(next);
+      await loginReadingProfile(authMode, username, password);
       setPassword('');
-      if (next.csrfToken) {
-        const res = await runCloudDeltaSync(next.csrfToken);
-        setStatusMsg(
-          `Đăng nhập và đồng bộ thành công (${res.pushed} mục gửi/hợp nhất, ${res.pulled} mục từ đám mây).`,
-        );
-      } else {
-        setStatusMsg('Đăng nhập thành công. Bạn có thể đồng bộ dữ liệu giữa các thiết bị.');
-      }
     } catch (err) {
-      setStatusMsg(err instanceof Error ? err.message : 'Đăng nhập thất bại.');
+      setCloudMessage(err instanceof Error ? err.message : 'Chưa mở được hồ sơ tài khoản.');
+    } finally {
+      setCloudBusy(false);
     }
   };
 
   const handleSyncNow = async () => {
-    if (!cloud.csrfToken) return;
+    setCloudBusy(true);
+    setCloudMessage('');
     try {
-      const res = await runCloudDeltaSync(cloud.csrfToken);
-      setStatusMsg(`Đã đồng bộ xong (${res.pushed} mục gửi/hợp nhất, ${res.pulled} mục từ đám mây).`);
+      if (!sync.enabled) await setCloudSyncEnabled(true);
+      const result = await runCloudDeltaSync();
+      const pending = result.pending ? ` Còn ${result.pending} thay đổi trên máy chờ gửi.` : '';
+      setPrefs(await getUserPreferences());
+      setCloudMessage(`Đã gửi ${result.pushed} và nhận ${result.pulled} mục.${pending}`);
     } catch (err) {
-      setStatusMsg(err instanceof Error ? err.message : 'Đồng bộ thất bại.');
+      setCloudMessage(err instanceof Error ? err.message : 'Không thể đồng bộ. Các thay đổi được giữ trên máy.');
+    } finally {
+      await getCloudSyncStatus().then(setSync).catch(() => {});
+      setCloudBusy(false);
+    }
+  };
+
+  const handlePauseSync = async () => {
+    try {
+      await setCloudSyncEnabled(false);
+      setSync(await getCloudSyncStatus());
+      setCloudMessage('Đã tạm dừng đồng bộ. Dữ liệu vẫn lưu trong hồ sơ này.');
+    } catch {
+      setCloudMessage('Chưa tạm dừng được đồng bộ.');
+    }
+  };
+
+  const handleLogout = async () => {
+    setCloudBusy(true);
+    try {
+      await logoutReadingProfile();
+    } catch {
+      setCloudMessage('Chưa đăng xuất được. Hãy kiểm tra kết nối và thử lại.');
+      await recheckAccountProfile().catch(() => {});
+    } finally {
+      setCloudBusy(false);
     }
   };
 
@@ -116,9 +185,18 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
       <header className="page-header" style={{ marginBottom: 0 }}>
         <h1 className="page-title">Cài đặt đọc và sao lưu cá nhân</h1>
         <p className="page-subtitle">
-          Mặc định KnowledgeVerse chạy hoàn toàn cục bộ trên thiết bị mà không cần tài khoản hay đăng nhập. Toàn bộ trạng thái đọc, ghi chú, dấu trang và gói offline nằm trong trình duyệt của bạn.
+          Hồ sơ đang mở: <strong>{user ? user.username : 'Khách'}</strong>.
+          Tiến độ đọc, ghi chú và dấu trang được lưu riêng cho hồ sơ này.
         </p>
       </header>
+
+      {unassignedLegacy && (
+        <p className="notice-box">
+          Dữ liệu của bản cũ vẫn còn trên trình duyệt. Vì không xác minh được chủ hồ sơ, ứng dụng
+          không mở hay đồng bộ kho cũ. Nếu từng xuất bản sao từ KnowledgeVerse 2.0, hãy nhập tệp
+          vào đúng hồ sơ ở mục Sao lưu. Nếu chưa có bản sao, đừng xóa dữ liệu trang web hoặc hồ sơ trình duyệt.
+        </p>
+      )}
 
       {statusMsg && (
         <div className="notice-box" role="status">{statusMsg}</div>
@@ -252,9 +330,10 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
       </section>
 
       <section className="surface-panel" style={{ display: 'grid', gap: '0.85rem' }}>
-        <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Sao lưu và khôi phục không cần tài khoản</h2>
+        <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Sao lưu và khôi phục</h2>
         <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>
-          Xuất toàn bộ tiến độ đọc, lịch sử, bài đã lưu, yêu thích, ghi chú, highlight, bộ sưu tập và lịch sử quiz thành tệp JSON để lưu vào điện thoại, máy tính hoặc tải lên Google Drive cá nhân.
+          Bạn có thể nhập tệp JSON đã xuất từ KnowledgeVerse 2.0 hoặc 3.0. Mở đúng hồ sơ trước khi nhập.
+          Chọn hồ sơ Khách nếu chỉ muốn giữ dữ liệu trong trình duyệt mà không dùng tài khoản.
         </p>
 
         {storagePersisted !== null && (
@@ -263,7 +342,7 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
           </div>
         )}
 
-        <div className="chip-row" role="radiogroup" aria-label="Chế độ nhập bản sao lưu">
+        {!user && <div className="chip-row" role="radiogroup" aria-label="Chế độ nhập bản sao lưu">
           <button
             type="button"
             className="chip"
@@ -280,9 +359,9 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
             aria-checked={importMode === 'replace'}
             onClick={() => setImportMode('replace')}
           >
-            Ghi đè toàn bộ
+            Ghi đè hồ sơ khách
           </button>
-        </div>
+        </div>}
 
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <button type="button" className="btn btn-primary" onClick={() => void handleExport()}>
@@ -290,26 +369,77 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
           </button>
           <label className="btn" style={{ cursor: 'pointer' }}>
             <span>Nhập file sao lưu</span>
-            <input type="file" accept="application/json" onChange={(e) => void handleImport(e)} style={{ display: 'none' }} />
+            <input type="file" accept="application/json,.json" onChange={(e) => void handleImport(e)}
+              disabled={restoring || isReadOnlyProfile()} style={{ display: 'none' }} />
           </label>
           <button
             type="button"
             className="btn"
-            onClick={async () => {
-              await clearPersonalizationHistory();
-              setStatusMsg('Đã xóa lịch sử gợi ý trên thiết bị.');
-            }}
+            aria-expanded={confirmClear}
+            onClick={() => setConfirmClear(!confirmClear)}
           >
-            Xóa lịch sử gợi ý
+            Xóa tiến độ đọc và lịch sử làm bài
           </button>
         </div>
+        {backupPreview && (
+          <section className="notice-box" aria-label="Xác nhận khôi phục">
+            <p>Hồ sơ nhận: <strong>{backupPreview.destination}</strong>.</p>
+            <p>
+              Tệp <strong>{backupPreview.filename}</strong> có {backupPreview.bundle.progress.length} tiến độ,
+              {' '}{backupPreview.bundle.notes.length} ghi chú và {backupPreview.bundle.bookmarks.length} dấu trang.
+              Tệp không ghi tên chủ hồ sơ. Chỉ tiếp tục nếu đây là bản sao của bạn và bạn đã mở đúng hồ sơ.
+            </p>
+            {backupPreview.mode === 'replace' && (
+              <p>Tệp sẽ thay thế dữ liệu đọc hiện có của hồ sơ Khách. Hãy xuất riêng một bản nếu muốn giữ dữ liệu đó.</p>
+            )}
+            {backupPreview.accountId ? (
+              <p>Bản sao chỉ nhập vào máy. Muốn gửi dữ liệu lên tài khoản, bạn phải bật đồng bộ lại sau khi nhập.</p>
+            ) : (
+              <p>Ai dùng hồ sơ Khách trên trình duyệt này cũng có thể đọc dữ liệu đã nhập vào đó.</p>
+            )}
+            <div className="chip-row">
+              <button type="button" className="btn" disabled={restoring} onClick={() => setBackupPreview(null)}>Hủy khôi phục</button>
+              <button type="button" className="btn" disabled={restoring} onClick={() => void restore(backupPreview)}>
+                {backupPreview.mode === 'replace' ? 'Xác nhận ghi đè hồ sơ khách' : 'Xác nhận hợp nhất bản sao'}
+              </button>
+            </div>
+          </section>
+        )}
+        {confirmClear && (
+          <div className="notice-box">
+            <p>
+              Bạn sẽ mất tiến độ đọc, các dấu yêu thích, lịch sử trả lời và tùy chọn gợi ý trên trình duyệt này.
+              Ghi chú và dấu trang vẫn còn. {user && 'Tiến độ đã xóa sẽ được cập nhật sang thiết bị khác khi đồng bộ.'}
+            </p>
+            <div className="chip-row">
+              <button type="button" className="btn" onClick={() => setConfirmClear(false)}>Hủy</button>
+              <button
+                type="button"
+                className="btn"
+                onClick={async () => {
+                  setConfirmClear(false);
+                  try {
+                    await clearPersonalizationHistory();
+                    setPrefs(await getUserPreferences());
+                    setStatusMsg('Đã xóa tiến độ đọc, dấu yêu thích, lịch sử trả lời và tùy chọn gợi ý trên trình duyệt này.');
+                  } catch {
+                    setStatusMsg('Không thể xóa lịch sử. Hãy kiểm tra quyền lưu trữ của trình duyệt.');
+                  }
+                }}
+              >
+                Xác nhận xóa
+              </button>
+            </div>
+          </div>
+        )}
       </section>
 
       <details
         className="surface-panel"
         onToggle={(e) => {
-          if ((e.currentTarget as HTMLDetailsElement).open) {
-            ensureCloudChecked();
+          if ((e.currentTarget as HTMLDetailsElement).open && !cloudBusy) {
+            setCloudMessage('');
+            void checkCloud().catch(() => setCloudMessage('Chưa đọc được trạng thái đồng bộ.'));
           }
         }}
       >
@@ -318,44 +448,50 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
         </summary>
         <div style={{ display: 'grid', gap: '0.75rem', marginTop: '0.85rem' }}>
           <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
-            Không bắt buộc đối với người đọc một thiết bị. Chỉ dùng khi bạn chủ động muốn đồng bộ tiến độ giữa điện thoại và máy tính qua tài khoản riêng.
+            Đăng nhập mở một thư viện riêng, không chuyển dữ liệu khách. Đăng xuất cần kết nối mạng
+            và không xóa dữ liệu đã lưu của tài khoản.
           </p>
-          {!cloudChecked ? (
-            <div style={{ fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
-              Đang kiểm tra khả năng kết nối đồng bộ đám mây...
-            </div>
-          ) : !cloud.cloudConfigured ? (
-            <div className="notice-box">
-              Chế độ đọc cục bộ đang hoạt động đầy đủ. Tính năng đồng bộ đám mây hiện không được bật trên môi trường này.
-            </div>
-          ) : cloud.authenticated ? (
+          {cloudMessage && <div className="notice-box" role="status">{cloudMessage}</div>}
+          {isReadOnlyProfile() ? (
+            <p className="notice-box">Không mở được bộ nhớ của tài khoản. Bạn vẫn đọc được, nhưng các thay đổi sẽ không được lưu.</p>
+          ) : user ? (
             <div style={{ display: 'grid', gap: '0.6rem' }}>
-              <div>Đang đăng nhập: <strong>{cloud.user?.displayName}</strong> ({cloud.user?.username})</div>
-              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <button type="button" className="btn btn-primary" onClick={() => void handleSyncNow()}>Đồng bộ ngay</button>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={async () => {
-                    await logoutCloudAccount();
-                    setCloud({ cloudConfigured: true, authenticated: false });
-                    setStatusMsg('Đã đăng xuất đồng bộ đám mây. Chế độ đọc cục bộ vẫn giữ nguyên.');
-                  }}
-                >
-                  Đăng xuất
+              {!sync.enabled && (
+                <p className="notice-box">Chưa bật đồng bộ. Nếu bật, dữ liệu đọc trong hồ sơ <strong>{user.username}</strong> sẽ được gửi và nhận giữa các thiết bị.</p>
+              )}
+              {sync.enabled && sync.pending > 0 && <p>{sync.pending} thay đổi đang chờ gửi.</p>}
+              {sync.blocked > 0 && <p>{sync.blocked} mục chưa gửi được vì vượt giới hạn hoặc sai định dạng. Các mục này vẫn còn trên máy.</p>}
+              {sync.conflicts > 0 && (
+                <div className="notice-box">
+                  <p>Máy chủ đã nhận một thay đổi khác cho cùng mục. {sync.conflicts} bản chỉnh sửa còn lại được giữ để bạn đối chiếu.</p>
+                  <button type="button" className="btn" onClick={() => {
+                    void exportSyncConflicts().then(data => downloadJson(data, 'knowledgeverse-bao-luu-xung-dot.json'))
+                      .catch(() => setCloudMessage('Chưa thể xuất các bản chỉnh sửa đã giữ.'));
+                  }}>Tải các bản chỉnh sửa đã giữ</button>
+                </div>
+              )}
+              <div className="chip-row">
+                <button type="button" className="btn btn-primary" disabled={cloudBusy} onClick={() => void handleSyncNow()}>
+                  {sync.enabled ? 'Đồng bộ ngay' : 'Bật đồng bộ'}
                 </button>
+                {sync.enabled && <button type="button" className="btn" disabled={cloudBusy} onClick={() => void handlePauseSync()}>Tạm dừng đồng bộ</button>}
+                <button type="button" className="btn" disabled={cloudBusy} onClick={() => void handleLogout()}>Đăng xuất</button>
               </div>
             </div>
+          ) : cloudConfigured === null ? (
+            <p>Đang kiểm tra kết nối…</p>
+          ) : !cloudConfigured ? (
+            <p className="notice-box">Không kết nối được tính năng tài khoản. Bạn vẫn có thể đọc ở hồ sơ khách.</p>
           ) : (
             <div style={{ display: 'grid', gap: '0.6rem', maxWidth: '380px' }}>
               <div className="chip-row">
                 <button type="button" className="chip" aria-pressed={authMode === 'login'} onClick={() => setAuthMode('login')}>Đăng nhập</button>
                 <button type="button" className="chip" aria-pressed={authMode === 'register'} onClick={() => setAuthMode('register')}>Tạo tài khoản</button>
               </div>
-              <input type="text" className="input" placeholder="Tên đăng nhập" value={username} onChange={(e) => setUsername(e.target.value)} />
-              <input type="password" className="input" placeholder="Mật khẩu (>= 8 ký tự)" value={password} onChange={(e) => setPassword(e.target.value)} />
-              <button type="button" className="btn btn-primary" onClick={() => void handleAuthSubmit()}>
-                {authMode === 'login' ? 'Đăng nhập đồng bộ' : 'Đăng ký tài khoản'}
+              <input type="text" className="input" aria-label="Tên đăng nhập" placeholder="Tên đăng nhập" value={username} onChange={(e) => setUsername(e.target.value)} />
+              <input type="password" className="input" aria-label="Mật khẩu" placeholder="Mật khẩu (>= 8 ký tự)" value={password} onChange={(e) => setPassword(e.target.value)} />
+              <button type="button" className="btn btn-primary" disabled={cloudBusy} onClick={() => void handleAuthSubmit()}>
+                {authMode === 'login' ? 'Đăng nhập tài khoản' : 'Đăng ký tài khoản'}
               </button>
             </div>
           )}

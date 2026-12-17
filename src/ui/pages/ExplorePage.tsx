@@ -1,5 +1,5 @@
-import { Archive, ArrowRight, Compass, FlaskConical } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { Archive, ArrowRight, Search, SlidersHorizontal } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { resolveReadingStatus } from '../../domain/reading/readingStateEngine.ts';
 import type { CategoryV2, LessonProgress, StoryFormat } from '../../domain/schemas/index.ts';
@@ -7,73 +7,116 @@ import { audioEngine } from '../../infrastructure/audioEngine.ts';
 import { contentClient, type StoryV2Summary } from '../../infrastructure/contentClient.ts';
 import { ensureDefaultLocalState, kvDb } from '../../infrastructure/db.ts';
 import { StoryCard } from '../components/StoryCard.tsx';
+import styles from './discovery.module.css';
+
+const FORMATS = [
+  { id: '', label: 'Tất cả định dạng' },
+  { id: 'quick_read', label: 'Đọc nhanh' },
+  { id: 'story', label: 'Câu chuyện' },
+  { id: 'deep_explore', label: 'Khám phá sâu' },
+] as const;
+const BATCH_SIZE = 12;
+
+const ARCHIVE_LINKS = [
+  ['/labs', 'Phòng mô phỏng tương tác'],
+  ['/what-if', 'Kho Nếu như 1.x'],
+  ['/timelines', 'Dòng thời gian'],
+  ['/maps', 'Bản đồ chuyên đề'],
+  ['/graph', 'Đồ thị khái niệm'],
+  ['/myths', 'Kho Hiểu lầm 1.x'],
+  ['/questions', 'Câu hỏi lớn 1.x'],
+  ['/videos', 'Video chọn lọc'],
+  ['/paths', 'Kho giáo trình nền 1.x'],
+] as const;
 
 export function ExplorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialFormat = (searchParams.get('format') as StoryFormat | null) ?? 'all';
+  const format = searchParams.get('format');
+  const formatFilter: StoryFormat | '' = format === 'quick_read' || format === 'story' || format === 'deep_explore' ? format : '';
+  const v3Only = searchParams.get('edition') === '3.0';
+  const topicFilter = searchParams.get('topic') ?? '';
+  const hasFilters = Boolean(formatFilter || v3Only || topicFilter);
+  const filterToggle = useRef<HTMLButtonElement>(null);
+  const [filtersOpen, setFiltersOpen] = useState<boolean>();
+  const showFilters = filtersOpen ?? hasFilters;
+  const [batch, setBatch] = useState({ query: '', limit: BATCH_SIZE });
+  const query = searchParams.toString();
+  const visibleLimit = batch.query === query ? batch.limit : BATCH_SIZE;
+
   const [categories, setCategories] = useState<CategoryV2[]>([]);
   const [stories, setStories] = useState<StoryV2Summary[]>([]);
   const [progress, setProgress] = useState<LessonProgress[]>([]);
-  const [formatFilter, setFormatFilter] = useState<'all' | StoryFormat>(initialFormat);
-  const [selectedTopic, setSelectedTopic] = useState<string>('all');
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
-    void ensureDefaultLocalState()
-      .then(() => Promise.all([contentClient.getV2Index(), kvDb.progress.toArray()]))
-      .then(([v2, prog]) => {
-        if (!active) return;
-        setCategories(v2.categories);
-        setStories(v2.stories);
-        setProgress(prog);
-        setLoading(false);
-      })
-      .catch(() => {
-        if (active) setLoading(false);
-      });
+    void Promise.all([
+      contentClient.getV2Index(),
+      ensureDefaultLocalState().then(() => kvDb.progress.toArray()).catch(() => []),
+    ]).then(([v2, rows]) => {
+      if (!active) return;
+      setCategories(v2.categories);
+      setStories(v2.stories);
+      setProgress(rows);
+    }).catch(() => {
+      if (active) setLoadFailed(true);
+    }).finally(() => {
+      if (active) setLoading(false);
+    });
     return () => {
       active = false;
     };
-  }, []);
+  }, [loadAttempt]);
 
-  const categoryById = useMemo(() => new Map<string, CategoryV2>(categories.map((c) => [c.id, c])), [categories]);
-  const progressById = useMemo(() => new Map(progress.map((p) => [p.lessonId, p])), [progress]);
+  const categoryById = useMemo(() => new Map<string, CategoryV2>(categories.map((category) => [category.id, category])), [categories]);
+  const progressById = useMemo(() => new Map(progress.map((row) => [row.lessonId, row])), [progress]);
 
   const countByCategory = useMemo(() => {
     const counts = new Map<string, { total: number; read: number }>();
-    for (const s of stories) {
-      const cur = counts.get(s.categoryId) ?? { total: 0, read: 0 };
-      cur.total++;
-      if (resolveReadingStatus(progressById.get(s.id)) === 'read') cur.read++;
-      counts.set(s.categoryId, cur);
+    for (const story of stories) {
+      const count = counts.get(story.categoryId) ?? { total: 0, read: 0 };
+      count.total++;
+      if (resolveReadingStatus(progressById.get(story.id)) === 'read') count.read++;
+      counts.set(story.categoryId, count);
     }
     return counts;
   }, [stories, progressById]);
 
   const topTopics = useMemo(() => {
-    const freq = new Map<string, number>();
-    for (const s of stories) {
-      for (const t of s.topics) {
-        freq.set(t, (freq.get(t) ?? 0) + 1);
-      }
+    const frequency = new Map<string, number>();
+    for (const story of stories) {
+      for (const topic of story.topics) frequency.set(topic, (frequency.get(topic) ?? 0) + 1);
     }
-    return Array.from(freq.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 12)
-      .map(([t]) => t);
+    return Array.from(frequency.entries()).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([topic]) => topic);
   }, [stories]);
 
-  const filteredStories = useMemo(() => {
-    if (formatFilter === 'all' && selectedTopic === 'all') return [];
-    return stories
-      .filter((s) => {
-        if (formatFilter !== 'all' && s.format !== formatFilter) return false;
-        if (selectedTopic !== 'all' && !s.topics.includes(selectedTopic)) return false;
-        return true;
-      })
-      .slice(0, 24);
-  }, [stories, formatFilter, selectedTopic]);
+  const topics = topicFilter && !topTopics.includes(topicFilter) ? [topicFilter, ...topTopics] : topTopics;
+  const matchingStories = useMemo(
+    () => hasFilters ? stories.filter((story) =>
+      (!formatFilter || story.format === formatFilter)
+      && (!v3Only || story.edition === '3.0')
+      && (!topicFilter || story.topics.includes(topicFilter)),
+    ) : [],
+    [stories, hasFilters, formatFilter, v3Only, topicFilter],
+  );
+
+  const updateFilter = (name: 'format' | 'edition' | 'topic', value: string) => {
+    // The browser URL updates before React renders the new route.
+    const next = new URLSearchParams(window.location.search);
+    const previous = next.toString();
+    if (!value || (name === 'edition' && next.get(name) === value)) next.delete(name);
+    else next.set(name, value);
+    if (next.toString() !== previous) setSearchParams(next);
+  };
+
+  const clearFilters = () => {
+    const next = new URLSearchParams(window.location.search);
+    for (const name of ['format', 'edition', 'topic']) next.delete(name);
+    setSearchParams(next);
+    filterToggle.current?.focus();
+  };
 
   const handleListenStory = async (storyId: string) => {
     const loaded = await contentClient.getV2StoryBySlugOrId(storyId);
@@ -81,164 +124,158 @@ export function ExplorePage() {
   };
 
   if (loading) {
-    return <div className="surface-panel" role="status">Đang tải 16 chuyên mục khám phá...</div>;
+    return <div className="surface-panel" role="status">Đang tải chuyên mục...</div>;
+  }
+
+  if (loadFailed) {
+    return (
+      <div className="surface-panel">
+        <p role="alert">Chưa tải được mục lục bài viết.</p>
+        <button type="button" className="btn" onClick={() => {
+          setLoadFailed(false);
+          setLoading(true);
+          setLoadAttempt((attempt) => attempt + 1);
+        }}>
+          Thử lại
+        </button>
+      </div>
+    );
   }
 
   return (
-    <div style={{ display: 'grid', gap: '2rem' }}>
-      <header className="page-header" style={{ marginBottom: 0 }}>
-        <div className="magazine-kicker">
-          <Compass size={14} aria-hidden="true" />
-          <span>Khám phá tri thức</span>
+    <div className={styles.page}>
+      <header className={styles.masthead}>
+        <p className={styles.kicker}>Mục lục</p>
+        <h1 className={styles.pageTitle}>{categories.length} chuyên mục để bắt đầu</h1>
+        <p className={styles.intro}>Chọn một chuyên mục để xem bài, hoặc lọc nếu bạn đã biết mình muốn đọc gì.</p>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className="btn"
+            ref={filterToggle}
+            aria-expanded={showFilters}
+            aria-controls="explore-filters"
+            onClick={() => setFiltersOpen(!showFilters)}
+          >
+            <SlidersHorizontal size={17} aria-hidden="true" /> Lọc bài viết{hasFilters ? ' (đang lọc)' : ''}
+          </button>
+          <Link className={styles.textLink} to="/search">
+            <Search size={17} aria-hidden="true" /> Tìm theo từ khóa
+          </Link>
         </div>
-        <h1 className="page-title">16 chuyên mục theo dòng tò mò tự nhiên</h1>
-        <p className="page-subtitle">
-          Không chia theo môn học hay lớp học cứng nhắc. Chọn bất kỳ cánh cửa nào bạn thấy hứng thú nhất ngay lúc này.
-        </p>
-
-        <div className="chip-row" style={{ marginTop: '1rem' }} role="group" aria-label="Lọc theo định dạng đọc">
-          {([
-            { id: 'all', label: 'Tất cả định dạng' },
-            { id: 'quick_read', label: 'Đọc nhanh (2 phút)' },
-            { id: 'story', label: 'Câu chuyện (3 đến 5 phút)' },
-            { id: 'deep_explore', label: 'Khám phá sâu (6 đến 8 phút)' },
-          ] as const).map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              className="chip"
-              aria-pressed={formatFilter === opt.id}
-              onClick={() => {
-                setFormatFilter(opt.id);
-                if (opt.id === 'all') searchParams.delete('format');
-                else searchParams.set('format', opt.id);
-                setSearchParams(searchParams);
-              }}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-
-        {topTopics.length > 0 && (
-          <div className="chip-row" style={{ marginTop: '0.6rem' }} role="group" aria-label="Chủ đề liên ngành">
-            <button
-              type="button"
-              className="chip"
-              aria-pressed={selectedTopic === 'all'}
-              onClick={() => setSelectedTopic('all')}
-            >
-              Mọi chủ đề
-            </button>
-            {topTopics.map((topic) => (
-              <button
-                key={topic}
-                type="button"
-                className="chip"
-                aria-pressed={selectedTopic === topic}
-                onClick={() => setSelectedTopic(topic)}
-              >
-                {topic}
-              </button>
-            ))}
-          </div>
-        )}
       </header>
 
-      {/* Filtered Story Results if filter active */}
-      {filteredStories.length > 0 && (
-        <section style={{ display: 'grid', gap: '0.9rem' }}>
-          <div className="section-heading">
-            <span>Kết quả lọc ({filteredStories.length} câu chuyện)</span>
-            <button
-              type="button"
-              className="btn btn-sm btn-ghost"
-              onClick={() => {
-                setFormatFilter('all');
-                setSelectedTopic('all');
-                searchParams.delete('format');
-                setSearchParams(searchParams);
-              }}
-            >
-              Bỏ lọc
+      <div className={styles.filters} id="explore-filters" hidden={!showFilters}>
+        <fieldset>
+          <legend>Định dạng</legend>
+          <div className={`chip-row ${styles.chips}`}>
+            {FORMATS.map((choice) => (
+              <button
+                key={choice.id}
+                type="button"
+                className="chip"
+                aria-pressed={formatFilter === choice.id}
+                onClick={() => updateFilter('format', choice.id)}
+              >
+                {choice.label}
+              </button>
+            ))}
+            <button type="button" className="chip" aria-pressed={v3Only} onClick={() => updateFilter('edition', '3.0')}>
+              Chỉ ấn phẩm 3.0
             </button>
           </div>
-          <div className="grid-2">
-            {filteredStories.map((st) => (
-              <StoryCard
-                key={st.id}
-                story={st}
-                category={categoryById.get(st.categoryId)}
-                progress={progressById.get(st.id)}
-                onListen={(id) => void handleListenStory(id)}
-              />
-            ))}
-          </div>
+        </fieldset>
+        {topics.length > 0 && (
+          <fieldset>
+            <legend>Chủ đề</legend>
+            <div className={`chip-row ${styles.chips}`}>
+              <button type="button" className="chip" aria-pressed={!topicFilter} onClick={() => updateFilter('topic', '')}>
+                Mọi chủ đề
+              </button>
+              {topics.map((topic) => (
+                <button key={topic} type="button" className="chip" aria-pressed={topicFilter === topic} onClick={() => updateFilter('topic', topic)}>
+                  {topic}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        )}
+      </div>
+
+      {hasFilters && (
+        <section className={styles.shelf} aria-labelledby="explore-results">
+          <header className={styles.inlineHeading}>
+            <h2 className={styles.sectionTitle} id="explore-results">Bài viết phù hợp</h2>
+            <button className="btn btn-sm" type="button" onClick={clearFilters}>Bỏ lọc</button>
+          </header>
+          <p className={styles.meta} role="status">
+            {matchingStories.length > 0
+              ? `Đang xem ${Math.min(visibleLimit, matchingStories.length)} trong ${matchingStories.length} bài`
+              : 'Không có bài nào khớp. Thử bỏ bớt bộ lọc hoặc tìm theo từ khóa.'}
+          </p>
+          {matchingStories.length > 0 && (
+            <div className="grid-2" id="explore-results-list">
+              {matchingStories.slice(0, visibleLimit).map((story) => (
+                <StoryCard
+                  key={story.id}
+                  story={story}
+                  category={categoryById.get(story.categoryId)}
+                  progress={progressById.get(story.id)}
+                  onListen={(id) => void handleListenStory(id)}
+                />
+              ))}
+            </div>
+          )}
+          {matchingStories.length > visibleLimit && (
+            <div>
+              <button
+                className="btn"
+                type="button"
+                aria-controls="explore-results-list"
+                onClick={() => setBatch({ query, limit: visibleLimit + BATCH_SIZE })}
+              >
+                Xem thêm {Math.min(BATCH_SIZE, matchingStories.length - visibleLimit)} bài
+              </button>
+            </div>
+          )}
         </section>
       )}
 
-      {/* 16 Curiosity Categories Grid */}
-      <section style={{ display: 'grid', gap: '1rem' }}>
-        <h2 className="section-heading" style={{ margin: 0 }}>
-          <span>Tất cả 16 chuyên mục</span>
-        </h2>
-        <div className="grid-2">
-          {categories.map((cat) => {
-            const c = countByCategory.get(cat.id) ?? { total: 0, read: 0 };
+      <section aria-labelledby="explore-categories">
+        <h2 className="sr-only" id="explore-categories">Tất cả {categories.length} chuyên mục</h2>
+        <ul className={styles.directory}>
+          {categories.map((category) => {
+            const count = countByCategory.get(category.id) ?? { total: 0, read: 0 };
             return (
-              <Link
-                key={cat.id}
-                to={`/category/${cat.slug}`}
-                className="category-tile"
-                style={{ borderTopColor: cat.accentColor }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--ink-secondary)' }}>
-                    Chuyên mục {cat.order}
-                  </span>
-                  <span className="badge tabular-nums">
-                    {c.total} bài{c.read > 0 ? ` | Đã đọc ${c.read}` : ''}
-                  </span>
-                </div>
-                <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '1.22rem', color: 'var(--ink-primary)' }}>
-                  {cat.title}
-                </strong>
-                <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--ink-secondary)', lineHeight: 1.55 }}>
-                  {cat.tagline}
-                </p>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.84rem', fontWeight: 600, color: 'var(--accent-primary)', marginTop: '0.25rem' }}>
-                  <span>Vào chuyên mục</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </div>
-              </Link>
+              <li key={category.id}>
+                <Link to={`/category/${category.slug}`} className={`category-tile ${styles.indexEntry}`}>
+                  <span className={styles.indexNumber} aria-hidden="true">{String(category.order).padStart(2, '0')}</span>
+                  <div className={styles.indexCopy}>
+                    <h3>{category.title}</h3>
+                    <p>{category.tagline}</p>
+                    <p className={styles.meta}>
+                      <span className={styles.categoryDot} aria-hidden="true" style={{ backgroundColor: category.accentColor }} />
+                      {count.total} bài{count.read > 0 ? ` · Đã đọc ${count.read}` : ''}
+                    </p>
+                  </div>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </section>
 
-      {/* Secondary Archive & Simulation Tools */}
-      <section className="surface-panel" style={{ display: 'grid', gap: '0.85rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600 }}>
-          <FlaskConical size={18} aria-hidden="true" style={{ color: 'var(--accent-primary)' }} />
-          <span>Phòng mô phỏng và Kho lưu trữ phiên bản 1.x</span>
+      <section className={styles.shelf} aria-labelledby="explore-archive">
+        <div className={styles.inlineHeading}>
+          <h2 className={styles.sectionTitle} id="explore-archive">Mô phỏng và kho lưu trữ</h2>
+          <Archive aria-hidden="true" size={20} />
         </div>
-        <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--ink-secondary)' }}>
-          Toàn bộ phòng thí nghiệm mô phỏng trực quan và kho học liệu nền 1.x vẫn được giữ nguyên vẹn để tra cứu khi bạn cần.
-        </p>
-        <div className="chip-row">
-          <Link to="/labs" className="chip">Phòng mô phỏng tương tác (60+)</Link>
-          <Link to="/what-if" className="chip">Kho Nếu như 1.x</Link>
-          <Link to="/timelines" className="chip">Dòng thời gian</Link>
-          <Link to="/maps" className="chip">Bản đồ chuyên đề</Link>
-          <Link to="/graph" className="chip">Đồ thị khái niệm</Link>
-          <Link to="/myths" className="chip">Kho Hiểu lầm 1.x</Link>
-          <Link to="/questions" className="chip">Câu hỏi lớn 1.x</Link>
-          <Link to="/videos" className="chip">Video chọn lọc</Link>
-          <Link to="/paths" className="chip">
-            <Archive size={13} aria-hidden="true" />
-            <span>Kho giáo trình nền 1.x</span>
-          </Link>
-        </div>
+        <ul className={styles.categoryLinks}>
+          {ARCHIVE_LINKS.map(([path, label]) => (
+            <li key={path}><Link to={path} className={styles.textLink}>{label}</Link></li>
+          ))}
+        </ul>
       </section>
     </div>
   );

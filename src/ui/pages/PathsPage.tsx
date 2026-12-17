@@ -10,26 +10,40 @@ export function PathsPage() {
   const [domains, setDomains] = useState<Domain[]>([]);
   const [domainFilter, setDomainFilter] = useState('all');
   const [savedPathIds, setSavedPathIds] = useState<Set<string>>(new Set());
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [offlineNotice, setOfflineNotice] = useState<{ id: string; busy: boolean } | null>(null);
 
   useEffect(() => {
     contentClient.getTaxonomy().then((tax) => {
       setPaths(tax.paths);
       setDomains(tax.domains);
-    });
+    }).catch(() => setLoadFailed(true));
   }, []);
 
   const domainMap = new Map(domains.map((d) => [d.id, d.title]));
   const filtered = domainFilter === 'all' ? paths : paths.filter((p) => p.domainId === domainFilter);
 
   const handleSaveOffline = async (p: LearningPath) => {
-    await downloadOfflinePack({
-      packId: `path:${p.id}`,
-      title: p.title,
-      kind: 'path',
-      domainIds: [p.domainId],
-      assetIds: [],
-    });
-    setSavedPathIds((prev) => new Set([...prev, p.id]));
+    if (offlineNotice?.busy) return;
+    setOfflineNotice({ id: p.id, busy: true });
+    try {
+      const shard = await contentClient.getDomainShard(p.domainId);
+      const ids = new Set(p.lessonIds);
+      const lessons = shard.lessons.filter((lesson) => ids.has(lesson.id));
+      if (lessons.length !== ids.size) throw new Error('Thiếu bài trong lộ trình.');
+      const quizAssets = shard.quizzes.flatMap((quiz) => ids.has(quiz.lessonId) && quiz.assetId ? [quiz.assetId] : []);
+      await downloadOfflinePack({
+        packId: `path:${p.id}`,
+        title: p.title,
+        kind: 'path',
+        domainIds: [p.domainId],
+        assetIds: [...lessons.flatMap((lesson) => [lesson.heroAssetId, ...lesson.visualAssetIds]), ...quizAssets],
+      });
+      setSavedPathIds((prev) => new Set([...prev, p.id]));
+      setOfflineNotice(null);
+    } catch {
+      setOfflineNotice({ id: p.id, busy: false });
+    }
   };
 
   return (
@@ -54,6 +68,7 @@ export function PathsPage() {
         </select>
       </header>
 
+      {loadFailed && <p role="status">Chưa có danh sách lộ trình trên thiết bị. Hãy kết nối mạng rồi mở lại.</p>}
       <div className="grid-2">
         {filtered.map((p) => (
           <article key={p.id} className="surface-panel" style={{ display: 'grid', gap: '0.5rem' }}>
@@ -69,11 +84,12 @@ export function PathsPage() {
                   Mở bài đầu tiên
                 </Link>
               )}
-              <button type="button" className="btn btn-sm" onClick={() => void handleSaveOffline(p)}>
+              <button type="button" className="btn btn-sm" disabled={offlineNotice?.busy} onClick={() => void handleSaveOffline(p)}>
                 <Download size={14} aria-hidden="true" />
-                <span>{savedPathIds.has(p.id) ? 'Đã tải offline' : 'Tải lộ trình'}</span>
+                <span>{savedPathIds.has(p.id) ? 'Đã lưu ngoại tuyến' : offlineNotice?.busy && offlineNotice.id === p.id ? 'Đang tải…' : 'Tải lộ trình'}</span>
               </button>
             </div>
+            {offlineNotice?.id === p.id && !offlineNotice.busy && <p role="status">Chưa lưu đủ nội dung để đọc ngoại tuyến. Thử lại nhé.</p>}
           </article>
         ))}
       </div>

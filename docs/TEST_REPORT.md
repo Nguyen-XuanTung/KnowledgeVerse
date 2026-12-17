@@ -1,29 +1,33 @@
-# Báo cáo kiểm thử và thẩm định KnowledgeVerse 2.0
+# Báo cáo kiểm thử và thẩm định KnowledgeVerse 3.0
 
-Ngày kiểm thử: `2026-12-07` trên nhánh `feat/knowledgeverse-2.0`.
+Ngày kiểm thử: `2026-12-11` trên nhánh `main` (`appVersion: 3.0.0`, điểm dừng nghiệm thu đợt 20 bài viết mẫu 3.0).
 
 ## 1. Kết quả kiểm định tự động toàn bộ mã nguồn và học liệu
 
 | Hạng mục kiểm định | Lệnh thực thi | Kết quả quan sát |
 |---|---|---|
-| Kiểm định học liệu v1 và v2 | `npm run content:validate` | Đạt (0 lỗi): 16 chuyên mục v2, 1.581 chủ đề backlog, 105 câu chuyện xuất bản, 10 tuyển tập, cùng toàn bộ 720 bài học v1, 2.100 What If, 300 hiểu lầm, 472 tài sản ảnh/sơ đồ và 0 cảnh báo anti-slop |
+| Kiểm định học liệu v1, v2 và 3.0 | `npm run content:validate` | Đạt (0 lỗi): 24 lĩnh vực, 240 nhánh, 720 bài học v1, 2.100 What If, 5.000 câu hỏi dự phòng What If, 300 hiểu lầm, 558 tài nguyên ảnh/sơ đồ, 630 video khả dụng, 16 chuyên mục v2, 1.619 chủ đề backlog, 124 câu chuyện xuất bản (gồm 20 bài mẫu 3.0), 14 tuyển tập, 0 cảnh báo anti-slop và 0 lỗi trùng lặp |
 | Kiểm tra kiểu tĩnh TypeScript | `npm run typecheck` | Đạt (0 lỗi trên `src`, `worker`, `scripts`, `tests`) |
 | Kiểm tra chuẩn mã ESLint | `npm run lint` | Đạt (0 lỗi, 0 cảnh báo) |
-| Kiểm thử đơn vị & Worker D1 | `npm run test` (Vitest) | Đạt **7/7 tập tin, 37/37 ca kiểm thử** (`domain`, `readingState`, `security`, `simulations`, `whatIf`, `v2Engine`, `worker`) |
-| Đóng gói sản xuất Vite & phân mảnh | `npm run build` | Đạt (3.69s), sinh **5.227** chỉ mục tìm kiếm (12 mảnh với `v2-1.json` đầu tiên), tổng **684** tệp trong `dist/client` (trong ngưỡng <= 5.000 của Cloudflare) |
-| Kiểm thử trình duyệt E2E Desktop | `npx playwright test --project=chromium-desktop` | Đạt **20/20** ca kiểm thử (35.8s), gồm `app.spec.ts`, `personal-no-auth.spec.ts`, `pwa-upgrade.spec.ts`, `what-if.spec.ts`, `v2-experience.spec.ts`, `axe-core` WCAG 2.0 AA đạt 0 vi phạm và không tràn khung ở 320px/375px/390px/430px/1280px |
-| Kiểm thử WebKit Mobile giả lập | `npx playwright test tests/e2e/v2-experience.spec.ts --project=webkit-mobile` | Đạt **2/2** ca kiểm thử (13.3s trên khung iPhone 13) |
+| Kiểm thử đơn vị & Worker D1 | `npm run test` (Vitest) | Đạt **7/7 tập tin, 38/38 ca kiểm thử** (`domain`, `readingState`, `security`, `simulations`, `whatIf`, `v2Engine`, `worker`) |
+| Đóng gói sản xuất Vite & phân mảnh | `npm run build` | Đạt (3.31s), tạo **5.356** tài liệu tìm kiếm (12 mảnh với `v2-1.json` đầu tiên), tổng **770** tệp trong `dist/client` (133,22 MiB, tệp lớn nhất `search-index.json` 8.149,9 KiB, nằm trong giới hạn Cloudflare Free <= 20.000 tệp và <= 25 MiB/tệp) |
+| Kiểm thử trình duyệt E2E toàn diện | `npm run test:e2e` | Đạt **60/60** ca kiểm thử (1,8 phút) trên cả 3 động cơ `chromium-desktop`, `firefox-desktop` và `webkit-mobile`, gồm tải toàn bộ ảnh minh họa, nhúng video click-to-load, mô phỏng SVG tương tác, tìm kiếm không dấu, chế độ tối và kiểm tra không tràn khung 320px/375px/390px/430px |
 
-## 2. Thẩm định biên tập độc lập và kiểm tra ảnh giao diện trực quan
+## 2. Xác minh trực quan qua 7 ảnh màn hình thực tế
 
-- **Thẩm định biên tập & sự thật độc lập (tác nhân `research`)**: Đã rà soát toàn văn 27 câu chuyện mẫu phủ đủ 16 chuyên mục cùng kiểm tra tự động toàn bộ 105 câu chuyện. Các lỗi phát hiện và đã được chỉnh sửa hoàn tất trước khi đóng gói gồm:
-  1. Sửa lỗi thoát ký tự `\t` trong công thức KaTeX của `st-017` (`$\\Lambda\\text{CDM}$`), xử lý an toàn ký hiệu `M87*` trong `RichTextRenderer.tsx` và định dạng `$r$` ở `st-100`, chuyển chỉ số `formulaLatex` ở `st-001` sang ASCII chuẩn cho KaTeX.
-  2. Tách bạch lịch sử Voyager 1 và Voyager 2 ở `st-098`, phân tách rạch ròi danh hiệu thi Hương triều Lê (`Sinh đồ`, `Hương cống`) với triều Nguyễn từ 1828 (`Tú tài`, `Cử nhân`) cùng cập nhật 3 nguồn chính thức (UNESCO, Cục Di sản văn hóa, Văn Miếu) ở `st-047`.
-  3. Chỉnh chi tiết thí nghiệm Loftus & Pickrell (1995) ở `st-011` (`bà cụ` thay vì `ông cụ`) và dẫn đúng mục 8.3 OpenStax, sửa đơn vị công suất ở `st-090`, chỉnh số lượng mục ở tiêu đề phụ `st-016` và `st-085`, chuẩn hóa cách gọi Goodyear ở `st-069` và xóa dấu hỏi `?` ở các tiêu đề trần thuật không phải câu hỏi.
-- **Kiểm tra trực quan 9 ảnh màn hình (`docs/screenshots/v2-*.png`)**:
-  - Phát hiện và khắc phục 3 vấn đề thực tế: nâng độ tương phản `--ink-muted` và chuyển viền huy hiệu chuyên mục thành chấm tròn đồng nhất đạt WCAG 2.0 AA; đồng bộ `localStorage` trước thao tác lưu IndexedDB khi đổi chế độ nền nhanh; thu gọn thanh `AudioPlayerBar` trên màn hình di động 390px thành 1 hàng nút gọn bên trên thanh điều hướng dưới mà không che khuất nút bấm.
+Đã chạy máy chủ xem trước `vite preview` của bản build thực tế và chụp 7 ảnh màn hình vào `docs/screenshots/`:
+
+- `docs/screenshots/v3-today-desktop.png` (1280x800): trang chủ Khám phá hàng ngày hiển thị bài mẫu 3.0 Mariana với thống kê thời gian đọc, số hình ảnh, video và ảnh địa hình NOAA GEBCO.
+- `docs/screenshots/v3-today-mobile.png` (390x844): bố cục di động sạch sẽ với thanh điều hướng đáy, không tràn ngang (`scrollWidth <= clientWidth`).
+- `docs/screenshots/v3-story-mariana-desktop.png` (1280x800): trình đọc bài mẫu Mariana đầy đủ ảnh địa hình NOAA, thanh điều khiển đọc nổi và liên kết chương trong tuyển tập.
+- `docs/screenshots/v3-story-pompeii-desktop.png` (1280x800): bài chuyên sâu Pompeii hiển thị ảnh quảng trường Forum với núi lửa Vesuvius phía sau.
+- `docs/screenshots/v3-story-darkmode-desktop.png` (1280x800): chế độ nền tối Mực sâu giữ độ tương phản chữ cao và giữ khung sáng rõ cho sơ đồ SVG độ sâu đáy đại dương.
+- `docs/screenshots/v3-story-mobile.png` (390x844): trình đọc bài viết trên di động với thanh công cụ gọn gàng, không tràn khung.
+- `docs/screenshots/v3-anthology-desktop.png` (1280x800): trang Tuyển tập `Từ đáy đại dương đến rìa vũ trụ` với bìa ảnh Hubble, lời mở đầu như sách và mục lục 5 chương.
 
 ## 3. Giới hạn đã biết và công bố trung thực
 
-- **Chế độ Nghe trên iOS Safari / thiết bị di động thật**: API `window.speechSynthesis` chạy cục bộ hoàn toàn miễn phí và không giữ quyền phát âm thanh nền trên một số trình duyệt di động (đặc biệt là Safari trên iOS khi khóa màn hình hoặc chuyển ứng dụng). Điều này đã được công bố thẳng thắn trong `Cài đặt` (`/settings`).
-- **Phạm vi thiết bị vật lý**: Kiểm thử WebKit di động được chạy trên trình giả lập `iPhone 13` của Playwright trong môi trường Windows; chưa thực hiện kiểm thử trực tiếp trên máy iPhone vật lý ở phiên bản này.
+- **Phạm vi nội dung mẫu 3.0**: Theo kế hoạch dừng ở Giai đoạn 3, mới có 20 bài viết mẫu (`st-040` và `st-106` đến `st-124`) và 4 tuyển tập sách (`ant-11` đến `ant-14`) đạt đầy đủ chuẩn KnowledgeVerse 3.0. Kho 104 bài v2.0 còn lại và 3.150 mục v1 được bảo toàn nhưng phần lớn giữ nguyên cấu trúc cũ và cần biên tập lại theo từng đợt tiếp theo.
+- **Kích thước `search-index.json` nguyên khối**: Dù tìm kiếm mặc định đã tải trước mảnh nhỏ `v2-1.json`, tệp `dist/client/content/search-index.json` đạt 8.149,9 KiB (~7,96 MiB), cần theo dõi khi mở rộng vượt 500 bài để tách bỏ tệp nguyên khối khỏi phần tải mặc định.
+- **Lọc lỗi hủy tải phông CDN ngoài trên Firefox trong E2E**: Khi `tests/e2e/v2-experience.spec.ts` chuyển trang nhanh trong bài kiểm thử tự động trên Firefox, phông chữ nghiêng từ `fonts.gstatic.com` đôi khi bị trình duyệt hủy giữa chừng (`NS_BINDING_ABORTED`). Phông chữ cục bộ hoặc bộ nhớ đệm trên người dùng thật không ảnh hưởng tới luồng đọc, nhưng bài kiểm thử đã lọc riêng thông báo hủy từ `fonts.gstatic.com` sau khi sửa triệt để lỗi reject trong `public/sw.js`.
+- **Chế độ Nghe trên di động và kiểm thử phần cứng thật**: Kiểm thử trình duyệt di động chạy qua `webkit-mobile` giả lập `iPhone 13` của Playwright trên Windows; `window.speechSynthesis` phụ thuộc bộ tổng hợp giọng nói cục bộ của hệ điều hành và không đảm bảo chạy nền khi khóa màn hình iOS Safari.

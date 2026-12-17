@@ -1,3 +1,5 @@
+import { waitForReadingProgressWrites } from './readingStateStore.ts';
+
 const STORAGE_CONTENT_VERSION_KEY = 'kv_content_version';
 
 type UpdateListener = (readyVersion: string) => void;
@@ -6,6 +8,12 @@ const listeners = new Set<UpdateListener>();
 let swReg: ServiceWorkerRegistration | null = null;
 let latestReadyVersion: string | null = null;
 let initialized = false;
+let reloading = false;
+let currentVersion = '3.0.0';
+
+function announceWaitingWorker() {
+  if (swReg?.waiting) notify(currentVersion);
+}
 
 function notify(versionLabel: string) {
   latestReadyVersion = versionLabel;
@@ -20,17 +28,17 @@ export async function checkAppUpdate(): Promise<void> {
     const resp = await fetch('/version.json', { cache: 'no-store' });
     if (!resp.ok) return;
     const data = (await resp.json()) as { appVersion?: string; contentVersion?: string };
-    const token = `${data.appVersion ?? '1.1.0'}-${data.contentVersion ?? ''}`;
-    const prev = localStorage.getItem(STORAGE_CONTENT_VERSION_KEY);
-    if (!prev) {
+    currentVersion = data.appVersion ?? currentVersion;
+    const token = `${currentVersion}-${data.contentVersion ?? ''}`;
+    try {
+      const prev = localStorage.getItem(STORAGE_CONTENT_VERSION_KEY);
       localStorage.setItem(STORAGE_CONTENT_VERSION_KEY, token);
-    } else if (prev !== token) {
-      localStorage.setItem(STORAGE_CONTENT_VERSION_KEY, token);
-      notify(data.appVersion ?? '1.1.0');
+      if (prev && prev !== token) notify(currentVersion);
+    } catch {
+      // Browser restrictions must not disable service-worker updates.
     }
-    if (swReg) {
-      await swReg.update().catch(() => {});
-    }
+    await swReg?.update().catch(() => {});
+    announceWaitingWorker();
   } catch {
     // Offline or transient network issue; keep local session untouched
   }
@@ -46,15 +54,13 @@ export function initPwaUpdater(): void {
         .register('/sw.js')
         .then((reg) => {
           swReg = reg;
-          if (reg.waiting) {
-            notify('1.1.0');
-          }
+          announceWaitingWorker();
           reg.addEventListener('updatefound', () => {
             const installing = reg.installing;
             if (!installing) return;
             installing.addEventListener('statechange', () => {
               if (installing.state === 'installed' && navigator.serviceWorker.controller) {
-                notify('1.1.0');
+                announceWaitingWorker();
               }
             });
           });
@@ -83,12 +89,41 @@ export function subscribePwaUpdate(listener: UpdateListener): () => void {
   };
 }
 
-export function applyPwaUpdate(): void {
-  window.dispatchEvent(new Event('kv:flush-progress'));
-  if (swReg?.waiting) {
-    swReg.waiting.postMessage({ type: 'SKIP_WAITING' });
-  }
-  setTimeout(() => {
+function activateWorker(worker: ServiceWorker): Promise<boolean> {
+  return new Promise((resolve) => {
+    const prior = navigator.serviceWorker.controller;
+    const done = (changed: boolean) => {
+      window.clearTimeout(timer);
+      navigator.serviceWorker.removeEventListener('controllerchange', changedController);
+      resolve(changed);
+    };
+    const changedController = () => {
+      if (navigator.serviceWorker.controller && navigator.serviceWorker.controller !== prior) done(true);
+    };
+    const timer = window.setTimeout(() => done(false), 12_000);
+    navigator.serviceWorker.addEventListener('controllerchange', changedController);
+    try {
+      worker.postMessage({ type: 'SKIP_WAITING' });
+    } catch {
+      done(false);
+    }
+  });
+}
+
+export async function applyPwaUpdate(): Promise<void> {
+  if (reloading) return;
+  reloading = true;
+  try {
+    window.dispatchEvent(new Event('kv:flush-progress'));
+    await waitForReadingProgressWrites();
+    await swReg?.update().catch(() => {});
+    // Don't reload into the old shell while an update is still being installed.
+    if (swReg?.installing && !swReg.waiting) return;
+    if (swReg?.waiting && !await activateWorker(swReg.waiting)) return;
     window.location.reload();
-  }, 60);
+  } catch {
+    // Keep this page and pending local work if the flush or update cannot finish.
+  } finally {
+    reloading = false;
+  }
 }

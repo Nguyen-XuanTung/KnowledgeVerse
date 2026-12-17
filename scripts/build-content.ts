@@ -299,11 +299,25 @@ function main() {
     ),
   }));
 
-  // Build KnowledgeVerse 2.0 sharded bundles & search docs
+  // Build KnowledgeVerse 2.0/3.0 sharded bundles & search docs
   const v2 = loadV2Data();
   const publishedV2Stories = v2.stories.filter(
     (s) => s.editorialStatus === 'published' && s.verificationStatus === 'verified',
   );
+  const assetById = new Map(publishedAssets.map((a) => [a.assetId, a]));
+  const videoById = new Map(publishedVideos.map((v) => [v.videoId, v]));
+  const toHeroSummary = (assetId?: string) => {
+    if (!assetId) return undefined;
+    const a = assetById.get(assetId);
+    if (!a) return undefined;
+    return {
+      localPath: a.localPath,
+      altVi: a.altVi,
+      width: a.dimensions.width,
+      height: a.dimensions.height,
+    };
+  };
+
   const v2Dir = path.join(outDir, 'v2');
   const v2SummaryList = publishedV2Stories.map((s) => ({
     id: s.id,
@@ -314,9 +328,14 @@ function main() {
     topics: s.topics,
     searchTags: s.searchTags,
     format: s.format,
+    edition: s.edition ?? '2.0',
+    storytellingMode: s.storytellingMode,
     readingMinutes: s.readingMinutes,
     wordCount: s.wordCount,
     heroAssetId: s.heroAssetId,
+    heroAsset: toHeroSummary(s.heroAssetId),
+    figureCount: s.blocks.filter((b) => b.type === 'figure').length + (s.heroAssetId ? 1 : 0),
+    videoCount: s.blocks.filter((b) => b.type === 'video').length,
     anthologyIds: s.anthologyIds,
     hasSimulation: s.blocks.some((b) => b.type === 'simulation'),
     totalScore: s.review.totalScore,
@@ -324,14 +343,30 @@ function main() {
     legacyOriginId: s.legacyOriginId,
   }));
 
-  writeJson(path.join(v2Dir, 'index.json'), {
-    version: '2.0.0',
-    categories: v2.categories,
-    stories: v2SummaryList,
-    anthologies: v2.anthologies,
+  const v2AnthologiesWithCovers = v2.anthologies.map((a) => {
+    const asset = a.heroAssetId ? assetById.get(a.heroAssetId) : undefined;
+    const cover = toHeroSummary(a.heroAssetId);
+    return {
+      ...a,
+      heroAsset: cover && asset ? {
+        ...cover,
+        attribution: asset.attribution,
+        sourceUrl: asset.sourceUrl,
+        license: asset.license,
+        licenseUrl: asset.licenseUrl,
+        modificationInfo: asset.modificationInfo,
+      } : undefined,
+    };
   });
 
-  writeJson(path.join(v2Dir, 'anthologies.json'), v2.anthologies);
+  writeJson(path.join(v2Dir, 'index.json'), {
+    version: '3.0.0',
+    categories: v2.categories,
+    stories: v2SummaryList,
+    anthologies: v2AnthologiesWithCovers,
+  });
+
+  writeJson(path.join(v2Dir, 'anthologies.json'), v2AnthologiesWithCovers);
 
   for (const cat of v2.categories) {
     const catStories = publishedV2Stories.filter((s) => s.categoryId === cat.id);
@@ -344,8 +379,19 @@ function main() {
   const v2SearchDocs = [
     ...publishedV2Stories.map((s) => {
       const proseSnippet = s.blocks
-        .filter((b) => b.type === 'paragraph' || b.type === 'callout')
+        .filter((b) => b.type === 'paragraph' || b.type === 'callout' || b.type === 'subheading')
         .map((b) => (b as { text: string }).text)
+        .join(' ');
+      const mediaSnippet = s.blocks
+        .map((b) => {
+          if (b.type === 'figure') return b.captionVi;
+          if (b.type === 'video') {
+            const v = videoById.get(b.videoId);
+            return `${b.captionVi} ${v?.titleVi ?? ''} ${v?.channel ?? ''}`;
+          }
+          return '';
+        })
+        .filter(Boolean)
         .join(' ');
       return {
         id: s.id,
@@ -357,7 +403,7 @@ function main() {
         route: `/story/${s.slug}`,
         snippet: s.dek,
         keywords: removeDiacritics(
-          [s.title, s.dek, ...s.topics, ...s.searchTags, proseSnippet.slice(0, 600)].join(' '),
+          [s.title, s.dek, ...s.topics, ...s.searchTags, proseSnippet.slice(0, 900), mediaSnippet].join(' '),
         ),
       };
     }),
@@ -423,12 +469,14 @@ function main() {
     .digest('hex')
     .slice(0, 12);
 
+  const v3FlagshipCount = publishedV2Stories.filter((s) => s.edition === '3.0').length;
   writeJson(path.join(ROOT_DIR, 'public', 'version.json'), {
-    appVersion: '2.0.0',
+    appVersion: '3.0.0',
     contentVersion: contentHash,
     builtAt: new Date().toISOString(),
     stats: {
       v2Stories: publishedV2Stories.length,
+      v3FlagshipStories: v3FlagshipCount,
       v2Anthologies: v2.anthologies.length,
       v2Categories: v2.categories.length,
       v2BacklogTopics: v2.backlog.items.length,

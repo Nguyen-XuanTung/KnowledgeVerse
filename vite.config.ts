@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { pwaBuild } from './scripts/pwa-build.ts';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), pwaBuild()],
   build: {
     outDir: 'dist/client',
     emptyOutDir: true,

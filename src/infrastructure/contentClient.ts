@@ -49,6 +49,17 @@ export interface DomainShard {
   claims?: ClaimRecord[];
 }
 
+export interface LightweightAssetThumb {
+  localPath: string;
+  altVi: string;
+  width: number;
+  height: number;
+  attribution?: string;
+  sourceUrl?: string;
+  license?: string;
+  licenseUrl?: string;
+}
+
 export interface StoryV2Summary {
   id: string;
   slug: string;
@@ -58,9 +69,14 @@ export interface StoryV2Summary {
   topics: string[];
   searchTags: string[];
   format: StoryFormat;
+  edition?: '2.0' | '3.0';
+  storytellingMode?: string;
   readingMinutes: number;
   wordCount: number;
   heroAssetId?: string;
+  heroAsset?: LightweightAssetThumb;
+  figureCount?: number;
+  videoCount?: number;
   anthologyIds: string[];
   hasSimulation: boolean;
   totalScore: number;
@@ -68,11 +84,13 @@ export interface StoryV2Summary {
   legacyOriginId?: string;
 }
 
+export type AnthologyV2WithCover = AnthologyV2 & { heroAsset?: LightweightAssetThumb };
+
 export interface V2IndexBundle {
   version: string;
   categories: CategoryV2[];
   stories: StoryV2Summary[];
-  anthologies: AnthologyV2[];
+  anthologies: AnthologyV2WithCover[];
 }
 
 export interface V2CategoryShard {
@@ -119,18 +137,29 @@ export interface WhatIfGroupShard {
   claims: ClaimRecord[];
 }
 
+export class ContentUnavailableOfflineError extends Error {}
+
+export function isContentUnavailableOffline(error: unknown): boolean {
+  return error instanceof ContentUnavailableOfflineError || (typeof navigator !== 'undefined' && navigator.onLine === false);
+}
+
 const cache = new Map<string, Promise<unknown>>();
 
 function fetchJsonCached<T>(url: string): Promise<T> {
   const existing = cache.get(url);
   if (existing) return existing as Promise<T>;
-  const promise = fetch(url).then((resp) => {
-    if (!resp.ok) {
+  const promise = fetch(url)
+    .then((resp) => {
+      if (resp.status === 503 && resp.headers.get('X-KV-Offline-Miss') === '1') {
+        throw new ContentUnavailableOfflineError('Nội dung chưa có trên thiết bị.');
+      }
+      if (!resp.ok) throw new Error(`Không tải được dữ liệu ${url} (${resp.status})`);
+      return resp.json() as Promise<T>;
+    })
+    .catch((error: unknown) => {
       cache.delete(url);
-      throw new Error(`Không tải được dữ liệu ${url} (${resp.status})`);
-    }
-    return resp.json() as Promise<T>;
-  });
+      throw error;
+    });
   cache.set(url, promise);
   return promise;
 }
@@ -194,8 +223,8 @@ export const contentClient = {
     return fetchJsonCached<V2CategoryShard>(`/content/v2/categories/${categoryId}.json`);
   },
 
-  getV2Anthologies(): Promise<AnthologyV2[]> {
-    return fetchJsonCached<AnthologyV2[]>('/content/v2/anthologies.json');
+  getV2Anthologies(): Promise<AnthologyV2WithCover[]> {
+    return fetchJsonCached<AnthologyV2WithCover[]>('/content/v2/anthologies.json');
   },
 
   async getV2StoryBySlugOrId(

@@ -1,251 +1,225 @@
 import {
-  BookmarkEntrySchema,
-  LessonProgressSchema,
-  SrsCardStateSchema,
-  UserCollectionSchema,
-  UserNoteSchema,
-  UserPreferencesSchema,
-  VideoStateEntrySchema,
-} from '../domain/schemas/user.ts';
-import { parseBoundedJson } from '../domain/security/safeJson.ts';
-import { mergeSyncRecords, type SyncRecord } from '../domain/sync/syncEngine.ts';
-import { clearSyncDirty, exportUserBackup, isSyncDirty, kvDb, saveUserPreferences, setSyncDirtySuppressed } from './db.ts';
+  localIdFor,
+  readSyncValue,
+  SYNC_WRITE_BATCH,
+  SyncReadPageSchema,
+  SyncReplySchema,
+  syncItemKey,
+  type SyncMutation,
+  type SyncReply,
+  type SyncVersion,
+} from '../domain/sync/syncProtocol.ts';
+import { ensureDefaultLocalState, kvDb, profileSyncLockName, SYNC_CONSENT_KEY } from './db.ts';
+import { assertCurrentProfile, requireCurrentSession } from './readingProfile.ts';
+import { ignoreCurrentSyncTransaction, syncTables } from './syncJournal.ts';
 
-const CLOUD_ACTIVE_KEY = 'kv_cloud_active';
+const SYNC_PATH = '/api/v2/sync/items';
+const MAX_WRITE_BATCHES = 6;
 
-function setCloudActive(active: boolean): void {
-  if (typeof window === 'undefined') return;
-  try {
-    if (active) {
-      window.localStorage.setItem(CLOUD_ACTIVE_KEY, '1');
-    } else {
-      window.localStorage.removeItem(CLOUD_ACTIVE_KEY);
-    }
-  } catch {
-    // Ignore storage access errors in restricted modes
+export async function getCloudSyncStatus() {
+  if (!kvDb.accountId) return { enabled: false, conflicts: 0, pending: 0, blocked: 0 };
+  const [enabled, conflicts, pending, blocked] = await Promise.all([
+    kvDb.profileMeta.get(SYNC_CONSENT_KEY), kvDb.syncConflicts.count(), kvDb.syncChanges.count(),
+    kvDb.syncChanges.filter(change => Boolean(change.blocked)).count(),
+  ]);
+  return { enabled: Boolean(enabled), conflicts, pending: pending - blocked, blocked };
+}
+
+export async function setCloudSyncEnabled(enabled: boolean): Promise<void> {
+  if (!enabled) {
+    await kvDb.profileMeta.delete(SYNC_CONSENT_KEY);
+    return;
   }
-}
-
-export function isCloudActive(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    return window.localStorage.getItem(CLOUD_ACTIVE_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-export interface CloudSessionState {
-  cloudConfigured: boolean;
-  authenticated: boolean;
-  user?: { id: string; username: string; displayName: string };
-  csrfToken?: string;
-  message?: string;
-}
-
-export async function fetchCloudSession(): Promise<CloudSessionState> {
-  try {
-    const resp = await fetch('/api/v1/auth/session', { credentials: 'include' });
-    const ct = resp.headers.get('content-type') ?? '';
-    if (!resp.ok || !ct.includes('application/json')) {
-      return {
-        cloudConfigured: false,
-        authenticated: false,
-        message: 'Không kết nối được máy chủ đồng bộ. Dữ liệu vẫn lưu cục bộ.',
-      };
-    }
-    const state = (await resp.json()) as CloudSessionState;
-    setCloudActive(Boolean(state.authenticated));
-    return state;
-  } catch {
-    return {
-      cloudConfigured: false,
-      authenticated: false,
-      message: 'Không kết nối được máy chủ đồng bộ. Dữ liệu vẫn lưu cục bộ.',
-    };
-  }
-}
-
-export async function loginCloudAccount(
-  mode: 'login' | 'register',
-  username: string,
-  password: string,
-  displayName?: string,
-): Promise<CloudSessionState> {
-  const endpoint = mode === 'register' ? '/api/v1/auth/register' : '/api/v1/auth/login';
-  const resp = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify({ username, password, displayName }),
+  const owner = kvDb.accountId;
+  if (!owner || !navigator.locks) throw new Error('Hãy mở hồ sơ tài khoản để đồng bộ.');
+  await navigator.locks.request(profileSyncLockName(owner), { ifAvailable: true }, async lock => {
+    if (!lock) throw new Error('Hồ sơ này đang xử lý dữ liệu. Hãy thử lại sau.');
+    const { user } = await requireCurrentSession();
+    assertCurrentProfile(user.id);
+    await kvDb.profileMeta.put({ key: SYNC_CONSENT_KEY });
   });
-  const data = (await resp.json()) as {
-    error?: string;
-    user?: { id: string; username: string; displayName: string };
-    csrfToken?: string;
-  };
-  if (!resp.ok) {
-    throw new Error(data.error ?? `Lỗi xác thực (${resp.status})`);
-  }
-  setCloudActive(true);
-  return {
-    cloudConfigured: true,
-    authenticated: true,
-    user: data.user,
-    csrfToken: data.csrfToken,
-  };
 }
 
-export async function logoutCloudAccount(): Promise<void> {
-  setCloudActive(false);
-  await fetch('/api/v1/auth/logout', { method: 'POST', credentials: 'include' });
+export async function exportSyncConflicts() {
+  if (!kvDb.accountId) throw new Error('Chỉ hồ sơ tài khoản có bản xung đột.');
+  assertCurrentProfile(kvDb.accountId);
+  return kvDb.syncConflicts.toArray();
 }
 
-export async function runCloudDeltaSync(csrfToken: string): Promise<{ pushed: number; pulled: number }> {
-  const bundle = await exportUserBackup();
-  const localRecords: SyncRecord[] = [
-    {
-      itemKey: 'prefs:user',
-      itemType: 'preferences',
-      payloadJson: JSON.stringify(bundle.preferences),
-      updatedAt: bundle.preferences.updatedAt,
-      deleted: false,
-    },
-    ...bundle.progress.map((p) => ({
-      itemKey: `prog:${p.lessonId}`,
-      itemType: 'progress' as const,
-      payloadJson: JSON.stringify(p),
-      updatedAt: p.updatedAt,
-      deleted: false,
-    })),
-    ...bundle.srsCards.map((c) => ({
-      itemKey: `srs:${c.questionId}`,
-      itemType: 'srs' as const,
-      payloadJson: JSON.stringify(c),
-      updatedAt: c.lastReviewedAt,
-      deleted: false,
-    })),
-    ...bundle.notes.map((n) => ({
-      itemKey: `note:${n.id}`,
-      itemType: 'note' as const,
-      payloadJson: JSON.stringify(n),
-      updatedAt: n.updatedAt,
-      deleted: false,
-    })),
-    ...bundle.collections.map((col) => ({
-      itemKey: `col:${col.id}`,
-      itemType: 'collection' as const,
-      payloadJson: JSON.stringify(col),
-      updatedAt: col.updatedAt,
-      deleted: false,
-    })),
-    ...bundle.bookmarks.map((b) => ({
-      itemKey: `bm:${b.kind}:${b.id}`,
-      itemType: 'bookmark' as const,
-      payloadJson: JSON.stringify(b),
-      updatedAt: b.updatedAt,
-      deleted: false,
-    })),
-    ...(await kvDb.videoStates.toArray()).map((vs) => ({
-      itemKey: `vs:${vs.videoId}`,
-      itemType: 'video_state' as const,
-      payloadJson: JSON.stringify(vs),
-      updatedAt: vs.updatedAt,
-      deleted: false,
-    })),
-  ];
+function inSyncTransaction<T>(fn: () => Promise<T>): Promise<T> {
+  return kvDb.transaction(
+    'rw',
+    [...Object.values(syncTables), 'syncChanges', 'syncOutbox', 'syncVersions', 'syncConflicts'],
+    fn,
+  );
+}
 
-  const getResp = await fetch('/api/v1/sync/items', { credentials: 'include' });
-  if (!getResp.ok) throw new Error('Không thể tải dữ liệu đồng bộ từ máy chủ.');
-  const { items: remoteRecords } = (await getResp.json()) as { items: SyncRecord[] };
-
-  const merged = mergeSyncRecords(localRecords, remoteRecords);
-
-  setSyncDirtySuppressed(true);
-  try {
-    // Apply remote-newer records locally with strict schema validation
-    for (const item of merged) {
-      if (item.deleted) continue;
-      const raw = parseBoundedJson(item.payloadJson, {
-        maxBytes: 16_384,
-        maxDepth: 6,
-        maxKeys: 1000,
-        maxArrayLength: 2000,
-      });
-      if (item.itemType === 'preferences') {
-        const valid = UserPreferencesSchema.safeParse(raw);
-        if (valid.success) await saveUserPreferences(valid.data);
-      } else if (item.itemType === 'progress') {
-        const valid = LessonProgressSchema.safeParse(raw);
-        if (valid.success) await kvDb.progress.put(valid.data);
-      } else if (item.itemType === 'srs') {
-        const valid = SrsCardStateSchema.safeParse(raw);
-        if (valid.success) await kvDb.srsCards.put(valid.data);
-      } else if (item.itemType === 'note') {
-        const valid = UserNoteSchema.safeParse(raw);
-        if (valid.success) await kvDb.notes.put(valid.data);
-      } else if (item.itemType === 'collection') {
-        const valid = UserCollectionSchema.safeParse(raw);
-        if (valid.success) await kvDb.collections.put(valid.data);
-      } else if (item.itemType === 'bookmark') {
-        const valid = BookmarkEntrySchema.safeParse(raw);
-        if (valid.success) await kvDb.bookmarks.put(valid.data);
-      } else if (item.itemType === 'video_state') {
-        const valid = VideoStateEntrySchema.safeParse(raw);
-        if (valid.success) await kvDb.videoStates.put(valid.data);
+async function prepareBatch(): Promise<SyncMutation[]> {
+  return inSyncTransaction(async () => {
+    const queued = await kvDb.syncOutbox.limit(SYNC_WRITE_BATCH).toArray();
+    if (queued.length) return queued;
+    const intents = await kvDb.syncChanges.filter(change => !change.blocked).limit(SYNC_WRITE_BATCH).toArray();
+    const items: SyncMutation[] = [];
+    for (const intent of intents) {
+      const id = localIdFor(intent);
+      const row = await kvDb.table<object>(syncTables[intent.itemType]).get(id);
+      const deleted = !row || syncItemKey(intent.itemType, id, row) !== intent.itemKey;
+      const item: SyncMutation = {
+        ...intent,
+        deleted,
+        payloadJson: deleted ? 'null' : JSON.stringify(row),
+        baseRevision: (await kvDb.syncVersions.get(intent.itemKey))?.revision ?? 0,
+      };
+      try {
+        readSyncValue(item);
+        items.push(item);
+      } catch {
+        // Keep the row and its intent local. A subsequent edit can make it syncable.
+        await kvDb.syncChanges.put({ ...intent, blocked: true });
       }
     }
-  } finally {
-    setSyncDirtySuppressed(false);
-  }
-
-  // Push local records in chunks of 100
-  for (let i = 0; i < merged.length; i += 100) {
-    const chunk = merged.slice(i, i + 100);
-    const postResp = await fetch('/api/v1/sync/items', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRF-Token': csrfToken,
-      },
-      credentials: 'include',
-      body: JSON.stringify({ items: chunk }),
-    });
-    if (!postResp.ok) throw new Error('Đồng bộ lên máy chủ thất bại.');
-  }
-
-  clearSyncDirty();
-  return { pushed: merged.length, pulled: remoteRecords.length };
+    await kvDb.syncOutbox.bulkPut(items);
+    return items;
+  });
 }
 
-let autoSyncInFlight: Promise<boolean> | null = null;
+async function applyVersion(item: SyncVersion): Promise<void> {
+  const id = localIdFor(item);
+  const value = readSyncValue(item);
+  const table = kvDb.table(syncTables[item.itemType]);
+  if (value) await table.put(value);
+  else await table.delete(id);
+  await kvDb.syncVersions.put({ itemKey: item.itemKey, revision: item.revision });
+}
+
+async function acknowledge(batch: SyncMutation[], results: SyncReply[]): Promise<number> {
+  if (batch.length !== results.length) throw new Error('Máy chủ chưa xác nhận đủ các thay đổi.');
+  const byId = new Map(results.map(result => [result.mutationId, result]));
+  return inSyncTransaction(async () => {
+    ignoreCurrentSyncTransaction();
+    let pushed = 0;
+    for (const op of batch) {
+      const ack = byId.get(op.mutationId);
+      const current = ack?.current;
+      if (!ack || !current || current.itemKey !== op.itemKey || current.itemType !== op.itemType ||
+          current.revision < op.baseRevision) throw new Error('Phản hồi đồng bộ không khớp với dữ liệu đã gửi.');
+      const stored = await kvDb.syncOutbox.get(op.itemKey);
+      if (stored?.mutationId !== op.mutationId) throw new Error('Yêu cầu đồng bộ đã thay đổi.');
+      const latest = await kvDb.syncChanges.get(op.itemKey);
+      const exactIntent = latest?.mutationId === op.mutationId;
+      if (ack.acceptedRevision !== null) {
+        if (ack.acceptedRevision !== op.baseRevision + 1 || current.revision < ack.acceptedRevision) {
+          throw new Error('Máy chủ trả về phiên bản không hợp lệ.');
+        }
+        pushed += 1;
+        if (exactIntent) {
+          await applyVersion(current);
+          await kvDb.syncChanges.delete(op.itemKey);
+        } else {
+          // This upload is an ancestor of the edit still on screen, even if
+          // another device wrote again before a retry reached the server.
+          await kvDb.syncVersions.put({ itemKey: op.itemKey, revision: ack.acceptedRevision });
+        }
+      } else if (exactIntent) {
+        if (op.deleted && !current.deleted) {
+          // The user asked to remove the item. Retry on the observed version.
+          await kvDb.syncVersions.put({ itemKey: op.itemKey, revision: current.revision });
+          await kvDb.syncChanges.put({ ...latest, mutationId: crypto.randomUUID() });
+        } else {
+          const localValue = readSyncValue(op);
+          const remoteValue = readSyncValue(current);
+          if (localValue && JSON.stringify(localValue) !== JSON.stringify(remoteValue)) {
+            await kvDb.syncConflicts.put({ mutationId: op.mutationId, local: op, remote: current });
+          }
+          await applyVersion(current);
+          await kvDb.syncChanges.delete(op.itemKey);
+        }
+      }
+      await kvDb.syncOutbox.delete(op.itemKey);
+    }
+    return pushed;
+  });
+}
+
+async function applyPage(items: SyncVersion[]): Promise<number> {
+  return inSyncTransaction(async () => {
+    ignoreCurrentSyncTransaction();
+    let pulled = 0;
+    for (const item of items) {
+      const known = await kvDb.syncVersions.get(item.itemKey);
+      if ((known?.revision ?? 0) >= item.revision || await kvDb.syncChanges.get(item.itemKey)) continue;
+      await applyVersion(item);
+      pulled += 1;
+    }
+    return pulled;
+  });
+}
+
+export async function runCloudDeltaSync(): Promise<{ pushed: number; pulled: number; pending: number; conflicts: number }> {
+  const ownerId = kvDb.accountId;
+  if (!ownerId || !navigator.locks) throw new Error('Hãy mở hồ sơ tài khoản để đồng bộ.');
+  return navigator.locks.request(profileSyncLockName(ownerId), { ifAvailable: true }, async lock => {
+    if (!lock) throw new Error('Đồng bộ đang chạy ở một thẻ khác.');
+    const assertOwner = async () => {
+      assertCurrentProfile(ownerId);
+      if (!await kvDb.profileMeta.get(SYNC_CONSENT_KEY)) throw new Error('Hồ sơ chưa bật đồng bộ.');
+    };
+    await assertOwner();
+    const session = await requireCurrentSession();
+    await ensureDefaultLocalState();
+    const headers = { 'X-CSRF-Token': session.csrfToken };
+    let pushed = 0;
+    let pulled = 0;
+    for (let i = 0; i < MAX_WRITE_BATCHES; i++) {
+      const items = await prepareBatch();
+      if (!items.length) {
+        if ((await getCloudSyncStatus()).pending) continue;
+        break;
+      }
+      await assertOwner();
+      const response = await fetch(SYNC_PATH, {
+        method: 'POST', credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(15_000),
+        headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ items }),
+      }).catch(() => undefined);
+      if (!response?.ok) throw new Error('Chưa gửi được thay đổi. Bản trên thiết bị vẫn được giữ để thử lại.');
+      const reply = SyncReplySchema.parse(await response.json());
+      if (reply.userId !== ownerId) throw new Error('Tài khoản trả về không khớp hồ sơ này.');
+      await assertOwner();
+      pushed += await acknowledge(items, reply.results);
+    }
+    let after = '';
+    const cursors = new Set<string>();
+    for (;;) {
+      await assertOwner();
+      const response = await fetch(`${SYNC_PATH}?after=${encodeURIComponent(after)}`, {
+        credentials: 'same-origin', cache: 'no-store', headers, signal: AbortSignal.timeout(15_000),
+      }).catch(() => undefined);
+      if (!response?.ok) throw new Error('Chưa nhận được thay đổi từ tài khoản. Hãy thử lại.');
+      const page = SyncReadPageSchema.parse(await response.json());
+      if (page.userId !== ownerId || (page.nextAfter !== null && (
+        cursors.has(page.nextAfter) || page.nextAfter !== page.items.at(-1)?.itemKey
+      ))) {
+        throw new Error('Không xác nhận được hồ sơ hoặc trang dữ liệu từ máy chủ.');
+      }
+      await assertOwner();
+      pulled += await applyPage(page.items);
+      if (page.nextAfter === null) break;
+      cursors.add(page.nextAfter);
+      after = page.nextAfter;
+    }
+    const { pending, conflicts } = await getCloudSyncStatus();
+    return { pushed, pulled, pending, conflicts };
+  });
+}
 
 export async function tryAutoCloudSync(forcePull = false): Promise<boolean> {
-  if (!isCloudActive()) {
+  if (!kvDb.accountId || navigator.onLine === false) return false;
+  try {
+    const state = await getCloudSyncStatus();
+    if (!state.enabled || (!forcePull && !state.pending)) return false;
+    await runCloudDeltaSync();
+    return true;
+  } catch {
     return false;
   }
-  if (typeof navigator !== 'undefined' && !navigator.onLine) {
-    return false;
-  }
-  if (autoSyncInFlight) {
-    return autoSyncInFlight;
-  }
-  autoSyncInFlight = (async () => {
-    try {
-      const session = await fetchCloudSession();
-      if (!session.cloudConfigured || !session.authenticated || !session.csrfToken) {
-        return false;
-      }
-      if (!forcePull && !isSyncDirty()) {
-        return false;
-      }
-      await runCloudDeltaSync(session.csrfToken);
-      return true;
-    } catch {
-      return false;
-    } finally {
-      autoSyncInFlight = null;
-    }
-  })();
-  return autoSyncInFlight;
 }

@@ -14,9 +14,8 @@ import {
   Minimize2,
   RotateCcw,
   Trash2,
-  Type,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { resolveReadingStatus } from '../../domain/reading/readingStateEngine.ts';
 import type {
@@ -27,23 +26,42 @@ import type {
   StoryV2,
   UserNote,
   UserPreferences,
+  VideoRecord,
 } from '../../domain/schemas/index.ts';
 import { audioEngine } from '../../infrastructure/audioEngine.ts';
-import { contentClient, type StoryV2Summary } from '../../infrastructure/contentClient.ts';
-import { DEFAULT_PREFERENCES, ensureDefaultLocalState, getUserPreferences, kvDb, saveUserPreferences } from '../../infrastructure/db.ts';
-import { downloadV2StoryOffline } from '../../infrastructure/offlineManager.ts';
+import { contentClient, isContentUnavailableOffline, type StoryV2Summary } from '../../infrastructure/contentClient.ts';
+import { DEFAULT_PREFERENCES, getUserPreferences, kvDb, saveUserPreferences } from '../../infrastructure/db.ts';
+import { downloadV2StoryOffline, isOfflinePackAvailable } from '../../infrastructure/offlineManager.ts';
 import { markReadManual, markUnreadManual, saveReadingProgress, toggleContentReadAgain } from '../../infrastructure/readingStateStore.ts';
-import { SIMULATION_CATALOG } from '../../simulations/catalog.ts';
 import { FigureLightbox } from '../components/FigureLightbox.tsx';
+import { PrivacyVideoPlayer } from '../components/PrivacyVideoPlayer.tsx';
 import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
-import { DisplayLatex, RichTextRenderer } from '../components/RichTextRenderer.tsx';
-import { SimulationStage } from '../components/SimulationStage.tsx';
+import { RichTextRenderer } from '../components/RichTextRenderer.tsx';
+import { StoryDeeperNote, StorySimulation } from '../components/StoryExtras.tsx';
 import { formatLabelVi } from '../components/storyLabels.ts';
 import { StoryCard } from '../components/StoryCard.tsx';
+import './story-reader.css';
+
+async function readLocalStoryData(storyId: string) {
+  const userPrefs = await getUserPreferences();
+  const [progRow, bmRow, packRow, storyNotes] = await Promise.all([
+    kvDb.progress.get(storyId),
+    kvDb.bookmarks.get(storyId),
+    kvDb.offlinePacks.get(`story:${storyId}`),
+    kvDb.notes.where('lessonId').equals(storyId).toArray(),
+  ]);
+  return { userPrefs, progRow, bmRow, packRow, storyNotes };
+}
 
 export function StoryReaderPage() {
   const { slugOrId } = useParams<{ slugOrId: string }>();
+  // A chapter change must flush the old article before the new reader starts tracking.
+  return slugOrId ? <StoryReader key={slugOrId} slugOrId={slugOrId} /> : null;
+}
+
+function StoryReader({ slugOrId }: { slugOrId: string }) {
   const [searchParams] = useSearchParams();
+  const resumeRequested = searchParams.get('resume') === '1';
   const requestedAnthologySlug = searchParams.get('anthology');
 
   const [story, setStory] = useState<StoryV2 | null>(null);
@@ -52,6 +70,7 @@ export function StoryReaderPage() {
   const [allStories, setAllStories] = useState<StoryV2Summary[]>([]);
   const [anthologies, setAnthologies] = useState<AnthologyV2[]>([]);
   const [assetsById, setAssetsById] = useState<Map<string, AssetRecord>>(new Map());
+  const [videosById, setVideosById] = useState<Map<string, VideoRecord>>(new Map());
   const [progress, setProgress] = useState<LessonProgress | undefined>(undefined);
   const [notes, setNotes] = useState<UserNote[]>([]);
   const [prefs, setPrefs] = useState<UserPreferences>(DEFAULT_PREFERENCES);
@@ -59,8 +78,12 @@ export function StoryReaderPage() {
   const [bookmarked, setBookmarked] = useState(false);
   const [offlineSaved, setOfflineSaved] = useState(false);
   const [offlineBusy, setOfflineBusy] = useState(false);
-  const [aaOpen, setAaOpen] = useState(false);
-  const [tocOpen, setTocOpen] = useState(false);
+  const [offlineFailed, setOfflineFailed] = useState(false);
+  const [resumePosition, setResumePosition] = useState(0);
+  const [progressFailed, setProgressFailed] = useState(false);
+  const [storageAvailable, setStorageAvailable] = useState(true);
+  const [panel, setPanel] = useState<'aa' | 'toc' | null>(null);
+  const [retry, setRetry] = useState(0);
   const [zenMode, setZenMode] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
 
@@ -73,13 +96,42 @@ export function StoryReaderPage() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const proseRef = useRef<HTMLDivElement | null>(null);
-  const maxScrollRef = useRef(0);
-  const lastSavedAtRef = useRef(Date.now());
-  const prefsRef = useRef(prefs);
-  prefsRef.current = prefs;
+  const articleRef = useRef<HTMLElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  const restoring = useRef<{ ratio: number; height: number } | null>(null);
+  const jumpToPosition = useCallback((ratio: number) => {
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    restoring.current = ratio > 0 ? { ratio, height } : null;
+    window.scrollTo({ top: height * ratio, behavior: 'instant' });
+  }, []);
 
-  const simById = useMemo(() => new Map(SIMULATION_CATALOG.map((s) => [s.id, s])), []);
+  const maxScrollRef = useRef(0);
+  const pendingSave = useRef<number | undefined>(undefined);
+
+  const cancelPendingSave = () => {
+    window.clearTimeout(pendingSave.current);
+    pendingSave.current = undefined;
+  };
+
+  useEffect(() => {
+    if (!panel) return;
+    const closeOutside = (event: Event) => {
+      if (!toolbarRef.current?.contains(event.target as Node)) setPanel(null);
+    };
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      toolbarRef.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus();
+      setPanel(null);
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    document.addEventListener('keydown', onEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+      document.removeEventListener('keydown', onEscape);
+    };
+  }, [panel]);
 
   useEffect(() => {
     return () => {
@@ -90,7 +142,6 @@ export function StoryReaderPage() {
   useEffect(() => {
     let active = true;
     const load = async () => {
-      if (!slugOrId) return;
       setLoading(true);
       setErrorMsg(null);
       setSelectedSnippet('');
@@ -98,12 +149,10 @@ export function StoryReaderPage() {
       maxScrollRef.current = 0;
 
       try {
-        await ensureDefaultLocalState();
-        const [loaded, v2Idx, registries, userPrefs] = await Promise.all([
+        const [loaded, v2Idx, registries] = await Promise.all([
           contentClient.getV2StoryBySlugOrId(slugOrId),
           contentClient.getV2Index(),
           contentClient.getRegistries(),
-          getUserPreferences(),
         ]);
         if (!active) return;
 
@@ -120,21 +169,24 @@ export function StoryReaderPage() {
         setAllStories(v2Idx.stories);
         setAnthologies(v2Idx.anthologies);
         setAssetsById(new Map(registries.assets.map((a) => [a.assetId, a])));
-        setPrefs(userPrefs);
+        setVideosById(new Map(registries.videos.map((v) => [v.videoId, v])));
 
-        const [progRow, bmRow, packRow, storyNotes] = await Promise.all([
-          kvDb.progress.get(st.id),
-          kvDb.bookmarks.get(st.id),
-          kvDb.offlinePacks.get(`story:${st.id}`),
-          kvDb.notes.where('lessonId').equals(st.id).toArray(),
-        ]);
+        // A storage restriction must not turn a readable article into a load error.
+        const local = await readLocalStoryData(st.id).catch(() => null);
         if (!active) return;
+        if (!local) {
+          setStorageAvailable(false);
+          return;
+        }
+        const { userPrefs, progRow, bmRow, packRow, storyNotes } = local;
+        setPrefs(userPrefs);
         setProgress(progRow);
         setBookmarked(Boolean(bmRow));
-        setOfflineSaved(Boolean(packRow));
+        const hasCopies = await isOfflinePackAvailable(packRow);
+        if (!active) return;
+        setOfflineSaved(hasCopies);
         setNotes(storyNotes.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)));
 
-        maxScrollRef.current = progRow?.scrollRatio ?? 0;
         const openedProg = await saveReadingProgress({
           contentId: st.id,
           contentType: 'story',
@@ -143,10 +195,21 @@ export function StoryReaderPage() {
           deltaActiveSeconds: 1,
           contentRevision: st.version,
           autoMarkRead: userPrefs.autoMarkRead,
-        });
-        if (active) setProgress(openedProg);
-      } catch (err) {
-        if (active) setErrorMsg(err instanceof Error ? err.message : 'Không tải được câu chuyện.');
+        }).catch(() => null);
+        if (active && !openedProg) {
+          setStorageAvailable(false);
+          setProgressFailed(true);
+        }
+        if (active && openedProg) {
+          setProgress(openedProg);
+          maxScrollRef.current = openedProg.scrollRatio;
+          if (resolveReadingStatus(openedProg) === 'in_progress') setResumePosition(openedProg.scrollRatio);
+        }
+      } catch (error) {
+        if (active) setErrorMsg(isContentUnavailableOffline(error)
+          ? 'Bài này chưa có trên thiết bị. Kết nối mạng để mở và lưu ngoại tuyến.'
+          : 'Chưa thể mở bài viết. Hãy kiểm tra kết nối và thử lại.');
+
       } finally {
         if (active) setLoading(false);
       }
@@ -155,45 +218,97 @@ export function StoryReaderPage() {
     return () => {
       active = false;
     };
-  }, [slugOrId]);
+  }, [slugOrId, retry]);
 
-  useEffect(() => {
-    if (!story) return;
-    let timer: ReturnType<typeof setTimeout> | null = null;
+  useLayoutEffect(() => {
+    if (!story || loading || errorMsg) return;
+    const pathname = window.location.pathname;
+    const anchor = document.getElementById(window.location.hash.slice(1));
+    if (anchor) anchor.scrollIntoView({ behavior: 'instant' });
+    else if (resumeRequested && resumePosition > 0 && resumePosition < 1) jumpToPosition(resumePosition);
+    else jumpToPosition(0);
+
+    let active = true;
+    let lastSaved = Date.now();
+    const flush = () => {
+      if (pendingSave.current === undefined) return;
+      cancelPendingSave();
+      const now = Date.now();
+      const seconds = Math.max(1, Math.round((now - lastSaved) / 1000));
+      lastSaved = now;
+      void saveReadingProgress({
+        contentId: story.id,
+        contentType: 'story',
+        layer: 'quick',
+        scrollRatio: maxScrollRef.current,
+        deltaActiveSeconds: Math.min(seconds, 60),
+        contentRevision: story.version,
+        autoMarkRead: prefs.autoMarkRead,
+      }).then((next) => {
+        if (active) {
+          setProgress(next);
+          setProgressFailed(false);
+        }
+      }).catch(() => {
+        if (active) setProgressFailed(true);
+      });
+    };
+
     const onScroll = () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = docHeight > 40 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 1;
+      // A lazy route can collapse the outgoing article before navigation completes.
+      if (window.location.pathname !== pathname || !articleRef.current?.offsetHeight) return;
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      if (distance <= 0) return;
+      const ratio = Math.min(1, Math.max(0, window.scrollY / distance));
       setScrollPct(Math.round(ratio * 100));
-      if (ratio > maxScrollRef.current) {
-        maxScrollRef.current = ratio;
-      }
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(() => {
-        const now = Date.now();
-        const deltaSec = Math.max(1, Math.round((now - lastSavedAtRef.current) / 1000));
-        lastSavedAtRef.current = now;
-        void saveReadingProgress({
-          contentId: story.id,
-          contentType: 'story',
-          layer: 'quick',
-          scrollRatio: maxScrollRef.current,
-          deltaActiveSeconds: Math.min(deltaSec, 60),
-          contentRevision: story.version,
-          autoMarkRead: prefsRef.current.autoMarkRead,
-        }).then(setProgress);
-      }, 650);
+      if (!storageAvailable) return;
+      const target = restoring.current;
+      if (target && (target.height !== distance || Math.abs(target.ratio - ratio) < 0.001)) return;
+      restoring.current = null;
+      maxScrollRef.current = Math.max(maxScrollRef.current, ratio);
+      cancelPendingSave();
+      pendingSave.current = window.setTimeout(flush, 650);
+    };
+    const onVisibility = () => {
+      if (document.hidden) flush();
+      else lastSaved = Date.now();
     };
 
+    // Fonts and simulations can settle after the first frame. Never pull the reader
+    // back to a saved percentage once they have started navigating themselves.
+    const release = () => { restoring.current = null; };
+    const resize = new ResizeObserver(() => {
+      const target = restoring.current;
+      if (target && target.height !== document.documentElement.scrollHeight - window.innerHeight) {
+        jumpToPosition(target.ratio);
+      }
+    });
+    if (articleRef.current) resize.observe(articleRef.current);
+    window.addEventListener('pointerdown', release);
+    window.addEventListener('keydown', release);
+    window.addEventListener('wheel', release, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('kv:flush-progress', flush);
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      active = false;
+      resize.disconnect();
+      window.removeEventListener('pointerdown', release);
+      window.removeEventListener('keydown', release);
+      window.removeEventListener('wheel', release);
       window.removeEventListener('scroll', onScroll);
-      if (timer) clearTimeout(timer);
+      window.removeEventListener('kv:flush-progress', flush);
+      window.removeEventListener('pagehide', flush);
+      document.removeEventListener('visibilitychange', onVisibility);
+      flush();
     };
-  }, [story]);
+  }, [story, loading, errorMsg, resumeRequested, resumePosition, prefs.autoMarkRead, jumpToPosition, storageAvailable]);
 
   const applyReaderPatch = useCallback(async (patch: Partial<UserPreferences>) => {
-    const next = await saveUserPreferences(patch);
-    setPrefs(next);
+    const next = storageAvailable ? await saveUserPreferences(patch).catch(() => null) : null;
+    if (next) setPrefs(next);
+    else setPrefs((current) => ({ ...current, ...patch }));
     if (patch.theme) {
       document.documentElement.setAttribute('data-theme', patch.theme === 'system' ? 'light' : patch.theme);
       if (patch.theme === 'paper') document.documentElement.setAttribute('data-reader-surface', 'sepia');
@@ -212,16 +327,18 @@ export function StoryReaderPage() {
     if (patch.readerWidth) {
       document.documentElement.setAttribute('data-reader-width', patch.readerWidth);
     }
-  }, []);
+  }, [storageAvailable]);
 
   const handleToggleZen = () => {
     const next = !zenMode;
+    setPanel(null);
     setZenMode(next);
     if (next) document.documentElement.setAttribute('data-zen-mode', 'true');
     else document.documentElement.removeAttribute('data-zen-mode');
   };
 
   const handleSelectionCapture = () => {
+    if (!storageAvailable) return;
     const sel = window.getSelection();
     const raw = sel?.toString().replace(/\s+/g, ' ').trim() ?? '';
     if (raw.length >= 6 && raw.length <= 500) {
@@ -233,7 +350,7 @@ export function StoryReaderPage() {
     if (!story) return;
     const now = new Date().toISOString();
     const entry: UserNote = {
-      id: `note-${Date.now()}`,
+      id: `note-${crypto.randomUUID()}`,
       lessonId: story.id,
       ...(highlightText ? { highlightText } : {}),
       noteText: noteText.trim() || 'Đoạn đánh dấu nổi bật',
@@ -312,6 +429,11 @@ export function StoryReaderPage() {
       <div className="surface-panel" style={{ display: 'grid', gap: '0.75rem' }}>
         <h1 className="page-title">{errorMsg ? 'Lỗi tải bài viết' : 'Không tìm thấy câu chuyện'}</h1>
         <p style={{ margin: 0, color: 'var(--ink-secondary)' }}>{errorMsg ?? 'Đường dẫn câu chuyện chưa tồn tại.'}</p>
+        {errorMsg && (
+          <button type="button" className="btn btn-sm btn-primary" style={{ width: 'fit-content' }} onClick={() => setRetry((n) => n + 1)}>
+            Thử lại
+          </button>
+        )}
         <Link to="/" className="btn btn-sm" style={{ width: 'fit-content' }}>
           Quay về Trang chủ
         </Link>
@@ -319,42 +441,36 @@ export function StoryReaderPage() {
     );
   }
 
-  const heroAsset = story.heroAssetId ? assetsById.get(story.heroAssetId) : undefined;
+  const heroAssetRaw = story.heroAssetId ? assetsById.get(story.heroAssetId) : undefined;
+  const heroAsset = heroAssetRaw && story.heroCaptionVi ? { ...heroAssetRaw, captionVi: story.heroCaptionVi } : heroAssetRaw;
   const isRead = resolveReadingStatus(progress) === 'read';
+  const canResume = progress && resolveReadingStatus(progress) === 'in_progress' && progress.scrollRatio > 0 && progress.scrollRatio < 1;
+  const offlineLabel = offlineBusy ? 'Đang tải...' : offlineFailed ? 'Tải lại' : offlineSaved ? 'Đã lưu ngoại tuyến' : 'Lưu ngoại tuyến';
   const resolvedTheme = prefs.theme === 'paper' || prefs.readerSurface === 'sepia' ? 'paper' : prefs.theme === 'dark' ? 'dark' : 'light';
 
   return (
-    <article className="reader-shell" style={{ display: 'grid', gap: '1.25rem' }}>
+    <article ref={articleRef} className="reader-shell story-reader">
       <div className="reading-progress-bar" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
 
       {/* Compact Sticky Reader Toolbar */}
-      <div className="reader-toolbar-sticky" role="toolbar" aria-label="Công cụ trình đọc">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-          {category && (
-            <Link to={`/category/${category.slug}`} className="btn btn-sm btn-ghost">
-              <ArrowLeft size={15} aria-hidden="true" />
-              <span>{category.shortLabel}</span>
-            </Link>
-          )}
+      <div ref={toolbarRef} className="reader-toolbar-sticky">
+        <div className="story-actions" role="group" aria-label="Công cụ trình đọc">
           <button
             type="button"
             className="btn btn-sm btn-primary"
+            aria-label="Nghe"
             onClick={() => void audioEngine.playStory(story)}
           >
             <Headphones size={15} aria-hidden="true" />
             <span>Nghe</span>
           </button>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
           <button
             type="button"
             className="btn btn-sm"
-            aria-expanded={aaOpen}
+            aria-expanded={panel === 'aa'}
             aria-label="Cài đặt chữ và nền đọc Aa"
-            onClick={() => setAaOpen((o) => !o)}
+            onClick={() => setPanel(panel === 'aa' ? null : 'aa')}
           >
-            <Type size={15} aria-hidden="true" />
             <span>Aa</span>
           </button>
 
@@ -362,18 +478,23 @@ export function StoryReaderPage() {
             <button
               type="button"
               className="btn btn-sm"
-              aria-expanded={tocOpen}
-              onClick={() => setTocOpen((o) => !o)}
+              aria-label="Mục lục"
+              title="Mục lục"
+              aria-expanded={panel === 'toc'}
+              onClick={() => setPanel(panel === 'toc' ? null : 'toc')}
             >
               <List size={15} aria-hidden="true" />
-              <span>Mục lục</span>
+              <span className="action-label">Mục lục</span>
             </button>
           )}
 
           <button
             type="button"
             className="btn btn-sm"
+            aria-label={bookmarked ? 'Đã lưu' : 'Lưu'}
+            title={bookmarked ? 'Bỏ lưu bài' : 'Lưu bài'}
             aria-pressed={bookmarked}
+            disabled={!storageAvailable}
             onClick={async () => {
               if (bookmarked) {
                 await kvDb.bookmarks.delete(story.id);
@@ -385,25 +506,30 @@ export function StoryReaderPage() {
             }}
           >
             <Bookmark size={15} aria-hidden="true" />
-            <span>{bookmarked ? 'Đã lưu' : 'Lưu'}</span>
+            <span className="action-label">{bookmarked ? 'Đã lưu' : 'Lưu'}</span>
           </button>
 
           <button
             type="button"
             className="btn btn-sm"
-            disabled={offlineBusy}
+            disabled={!storageAvailable || offlineBusy}
+            aria-label={offlineLabel}
+            title={offlineLabel}
             onClick={async () => {
               setOfflineBusy(true);
+              setOfflineFailed(false);
               try {
                 await downloadV2StoryOffline(story);
                 setOfflineSaved(true);
+              } catch {
+                setOfflineFailed(true);
               } finally {
                 setOfflineBusy(false);
               }
             }}
           >
             {offlineSaved ? <Check size={15} aria-hidden="true" /> : <Download size={15} aria-hidden="true" />}
-            <span>{offlineSaved ? 'Đã tải Offline' : offlineBusy ? 'Đang lưu...' : 'Offline'}</span>
+            <span className="action-label">{offlineLabel}</span>
           </button>
 
           <button
@@ -417,108 +543,110 @@ export function StoryReaderPage() {
             {zenMode ? <Minimize2 size={15} aria-hidden="true" /> : <Maximize2 size={15} aria-hidden="true" />}
           </button>
         </div>
+        {offlineFailed && <p role="status" className="story-actions-status">Chưa lưu đủ tệp để đọc ngoại tuyến. Hãy kiểm tra kết nối và tải lại.</p>}
+        {progressFailed && <p role="status" className="story-actions-status">Chưa lưu được vị trí đọc trên thiết bị này.</p>}
+
+        {/* Aa Typography & Theme Popover */}
+        {panel === 'aa' && (
+          <section className="aa-popover" aria-label="Tùy chỉnh trình đọc">
+            <div style={{ display: 'grid', gap: '0.45rem' }}>
+              <strong style={{ fontSize: '0.86rem' }}>Nền đọc</strong>
+              <div className="chip-row">
+                {([
+                  { id: 'light', label: 'Sáng Ngà' },
+                  { id: 'paper', label: 'Giấy ấm' },
+                  { id: 'dark', label: 'Tối Mực sâu' },
+                ] as const).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className="chip"
+                    aria-pressed={resolvedTheme === t.id}
+                    onClick={() => void applyReaderPatch({ theme: t.id, readerSurface: t.id === 'paper' ? 'sepia' : 'default' })}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gap: '0.45rem' }}>
+              <strong style={{ fontSize: '0.86rem' }}>Kiểu chữ</strong>
+              <div className="chip-row">
+                {([
+                  { id: 'editorial_serif', label: 'Newsreader' },
+                  { id: 'book_serif', label: 'Lora' },
+                  { id: 'sans', label: 'Be Vietnam Pro' },
+                ] as const).map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    className="chip"
+                    aria-pressed={(prefs.readerFontFamily ?? 'editorial_serif') === f.id}
+                    onClick={() => void applyReaderPatch({ readerFontFamily: f.id })}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gap: '0.45rem' }}>
+              <strong style={{ fontSize: '0.86rem' }}>Cỡ chữ & Giãn dòng</strong>
+              <div className="chip-row">
+                {(['sm', 'md', 'lg', 'xl'] as const).map((sz) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    className="chip"
+                    aria-pressed={prefs.fontSize === sz}
+                    onClick={() => void applyReaderPatch({ fontSize: sz })}
+                  >
+                    {sz.toUpperCase()}
+                  </button>
+                ))}
+                {([
+                  { id: 'compact', label: 'Gọn' },
+                  { id: 'comfortable', label: 'Thoáng' },
+                  { id: 'airy', label: 'Rộng' },
+                ] as const).map((lh) => (
+                  <button
+                    key={lh.id}
+                    type="button"
+                    className="chip"
+                    aria-pressed={(prefs.readerLineHeight ?? 'comfortable') === lh.id}
+                    onClick={() => void applyReaderPatch({ readerLineHeight: lh.id })}
+                  >
+                    Dòng {lh.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className="chip"
+                  aria-pressed={(prefs.readerWidth ?? 'standard') === 'wide'}
+                  onClick={() => void applyReaderPatch({ readerWidth: prefs.readerWidth === 'wide' ? 'standard' : 'wide' })}
+                >
+                  Khung {prefs.readerWidth === 'wide' ? 'rộng' : 'tiêu chuẩn'}
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Optional Table of Contents */}
+        {panel === 'toc' && subheadings.length > 0 && (
+          <nav className="surface-panel" aria-label="Mục lục câu chuyện">
+            <strong style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.92rem' }}>Trong câu chuyện này</strong>
+            <ul style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.35rem' }}>
+              {subheadings.map((sh) => (
+                <li key={sh.id}>
+                  <a href={`#${sh.id}`} onClick={() => setPanel(null)}>{sh.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
-
-      {/* Aa Typography & Theme Popover */}
-      {aaOpen && (
-        <section className="aa-popover" aria-label="Tùy chỉnh trình đọc">
-          <div style={{ display: 'grid', gap: '0.45rem' }}>
-            <strong style={{ fontSize: '0.86rem' }}>Nền đọc</strong>
-            <div className="chip-row">
-              {([
-                { id: 'light', label: 'Sáng Ngà' },
-                { id: 'paper', label: 'Giấy ấm' },
-                { id: 'dark', label: 'Tối Mực sâu' },
-              ] as const).map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className="chip"
-                  aria-pressed={resolvedTheme === t.id}
-                  onClick={() => void applyReaderPatch({ theme: t.id, readerSurface: t.id === 'paper' ? 'sepia' : 'default' })}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div style={{ display: 'grid', gap: '0.45rem' }}>
-            <strong style={{ fontSize: '0.86rem' }}>Kiểu chữ</strong>
-            <div className="chip-row">
-              {([
-                { id: 'editorial_serif', label: 'Newsreader' },
-                { id: 'book_serif', label: 'Lora' },
-                { id: 'sans', label: 'Be Vietnam Pro' },
-              ] as const).map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  className="chip"
-                  aria-pressed={(prefs.readerFontFamily ?? 'editorial_serif') === f.id}
-                  onClick={() => void applyReaderPatch({ readerFontFamily: f.id })}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div style={{ display: 'grid', gap: '0.45rem' }}>
-            <strong style={{ fontSize: '0.86rem' }}>Cỡ chữ & Giãn dòng</strong>
-            <div className="chip-row">
-              {(['sm', 'md', 'lg', 'xl'] as const).map((sz) => (
-                <button
-                  key={sz}
-                  type="button"
-                  className="chip"
-                  aria-pressed={prefs.fontSize === sz}
-                  onClick={() => void applyReaderPatch({ fontSize: sz })}
-                >
-                  {sz.toUpperCase()}
-                </button>
-              ))}
-              {([
-                { id: 'compact', label: 'Gọn' },
-                { id: 'comfortable', label: 'Thoáng' },
-                { id: 'airy', label: 'Rộng' },
-              ] as const).map((lh) => (
-                <button
-                  key={lh.id}
-                  type="button"
-                  className="chip"
-                  aria-pressed={(prefs.readerLineHeight ?? 'comfortable') === lh.id}
-                  onClick={() => void applyReaderPatch({ readerLineHeight: lh.id })}
-                >
-                  Dòng {lh.label}
-                </button>
-              ))}
-              <button
-                type="button"
-                className="chip"
-                aria-pressed={(prefs.readerWidth ?? 'standard') === 'wide'}
-                onClick={() => void applyReaderPatch({ readerWidth: prefs.readerWidth === 'wide' ? 'standard' : 'wide' })}
-              >
-                Khung {prefs.readerWidth === 'wide' ? 'rộng' : 'tiêu chuẩn'}
-              </button>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Optional Table of Contents */}
-      {tocOpen && subheadings.length > 0 && (
-        <nav className="surface-panel" aria-label="Mục lục câu chuyện">
-          <strong style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.92rem' }}>Trong câu chuyện này</strong>
-          <ul style={{ margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: '0.35rem' }}>
-            {subheadings.map((sh) => (
-              <li key={sh.id}>
-                <a href={`#${sh.id}`} onClick={() => setTocOpen(false)}>{sh.text}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
 
       {/* Editorial Header */}
       <header style={{ display: 'grid', gap: '0.55rem' }}>
@@ -538,7 +666,12 @@ export function StoryReaderPage() {
             <Clock size={14} aria-hidden="true" />
             <span>{story.readingMinutes} phút đọc ({story.wordCount} từ)</span>
           </span>
-          <ReadingStatusBadge progress={progress} currentRevision={story.version} compact />
+          {canResume ? (
+            <button type="button" className="btn btn-sm" onClick={() => jumpToPosition(progress.scrollRatio)}>
+              Đọc tiếp từ {Math.round(progress.scrollRatio * 100)}%
+              <ArrowRight size={14} aria-hidden="true" />
+            </button>
+          ) : <ReadingStatusBadge progress={progress} currentRevision={story.version} compact />}
         </div>
 
         <h1 className="story-hero-title">{story.title}</h1>
@@ -555,7 +688,7 @@ export function StoryReaderPage() {
       </header>
 
       {/* Hero Visual Figure */}
-      {heroAsset && <FigureLightbox asset={heroAsset} />}
+      {heroAsset && <FigureLightbox asset={heroAsset} responsive />}
 
       {/* What If Assumptions Transparency Panel */}
       {story.whatIfAssumptions && (
@@ -621,7 +754,6 @@ export function StoryReaderPage() {
 
       {/* Story Prose & Interactive Blocks */}
       <div
-        ref={proseRef}
         className="reader-prose"
         onMouseUp={handleSelectionCapture}
         onKeyUp={handleSelectionCapture}
@@ -664,25 +796,22 @@ export function StoryReaderPage() {
             );
           }
           if (block.type === 'deeper_note') {
-            return (
-              <details key={block.id} className="deeper-note-details">
-                <summary>{block.title}</summary>
-                <div style={{ marginTop: '0.75rem', fontSize: '0.96rem', lineHeight: 1.7 }}>
-                  <RichTextRenderer text={block.text} highlights={highlightTerms} />
-                  {block.formulaLatex && <DisplayLatex tex={block.formulaLatex} />}
-                </div>
-              </details>
-            );
+            return <StoryDeeperNote key={block.id} block={block} highlights={highlightTerms} />;
           }
           if (block.type === 'simulation') {
-            const spec = simById.get(block.simulationId);
-            if (!spec) return null;
+            return <StorySimulation key={block.id} block={block} />;
+          }
+          if (block.type === 'video') {
+            const vid = videosById.get(block.videoId);
+            if (!vid) return null;
             return (
-              <section key={block.id} style={{ margin: '1.5rem 0' }} aria-label={`Mô phỏng: ${spec.title}`}>
-                <SimulationStage spec={spec} />
-                <p style={{ fontSize: '0.86rem', color: 'var(--ink-secondary)', marginTop: '0.45rem' }}>
-                  {block.captionVi}
-                </p>
+              <section key={block.id} aria-label={`Video: ${vid.titleVi}`}>
+                <PrivacyVideoPlayer
+                  video={vid}
+                  compact
+                  editorialNote={block.captionVi}
+                  highlightMoments={block.highlightMoments}
+                />
               </section>
             );
           }
@@ -701,7 +830,7 @@ export function StoryReaderPage() {
       {/* Calm Reading State Controls */}
       <section
         className="surface-panel"
-        style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}
+        style={{ display: storageAvailable ? 'flex' : 'none', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
           <ReadingStatusBadge progress={progress} currentRevision={story.version} />
@@ -711,14 +840,16 @@ export function StoryReaderPage() {
             <button
               type="button"
               className="btn btn-sm btn-primary"
-              onClick={() =>
+              onClick={() => {
+                cancelPendingSave();
+                maxScrollRef.current = 1;
                 void markReadManual({
                   contentId: story.id,
                   contentType: 'story',
                   layer: 'quick',
                   contentRevision: story.version,
-                }).then(setProgress)
-              }
+                }).then(setProgress);
+              }}
             >
               <CheckCircle2 size={15} aria-hidden="true" />
               <span>Đánh dấu đã đọc</span>
@@ -738,9 +869,11 @@ export function StoryReaderPage() {
               <button
                 type="button"
                 className="btn btn-sm btn-ghost"
-                onClick={() =>
-                  void markUnreadManual({ contentId: story.id, contentType: 'story' }).then(setProgress)
-                }
+                onClick={() => {
+                  cancelPendingSave();
+                  maxScrollRef.current = 0;
+                  void markUnreadManual({ contentId: story.id, contentType: 'story' }).then(setProgress);
+                }}
               >
                 Đánh dấu chưa đọc
               </button>
@@ -775,7 +908,7 @@ export function StoryReaderPage() {
       </details>
 
       {/* Personal Highlights & Notes Panel */}
-      <section id="story-note-composer" className="surface-panel" style={{ display: 'grid', gap: '0.85rem' }}>
+      <section id="story-note-composer" className="surface-panel" style={{ display: storageAvailable ? 'grid' : 'none', gap: '0.85rem' }}>
         <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Tô sáng và ghi chú riêng ({notes.length})</h2>
         <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
           Bôi đen bất kỳ đoạn văn nào trong bài để tô sáng ngay trên trang, hoặc tự viết suy nghĩ của bạn bên dưới. Mọi ghi chú chỉ lưu trên thiết bị này.
@@ -868,19 +1001,26 @@ export function StoryReaderPage() {
 
       {/* Anthology Chapter Navigation */}
       {activeAnthology && (anthologyNeighbors.prev || anthologyNeighbors.next) && (
-        <nav className="surface-panel" aria-label="Điều hướng chương tuyển tập" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
-          {anthologyNeighbors.prev ? (
-            <Link to={`/story/${anthologyNeighbors.prev.slug}?anthology=${activeAnthology.slug}`} className="btn btn-sm">
-              <ArrowLeft size={15} aria-hidden="true" />
-              <span>Chương trước: {anthologyNeighbors.prev.title}</span>
-            </Link>
-          ) : <span />}
-          {anthologyNeighbors.next && (
-            <Link to={`/story/${anthologyNeighbors.next.slug}?anthology=${activeAnthology.slug}`} className="btn btn-sm btn-primary">
-              <span>Chương tiếp: {anthologyNeighbors.next.title}</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+        <nav className="surface-panel" aria-label="Điều hướng chương tuyển tập" style={{ display: 'grid', gap: '0.75rem' }}>
+          {activeAnthology.chapterTransitions?.[story.id] && (
+            <div className="chapter-transition-box">
+              {activeAnthology.chapterTransitions[story.id]}
+            </div>
           )}
+          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+            {anthologyNeighbors.prev ? (
+              <Link to={`/story/${anthologyNeighbors.prev.slug}?anthology=${activeAnthology.slug}`} className="btn btn-sm">
+                <ArrowLeft size={15} aria-hidden="true" />
+                <span>Chương trước: {anthologyNeighbors.prev.title}</span>
+              </Link>
+            ) : <span />}
+            {anthologyNeighbors.next && (
+              <Link to={`/story/${anthologyNeighbors.next.slug}?anthology=${activeAnthology.slug}`} className="btn btn-sm btn-primary">
+                <span>Chương tiếp: {anthologyNeighbors.next.title}</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            )}
+          </div>
         </nav>
       )}
 

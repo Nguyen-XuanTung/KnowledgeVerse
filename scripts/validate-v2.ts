@@ -33,6 +33,7 @@ const BANNED_CLICHES = [
   'chìa khóa mở ra cánh cửa',
   'bức tranh đầy màu sắc',
   'trên hành trình chinh phục tri thức',
+  'mở ra một thế giới mới',
 ];
 
 const PLACEHOLDER_RE = /\b(TODO|TBD|Lorem ipsum|placeholder)\b/i;
@@ -106,6 +107,13 @@ function checkTextAntiSlop(loc: string, text: string, errors: string[], options?
   }
 }
 
+export function v3VideoCountError(format: StoryV2['format'], count: number): string | undefined {
+  if (format === 'quick_read') {
+    return count > 1 ? `quick_read allows at most 1 inline video block (found ${count})` : undefined;
+  }
+  return count < 1 ? `${format} requires >= 1 verified inline video block` : undefined;
+}
+
 export function loadV2Data() {
   const v2Dir = path.join(ROOT_DIR, 'content', 'v2');
   const categoriesPath = path.join(v2Dir, 'categories.json');
@@ -133,7 +141,7 @@ export function loadV2Data() {
   const backlog = fs.existsSync(backlogPath)
     ? (JSON.parse(fs.readFileSync(backlogPath, 'utf8')) as {
         totalTopics: number;
-        items: Array<{ topicId: string; categoryId: string; title: string; angle: string; status: string }>;
+        items: Array<{ topicId: string; categoryId: string; title: string; angle: string; sourceLead?: string; status: string }>;
       })
     : { totalTopics: 0, items: [] };
 
@@ -177,11 +185,14 @@ function main() {
     checkTextAntiSlop(`backlog:${item.topicId}`, `${item.title} ${item.angle}`, errors);
   }
 
-  // 3. Asset & Simulation lookup maps
+  // 3. Asset, Video & Simulation lookup maps
   const verifiedAssetMap = new Map(
     corpus.assets
       .filter((a) => a.reviewStatus !== 'draft' && a.commercialReuseStatus !== 'excluded_nc')
       .map((a) => [a.assetId, a]),
+  );
+  const verifiedVideoMap = new Map(
+    corpus.videos.filter((v) => v.availabilityStatus === 'available').map((v) => [v.videoId, v]),
   );
   const simIds = new Set(SIMULATION_CATALOG.map((s) => s.id));
 
@@ -274,6 +285,9 @@ function main() {
     let subheadings = 0;
     let firstParagraph = '';
     const proseChunks: string[] = [];
+    const uniqueVisualAssetIds = new Set<string>();
+    if (story.heroAssetId) uniqueVisualAssetIds.add(story.heroAssetId);
+    let videoCount = 0;
     for (const block of story.blocks) {
       if (block.type === 'subheading') {
         subheadings++;
@@ -287,6 +301,7 @@ function main() {
         checkTextAntiSlop(`story:${story.id}.${block.id}`, `${block.title} ${block.text}`, errors);
         proseChunks.push(block.text);
       } else if (block.type === 'figure') {
+        uniqueVisualAssetIds.add(block.assetId);
         const asset = verifiedAssetMap.get(block.assetId);
         if (!asset) {
           errors.push(`[story:${story.id}.${block.id}] Unknown or unverified figure assetId ${block.assetId}`);
@@ -299,14 +314,55 @@ function main() {
           errors.push(`[story:${story.id}.${block.id}] Unknown simulationId ${block.simulationId}`);
         }
         checkTextAntiSlop(`story:${story.id}.${block.id}`, block.captionVi, errors);
+      } else if (block.type === 'video') {
+        videoCount++;
+        const vid = verifiedVideoMap.get(block.videoId);
+        if (!vid) {
+          errors.push(`[story:${story.id}.${block.id}] Unknown or unavailable videoId ${block.videoId}`);
+        }
+        checkTextAntiSlop(`story:${story.id}.${block.id}`, block.captionVi, errors);
+        if (block.highlightMoments) {
+          for (const hm of block.highlightMoments) {
+            checkTextAntiSlop(`story:${story.id}.${block.id}.moment`, `${hm.time} ${hm.label}`, errors);
+          }
+        }
       }
     }
 
-    if (story.format === 'quick_read' && subheadings > 1) {
+    if (story.format === 'quick_read' && subheadings > 2) {
       errors.push(`[story:${story.id}] quick_read story has too many subheadings (${subheadings})`);
     }
-    if (story.format === 'story' && subheadings > 4) {
+    if (story.format === 'story' && subheadings > 6) {
       errors.push(`[story:${story.id}] standard story has excessive subheadings (${subheadings})`);
+    }
+    if (story.format === 'deep_explore' && subheadings > 10) {
+      errors.push(`[story:${story.id}] deep_explore story has excessive subheadings (${subheadings})`);
+    }
+
+    if (story.edition === '3.0') {
+      if (!story.heroAssetId || !story.heroCaptionVi) {
+        errors.push(`[story:${story.id}] Edition 3.0 story requires heroAssetId and heroCaptionVi`);
+      }
+      if (!story.storytellingMode) {
+        errors.push(`[story:${story.id}] Edition 3.0 story requires storytellingMode`);
+      }
+      if (story.sources.length < 2) {
+        errors.push(`[story:${story.id}] Edition 3.0 story requires >= 2 verified sources`);
+      }
+      const minVisuals = story.format === 'quick_read' ? 3 : story.format === 'story' ? 5 : 9;
+      if (uniqueVisualAssetIds.size < minVisuals) {
+        errors.push(
+          `[story:${story.id}] Edition 3.0 ${story.format} requires >= ${minVisuals} unique visuals (found ${uniqueVisualAssetIds.size})`,
+        );
+      }
+      const videoError = v3VideoCountError(story.format, videoCount);
+      if (videoError) {
+        errors.push(`[story:${story.id}] Edition 3.0 ${videoError}`);
+      }
+      const minWords = story.format === 'quick_read' ? 500 : story.format === 'story' ? 1000 : 2500;
+      if (story.wordCount < minWords) {
+        errors.push(`[story:${story.id}] Edition 3.0 ${story.format} requires wordCount >= ${minWords} (got ${story.wordCount})`);
+      }
     }
 
     const bodyWords = proseChunks.join(' ').trim().split(/\s+/).filter(Boolean).length;
@@ -374,6 +430,14 @@ function main() {
         errors.push(`[anthology:${ant.id}] Duplicate story ${sid} inside anthology`);
       }
       chapterSet.add(sid);
+    }
+    if (ant.chapterTransitions) {
+      for (const [sid, transition] of Object.entries(ant.chapterTransitions)) {
+        if (!chapterSet.has(sid)) {
+          errors.push(`[anthology:${ant.id}] chapterTransitions key ${sid} is not in storyIds`);
+        }
+        checkTextAntiSlop(`anthology:${ant.id}.transition.${sid}`, transition, errors);
+      }
     }
   }
 

@@ -26,9 +26,9 @@ import type {
   WhatIfGroup,
 } from '../../domain/schemas/index.ts';
 import type { LessonSummary } from '../../domain/recommendation/discoveryEngine.ts';
-import { contentClient, type WhatIfSummary } from '../../infrastructure/contentClient.ts';
+import { contentClient, isContentUnavailableOffline, type WhatIfSummary } from '../../infrastructure/contentClient.ts';
 import { kvDb, saveUserPreferences } from '../../infrastructure/db.ts';
-import { downloadOfflinePack } from '../../infrastructure/offlineManager.ts';
+import { downloadOfflinePack, isOfflinePackAvailable } from '../../infrastructure/offlineManager.ts';
 import {
   markReadManual,
   markUnreadManual,
@@ -89,6 +89,10 @@ export function WhatIfReaderPage() {
   const [scrollPct, setScrollPct] = useState(0);
   const [bookmarked, setBookmarked] = useState(false);
   const [offlineSaved, setOfflineSaved] = useState(false);
+  const [offlineBusy, setOfflineBusy] = useState(false);
+  const [offlineError, setOfflineError] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [shareCopied, setShareCopied] = useState(false);
   const [noteInput, setNoteInput] = useState('');
   const [highlightInput, setHighlightInput] = useState('');
@@ -112,6 +116,8 @@ export function WhatIfReaderPage() {
   useEffect(() => {
     let mounted = true;
     setLoading(true);
+    setLoadError(null);
+    setOfflineSaved(false);
 
     Promise.all([
       contentClient.getWhatIfBySlugOrId(slugOrId),
@@ -145,6 +151,9 @@ export function WhatIfReaderPage() {
         setProgress(savedProg);
         setBookmarked(Boolean(bm));
         setNotes(savedNotes);
+        void kvDb.offlinePacks.get(`what_if:${res.article.id}`).then(isOfflinePackAvailable).then((available) => {
+          if (mounted) setOfflineSaved(available);
+        }).catch(() => {});
 
         const sameGroupList = wiIdx.articles.filter((a) => a.groupId === res.article.groupId && a.id !== res.article.id);
         setNextArticle(sameGroupList[0] ?? wiIdx.articles.find((a) => a.id !== res.article.id) ?? null);
@@ -179,14 +188,19 @@ export function WhatIfReaderPage() {
           }, 120);
         }
       })
-      .catch(() => {
-        if (mounted) setLoading(false);
+      .catch((error: unknown) => {
+        if (!mounted) return;
+        setArticle(null);
+        setLoadError(isContentUnavailableOffline(error)
+          ? 'Bài này chưa có trên thiết bị. Kết nối mạng để mở và lưu ngoại tuyến.'
+          : 'Chưa mở được bài viết. Kiểm tra kết nối và thử lại.');
+        setLoading(false);
       });
 
     return () => {
       mounted = false;
     };
-  }, [slugOrId]);
+  }, [slugOrId, loadAttempt]);
 
   useEffect(() => {
     if (!article) return;
@@ -285,7 +299,7 @@ export function WhatIfReaderPage() {
     if (!article || (!noteInput.trim() && !highlightInput.trim())) return;
     const now = new Date().toISOString();
     const entry = {
-      id: `${article.id}-${Date.now()}`,
+      id: `${article.id}-${crypto.randomUUID()}`,
       lessonId: article.id,
       ...(highlightInput.trim() ? { highlightText: highlightInput.trim() } : {}),
       noteText: noteInput.trim() || highlightInput.trim(),
@@ -310,16 +324,24 @@ export function WhatIfReaderPage() {
   };
 
   const handleDownloadOffline = async () => {
-    if (!article) return;
-    await downloadOfflinePack({
-      packId: `what_if:${article.id}`,
-      title: article.question,
-      kind: 'lesson',
-      domainIds: [article.primaryDomainId],
-      whatIfGroupIds: [article.groupId],
-      assetIds: [article.heroAssetId, ...article.visualAssetIds],
-    });
-    setOfflineSaved(true);
+    if (!article || offlineBusy) return;
+    setOfflineBusy(true);
+    setOfflineError(false);
+    try {
+      await downloadOfflinePack({
+        packId: `what_if:${article.id}`,
+        title: article.question,
+        kind: 'lesson',
+        domainIds: [article.primaryDomainId],
+        whatIfGroupIds: [article.groupId],
+        assetIds: [article.heroAssetId, ...article.visualAssetIds, ...quizzes.flatMap((quiz) => quiz.assetId ? [quiz.assetId] : [])],
+      });
+      setOfflineSaved(true);
+    } catch {
+      setOfflineError(true);
+    } finally {
+      setOfflineBusy(false);
+    }
   };
 
   const handleShare = async () => {
@@ -333,7 +355,8 @@ export function WhatIfReaderPage() {
   if (!article) {
     return (
       <div className="surface-panel">
-        <p>Không tìm thấy bài What If? này.</p>
+        <p>{loadError ?? 'Không tìm thấy bài What If? này.'}</p>
+        {loadError && <button type="button" className="btn" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>Thử lại</button>}
         <Link to="/what-if" className="btn btn-primary">Về chuyên mục Nếu như</Link>
       </div>
     );
@@ -472,10 +495,12 @@ export function WhatIfReaderPage() {
             <Heart size={14} aria-hidden="true" />
             <span>{progress?.favorite ? 'Đã thích' : 'Yêu thích'}</span>
           </button>
-          <button type="button" className="btn btn-sm" onClick={() => void handleDownloadOffline()}>
+          <button type="button" className="btn btn-sm" disabled={offlineBusy} onClick={() => void handleDownloadOffline()}>
             {offlineSaved ? <Check size={14} aria-hidden="true" /> : <Download size={14} aria-hidden="true" />}
-            <span>{offlineSaved ? 'Đã tải offline' : 'Lưu offline'}</span>
+            <span>{offlineSaved ? 'Đã lưu ngoại tuyến' : offlineBusy ? 'Đang tải…' : 'Lưu ngoại tuyến'}</span>
+
           </button>
+          {offlineError && <p role="status">Chưa lưu đủ nội dung để đọc ngoại tuyến. Thử lại nhé.</p>}
           <button type="button" className="btn btn-sm btn-ghost" onClick={() => void handleShare()}>
             <Share2 size={14} aria-hidden="true" />
             <span>{shareCopied ? 'Đã sao chép liên kết' : 'Chia sẻ'}</span>

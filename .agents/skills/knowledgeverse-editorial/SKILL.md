@@ -1,69 +1,67 @@
 ---
 name: knowledgeverse-editorial
-description: Editorial guidelines, Vietnamese science storytelling craft, fact-checking rules, anti-slop discipline, 100-point rubric (>=85/100 publish gate), and batch checkpoint workflow for KnowledgeVerse 2.0.
+description: Editorial guidelines, Vietnamese science storytelling craft, visual and video curation, fact-checking rules, anti-slop discipline, 100-point rubric (>=85/100 publish gate), and 10-question quality gate for KnowledgeVerse 3.0.
 ---
 
-# KnowledgeVerse 2.0 Editorial Skill
+# KnowledgeVerse 3.0 Editorial Skill
 
 ## 1. Core Product Philosophy
 **Mỗi ngày, hiểu thêm một chút về thế giới.**
 
-KnowledgeVerse 2.0 is a curated popular-knowledge magazine for curious readers, never a digital textbook, formula dump, or AI content mill. Every story must feel rewarding to read over breakfast, on a commute, during a break, or before sleep. No mandatory order, no guilt, no homework feeling.
+KnowledgeVerse 3.0 is an illustrated, curiosity-driven Vietnamese popular-science and culture library designed for reading before sleep, over breakfast, or during a quiet break, offering a genuine alternative to passive social scrolling. It is never a textbook, glossary dump, or AI content mill. Every piece must earn its place by making the reader think: why did I never know this, or what happens if we push this idea further.
 
-## 2. The 16 Curiosity Categories
-1. `neu-nhu`: Nếu như? (Hypotheticals analyzed with real science, economics, biology, society)
-2. `tai-sao-lai-the`: Tại sao lại thế? (Everyday mysteries we rarely stop to notice)
-3. `the-gioi-van-hanh`: Thế giới vận hành thế nào? (Modern systems behind daily life)
-4. `the-gioi-da-tung`: Thế giới đã từng (Human history, inventions, daily life, including Vietnamese history)
-5. `bo-nao-ky-la`: Bộ não kỳ lạ (Psychology, perception, memory, human quirks; clearly distinguish evidence vs hypotheses)
-6. `nghe-vo-ly`: Nghe vô lý nhưng có thật (Counterintuitive truths explained deeply, never bare trivia lists)
-7. `hieu-sai`: Những điều chúng ta hiểu sai (Calm, evidence-based myth busting without clickbait)
-8. `chua-co-loi-giai`: Những câu hỏi chưa có lời giải (Scientific frontiers; explicit about uncertainty)
-9. `phat-minh-tinh-co`: Những phát minh tình cờ (Verified historical accidents behind real discoveries)
-10. `nghich-ly`: Những nghịch lý kỳ lạ (Paradoxes taught through concrete stories before formulas)
-11. `tien-bac-cuoc-song`: Tiền bạc và cuộc sống (Economics, markets, consumer behavior without investment advice)
-12. `tuong-lai`: Tương lai của chúng ta (AI, robotics, energy, medicine, space; distinguish existing vs experimental vs speculative)
-13. `the-gioi-vo-hinh`: Thế giới vô hình (Microbes, atoms, electromagnetic waves, data networks)
-14. `sinh-vat-ky-la`: Những sinh vật kỳ lạ (Evolution, adaptation, animal behavior)
-15. `vu-tru-ton-tai`: Vũ trụ và sự tồn tại (Astronomy, cosmology, space, time)
-16. `binh-thuong-la-thuong`: Những thứ bình thường không hề bình thường (Everyday objects with hidden engineering or history)
+## 2. Craft Principles Synthesized from Reference Works
+Note on honesty: The principles below synthesize documented storytelling techniques from publicly accessible web essays, talks, interviews, and published critical analyses of the reference authors, magazines, and science channels (including Bill Bryson, Ed Yong, Randall Munroe, Merlin Sheldrake, Oliver Sacks, Mark Miodownik, Kassia St Clair, Carlo Rovelli, Alan Weisman, Quanta Magazine, National Geographic, Smithsonian Magazine, Scientific American, NASA, BBC Earth, Kurzgesagt, Veritasium, Vsauce, MinutePhysics, 3Blue1Brown, SmarterEveryDay, PBS Space Time, TED-Ed, Practical Engineering, Technology Connections, The Pudding, Bartosz Ciechanowski, Wait But Why, Nicky Case, and Our World in Data). We do not claim full-text access to copyrighted books where full texts could not be read.
 
-## 3. Topic Selection & Title Craft
-- Ask before drafting: Would I tap this title on my phone? What is surprising here? Does it connect to life or spark imagination?
-- Frame titles around curiosity, contrast, or a concrete situation, keeping them crisp (under 95 characters where possible).
-- Replace dry textbook titles ("Giới thiệu về lạm phát") with sharp questions ("Tại sao chính phủ không in thêm tiền để mọi người đều giàu?").
+Key storytelling lessons applied with an independent Vietnamese editorial voice:
+1. **Open a curiosity loop immediately**: Start with a lived human scene, sensory disorientation, paradox, or misconception that disrupts intuition before giving any formal label.
+2. **Everyday anchor before abstraction**: Ground complex physics, biology, or math in a coffee mug, manhole cover, elevator mirror, or phone screen before zooming out to universal rules.
+3. **Humanize discovery**: Present science as an active detective story filled with clever measurements, accidental lab turns, and honest debate rather than dead facts.
+4. **Show, never lecture**: Place verified photos, explanatory cross-sections, interactive simulations, and curated videos right next to the paragraph they clarify.
+5. **Radical honesty about uncertainty**: Distinguish confirmed measurements, model estimates, open hypotheses, and scientific disagreements clearly.
 
-## 4. Writing Formats
-- `quick_read` (Đọc nhanh): 150 to 300 words, 1 to 2 minutes. One sharp question and one illuminating explanation. Avoid unnecessary subheadings.
-- `story` (Câu chuyện): 400 to 900 words, 3 to 6 minutes. The primary KnowledgeVerse format with narrative momentum, concrete analogies, and surprising turns.
-- `deep_explore` (Khám phá sâu): 1,000 to 1,800 words, 6 to 12 minutes. Reserved for rich subjects that benefit from clear section breaks.
+## 3. Topic Selection & 16 Curiosity Categories
+Keep the 16 curiosity categories (`neu-nhu`, `tai-sao-lai-the`, `the-gioi-van-hanh`, `the-gioi-da-tung`, `bo-nao-ky-la`, `nghe-vo-ly`, `hieu-sai`, `chua-co-loi-giai`, `phat-minh-tinh-co`, `nghich-ly`, `tien-bac-cuoc-song`, `tuong-lai`, `the-gioi-vo-hinh`, `sinh-vat-ky-la`, `vu-tru-ton-tai`, `binh-thuong-la-thuong`) while expanding across archaeology, anthropology, linguistics, culinary history, architecture, art, music, sociology, everyday economics, microbiology, and unsolved history.
 
-## 5. Voice & Anti-Slop Mandate (Zero Tolerance)
-Write like someone who truly understands the subject explaining it over coffee to a smart friend with zero specialist background. Explain any new term immediately in context. Vary openings (mini-scene, thought experiment, historical episode, sudden twist).
+Reject generic textbook titles ("Năng lượng là gì?", "Tổng quan về AI"). Every backlog candidate requires 7 fields: central question, surprise factor, knowledge gained, distinct narrative angle, source lead, media potential (visuals/video/simulation), and overlap status.
 
-Strictly forbidden across all stories, UI labels, and documentation:
-- No em-dash (`—`) or en-dash (`–`).
-- No spaced hyphen (` - `) in prose.
-- No decorative emojis.
-- No AI-slop clichés ("Trong thế giới hiện đại ngày nay", "Bạn có bao giờ tự hỏi", "Hãy cùng khám phá", "Hành trình kỳ diệu", "Không chỉ đơn thuần là", "Qua đó, chúng ta có thể thấy", "Tóm lại, đây là một minh chứng", "Đóng vai trò vô cùng quan trọng").
-- No textbook openings ("Trong bài viết này chúng ta sẽ tìm hiểu..."), no forced moralizing endings, no repetitive bullet lists replacing prose, no excessive bolding/colons/parentheses, and no mass template generation.
+## 4. Three Formats & Visual/Media Targets
+Depth follows the subject, never artificial padding:
+- `quick_read`: 500 to 1,000 words, 3 to 6 meaningful visuals (hero + inline figures), 0 to 1 verified video, max 2 subheadings.
+- `story`: 1,000 to 2,500 words, 5 to 12 meaningful visuals, 1 to 3 verified videos, max 6 subheadings.
+- `deep_explore`: 2,500 to 5,000+ words, 10 to 25 meaningful visuals (or all core stages/cutaways needed), 1 to 3+ verified videos, max 10 subheadings.
 
-## 6. Scientific Fact-Checking & Verification
-- Every published story needs at least 1 real, verifiable non-homepage reference URL (NASA, ESA, NOAA, USGS, WHO, NIH, peer-reviewed journals, university resources, RFCs, official statistical agencies, reputable archives). Never fabricate DOIs, papers, or URLs.
-- For `neu-nhu` stories: state changed and unchanged assumptions, verify units and order-of-magnitude estimates, note model limits, and keep optional math inside collapsible `deeper_note` blocks.
-- For health, neuroscience, psychology, personal finance, and open questions: attach an explicit `epistemicNote` clarifying established consensus vs open hypotheses or non-clinical/non-investment boundaries.
+## 5. Nine Storytelling Modes (Vary Across Every Batch)
+1. `journey` (travel through space, ocean depth, or inside a human organ)
+2. `historical_scene` (archaeologically grounded day-in-the-life or turning point, zero invented quotes)
+3. `everyday_mystery` (ordinary phenomenon hiding deep physics or psychology)
+4. `paradox` (intuition trap resolved step by step)
+5. `scientist_detective` (following how researchers measured the seemingly unmeasurable)
+6. `micro_to_macro` (from a soap molecule or raindrop to global systems)
+7. `deep_time` (tracking landscapes, species, or civilizations over millennia)
+8. `thought_experiment` (What If analysis with explicit changed/unchanged assumptions)
+9. `system_trace` (following one packet, coin, kilowatt, or water drop through hidden infrastructure)
 
-## 7. 100-Point Publish Gate Rubric
-A story can only hold `editorialStatus: "published"` if `totalScore >= 85` and zero factual/slop/copyright/duplicate defects exist:
-1. Accuracy & scientific verification: 25 pts
-2. Clarity & accessibility: 20 pts
-3. Topic appeal & curiosity: 15 pts
-4. Storytelling quality: 15 pts
-5. Natural Vietnamese prose: 10 pts
-6. Originality: 10 pts
-7. Presentation & visual/structural craft: 5 pts
+## 6. Visuals, Videos & Simulations Standards
+- **Per-asset licensing check**: Only use `public_domain`, `cc0`, `cc_by`, or `cc_by_sa` from Wikimedia Commons, NASA, ESA, NOAA, USGS, Smithsonian, Met, Wellcome, or original bespoke SVG diagrams. Never assume an entire site is open license.
+- **Placement**: Embed every `figure` directly beside the paragraph it explains, with an informative Vietnamese caption explaining what the reader is seeing.
+- **Videos**: Verify every YouTube video live via oEmbed + watch-page player response (`scripts/verify-videos.ts`). Record real title, channel, durationSeconds, language, verified subtitle status (`manual_vi`, `auto_vi`, `auto_translate_only`, `none`, `unverified`), embeddability, and verified timestamps only when actually checked. Never invent IDs, durations, or captions.
+- **Simulations**: Quantitative models require formulas, units, assumptions, and unit tests. Illustrative models must be labeled honestly.
 
-## 8. Batch & Checkpoint Protocol
-- Expand library in curated batches of 25 to 50 stories, never bulk-generated in a single unsupervised script.
-- Update `content/v2/topic-backlog.json`, `content/v2/checkpoint.json`, and `docs/CONTENT_TASK_BOARD.md` after every batch.
-- Run `npm run content:validate:v2` and an independent editorial audit before marking any story `published`.
+## 7. Anti-Slop Mandate & 10-Question Publish Gate
+Strictly forbidden across stories, anthologies, UI labels, and docs:
+- Em-dash (`—`), en-dash (`–`), spaced hyphen (` - `) in prose, decorative emojis.
+- AI clichés (`trong thế giới hiện đại ngày nay`, `bạn có bao giờ tự hỏi`, `hãy cùng khám phá`, `hành trình kỳ diệu`, `mở ra một thế giới mới`, `không chỉ đơn thuần là`, `đóng vai trò vô cùng quan trọng`, etc.).
+- Uniform openings, bullet lists replacing storytelling, fabricated facts/quotes/DOIs/citations, or forced moralizing conclusions.
+
+Before setting `editorialStatus: "published"`, pass `totalScore >= 85` AND verify all 10 self-evaluation questions:
+1. Does the title genuinely make a curious reader tap?
+2. Does it deliver at least one unforgettable insight?
+3. Is the narrative arc natural and gripping?
+4. Can a non-specialist understand every concept in context?
+5. Do the visuals clarify spatial, physical, or historical reality?
+6. Does every video add perspective text cannot convey alone?
+7. Are all numbers, dates, and claims supported by real sources?
+8. Is every paragraph free of padding, filler, or repetition?
+9. Is this piece clearly distinct from other stories in voice and structure?
+10. Would this feel worthy as a chapter in a favorite popular-science book?

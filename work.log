@@ -1,0 +1,13 @@
+# Nhật ký KnowledgeVerse
+
+## 2026-12-17 | Nghiệm thu 3.0, giữ chốt phát hành
+- Tách hồ sơ Khách và tài khoản; dùng phiên bản máy chủ, dấu xóa và outbox có biên nhận. Giữ kho cũ chưa rõ chủ nguyên vẹn. Tệp: db.ts, readingProfile.ts, syncClient.ts, syncJournal.ts, worker/index.ts và migrations/0002_causal_sync.sql.
+- Mở bài tải sẵn khi mất mạng, cập nhật PWA không làm mất dữ liệu; bìa Trieste, Tuyển tập đọc tiếp đúng chương, Thư viện tải theo nhu cầu. Hiệu đính 15/124 bài. Bản đồ và quy trình: AGENTS.md, docs/PROJECT_MAP.md, docs/PWA_OFFLINE.md, DEPLOYMENT_GUIDE_VI.md.
+- Đạt build, lint, typecheck, content:validate (124 bài), Vitest 62/62 và Playwright 150/150. Migration và retry đạt với Workerd/D1 cục bộ; dry-run Worker đạt. Hôm nay 2,21 → 0,63 MB lướt đầu. Nội dung ad66170b437b.
+- Không commit, push hay deploy. Cần bảo toàn khả năng mở dữ liệu 2.0 chưa rõ chủ, xác minh backup/rollback Cloudflare và tạo nhánh sạch không chứa ảnh bị loại trong lịch sử local. Preview 4180.
+
+## 2026-12-17 | Bản cải tổ 3.0 (preview)
+- Tối giản Hôm nay/Khám phá, sửa đọc tiếp và truy cập ảnh bằng bàn phím; bổ sung chế độ đọc khi storage bị chặn, sửa tải gói ngoại tuyến và khóa chủ hồ sơ đồng bộ.
+- Tệp chính: src/ui/pages/{Today,Explore,StoryReader,Library,Settings}Page.tsx, src/infrastructure/{db,syncClient,offlineManager}.ts, public/sw.js, content/v2/stories/.
+- Đạt content validation (124 bài, 16 chuyên mục, 14 tuyển tập), typecheck, lint, build, Vitest 50/50, Playwright 96/96, smoke Worker/D1 cục bộ. Không phải kết quả bản phát hành mới.
+- Chưa commit/push/deploy ở lượt preview. Còn tombstone, tranh chấp khi đồng bộ, cách ly trình duyệt dùng chung, offline cold start và chi phí tải phông/ảnh.

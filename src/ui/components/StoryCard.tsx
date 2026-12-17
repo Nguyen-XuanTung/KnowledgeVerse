@@ -14,12 +14,31 @@ interface StoryCardProps {
 }
 
 export function StoryCard({ story, category, progress, onListen, showCategoryBadge = true }: StoryCardProps) {
+  const mediaParts: string[] = [];
+  if ((story.figureCount ?? 0) > 0) mediaParts.push(`${story.figureCount} hình`);
+  if ((story.videoCount ?? 0) > 0) mediaParts.push(`${story.videoCount} video`);
+  if (story.hasSimulation) mediaParts.push('Mô phỏng');
+
   return (
     <article
       className="story-card"
       style={category ? { borderTop: `3px solid ${category.accentColor}` } : undefined}
     >
-      <div style={{ display: 'grid', gap: '0.5rem' }}>
+      <div style={{ display: 'grid', gap: '0.55rem' }}>
+        {story.heroAsset && (
+          <div className="story-card-cover-wrap">
+            <img
+              src={story.heroAsset.localPath}
+              alt={story.heroAsset.altVi}
+              width={story.heroAsset.width}
+              height={story.heroAsset.height}
+              loading="lazy"
+              decoding="async"
+              className="story-card-cover"
+            />
+          </div>
+        )}
+
         <div className="story-meta-line">
           {showCategoryBadge && category && (
             <span className="badge" style={{ color: 'var(--ink-primary)', gap: '6px' }}>
@@ -32,6 +51,9 @@ export function StoryCard({ story, category, progress, onListen, showCategoryBad
             <Clock size={13} aria-hidden="true" />
             <span>{story.readingMinutes} phút đọc</span>
           </span>
+          {mediaParts.length > 0 && (
+            <span style={{ color: 'var(--ink-muted)' }}>{mediaParts.join(' · ')}</span>
+          )}
         </div>
 
         <h3 className="story-card-title">

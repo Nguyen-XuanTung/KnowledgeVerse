@@ -9,7 +9,7 @@ test.describe('PWA Safe Upgrade & Responsive Mobile Layout', () => {
       contentVersion: string;
       stats: { lessons: number; whatIfArticles: number; collections: number; assets: number; videos: number; quizzes: number; simulations: number };
     };
-    expect(versionJson.appVersion).toBe('2.0.0');
+    expect(versionJson.appVersion).toBe('3.0.0');
     expect(versionJson.stats.lessons).toBeGreaterThanOrEqual(720);
     expect(versionJson.stats.whatIfArticles).toBeGreaterThanOrEqual(180);
     expect(versionJson.stats.simulations).toBeGreaterThanOrEqual(90);
@@ -73,7 +73,7 @@ test.describe('PWA Safe Upgrade & Responsive Mobile Layout', () => {
         page.evaluate(
           () =>
             new Promise<{ lastLayer?: string; scrollRatio?: number } | null>((resolve) => {
-              const req = indexedDB.open('knowledgeverse_local_v1');
+              const req = indexedDB.open('knowledgeverse_guest_v3');
               req.onsuccess = () => {
                 const db = req.result;
                 const tx = db.transaction('progress', 'readonly');
@@ -108,7 +108,7 @@ test.describe('PWA Safe Upgrade & Responsive Mobile Layout', () => {
     const storedProgress = await page.evaluate(
       () =>
         new Promise<{ lastLayer?: string; scrollRatio?: number } | null>((resolve) => {
-          const req = indexedDB.open('knowledgeverse_local_v1');
+          const req = indexedDB.open('knowledgeverse_guest_v3');
           req.onsuccess = () => {
             const db = req.result;
             const tx = db.transaction('progress', 'readonly');

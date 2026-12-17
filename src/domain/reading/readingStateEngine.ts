@@ -275,6 +275,7 @@ export function computeReadingOverviewStats(params: {
   progress: LessonProgress[];
   lessons: Array<{ id: string; domainId: string }>;
   whatIfItems: Array<{ id: string; primaryDomainId: string }>;
+  stories?: Array<{ id: string }>;
   nowIso?: string;
 }): ReadingOverviewStats {
   const nowMs = Date.parse(params.nowIso ?? new Date().toISOString());
@@ -292,6 +293,7 @@ export function computeReadingOverviewStats(params: {
   let readLast7Days = 0;
   let totalActiveSeconds = 0;
   const exploredDomains = new Set<string>();
+  const catalogIds = new Set([...params.lessons, ...params.whatIfItems, ...(params.stories ?? [])].map(({ id }) => id));
 
   for (const p of progMap.values()) {
     totalActiveSeconds += p.activeSeconds ?? 0;
@@ -299,7 +301,7 @@ export function computeReadingOverviewStats(params: {
     const status = resolveReadingStatus(p);
     const dom = domainById.get(p.lessonId);
     if (status === 'read') {
-      totalRead++;
+      if (catalogIds.has(p.lessonId)) totalRead++;
       if (p.lessonId.startsWith('wi-') || p.contentType === 'what_if') whatIfRead++;
       else if (domainById.has(p.lessonId)) lessonsRead++;
       if (dom) exploredDomains.add(dom);
@@ -308,12 +310,12 @@ export function computeReadingOverviewStats(params: {
         readLast7Days++;
       }
     } else if (status === 'in_progress') {
-      totalInProgress++;
+      if (catalogIds.has(p.lessonId)) totalInProgress++;
       if (dom) exploredDomains.add(dom);
     }
   }
 
-  const totalCatalogItems = params.lessons.length + params.whatIfItems.length;
+  const totalCatalogItems = catalogIds.size;
   return {
     totalCatalogItems,
     totalRead,

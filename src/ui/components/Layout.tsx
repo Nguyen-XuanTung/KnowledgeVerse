@@ -1,6 +1,6 @@
 import { BookOpen, Compass, ExternalLink, FileText, Home, Library, Moon, RefreshCw, Search, Settings, Sun } from 'lucide-react';
 import { type ReactNode, useEffect, useState, useSyncExternalStore } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { audioEngine } from '../../infrastructure/audioEngine.ts';
 import { applyPwaUpdate, subscribePwaUpdate } from '../../infrastructure/pwaUpdater.ts';
 import { AudioPlayerBar } from './AudioPlayerBar.tsx';
@@ -27,10 +27,12 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
   const hasAudioBar = audioSnap.status !== 'idle' && Boolean(audioSnap.currentStory);
 
   useEffect(() => subscribePwaUpdate((v) => setUpdateVersion(v)), []);
+  const isAnthologyGroup = location.pathname.startsWith('/antholog') ||
+    (location.pathname.startsWith('/story/') && new URLSearchParams(location.search).has('anthology'));
   const isExploreGroup =
     location.pathname.startsWith('/explore') ||
     location.pathname.startsWith('/category') ||
-    location.pathname.startsWith('/story') ||
+    (!isAnthologyGroup && location.pathname.startsWith('/story')) ||
     location.pathname.startsWith('/what-if') ||
     location.pathname.startsWith('/domain') ||
     location.pathname.startsWith('/lesson') ||
@@ -42,8 +44,6 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
     location.pathname.startsWith('/myths') ||
     location.pathname.startsWith('/questions') ||
     location.pathname.startsWith('/paths');
-
-  const isAnthologyGroup = location.pathname.startsWith('/antholog');
 
   const nextThemeLabel =
     theme === 'light'
@@ -73,7 +73,7 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
                       ? location.pathname === item.to
                       : location.pathname.startsWith(item.to);
               return (
-                <NavLink
+                <Link
                   key={item.to}
                   to={item.to}
                   className="desktop-nav-link"
@@ -81,7 +81,7 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
                 >
                   <Icon size={17} aria-hidden="true" />
                   <span>{item.label}</span>
-                </NavLink>
+                </Link>
               );
             })}
           </nav>
@@ -164,7 +164,7 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
                   ? location.pathname === item.to
                   : location.pathname.startsWith(item.to);
           return (
-            <NavLink
+            <Link
               key={item.to}
               to={item.to}
               className="bottom-nav-link"
@@ -172,7 +172,7 @@ export function Layout({ theme, onToggleTheme, children }: LayoutProps) {
             >
               <Icon size={20} aria-hidden="true" />
               <span>{item.label}</span>
-            </NavLink>
+            </Link>
           );
         })}
       </nav>
