@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import type { ThematicMap } from '../../domain/schemas/index.ts';
 import { contentClient } from '../../infrastructure/contentClient.ts';
+import { PagePending } from '../components/PageState.tsx';
+import { usePageTitle } from '../utils/usePageTitle.ts';
 
 interface GeoFeature {
   type: 'Feature';
@@ -29,7 +31,11 @@ function ringToSvgPath(ring: number[][], center: [number, number], zoom: number)
     .join(' ') + ' Z';
 }
 
+const TITLE = 'Khám phá thế giới';
+
 export function WorldExplorerPage() {
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [searchParams, setSearchParams] = useSearchParams();
   const [maps, setMaps] = useState<ThematicMap[]>([]);
   const [selectedId, setSelectedId] = useState(searchParams.get('id') ?? '');
@@ -38,6 +44,8 @@ export function WorldExplorerPage() {
   const [zoom, setZoom] = useState<number>(1.8);
   const [touchZoomEnabled, setTouchZoomEnabled] = useState(false);
 
+  usePageTitle(TITLE);
+
   useEffect(() => {
     contentClient.getMaps().then((list) => {
       setMaps(list);
@@ -45,8 +53,8 @@ export function WorldExplorerPage() {
         setSelectedId(list[0].id);
         setZoom(list[0].zoomLevel);
       }
-    });
-  }, [selectedId]);
+    }).catch(() => setFailed(true));
+  }, [selectedId, attempt]);
 
   const activeMap = useMemo(() => maps.find((m) => m.id === selectedId) ?? maps[0] ?? null, [maps, selectedId]);
 
@@ -62,10 +70,14 @@ export function WorldExplorerPage() {
 
   const activeMarker = activeMap?.markers.find((m) => m.id === activeMarkerId) ?? activeMap?.markers[0];
 
+  if (maps.length === 0) {
+    return <PagePending title={TITLE} failed={failed} onRetry={() => { setFailed(false); setAttempt((n) => n + 1); }} />;
+  }
+
   return (
     <div style={{ display: 'grid', gap: '1.25rem' }}>
       <header className="page-header" style={{ marginBottom: 0 }}>
-        <h1 className="page-title">Khám phá thế giới (World Explorer)</h1>
+        <h1 className="page-title">{TITLE}</h1>
         <p className="page-subtitle">
           {maps.length} bản đồ chuyên đề từ dữ liệu GeoJSON nguồn mở Natural Earth và dữ liệu chủ quyền Việt Nam (thể hiện đầy đủ Quần đảo Hoàng Sa, Quần đảo Trường Sa và Biển Đông).
         </p>
@@ -79,7 +91,7 @@ export function WorldExplorerPage() {
               setSelectedId(e.target.value);
               setSearchParams({ id: e.target.value });
             }}
-            style={{ flex: '1 1 260px' }}
+            style={{ flex: '1 1 14rem', width: 'auto', minWidth: 0 }}
           >
             {maps.map((m) => (
               <option key={m.id} value={m.id}>{m.title}</option>
@@ -90,8 +102,8 @@ export function WorldExplorerPage() {
             {touchZoomEnabled ? <Unlock size={15} aria-hidden="true" /> : <Lock size={15} aria-hidden="true" />}
             <span>{touchZoomEnabled ? 'Khóa cuộn bản đồ' : 'Bật thu phóng bản đồ'}</span>
           </button>
-          <button type="button" className="btn btn-sm" onClick={() => setZoom((z) => Math.max(0.8, Number((z - 0.4).toFixed(1))))}>-</button>
-          <button type="button" className="btn btn-sm" onClick={() => setZoom((z) => Math.min(8, Number((z + 0.4).toFixed(1))))}>+</button>
+          <button type="button" className="btn btn-sm" onClick={() => setZoom((z) => Math.max(0.8, Number((z - 0.4).toFixed(1))))} aria-label="Thu nhỏ bản đồ">−</button>
+          <button type="button" className="btn btn-sm" onClick={() => setZoom((z) => Math.min(8, Number((z + 0.4).toFixed(1))))} aria-label="Phóng to bản đồ">+</button>
         </div>
       </header>
 
@@ -112,7 +124,7 @@ export function WorldExplorerPage() {
               border: '1px solid var(--border-hairline)',
               borderRadius: 'var(--radius-sm)',
               overflow: 'hidden',
-              background: '#DBEAFE',
+              background: '#D9E3E1',
               touchAction: touchZoomEnabled ? 'pan-x pan-y pinch-zoom' : 'pan-y',
             }}
           >
@@ -125,8 +137,8 @@ export function WorldExplorerPage() {
                     <path
                       key={fIdx}
                       d={d}
-                      fill={feat.properties?.kind === 'vietnam' ? '#FEF3C7' : '#F8FAFC'}
-                      stroke="#64748B"
+                      fill={feat.properties?.kind === 'vietnam' ? '#F1D9A0' : '#F7F3E8'}
+                      stroke="#6F7A70"
                       strokeWidth={0.8}
                     />
                   );
@@ -140,8 +152,8 @@ export function WorldExplorerPage() {
                     <path
                       key={fIdx}
                       d={d}
-                      fill={feat.properties?.kind === 'vietnam' ? '#FEF3C7' : '#F8FAFC'}
-                      stroke="#64748B"
+                      fill={feat.properties?.kind === 'vietnam' ? '#F1D9A0' : '#F7F3E8'}
+                      stroke="#6F7A70"
                       strokeWidth={0.8}
                     />
                   );
@@ -150,7 +162,7 @@ export function WorldExplorerPage() {
                 const pts = line
                   .map(([lon, lat]) => projectLonLat(lon ?? 0, lat ?? 0, activeMap.center, zoom).map((n) => n.toFixed(1)).join(','))
                   .join(' ');
-                return <polyline key={fIdx} points={pts} fill="none" stroke="#B45309" strokeWidth={2} strokeDasharray="4 3" />;
+                return <polyline key={fIdx} points={pts} fill="none" stroke="#93501B" strokeWidth={2} strokeDasharray="4 3" />;
               })}
 
               {activeMap.markers.map((marker) => {
@@ -186,8 +198,8 @@ export function WorldExplorerPage() {
                 }
                 return (
                   <g key={marker.id} onClick={() => setActiveMarkerId(marker.id)} style={{ cursor: 'pointer' }}>
-                    <circle cx={mx} cy={my} r={selected ? 7.5 : 5.5} fill={selected ? '#DC2626' : '#1D4ED8'} stroke="#FFFFFF" strokeWidth={1.5} />
-                    <text x={mx + dx} y={my + dy} textAnchor={textAnchor} fontSize="10" fill="#111827" fontWeight="600">
+                    <circle cx={mx} cy={my} r={selected ? 7.5 : 5.5} fill={selected ? '#A63D2B' : '#1F5140'} stroke="#FFFFFF" strokeWidth={1.5} />
+                    <text x={mx + dx} y={my + dy} textAnchor={textAnchor} fontSize="10" fill="#23261F" fontWeight="600">
                       {marker.name}
                     </text>
                   </g>

@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import type { Domain, LearningPath } from '../../domain/schemas/index.ts';
 import { contentClient } from '../../infrastructure/contentClient.ts';
 import { downloadOfflinePack } from '../../infrastructure/offlineManager.ts';
+import { usePageTitle } from '../utils/usePageTitle.ts';
+import styles from './archive.module.css';
 
 export function PathsPage() {
   const [paths, setPaths] = useState<LearningPath[]>([]);
@@ -12,6 +14,8 @@ export function PathsPage() {
   const [savedPathIds, setSavedPathIds] = useState<Set<string>>(new Set());
   const [loadFailed, setLoadFailed] = useState(false);
   const [offlineNotice, setOfflineNotice] = useState<{ id: string; busy: boolean } | null>(null);
+
+  usePageTitle('Lộ trình khám phá');
 
   useEffect(() => {
     contentClient.getTaxonomy().then((tax) => {
@@ -47,7 +51,7 @@ export function PathsPage() {
   };
 
   return (
-    <div style={{ display: 'grid', gap: '1.25rem' }}>
+    <div className={styles.page}>
       <header className="page-header" style={{ marginBottom: 0 }}>
         <h1 className="page-title">72 lộ trình khám phá có thứ tự</h1>
         <p className="page-subtitle">
@@ -61,30 +65,27 @@ export function PathsPage() {
           onChange={(e) => setDomainFilter(e.target.value)}
           style={{ marginTop: '1rem', maxWidth: '360px' }}
         >
-          <option value="all">Tất cả 24 lĩnh vực ({paths.length} lộ trình)</option>
+          <option value="all">Tất cả 24 lĩnh vực</option>
           {domains.map((d) => (
             <option key={d.id} value={d.id}>{d.title}</option>
           ))}
         </select>
       </header>
 
+      {!loadFailed && paths.length === 0 && <p role="status">Đang mở danh sách lộ trình…</p>}
       {loadFailed && <p role="status">Chưa có danh sách lộ trình trên thiết bị. Hãy kết nối mạng rồi mở lại.</p>}
-      <div className="grid-2">
+      <div className={`${styles.list} ${styles.columns}`}>
         {filtered.map((p) => (
-          <article key={p.id} className="surface-panel" style={{ display: 'grid', gap: '0.5rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <span className="badge">{domainMap.get(p.domainId) ?? p.domainId}</span>
-              <span className="badge">{p.lessonIds.length} bài · ~{p.estimatedMinutes} phút</span>
+          <article key={p.id} className={styles.entry}>
+            <div className={styles.meta}>
+              <span>{domainMap.get(p.domainId) ?? p.domainId}</span>
+              <span>{p.lessonIds.length} bài, khoảng {p.estimatedMinutes} phút</span>
             </div>
-            <h2 style={{ margin: 0, fontSize: '1.08rem' }}>{p.title}</h2>
-            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>{p.description}</p>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.25rem' }}>
-              {p.lessonIds[0] && (
-                <Link to={`/lesson/${p.lessonIds[0]}`} className="btn btn-sm btn-primary">
-                  Mở bài đầu tiên
-                </Link>
-              )}
-              <button type="button" className="btn btn-sm" disabled={offlineNotice?.busy} onClick={() => void handleSaveOffline(p)}>
+            <h2>{p.title}</h2>
+            <p>{p.description}</p>
+            <div className={styles.actions}>
+              {p.lessonIds[0] && <Link to={`/lesson/${p.lessonIds[0]}`} className="quiet-link">Mở bài đầu tiên</Link>}
+              <button type="button" className="btn btn-sm btn-ghost" disabled={offlineNotice?.busy} onClick={() => void handleSaveOffline(p)}>
                 <Download size={14} aria-hidden="true" />
                 <span>{savedPathIds.has(p.id) ? 'Đã lưu ngoại tuyến' : offlineNotice?.busy && offlineNotice.id === p.id ? 'Đang tải…' : 'Tải lộ trình'}</span>
               </button>

@@ -19,8 +19,10 @@ import type {
 import { stripVietnameseDiacritics } from '../../domain/search/searchEngine.ts';
 import { contentClient, type WhatIfSummary } from '../../infrastructure/contentClient.ts';
 import { DEFAULT_PREFERENCES, kvDb } from '../../infrastructure/db.ts';
+import { PageLoading } from '../components/PageState.tsx';
 import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
 import { FEASIBILITY_LABELS_VI } from '../utils/labelsVi.ts';
+import { usePageTitle } from '../utils/usePageTitle.ts';
 
 type StatusTab = 'unread' | 'all_new' | 'in_progress' | 'read' | 'groups' | 'collections';
 type ViewStyle = 'list' | 'cards' | 'quick';
@@ -63,6 +65,8 @@ export function WhatIfPage() {
   const [onlyWithImages, setOnlyWithImages] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_STEP);
   const [randomMsg, setRandomMsg] = useState('');
+
+  usePageTitle('Nếu như...');
 
   useEffect(() => {
     let mounted = true;
@@ -245,7 +249,7 @@ export function WhatIfPage() {
   };
 
   if (loading) {
-    return <div className="surface-panel">Đang tải chuyên mục Nếu như (What If?)...</div>;
+    return <PageLoading label="Đang mở chuyên mục…" />;
   }
 
   return (
@@ -369,10 +373,10 @@ export function WhatIfPage() {
               <div key={c.id} className="surface-panel" style={{ display: 'grid', gap: '0.45rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <strong>{c.title}</strong>
-                  <span className="badge tabular-nums">{c.itemIds.length} bài | ~{c.estimatedMinutes}p</span>
+                  <span className="badge tabular-nums">{c.itemIds.length} bài, khoảng {c.estimatedMinutes} phút</span>
                 </div>
                 <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>{c.subtitle}</p>
-                <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>Tiêu chí: {c.selectionCriteria}</div>
+                <div style={{ fontSize: 'var(--text-caption)', color: 'var(--ink-muted)' }}>Tiêu chí: {c.selectionCriteria}</div>
                 <div>
                   <button
                     type="button"
@@ -534,7 +538,7 @@ export function WhatIfPage() {
                         <div className="chip-row">
                           <ReadingStatusBadge progress={progressById[les.id]} compact />
                           <span className="badge">{domainMap.get(les.domainId)?.title ?? les.domainId}</span>
-                          <span className="badge">{les.readingMinutesExplore}p</span>
+                          <span className="badge">{les.readingMinutesExplore} phút</span>
                         </div>
                         <Link to={`/lesson/${les.id}`} style={{ fontWeight: 600, color: 'var(--ink-primary)', textDecoration: 'none' }}>
                           {les.title}
@@ -588,7 +592,7 @@ export function WhatIfPage() {
                         <ReadingStatusBadge progress={prog} currentRevision={a.revision} compact />
                         {grp && <span className="badge">{grp.title}</span>}
                         {dom && <span className="badge">{dom.title}</span>}
-                        <span className="badge">{a.readingMinutesExplore}p</span>
+                        <span className="badge">{a.readingMinutesExplore} phút</span>
                         {a.hasCalculation && <span className="badge">Phép tính</span>}
                         {a.simulationId && <span className="badge badge-success">Mô phỏng</span>}
                       </div>

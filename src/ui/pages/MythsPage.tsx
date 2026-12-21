@@ -1,78 +1,87 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { Domain, MythFact } from '../../domain/schemas/index.ts';
 import { contentClient } from '../../infrastructure/contentClient.ts';
+import { PagePending } from '../components/PageState.tsx';
 import { labelVi, VERIFICATION_STATUS_VI } from '../utils/labelsVi.ts';
+import { useIndex } from '../utils/useIndex.ts';
+import { usePageTitle } from '../utils/usePageTitle.ts';
+import styles from './archive.module.css';
+
+const TITLE = 'Hiểu lầm phổ biến và sự thật';
+const PAGE_STEP = 20;
+const loadMyths = () => Promise.all([contentClient.getMyths(), contentClient.getTaxonomy()]);
 
 export function MythsPage() {
-  const [myths, setMyths] = useState<MythFact[]>([]);
-  const [domains, setDomains] = useState<Domain[]>([]);
+  const { data, failed, retry } = useIndex(loadMyths);
   const [domainFilter, setDomainFilter] = useState('all');
   const [query, setQuery] = useState('');
-
-  useEffect(() => {
-    Promise.all([contentClient.getMyths(), contentClient.getTaxonomy()]).then(([m, t]) => {
-      setMyths(m);
-      setDomains(t.domains);
-    });
-  }, []);
+  const [visible, setVisible] = useState(PAGE_STEP);
+  usePageTitle(TITLE);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return myths.filter((m) => {
-      if (domainFilter !== 'all' && m.domainId !== domainFilter) return false;
-      if (q && !m.claim.toLowerCase().includes(q) && !m.accurateUnderstanding.toLowerCase().includes(q)) return false;
-      return true;
-    });
-  }, [myths, domainFilter, query]);
+    return (data?.[0] ?? []).filter((myth) => (
+      (domainFilter === 'all' || myth.domainId === domainFilter)
+      && (!q || myth.claim.toLowerCase().includes(q) || myth.accurateUnderstanding.toLowerCase().includes(q))
+    ));
+  }, [data, domainFilter, query]);
+
+  if (!data) return <PagePending title={TITLE} failed={failed} onRetry={retry} />;
+  const [myths, { domains }] = data;
 
   return (
-    <div style={{ display: 'grid', gap: '1.25rem' }}>
+    <div className={styles.page}>
       <header className="page-header" style={{ marginBottom: 0 }}>
-        <h1 className="page-title">Hiểu lầm phổ biến và sự thật</h1>
+        <h1 className="page-title">{TITLE}</h1>
         <p className="page-subtitle">
           {myths.length} nhận định phổ biến được đối chiếu bằng chứng khoa học, phân tách phần đúng một phần với điều gây hiểu nhầm.
         </p>
-
-        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginTop: '1rem' }}>
+        <div className={styles.tools}>
           <input
             type="search"
             className="input"
+            aria-label="Lọc theo từ khóa hiểu lầm"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Lọc theo từ khóa hiểu lầm..."
-            style={{ flex: '1 1 220px' }}
+            onChange={(event) => { setQuery(event.target.value); setVisible(PAGE_STEP); }}
+            placeholder="Lọc theo từ khóa"
           />
-          <select className="input" value={domainFilter} onChange={(e) => setDomainFilter(e.target.value)} style={{ flex: '0 1 240px' }}>
-            <option value="all">Tất cả 24 lĩnh vực ({myths.length})</option>
-            {domains.map((d) => (
-              <option key={d.id} value={d.id}>{d.title}</option>
-            ))}
+          <select
+            className="input"
+            aria-label="Lọc theo lĩnh vực"
+            value={domainFilter}
+            onChange={(event) => { setDomainFilter(event.target.value); setVisible(PAGE_STEP); }}
+          >
+            <option value="all">Tất cả {domains.length} lĩnh vực</option>
+            {domains.map((domain) => <option key={domain.id} value={domain.id}>{domain.title}</option>)}
           </select>
         </div>
       </header>
 
-      <div style={{ display: 'grid', gap: '0.9rem' }}>
-        {filtered.slice(0, 80).map((m) => (
-          <article key={m.id} className="surface-panel" style={{ display: 'grid', gap: '0.4rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <span className={`badge ${m.shortVerdict === 'Sai' ? 'badge-danger' : 'badge-warning'}`}>{m.shortVerdict}</span>
-              <span className="badge">{labelVi(VERIFICATION_STATUS_VI, m.verificationStatus)}</span>
+      {filtered.length === 0 && <p role="status">Không có nhận định nào khớp. Thử từ khóa khác hoặc chọn lại lĩnh vực.</p>}
+      <div className={styles.list}>
+        {filtered.slice(0, visible).map((myth) => (
+          <article key={myth.id} className={styles.entry}>
+            <div className={styles.meta}>
+              <span className={myth.shortVerdict === 'Sai' ? styles.wrong : styles.partly}>{myth.shortVerdict}</span>
+              <span>{labelVi(VERIFICATION_STATUS_VI, myth.verificationStatus)}</span>
             </div>
-            <h2 style={{ margin: 0, fontSize: '1.05rem' }}>"{m.claim}"</h2>
-            {m.whatIsTrue && <div style={{ fontSize: '0.88rem' }}><strong>Phần có cơ sở:</strong> {m.whatIsTrue}</div>}
-            <div style={{ fontSize: '0.88rem' }}><strong>Điểm sai:</strong> {m.whatIsFalse}</div>
-            <div style={{ fontSize: '0.88rem', color: 'var(--ink-secondary)' }}><strong>Vì sao dễ nhầm:</strong> {m.whyMisconceptionExists}</div>
-            <div style={{ fontSize: '0.88rem' }}><strong>Cách hiểu đúng:</strong> {m.accurateUnderstanding}</div>
-            <div style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>Bằng chứng: {m.evidence}</div>
-            {m.relatedLessonIds[0] && (
-              <div>
-                <Link to={`/lesson/${m.relatedLessonIds[0]}`} style={{ fontSize: '0.84rem' }}>Đọc bài học gốc</Link>
-              </div>
-            )}
+            <h2>“{myth.claim}”</h2>
+            <dl className={styles.facts}>
+              <div><dt>Cách hiểu đúng</dt><dd className={styles.main}>{myth.accurateUnderstanding}</dd></div>
+              <div><dt>Điểm sai</dt><dd>{myth.whatIsFalse}</dd></div>
+              {myth.whatIsTrue && <div><dt>Phần có cơ sở</dt><dd>{myth.whatIsTrue}</dd></div>}
+              <div><dt>Vì sao dễ nhầm</dt><dd>{myth.whyMisconceptionExists}</dd></div>
+              <div><dt>Bằng chứng</dt><dd>{myth.evidence}</dd></div>
+            </dl>
+            {myth.relatedLessonIds[0] && <Link className="quiet-link" to={`/lesson/${myth.relatedLessonIds[0]}`}>Đọc bài học gốc</Link>}
           </article>
         ))}
       </div>
+      {filtered.length > visible && (
+        <button type="button" className={`btn ${styles.more}`} onClick={() => setVisible((count) => count + PAGE_STEP)}>
+          Xem thêm ({filtered.length - visible} nhận định)
+        </button>
+      )}
     </div>
   );
 }

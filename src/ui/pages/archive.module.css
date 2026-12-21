@@ -1,0 +1,184 @@
+/* The 1.x collections: long lists read as a reference book, not as a wall of boxes. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.tools > * {
+  flex: 1 1 15rem;
+  width: auto;
+  min-width: 0;
+}
+
+.tools + div {
+  margin-top: 0.75rem;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.list > .entry:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.entry h2,
+.entry h3 {
+  margin: 0;
+  max-width: 44rem;
+  font: 600 1.32rem/1.32 var(--font-serif);
+  text-wrap: pretty;
+}
+
+.entry h3 {
+  font-size: 1.16rem;
+}
+
+.entry h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.entry h2 a:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+
+.entry p {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  font-size: var(--text-caption);
+  color: var(--ink-secondary);
+}
+
+.wrong {
+  font-weight: 600;
+  color: var(--status-danger);
+}
+
+.partly {
+  font-weight: 600;
+  color: var(--status-warning);
+}
+
+.facts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  max-width: 54rem;
+  font-size: var(--text-small);
+  line-height: 1.55;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.facts .main {
+  color: var(--ink-primary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.more {
+  justify-self: start;
+}
+
+@container app (width >= 48em) {
+  .facts > div {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+  }
+
+  .columns > .entry:nth-child(2) {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* A thread through time: the date hangs on the line, the event reads beside it. */
+.timeline .entry {
+  position: relative;
+  margin-left: 0.3rem;
+  padding: 0 0 calc(1.6rem * var(--spread, 1)) 1.6rem;
+  border: 0;
+  border-left: 2px solid var(--border-strong);
+}
+
+.timeline .entry::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--bg-canvas);
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+.date {
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+@container app (width >= 60em) {
+  .timeline .entry {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+
+  .timeline .entry > * {
+    grid-column: 2;
+  }
+
+  .timeline .entry > .meta {
+    grid-row: 1 / span 4;
+    grid-column: 1;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+}

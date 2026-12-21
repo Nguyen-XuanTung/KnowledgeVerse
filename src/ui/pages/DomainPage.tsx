@@ -5,8 +5,10 @@ import { resolveReadingStatus } from '../../domain/reading/readingStateEngine.ts
 import type { Branch, Domain, LearningPath, Lesson, LessonProgress } from '../../domain/schemas/index.ts';
 import { contentClient } from '../../infrastructure/contentClient.ts';
 import { kvDb } from '../../infrastructure/db.ts';
+import { PageLoading } from '../components/PageState.tsx';
 import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
 import { DIFFICULTY_VI, EPISTEMIC_LABELS_VI, labelVi } from '../utils/labelsVi.ts';
+import { usePageTitle } from '../utils/usePageTitle.ts';
 
 export function DomainPage() {
   const { domainId = 'dom-01' } = useParams();
@@ -17,6 +19,8 @@ export function DomainPage() {
   const [progressById, setProgressById] = useState<Record<string, LessonProgress>>({});
   const [onlyUnread, setOnlyUnread] = useState(false);
   const [loading, setLoading] = useState(true);
+
+  usePageTitle(domain?.title);
 
   useEffect(() => {
     let mounted = true;
@@ -40,7 +44,7 @@ export function DomainPage() {
     };
   }, [domainId]);
 
-  if (loading) return <div className="surface-panel">Đang tải dữ liệu lĩnh vực...</div>;
+  if (loading) return <PageLoading label="Đang mở lĩnh vực…" />;
   if (!domain) return <div className="surface-panel">Không tìm thấy lĩnh vực này.</div>;
 
   return (
@@ -70,8 +74,8 @@ export function DomainPage() {
               <div key={p.id} className="surface-panel" style={{ display: 'grid', gap: '0.4rem' }}>
                 <strong>{p.title}</strong>
                 <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>{p.description}</p>
-                <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-                  {p.lessonIds.length} bài | ~{p.estimatedMinutes} phút
+                <div style={{ fontSize: 'var(--text-caption)', color: 'var(--ink-muted)' }}>
+                  {p.lessonIds.length} bài, khoảng {p.estimatedMinutes} phút
                 </div>
                 {p.lessonIds[0] && (
                   <Link to={`/lesson/${p.lessonIds[0]}`} className="btn btn-sm btn-primary" style={{ marginTop: '0.25rem' }}>

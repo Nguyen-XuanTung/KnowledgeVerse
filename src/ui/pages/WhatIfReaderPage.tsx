@@ -41,6 +41,7 @@ import { CalculationBlock } from '../components/CalculationBlock.tsx';
 import { FigureLightbox } from '../components/FigureLightbox.tsx';
 import { PrivacyVideoPlayer } from '../components/PrivacyVideoPlayer.tsx';
 import { QuizWidget } from '../components/QuizWidget.tsx';
+import { ArticleMissing, PageLoading } from '../components/PageState.tsx';
 import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
 import { SimulationStage } from '../components/SimulationStage.tsx';
 import {
@@ -50,6 +51,7 @@ import {
   labelVi,
   VERIFICATION_STATUS_VI,
 } from '../utils/labelsVi.ts';
+import { usePageTitle } from '../utils/usePageTitle.ts';
 
 function renderParagraphs(text: string) {
   const parts = text
@@ -105,6 +107,8 @@ export function WhatIfReaderPage() {
 
   const activeSecondsBufferRef = useRef(0);
   const restoringScrollRef = useRef(false);
+
+  usePageTitle(article?.question);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-zen-mode', zenMode ? 'true' : 'false');
@@ -351,14 +355,12 @@ export function WhatIfReaderPage() {
     setTimeout(() => setShareCopied(false), 2000);
   };
 
-  if (loading) return <div className="surface-panel">Đang tải bài viết Nếu như...</div>;
+  if (loading) return <PageLoading label="Đang mở bài…" />;
   if (!article) {
     return (
-      <div className="surface-panel">
-        <p>{loadError ?? 'Không tìm thấy bài What If? này.'}</p>
-        {loadError && <button type="button" className="btn" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>Thử lại</button>}
+      <ArticleMissing message={loadError} notFound="Không tìm thấy bài Nếu như này" onRetry={() => setLoadAttempt((attempt) => attempt + 1)}>
         <Link to="/what-if" className="btn btn-primary">Về chuyên mục Nếu như</Link>
-      </div>
+      </ArticleMissing>
     );
   }
 
@@ -382,78 +384,16 @@ export function WhatIfReaderPage() {
         </div>
       )}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.9rem' }}>
-        <Link to={group ? `/what-if?group=${group.id}` : '/what-if'} className="btn btn-sm btn-ghost">
-          <ArrowLeft size={15} aria-hidden="true" />
-          <span>{group?.title ?? 'Chuyên mục Nếu như'}</span>
-        </Link>
-
-        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
-          <div role="group" aria-label="Cỡ chữ" className="chip-row">
-            {(['sm', 'md', 'lg', 'xl'] as const).map((sz) => (
-              <button
-                key={sz}
-                type="button"
-                className="chip"
-                aria-pressed={fontSize === sz}
-                onClick={async () => {
-                  setFontSize(sz);
-                  document.documentElement.setAttribute('data-font-size', sz);
-                  await saveUserPreferences({ fontSize: sz });
-                }}
-              >
-                {sz.toUpperCase()}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={async () => {
-              const nextSurf = surface === 'sepia' ? 'default' : 'sepia';
-              setSurface(nextSurf);
-              document.documentElement.setAttribute('data-reader-surface', nextSurf);
-              await saveUserPreferences({ readerSurface: nextSurf });
-            }}
-          >
-            <span>{surface === 'sepia' ? 'Nền chuẩn' : 'Dịu mắt'}</span>
-          </button>
-
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={async () => {
-              const nextW = readerWidth === 'wide' ? 'standard' : 'wide';
-              setReaderWidth(nextW);
-              document.documentElement.setAttribute('data-reader-width', nextW);
-              await saveUserPreferences({ readerWidth: nextW });
-            }}
-          >
-            <span>{readerWidth === 'wide' ? 'Khổ chuẩn' : 'Khổ rộng'}</span>
-          </button>
-
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={() => {
-              const nextZen = !zenMode;
-              setZenMode(nextZen);
-              void saveUserPreferences({ zenMode: nextZen });
-            }}
-          >
-            <Maximize2 size={14} aria-hidden="true" />
-            <span>Chỉ đọc</span>
-          </button>
-        </div>
-      </div>
+      <Link to={group ? `/what-if?group=${group.id}` : '/what-if'} className="archive-back">
+        <ArrowLeft size={15} aria-hidden="true" />
+        <span>{group?.title ?? 'Chuyên mục Nếu như'}</span>
+      </Link>
 
       <header className="page-header" style={{ marginBottom: '1rem' }}>
         <div className="chip-row" style={{ marginBottom: '0.55rem' }}>
           <ReadingStatusBadge progress={progress} currentRevision={article.revision} />
           <span className="badge">{labelVi(FEASIBILITY_LABELS_VI, article.feasibilityCategory)}</span>
           <span className="badge">{labelVi(EPISTEMIC_LABELS_VI, article.epistemicStatus)}</span>
-          <span className="badge">{article.readingMinutesQuick}p / {article.readingMinutesExplore}p / {article.readingMinutesDeep}p</span>
         </div>
         <h1 className="page-title">{article.question}</h1>
         <p className="page-subtitle">{article.hypothesisSummary}</p>
@@ -473,8 +413,8 @@ export function WhatIfReaderPage() {
             <CheckCircle2 size={15} aria-hidden="true" />
             <span>{readingStatus === 'read' ? 'Bỏ đánh dấu đã đọc' : 'Đánh dấu đã đọc'}</span>
           </button>
-          <button type="button" className="btn btn-sm" onClick={() => void handleBookmark()}>
-            <Bookmark size={15} aria-hidden="true" />
+          <button type="button" className="btn btn-sm" onClick={() => void handleBookmark()} data-icon>
+            <Bookmark size={15} fill={bookmarked ? 'currentColor' : 'none'} aria-hidden="true" />
             <span>{bookmarked ? 'Đã lưu' : 'Lưu bài'}</span>
           </button>
           <button
@@ -495,13 +435,13 @@ export function WhatIfReaderPage() {
             <Heart size={14} aria-hidden="true" />
             <span>{progress?.favorite ? 'Đã thích' : 'Yêu thích'}</span>
           </button>
-          <button type="button" className="btn btn-sm" disabled={offlineBusy} onClick={() => void handleDownloadOffline()}>
+          <button type="button" className="btn btn-sm" disabled={offlineBusy} onClick={() => void handleDownloadOffline()} data-icon>
             {offlineSaved ? <Check size={14} aria-hidden="true" /> : <Download size={14} aria-hidden="true" />}
             <span>{offlineSaved ? 'Đã lưu ngoại tuyến' : offlineBusy ? 'Đang tải…' : 'Lưu ngoại tuyến'}</span>
 
           </button>
           {offlineError && <p role="status">Chưa lưu đủ nội dung để đọc ngoại tuyến. Thử lại nhé.</p>}
-          <button type="button" className="btn btn-sm btn-ghost" onClick={() => void handleShare()}>
+          <button type="button" className="btn btn-sm btn-ghost" onClick={() => void handleShare()} data-icon>
             <Share2 size={14} aria-hidden="true" />
             <span>{shareCopied ? 'Đã sao chép liên kết' : 'Chia sẻ'}</span>
           </button>
@@ -562,6 +502,67 @@ export function WhatIfReaderPage() {
           }}
         >
           Chuyên sâu ({article.readingMinutesDeep} phút)
+        </button>
+      </div>
+
+      <div className="archive-tools">
+        <div role="group" aria-label="Cỡ chữ" className="chip-row">
+          {(['sm', 'md', 'lg', 'xl'] as const).map((sz) => (
+            <button
+              key={sz}
+              type="button"
+              className="chip"
+              aria-pressed={fontSize === sz}
+              onClick={async () => {
+                setFontSize(sz);
+                document.documentElement.setAttribute('data-font-size', sz);
+                await saveUserPreferences({ fontSize: sz });
+              }}
+            >
+              {sz.toUpperCase()}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="btn btn-sm"
+          onClick={async () => {
+            const nextSurf = surface === 'sepia' ? 'default' : 'sepia';
+            setSurface(nextSurf);
+            document.documentElement.setAttribute('data-reader-surface', nextSurf);
+            await saveUserPreferences({ readerSurface: nextSurf });
+          }}
+        >
+          <span>{surface === 'sepia' ? 'Nền chuẩn' : 'Dịu mắt'}</span>
+        </button>
+
+        <button
+          type="button"
+          className="btn btn-sm"
+          data-wide
+          onClick={async () => {
+            const nextW = readerWidth === 'wide' ? 'standard' : 'wide';
+            setReaderWidth(nextW);
+            document.documentElement.setAttribute('data-reader-width', nextW);
+            await saveUserPreferences({ readerWidth: nextW });
+          }}
+        >
+          <span>{readerWidth === 'wide' ? 'Khổ chuẩn' : 'Khổ rộng'}</span>
+        </button>
+
+        <button
+          type="button"
+          className="btn btn-sm"
+          data-icon
+          onClick={() => {
+            const nextZen = !zenMode;
+            setZenMode(nextZen);
+            void saveUserPreferences({ zenMode: nextZen });
+          }}
+        >
+          <Maximize2 size={14} aria-hidden="true" />
+          <span>Chỉ đọc</span>
         </button>
       </div>
 

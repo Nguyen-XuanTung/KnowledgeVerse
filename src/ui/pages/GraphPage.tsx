@@ -3,6 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { findConceptualPath, getNeighbors } from '../../domain/graph/knowledgeGraph.ts';
 import type { ConceptEdge, ConceptNode } from '../../domain/schemas/index.ts';
 import { contentClient } from '../../infrastructure/contentClient.ts';
+import { PagePending } from '../components/PageState.tsx';
+import { usePageTitle } from '../utils/usePageTitle.ts';
 
 const RELATION_LABELS: Record<string, string> = {
   prerequisite: 'Kiến thức nền cho',
@@ -16,13 +18,19 @@ const RELATION_LABELS: Record<string, string> = {
   related_to: 'Liên hệ với',
 };
 
+const TITLE = 'Bản đồ tri thức';
+
 export function GraphPage() {
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [searchParams, setSearchParams] = useSearchParams();
   const [concepts, setConcepts] = useState<ConceptNode[]>([]);
   const [edges, setEdges] = useState<ConceptEdge[]>([]);
   const [selectedId, setSelectedId] = useState<string>(searchParams.get('node') ?? '');
   const [targetId, setTargetId] = useState<string>('');
   const [showFullGraphDesktop, setShowFullGraphDesktop] = useState(false);
+
+  usePageTitle(TITLE);
 
   useEffect(() => {
     contentClient.getGraph().then((g) => {
@@ -34,8 +42,8 @@ export function GraphPage() {
       if (!targetId && g.concepts[1]) {
         setTargetId(g.concepts[Math.min(10, g.concepts.length - 1)]!.id);
       }
-    });
-  }, [selectedId, targetId]);
+    }).catch(() => setFailed(true));
+  }, [selectedId, targetId, attempt]);
 
   const selectedNode = useMemo(() => concepts.find((c) => c.id === selectedId) ?? concepts[0] ?? null, [concepts, selectedId]);
   const neighbors = useMemo(
@@ -53,10 +61,14 @@ export function GraphPage() {
     setSearchParams({ node: id });
   };
 
+  if (concepts.length === 0) {
+    return <PagePending title={TITLE} failed={failed} onRetry={() => { setFailed(false); setAttempt((n) => n + 1); }} />;
+  }
+
   return (
     <div style={{ display: 'grid', gap: '1.5rem' }}>
       <header className="page-header" style={{ marginBottom: 0 }}>
-        <h1 className="page-title">Bản đồ tri thức (Knowledge Graph)</h1>
+        <h1 className="page-title">{TITLE}</h1>
         <p className="page-subtitle">
           {concepts.length} khái niệm và {edges.length} liên kết có ý nghĩa xuyên suốt 24 lĩnh vực. Trên điện thoại hiển thị dạng danh sách liên kết rõ ràng; có thể tìm đường đi giữa hai khái niệm bất kỳ.
         </p>
@@ -159,16 +171,16 @@ export function GraphPage() {
               const ry = 170 + Math.sin(angle) * 120;
               return (
                 <g key={nb.edge.id} onClick={() => selectNode(nb.node.id)} style={{ cursor: 'pointer' }}>
-                  <line x1={320} y1={170} x2={rx} y2={ry} stroke="#94A3B8" strokeWidth={1.5} />
-                  <circle cx={rx} cy={ry} r={20} fill="#FFFFFF" stroke="#1D4ED8" strokeWidth={2} />
+                  <line x1={320} y1={170} x2={rx} y2={ry} stroke="var(--border-control)" strokeWidth={1.5} />
+                  <circle cx={rx} cy={ry} r={20} fill="var(--bg-elevated)" stroke="var(--accent-primary)" strokeWidth={2} />
                   <text x={rx} y={ry + 32} textAnchor="middle" fontSize="11" fill="currentColor" fontWeight="500">
                     {nb.node.title.slice(0, 22)}
                   </text>
                 </g>
               );
             })}
-            <circle cx={320} cy={170} r={30} fill="#1D4ED8" />
-            <text x={320} y={174} textAnchor="middle" fontSize="11" fill="#FFFFFF" fontWeight="700">
+            <circle cx={320} cy={170} r={30} fill="var(--accent-primary)" />
+            <text x={320} y={174} textAnchor="middle" fontSize="11" fill="var(--accent-on-primary)" fontWeight="700">
               {selectedNode.title.slice(0, 14)}
             </text>
           </svg>

@@ -1,30 +1,43 @@
 import { ZoomIn, ZoomOut } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import type { Timeline } from '../../domain/schemas/index.ts';
 import { formatPrecisionLabel, sortTimelineEvents } from '../../domain/timeline/timelineUtils.ts';
 import { contentClient } from '../../infrastructure/contentClient.ts';
+import { PagePending } from '../components/PageState.tsx';
+import { usePageTitle } from '../utils/usePageTitle.ts';
+import styles from './archive.module.css';
+
+const TITLE = 'Cỗ máy thời gian';
 
 export function TimelinePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [timelines, setTimelines] = useState<Timeline[]>([]);
   const [selectedId, setSelectedId] = useState(searchParams.get('id') ?? '');
   const [zoom, setZoom] = useState(1);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  usePageTitle(TITLE);
 
   useEffect(() => {
     contentClient.getTimelines().then((list) => {
       setTimelines(list);
       if (!selectedId && list[0]) setSelectedId(list[0].id);
-    });
-  }, [selectedId]);
+    }).catch(() => setFailed(true));
+  }, [selectedId, attempt]);
 
   const active = useMemo(() => timelines.find((t) => t.id === selectedId) ?? timelines[0] ?? null, [timelines, selectedId]);
   const events = useMemo(() => (active ? sortTimelineEvents(active.events) : []), [active]);
 
+  if (timelines.length === 0) {
+    return <PagePending title={TITLE} failed={failed} onRetry={() => { setFailed(false); setAttempt((n) => n + 1); }} />;
+  }
+
   return (
-    <div style={{ display: 'grid', gap: '1.25rem' }}>
+    <div className={styles.page}>
       <header className="page-header" style={{ marginBottom: 0 }}>
-        <h1 className="page-title">Cỗ máy thời gian (Time Machine)</h1>
+        <h1 className="page-title">{TITLE}</h1>
         <p className="page-subtitle">
           {timelines.length} dòng thời gian lịch sử, địa chất và vũ trụ học, ghi rõ mức độ chính xác niên đại theo bằng chứng nguồn.
         </p>
@@ -38,7 +51,7 @@ export function TimelinePage() {
               setSelectedId(e.target.value);
               setSearchParams({ id: e.target.value });
             }}
-            style={{ flex: '1 1 260px' }}
+            style={{ flex: '1 1 10rem', width: 'auto', minWidth: 0 }}
           >
             {timelines.map((t) => (
               <option key={t.id} value={t.id}>{t.title} ({t.eraLabel})</option>
@@ -55,31 +68,25 @@ export function TimelinePage() {
       </header>
 
       {active && (
-        <section className="surface-panel">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
-            <h2 style={{ margin: 0, fontSize: '1.15rem' }}>{active.title}</h2>
-            <span className="badge">{active.eraLabel}</span>
-          </div>
-          <p style={{ margin: '0 0 1.25rem 0', color: 'var(--ink-secondary)' }}>{active.description}</p>
+        <section aria-labelledby="timeline-title">
+          <h2 className="section-title" id="timeline-title">{active.title}</h2>
+          <p className="page-subtitle" style={{ margin: '0.6rem 0 1.75rem' }}>{active.eraLabel}. {active.description}</p>
 
-          <div style={{ borderLeft: '2px solid var(--accent-primary)', paddingLeft: '1rem', display: 'grid', gap: `${1.1 * zoom}rem` }}>
+          <div className={`${styles.list} ${styles.timeline}`} style={{ '--spread': zoom } as CSSProperties}>
             {events.map((ev) => (
-              <article key={ev.id} style={{ position: 'relative' }}>
-                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '0.25rem' }}>
-                  <strong style={{ color: 'var(--accent-primary)' }}>{ev.displayDate}</strong>
-                  <span className="badge">{formatPrecisionLabel(ev.precision)}</span>
-                  <span className="badge">{ev.location}</span>
+              <article key={ev.id} className={styles.entry}>
+                <div className={styles.meta}>
+                  <span className={styles.date}>{ev.displayDate}</span>
+                  <span>{formatPrecisionLabel(ev.precision)}</span>
+                  <span>{ev.location}</span>
                 </div>
-                <h3 style={{ margin: '0 0 0.25rem 0', fontSize: '1rem' }}>{ev.title}</h3>
-                <p style={{ margin: '0 0 0.3rem 0', fontSize: '0.9rem' }}>{ev.summary}</p>
-                <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
-                  <strong>Bối cảnh:</strong> {ev.context} | <strong>Tầm ảnh hưởng:</strong> {ev.impact}
-                </div>
-                {ev.lessonId && (
-                  <div style={{ marginTop: '0.35rem' }}>
-                    <Link to={`/lesson/${ev.lessonId}`} style={{ fontSize: '0.84rem' }}>Đọc bài học liên quan</Link>
-                  </div>
-                )}
+                <h3>{ev.title}</h3>
+                <p>{ev.summary}</p>
+                <dl className={styles.facts}>
+                  <div><dt>Bối cảnh</dt><dd>{ev.context}</dd></div>
+                  <div><dt>Tầm ảnh hưởng</dt><dd>{ev.impact}</dd></div>
+                </dl>
+                {ev.lessonId && <Link className="quiet-link" to={`/lesson/${ev.lessonId}`}>Đọc bài học liên quan</Link>}
               </article>
             ))}
           </div>

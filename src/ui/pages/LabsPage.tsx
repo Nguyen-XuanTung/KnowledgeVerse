@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SIMULATION_CATALOG } from '../../simulations/catalog.ts';
 import type { SimCategory } from '../../simulations/types.ts';
+import { usePageTitle } from '../utils/usePageTitle.ts';
+import styles from './archive.module.css';
 
 const CATEGORY_TITLES: Record<SimCategory | 'all', string> = {
   all: 'Tất cả',
@@ -16,6 +18,8 @@ const CATEGORY_TITLES: Record<SimCategory | 'all', string> = {
 export function LabsPage() {
   const [cat, setCat] = useState<SimCategory | 'all'>('all');
   const [scope, setScope] = useState<'all' | 'core' | 'what_if'>('all');
+
+  usePageTitle('Phòng thí nghiệm tương tác');
 
   const scopedCatalog = useMemo(() => {
     if (scope === 'all') return SIMULATION_CATALOG;
@@ -32,7 +36,7 @@ export function LabsPage() {
   const whatIfCount = SIMULATION_CATALOG.filter((s) => s.originScope === 'what_if').length;
 
   return (
-    <div style={{ display: 'grid', gap: '1.5rem' }}>
+    <div className={styles.page}>
       <header className="page-header" style={{ marginBottom: 0 }}>
         <h1 className="page-title">Phòng thí nghiệm tương tác</h1>
         <p className="page-subtitle">
@@ -71,28 +75,18 @@ export function LabsPage() {
         </div>
       </header>
 
-      <div className="grid-2">
+      <ul className={`${styles.list} ${styles.columns}`}>
         {filtered.map((sim) => (
-          <Link
-            key={sim.id}
-            to={`/labs/${sim.id}`}
-            className="surface-panel"
-            style={{ textDecoration: 'none', color: 'inherit', display: 'grid', gap: '0.35rem' }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <span className="badge tabular-nums">#{sim.order}</span>
-              <div className="chip-row">
-                {sim.originScope === 'what_if' && <span className="badge badge-info">Nếu như</span>}
-                <span className="badge">{sim.modelType === 'quantitative' ? 'Định lượng' : 'Minh họa'}</span>
-              </div>
+          <li key={sim.id} className={styles.entry}>
+            <h2><Link to={`/labs/${sim.id}`}>{sim.title}</Link></h2>
+            <p>{sim.explorationQuestion}</p>
+            <div className={styles.meta}>
+              <span>{sim.modelType === 'quantitative' ? 'Tính bằng phương trình' : 'Minh họa nguyên lý'}</span>
+              {sim.originScope === 'what_if' && <span>Từ một bài Nếu như</span>}
             </div>
-            <strong style={{ fontSize: '1.02rem' }}>{sim.title}</strong>
-            <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
-              {sim.explorationQuestion}
-            </p>
-          </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

@@ -1,11 +1,14 @@
-import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { getSimulationSpec } from '../../simulations/catalog.ts';
+import { RelatedReading } from '../components/RelatedReading.tsx';
 import { SimulationStage } from '../components/SimulationStage.tsx';
+import { usePageTitle } from '../utils/usePageTitle.ts';
 
 export function LabDetailPage() {
   const { simId = 'sim-01' } = useParams();
   const spec = getSimulationSpec(simId);
+
+  usePageTitle(spec?.title);
 
   if (!spec) {
     return (
@@ -18,23 +21,13 @@ export function LabDetailPage() {
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.25rem' }}>
-      <div>
-        <Link to="/labs" className="btn btn-sm btn-ghost">
-          <ArrowLeft size={15} aria-hidden="true" />
-          <span>Tất cả 60 thí nghiệm</span>
-        </Link>
-      </div>
-
       <header className="page-header" style={{ marginBottom: 0 }}>
-        <div className="chip-row" style={{ marginBottom: '0.5rem' }}>
-          <span className="badge tabular-nums">Mô phỏng #{spec.order}</span>
-          {spec.relatedLessonIds.map((lid) => (
-            <Link key={lid} to={`/lesson/${lid}`} className="chip">
-              Bài học liên quan ({lid})
-            </Link>
-          ))}
-        </div>
+        <nav className="crumbs" aria-label="Vị trí">
+          <Link to="/explore">Khám phá</Link>
+          <Link to="/labs">Phòng thí nghiệm tương tác</Link>
+        </nav>
         <h1 className="page-title">{spec.title}</h1>
+        <RelatedReading ids={spec.relatedLessonIds} />
       </header>
 
       <SimulationStage spec={spec} />

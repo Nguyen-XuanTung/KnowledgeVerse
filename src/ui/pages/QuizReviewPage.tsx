@@ -5,11 +5,14 @@ import type { AssetRecord, QuizQuestion } from '../../domain/schemas/index.ts';
 import { contentClient } from '../../infrastructure/contentClient.ts';
 import { kvDb } from '../../infrastructure/db.ts';
 import { QuizWidget } from '../components/QuizWidget.tsx';
+import { usePageTitle } from '../utils/usePageTitle.ts';
 
 export function QuizReviewPage() {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [assetsById, setAssetsById] = useState<Map<string, AssetRecord>>(new Map());
   const [loading, setLoading] = useState(true);
+
+  usePageTitle('Ôn tập và kiểm tra hiểu biết');
 
   useEffect(() => {
     Promise.all([kvDb.srsCards.toArray(), contentClient.getTaxonomy(), contentClient.getRegistries()])

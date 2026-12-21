@@ -40,8 +40,10 @@ import { FigureLightbox } from '../components/FigureLightbox.tsx';
 import { FormulaBlock } from '../components/FormulaBlock.tsx';
 import { PrivacyVideoPlayer } from '../components/PrivacyVideoPlayer.tsx';
 import { QuizWidget } from '../components/QuizWidget.tsx';
+import { ArticleMissing, PageLoading } from '../components/PageState.tsx';
 import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
 import { SimulationStage } from '../components/SimulationStage.tsx';
+import { usePageTitle } from '../utils/usePageTitle.ts';
 
 type ReadingMode = ReadingLayer;
 type DeepenKey =
@@ -102,6 +104,8 @@ export function LessonReaderPage() {
   const [loading, setLoading] = useState(true);
   const activeSecRef = useRef(0);
   const restoringScrollRef = useRef(false);
+
+  usePageTitle(lesson?.title);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-zen-mode', zenMode ? 'true' : 'false');
@@ -371,14 +375,12 @@ export function LessonReaderPage() {
     }
   };
 
-  if (loading) return <div className="surface-panel">Đang tải bài học...</div>;
+  if (loading) return <PageLoading label="Đang mở bài…" />;
   if (!lesson) {
     return (
-      <div className="surface-panel">
-        <p>{loadError ?? 'Không tìm thấy bài học này.'}</p>
-        {loadError && <button type="button" className="btn" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>Thử lại</button>}
+      <ArticleMissing message={loadError} notFound="Không tìm thấy bài học này" onRetry={() => setLoadAttempt((attempt) => attempt + 1)}>
         <Link to="/explore" className="btn btn-primary">Về trang Khám phá</Link>
-      </div>
+      </ArticleMissing>
     );
   }
 
@@ -386,69 +388,16 @@ export function LessonReaderPage() {
     <article className="reader-shell" style={zenMode ? { maxWidth: '76ch' } : undefined}>
       <div className="reading-progress-bar" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
-        <Link to={`/domain/${lesson.domainId}`} className="btn btn-sm btn-ghost">
-          <ArrowLeft size={15} aria-hidden="true" />
-          <span>Về lĩnh vực</span>
-        </Link>
-
-        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
-          <div role="group" aria-label="Cỡ chữ đọc bài" className="chip-row">
-            {(['sm', 'md', 'lg', 'xl'] as const).map((sz) => (
-              <button
-                key={sz}
-                type="button"
-                className="chip"
-                aria-pressed={fontSize === sz}
-                onClick={() => void handleFontSize(sz)}
-              >
-                {sz.toUpperCase()}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={() => {
-              const nextZen = !zenMode;
-              setZenMode(nextZen);
-              void saveUserPreferences({ zenMode: nextZen });
-            }}
-          >
-            {zenMode ? <Minimize2 size={15} aria-hidden="true" /> : <Maximize2 size={15} aria-hidden="true" />}
-            <span>{zenMode ? 'Thu gọn' : 'Toàn màn hình'}</span>
-          </button>
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={async () => {
-              const nextSurf = surface === 'sepia' ? 'default' : 'sepia';
-              setSurface(nextSurf);
-              document.documentElement.setAttribute('data-reader-surface', nextSurf);
-              await saveUserPreferences({ readerSurface: nextSurf });
-            }}
-          >
-            <span>{surface === 'sepia' ? 'Nền chuẩn' : 'Dịu mắt'}</span>
-          </button>
-          <button type="button" className="btn btn-sm" onClick={() => void handleBookmark()}>
-            <Bookmark size={15} aria-hidden="true" />
-            <span>{bookmarked ? 'Đã lưu' : 'Lưu'}</span>
-          </button>
-          <button type="button" className="btn btn-sm" disabled={offlineBusy} onClick={() => void handleDownloadOffline()}>
-            {offlineSaved ? <Check size={15} aria-hidden="true" /> : <Download size={15} aria-hidden="true" />}
-            <span>{offlineSaved ? 'Đã lưu ngoại tuyến' : offlineBusy ? 'Đang tải…' : 'Lưu ngoại tuyến'}</span>
-
-          </button>
-        </div>
-      </div>
-      {offlineError && <p role="status">Chưa lưu đủ nội dung để đọc ngoại tuyến. Thử lại nhé.</p>}
+      <Link to={`/domain/${lesson.domainId}`} className="archive-back">
+        <ArrowLeft size={15} aria-hidden="true" />
+        <span>Về lĩnh vực</span>
+      </Link>
 
       <header className="page-header">
         <div className="chip-row" style={{ marginBottom: '0.6rem' }}>
           <ReadingStatusBadge progress={progress} />
           <span className="badge badge-info">{labelVi(EPISTEMIC_LABELS_VI, lesson.epistemicStatus)}</span>
           <span className="badge">{labelVi(VERIFICATION_STATUS_VI, lesson.verificationStatus)}</span>
-          <span className="badge">Đọc nhanh {lesson.readingMinutesQuick}p · Khám phá {lesson.readingMinutesExplore}p · Chuyên sâu {lesson.readingMinutesDeep}p</span>
         </div>
         <h1 className="page-title">{lesson.title}</h1>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.75rem' }}>
@@ -488,16 +437,67 @@ export function LessonReaderPage() {
 
       {/* 3 Reading Modes */}
       <div className="chip-row" role="tablist" aria-label="Chế độ độ sâu bài đọc" style={{ marginBottom: '1.25rem' }}>
-        <button type="button" role="tab" aria-selected={mode === 'quick'} className="chip" aria-pressed={mode === 'quick'} onClick={() => handleModeChange('quick')}>
-          Đọc nhanh (1 phút)
+        <button type="button" role="tab" aria-selected={mode === 'quick'} className="chip" onClick={() => handleModeChange('quick')}>
+          Đọc nhanh ({lesson.readingMinutesQuick} phút)
         </button>
-        <button type="button" role="tab" aria-selected={mode === 'explore'} className="chip" aria-pressed={mode === 'explore'} onClick={() => handleModeChange('explore')}>
-          Khám phá (5 phút)
+        <button type="button" role="tab" aria-selected={mode === 'explore'} className="chip" onClick={() => handleModeChange('explore')}>
+          Khám phá ({lesson.readingMinutesExplore} phút)
         </button>
-        <button type="button" role="tab" aria-selected={mode === 'deep'} className="chip" aria-pressed={mode === 'deep'} onClick={() => handleModeChange('deep')}>
-          Tìm hiểu chuyên sâu
+        <button type="button" role="tab" aria-selected={mode === 'deep'} className="chip" onClick={() => handleModeChange('deep')}>
+          Tìm hiểu chuyên sâu ({lesson.readingMinutesDeep} phút)
         </button>
       </div>
+
+      <div className="archive-tools">
+        <div role="group" aria-label="Cỡ chữ đọc bài" className="chip-row">
+          {(['sm', 'md', 'lg', 'xl'] as const).map((sz) => (
+            <button
+              key={sz}
+              type="button"
+              className="chip"
+              aria-pressed={fontSize === sz}
+              onClick={() => void handleFontSize(sz)}
+            >
+              {sz.toUpperCase()}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="btn btn-sm"
+          data-icon
+          onClick={() => {
+            const nextZen = !zenMode;
+            setZenMode(nextZen);
+            void saveUserPreferences({ zenMode: nextZen });
+          }}
+        >
+          {zenMode ? <Minimize2 size={15} aria-hidden="true" /> : <Maximize2 size={15} aria-hidden="true" />}
+          <span>{zenMode ? 'Thu gọn' : 'Toàn màn hình'}</span>
+        </button>
+        <button
+          type="button"
+          className="btn btn-sm"
+          onClick={async () => {
+            const nextSurf = surface === 'sepia' ? 'default' : 'sepia';
+            setSurface(nextSurf);
+            document.documentElement.setAttribute('data-reader-surface', nextSurf);
+            await saveUserPreferences({ readerSurface: nextSurf });
+          }}
+        >
+          <span>{surface === 'sepia' ? 'Nền chuẩn' : 'Dịu mắt'}</span>
+        </button>
+        <button type="button" className="btn btn-sm" onClick={() => void handleBookmark()} data-icon>
+          <Bookmark size={15} fill={bookmarked ? 'currentColor' : 'none'} aria-hidden="true" />
+          <span>{bookmarked ? 'Đã lưu' : 'Lưu'}</span>
+        </button>
+        <button type="button" className="btn btn-sm" disabled={offlineBusy} onClick={() => void handleDownloadOffline()} data-icon>
+          {offlineSaved ? <Check size={15} aria-hidden="true" /> : <Download size={15} aria-hidden="true" />}
+          <span>{offlineSaved ? 'Đã lưu ngoại tuyến' : offlineBusy ? 'Đang tải…' : 'Lưu ngoại tuyến'}</span>
+
+        </button>
+      </div>
+      {offlineError && <p role="status">Chưa lưu đủ nội dung để đọc ngoại tuyến. Thử lại nhé.</p>}
 
       {lessonAssets[0] && <FigureLightbox asset={lessonAssets[0]} />}
 
