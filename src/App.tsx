@@ -4,6 +4,7 @@ import { audioEngine } from './infrastructure/audioEngine.ts';
 import { ensureDefaultLocalState, getUserPreferences, kvDb, requestPersistentStorage, saveUserPreferences } from './infrastructure/db.ts';
 import { initializeReadingProfile, isReadOnlyProfile, recheckAccountProfile, watchReadingProfile } from './infrastructure/readingProfile.ts';
 import { Layout, type ResolvedTheme } from './ui/components/Layout.tsx';
+import { PageLoading } from './ui/components/PageState.tsx';
 
 export type ThemePreference = 'system' | 'light' | 'paper' | 'dark';
 
@@ -30,6 +31,9 @@ const QuizReviewPage = lazy(() => import('./ui/pages/QuizReviewPage.tsx').then((
 const SearchPage = lazy(() => import('./ui/pages/SearchPage.tsx').then((m) => ({ default: m.SearchPage })));
 const LibraryPage = lazy(() => import('./ui/pages/LibraryPage.tsx').then((m) => ({ default: m.LibraryPage })));
 const SettingsPage = lazy(() => import('./ui/pages/SettingsPage.tsx').then((m) => ({ default: m.SettingsPage })));
+
+// The browser chrome continues the page canvas (--bg-canvas in tokens.css).
+const THEME_COLORS: Record<ResolvedTheme, string> = { light: '#F9F7F1', paper: '#F3EAD7', dark: '#131614' };
 
 function resolveTheme(pref: ThemePreference): ResolvedTheme {
   if (pref === 'light' || pref === 'paper' || pref === 'dark') return pref;
@@ -127,6 +131,7 @@ export function App() {
   useEffect(() => {
     const resolved = resolveTheme(themePref);
     document.documentElement.setAttribute('data-theme', resolved);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[resolved]);
     if (!profileReady || kvDb.accountId || isReadOnlyProfile()) return;
     try {
       if (themePref === 'system') {
@@ -153,7 +158,8 @@ export function App() {
 
   if (!profileReady) {
     return (
-      <main className="surface-panel">
+      <main className="boot-screen">
+        <img src="/icons/logo.svg" alt="" width={44} height={44} />
         <p role="status">{profileProblem ? 'Chưa mở được hồ sơ đọc. Dữ liệu trên máy vẫn được giữ.' : 'Đang mở hồ sơ đọc…'}</p>
         {profileProblem && (
           <button className="btn" type="button" onClick={() => window.location.reload()}>Tải lại</button>
@@ -166,11 +172,11 @@ export function App() {
     <BrowserRouter>
       <Layout theme={effectiveTheme} onToggleTheme={() => void handleToggleTheme()}>
         {storageUnavailable && (
-          <p className="surface-panel" role="status">
+          <p className="notice-box" role="status">
             Bạn vẫn có thể đọc, nhưng trình duyệt đang không cho lưu tiến độ và ghi chú.
           </p>
         )}
-        <Suspense fallback={<div className="surface-panel">Đang tải trang...</div>}>
+        <Suspense fallback={<PageLoading label="Đang tải trang..." />}>
           <Routes>
             <Route path="/" element={<TodayPage />} />
             <Route path="/explore" element={<ExplorePage />} />

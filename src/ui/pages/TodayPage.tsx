@@ -1,23 +1,23 @@
 import { ArrowRight, BookOpen, Headphones, Shuffle } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { resolveReadingStatus } from '../../domain/reading/readingStateEngine.ts';
 import { pickSurpriseStory } from '../../domain/recommendation/discoveryEngine.ts';
-import type { CategoryV2, LessonProgress, StoryFormat } from '../../domain/schemas/index.ts';
+import type { CategoryV2, StoryFormat } from '../../domain/schemas/index.ts';
 import { audioEngine } from '../../infrastructure/audioEngine.ts';
-import { contentClient, type AnthologyV2WithCover, type LightweightAssetThumb, type StoryV2Summary } from '../../infrastructure/contentClient.ts';
-import { ensureDefaultLocalState, kvDb } from '../../infrastructure/db.ts';
+import { contentClient, type AnthologyV2WithCover, type StoryV2Summary } from '../../infrastructure/contentClient.ts';
+import { CategoryShelf } from '../components/CategoryShelf.tsx';
+import { CoverImage } from '../components/CoverImage.tsx';
+import { PageError, PageLoading } from '../components/PageState.tsx';
 import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
+import { shelveCategories } from '../components/categoryGroups.ts';
+import { countByCategory } from '../components/categoryCounts.ts';
 import { formatLabelVi } from '../components/storyLabels.ts';
-import styles from './discovery.module.css';
-import coverManifest from './today-covers.json';
-
-const responsiveCovers: Record<string, string> = coverManifest;
-const coverSizes = {
-  lead: '(min-width: 1140px) 538px, (min-width: 860px) calc(52vw - 3rem), calc(100vw - 2rem)',
-  story: '(min-width: 1140px) 352px, 32vw',
-  book: '100px',
-};
+import { dailyHash, todayKey } from '../utils/dailyOrder.ts';
+import { usePageTitle } from '../utils/usePageTitle.ts';
+import { useReadingProgress } from '../utils/useReadingProgress.ts';
+import { AnthologyCover } from './AnthologyCover.tsx';
+import styles from './today.module.css';
 
 const SURPRISE_FORMATS = [
   { id: 'all', label: 'Mọi định dạng' },
@@ -26,14 +26,7 @@ const SURPRISE_FORMATS = [
   { id: 'deep_explore', label: 'Khám phá sâu' },
 ] as const;
 
-function dailyHash(input: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < input.length; i++) {
-    h ^= input.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
+const TODAY_LABEL = new Intl.DateTimeFormat('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
 
 function selectAcrossCategories(stories: StoryV2Summary[], limit: number): StoryV2Summary[] {
   const categories = new Set<string>();
@@ -47,79 +40,42 @@ function selectAcrossCategories(stories: StoryV2Summary[], limit: number): Story
   return [...firstPass, ...stories.filter((story) => !firstIds.has(story.id))].slice(0, limit);
 }
 
-function TodayCover({ asset, kind }: { asset: LightweightAssetThumb; kind: keyof typeof coverSizes }) {
-  const lead = kind === 'lead';
-  const image = useRef<HTMLImageElement>(null);
-  const [nearby, setNearby] = useState(() => lead || typeof IntersectionObserver === 'undefined');
-  const [useOriginal, setUseOriginal] = useState(false);
-
-  useEffect(() => {
-    // Native lazy loading otherwise fetches the shelves during the first view.
-    if (lead || !image.current || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return;
-      setNearby(true);
-      observer.disconnect();
-    }, { rootMargin: '160px 0px' });
-    observer.observe(image.current);
-    return () => observer.disconnect();
-  }, [lead]);
-
-  const srcSet = nearby && !useOriginal ? responsiveCovers[asset.localPath] : undefined;
-  return (
-    <img
-      ref={image}
-      className={lead ? `magazine-hero-cover ${styles.leadImage}` : undefined}
-      src={nearby ? asset.localPath : undefined}
-      srcSet={srcSet}
-      sizes={srcSet ? coverSizes[kind] : undefined}
-      alt={lead ? asset.altVi : ''}
-      width={asset.width}
-      height={asset.height}
-      decoding="async"
-      loading={lead ? 'eager' : 'lazy'}
-      fetchPriority={lead ? 'high' : 'low'}
-      onError={srcSet ? () => setUseOriginal(true) : undefined}
-    />
-  );
-}
-
 export function TodayPage() {
   const [categories, setCategories] = useState<CategoryV2[]>([]);
   const [stories, setStories] = useState<StoryV2Summary[]>([]);
   const [anthologies, setAnthologies] = useState<AnthologyV2WithCover[]>([]);
-  const [progress, setProgress] = useState<LessonProgress[]>([]);
+  const { progress, settled } = useReadingProgress();
   const [surpriseFormat, setSurpriseFormat] = useState<'all' | StoryFormat>('all');
   const [surpriseSeedCount, setSurpriseSeedCount] = useState(0);
   const [recentSurpriseIds, setRecentSurpriseIds] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [indexLoading, setIndexLoading] = useState(true);
+  const loading = indexLoading || !settled;
   const [loadFailed, setLoadFailed] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
+  usePageTitle('Hôm nay');
 
   useEffect(() => {
     let active = true;
-    void Promise.all([
-      contentClient.getV2Index(),
-      ensureDefaultLocalState().then(() => kvDb.progress.toArray()).catch(() => []),
-    ]).then(([v2, progRows]) => {
+    void contentClient.getV2Index().then((v2) => {
       if (!active) return;
       setCategories(v2.categories);
       setStories(v2.stories);
       setAnthologies(v2.anthologies);
-      setProgress(progRows);
     }).catch(() => {
       if (active) setLoadFailed(true);
     }).finally(() => {
-      if (active) setLoading(false);
+      if (active) setIndexLoading(false);
     });
     return () => {
       active = false;
     };
   }, [loadAttempt]);
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayKey();
   const categoryById = useMemo(() => new Map<string, CategoryV2>(categories.map((category) => [category.id, category])), [categories]);
   const progressById = useMemo(() => new Map(progress.map((row) => [row.lessonId, row])), [progress]);
+  const shelf = useMemo(() => shelveCategories(categories).flatMap((group) => group.categories), [categories]);
+  const counts = useMemo(() => countByCategory(stories, progressById), [stories, progressById]);
 
   const readStoryIds = useMemo(
     () => new Set(progress.filter((row) => resolveReadingStatus(row) === 'read').map((row) => row.lessonId)),
@@ -159,7 +115,9 @@ export function TodayPage() {
       ranked.filter((story) => story.edition === '3.0' && story.heroAsset && story.format !== 'quick_read'),
       3,
     );
-    return [quick, illustrated];
+    // The widest picture leads the spread, so nothing important is cropped away.
+    const widest = [...illustrated].sort((a, b) => ratio(b) - ratio(a))[0];
+    return [quick, widest ? [widest, ...illustrated.filter((story) => story !== widest)] : illustrated];
   }, [stories, heroStory, resumeStory, readStoryIds, today]);
 
   const surprisePick = useMemo(
@@ -176,10 +134,17 @@ export function TodayPage() {
     [stories, heroStory, resumeStory, recentSurpriseIds, readStoryIds, surpriseFormat, today, surpriseSeedCount],
   );
 
+  // Only a reader with some history can meet a category that is new to them.
+  const visitedCategoryIds = useMemo(
+    () => new Set(stories.filter((story) => progressById.has(story.id)).map((story) => story.categoryId)),
+    [stories, progressById],
+  );
+  const surpriseIsNewGround = surprisePick && visitedCategoryIds.size > 0 && !visitedCategoryIds.has(surprisePick.categoryId);
+
   const selectedAnthologies = useMemo(
     () => [...anthologies].sort((a, b) =>
       Number(b.edition === '3.0') - Number(a.edition === '3.0') || a.id.localeCompare(b.id),
-    ).slice(0, 3),
+    ).slice(0, 5),
     [anthologies],
   );
 
@@ -188,186 +153,191 @@ export function TodayPage() {
     if (loaded) await audioEngine.playStory(loaded.story);
   };
 
-  if (loading) {
-    return <div className="surface-panel" role="status">Đang tải bài viết hôm nay...</div>;
-  }
+  if (loading) return <PageLoading label="Đang tải bài viết hôm nay..." />;
 
   if (loadFailed) {
     return (
-      <div className="surface-panel">
-        <p role="alert">Chưa tải được bài viết hôm nay.</p>
-        <button type="button" className="btn" onClick={() => {
-          setLoadFailed(false);
-          setLoading(true);
-          setLoadAttempt((attempt) => attempt + 1);
-        }}>
-          Thử lại
-        </button>
-      </div>
+      <PageError message="Chưa tải được bài viết hôm nay." onRetry={() => {
+        setLoadFailed(false);
+        setIndexLoading(true);
+        setLoadAttempt((attempt) => attempt + 1);
+      }} />
     );
   }
 
   const heroCategory = heroStory ? categoryById.get(heroStory.categoryId) : undefined;
+  const surpriseCategory = surprisePick ? categoryById.get(surprisePick.categoryId) : undefined;
 
   return (
     <div className={styles.page}>
-      <header className={styles.masthead}>
-        <div className={styles.inlineHeading}>
-          <p className={styles.kicker}>Ấn bản hôm nay</p>
-          <Link className={styles.textLink} to="/explore">
-            Xem mục lục <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-        <h1 className={styles.pageTitle}>Mỗi ngày, hiểu thêm một chút về thế giới.</h1>
-      </header>
+      <div className={styles.opening}>
+        <header className={styles.masthead}>
+          <h1>Mỗi ngày, hiểu thêm một chút về thế giới.</h1>
+          <p>{TODAY_LABEL.format(new Date())}</p>
+        </header>
 
-      {resumeStory && (
-        <section className={styles.resume} aria-labelledby="today-resume">
-          <h2 id="today-resume" className={styles.kicker}>Đọc tiếp</h2>
-          <Link className={styles.resumeTitle} to={`/story/${resumeStory.slug}?resume=1`}>
-            {resumeStory.title}
-          </Link>
-          <ReadingStatusBadge progress={progressById.get(resumeStory.id)} compact />
-          <Link className={styles.textLink} to="/library">Mở Thư viện <ArrowRight size={16} aria-hidden="true" /></Link>
-        </section>
-      )}
+        {resumeStory && (
+          <section className={styles.resume} aria-labelledby="today-resume">
+            <h2 id="today-resume">Đọc tiếp</h2>
+            <Link className={styles.resumeTitle} to={`/story/${resumeStory.slug}?resume=1`}>{resumeStory.title}</Link>
+            <ReadingStatusBadge progress={progressById.get(resumeStory.id)} compact />
+            <Link className={`quiet-link ${styles.resumeShelf}`} to="/library">Mở Thư viện <ArrowRight size={16} aria-hidden="true" /></Link>
+          </section>
+        )}
 
-      {heroStory && (
-        <section
-          aria-labelledby="today-lead"
-          className={heroStory.heroAsset ? `${styles.lead} ${styles.leadIllustrated}` : styles.lead}
-        >
-          <div className={styles.leadHead}>
-            <div className={styles.meta}>
-              {heroCategory && <Link to={`/category/${heroCategory.slug}`}>{heroCategory.shortLabel}</Link>}
-              <span>{formatLabelVi(heroStory.format)}</span>
-              <span>{heroStory.readingMinutes} phút đọc</span>
-            </div>
-            <h2 id="today-lead" className={styles.leadTitle}>
-              <Link to={`/story/${heroStory.slug}`}>{heroStory.title}</Link>
-            </h2>
-          </div>
-          {heroStory.heroAsset && (
-            <TodayCover key={heroStory.heroAsset.localPath} kind="lead" asset={heroStory.heroAsset} />
-          )}
-          <div className={styles.leadBody}>
-            <p>{heroStory.dek}</p>
-            <div className={styles.actions}>
-              <Link to={`/story/${heroStory.slug}`} className="btn btn-primary">
-                <BookOpen size={17} aria-hidden="true" />
-                Đọc ngay
+        {heroStory && (
+          <section
+            aria-labelledby="today-lead"
+            className={`full-bleed cloth ${styles.lead}`}
+            data-cloth
+            data-tone={heroStory.categoryId}
+          >
+            {heroStory.heroAsset && (
+              <Link
+                to={`/story/${heroStory.slug}`}
+                className={styles.leadPicture}
+                tabIndex={-1}
+                aria-hidden="true"
+                style={{ '--ratio': ratio(heroStory) } as CSSProperties}
+              >
+                <CoverImage
+                  key={heroStory.heroAsset.localPath}
+                  lead
+                  className="magazine-hero-cover"
+                  asset={heroStory.heroAsset}
+                  sizes="(min-width: 1140px) 600px, (min-width: 768px) 50vw, calc(100vw - 2rem)"
+                />
               </Link>
-              <button type="button" className="btn" onClick={() => void handleListenStory(heroStory.id)}>
-                <Headphones size={17} aria-hidden="true" />
-                Nghe bài viết
-              </button>
+            )}
+            <div className={styles.leadCopy}>
+              <p className="story-meta-line cloth-soft">
+                {heroCategory && <Link to={`/category/${heroCategory.slug}`}>{heroCategory.title}</Link>}
+                <span>{formatLabelVi(heroStory.format)}, {heroStory.readingMinutes} phút</span>
+              </p>
+              <h2 id="today-lead"><Link to={`/story/${heroStory.slug}`}>{heroStory.title}</Link></h2>
+              <p className="story-dek">{heroStory.dek}</p>
+              <div className={styles.actions}>
+                <Link to={`/story/${heroStory.slug}`} className="btn btn-primary">
+                  <BookOpen size={17} aria-hidden="true" />
+                  Đọc ngay
+                </Link>
+                <button type="button" className="btn" onClick={() => void handleListenStory(heroStory.id)}>
+                  <Headphones size={17} aria-hidden="true" />
+                  Nghe bài viết
+                </button>
+              </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
+      </div>
 
-      {(quickReads.length > 0 || stories.length > 0) && (
-        <div className={styles.readingDesk}>
+      {stories.length > 0 && (
+        <div className={styles.desk}>
           {quickReads.length > 0 && (
             <section aria-labelledby="today-quick">
-              <header className={styles.inlineHeading}>
-                <h2 id="today-quick" className={styles.sectionTitle}>Đọc nhanh</h2>
-                <Link className={styles.textLink} to="/explore?format=quick_read">
+              <header className="section-head">
+                <h2 id="today-quick" className="section-title">Đọc nhanh</h2>
+                <Link className="quiet-link" to="/explore?format=quick_read">
                   Tất cả bài đọc nhanh <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </header>
-              <ul className={styles.lineList}>
+              <ul className={styles.quickList}>
                 {quickReads.map((story) => (
-                  <li key={story.id} className={styles.quickRow}>
-                    <div>
-                      <Link className={styles.listTitle} to={`/story/${story.slug}`}>{story.title}</Link>
-                      <p className={styles.meta}>
-                        {categoryById.get(story.categoryId)?.shortLabel} · {story.readingMinutes} phút{readStoryIds.has(story.id) ? ' · Đã đọc' : ''}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      className="btn btn-ghost"
-                      aria-label={`Nghe bài: ${story.title}`}
-                      onClick={() => void handleListenStory(story.id)}
-                    >
-                      <Headphones size={18} aria-hidden="true" />
-                    </button>
+                  <li key={story.id} data-tone={story.categoryId}>
+                    <p className="story-meta-line">
+                      <span className="tone-label">{categoryById.get(story.categoryId)?.shortLabel}</span>
+                      <span>{story.readingMinutes} phút</span>
+                      {readStoryIds.has(story.id) && <span>Đã đọc</span>}
+                    </p>
+                    <Link className={styles.quickTitle} to={`/story/${story.slug}`}>{story.title}</Link>
                   </li>
                 ))}
               </ul>
             </section>
           )}
-          {stories.length > 0 && (
-            <section className={styles.surprise} aria-labelledby="today-surprise">
-              <h2 id="today-surprise" className={styles.sectionTitle}>Một bài bất ngờ</h2>
-              <div className={`chip-row ${styles.chips}`} role="group" aria-label="Định dạng bài gợi ý">
-                {SURPRISE_FORMATS.map((choice) => (
-                  <button
-                    key={choice.id}
-                    type="button"
-                    className="chip"
-                    aria-pressed={surpriseFormat === choice.id}
-                    onClick={() => setSurpriseFormat(choice.id)}
-                  >
-                    {choice.label}
-                  </button>
-                ))}
-              </div>
-              <div aria-live="polite">
-                {surprisePick ? (
-                  <>
-                    <Link className={styles.surpriseTitle} to={`/story/${surprisePick.slug}`}>{surprisePick.title}</Link>
-                    <p className={styles.meta}>
-                      {formatLabelVi(surprisePick.format)} · {surprisePick.readingMinutes} phút đọc
-                    </p>
-                  </>
-                ) : <p className={styles.meta}>Chưa có bài thuộc định dạng này.</p>}
-              </div>
-              <div>
-                <button type="button" className="btn" disabled={!surprisePick} onClick={() => {
-                  if (surprisePick) setRecentSurpriseIds((prev) => [surprisePick.id, ...prev].slice(0, 12));
-                  setSurpriseSeedCount((count) => count + 1);
-                }}>
-                  <Shuffle size={17} aria-hidden="true" />
-                  Ngẫu nhiên thú vị
+
+          <section className={styles.surprise} aria-labelledby="today-surprise">
+            <h2 id="today-surprise" className="section-title">Một bài bất ngờ</h2>
+            <div aria-live="polite">
+              {surprisePick ? (
+                <Link
+                  key={surprisePick.id}
+                  className={`cloth ${styles.surpriseBook}`}
+                  data-cloth
+                  data-tone={surprisePick.categoryId}
+                  to={`/story/${surprisePick.slug}`}
+                >
+                  <span className={styles.surpriseTitle}>{surprisePick.title}</span>
+                  <span className="cloth-soft">
+                    {surpriseCategory?.shortLabel}, {surprisePick.readingMinutes} phút đọc
+                    {surpriseIsNewGround ? '. Chuyên mục bạn chưa ghé.' : ''}
+                  </span>
+                </Link>
+              ) : <p>Chưa có bài thuộc định dạng này.</p>}
+            </div>
+            <button type="button" className="btn" disabled={!surprisePick} onClick={() => {
+              if (surprisePick) setRecentSurpriseIds((prev) => [surprisePick.id, ...prev].slice(0, 12));
+              setSurpriseSeedCount((count) => count + 1);
+            }}>
+              <Shuffle size={17} aria-hidden="true" />
+              Ngẫu nhiên thú vị
+            </button>
+            <div className={styles.formats} role="group" aria-label="Định dạng bài gợi ý">
+              {SURPRISE_FORMATS.map((choice) => (
+                <button
+                  key={choice.id}
+                  type="button"
+                  aria-pressed={surpriseFormat === choice.id}
+                  onClick={() => setSurpriseFormat(choice.id)}
+                >
+                  {choice.label}
                 </button>
-              </div>
-            </section>
-          )}
+              ))}
+            </div>
+          </section>
         </div>
       )}
 
+      {shelf.length > 0 && (
+        <nav className={styles.section} aria-labelledby="today-categories">
+          <header className="section-head">
+            <h2 id="today-categories" className="section-title">Chọn một chuyên mục</h2>
+            <Link className="quiet-link" to="/explore">
+              Xem {categories.length} chuyên mục <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </header>
+          <CategoryShelf categories={shelf} counts={counts} initialId={heroStory?.categoryId} />
+        </nav>
+      )}
+
       {illustratedStories.length > 0 && (
-        <section className={styles.shelf} aria-labelledby="today-illustrated">
-          <header className={styles.inlineHeading}>
-            <h2 id="today-illustrated" className={styles.sectionTitle}>Chuyện kể bằng hình</h2>
-            <Link className={styles.textLink} to="/explore?edition=3.0">
+        <section className={styles.section} aria-labelledby="today-illustrated">
+          <header className="section-head">
+            <h2 id="today-illustrated" className="section-title">Chuyện kể bằng hình</h2>
+            <Link className="quiet-link" to="/explore?edition=3.0">
               Xem ấn phẩm 3.0 <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </header>
-          <div className={styles.shelfGrid}>
-            {illustratedStories.map((story) => (
-              <article key={story.id}>
-                <Link className={styles.coverLink} to={`/story/${story.slug}`}>
+          <div className={styles.pictures}>
+            {illustratedStories.map((story, index) => (
+              <article key={story.id} data-tone={story.categoryId}>
+                <Link to={`/story/${story.slug}`}>
                   {story.heroAsset && (
-                    <TodayCover kind="story" asset={story.heroAsset} />
+                    <CoverImage
+                      asset={story.heroAsset}
+                      sizes={index === 0 ? '(min-width: 1140px) 700px, (min-width: 768px) 58vw, calc(100vw - 2rem)' : '(min-width: 1140px) 460px, (min-width: 768px) 38vw, 40vw'}
+                    />
                   )}
-                  <div className={styles.shelfCopy}>
-                    <p className={styles.meta}>
-                      {categoryById.get(story.categoryId)?.shortLabel} · {story.readingMinutes} phút{readStoryIds.has(story.id) ? ' · Đã đọc' : ''}
+                  <div>
+                    <p className="story-meta-line">
+                      <span className="tone-label">{categoryById.get(story.categoryId)?.shortLabel}</span>
+                      <span>{story.readingMinutes} phút</span>
+                      {readStoryIds.has(story.id) && <span>Đã đọc</span>}
                     </p>
                     <h3>{story.title}</h3>
+                    {index === 0 && <p className={styles.pictureDek}>{story.dek}</p>}
                   </div>
                 </Link>
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  aria-label={`Nghe bài: ${story.title}`}
-                  onClick={() => void handleListenStory(story.id)}
-                >
-                  <Headphones size={17} aria-hidden="true" /> Nghe
-                </button>
               </article>
             ))}
           </div>
@@ -375,46 +345,32 @@ export function TodayPage() {
       )}
 
       {selectedAnthologies.length > 0 && (
-        <section className={styles.shelf} aria-labelledby="today-anthologies">
-          <header className={styles.inlineHeading}>
-            <h2 id="today-anthologies" className={styles.sectionTitle}>Đọc theo tuyển tập</h2>
-            <Link className={styles.textLink} to="/anthologies">
+        <section className={styles.section} aria-labelledby="today-anthologies">
+          <header className="section-head">
+            <h2 id="today-anthologies" className="section-title">Đọc theo tuyển tập</h2>
+            <Link className="quiet-link" to="/anthologies">
               Tất cả tuyển tập <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </header>
-          <div className={styles.shelfGrid}>
+          <ul className={styles.books}>
             {selectedAnthologies.map((anthology) => (
-              <Link key={anthology.id} to={`/anthology/${anthology.slug}`} className={styles.bookLink}>
-                {anthology.heroAsset && (
-                  <TodayCover kind="book" asset={anthology.heroAsset} />
-                )}
-                <div className={styles.shelfCopy}>
-                  <p className={styles.meta}>{anthology.storyIds.length} chương · {anthology.estimatedMinutes} phút</p>
-                  <h3>{anthology.title}</h3>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {categories.length > 0 && (
-        <nav className={styles.shelf} aria-labelledby="today-categories">
-          <header className={styles.inlineHeading}>
-            <h2 id="today-categories" className={styles.sectionTitle}>Đọc theo chuyên mục</h2>
-            <Link className={styles.textLink} to="/explore">
-              Xem {categories.length} chuyên mục <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </header>
-          <ul className={styles.categoryLinks}>
-            {categories.slice(0, 6).map((category) => (
-              <li key={category.id}>
-                <Link className={styles.textLink} to={`/category/${category.slug}`}>{category.title}</Link>
+              <li key={anthology.id}>
+                <Link to={`/anthology/${anthology.slug}`}>
+                  <AnthologyCover book={anthology} />
+                  <div>
+                    <h3>{anthology.title}</h3>
+                    <p>{anthology.storyIds.length} chương, {anthology.estimatedMinutes} phút</p>
+                  </div>
+                </Link>
               </li>
             ))}
           </ul>
-        </nav>
+        </section>
       )}
     </div>
   );
+}
+
+function ratio(story: StoryV2Summary): number {
+  return story.heroAsset ? story.heroAsset.width / story.heroAsset.height : 1;
 }

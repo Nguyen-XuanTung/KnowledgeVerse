@@ -12,7 +12,8 @@ let reloading = false;
 let currentVersion = '3.0.0';
 
 function announceWaitingWorker() {
-  if (swReg?.waiting) notify(currentVersion);
+  // On a first visit the new worker waits for a moment too, but it replaces nothing.
+  if (swReg?.waiting && navigator.serviceWorker.controller) notify(currentVersion);
 }
 
 function notify(versionLabel: string) {
