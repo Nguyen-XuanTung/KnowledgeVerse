@@ -1,5 +1,13 @@
 # Nhật ký KnowledgeVerse
 
+## 2026-12-21 | Thiết kế lại giao diện 3.0 (nhánh feature/knowledgeverse-ui-ux-redesign)
+- Làm lại toàn bộ giao diện theo ý "thư viện sách bọc vải": mỗi chuyên mục một màu, thân bài yên tĩnh. Nội dung, Worker, D1, API, cấu trúc lưu trữ và quy tắc đọc nhanh giữ nguyên. Quy ước: docs/UI_UX_GUIDE.md. Ảnh trước/sau: docs/screenshots/ui-redesign/.
+- Tệp chính: src/ui/styles/{tokens,global}.css, src/ui/components/{Layout,ScrollManager,PageState,StoryCard,CoverImage,CategoryShelf}.tsx, src/ui/components/reader/, src/ui/pages/, src/domain/reading/nextReading.ts, src/ui/startFirstPage.ts.
+- Sửa kèm lỗi có sẵn: gõ nhanh mất chữ ở ô tìm kiếm; nút Back mất chỗ đọc; liên kết video dẫn tới /lesson/st-*; thông báo cập nhật hiện sai ở lần mở đầu trên Safari; IndexedDB chậm che cả trang; 16 nhãn mô phỏng thiếu tương phản; bài học ghi sai số phút. searchEngine.ts: từ đồng nghĩa chỉ khớp đầu từ, để "ai" không khớp trong "bai" (cần chủ dự án xem lại).
+- Đạt typecheck, lint, content:validate, build riêng, Vitest 80/80. Playwright bản cuối: Chromium 73/73, WebKit 72/73, Firefox 66/67 và 6 bài axe bỏ qua có lý do. Hai bài trượt đều chập chờn, xảy ra cả ở bản cũ và đạt khi chạy riêng: Firefox sập khi axe quét trang chủ (5/5), WebKit mở ngoại tuyến sau khi đóng thẻ cuối trong pwa-offline (20/20).
+- Mô phỏng điện thoại, CPU chậm 4 lần: CLS trang chủ 0,031 → 0; LCP bài Mariana 2.988 → 2.744 ms; LCP trang chủ 1.432 → 1.540 ms. JS nén +9 KB, CSS nén +11 KB.
+- Commit cục bộ: a11e2d3 đến a66a4a0 và commit chứa mục này. Còn lại: chủ dự án nghiệm thu, thử trên iPhone thật và trình đọc màn hình. Chưa push, merge hay deploy.
+
 ## 2026-12-17 | Nghiệm thu 3.0, giữ chốt phát hành
 - Tách hồ sơ Khách và tài khoản; dùng phiên bản máy chủ, dấu xóa và outbox có biên nhận. Giữ kho cũ chưa rõ chủ nguyên vẹn. Tệp: db.ts, readingProfile.ts, syncClient.ts, syncJournal.ts, worker/index.ts và migrations/0002_causal_sync.sql.
 - Mở bài tải sẵn khi mất mạng, cập nhật PWA không làm mất dữ liệu; bìa Trieste, Tuyển tập đọc tiếp đúng chương, Thư viện tải theo nhu cầu. Hiệu đính 15/124 bài. Bản đồ và quy trình: AGENTS.md, docs/PROJECT_MAP.md, docs/PWA_OFFLINE.md, DEPLOYMENT_GUIDE_VI.md.

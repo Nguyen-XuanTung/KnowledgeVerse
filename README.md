@@ -33,5 +33,5 @@ Bản preview tĩnh không kết nối D1. Khi kiểm tra Worker, dùng cơ sở
 - Quy chuẩn kể chuyện và chống văn phong máy tạo: [`docs/EDITORIAL_GUIDELINES_VI.md`](docs/EDITORIAL_GUIDELINES_VI.md)
 - Quy chuẩn kiểm chứng khoa học: [`docs/SCIENTIFIC_FACT_CHECKING.md`](docs/SCIENTIFIC_FACT_CHECKING.md)
 - Kiểm toán kho v1 và bảng mở rộng 1.000 bài: [`docs/CONTENT_AUDIT_REPORT.md`](docs/CONTENT_AUDIT_REPORT.md) và [`docs/CONTENT_TASK_BOARD.md`](docs/CONTENT_TASK_BOARD.md)
-- Thiết kế và kiến trúc kỹ thuật: [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) và [`ARCHITECTURE.md`](ARCHITECTURE.md)
+- Thiết kế và kiến trúc kỹ thuật: [`docs/UI_UX_GUIDE.md`](docs/UI_UX_GUIDE.md) và [`ARCHITECTURE.md`](ARCHITECTURE.md)
 - Báo cáo kiểm thử và phát hành: [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) và [`docs/FINAL_RELEASE_REPORT.md`](docs/FINAL_RELEASE_REPORT.md)
