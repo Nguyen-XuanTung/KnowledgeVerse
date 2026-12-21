@@ -16,6 +16,7 @@
 ## Luồng dữ liệu
 
 - Bài, tuyển tập và registry gốc: `content/v2/`. Nội dung lưu trữ 1.x và mô phỏng dùng dữ liệu cùng registry riêng; xem [CONTENT_ARCHITECTURE.md](CONTENT_ARCHITECTURE.md).
+- Viết và kiểm duyệt bài: mục 7 của [EDITORIAL_GUIDELINES_VI.md](EDITORIAL_GUIDELINES_VI.md), danh mục bài [CONTENT_CATALOG.md](CONTENT_CATALOG.md) (sinh bằng `scripts/build-story-catalog.ts`) và kho ý tưởng [CONTENT_BACKLOG.md](CONTENT_BACKLOG.md).
 - `scripts/build-content.ts` sinh chỉ mục, shard và version vào `public/`; Vite ghép với JS/CSS rồi ghi `dist/client/`. Không sửa shard bằng tay. Thay đổi nội dung phải kiểm tra diff các file sinh ra và giữ ID/slug.
 - Dữ liệu cá nhân bắt đầu ở IndexedDB. API đồng bộ là tính năng riêng; giao diện tĩnh vẫn đọc được không cần tài khoản. Xem hồ sơ, đồng bộ và migration hiện tại trước khi thay schema.
 - Danh sách việc gần nhất: [work.log](../work.log). Quy chuẩn phát triển: [AGENTS.md](../AGENTS.md).

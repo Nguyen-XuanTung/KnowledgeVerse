@@ -779,7 +779,7 @@ function main() {
   };
   fs.writeFileSync(backlogPath, JSON.stringify(outData, null, 2) + '\n', 'utf8');
 
-  // 3. Regenerate docs/CONTENT_CATALOG.md cleanly
+  // 3. Regenerate docs/TOPIC_BACKLOG_INDEX.md (the per-story catalog lives in docs/CONTENT_CATALOG.md)
   const byCatCount: Record<string, number> = {};
   const byFormatCount: Record<string, number> = { quick_read: 0, story: 0, deep_explore: 0 };
   const highAppealCount = cleanedExisting.filter((x) => x.appealScore >= 9).length;
@@ -832,7 +832,7 @@ function main() {
     md.push('');
   }
 
-  fs.writeFileSync(path.join(ROOT_DIR, 'docs', 'CONTENT_CATALOG.md'), md.join('\n'), 'utf8');
+  fs.writeFileSync(path.join(ROOT_DIR, 'docs', 'TOPIC_BACKLOG_INDEX.md'), md.join('\n'), 'utf8');
 
   console.log(`Curated V3 backlog: ${cleanedExisting.length} total items (${addedCount} new added, ${skippedDupCount} duplicates skipped, ${highAppealCount} with appealScore >= 9).`);
 }
