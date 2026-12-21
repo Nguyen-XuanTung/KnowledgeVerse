@@ -26,6 +26,8 @@ interface Story {
   heroAssetId?: string;
   blocks: Block[];
   sources: Array<{ url: string }>;
+  /** Batch file the story was read from; renaissance batches hold new stories. */
+  sourceFile?: string;
 }
 interface Flags { auditedDate: string; entries: Record<string, { class: AuditClass; note: string }> }
 
@@ -53,7 +55,10 @@ export function classify(story: Story, flag?: { class: AuditClass; note: string 
   const m = measure(story);
   const genericNote = m.genericSources > 0 ? ` ${m.genericSources}/${m.sources} nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc.` : '';
   if (story.edition === '3.0') {
-    if ((story.version ?? '').startsWith('3.1')) return { cls: 'keep', note: `Viết lại trong đợt Content Renaissance (${story.updatedAt}).` };
+    if ((story.version ?? '').startsWith('3.1')) {
+      const isNew = /renaissance/.test(story.sourceFile ?? '');
+      return { cls: 'keep', note: `${isNew ? 'Bài mới' : 'Viết lại'} trong đợt Content Renaissance (${story.updatedAt}).` };
+    }
     return { cls: 'keep', note: 'Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này.' };
   }
   const min = MIN_WORDS[story.format];
@@ -75,7 +80,7 @@ function cell(text: string): string {
 function main() {
   const storiesDir = path.join(ROOT_DIR, 'content', 'v2', 'stories');
   const stories: Story[] = fs.readdirSync(storiesDir).filter((f) => f.endsWith('.json')).sort()
-    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(storiesDir, f), 'utf8')) as Story[])
+    .flatMap((f) => (JSON.parse(fs.readFileSync(path.join(storiesDir, f), 'utf8')) as Story[]).map((s) => ({ ...s, sourceFile: f })))
     .sort((a, b) => a.id.localeCompare(b.id));
   const flags: Flags = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'content', 'v2', 'audit', 'story-editorial-flags.json'), 'utf8'));
   const categories: Array<{ id: string; name?: string; nameVi?: string; title?: string }> = JSON.parse(

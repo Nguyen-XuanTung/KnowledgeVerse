@@ -104,7 +104,7 @@ Mục này ghi lại cách đợt Content Renaissance đang làm, để người
 |---|---|
 | Tải ảnh Commons, kiểm giấy phép, ghi registry | `npx tsx scripts/fetch-commons-media.ts scripts/data/renaissance-media.json content/registries/assets/renaissance-photos.json` |
 | Đăng ký sơ đồ SVG trong `public/media/diagrams/` | `npx tsx scripts/register-diagrams.ts scripts/data/renaissance-diagrams.json content/registries/assets/renaissance-diagrams.json` |
-| Đăng ký video đã kiểm | `npx tsx scripts/register-videos.ts scripts/data/renaissance-videos.json content/registries/videos.json` |
+| Đăng ký video đã kiểm | `npx tsx scripts/register-videos.ts scripts/data/renaissance-videos.json content/registries/videos/renaissance-videos.json` |
 | Đưa bài viết lại về đúng tệp đợt cũ, hoặc thêm bài mới vào tệp đợt mới | `npx tsx scripts/upsert-stories.ts batch-08-renaissance-01.json <bài.mjs>` |
 | Sinh lại danh mục bài và nhãn kiểm duyệt | `npx tsx scripts/build-story-catalog.ts` |
 | Sinh lại bìa sau khi đổi ảnh đầu bài | `npx tsx scripts/build-cover-variants.ts`, rồi `npm run build` |

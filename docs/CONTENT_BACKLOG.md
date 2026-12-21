@@ -35,7 +35,6 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 
 | Ý tưởng | Chuyên mục | Trạng thái |
 |---|---|---|
-| Bê tông La Mã tự vá vết nứt nhờ những cục vôi sống | Thế giới đã từng | Đã xác định nguồn chính, chưa viết |
 | Tám cánh tay của bạch tuộc tự nghĩ | Những sinh vật kỳ lạ | Đã xác định nguồn chính, chưa viết |
 | Hồ Whillans dưới băng Nam Cực và vi khuẩn sống trong bóng tối | Vũ trụ và sự tồn tại | Đã xác định nguồn chính, chưa viết |
 | Nếu mọi vệ tinh nhân tạo ngừng hoạt động cùng lúc | Nếu như? | Cần lập bảng giả định trước khi viết |
@@ -100,19 +99,18 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 
 | # | Ý tưởng | Điều bất ngờ | Nguồn nên đọc trước | Gợi ý hình | Định dạng |
 |---:|---|---|---|---|---|
-| 1 | Bê tông La Mã tự vá vết nứt | Những cục vôi trắng trong vữa từng bị coi là lỗi trộn, hóa ra giúp vết nứt tự lấp | Seymour và cộng sự 2023, Science Advances; Jackson và cộng sự 2017, American Mineralogist | Ảnh Pantheon và đê chắn sóng La Mã trên Commons | Câu chuyện |
-| 2 | Người Ai Cập kéo khối đá trên cát ướt | Tranh mộ Djehutihotep vẽ một người tưới nước trước xe trượt | Fall và cộng sự 2014, Physical Review Letters | Bản vẽ tranh tường Djehutihotep trên Commons | Đọc nhanh |
-| 3 | Thư viện Alexandria không cháy trong một đêm | Thư viện suy tàn dần qua nhiều thế kỷ | Roger Bagnall 2002, Alexandria: Library of Dreams | Tranh khắc thế kỷ 19 trên Commons | Câu chuyện |
-| 4 | Cỗ máy Antikythera | Hơn 2.000 năm trước, bánh răng đồng đã tính được chu kỳ nhật thực | Freeth và cộng sự 2006, Nature; Freeth và cộng sự 2021, Scientific Reports | Ảnh bảo tàng trên Commons | Câu chuyện |
-| 5 | Người Viking định hướng bằng "đá Mặt Trời" | Tinh thể canxit có thể chỉ hướng Mặt Trời khi trời mây; bằng chứng khảo cổ còn tranh luận | Ropars và cộng sự 2011, Proceedings of the Royal Society A | Ảnh tinh thể canxit trên Commons | Câu chuyện |
-| 6 | Năm không có mùa hè 1816 | Một núi lửa ở Indonesia làm mất mùa tận châu Âu và Bắc Mỹ | Oppenheimer 2003, Progress in Physical Geography; NOAA | Ảnh vệ tinh núi Tambora của NASA | Câu chuyện |
-| 7 | Đường hầm Eupalinos đào từ hai đầu gặp nhau | Thế kỷ 6 trước Công nguyên, hai đội đào gặp nhau giữa lòng núi | Herodotus, Sử ký quyển 3; Tom Apostol 2004, Engineering and Science | Ảnh đường hầm trên Commons | Câu chuyện |
-| 8 | Bản đồ dịch tả của John Snow năm 1854 | Một bản đồ chấm ca bệnh chỉ ra chiếc vòi nước công cộng | John Snow 1855, On the Mode of Communication of Cholera | Bản đồ gốc trên Commons | Câu chuyện |
-| 9 | Eratosthenes đo Trái Đất bằng bóng nắng | So bóng nắng ở hai thành phố là đủ để ước tính chu vi hành tinh | Bản tường thuật của Cleomedes; tài liệu giáo dục của NASA | Sơ đồ hình học tự vẽ | Đọc nhanh |
-| 10 | Trống đồng Đông Sơn kể chuyện gì | Mặt trống khắc nhà sàn, thuyền và người hóa trang lông chim | Bảo tàng Lịch sử Quốc gia Việt Nam; công trình khảo cổ về văn hóa Đông Sơn | Ảnh trống đồng trên Commons, kiểm giấy phép từng ảnh | Câu chuyện |
-| 11 | Thành nhà Hồ ghép từ những khối đá nặng hàng chục tấn | Tường thành dựng bằng đá xếp khít, được UNESCO công nhận năm 2011 | Hồ sơ Di sản Thế giới UNESCO, Citadel of the Ho Dynasty | Ảnh Commons có giấy phép CC | Câu chuyện |
-| 12 | Vì sao tháng Hai chỉ có 28 ngày | Dấu vết của lịch La Mã và cải cách năm 46 trước Công nguyên | Royal Museums Greenwich, các bài về lịch | Ảnh lịch cổ trên Commons | Đọc nhanh |
-| 13 | Tháp đồng hồ thiên văn của Tô Tụng năm 1092 | Một tháp đồng hồ chạy bằng nước có cơ cấu thoát rất sớm | Joseph Needham, Heavenly Clockwork | Hình vẽ trong sách Tân nghi tượng pháp yếu trên Commons | Câu chuyện |
+| 1 | Người Ai Cập kéo khối đá trên cát ướt | Tranh mộ Djehutihotep vẽ một người tưới nước trước xe trượt | Fall và cộng sự 2014, Physical Review Letters | Bản vẽ tranh tường Djehutihotep trên Commons | Đọc nhanh |
+| 2 | Thư viện Alexandria không cháy trong một đêm | Thư viện suy tàn dần qua nhiều thế kỷ | Roger Bagnall 2002, Alexandria: Library of Dreams | Tranh khắc thế kỷ 19 trên Commons | Câu chuyện |
+| 3 | Cỗ máy Antikythera | Hơn 2.000 năm trước, bánh răng đồng đã tính được chu kỳ nhật thực | Freeth và cộng sự 2006, Nature; Freeth và cộng sự 2021, Scientific Reports | Ảnh bảo tàng trên Commons | Câu chuyện |
+| 4 | Người Viking định hướng bằng "đá Mặt Trời" | Tinh thể canxit có thể chỉ hướng Mặt Trời khi trời mây; bằng chứng khảo cổ còn tranh luận | Ropars và cộng sự 2011, Proceedings of the Royal Society A | Ảnh tinh thể canxit trên Commons | Câu chuyện |
+| 5 | Năm không có mùa hè 1816 | Một núi lửa ở Indonesia làm mất mùa tận châu Âu và Bắc Mỹ | Oppenheimer 2003, Progress in Physical Geography; NOAA | Ảnh vệ tinh núi Tambora của NASA | Câu chuyện |
+| 6 | Đường hầm Eupalinos đào từ hai đầu gặp nhau | Thế kỷ 6 trước Công nguyên, hai đội đào gặp nhau giữa lòng núi | Herodotus, Sử ký quyển 3; Tom Apostol 2004, Engineering and Science | Ảnh đường hầm trên Commons | Câu chuyện |
+| 7 | Bản đồ dịch tả của John Snow năm 1854 | Một bản đồ chấm ca bệnh chỉ ra chiếc vòi nước công cộng | John Snow 1855, On the Mode of Communication of Cholera | Bản đồ gốc trên Commons | Câu chuyện |
+| 8 | Eratosthenes đo Trái Đất bằng bóng nắng | So bóng nắng ở hai thành phố là đủ để ước tính chu vi hành tinh | Bản tường thuật của Cleomedes; tài liệu giáo dục của NASA | Sơ đồ hình học tự vẽ | Đọc nhanh |
+| 9 | Trống đồng Đông Sơn kể chuyện gì | Mặt trống khắc nhà sàn, thuyền và người hóa trang lông chim | Bảo tàng Lịch sử Quốc gia Việt Nam; công trình khảo cổ về văn hóa Đông Sơn | Ảnh trống đồng trên Commons, kiểm giấy phép từng ảnh | Câu chuyện |
+| 10 | Thành nhà Hồ ghép từ những khối đá nặng hàng chục tấn | Tường thành dựng bằng đá xếp khít, được UNESCO công nhận năm 2011 | Hồ sơ Di sản Thế giới UNESCO, Citadel of the Ho Dynasty | Ảnh Commons có giấy phép CC | Câu chuyện |
+| 11 | Vì sao tháng Hai chỉ có 28 ngày | Dấu vết của lịch La Mã và cải cách năm 46 trước Công nguyên | Royal Museums Greenwich, các bài về lịch | Ảnh lịch cổ trên Commons | Đọc nhanh |
+| 12 | Tháp đồng hồ thiên văn của Tô Tụng năm 1092 | Một tháp đồng hồ chạy bằng nước có cơ cấu thoát rất sớm | Joseph Needham, Heavenly Clockwork | Hình vẽ trong sách Tân nghi tượng pháp yếu trên Commons | Câu chuyện |
 
 ## Bộ não kỳ lạ
 
@@ -340,3 +338,4 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | Tiếng ồn mà lau sạch phân chim cũng không hết | st-070 | 2026-12-22 |
 | Bồn chất tẩy rửa dưới mỏ vàng và neutrino Mặt Trời | st-087 | 2026-12-22 |
 | Ngày nước Mỹ có hai buổi trưa | st-009 | 2026-12-22 |
+| Những cục vôi trắng trong bê tông La Mã (bài mới) | st-125 | 2026-12-22 |
