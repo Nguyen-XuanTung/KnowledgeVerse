@@ -1,5 +1,17 @@
 # Nhật ký KnowledgeVerse
 
+## 2026-12-22 | Phát hành production: giao diện mới 3.0
+- [Production](https://knowledgeverse.hanpath.workers.dev/) nhận 100% lưu lượng từ 17:46 UTC ngày 21/12 (00:46 ngày 22/12 giờ Việt Nam). Commit ee40e219; deployment fdecd951-1b05-4633-bc84-b16c03602415; Worker version f3a97b0d-6077-4bee-b813-08af6d9b6a5d, tag kv3-ee40e21; vỏ ngoại tuyến c49dfa5e8630; nội dung ad66170b437b không đổi.
+- main trên GitHub tiến thẳng (fast-forward) từ 8ed65e1 tới ee40e21, giữ nguyên commit và tác giả. Nhánh main trên máy còn 4 commit chưa công bố có ảnh bị loại (010d7b0): không push nhánh đó.
+- Không đổi Worker, binding, secret, migration hay schema. D1 knowledgeverse-db (07bdb632) có số dòng từng bảng như nhau trước và sau; mốc Time Travel lưu ngoài Git.
+- CI trên đúng SHA: lượt 1 trượt một bài WebKit, lượt 2 đạt 213 bài, bỏ qua 6. Production đạt 16 trang × 3 cấu hình (desktop, điện thoại Chromium và WebKit). Hai hồ sơ trình duyệt thử từ bản cũ bấm "Cập nhật ngay" lên bản mới, còn nguyên dấu trang và ghi chú.
+- Rollback: `npx wrangler versions deploy 8d97f0ed-16c4-4915-a74c-e40b37f6a7eb@100% --name knowledgeverse` (bản 3.0 trước, commit a67e2b7, cùng schema 0002), rồi kiểm tra /api/v1/health và /version.json. Không khôi phục D1, không lùi về Worker 2.0.
+- Hạn chế để lại cho bản sau:
+  - Nhảy nhanh xuống ô ghi chú rồi bấm "Lưu ghi chú" ngay có thể trượt, vì nội dung phía trên nạp muộn làm trang dịch. Chữ vẫn còn trong ô, bấm lại là lưu. WebKit dưới tải nặng: bản cũ 8/120, bản mới 14/109. Đây là bài CI trượt ở lượt 1. Hướng sửa: giữ sẵn chiều cao cho mô phỏng và video.
+  - Bộ kiểm thử còn chập chờn: Firefox sập khi axe quét trang chủ; WebKit mở ngoại tuyến ngay sau khi đóng thẻ cuối.
+  - LCP trang chủ chậm hơn khoảng 0,1 giây trong mô phỏng điện thoại chậm.
+  - Chưa thử trên iPhone thật và trình đọc màn hình.
+
 ## 2026-12-21 | Thiết kế lại giao diện 3.0 (nhánh feature/knowledgeverse-ui-ux-redesign)
 - Làm lại toàn bộ giao diện theo ý "thư viện sách bọc vải": mỗi chuyên mục một màu, thân bài yên tĩnh. Nội dung, Worker, D1, API, cấu trúc lưu trữ và quy tắc đọc nhanh giữ nguyên. Quy ước: docs/UI_UX_GUIDE.md. Ảnh trước/sau: docs/screenshots/ui-redesign/.
 - Tệp chính: src/ui/styles/{tokens,global}.css, src/ui/components/{Layout,ScrollManager,PageState,StoryCard,CoverImage,CategoryShelf}.tsx, src/ui/components/reader/, src/ui/pages/, src/domain/reading/nextReading.ts, src/ui/startFirstPage.ts.
