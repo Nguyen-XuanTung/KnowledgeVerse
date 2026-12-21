@@ -1,75 +1,247 @@
-/* Keep sticky controls tied to the viewport rather than a body scroll container. */
-body:has(.story-reader) {
-  overflow-x: clip;
-}
-
+/*
+ * The reading page. A cloth cover opens the story; below it the page goes quiet.
+ *   narrow   cover / thin tool bar / text
+ *   62em     text in the middle, tools in the right margin
+ *   76em     contents list joins in the left margin
+ */
 .story-reader {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Cover ---------- */
+.story-cover {
   display: grid;
-  gap: var(--space-5);
+  gap: 1.75rem;
+  margin-top: calc(-1 * var(--space-6));
+  padding-block: 1.1rem 1.6rem;
 }
 
-.story-reader .reader-toolbar-sticky {
-  display: block;
-  padding: 0.35rem;
-  margin-bottom: 0;
-  box-shadow: 0 -8px var(--bg-canvas), 0 5px var(--bg-canvas);
+.story-cover-copy {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.9rem;
+  min-width: 0;
 }
 
-.story-actions {
+.story-cover[data-long-title='true'] .story-hero-title {
+  font-size: clamp(1.75rem, 1.35rem + 1.75vw, 2.75rem);
+  line-height: 1.14;
+}
+
+.story-hero-title {
+  text-wrap: pretty;
+}
+
+.story-cover .story-meta-line {
+  font-size: var(--text-small);
+}
+
+.story-cover .status-mark {
+  color: inherit;
+  font-size: inherit;
+}
+
+.story-cover .figure {
+  --figure-height: 24rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.story-cover .figure figcaption {
+  font-size: var(--text-small);
+}
+
+/* ---------- The spread ---------- */
+.story-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.story-column {
+  width: 100%;
+  max-width: var(--reader-measure);
+  min-width: 0;
+  padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+.story-column h2[id],
+.story-notes {
+  scroll-margin-top: calc(var(--sticky-top) + 4.5rem);
+}
+
+.reader-prose [tabindex],
+.reader-prose button,
+.reader-prose summary {
+  scroll-margin-top: calc(var(--sticky-top) + 4.5rem);
+}
+
+/* ---------- Tools ---------- */
+.reader-tools {
+  position: sticky;
+  z-index: 25;
+  top: var(--sticky-top);
+  width: calc(100% + 2 * var(--page-inset));
+  margin-inline: calc(-1 * var(--page-inset));
+  padding-inline: max(0.5rem, calc(var(--page-inset) - 0.75rem));
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.reader-tools-row {
   display: flex;
   justify-content: space-between;
-  gap: 0.25rem;
+  max-width: 32rem;
+  margin-inline: auto;
 }
 
-.story-actions .btn {
-  min-height: 44px;
-  padding-inline: 0.6rem;
-  gap: 0.4rem;
-  white-space: nowrap;
+.reader-tools-row button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--ink-secondary);
+  font-size: var(--text-small);
+  font-weight: 500;
 }
 
-.story-actions svg {
-  width: 18px;
-  height: 18px;
+.reader-tools-row svg {
+  width: 20px;
+  height: 20px;
   flex: none;
 }
 
-.story-actions [aria-expanded='true'],
-.story-actions [aria-pressed='true'] {
-  color: var(--accent-primary);
-  background: var(--accent-subtle);
-  border-color: var(--accent-primary);
+.reader-tools-row b {
+  min-width: 20px;
+  font: 600 1.15rem/1 var(--font-serif);
 }
 
-.story-actions [aria-pressed='true'] .lucide-bookmark {
+/* Drawn, not written: the button already has a visible name. */
+.reader-tools-row b::before {
+  content: attr(data-glyph);
+}
+
+.reader-tools-row button:hover:not(:disabled) {
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+}
+
+.reader-tools-row :is([aria-expanded='true'], [aria-pressed='true']) {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.reader-tools-row [aria-pressed='true'] .lucide-bookmark {
   fill: currentColor;
 }
 
-.story-reader .reader-toolbar-sticky > :is(.aa-popover, nav) {
+.reader-tools > p {
+  margin: 0;
+  padding: 0.4rem 0.5rem 0.6rem;
+  font-size: var(--text-caption);
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+.reader-panel {
   position: absolute;
-  inset: calc(100% + 0.4rem) 0 auto;
-  max-height: calc(100dvh - 15rem);
+  inset: calc(100% + 1px) 0 auto;
+  max-height: min(34rem, calc(100dvh - var(--sticky-top) - 9rem));
   overflow-y: auto;
   overscroll-behavior: contain;
+  padding: 1.1rem var(--page-inset) 1.35rem;
   background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-strong);
   box-shadow: var(--shadow-elevated);
 }
 
-.story-reader .story-hero-title {
-  text-wrap: balance;
+.reader-settings {
+  display: grid;
+  gap: 1rem;
 }
 
-.story-reader :is(h2[id], #story-note-composer, .reader-prose [tabindex], .reader-prose button, .reader-prose summary) {
-  scroll-margin-top: calc(var(--header-height) + 5rem);
+.reader-settings p,
+.reader-panel > p,
+.story-toc > p {
+  margin: 0 0 0.45rem;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 
-.story-reader .story-simulation {
-  margin-block: 1.5rem;
+/* ---------- Contents ---------- */
+.story-toc {
+  display: none;
+}
+
+.story-toc ol,
+.reader-panel ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-toc a,
+.reader-panel li a {
+  display: block;
+  padding-block: 0.45rem;
+  color: var(--ink-muted);
+  font-size: var(--text-small);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.reader-panel li a {
+  padding-block: 0.7rem;
+  color: var(--ink-primary);
+  font-size: 1rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.story-toc a:hover,
+.reader-panel li a:hover {
+  color: var(--ink-primary);
+  text-decoration: underline;
+}
+
+.story-toc a[aria-current],
+.reader-panel li a[aria-current] {
+  color: var(--tone);
+  font-weight: 600;
+}
+
+/* ---------- Around the text ---------- */
+.story-assumptions {
+  margin-bottom: 2.25rem;
+  padding: 1.1rem 1.3rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.story-assumptions h2 {
+  margin: 0 0 0.75rem;
+  font: 600 1.16rem/1.3 var(--font-serif);
+}
+
+.story-simulation {
+  margin-block: 2em;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .story-simulation > p {
-  margin-top: 0.45rem;
-  font-size: 0.86rem;
+  margin-top: 0.75rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
@@ -79,35 +251,392 @@ body:has(.story-reader) {
   color: var(--ink-secondary);
 }
 
-.story-actions-status {
-  margin: 0.5rem;
-  color: var(--ink-secondary);
-  font-size: 0.85rem;
+.story-limits {
+  margin-top: 2.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-strong);
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 
-@media (max-width: 639px) {
+.story-limits p {
+  margin: 0.2rem 0 0;
+  color: var(--ink-secondary);
+}
+
+.story-finish:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  margin-top: 2rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--border-strong);
+  font-size: var(--text-small);
+}
+
+.story-finish > :first-child:not(button) {
+  margin-right: auto;
+}
+
+.story-fold {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.story-fold > summary {
+  min-height: 48px;
+  padding-block: 0.8rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.story-sources {
+  padding-bottom: 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.story-sources ol {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0 0 1.25rem;
+  padding-left: 1.4rem;
+}
+
+.story-sources a {
+  font-weight: 600;
+}
+
+.story-sources span {
+  color: var(--ink-muted);
+}
+
+.story-sources p {
+  margin: 0.2rem 0 0;
+  color: var(--ink-secondary);
+}
+
+.story-sources > p {
+  margin-top: 0.7rem;
+}
+
+.story-notes:not([hidden]) {
+  display: grid;
+  gap: 0.7rem;
+  padding-block: 1.1rem 0.5rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.story-notes h2 {
+  margin: 0;
+  font: 600 1.16rem/1.3 var(--font-serif);
+}
+
+.story-notes > p {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink-secondary);
+}
+
+.story-notes form,
+.story-note-quote,
+.story-note-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.story-notes form .input {
+  flex: 1 1 14rem;
+  width: auto;
+}
+
+.story-notes ul {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-notes li {
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.story-notes blockquote {
+  flex: 1 1 14rem;
+  margin: 0 0 0.35rem;
+  color: var(--ink-secondary);
+  font: italic 1.05rem/1.5 var(--font-serif);
+}
+
+.story-note-row p {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+
+/* ---------- What comes next ---------- */
+.story-next {
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.story-next-lead {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 1.35rem clamp(2rem, 5cqw, 4.5rem);
+  padding-block: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+}
+
+.story-next-lead > div {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 46rem;
+}
+
+.story-next-lead > img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.story-next-lead p {
+  margin: 0;
+}
+
+.story-next-lead h2 {
+  margin: 0;
+  font: 500 clamp(1.65rem, 1.3rem + 1.6vw, 2.6rem)/1.14 var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.story-next-lead h2 a {
+  text-decoration: none;
+}
+
+/* The whole band opens the next story. */
+.story-next-lead h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.story-next-lead:hover h2 a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
+.story-next-lead .cloth-soft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-small);
+}
+
+.story-next-more {
+  display: grid;
+  gap: 1.75rem;
+  padding-top: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+}
+
+.story-next-more > section {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.story-next-more nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+
+/* ---------- Đọc nhanh: one short answer, no apparatus ---------- */
+.story-reader[data-format='quick_read'] .story-cover {
+  justify-content: center;
+  grid-template-columns: minmax(0, var(--reader-measure));
+}
+
+.story-reader[data-format='quick_read'] .story-hero-title {
+  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.3rem);
+  line-height: 1.18;
+}
+
+/* ---------- Phone: the text gets the whole screen ---------- */
+@container app (width < 48em) {
+  .app-main:has(.story-reader) {
+    --sticky-top: env(safe-area-inset-top);
+  }
+
+  .app-header:has(+ * .story-reader) {
+    position: static;
+  }
+
+  .reader-tools-row span {
+    display: none;
+  }
+
   .story-simulation-placeholder {
     min-height: 138rem;
   }
 }
 
-@media (max-width: 580px) {
-  .story-actions .btn {
-    flex: 1;
-    padding-inline: 0.3rem;
+@container app (min-width: 48em) {
+  .story-cover {
+    margin-top: calc(-1 * var(--space-8));
+    padding-block: 1.5rem clamp(2rem, 4cqw, 3.25rem);
   }
 
-  .story-actions .btn-primary {
-    flex: 1.8;
+  .story-reader:not([data-format='quick_read']) .story-cover:has(.figure) {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(2rem, 5cqw, 4.5rem);
   }
 
-  .story-actions .action-label {
-    display: none;
+  .story-cover:not(:has(.figure)) .story-cover-copy {
+    max-width: 52rem;
+    padding-block: 0.75rem;
+  }
+
+  .reader-tools-row {
+    max-width: 44rem;
+  }
+
+  .reader-panel {
+    left: 50%;
+    right: auto;
+    width: min(100%, 34rem);
+    padding-inline: 1.35rem;
+    translate: -50% 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+
+  .story-next-lead:has(> img) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  }
+
+  .story-next-lead > img {
+    order: 1;
+  }
+
+  .story-next-more > section > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 5cqw, 4rem);
   }
 }
 
-@media (max-width: 355px) {
-  .story-actions .btn-primary span {
-    display: none;
+/* Room in the margins: the tools leave the text alone. */
+@container app (min-width: 62em) {
+  .story-spread {
+    grid-template-columns: minmax(9.5rem, 1fr) minmax(0, var(--reader-measure)) minmax(9.5rem, 1fr);
+    column-gap: clamp(1.5rem, 3cqw, 3.5rem);
+    justify-items: stretch;
+  }
+
+  .story-column {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .reader-tools {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    top: calc(var(--sticky-top) + 1.5rem);
+    width: auto;
+    margin: clamp(1.5rem, 1rem + 2vw, 3rem) 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .reader-tools-row {
+    display: grid;
+    justify-content: start;
+    margin: 0;
+  }
+
+  .reader-tools-row button {
+    justify-content: flex-start;
+    min-height: 42px;
+    text-align: left;
+  }
+
+  .reader-tools > p {
+    padding-left: 0.6rem;
+    text-align: left;
+  }
+
+  .reader-panel {
+    left: auto;
+    right: 0;
+    inset-block-start: calc(100% + 0.5rem);
+    width: 19rem;
+    translate: none;
+    border-radius: var(--radius-lg);
+  }
+}
+
+@container app (min-width: 76em) {
+  .story-toc {
+    display: block;
+    position: sticky;
+    top: calc(var(--sticky-top) + 1.5rem);
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    max-width: 15rem;
+    max-height: calc(100dvh - var(--sticky-top) - 3rem);
+    margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+    padding-top: 0.6rem;
+    overflow-y: auto;
+  }
+
+  .reader-tools-contents {
+    display: none !important;
+  }
+
+  /* Settings open beside the text, so every change is visible while it is made. */
+  .reader-panel {
+    position: static;
+    width: auto;
+    margin-top: 0.75rem;
+    padding: 1rem;
+    max-height: calc(100dvh - var(--sticky-top) - 17.5rem);
+    box-shadow: none;
+  }
+
+  .reader-settings {
+    gap: 0.8rem;
+  }
+
+  .reader-settings .chip-row {
+    gap: 0.35rem;
+  }
+
+  .reader-settings .chip {
+    min-height: 36px;
+    padding-inline: 0.55rem;
+  }
+
+  /* Pictures and simulations use a little of the margin. */
+  .reader-prose > :is(.figure, .story-simulation) {
+    margin-inline: -1.75rem;
+  }
+}
+
+[data-zen-mode='true'] .story-toc {
+  display: none;
+}
+
+@media print {
+  .reader-tools,
+  .story-next,
+  .story-notes,
+  .story-finish {
+    display: none !important;
   }
 }

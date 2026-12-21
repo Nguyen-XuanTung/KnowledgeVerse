@@ -121,7 +121,7 @@ export const astronomyPhysicsEngines: Record<string, SimComputeFn> = {
       width: W,
       height: H,
       shapes: [
-        { kind: 'text', x: 55, y: 40, text: 'Tia sáng Mặt Trời →', color: '#F59E0B', size: 13 },
+        { kind: 'text', x: 55, y: 40, text: 'Tia sáng Mặt Trời →', color: '#B45309', size: 13 },
         { kind: 'line', x1: 20, y1: 110, x2: 110, y2: 110, stroke: '#F59E0B', strokeWidth: 2 },
         { kind: 'line', x1: 20, y1: 180, x2: 110, y2: 180, stroke: '#F59E0B', strokeWidth: 2 },
         { kind: 'line', x1: 20, y1: 250, x2: 110, y2: 250, stroke: '#F59E0B', strokeWidth: 2 },

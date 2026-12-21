@@ -1,3 +1,74 @@
+/* The whole picture at its own proportions: no frame, no crop, nothing laid over it. */
+.figure {
+  margin: 2em 0;
+  font-family: var(--font-sans);
+}
+
+.figure > div > img {
+  display: block;
+  width: min(100%, calc(var(--figure-height, 38rem) * var(--ratio)));
+  height: auto;
+  margin-inline: auto;
+  border-radius: 2px;
+  background: var(--bg-surface);
+  cursor: zoom-in;
+}
+
+.figure figcaption {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.75rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.figure figcaption p {
+  margin: 0;
+}
+
+.figure-credit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  font-size: var(--text-caption);
+  color: var(--ink-muted);
+}
+
+.figure-credit a {
+  color: inherit;
+  text-decoration-color: var(--border-strong);
+}
+
+.figure-credit button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.figure-credit button:hover {
+  color: var(--ink-primary);
+  text-decoration: underline;
+}
+
+.cloth .figure figcaption,
+.cloth .figure-credit,
+.cloth .figure-credit button {
+  color: var(--cloth-ink-soft);
+}
+
+.cloth .figure-credit button:hover {
+  color: var(--cloth-ink);
+}
+
 html:has(.figure-lightbox[open]) {
   overflow: hidden;
 }
@@ -10,8 +81,8 @@ html:has(.figure-lightbox[open]) {
   margin: 0;
   border: 0;
   padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
-  color: #fff;
-  background: #101722;
+  color: #F1EEE3;
+  background: #0F120F;
   font: 0.93rem/1.5 var(--font-sans);
 }
 
@@ -59,6 +130,6 @@ html:has(.figure-lightbox[open]) {
   max-width: 75ch;
   margin-inline: auto;
   font-size: 0.88rem;
-  color: #cbd5e1;
+  color: #CFCDC2;
   text-align: center;
 }

@@ -13,7 +13,7 @@ export function StoryDeeperNote({ block, highlights }: {
     <details className="deeper-note-details" onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary>{block.title}</summary>
       {open && (
-        <div style={{ marginTop: '0.75rem', fontSize: '0.96rem', lineHeight: 1.7 }}>
+        <div className="deeper-note-body">
           <RichTextRenderer text={block.text} highlights={highlights} />
           {block.formulaLatex && <DisplayLatex tex={block.formulaLatex} />}
         </div>

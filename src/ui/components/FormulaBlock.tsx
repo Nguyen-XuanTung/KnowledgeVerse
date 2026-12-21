@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import './formula.css';
 import type { FormulaBlock as FormulaBlockType } from '../../domain/schemas/index.ts';
 
 let katexLoader: Promise<typeof import('katex')> | null = null;
@@ -13,7 +14,13 @@ async function loadKatex() {
   return katexLoader;
 }
 
-export function FormulaBlock({ formula }: { formula: FormulaBlockType }) {
+interface FormulaBlockProps {
+  formula: FormulaBlockType;
+  /** Off where the surroundings already state the conditions, example and limits. */
+  showNotes?: boolean;
+}
+
+export function FormulaBlock({ formula, showNotes = true }: FormulaBlockProps) {
   const [html, setHtml] = useState<string>('');
   const [varHtmlMap, setVarHtmlMap] = useState<Record<string, string>>({});
 
@@ -47,50 +54,31 @@ export function FormulaBlock({ formula }: { formula: FormulaBlockType }) {
   }, [formula.latex, formula.variables]);
 
   return (
-    <section className="surface-panel" style={{ marginBottom: '1rem' }} aria-label={`Công thức: ${formula.title}`}>
-      <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1rem' }}>{formula.title}</h3>
-      <div
-        style={{
-          overflowX: 'auto',
-          padding: '0.75rem',
-          background: 'var(--bg-surface)',
-          borderRadius: 'var(--radius-sm)',
-          textAlign: 'center',
-        }}
-      >
-        {html ? (
-          <div dangerouslySetInnerHTML={{ __html: html }} />
-        ) : (
-          <code style={{ fontFamily: 'var(--font-mono)' }}>{formula.latex}</code>
-        )}
+    <section className="formula" aria-label={`Công thức: ${formula.title}`}>
+      <h3>{formula.title}</h3>
+      <div className="formula-display">
+        {html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : <code>{formula.latex}</code>}
       </div>
-
-      <p style={{ margin: '0.75rem 0 0.5rem 0', fontSize: '0.94rem' }}>{formula.meaning}</p>
+      <p>{formula.meaning}</p>
 
       {formula.variables.length > 0 && (
-        <div style={{ overflowX: 'auto', marginBottom: '0.5rem' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.86rem' }}>
+        <div className="formula-variables" role="region" aria-label="Bảng ký hiệu" tabIndex={0}>
+          <table>
             <thead>
-              <tr style={{ borderBottom: '1px solid var(--border-hairline)', textAlign: 'left' }}>
-                <th style={{ padding: '6px 8px' }}>Ký hiệu</th>
-                <th style={{ padding: '6px 8px' }}>Ý nghĩa</th>
-                <th style={{ padding: '6px 8px' }}>Đơn vị</th>
+              <tr>
+                <th scope="col">Ký hiệu</th>
+                <th scope="col">Ý nghĩa</th>
+                <th scope="col">Đơn vị</th>
               </tr>
             </thead>
             <tbody>
               {formula.variables.map((v) => {
-                const renderedSym = varHtmlMap[v.symbol];
+                const rendered = varHtmlMap[v.symbol];
                 return (
-                  <tr key={v.symbol} style={{ borderBottom: '1px solid var(--border-hairline)' }}>
-                    <td style={{ padding: '6px 8px' }}>
-                      {renderedSym ? (
-                        <span dangerouslySetInnerHTML={{ __html: renderedSym }} />
-                      ) : (
-                        <span style={{ fontFamily: 'var(--font-mono)' }}>{v.symbol}</span>
-                      )}
-                    </td>
-                    <td style={{ padding: '6px 8px' }}>{v.name}</td>
-                    <td style={{ padding: '6px 8px' }}>{v.unit}</td>
+                  <tr key={v.symbol}>
+                    <td>{rendered ? <span dangerouslySetInnerHTML={{ __html: rendered }} /> : <code>{v.symbol}</code>}</td>
+                    <td>{v.name}</td>
+                    <td>{v.unit}</td>
                   </tr>
                 );
               })}
@@ -99,11 +87,16 @@ export function FormulaBlock({ formula }: { formula: FormulaBlockType }) {
         </div>
       )}
 
-      <div style={{ fontSize: '0.86rem', color: 'var(--ink-secondary)', display: 'grid', gap: '4px' }}>
-        <div><strong>Điều kiện áp dụng:</strong> {formula.conditions}</div>
-        <div><strong>Ví dụ tính:</strong> {formula.workedExample}</div>
-        <div><strong>Giới hạn:</strong> {formula.limits}</div>
-      </div>
+      {showNotes && (
+        <dl className="term-list">
+          <dt>Điều kiện áp dụng</dt>
+          <dd>{formula.conditions}</dd>
+          <dt>Ví dụ tính</dt>
+          <dd>{formula.workedExample}</dd>
+          <dt>Giới hạn</dt>
+          <dd>{formula.limits}</dd>
+        </dl>
+      )}
     </section>
   );
 }

@@ -2,6 +2,8 @@ import { Bookmark, CheckCircle2, ExternalLink, Play } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { VideoRecord } from '../../domain/schemas/index.ts';
+import { RelatedReading } from './RelatedReading.tsx';
+import './video-note.css';
 
 const ALLOWED_EMBED_HOSTS = new Set(['www.youtube-nocookie.com', 'www.youtube.com']);
 
@@ -57,61 +59,24 @@ export function PrivacyVideoPlayer({
 
   const moments = highlightMoments && highlightMoments.length > 0 ? highlightMoments : video.verifiedTimestamps;
 
+  const facts = [
+    `Kênh ${video.channel}`,
+    video.language === 'vi' ? 'Tiếng Việt' : 'Tiếng Anh',
+    durationLabel,
+    captionBadge,
+  ];
+
   return (
-    <article className="surface-panel" style={{ margin: compact ? '1.5rem 0' : '0 0 1rem 0' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap' }}>
-        <div>
-          <h3 style={{ margin: '0 0 0.25rem 0', fontSize: '1.05rem', fontFamily: 'var(--font-sans)' }}>
-            {video.titleVi}
-          </h3>
-          <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
-            {video.title} | Kênh: <strong>{video.channel}</strong>
-          </div>
-        </div>
-        <div className="chip-row">
-          <span className="badge">{video.language === 'vi' ? 'Tiếng Việt' : 'Tiếng Anh'}</span>
-          <span className="badge">{durationLabel}</span>
-          <span className="badge">{captionBadge}</span>
-        </div>
-      </div>
+    <article className="surface-panel video-note" data-compact={compact || undefined}>
+      <header>
+        <h3>{video.titleVi}</h3>
+        <p className="video-note-facts">{facts.map((fact) => <span key={fact}>{fact}</span>)}</p>
+      </header>
 
-      <div style={{ marginTop: '0.75rem', fontSize: '0.9rem', display: 'grid', gap: '0.35rem', fontFamily: 'var(--font-sans)' }}>
-        <p style={{ margin: 0 }}>
-          <strong>{compact ? 'Điều đáng xem trong mạch bài:' : 'Vì sao nên xem:'}</strong> {editorialNote || video.whyWatch}
-        </p>
-        {!compact && video.summaryVi && (
-          <p style={{ margin: 0 }}><strong>Tóm tắt tiếng Việt:</strong> {video.summaryVi}</p>
-        )}
-        {!compact && video.backgroundVi && (
-          <p style={{ margin: 0, color: 'var(--ink-secondary)' }}>
-            <strong>Kiến thức nền trước khi xem:</strong> {video.backgroundVi}
-          </p>
-        )}
-        {!compact && (
-          <p style={{ margin: 0, color: 'var(--ink-secondary)' }}>
-            <strong>Mục tiêu:</strong> {video.learningObjectives.join('; ')}
-          </p>
-        )}
-      </div>
-
-      {moments && moments.length > 0 && (
-        <div style={{ marginTop: '0.65rem', fontSize: '0.84rem', color: 'var(--ink-secondary)', fontFamily: 'var(--font-sans)' }}>
-          <strong>Mốc thời gian đáng chú ý:</strong>{' '}
-          {moments.map((m, i) => (
-            <span key={`${m.time}-${i}`}>
-              {i > 0 ? ' · ' : ''}
-              <code>{m.time}</code> {m.label}
-            </span>
-          ))}
-        </div>
-      )}
-
-      <div style={{ marginTop: '0.9rem' }}>
+      <div className="video-note-screen">
         {!canEmbed ? (
           <div className="notice-box notice-warning">
-            <p style={{ margin: '0 0 0.5rem 0' }}>
-              Video này hiện không hỗ trợ nhúng trực tiếp hoặc cần mở trực tiếp trên nền tảng gốc.
-            </p>
+            <p>Video này hiện không hỗ trợ nhúng trực tiếp hoặc cần mở trực tiếp trên nền tảng gốc.</p>
             <a href={video.canonicalUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sm">
               <ExternalLink size={15} aria-hidden="true" />
               <span>Mở video trên YouTube</span>
@@ -123,41 +88,35 @@ export function PrivacyVideoPlayer({
               <img
                 src={`https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`}
                 alt={`Ảnh xem trước video: ${video.titleVi}`}
+                width={480}
+                height={270}
                 loading="lazy"
                 decoding="async"
-                className="video-poster-img"
                 onError={() => setPosterHidden(true)}
               />
             )}
-            <div className="video-poster-overlay">
-              <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-secondary)', fontFamily: 'var(--font-sans)' }}>
-                Nhúng YouTube tăng cường quyền riêng tư (youtube-nocookie.com). Trình phát chỉ tải dữ liệu khi bạn bấm xem.
-              </p>
-              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <button type="button" className="btn btn-primary" onClick={() => setLoaded(true)}>
-                  <Play size={17} aria-hidden="true" />
-                  <span>Xem video ngay</span>
-                </button>
-                <a href={video.canonicalUrl} target="_blank" rel="noopener noreferrer" className="btn">
-                  <ExternalLink size={16} aria-hidden="true" />
-                  <span>Mở trên YouTube</span>
-                </a>
-              </div>
+            <div className="video-note-actions">
+              <button type="button" className="btn btn-primary" onClick={() => setLoaded(true)}>
+                <Play size={17} aria-hidden="true" />
+                <span>Xem video ngay</span>
+              </button>
+              <a href={video.canonicalUrl} target="_blank" rel="noopener noreferrer" className="btn">
+                <ExternalLink size={16} aria-hidden="true" />
+                <span>Mở trên YouTube</span>
+              </a>
             </div>
+            <p className="video-note-privacy">YouTube chỉ tải dữ liệu khi bạn bấm xem, qua youtube-nocookie.com.</p>
           </div>
         ) : (
           <>
-            <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: 'var(--radius-md)' }}>
-              <iframe
-                src={video.embedUrl}
-                title={video.titleVi}
-                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
-              />
-            </div>
-            <p style={{ margin: '0.65rem 0 0', fontSize: '0.84rem' }}>
+            <iframe
+              src={video.embedUrl}
+              title={video.titleVi}
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+            <p className="video-note-privacy">
               Video không phát?{' '}
               <a href={video.canonicalUrl} target="_blank" rel="noopener noreferrer">Mở trên YouTube</a>
             </p>
@@ -165,53 +124,59 @@ export function PrivacyVideoPlayer({
         )}
       </div>
 
-      {!compact && (
-        <div style={{ marginTop: '0.9rem', paddingTop: '0.75rem', borderTop: '1px solid var(--border-hairline)' }}>
-          <div style={{ fontSize: '0.86rem', marginBottom: '0.5rem' }}>
-            <strong>Ý chính đã kiểm chứng:</strong>
-            <ul style={{ margin: '0.35rem 0 0 0', paddingLeft: '1.2rem' }}>
-              {video.verifiedKeyTakeaways.map((pt, i) => (
-                <li key={i}>{pt}</li>
+      <div className="video-note-text">
+        <p><strong>{compact ? 'Điều đáng xem trong mạch bài:' : 'Vì sao nên xem:'}</strong> {editorialNote || video.whyWatch}</p>
+        {!compact && video.summaryVi && <p><strong>Tóm tắt:</strong> {video.summaryVi}</p>}
+
+        {moments && moments.length > 0 && (
+          <div>
+            <strong>Mốc đáng chú ý</strong>
+            <ul className="video-note-moments">
+              {moments.map((moment, i) => (
+                <li key={`${moment.time}-${i}`}><code>{moment.time}</code> {moment.label}</li>
               ))}
             </ul>
           </div>
-          {video.glossaryVi && video.glossaryVi.length > 0 && (
-            <div style={{ fontSize: '0.84rem', marginBottom: '0.5rem', color: 'var(--ink-secondary)' }}>
-              <strong>Thuật ngữ quan trọng:</strong>{' '}
-              {video.glossaryVi.map((g, i) => (
-                <span key={g.term}>
-                  {i > 0 ? '; ' : ''}
-                  <code>{g.term}</code>: {g.meaningVi}
-                </span>
-              ))}
+        )}
+
+        {!compact && (
+          <>
+            <details>
+              <summary>Kiến thức nền, ý chính và thuật ngữ</summary>
+              {video.backgroundVi && <p><strong>Nên biết trước:</strong> {video.backgroundVi}</p>}
+              <p><strong>Mục tiêu:</strong> {video.learningObjectives.join('; ')}</p>
+              <strong>Ý chính đã kiểm chứng</strong>
+              <ul>{video.verifiedKeyTakeaways.map((point, i) => <li key={i}>{point}</li>)}</ul>
+              {video.glossaryVi && video.glossaryVi.length > 0 && (
+                <dl>
+                  {video.glossaryVi.map((entry) => (
+                    <div key={entry.term}><dt>{entry.term}</dt><dd>{entry.meaningVi}</dd></div>
+                  ))}
+                </dl>
+              )}
+              <p>Tên gốc: {video.title}</p>
+            </details>
+            <div className="video-note-actions">
+              {onToggleWatchLater && (
+                <button type="button" className="btn btn-sm" aria-pressed={watchLater} onClick={onToggleWatchLater}>
+                  <Bookmark size={15} fill={watchLater ? 'currentColor' : 'none'} aria-hidden="true" />
+                  <span>{watchLater ? 'Đã lưu xem sau' : 'Lưu xem sau'}</span>
+                </button>
+              )}
+              {onToggleWatched && (
+                <button type="button" className="btn btn-sm" aria-pressed={watched} onClick={onToggleWatched}>
+                  <CheckCircle2 size={15} aria-hidden="true" />
+                  <span>{watched ? 'Đã xem (chưa tính thành thạo)' : 'Đánh dấu đã xem'}</span>
+                </button>
+              )}
+              {video.relatedSimulationId && (
+                <Link to={`/labs/${video.relatedSimulationId}`} className="btn btn-sm">Thử mô phỏng</Link>
+              )}
             </div>
-          )}
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
-            {video.relatedLessonIds && video.relatedLessonIds.map((lid) => (
-              <Link key={lid} to={`/lesson/${lid}`} className="btn btn-sm">
-                Đọc bài liên quan ({lid})
-              </Link>
-            ))}
-            {video.relatedSimulationId && (
-              <Link to={`/labs/${video.relatedSimulationId}`} className="btn btn-sm">
-                Thử mô phỏng ({video.relatedSimulationId})
-              </Link>
-            )}
-            {onToggleWatchLater && (
-              <button type="button" className="btn btn-sm" onClick={onToggleWatchLater}>
-                <Bookmark size={15} aria-hidden="true" />
-                <span>{watchLater ? 'Đã lưu xem sau' : 'Lưu xem sau'}</span>
-              </button>
-            )}
-            {onToggleWatched && (
-              <button type="button" className="btn btn-sm" onClick={onToggleWatched}>
-                <CheckCircle2 size={15} aria-hidden="true" />
-                <span>{watched ? 'Đã xem (chưa tính thành thạo)' : 'Đánh dấu đã xem'}</span>
-              </button>
-            )}
-          </div>
-        </div>
-      )}
+            <RelatedReading ids={video.relatedLessonIds ?? []} />
+          </>
+        )}
+      </div>
     </article>
   );
 }

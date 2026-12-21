@@ -1,0 +1,74 @@
+.formula {
+  margin-block: 1.5rem;
+}
+
+.formula h3 {
+  margin: 0 0 0.6rem;
+  font: 600 1.16rem/1.3 var(--font-serif);
+}
+
+.formula > p {
+  margin: 0.75rem 0 0;
+}
+
+/* Wide formulas and tables scroll in their own space, never the page. */
+.formula-display,
+.formula-variables {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.formula-display {
+  padding: 1rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 1.06rem;
+  text-align: center;
+}
+
+.formula-variables {
+  margin-top: 0.9rem;
+}
+
+.formula-variables table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.formula-variables :is(th, td) {
+  padding: 0.55rem 1rem 0.55rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.formula-variables th {
+  border-bottom-color: var(--border-strong);
+  font-size: var(--text-caption);
+  color: var(--ink-muted);
+}
+
+/* Short facts under a formula, a model or an assumption. */
+.term-list {
+  display: grid;
+  gap: 0.15rem 1.25rem;
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.term-list dt {
+  font-weight: 600;
+}
+
+.term-list dd {
+  margin: 0 0 0.5rem;
+  color: var(--ink-secondary);
+}
+
+@container app (min-width: 48em) {
+  .term-list {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+}
