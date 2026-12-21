@@ -25,6 +25,8 @@ export interface CommonsMediaSpec {
   width?: number;
   /** Keep a PNG source as PNG (line art, transparency). Photos in PNG are converted to JPEG. */
   keepPng?: boolean;
+  /** Credit line the licence asks for, when the Commons Artist field holds an uploader handle instead. */
+  creator?: string;
 }
 
 const USER_AGENT = 'KnowledgeVerse-media-fetch/3.0 (educational, non-commercial)';
@@ -146,6 +148,9 @@ async function fetchOne(item: CommonsMediaSpec, previous: AssetRecord | undefine
 
   const downloadUrl = info.thumburl || info.url;
   if (!downloadUrl) throw new Error(`No download URL for ${item.commonsFile}`);
+  // A video file on Commons is used through its poster frame (thumburl), never the video itself.
+  const isVideoStill = (info.mime ?? '').startsWith('video/');
+  if (isVideoStill && !info.thumburl) throw new Error(`No still frame for video ${item.commonsFile}`);
   const sourceIsPng = (info.mime ?? '').includes('png') || downloadUrl.toLowerCase().endsWith('.png');
   const convertPng = sourceIsPng && !item.keepPng;
   const isPng = sourceIsPng && !convertPng;
@@ -170,7 +175,7 @@ async function fetchOne(item: CommonsMediaSpec, previous: AssetRecord | undefine
   if (!dimensions || dimensions.width < 300 || dimensions.height < 200) {
     throw new Error(`Unreadable or tiny image for ${item.commonsFile}: ${JSON.stringify(dimensions)}`);
   }
-  const creator = cleanCredit(meta.Artist?.value ?? meta.Credit?.value);
+  const creator = item.creator ?? cleanCredit(meta.Artist?.value ?? meta.Credit?.value);
   const { sha256, perceptualHash } = computeHashes(buffer);
 
   return {
@@ -182,9 +187,9 @@ async function fetchOne(item: CommonsMediaSpec, previous: AssetRecord | undefine
     creator,
     ...licence,
     attribution: `${creator}, ${shortName}, via Wikimedia Commons`,
-    modificationInfo: convertPng
+    modificationInfo: (isVideoStill ? 'Single still frame taken from the poster image of the Commons video. ' : '') + (convertPng
       ? `Resized proportionally for web delivery (max width ${item.width ?? WIDTH} px) and converted from PNG to JPEG quality 0.82 (narrower if still above 350 KB)`
-      : `Resized proportionally for web delivery (max width ${item.width ?? WIDTH} px)${isPng ? '' : ', re-encoded as JPEG quality 0.82 (narrower if still above 350 KB) when larger than 300 KB'}`,
+      : `Resized proportionally for web delivery (max width ${item.width ?? WIDTH} px)${isPng ? '' : ', re-encoded as JPEG quality 0.82 (narrower if still above 350 KB) when larger than 300 KB'}`),
     mediaKind: item.mediaKind,
     isAiIllustration: false,
     dimensions,
