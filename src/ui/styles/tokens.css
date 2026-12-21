@@ -1,33 +1,48 @@
+/*
+ * KnowledgeVerse design tokens. Rules of use: docs/UI_UX_GUIDE.md
+ * Contrast was checked for every ink/background pair below (WCAG AA or better).
+ */
 :root {
-  /* Light Ivory Theme */
-  --bg-canvas: #FAF9F6;
-  --bg-surface: #F2F1EC;
-  --bg-elevated: #FFFFFF;
-  --bg-inset: #E8E6DF;
+  color-scheme: light;
 
-  --ink-primary: #161B26;
-  --ink-secondary: #3E4859;
-  --ink-muted: #505A6E;
+  /* Sáng Ngà */
+  --bg-canvas: #F9F7F1;
+  --bg-surface: #F0EDE3;
+  --bg-elevated: #FFFDF8;
+  --bg-inset: #E6E2D5;
 
-  --border-hairline: #E4E2DA;
-  --border-strong: #CBD5E1;
+  --ink-primary: #1C211D;
+  --ink-secondary: #454C45;
+  --ink-muted: #5E655D;
 
-  --accent-primary: #0F4C5C;
-  --accent-hover: #0B3A47;
-  --accent-subtle: #EAF4F6;
-  --accent-on-primary: #FFFFFF;
+  --border-hairline: #DEDACD;
+  --border-strong: #BDB9A9;
+  --border-control: #85836F;
 
-  --highlight-bg: rgba(250, 204, 21, 0.34);
-  --highlight-border: #CA8A04;
+  --accent-primary: #1F5140;
+  --accent-hover: #143A2D;
+  --accent-subtle: #E1EBE2;
+  --accent-on-primary: #FBF9F2;
 
-  --status-success: #15803D;
-  --status-success-bg: #F0FDF4;
-  --status-warning: #B45309;
-  --status-warning-bg: #FFFBEB;
-  --status-danger: #B91C1C;
-  --status-danger-bg: #FEF2F2;
-  --status-info: #0369A1;
-  --status-info-bg: #F0F9FF;
+  --highlight-bg: rgba(232, 178, 58, 0.36);
+  --highlight-border: #B27A12;
+
+  --status-success: #2B6338;
+  --status-success-bg: #E7F0E4;
+  --status-warning: #855209;
+  --status-warning-bg: #F8EDD3;
+  --status-danger: #9C2B2B;
+  --status-danger-bg: #F8E6E1;
+  --status-info: #1F5F80;
+  --status-info-bg: #E3EDF1;
+
+  /* Cloth: the binding colour of each category. Ivory type sits on it. */
+  --cloth-base: #1F5140;
+  --cloth: var(--cloth-base);
+  --cloth-ink: #F6F1E4;
+  --cloth-ink-soft: #DEDACC;
+  --cloth-line: rgba(246, 241, 228, 0.32);
+  --tone: var(--cloth-base);
 
   /* Typography */
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -35,11 +50,23 @@
   --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
 
-  --reader-active-font: var(--font-serif);
-  --reader-font-size: 1.09rem;
-  --reader-line-height: 1.78;
+  --text-display: clamp(2.1rem, 1.35rem + 3.1vw, 4rem);
+  --text-title: clamp(1.9rem, 1.45rem + 1.9vw, 3rem);
+  --text-section: clamp(1.45rem, 1.25rem + 0.85vw, 2rem);
+  --text-item: clamp(1.14rem, 1.08rem + 0.25vw, 1.3rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.8125rem;
 
-  /* Layout & Spacing */
+  /* Newsreader draws small on the body, so 1.2rem reads like a 17px sans. */
+  --reader-active-font: var(--font-serif);
+  --reader-font-size: 1.2rem;
+  --reader-line-height: 1.68;
+  --reader-columns: 30;
+  --reader-width-factor: 1;
+  --reader-measure: calc(var(--reader-font-size) * var(--reader-columns) * var(--reader-width-factor));
+
+  /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -49,128 +76,174 @@
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
+  --space-section: clamp(2.75rem, 2rem + 3.2vw, 5rem);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-pill: 9999px;
+  /* Paper has crisp corners. Only small controls are eased. */
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-pill: 4px;
 
-  --nav-bottom-height: 64px;
-  --header-height: calc(58px + env(safe-area-inset-top));
-  --max-page-width: 1140px;
-  --max-reader-width: 65ch;
+  --nav-bottom-height: 60px;
+  --header-height: calc(60px + env(safe-area-inset-top));
+  --sticky-top: var(--header-height);
+  --max-page-width: 1200px;
+  --max-reader-width: 43rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
 
-  --shadow-subtle: 0 1px 2px rgba(22, 27, 38, 0.05);
-  --shadow-elevated: 0 10px 28px rgba(22, 27, 38, 0.09);
+  --shadow-subtle: none;
+  --shadow-elevated: 0 12px 32px rgba(28, 33, 29, 0.14), 0 2px 6px rgba(28, 33, 29, 0.08);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
 [data-theme='paper'],
 [data-reader-surface='sepia'] {
-  /* Paper / Warm Sepia Theme */
-  --bg-canvas: #F6EFE0;
-  --bg-surface: #ECE2CB;
-  --bg-elevated: #FCF8EE;
-  --bg-inset: #E1D5B8;
+  /* Giấy ấm */
+  --bg-canvas: #F3EAD7;
+  --bg-surface: #E9DEC5;
+  --bg-elevated: #FAF4E6;
+  --bg-inset: #DFD1B2;
 
   --ink-primary: #2B2118;
   --ink-secondary: #4D3E30;
-  --ink-muted: #5C4B3B;
+  --ink-muted: #5F4E3D;
 
-  --border-hairline: #DED1B6;
-  --border-strong: #C5B493;
+  --border-hairline: #DACCAE;
+  --border-strong: #BFAC87;
+  --border-control: #85735A;
 
-  --accent-primary: #8C4A22;
-  --accent-hover: #6E3919;
-  --accent-subtle: #F3E5D0;
-  --accent-on-primary: #FFFFFF;
+  --accent-primary: #7A3F1D;
+  --accent-hover: #5C2E13;
+  --accent-subtle: #EFDFC6;
+  --accent-on-primary: #FDF8EC;
 
-  --highlight-bg: rgba(217, 119, 6, 0.24);
-  --highlight-border: #B45309;
+  --highlight-bg: rgba(214, 138, 24, 0.28);
+  --highlight-border: #A05F0C;
 
-  --shadow-subtle: 0 1px 2px rgba(43, 33, 24, 0.06);
-  --shadow-elevated: 0 10px 28px rgba(43, 33, 24, 0.1);
+  --shadow-elevated: 0 12px 32px rgba(43, 33, 24, 0.16), 0 2px 6px rgba(43, 33, 24, 0.1);
 }
 
 [data-theme='dark'] {
-  /* Dark Deep Ink Theme */
-  --bg-canvas: #0D1119;
-  --bg-surface: #151C28;
-  --bg-elevated: #1C2536;
-  --bg-inset: #232E42;
+  color-scheme: dark;
 
-  --ink-primary: #ECEFF5;
-  --ink-secondary: #A9B4C7;
-  --ink-muted: #8492A8;
+  /* Tối Mực sâu: a lamp-lit green-black, not an inverted light theme */
+  --bg-canvas: #131614;
+  --bg-surface: #1B1F1C;
+  --bg-elevated: #232824;
+  --bg-inset: #2E342F;
 
-  --border-hairline: #232E42;
-  --border-strong: #334155;
+  --ink-primary: #E8E5DA;
+  --ink-secondary: #BCBEB3;
+  --ink-muted: #979B90;
 
-  --accent-primary: #60A5FA;
-  --accent-hover: #93C5FD;
-  --accent-subtle: #172554;
-  --accent-on-primary: #0D1119;
+  --border-hairline: #2D332E;
+  --border-strong: #4A524B;
+  --border-control: #747C74;
 
-  --highlight-bg: rgba(250, 204, 21, 0.22);
-  --highlight-border: #FACC15;
+  --accent-primary: #9CCBB0;
+  --accent-hover: #BCE0CB;
+  --accent-subtle: #1F3329;
+  --accent-on-primary: #10201A;
 
-  --status-success: #4ADE80;
-  --status-success-bg: #052E16;
-  --status-warning: #FBBF24;
-  --status-warning-bg: #451A03;
-  --status-danger: #F87171;
-  --status-danger-bg: #450A0A;
-  --status-info: #38BDF8;
-  --status-info-bg: #082F49;
+  --highlight-bg: rgba(226, 175, 66, 0.26);
+  --highlight-border: #D6A33C;
 
-  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-elevated: 0 10px 28px rgba(0, 0, 0, 0.5);
+  --status-success: #93CB9C;
+  --status-success-bg: #1B2E20;
+  --status-warning: #E2B45C;
+  --status-warning-bg: #33270F;
+  --status-danger: #EE9A8E;
+  --status-danger-bg: #3A1C19;
+  --status-info: #93C3DA;
+  --status-info-bg: #182B35;
+
+  /* Large cloth areas are dimmed; category text is lifted towards ivory. */
+  --cloth-ink: #EFEADC;
+  --cloth-ink-soft: #CFCCBF;
+  --cloth-line: rgba(239, 234, 220, 0.24);
+
+  --shadow-elevated: 0 14px 36px rgba(0, 0, 0, 0.55);
 }
 
 [data-theme='dark'][data-reader-surface='sepia'] {
   --bg-canvas: #1D1813;
   --bg-surface: #272019;
   --bg-elevated: #2E261E;
-  --bg-inset: #382E24;
+  --bg-inset: #3A3025;
   --ink-primary: #EFE6D5;
-  --ink-secondary: #C7B9A2;
-  --ink-muted: #9E8F79;
+  --ink-secondary: #CABDA7;
+  --ink-muted: #A6977F;
   --border-hairline: #3C3126;
-  --border-strong: #534536;
+  --border-strong: #57483A;
+  --border-control: #8A7862;
+  --accent-primary: #E0B084;
+  --accent-hover: #F0C9A3;
+  --accent-subtle: #3A2A1B;
+  --accent-on-primary: #241609;
 }
 
+/* Sixteen bindings. The stored accentColor stays in the content; this is display only. */
+[data-tone='neu-nhu'] { --cloth-base: #1D4F5C; }
+[data-tone='tai-sao-lai-the'] { --cloth-base: #2A4F80; }
+[data-tone='nghich-ly'] { --cloth-base: #3B3A72; }
+[data-tone='chua-co-loi-giai'] { --cloth-base: #343B45; }
+[data-tone='nghe-vo-ly'] { --cloth-base: #7D5212; }
+[data-tone='hieu-sai'] { --cloth-base: #7C2734; }
+[data-tone='vu-tru-ton-tai'] { --cloth-base: #1D2B50; }
+[data-tone='sinh-vat-ky-la'] { --cloth-base: #2B5A38; }
+[data-tone='the-gioi-vo-hinh'] { --cloth-base: #23645F; }
+[data-tone='bo-nao-ky-la'] { --cloth-base: #573A6B; }
+[data-tone='the-gioi-da-tung'] { --cloth-base: #8A3C22; }
+[data-tone='phat-minh-tinh-co'] { --cloth-base: #74305A; }
+[data-tone='tien-bac-cuoc-song'] { --cloth-base: #4D5A1D; }
+[data-tone='the-gioi-van-hanh'] { --cloth-base: #40566A; }
+[data-tone='binh-thuong-la-thuong'] { --cloth-base: #74492A; }
+[data-tone='tuong-lai'] { --cloth-base: #1F6080; }
+
+[data-tone] {
+  --cloth: var(--cloth-base);
+  --tone: var(--cloth-base);
+}
+
+[data-theme='dark'] [data-tone] {
+  --cloth: color-mix(in oklab, var(--cloth-base) 78%, #0C0F0D);
+  --tone: color-mix(in oklab, var(--cloth-base) 42%, #F1EDE0);
+}
+
+/* Reader preferences */
 [data-reader-font='editorial_serif'] {
   --reader-active-font: var(--font-serif);
 }
 [data-reader-font='book_serif'] {
   --reader-active-font: var(--font-book-serif);
+  --reader-columns: 33;
 }
 [data-reader-font='sans'] {
   --reader-active-font: var(--font-sans);
+  --reader-columns: 34;
 }
 
-[data-font-size='sm'] {
-  --reader-font-size: 0.98rem;
-}
-[data-font-size='md'] {
-  --reader-font-size: 1.09rem;
-}
-[data-font-size='lg'] {
-  --reader-font-size: 1.22rem;
-}
-[data-font-size='xl'] {
-  --reader-font-size: 1.35rem;
-}
+[data-font-size='sm'] { --reader-font-size: 1.08rem; }
+[data-font-size='md'] { --reader-font-size: 1.2rem; }
+[data-font-size='lg'] { --reader-font-size: 1.34rem; }
+[data-font-size='xl'] { --reader-font-size: 1.5rem; }
 
-[data-reader-lh='compact'] {
-  --reader-line-height: 1.55;
-}
-[data-reader-lh='comfortable'] {
-  --reader-line-height: 1.78;
-}
-[data-reader-lh='airy'] {
-  --reader-line-height: 2.0;
-}
+/* Lora and Be Vietnam Pro draw larger than Newsreader at the same size. */
+[data-reader-font='book_serif'][data-font-size='sm'],
+[data-reader-font='sans'][data-font-size='sm'] { --reader-font-size: 0.97rem; }
+[data-reader-font='book_serif'][data-font-size='md'],
+[data-reader-font='sans'][data-font-size='md'] { --reader-font-size: 1.08rem; }
+[data-reader-font='book_serif'][data-font-size='lg'],
+[data-reader-font='sans'][data-font-size='lg'] { --reader-font-size: 1.2rem; }
+[data-reader-font='book_serif'][data-font-size='xl'],
+[data-reader-font='sans'][data-font-size='xl'] { --reader-font-size: 1.35rem; }
+
+[data-reader-lh='compact'] { --reader-line-height: 1.52; }
+[data-reader-lh='comfortable'] { --reader-line-height: 1.68; }
+[data-reader-lh='airy'] { --reader-line-height: 1.92; }
 
 [data-reader-width='wide'] {
-  --max-reader-width: 76ch;
+  --reader-width-factor: 1.12;
+  --max-reader-width: 50rem;
 }

@@ -81,3 +81,10 @@ export const KNOWLEDGE_RELATION_VI: Record<string, string> = {
 export function labelVi(map: Record<string, string>, key: string): string {
   return map[key] ?? key;
 }
+
+export const LICENSE_LABELS_VI: Record<string, string> = {
+  public_domain: 'phạm vi công cộng',
+  cc0: 'CC0',
+  cc_by: 'CC BY',
+  cc_by_sa: 'CC BY-SA',
+};

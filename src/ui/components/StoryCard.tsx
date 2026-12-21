@@ -1,7 +1,8 @@
-import { Clock, Headphones } from 'lucide-react';
+import { Headphones } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { CategoryV2, LessonProgress } from '../../domain/schemas/index.ts';
 import type { StoryV2Summary } from '../../infrastructure/contentClient.ts';
+import { CoverImage } from './CoverImage.tsx';
 import { ReadingStatusBadge } from './ReadingStatusBadge.tsx';
 import { formatLabelVi } from './storyLabels.ts';
 
@@ -10,68 +11,26 @@ interface StoryCardProps {
   category?: CategoryV2;
   progress?: LessonProgress;
   onListen?: (storyId: string) => void;
-  showCategoryBadge?: boolean;
+  showDek?: boolean;
+  /** Off when the heading above already names the format. */
+  showFormat?: boolean;
 }
 
-export function StoryCard({ story, category, progress, onListen, showCategoryBadge = true }: StoryCardProps) {
-  const mediaParts: string[] = [];
-  if ((story.figureCount ?? 0) > 0) mediaParts.push(`${story.figureCount} hình`);
-  if ((story.videoCount ?? 0) > 0) mediaParts.push(`${story.videoCount} video`);
-  if (story.hasSimulation) mediaParts.push('Mô phỏng');
-
+/** One story in a list. The row itself opens the story. */
+export function StoryCard({ story, category, progress, onListen, showDek = true, showFormat = true }: StoryCardProps) {
   return (
-    <article
-      className="story-card"
-      style={category ? { borderTop: `3px solid ${category.accentColor}` } : undefined}
-    >
-      <div style={{ display: 'grid', gap: '0.55rem' }}>
-        {story.heroAsset && (
-          <div className="story-card-cover-wrap">
-            <img
-              src={story.heroAsset.localPath}
-              alt={story.heroAsset.altVi}
-              width={story.heroAsset.width}
-              height={story.heroAsset.height}
-              loading="lazy"
-              decoding="async"
-              className="story-card-cover"
-            />
-          </div>
-        )}
-
+    <article className="story-card" data-tone={story.categoryId} data-media={Boolean(story.heroAsset)}>
+      <div className="story-card-copy">
         <div className="story-meta-line">
-          {showCategoryBadge && category && (
-            <span className="badge" style={{ color: 'var(--ink-primary)', gap: '6px' }}>
-              <span aria-hidden="true" style={{ width: '8px', height: '8px', borderRadius: '999px', background: category.accentColor, flexShrink: 0 }} />
-              <span>{category.shortLabel}</span>
-            </span>
-          )}
-          <span className="badge">{formatLabelVi(story.format)}</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-            <Clock size={13} aria-hidden="true" />
-            <span>{story.readingMinutes} phút đọc</span>
-          </span>
-          {mediaParts.length > 0 && (
-            <span style={{ color: 'var(--ink-muted)' }}>{mediaParts.join(' · ')}</span>
-          )}
-        </div>
-
-        <h3 className="story-card-title">
-          <Link to={`/story/${story.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-            {story.title}
-          </Link>
-        </h3>
-
-        <p className="story-card-dek">{story.dek}</p>
-      </div>
-
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', paddingTop: '0.35rem' }}>
-        <ReadingStatusBadge progress={progress} compact />
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          {category && <span className="tone-label">{category.shortLabel}</span>}
+          {showFormat && <span>{formatLabelVi(story.format)}</span>}
+          <span>{story.readingMinutes} phút</span>
+          {story.hasSimulation && <span>Có mô phỏng</span>}
+          <ReadingStatusBadge progress={progress} compact />
           {onListen && (
             <button
               type="button"
-              className="btn btn-sm btn-ghost"
+              className="listen-btn"
               onClick={() => onListen(story.id)}
               aria-label={`Nghe bài: ${story.title}`}
             >
@@ -79,11 +38,17 @@ export function StoryCard({ story, category, progress, onListen, showCategoryBad
               <span>Nghe</span>
             </button>
           )}
-          <Link to={`/story/${story.slug}`} className="btn btn-sm">
-            Đọc câu chuyện
-          </Link>
         </div>
+        <h3 className="story-card-title">
+          <Link to={`/story/${story.slug}`}>{story.title}</Link>
+        </h3>
+        {showDek && <p className="story-card-dek">{story.dek}</p>}
       </div>
+      {story.heroAsset && (
+        <div className="story-card-thumb">
+          <CoverImage asset={story.heroAsset} sizes="(min-width: 640px) 168px, 27vw" />
+        </div>
+      )}
     </article>
   );
 }
