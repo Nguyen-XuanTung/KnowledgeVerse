@@ -1,0 +1,140 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  max-width: 54rem;
+  margin-inline: auto;
+}
+
+.head {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.box {
+  position: relative;
+}
+
+.box svg {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  translate: 0 -50%;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.box input {
+  min-height: 60px;
+  padding-left: 3.1rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+}
+
+.hint,
+.count {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink-muted);
+}
+
+.filters summary {
+  width: fit-content;
+  min-height: 40px;
+  padding-block: 0.5rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.filters > div {
+  margin-top: 0.6rem;
+}
+
+.start {
+  display: grid;
+  gap: 1rem;
+}
+
+.start p {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+}
+
+.results section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.list {
+  border: 0;
+}
+
+/* Archive entries have no picture and long snippets: two lines are enough to choose by. */
+.results section[data-archive] h3 {
+  font-size: 1.12rem;
+}
+
+.results section[data-archive] article p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.more {
+  justify-self: start;
+}
+
+.categories {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categories a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 2px;
+  font: 500 1.2rem/1.35 var(--font-serif);
+  text-decoration: none;
+}
+
+.categories a:hover {
+  text-decoration: underline;
+}
+
+.categories span {
+  color: var(--cloth-ink-soft);
+  font: 400 var(--text-small)/1.4 var(--font-sans);
+}
+
+.empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.empty p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* The arrow keys belong to a keyboard. */
+@container app (width < 48em) {
+  .hint {
+    display: none;
+  }
+}

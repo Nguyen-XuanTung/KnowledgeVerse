@@ -1,23 +1,23 @@
-.shelf {
+/* ---------- The shelf of books ---------- */
+.library {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
 }
 
-.book,
-.intro {
+.shelf {
   display: grid;
-  grid-template-columns: clamp(5rem, 25vw, 7.5rem) minmax(0, 1fr);
-  gap: 0.85rem clamp(1rem, 3vw, 1.6rem);
-  align-items: center;
-  overflow-wrap: anywhere;
+  gap: 1.5rem clamp(1.5rem, 3.5cqw, 3rem);
 }
 
 .book {
-  padding-block: 1.25rem;
-  border-top: 1px solid var(--border-hairline);
+  display: grid;
+  grid-template-columns: 5.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.1rem;
   color: var(--ink-primary);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .cover {
@@ -25,10 +25,12 @@
   aspect-ratio: 120 / 164;
   width: 100%;
   overflow: hidden;
+  border-radius: 2px 4px 4px 2px;
   box-shadow: 1px 2px 2px rgb(0 0 0 / 12%), 3px 5px 12px rgb(0 0 0 / 14%);
-  border-radius: 2px 5px 5px 2px;
+  transition: translate 200ms var(--ease);
 }
 
+/* The hinge of a hardback. */
 .cover::after {
   content: '';
   position: absolute;
@@ -45,130 +47,166 @@
   object-fit: cover;
 }
 
-.book h2,
-.heading,
-.contents h3 {
+.book:hover .cover {
+  translate: 0 -4px;
+}
+
+.book h2 {
   margin: 0;
-  font: 600 clamp(1.22rem, 2.6vw, 1.5rem)/1.2 var(--font-serif);
-  text-wrap: balance;
+  font: 600 1.28rem/1.25 var(--font-serif);
 }
 
 .book:hover h2,
 .contents a:hover h3 {
-  color: var(--accent-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.meta,
-.progress {
-  margin: 0.4rem 0 0;
+.meta {
+  margin: 0.35rem 0 0;
   color: var(--ink-muted);
-  font-size: 0.84rem;
+  font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
 }
 
 .progress {
+  margin-left: 0.85rem;
   color: var(--accent-primary);
   font-weight: 600;
 }
 
 .description {
   display: none;
-  margin: 0.6rem 0 0;
-  font-size: 0.94rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
+/* ---------- One book, opened ---------- */
 .detail {
-  max-width: 52rem;
-  margin-inline: auto;
+  min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.back {
-  display: inline-flex;
+.intro {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  margin-bottom: 0.65rem;
-  font-size: 0.9rem;
+  gap: 1.1rem 1.25rem;
+  margin-top: calc(-1 * var(--space-6));
+  padding-block: 1.35rem 1.6rem;
 }
 
-.subtitle,
-.intro > a {
-  grid-column: 1 / -1;
+.title {
+  display: grid;
+  gap: 0.35rem;
 }
 
-.subtitle {
+.title h1 {
   margin: 0;
-  color: var(--ink-secondary);
+  font: 500 clamp(1.6rem, 1.15rem + 2.4vw, 3.1rem)/1.12 var(--font-serif);
+  letter-spacing: -0.022em;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.8rem;
-  margin-top: 0.6rem;
+.title p {
+  margin: 0;
+  font-size: var(--text-small);
 }
 
-.actions button {
-  padding-inline: 0.25rem;
-  font-size: 0.84rem;
+.pitch {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: start;
+  gap: 1.1rem;
 }
 
-.preface {
-  border-block: 1px solid var(--border-hairline);
-  color: var(--ink-secondary);
-  margin: 0.4rem 0 1.4rem;
-}
-
-.preface[open] {
-  padding-bottom: 1rem;
-}
-
-.preface p {
-  margin: 0 0 0.75rem;
-  line-height: 1.7;
-}
-
-.preface summary {
-  padding-block: 0.7rem;
-  min-height: 44px;
-  font-weight: 500;
-  color: var(--accent-primary);
-  cursor: pointer;
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem clamp(2.5rem, 6cqw, 5.5rem);
+  padding-top: clamp(1.75rem, 1.4rem + 2vw, 3.25rem);
 }
 
 .contents {
   list-style: none;
   padding: 0;
-  margin: 0.5rem 0 0;
+  margin: 0.75rem 0 0;
 }
 
-.contents li + li {
+.contents li {
   border-top: 1px solid var(--border-hairline);
 }
 
 .contents a {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  padding-block: 1rem;
+  grid-template-columns: 1.9rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 0.6rem;
+  padding-block: 1.05rem;
   color: var(--ink-primary);
   text-decoration: none;
   scroll-margin-block: calc(var(--header-height) + 1rem) calc(var(--nav-bottom-height) + 1rem);
 }
 
 .contents h3 {
-  font-size: clamp(1.14rem, 2.4vw, 1.3rem);
-  line-height: 1.35;
-  margin-bottom: 0.25rem;
+  margin: 0;
+  font: 600 var(--text-item)/1.3 var(--font-serif);
+}
+
+.contents img {
+  width: 5.25rem;
+  aspect-ratio: 4 / 3;
+  margin-left: 0.5rem;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--bg-surface);
+}
+
+.dek {
+  display: none;
+  margin: 0.3rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
 }
 
 .number {
-  color: var(--accent-primary);
-  font: 500 1.16rem/1.35 var(--font-serif);
+  color: var(--tone);
+  font: 500 var(--text-item)/1.3 var(--font-serif);
   font-variant-numeric: lining-nums tabular-nums;
+}
+
+.about {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.preface {
+  color: var(--ink-secondary);
+}
+
+.preface summary {
+  min-height: 44px;
+  padding-block: 0.6rem;
+  color: var(--ink-primary);
+  font: 600 1.16rem/1.3 var(--font-serif);
+}
+
+.preface p {
+  margin: 0.25rem 0 1rem;
+  line-height: 1.7;
+}
+
+.preface small {
+  color: var(--ink-muted);
 }
 
 @container app (width < 19rem) {
@@ -182,35 +220,70 @@
   }
 }
 
-@container app (min-width: 35rem) {
-  .intro {
-    grid-template-columns: minmax(8rem, 23%) minmax(0, 1fr);
+@container app (min-width: 40em) {
+  .shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: clamp(2rem, 4cqw, 3.25rem);
+  }
+
+  .book {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
     align-items: start;
-    align-content: center;
   }
 
-  .intro .cover {
-    grid-row: 1 / 4;
-  }
-
-  .intro > a,
-  .subtitle {
-    grid-column: 2;
-    justify-self: start;
-  }
-
-  .actions {
-    gap: 0.5rem 1.4rem;
-    margin-block: 1rem;
+  .description {
+    display: block;
   }
 
   .contents a {
-    grid-template-columns: 3rem minmax(0, 1fr);
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  }
+
+  .contents img {
+    width: 9rem;
+    margin-left: 1rem;
+  }
+
+  .dek {
+    display: block;
   }
 }
 
-@container app (min-width: 55rem) {
-  .description {
-    display: block;
+@container app (min-width: 48em) {
+  .intro {
+    grid-template-columns: clamp(10rem, 19cqw, 14.5rem) minmax(0, 40rem);
+    grid-template-rows: auto auto;
+    column-gap: clamp(2rem, 5cqw, 4rem);
+    align-items: start;
+    margin-top: calc(-1 * var(--space-8));
+    padding-block: clamp(1.75rem, 3.5cqw, 3rem);
+  }
+
+  .intro .cover {
+    grid-row: 1 / 3;
+  }
+
+  .title {
+    align-self: end;
+  }
+
+  .pitch {
+    grid-column: 2;
+  }
+}
+
+@container app (min-width: 62em) {
+  .shelf {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+  }
+
+  .actions {
+    display: grid;
+    justify-items: start;
   }
 }

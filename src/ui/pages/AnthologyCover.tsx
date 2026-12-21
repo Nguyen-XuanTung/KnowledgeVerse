@@ -1,11 +1,18 @@
 import { useState } from 'react';
 import type { AnthologyV2WithCover } from '../../infrastructure/contentClient.ts';
+import { LICENSE_LABELS_VI } from '../utils/labelsVi.ts';
 import styles from './anthology.module.css';
 import coverManifest from './today-covers.json';
 
 const responsiveCovers: Record<string, string> = coverManifest;
 
-export function AnthologyCover({ book, detail = false }: { book: AnthologyV2WithCover; detail?: boolean }) {
+interface AnthologyCoverProps {
+  book: AnthologyV2WithCover;
+  detail?: boolean;
+  sizes?: string;
+}
+
+export function AnthologyCover({ book, detail = false, sizes = '(min-width: 48em) 220px, 80px' }: AnthologyCoverProps) {
   const image = book.heroAsset;
   const [fallback, setFallback] = useState<string>();
   const srcSet = image && image.localPath !== fallback ? responsiveCovers[image.localPath] : undefined;
@@ -41,7 +48,7 @@ export function AnthologyCover({ book, detail = false }: { book: AnthologyV2With
         <img
           src={image.localPath}
           srcSet={srcSet}
-          sizes={srcSet ? (detail ? '(min-width: 35rem) min(23vw, 12rem), 25vw' : 'clamp(5rem, 25vw, 7.5rem)') : undefined}
+          sizes={srcSet ? sizes : undefined}
           onError={srcSet ? () => setFallback(image.localPath) : undefined}
           alt={detail ? image.altVi : ''}
           width={image.width}
@@ -62,9 +69,7 @@ export function CoverCredit({ book }: { book: AnthologyV2WithCover }) {
     <small>
       Ảnh bìa (thu nhỏ, cắt khung): <a href={image.sourceUrl} target="_blank" rel="noreferrer">{image.attribution}</a>
       {image.licenseUrl && image.license && (
-        <> · <a href={image.licenseUrl} target="_blank" rel="noreferrer">
-          {image.license === 'public_domain' ? 'Phạm vi công cộng' : image.license.replaceAll('_', ' ').toUpperCase()}
-        </a></>
+        <>, <a href={image.licenseUrl} target="_blank" rel="noreferrer">{LICENSE_LABELS_VI[image.license] ?? image.license}</a></>
       )}
     </small>
   );

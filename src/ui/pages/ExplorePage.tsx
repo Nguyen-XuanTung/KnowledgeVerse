@@ -1,13 +1,19 @@
-import { Archive, ArrowRight, Search, SlidersHorizontal } from 'lucide-react';
+import { Search, SlidersHorizontal } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { resolveReadingStatus } from '../../domain/reading/readingStateEngine.ts';
-import type { CategoryV2, LessonProgress, StoryFormat } from '../../domain/schemas/index.ts';
+import type { CategoryV2, StoryFormat } from '../../domain/schemas/index.ts';
 import { audioEngine } from '../../infrastructure/audioEngine.ts';
 import { contentClient, type StoryV2Summary } from '../../infrastructure/contentClient.ts';
-import { ensureDefaultLocalState, kvDb } from '../../infrastructure/db.ts';
+import { CoverImage } from '../components/CoverImage.tsx';
+import { PageError, PageLoading } from '../components/PageState.tsx';
 import { StoryCard } from '../components/StoryCard.tsx';
-import styles from './discovery.module.css';
+import { countByCategory } from '../components/categoryCounts.ts';
+import { shelveCategories } from '../components/categoryGroups.ts';
+import { dailyHash, todayKey } from '../utils/dailyOrder.ts';
+import { usePageTitle } from '../utils/usePageTitle.ts';
+import { useReadingProgress } from '../utils/useReadingProgress.ts';
+import styles from './explore.module.css';
 
 const FORMATS = [
   { id: '', label: 'Tất cả định dạng' },
@@ -17,19 +23,23 @@ const FORMATS = [
 ] as const;
 const BATCH_SIZE = 12;
 
-const ARCHIVE_LINKS = [
+const TOOL_LINKS = [
   ['/labs', 'Phòng mô phỏng tương tác'],
-  ['/what-if', 'Kho Nếu như 1.x'],
-  ['/timelines', 'Dòng thời gian'],
   ['/maps', 'Bản đồ chuyên đề'],
+  ['/timelines', 'Dòng thời gian'],
   ['/graph', 'Đồ thị khái niệm'],
+  ['/videos', 'Video chọn lọc'],
+] as const;
+
+const ARCHIVE_LINKS = [
+  ['/what-if', 'Kho Nếu như 1.x'],
   ['/myths', 'Kho Hiểu lầm 1.x'],
   ['/questions', 'Câu hỏi lớn 1.x'],
-  ['/videos', 'Video chọn lọc'],
   ['/paths', 'Kho giáo trình nền 1.x'],
 ] as const;
 
 export function ExplorePage() {
+  usePageTitle('Khám phá');
   const [searchParams, setSearchParams] = useSearchParams();
   const format = searchParams.get('format');
   const formatFilter: StoryFormat | '' = format === 'quick_read' || format === 'story' || format === 'deep_explore' ? format : '';
@@ -45,25 +55,22 @@ export function ExplorePage() {
 
   const [categories, setCategories] = useState<CategoryV2[]>([]);
   const [stories, setStories] = useState<StoryV2Summary[]>([]);
-  const [progress, setProgress] = useState<LessonProgress[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { progress, settled } = useReadingProgress();
+  const [indexLoading, setIndexLoading] = useState(true);
+  const loading = indexLoading || !settled;
   const [loadFailed, setLoadFailed] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
-    void Promise.all([
-      contentClient.getV2Index(),
-      ensureDefaultLocalState().then(() => kvDb.progress.toArray()).catch(() => []),
-    ]).then(([v2, rows]) => {
+    void contentClient.getV2Index().then((v2) => {
       if (!active) return;
       setCategories(v2.categories);
       setStories(v2.stories);
-      setProgress(rows);
     }).catch(() => {
       if (active) setLoadFailed(true);
     }).finally(() => {
-      if (active) setLoading(false);
+      if (active) setIndexLoading(false);
     });
     return () => {
       active = false;
@@ -73,16 +80,30 @@ export function ExplorePage() {
   const categoryById = useMemo(() => new Map<string, CategoryV2>(categories.map((category) => [category.id, category])), [categories]);
   const progressById = useMemo(() => new Map(progress.map((row) => [row.lessonId, row])), [progress]);
 
-  const countByCategory = useMemo(() => {
-    const counts = new Map<string, { total: number; read: number }>();
-    for (const story of stories) {
-      const count = counts.get(story.categoryId) ?? { total: 0, read: 0 };
-      count.total++;
-      if (resolveReadingStatus(progressById.get(story.id)) === 'read') count.read++;
-      counts.set(story.categoryId, count);
-    }
-    return counts;
+  const counts = useMemo(() => countByCategory(stories, progressById), [stories, progressById]);
+
+  // Two real titles say more about a category than its description. They change daily, unread first.
+  const samplesByCategory = useMemo(() => {
+    const today = todayKey();
+    const ranked = [...stories].sort((a, b) =>
+      Number(resolveReadingStatus(progressById.get(a.id)) === 'read') - Number(resolveReadingStatus(progressById.get(b.id)) === 'read')
+      || dailyHash(`${today}:${a.id}`) - dailyHash(`${today}:${b.id}`));
+    const samples = new Map<string, StoryV2Summary[]>();
+    for (const story of ranked) samples.set(story.categoryId, [...(samples.get(story.categoryId) ?? []), story]);
+    return samples;
   }, [stories, progressById]);
+
+  const groups = useMemo(() => {
+    const usedPictures = new Set<string>();
+    return shelveCategories(categories).map((group) => {
+      const pictured = group.categories
+        .flatMap((category) => samplesByCategory.get(category.id) ?? [])
+        .filter(({ heroAsset }) => heroAsset && !heroAsset.localPath.endsWith('.svg') && heroAsset.width > heroAsset.height && !usedPictures.has(heroAsset.localPath))
+        .sort((a, b) => dailyHash(a.id + todayKey()) - dailyHash(b.id + todayKey()))[0];
+      if (pictured?.heroAsset) usedPictures.add(pictured.heroAsset.localPath);
+      return { ...group, pictured };
+    });
+  }, [categories, samplesByCategory]);
 
   const topTopics = useMemo(() => {
     const frequency = new Map<string, number>();
@@ -123,31 +144,23 @@ export function ExplorePage() {
     if (loaded) await audioEngine.playStory(loaded.story);
   };
 
-  if (loading) {
-    return <div className="surface-panel" role="status">Đang tải chuyên mục...</div>;
-  }
+  if (loading) return <PageLoading label="Đang tải chuyên mục..." />;
 
   if (loadFailed) {
     return (
-      <div className="surface-panel">
-        <p role="alert">Chưa tải được mục lục bài viết.</p>
-        <button type="button" className="btn" onClick={() => {
-          setLoadFailed(false);
-          setLoading(true);
-          setLoadAttempt((attempt) => attempt + 1);
-        }}>
-          Thử lại
-        </button>
-      </div>
+      <PageError message="Chưa tải được mục lục bài viết." onRetry={() => {
+        setLoadFailed(false);
+        setIndexLoading(true);
+        setLoadAttempt((attempt) => attempt + 1);
+      }} />
     );
   }
 
   return (
     <div className={styles.page}>
       <header className={styles.masthead}>
-        <p className={styles.kicker}>Mục lục</p>
-        <h1 className={styles.pageTitle}>{categories.length} chuyên mục để bắt đầu</h1>
-        <p className={styles.intro}>Chọn một chuyên mục để xem bài, hoặc lọc nếu bạn đã biết mình muốn đọc gì.</p>
+        <h1 className="page-title">{categories.length} chuyên mục, {stories.length} bài viết</h1>
+        <p className="page-subtitle">Mỗi chuyên mục trả lời một kiểu tò mò khác nhau. Không có thứ tự bắt buộc.</p>
         <div className={styles.actions}>
           <button
             type="button"
@@ -159,7 +172,7 @@ export function ExplorePage() {
           >
             <SlidersHorizontal size={17} aria-hidden="true" /> Lọc bài viết{hasFilters ? ' (đang lọc)' : ''}
           </button>
-          <Link className={styles.textLink} to="/search">
+          <Link className="quiet-link" to="/search" state={{ focusSearch: true }}>
             <Search size={17} aria-hidden="true" /> Tìm theo từ khóa
           </Link>
         </div>
@@ -168,7 +181,7 @@ export function ExplorePage() {
       <div className={styles.filters} id="explore-filters" hidden={!showFilters}>
         <fieldset>
           <legend>Định dạng</legend>
-          <div className={`chip-row ${styles.chips}`}>
+          <div className="chip-row">
             {FORMATS.map((choice) => (
               <button
                 key={choice.id}
@@ -188,7 +201,7 @@ export function ExplorePage() {
         {topics.length > 0 && (
           <fieldset>
             <legend>Chủ đề</legend>
-            <div className={`chip-row ${styles.chips}`}>
+            <div className="chip-row">
               <button type="button" className="chip" aria-pressed={!topicFilter} onClick={() => updateFilter('topic', '')}>
                 Mọi chủ đề
               </button>
@@ -203,18 +216,18 @@ export function ExplorePage() {
       </div>
 
       {hasFilters && (
-        <section className={styles.shelf} aria-labelledby="explore-results">
-          <header className={styles.inlineHeading}>
-            <h2 className={styles.sectionTitle} id="explore-results">Bài viết phù hợp</h2>
+        <section className={styles.results} aria-labelledby="explore-results">
+          <header className="section-head">
+            <h2 className="section-title" id="explore-results">Bài viết phù hợp</h2>
             <button className="btn btn-sm" type="button" onClick={clearFilters}>Bỏ lọc</button>
           </header>
-          <p className={styles.meta} role="status">
+          <p className={styles.count} role="status">
             {matchingStories.length > 0
               ? `Đang xem ${Math.min(visibleLimit, matchingStories.length)} trong ${matchingStories.length} bài`
               : 'Không có bài nào khớp. Thử bỏ bớt bộ lọc hoặc tìm theo từ khóa.'}
           </p>
           {matchingStories.length > 0 && (
-            <div className="grid-2" id="explore-results-list">
+            <div className={styles.resultList} id="explore-results-list">
               {matchingStories.slice(0, visibleLimit).map((story) => (
                 <StoryCard
                   key={story.id}
@@ -241,41 +254,54 @@ export function ExplorePage() {
         </section>
       )}
 
-      <section aria-labelledby="explore-categories">
-        <h2 className="sr-only" id="explore-categories">Tất cả {categories.length} chuyên mục</h2>
-        <ul className={styles.directory}>
-          {categories.map((category) => {
-            const count = countByCategory.get(category.id) ?? { total: 0, read: 0 };
-            return (
-              <li key={category.id}>
-                <Link to={`/category/${category.slug}`} className={`category-tile ${styles.indexEntry}`}>
-                  <span className={styles.indexNumber} aria-hidden="true">{String(category.order).padStart(2, '0')}</span>
-                  <div className={styles.indexCopy}>
-                    <h3>{category.title}</h3>
+      {groups.map((group) => (
+        <section key={group.id} className={styles.group} aria-labelledby={`shelf-${group.id}`}>
+          <header>
+            <h2 className="section-title" id={`shelf-${group.id}`}>{group.title}</h2>
+            <p>{group.note}</p>
+            {group.pictured?.heroAsset && (
+              <Link className={styles.picture} to={`/story/${group.pictured.slug}`}>
+                <CoverImage asset={group.pictured.heroAsset} sizes="(min-width: 1140px) 300px, (min-width: 62em) 26vw, calc(100vw - 2rem)" />
+                <span>{group.pictured.title}</span>
+              </Link>
+            )}
+          </header>
+          <ul className={styles.categories}>
+            {group.categories.map((category, index) => {
+              const count = counts.get(category.id) ?? { total: 0, read: 0 };
+              const samples = (samplesByCategory.get(category.id) ?? []).filter((story) => story !== group.pictured)
+                .slice(0, index === group.categories.length - 1 && index % 2 === 0 ? 4 : 2);
+              return (
+                <li key={category.id} data-tone={category.id}>
+                  <article className={`category-tile ${styles.category}`}>
+                    <span className={`cloth ${styles.spine}`} aria-hidden="true" />
+                    <h3>
+                      <Link to={`/category/${category.slug}`}>{category.title}</Link>
+                      <span className={styles.count}>{count.total} bài{count.read > 0 ? `, đã đọc ${count.read}` : ''}</span>
+                    </h3>
                     <p>{category.tagline}</p>
-                    <p className={styles.meta}>
-                      <span className={styles.categoryDot} aria-hidden="true" style={{ backgroundColor: category.accentColor }} />
-                      {count.total} bài{count.read > 0 ? ` · Đã đọc ${count.read}` : ''}
-                    </p>
-                  </div>
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+                    <ul>
+                      {samples.map((story) => (
+                        <li key={story.id}><Link to={`/story/${story.slug}`}>{story.title}</Link></li>
+                      ))}
+                    </ul>
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
 
-      <section className={styles.shelf} aria-labelledby="explore-archive">
-        <div className={styles.inlineHeading}>
-          <h2 className={styles.sectionTitle} id="explore-archive">Mô phỏng và kho lưu trữ</h2>
-          <Archive aria-hidden="true" size={20} />
+      <section className={styles.group} aria-labelledby="explore-archive">
+        <header>
+          <h2 className="section-title" id="explore-archive">Mô phỏng và kho lưu trữ</h2>
+          <p>Công cụ để tự tay thử, cùng toàn bộ bài của phiên bản 1.x.</p>
+        </header>
+        <div className={styles.archive}>
+          <ul>{TOOL_LINKS.map(([path, label]) => <li key={path}><Link to={path}>{label}</Link></li>)}</ul>
+          <ul>{ARCHIVE_LINKS.map(([path, label]) => <li key={path}><Link to={path}>{label}</Link></li>)}</ul>
         </div>
-        <ul className={styles.categoryLinks}>
-          {ARCHIVE_LINKS.map(([path, label]) => (
-            <li key={path}><Link to={path} className={styles.textLink}>{label}</Link></li>
-          ))}
-        </ul>
       </section>
     </div>
   );

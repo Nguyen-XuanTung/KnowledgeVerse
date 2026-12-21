@@ -1,0 +1,62 @@
+/* Sections divided by rules; each control keeps its own shape. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  max-width: 46rem;
+}
+
+.section {
+  display: grid;
+  gap: 1.1rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.section > p,
+.section p {
+  margin: 0;
+  max-width: 65ch;
+  color: var(--ink-secondary);
+}
+
+.section > summary {
+  font: 600 1.16rem/1.35 var(--font-serif);
+}
+
+.label {
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+}
+
+.check + .check {
+  margin-top: -0.9rem;
+}
+
+.note {
+  font-size: var(--text-small);
+  color: var(--ink-muted);
+}
+
+/* The real file input stays reachable by keyboard; its label shows the focus. */
+.file {
+  position: relative;
+}
+
+.file:focus-within {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.cloud {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}

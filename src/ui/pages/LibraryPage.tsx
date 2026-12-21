@@ -16,6 +16,7 @@ import {
   type OfflinePackEntry,
 } from '../../infrastructure/db.ts';
 import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
+import { usePageTitle } from '../utils/usePageTitle.ts';
 import styles from './library.module.css';
 
 type LibTab = 'in_progress' | 'bookmarks' | 'read' | 'read_again' | 'collections' | 'notes' | 'history' | 'offline';
@@ -40,12 +41,12 @@ function inferKind(id: string): BookmarkEntry['kind'] {
 const labels: Record<BookmarkEntry['kind'], string> = {
   story: 'Bài khám phá',
   anthology: 'Tuyển tập',
-  lesson: 'Kho 1.x · Kiến thức nền',
-  what_if: 'Kho 1.x · Nếu như',
+  lesson: 'Kho 1.x, Kiến thức nền',
+  what_if: 'Kho 1.x, Nếu như',
   video: 'Video',
   question: 'Câu hỏi',
-  myth: 'Kho 1.x · Hiểu lầm',
-  big_question: 'Kho 1.x · Câu hỏi lớn',
+  myth: 'Kho 1.x, Hiểu lầm',
+  big_question: 'Kho 1.x, Câu hỏi lớn',
 };
 
 function resumeRoute(kind: BookmarkEntry['kind'], route: string): string {
@@ -63,6 +64,7 @@ function EmptyShelf({ title, children }: { title: string; children: string }) {
 }
 
 export function LibraryPage() {
+  usePageTitle('Thư viện');
   const [tab, setTab] = useState<LibTab>('bookmarks');
   const [kindFilter, setKindFilter] = useState<KindFilter>('all');
   const [sortBy, setSortBy] = useState<SortKey>('recent');
@@ -257,10 +259,7 @@ export function LibraryPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <div>
-          <p className={styles.kicker}>Góc đọc của bạn</p>
-          <h1 className="page-title">Thư viện</h1>
-        </div>
+        <h1 className="page-title">Thư viện</h1>
         <Link to="/settings" className="btn">
           <Settings size={16} aria-hidden="true" /> Cài đặt
         </Link>
@@ -277,8 +276,8 @@ export function LibraryPage() {
       {localStatus === 'ready' && (
         <>
           {resume && resumeMeta && (
-            <section className={styles.resume} aria-labelledby="library-resume">
-              <h2 className={styles.kicker} id="library-resume">Đọc tiếp</h2>
+            <section className={`cloth ${styles.resume}`} data-cloth data-tone={storiesById.get(resume.lessonId)?.categoryId} aria-labelledby="library-resume">
+              <h2 className="cloth-soft" id="library-resume">Đọc tiếp</h2>
               <Link to={resumeRoute(resumeMeta.kind, resumeMeta.route)} className={styles.resumeTitle}>{resumeMeta.title}</Link>
               <ReadingStatusBadge progress={resume} compact />
             </section>
@@ -353,7 +352,7 @@ export function LibraryPage() {
                         const record = progressById.get(row.id);
                         const isRead = resolveReadingStatus(record) === 'read';
                         return (
-                          <li key={row.id} className={styles.row}>
+                          <li key={row.id} className={styles.row} data-tone={storiesById.get(row.id)?.categoryId}>
                             <div>
                               <p className={styles.meta}>{labels[meta.kind]}</p>
                               <Link className={styles.itemTitle} to={tab === 'in_progress' ? resumeRoute(meta.kind, meta.route) : meta.route}>{meta.title}</Link>
@@ -403,7 +402,7 @@ export function LibraryPage() {
                       {notes.map((note) => {
                         const meta = resolveItemMeta(note.lessonId);
                         return (
-                          <li key={note.id} className={styles.row}>
+                          <li key={note.id} className={styles.row} data-tone={storiesById.get(note.lessonId)?.categoryId}>
                             <div>
                               <p className={styles.meta}>{labels[meta.kind]}</p>
                               <Link className={styles.itemTitle} to={meta.route}>{meta.title}</Link>
@@ -434,7 +433,7 @@ export function LibraryPage() {
                     {collections.map((collection) => (
                       <li key={collection.id} className={styles.row}>
                         <div><strong>{collection.title}</strong>
-                          <p className={styles.meta}>{collection.lessonIds.length} bài · {collection.videoIds.length} video</p>
+                          <p className={styles.meta}>{collection.lessonIds.length} bài, {collection.videoIds.length} video</p>
                         </div>
                       </li>
                     ))}
@@ -472,7 +471,7 @@ export function LibraryPage() {
                         {offlinePacks.map((pack) => (
                           <li key={pack.packId} className={styles.row}>
                             <div><strong>{pack.title}</strong>
-                              <p className={styles.meta}>{Math.round(pack.bytesEstimate / 1024)} KB · {pack.urls.length} tệp</p>
+                              <p className={styles.meta}>{Math.round(pack.bytesEstimate / 1024)} KB, {pack.urls.length} tệp</p>
                               {packAvailability.get(pack.packId) === false && <p className={styles.meta}>Cần tải lại. Hãy mở nội dung khi có mạng để lưu lại.</p>}
                             </div>
                             <button type="button" className="btn btn-sm" onClick={() => void runAction(async () => {
@@ -504,8 +503,8 @@ export function LibraryPage() {
                   <summary>Thống kê đọc</summary>
                   <dl>
                     <dt>Bài khám phá đã đọc</dt><dd>{readCount(currentIndex?.stories)}</dd>
-                    <dt>Kho 1.x · Kiến thức nền</dt><dd>{readCount(lessons)}</dd>
-                    <dt>Kho 1.x · Nếu như</dt><dd>{readCount(whatIf?.articles)}</dd>
+                    <dt>Kho 1.x, Kiến thức nền</dt><dd>{readCount(lessons)}</dd>
+                    <dt>Kho 1.x, Nếu như</dt><dd>{readCount(whatIf?.articles)}</dd>
                     <dt>Lĩnh vực đã khám phá trong kho 1.x</dt><dd>{stats?.exploredDomainCount ?? 0}</dd>
                     <dt>Đã đọc trong tuần</dt><dd>{stats?.readLast7Days ?? 0} bài</dd>
                     <dt>Thời gian đọc chủ động</dt>

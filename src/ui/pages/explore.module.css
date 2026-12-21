@@ -1,0 +1,250 @@
+.page {
+  display: grid;
+  gap: clamp(2.25rem, 1.75rem + 2.2vw, 3.75rem);
+  min-width: 0;
+}
+
+.masthead {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.9rem;
+}
+
+.filters:not([hidden]) {
+  display: grid;
+  gap: 1.35rem;
+  margin-top: -1rem;
+  padding-block: 1.35rem;
+  border-block: 1px solid var(--border-hairline);
+}
+
+.filters fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filters legend {
+  margin-bottom: 0.55rem;
+  padding: 0;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.results {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.count {
+  margin: 0;
+  font-size: var(--text-caption);
+  color: var(--ink-muted);
+}
+
+.resultList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- A shelf: its name on the left, its categories beside it ---------- */
+.group {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+  padding-top: clamp(1.25rem, 2.5vw, 2rem);
+  border-top: 3px solid var(--ink-primary);
+}
+
+.group > header {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+}
+
+.group > header p {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.picture {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  color: var(--ink-primary);
+  font: 600 1.05rem/1.32 var(--font-serif);
+  text-decoration: none;
+}
+
+.picture img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--bg-surface);
+}
+
+.picture:hover span {
+  text-decoration: underline;
+}
+
+.categories,
+.category ul,
+.archive ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem clamp(1.75rem, 3.5vw, 3rem);
+}
+
+.category {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  grid-template-columns: 1.05rem minmax(0, 1fr);
+  column-gap: 1rem;
+}
+
+.category > * {
+  grid-column: 2;
+}
+
+/* The same book that stands on the home page shelf, seen from further away. */
+.category > .spine {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  height: 3.6rem;
+  border-radius: 1px 1px 0 0;
+  background-image: linear-gradient(var(--cloth-line), var(--cloth-line)), linear-gradient(var(--cloth-line), var(--cloth-line));
+  background-position: 0 0.45rem, 0 0.65rem;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+
+.category h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.8rem;
+  margin: 0;
+  font: 600 1.32rem/1.25 var(--font-serif);
+}
+
+.category h3 a {
+  color: var(--tone);
+  text-decoration: none;
+}
+
+.category h3 a:hover {
+  text-decoration: underline;
+}
+
+.category h3 .count {
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+.category p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+}
+
+.category ul {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.15rem;
+}
+
+.category ul a {
+  display: block;
+  padding-block: 0.32rem;
+  color: var(--ink-primary);
+  font-size: 0.95rem;
+  line-height: 1.42;
+  text-decoration-color: var(--border-strong);
+}
+
+.category ul a:hover {
+  text-decoration-color: currentColor;
+}
+
+.archive {
+  display: grid;
+  gap: 0.25rem 2rem;
+}
+
+.archive a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--ink-primary);
+  text-decoration-color: var(--border-strong);
+}
+
+@container app (width < 40em) {
+  .category ul li + li {
+    display: none;
+  }
+}
+
+@container app (min-width: 40em) {
+  /* An odd one out takes the whole row and shows more of itself. */
+  .categories > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .categories > li:last-child:nth-child(odd) .category ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.75rem, 3.5vw, 3rem);
+  }
+
+  .categories,
+  .archive {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resultList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
+}
+
+@container app (40em <= width < 62em) {
+  .group > header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+
+  .group > header h2 {
+    grid-column: 1;
+  }
+
+  .group > header p {
+    grid-column: 1;
+  }
+
+  .picture {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    margin-top: 0;
+  }
+}
+
+@container app (min-width: 62em) {
+  .group {
+    grid-template-columns: minmax(0, 18.5rem) minmax(0, 1fr);
+  }
+}

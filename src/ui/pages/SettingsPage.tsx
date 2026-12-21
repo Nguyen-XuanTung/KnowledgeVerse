@@ -19,6 +19,8 @@ import {
 import {
   exportSyncConflicts, getCloudSyncStatus, runCloudDeltaSync, setCloudSyncEnabled,
 } from '../../infrastructure/syncClient.ts';
+import { usePageTitle } from '../utils/usePageTitle.ts';
+import styles from './settings.module.css';
 
 function downloadJson(data: unknown, filename: string): void {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -43,6 +45,7 @@ interface SettingsPageProps {
 }
 
 export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
+  usePageTitle('Cài đặt');
   const [prefs, setPrefs] = useState(DEFAULT_PREFERENCES);
   const [storagePersisted, setStoragePersisted] = useState<boolean | null>(null);
   const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
@@ -181,8 +184,8 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
   };
 
   return (
-    <div style={{ display: 'grid', gap: '1.25rem' }}>
-      <header className="page-header" style={{ marginBottom: 0 }}>
+    <div className={styles.page}>
+      <header>
         <h1 className="page-title">Cài đặt đọc và sao lưu cá nhân</h1>
         <p className="page-subtitle">
           Hồ sơ đang mở: <strong>{user ? user.username : 'Khách'}</strong>.
@@ -202,9 +205,9 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
         <div className="notice-box" role="status">{statusMsg}</div>
       )}
 
-      <section className="surface-panel" style={{ display: 'grid', gap: '0.85rem' }}>
-        <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Giao diện và đọc bài</h2>
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+      <section className={styles.section}>
+        <h2 className="section-title">Giao diện và đọc bài</h2>
+        <div className="chip-row">
           {(['system', 'light', 'paper', 'dark'] as const).map((t) => (
             <button
               key={t}
@@ -227,8 +230,8 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
         </div>
 
         <div style={{ display: 'grid', gap: '0.6rem' }}>
-          <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>Phông chữ đọc mặc định</div>
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div className={styles.label}>Phông chữ đọc mặc định</div>
+          <div className="chip-row">
             {([
               { id: 'editorial_serif', label: 'Newsreader (Báo chí)' },
               { id: 'book_serif', label: 'Lora (Sách)' },
@@ -251,8 +254,8 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
         </div>
 
         <div style={{ display: 'grid', gap: '0.6rem' }}>
-          <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>Giãn dòng mặc định</div>
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div className={styles.label}>Giãn dòng mặc định</div>
+          <div className="chip-row">
             {([
               { id: 'compact', label: 'Gọn' },
               { id: 'comfortable', label: 'Thoáng' },
@@ -274,11 +277,11 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
           </div>
         </div>
 
-        <div className="notice-box" style={{ fontSize: '0.86rem' }}>
+        <div className="notice-box">
           <strong>Về chế độ Nghe bài viết miễn phí:</strong> Trình đọc giọng nói sử dụng trực tiếp API giọng đọc có sẵn trên trình duyệt và thiết bị (Web Speech API) nên hoàn toàn miễn phí và giữ riêng tư. Một số trình duyệt trên điện thoại (như Safari trên iOS) có thể dừng đọc khi bạn khóa màn hình.
         </div>
 
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}>
+        <label className={styles.check}>
           <input
             type="checkbox"
             checked={(prefs.readerSurface ?? 'default') === 'sepia'}
@@ -292,7 +295,7 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
           <span>Dùng nền đọc dịu mắt (Sepia) khi đọc bài dài</span>
         </label>
 
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}>
+        <label className={styles.check}>
           <input
             type="checkbox"
             checked={Boolean(prefs.autoMarkRead)}
@@ -304,7 +307,7 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
           <span>Tự động đánh dấu đã đọc khi đọc hết bài và dành thời gian đọc thực tế</span>
         </label>
 
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}>
+        <label className={styles.check}>
           <input
             type="checkbox"
             checked={prefs.srsEnabled}
@@ -316,7 +319,7 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
           <span>Hiện nhắc ôn tập câu hỏi tùy chọn (tắt mặc định để đọc thư giãn)</span>
         </label>
 
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px' }}>
+        <label className={styles.check}>
           <input
             type="checkbox"
             checked={Boolean(prefs.hideReadingStats)}
@@ -329,15 +332,15 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
         </label>
       </section>
 
-      <section className="surface-panel" style={{ display: 'grid', gap: '0.85rem' }}>
-        <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Sao lưu và khôi phục</h2>
-        <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>
+      <section className={styles.section}>
+        <h2 className="section-title">Sao lưu và khôi phục</h2>
+        <p>
           Bạn có thể nhập tệp JSON đã xuất từ KnowledgeVerse 2.0 hoặc 3.0. Mở đúng hồ sơ trước khi nhập.
           Chọn hồ sơ Khách nếu chỉ muốn giữ dữ liệu trong trình duyệt mà không dùng tài khoản.
         </p>
 
         {storagePersisted !== null && (
-          <div style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)' }}>
+          <div className={styles.note}>
             Lưu trữ bền vững trình duyệt: {storagePersisted ? 'Đã bật bảo vệ ưu tiên (hạn chế tự xóa bộ nhớ đệm, vẫn nên sao lưu JSON định kỳ).' : 'Hoạt động bình thường trên IndexedDB cục bộ (khuyên dùng sao lưu JSON khi đổi máy).'}
           </div>
         )}
@@ -367,10 +370,10 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
           <button type="button" className="btn btn-primary" onClick={() => void handleExport()}>
             Xuất file sao lưu (.json)
           </button>
-          <label className="btn" style={{ cursor: 'pointer' }}>
+          <label className={`btn ${styles.file}`}>
             <span>Nhập file sao lưu</span>
             <input type="file" accept="application/json,.json" onChange={(e) => void handleImport(e)}
-              disabled={restoring || isReadOnlyProfile()} style={{ display: 'none' }} />
+              disabled={restoring || isReadOnlyProfile()} className="sr-only" />
           </label>
           <button
             type="button"
@@ -435,7 +438,7 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
       </section>
 
       <details
-        className="surface-panel"
+        className={styles.section}
         onToggle={(e) => {
           if ((e.currentTarget as HTMLDetailsElement).open && !cloudBusy) {
             setCloudMessage('');
@@ -443,11 +446,11 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
           }
         }}
       >
-        <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '1rem' }}>
+        <summary>
           Tùy chọn nâng cao: Đồng bộ đám mây giữa nhiều thiết bị
         </summary>
-        <div style={{ display: 'grid', gap: '0.75rem', marginTop: '0.85rem' }}>
-          <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
+        <div className={styles.cloud}>
+          <p>
             Đăng nhập mở một thư viện riêng, không chuyển dữ liệu khách. Đăng xuất cần kết nối mạng
             và không xóa dữ liệu đã lưu của tài khoản.
           </p>
@@ -498,12 +501,12 @@ export function SettingsPage({ onThemePreferenceChange }: SettingsPageProps) {
         </div>
       </details>
 
-      <section className="surface-panel" style={{ fontSize: '0.88rem', color: 'var(--ink-secondary)' }}>
-        <h2 style={{ margin: '0 0 0.4rem 0', fontSize: '1.05rem', color: 'var(--ink-primary)' }}>Quyền riêng tư và bản quyền</h2>
-        <p style={{ margin: '0 0 0.4rem 0' }}>
+      <section className={styles.section}>
+        <h2 className="section-title">Quyền riêng tư và bản quyền</h2>
+        <p>
           KnowledgeVerse không dùng trình theo dõi hành vi bên thứ ba mặc định. Trình phát YouTube chỉ tải khi bạn chủ động bấm xem qua miền tăng cường quyền riêng tư youtube-nocookie.com.
         </p>
-        <p style={{ margin: 0 }}>
+        <p>
           Nội dung giáo dục do KnowledgeVerse biên soạn tách biệt rõ với tư liệu bên thứ ba (Public Domain, CC0, CC BY, CC BY-SA và liên kết/nhúng hợp lệ).
         </p>
       </section>

@@ -120,11 +120,20 @@ export function damerauLevenshtein(a: string, b: string): number {
   return dp[m]![n]!;
 }
 
+/**
+ * A phrase counts only from the start of a word, so "ai" is not found inside "bai" or "trai dat".
+ * Longer phrases may continue ("black holes"); short ones must be the whole word.
+ */
+function mentions(norm: string, phrase: string): boolean {
+  const text = ` ${norm.replace(/[^a-z0-9]+/g, ' ')} `;
+  return text.includes(phrase.length <= 3 ? ` ${phrase} ` : ` ${phrase}`);
+}
+
 export function expandQueryWithSynonyms(rawQuery: string): string[] {
   const norm = stripNaturalQuestionNoise(rawQuery);
   const terms = new Set(tokenizeNormalized(norm));
   for (const group of SYNONYM_GROUPS) {
-    if (group.some((phrase) => norm.includes(phrase))) {
+    if (group.some((phrase) => mentions(norm, phrase))) {
       for (const phrase of group) {
         for (const tok of tokenizeNormalized(phrase)) {
           terms.add(tok);

@@ -1,4 +1,4 @@
-import { ArrowLeft, Bookmark, Check, Download, Headphones } from 'lucide-react';
+import { Bookmark, Check, Download, Headphones } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { anthologyProgress } from '../../domain/reading/anthologyProgress.ts';
@@ -7,6 +7,9 @@ import { audioEngine } from '../../infrastructure/audioEngine.ts';
 import { contentClient, type AnthologyV2WithCover } from '../../infrastructure/contentClient.ts';
 import { kvDb } from '../../infrastructure/db.ts';
 import { downloadAnthologyOffline, isOfflinePackAvailable } from '../../infrastructure/offlineManager.ts';
+import { CoverImage } from '../components/CoverImage.tsx';
+import { PageError, PageLoading } from '../components/PageState.tsx';
+import { usePageTitle } from '../utils/usePageTitle.ts';
 import { AnthologyCover, CoverCredit } from './AnthologyCover.tsx';
 import { useAnthologyIndex } from './useAnthologyIndex.ts';
 import styles from './anthology.module.css';
@@ -71,16 +74,16 @@ function BookActions({ book }: { book: AnthologyV2WithCover }) {
   return (
     <>
       <div className={styles.actions}>
-        <button type="button" className="btn btn-ghost" disabled={!!busy} onClick={() => void run('audio')}>
+        <button type="button" className="btn" disabled={!!busy} onClick={() => void run('audio')}>
           <Headphones size={17} aria-hidden="true" />
           {busy === 'audio' ? 'Đang tải các chương…' : 'Nghe cả tuyển tập'}
         </button>
-        <button type="button" className="btn btn-ghost" disabled={!storageAvailable || !!busy}
+        <button type="button" className="btn" disabled={!storageAvailable || !!busy}
           onClick={() => void run('bookmark')} aria-pressed={bookmarked}>
           <Bookmark size={17} aria-hidden="true" fill={bookmarked ? 'currentColor' : 'none'} />
           {bookmarked ? 'Đã lưu tuyển tập' : 'Lưu tuyển tập'}
         </button>
-        <button type="button" className="btn btn-ghost" disabled={!storageAvailable || !!busy} onClick={() => void run('offline')}>
+        <button type="button" className="btn" disabled={!storageAvailable || !!busy} onClick={() => void run('offline')}>
           {offline === 'saved' ? <Check size={17} aria-hidden="true" /> : <Download size={17} aria-hidden="true" />}
           {busy === 'offline' ? 'Đang tải…' : offline === 'failed' ? 'Tải lại'
             : offline === 'saved' ? 'Đã lưu ngoại tuyến' : 'Lưu ngoại tuyến'}
@@ -96,22 +99,18 @@ export function AnthologyDetailPage() {
   const { index, progress, failed, retry } = useAnthologyIndex();
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [slugOrId]);
 
-  if (failed) {
-    return (
-      <div className="surface-panel">
-        <p role="alert">Chưa tải được mục lục tuyển tập.</p>
-        <button type="button" className="btn" onClick={retry}>Thử lại</button>
-      </div>
-    );
-  }
-  if (!index || !progress) return <div role="status">Đang tải tuyển tập…</div>;
+  const book = index?.anthologies.find((a) => a.slug === slugOrId || a.id === slugOrId);
+  usePageTitle(book?.title);
 
-  const book = index.anthologies.find((a) => a.slug === slugOrId || a.id === slugOrId);
+  if (failed) return <PageError message="Chưa tải được mục lục tuyển tập." onRetry={retry} />;
+  if (!index || !progress) return <PageLoading label="Đang tải tuyển tập..." />;
+
   if (!book) {
     return (
-      <div className="surface-panel">
+      <div className="page-state">
         <h1 className="page-title">Không tìm thấy tuyển tập</h1>
-        <Link to="/anthologies" className="btn">Quay lại Tuyển tập</Link>
+        <p>Đường dẫn này có thể đã gõ nhầm.</p>
+        <Link to="/anthologies" className="btn">Xem các tuyển tập</Link>
       </div>
     );
   }
@@ -125,58 +124,64 @@ export function AnthologyDetailPage() {
 
   return (
     <div className={styles.detail}>
-      <Link to="/anthologies" className={styles.back}>
-        <ArrowLeft size={16} aria-hidden="true" /> Tất cả tuyển tập
-      </Link>
-      <header className={styles.intro}>
-        <AnthologyCover book={book} detail />
-        <div>
-          <h1 className="page-title">{book.title}</h1>
-          <p className={styles.meta}>
-            {completed ? `Đã đọc ${completed}/${chapters.length} chương` : `${chapters.length} chương`} · {book.estimatedMinutes} phút
+      <header className={`full-bleed cloth ${styles.intro}`} data-cloth data-tone={chapters[0]?.categoryId}>
+        <AnthologyCover book={book} detail sizes="(min-width: 48em) 230px, 104px" />
+        <div className={styles.title}>
+          <nav className="crumbs" aria-label="Vị trí"><Link to="/anthologies">Tuyển tập</Link></nav>
+          <h1>{book.title}</h1>
+          <p className="cloth-soft">
+            {chapters.length} chương, {book.estimatedMinutes} phút{completed ? `, đã đọc ${completed}/${chapters.length}` : ''}
           </p>
         </div>
-        <p className={styles.subtitle}>{book.subtitle}</p>
-        {start && (
-          <Link className="btn btn-primary" to={chapterUrl(start.slug, resume)}>
-            {completed === chapters.length ? 'Đọc lại từ đầu'
-              : resume || completed ? `Đọc tiếp chương ${chapterIndex + 1}` : 'Đọc từ chương 1'}
-          </Link>
-        )}
+        <div className={styles.pitch}>
+          <p className="story-dek">{book.subtitle}</p>
+          {start && (
+            <Link className="btn btn-primary" to={chapterUrl(start.slug, resume)}>
+              {completed === chapters.length ? 'Đọc lại từ đầu'
+                : resume || completed ? `Đọc tiếp chương ${chapterIndex + 1}` : 'Đọc từ chương 1'}
+            </Link>
+          )}
+        </div>
       </header>
 
-      <BookActions key={book.id} book={book} />
-      <details className={styles.preface}>
-        <summary>Lời mở đầu</summary>
-        <p>{book.editorialIntro}</p>
-        <CoverCredit book={book} />
-      </details>
+      <div className={styles.body}>
+        <section aria-labelledby="chapter-list">
+          <h2 id="chapter-list" className="section-title">Mục lục</h2>
+          <ol className={styles.contents}>
+            {chapters.map((chapter, i) => {
+              if (!chapter) return <li key={book.storyIds[i]} role="status">Chưa tải được chương {i + 1}.</li>;
+              const status = resolveReadingStatus(progress.get(chapter.id));
+              return (
+                <li key={chapter.id} data-tone={chapter.categoryId} data-read={status === 'read'}>
+                  <Link to={chapterUrl(chapter.slug, status === 'in_progress')}>
+                    <span className={styles.number}><span className="sr-only">Chương </span>{i + 1}</span>
+                    <div>
+                      <h3>{chapter.title}</h3>
+                      <p className={styles.dek}>{chapter.dek}</p>
+                      <p className={styles.meta}>
+                        {chapter.readingMinutes} phút
+                        {status !== 'unread' && (
+                          <span className={styles.progress}>{status === 'read' ? 'Đã đọc' : 'Đang đọc'}</span>
+                        )}
+                      </p>
+                    </div>
+                    {chapter.heroAsset && <CoverImage asset={chapter.heroAsset} sizes="(min-width: 48em) 150px, 84px" />}
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
 
-      <section aria-labelledby="chapter-list">
-        <h2 id="chapter-list" className={styles.heading}>Mục lục</h2>
-        <ol className={styles.contents}>
-          {chapters.map((chapter, i) => {
-            if (!chapter) return <li key={book.storyIds[i]} role="status">Chưa tải được chương {i + 1}.</li>;
-            const status = resolveReadingStatus(progress.get(chapter.id));
-            return (
-              <li key={chapter.id}>
-                <Link to={chapterUrl(chapter.slug, status === 'in_progress')}>
-                  <span className={styles.number}><span className="sr-only">Chương </span>{String(i + 1).padStart(2, '0')}</span>
-                  <div>
-                    <h3>{chapter.title}</h3>
-                    <span className={styles.meta}>
-                      {chapter.readingMinutes} phút
-                      {status !== 'unread' && (
-                        <span className={styles.progress}> · {status === 'read' ? 'Đã đọc' : 'Đang đọc'}</span>
-                      )}
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+        <aside className={styles.about} aria-label="Về tuyển tập này">
+          <BookActions key={book.id} book={book} />
+          <details className={styles.preface} open>
+            <summary>Lời mở đầu</summary>
+            <p>{book.editorialIntro}</p>
+            <CoverCredit book={book} />
+          </details>
+        </aside>
+      </div>
     </div>
   );
 }
