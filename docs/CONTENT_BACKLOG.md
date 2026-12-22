@@ -35,7 +35,6 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 
 | Ý tưởng | Chuyên mục | Trạng thái |
 |---|---|---|
-| Hồ Whillans dưới băng Nam Cực và vi khuẩn sống trong bóng tối | Vũ trụ và sự tồn tại | Đã xác định nguồn chính, chưa viết |
 | Nếu mọi vệ tinh nhân tạo ngừng hoạt động cùng lúc | Nếu như? | Cần lập bảng giả định trước khi viết |
 | Viết lại st-093 về chim choắt mỏ thẳng bay 11 ngày | Những sinh vật kỳ lạ | Cần tìm video nhúng được |
 | Viết lại st-027 về tôm tít | Những sinh vật kỳ lạ | Đã có video đăng ký, cần ảnh có giấy phép |
@@ -294,19 +293,18 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 
 | # | Ý tưởng | Điều bất ngờ | Nguồn nên đọc trước | Gợi ý hình | Định dạng |
 |---:|---|---|---|---|---|
-| 1 | Sự sống trong hồ nước dưới băng Nam Cực | Vi khuẩn ở hồ Whillans sống không cần ánh sáng | Christner và cộng sự 2014, Nature | Ảnh dự án WISSARD, kiểm giấy phép; sơ đồ mặt cắt tự vẽ | Câu chuyện |
-| 2 | Europa có đại dương dưới lớp băng | Tàu Galileo phát hiện qua từ trường cảm ứng | Kivelson và cộng sự 2000, Science; NASA Europa Clipper | Ảnh Europa của tàu Galileo | Câu chuyện |
-| 3 | Vì sao các hành tinh nằm gần như trên một mặt phẳng | Ảnh ALMA chụp đĩa bụi quanh sao HL Tau có những rãnh nơi hành tinh đang hình thành | ESO, thông cáo về HL Tau năm 2014 | Ảnh ALMA của ESO | Đọc nhanh |
-| 4 | Ánh sáng mất bao lâu để thoát khỏi lõi Mặt Trời | Các ước tính đi từ hàng chục nghìn đến hàng trăm nghìn năm | Mitalas và Sills 1992, Astrophysical Journal; NASA | Sơ đồ tự vẽ; liên kết với st-087 | Đọc nhanh |
-| 5 | Các nguyên tố trong cơ thể bạn đến từ đâu | Phần lớn nguyên tố nặng hơn heli được tạo trong các vì sao | Johnson 2019, Science, bảng tuần hoàn nguồn gốc nguyên tố | Sơ đồ bảng tuần hoàn tự vẽ | Câu chuyện |
-| 6 | Mặt Trăng mỗi năm lùi xa thêm 3,8 cm | Đo bằng tia laser bắn tới gương phản xạ do tàu Apollo để lại | NASA; các bài về đo khoảng cách Mặt Trăng bằng laser | Ảnh gương phản xạ Apollo 11 của NASA | Đọc nhanh |
-| 7 | Một thìa sao neutron nặng bao nhiêu | Vật chất ở đó đặc tới mức một thìa nặng hàng tỷ tấn | NASA, trang về sao neutron | Ảnh NASA | Đọc nhanh |
-| 8 | Bụi vũ trụ rơi xuống Trái Đất mỗi năm | Bụi vi thiên thạch thu ở Nam Cực cho ước tính hàng nghìn tấn mỗi năm | Rojas và cộng sự 2021, Earth and Planetary Science Letters | Ảnh hiển vi vi thiên thạch trên Commons | Đọc nhanh |
-| 9 | Vì sao Diêm Vương thành hành tinh lùn | Định nghĩa hành tinh của IAU năm 2006 | IAU, Nghị quyết B5 năm 2006 | Ảnh Diêm Vương của tàu New Horizons | Câu chuyện |
-| 10 | Bức ảnh hố đen đầu tiên | Hố đen M87* nặng khoảng 6,5 tỷ lần Mặt Trời | Hợp tác EHT 2019; ESO | Ảnh EHT | Câu chuyện |
-| 11 | Bầu trời trông thế nào nếu mắt thấy sóng vô tuyến | Dải Ngân Hà sáng rực và có những nguồn không thấy bằng mắt | NRAO | Ảnh NRAO, kiểm giấy phép | Đọc nhanh |
-| 12 | Sao chổi Halley và lời tiên đoán | Halley đoán sao chổi quay lại năm 1758 nhưng không sống tới lúc đó | Royal Society; Royal Museums Greenwich | Tranh cổ trên Commons | Câu chuyện |
-| 13 | Thiên thạch đến từ Sao Hỏa | Có những hòn đá nhặt ở Nam Cực vốn bị bắn ra từ Sao Hỏa | NASA, trang về thiên thạch Sao Hỏa | Ảnh thiên thạch ALH84001 của NASA | Câu chuyện |
+| 1 | Europa có đại dương dưới lớp băng | Tàu Galileo phát hiện qua từ trường cảm ứng | Kivelson và cộng sự 2000, Science; NASA Europa Clipper | Ảnh Europa của tàu Galileo | Câu chuyện |
+| 2 | Vì sao các hành tinh nằm gần như trên một mặt phẳng | Ảnh ALMA chụp đĩa bụi quanh sao HL Tau có những rãnh nơi hành tinh đang hình thành | ESO, thông cáo về HL Tau năm 2014 | Ảnh ALMA của ESO | Đọc nhanh |
+| 3 | Ánh sáng mất bao lâu để thoát khỏi lõi Mặt Trời | Các ước tính đi từ hàng chục nghìn đến hàng trăm nghìn năm | Mitalas và Sills 1992, Astrophysical Journal; NASA | Sơ đồ tự vẽ; liên kết với st-087 | Đọc nhanh |
+| 4 | Các nguyên tố trong cơ thể bạn đến từ đâu | Phần lớn nguyên tố nặng hơn heli được tạo trong các vì sao | Johnson 2019, Science, bảng tuần hoàn nguồn gốc nguyên tố | Sơ đồ bảng tuần hoàn tự vẽ | Câu chuyện |
+| 5 | Mặt Trăng mỗi năm lùi xa thêm 3,8 cm | Đo bằng tia laser bắn tới gương phản xạ do tàu Apollo để lại | NASA; các bài về đo khoảng cách Mặt Trăng bằng laser | Ảnh gương phản xạ Apollo 11 của NASA | Đọc nhanh |
+| 6 | Một thìa sao neutron nặng bao nhiêu | Vật chất ở đó đặc tới mức một thìa nặng hàng tỷ tấn | NASA, trang về sao neutron | Ảnh NASA | Đọc nhanh |
+| 7 | Bụi vũ trụ rơi xuống Trái Đất mỗi năm | Bụi vi thiên thạch thu ở Nam Cực cho ước tính hàng nghìn tấn mỗi năm | Rojas và cộng sự 2021, Earth and Planetary Science Letters | Ảnh hiển vi vi thiên thạch trên Commons | Đọc nhanh |
+| 8 | Vì sao Diêm Vương thành hành tinh lùn | Định nghĩa hành tinh của IAU năm 2006 | IAU, Nghị quyết B5 năm 2006 | Ảnh Diêm Vương của tàu New Horizons | Câu chuyện |
+| 9 | Bức ảnh hố đen đầu tiên | Hố đen M87* nặng khoảng 6,5 tỷ lần Mặt Trời | Hợp tác EHT 2019; ESO | Ảnh EHT | Câu chuyện |
+| 10 | Bầu trời trông thế nào nếu mắt thấy sóng vô tuyến | Dải Ngân Hà sáng rực và có những nguồn không thấy bằng mắt | NRAO | Ảnh NRAO, kiểm giấy phép | Đọc nhanh |
+| 11 | Sao chổi Halley và lời tiên đoán | Halley đoán sao chổi quay lại năm 1758 nhưng không sống tới lúc đó | Royal Society; Royal Museums Greenwich | Tranh cổ trên Commons | Câu chuyện |
+| 12 | Thiên thạch đến từ Sao Hỏa | Có những hòn đá nhặt ở Nam Cực vốn bị bắn ra từ Sao Hỏa | NASA, trang về thiên thạch Sao Hỏa | Ảnh thiên thạch ALH84001 của NASA | Câu chuyện |
 
 ## Những thứ bình thường không hề bình thường
 
@@ -338,3 +336,4 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | Ngày nước Mỹ có hai buổi trưa | st-009 | 2026-12-22 |
 | Những cục vôi trắng trong bê tông La Mã (bài mới) | st-125 | 2026-12-22 |
 | Hai phần ba nơ-ron của bạch tuộc nằm trong tám cánh tay (bài mới) | st-126 | 2026-12-22 |
+| Dưới 800 mét băng Nam Cực có một cái hồ, và nước hồ có sự sống (bài mới) | st-127 | 2026-12-22 |
