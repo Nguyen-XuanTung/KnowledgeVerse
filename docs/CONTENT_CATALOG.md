@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 53 bài đạt chuẩn 3.0.
-- Giữ nguyên: 53 bài.
+- Bài đã xuất bản: 127, trong đó 54 bài đạt chuẩn 3.0.
+- Giữ nguyên: 54 bài.
 - Biên tập lại: 23 bài.
-- Viết lại toàn diện: 51 bài.
+- Viết lại toàn diện: 50 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 48. Bài có ít nhất một nguồn tổng quát: 37.
+- Bài chưa có ảnh nào: 47. Bài có ít nhất một nguồn tổng quát: 36.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -113,7 +113,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-069 | Tai nạn đổ hỗn hợp cao su lên bếp lò nóng mở đường cho toàn bộ ngành lốp xe hơi | Những phát minh tình cờ | Câu chuyện | 725 | 0 | 0 | 2 | Viết lại toàn diện | 725 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-070 | Tiếng ồn mà lau sạch phân chim cũng không hết | Những phát minh tình cờ | Câu chuyện | 1.591 | 6 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-071 | Con tàu Theseus: Thay sạch từng tấm ván gỗ cũ theo năm tháng, liệu đó còn là con tàu ban đầu? | Những nghịch lý kỳ lạ | Câu chuyện | 735 | 0 | 0 | 2 | Viết lại toàn diện | 735 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
-| st-072 | Nghịch lý Simpson: Khi từng nhóm riêng đều tăng tỷ lệ thắng, gộp chung cả bảng lại thành thua? | Những nghịch lý kỳ lạ | Câu chuyện | 741 | 0 | 0 | 2 | Viết lại toàn diện | 741 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-072 | Berkeley có thiên vị nam giới không? Nghịch lý Simpson trong bảng tuyển sinh năm 1973 | Những nghịch lý kỳ lạ | Câu chuyện | 2.129 | 8 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-073 | Nghịch lý tiết kiệm: Khi mọi người cùng thắt lưng buộc bụng, cả xã hội lại nghèo đi? | Những nghịch lý kỳ lạ | Câu chuyện | 628 | 0 | 0 | 2 | Viết lại toàn diện | 628 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-074 | Nghịch lý lựa chọn: Tại sao một kệ hàng có 24 loại mứt lại bán được ít hơn kệ chỉ bày 6 loại? | Những nghịch lý kỳ lạ | Câu chuyện | 669 | 0 | 0 | 3 | Viết lại toàn diện | 669 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-075 | Nghịch lý Braess: Vì sao mở thêm đường tắt đôi khi khiến cả thành phố tắc nặng hơn? | Những nghịch lý kỳ lạ | Câu chuyện | 686 | 0 | 0 | 2 | Viết lại toàn diện | 686 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
