@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 29 bài đạt chuẩn 3.0.
-- Giữ nguyên: 29 bài.
+- Bài đã xuất bản: 127, trong đó 33 bài đạt chuẩn 3.0.
+- Giữ nguyên: 33 bài.
 - Biên tập lại: 24 bài.
 - Viết lại toàn diện: 56 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
-- Cần xác minh: 15 bài.
+- Cần xác minh: 11 bài.
 - Trùng lặp hoặc giá trị thấp: 3 bài.
-- Bài chưa có ảnh nào: 65. Bài có ít nhất một nguồn tổng quát: 47.
+- Bài chưa có ảnh nào: 61. Bài có ít nhất một nguồn tổng quát: 45.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -60,9 +60,9 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-016 | Ý thức thực sự là gì và làm sao tín hiệu điện tạo ra cảm giác "tôi đang sống"? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.037 | 1 | 0 | 2 | Biên tập lại | 1037 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-017 | Vật chất tối chiếm tới 85% vật chất vũ trụ thực sự là thứ gì? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.022 | 1 | 0 | 3 | Biên tập lại | 1022 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-018 | Thanh kẹo sô-cô-la chảy mềm trong túi áo kỹ sư radar và chiếc lò vi sóng đầu tiên | Những phát minh tình cờ | Câu chuyện | 626 | 0 | 0 | 2 | Cần xác minh | Các giai thoại thanh kẹo, bỏng ngô và quả trứng quanh phát minh lò vi sóng cần đối chiếu nguồn gốc. |
-| st-019 | Đĩa petri nấm mốc bị quên bên cửa sổ và câu chuyện thật sau kháng sinh Penicillin | Những phát minh tình cờ | Câu chuyện | 678 | 0 | 0 | 2 | Cần xác minh | Chuyện Fleming để cửa sổ mở khi phát hiện penicillin là tình tiết bị tranh cãi; cần kể như giai thoại. |
+| st-019 | Đĩa nấm mốc của Fleming phải chờ mười hai năm mới thành thuốc | Những phát minh tình cờ | Câu chuyện | 1.876 | 7 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-020 | Nghịch lý sinh nhật: Tại sao chỉ cần 23 người là xác suất trùng ngày sinh đã quá nửa? | Những nghịch lý kỳ lạ | Câu chuyện | 615 | 1 | 0 | 2 | Biên tập lại | 615 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
-| st-021 | Bài toán Monty Hall: Vì sao đổi cánh cửa lại tăng gấp đôi cơ hội thắng? | Những nghịch lý kỳ lạ | Câu chuyện | 603 | 0 | 0 | 2 | Cần xác minh | Câu "hàng nghìn tiến sĩ toán học" phóng đại; theo các bản tường thuật, khoảng 1.000 lá thư có ký tên tiến sĩ trong gần 10.000 lá. |
+| st-021 | Bài toán ba cánh cửa từng khiến gần một nghìn tiến sĩ viết thư bắt lỗi | Những nghịch lý kỳ lạ | Câu chuyện | 1.592 | 5 | 1 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-022 | Tại sao chính phủ không in thêm thật nhiều tiền giấy để chia cho mọi người đều giàu? | Tiền bạc và cuộc sống | Câu chuyện | 623 | 1 | 0 | 3 | Biên tập lại | 623 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-023 | Lãi kép thực chất vận hành thế nào mà biến một khoản nhỏ đều đặn thành gia tài? | Tiền bạc và cuộc sống | Câu chuyện | 634 | 0 | 0 | 2 | Viết lại toàn diện | 634 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-024 | Trí tuệ nhân tạo hiện tại đã làm được gì xuất sắc và đâu là điểm mù lớn nhất? | Tương lai của chúng ta | Khám phá sâu | 959 | 1 | 0 | 3 | Cần xác minh | Chủ đề AI thay đổi nhanh; số liệu và mốc thời gian cần cập nhật trước khi biên tập lại. |
@@ -77,7 +77,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-033 | Nếu mọi người đều có trí nhớ hoàn hảo không quên gì? | Nếu như? | Câu chuyện | 700 | 0 | 0 | 3 | Viết lại toàn diện | 700 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-034 | Nếu Internet biến mất hoàn toàn trong một tuần? | Nếu như? | Khám phá sâu | 1.057 | 1 | 0 | 4 | Biên tập lại | 1057 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-035 | Nếu bạn nhảy vào một đường hầm xuyên thẳng qua tâm Trái Đất? | Nếu như? | Câu chuyện | 694 | 1 | 0 | 3 | Biên tập lại | 694 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
-| st-036 | Tại sao có những mùi hương lập tức kéo ta về ký ức tuổi thơ? | Tại sao lại thế? | Câu chuyện | 667 | 0 | 0 | 3 | Cần xác minh | Cách nói "khứu giác đi thẳng vào não, bỏ qua đồi thị" đơn giản hóa quá mức. |
+| st-036 | Chiếc bánh madeleine của Proust và vì sao mùi hương kéo ta về tuổi thơ | Tại sao lại thế? | Câu chuyện | 1.288 | 5 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-037 | Tại sao tiếng mưa rơi lại khiến nhiều người cảm thấy dễ ngủ hơn? | Tại sao lại thế? | Đọc nhanh | 247 | 0 | 0 | 3 | Cần xác minh | Bằng chứng về tác dụng của tiếng ồn hồng với giấc ngủ còn yếu; cần hạ mức chắc chắn. |
 | st-038 | Tại sao quãng đường đi chơi xa luôn có cảm giác lâu hơn lúc quay về? | Tại sao lại thế? | Câu chuyện | 636 | 0 | 0 | 3 | Viết lại toàn diện | 636 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-039 | Tại sao bầu trời ban ngày có màu xanh còn hoàng hôn lại hóa đỏ cam? | Tại sao lại thế? | Câu chuyện | 577 | 2 | 0 | 3 | Biên tập lại | 577 từ, dưới mức 1.000 từ; đã có 2 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
@@ -144,7 +144,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-100 | Nếu rơi về phía hố đen, hiện tượng 'kéo sợi mì Ý' xảy ra theo cơ chế nào? | Vũ trụ và sự tồn tại | Khám phá sâu | 1.066 | 1 | 0 | 3 | Biên tập lại | 1066 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-101 | Tại sao hầu hết thang máy nhà cao tầng đều gắn một tấm gương lớn? | Những thứ bình thường không hề bình thường | Câu chuyện | 710 | 0 | 0 | 2 | Cần xác minh | Các khẳng định về gương trong thang máy thiếu nguồn; luật ADA của Mỹ không bắt buộc lắp gương. |
 | st-102 | Điều gì thực sự tạo nên mùi thơm khó cưỡng của ổ bánh mì mới nướng? | Những thứ bình thường không hề bình thường | Câu chuyện | 635 | 0 | 0 | 2 | Viết lại toàn diện | 635 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
-| st-103 | Tại sao trên bàn phím lại có hai vạch gờ nhỏ nhô lên dưới phím F và J? | Những thứ bình thường không hề bình thường | Đọc nhanh | 322 | 0 | 0 | 2 | Cần xác minh | Khẳng định về bằng sáng chế của June Botich cần đối chiếu với hồ sơ sáng chế gốc. |
+| st-103 | Hai vạch gờ trên phím F và J, và bằng sáng chế bị dẫn sai | Những thứ bình thường không hề bình thường | Đọc nhanh | 593 | 4 | 0 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-104 | Hai lỗ nhỏ cứu mạng và tránh bỏng trên nắp bút bi và cốc cà phê hoạt động ra sao? | Những thứ bình thường không hề bình thường | Đọc nhanh | 272 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 272 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-105 | Tại sao giấy viết tiêu chuẩn khắp thế giới mang tên A4 có tỷ lệ 1 chia căn 2? | Những thứ bình thường không hề bình thường | Câu chuyện | 739 | 0 | 0 | 2 | Viết lại toàn diện | 739 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-106 | Sự sống dưới đáy vực Mariana | Những sinh vật kỳ lạ | Khám phá sâu | 2.540 | 9 | 1 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |

@@ -2,16 +2,16 @@
 
 Số liệu tổng hợp trực tiếp từ `scripts/lib/corpusStats.ts` và kiểm đối chiếu với tệp trên đĩa `public/media/`.
 
-- Tổng tài nguyên hình ảnh duy nhất đã xuất bản: 608 (308 nền + 300 mới cho What If?; tái sử dụng từ kho nền: 152; trên đĩa: 193 tệp raster trong `photos/`, 415 tệp SVG)
-- Ảnh tư liệu / khoa học / lịch sử / giải phẫu thực tế (raster): 180
+- Tổng tài nguyên hình ảnh duy nhất đã xuất bản: 629 (329 nền + 300 mới cho What If?; tái sử dụng từ kho nền: 152; trên đĩa: 210 tệp raster trong `photos/`, 419 tệp SVG)
+- Ảnh tư liệu / khoa học / lịch sử / giải phẫu thực tế (raster): 197
 - Sơ đồ minh họa dạng ảnh raster (`diagram_raster`): 13
-- Sơ đồ vector SVG biên soạn nguyên bản: 415
-- Tài nguyên hình ảnh đã kiểm định ngữ nghĩa khớp bài học (`verified_semantic`): 608 / 608
+- Sơ đồ vector SVG biên soạn nguyên bản: 419
+- Tài nguyên hình ảnh đã kiểm định ngữ nghĩa khớp bài học (`verified_semantic`): 629 / 629
 - Tổng lượt gắn kết hình ảnh trong các bài học: 5918
-- Tổng số video trong danh mục kiểm định: 634 (hoạt động: 634, gồm 229 nền và 405 bổ sung cho What If?)
-- Phân bố ngôn ngữ video hoạt động: Tiếng Việt 25, Tiếng Anh 609
-- Hỗ trợ nhúng `youtube-nocookie`: 634 (chỉ mở liên kết ngoài: 0; phụ đề gốc đã xác minh: 175)
+- Tổng số video trong danh mục kiểm định: 636 (hoạt động: 636, gồm 231 nền và 405 bổ sung cho What If?)
+- Phân bố ngôn ngữ video hoạt động: Tiếng Việt 25, Tiếng Anh 611
+- Hỗ trợ nhúng `youtube-nocookie`: 636 (chỉ mở liên kết ngoài: 0; phụ đề gốc đã xác minh: 175)
 - Video có phụ đề tiếng Việt do tác giả cung cấp (`manual_vi`): 175
 - Video có phụ đề tiếng Việt tự động nhận dạng giọng nói (`auto_vi`): 25
 - Video chỉ hỗ trợ dịch máy từ phụ đề gốc (`auto_translate_only`): 426
-- Video chưa có phụ đề tiếng Việt (`none`): 8
+- Video chưa có phụ đề tiếng Việt (`none`): 10
