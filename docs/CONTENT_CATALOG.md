@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 44 bài đạt chuẩn 3.0.
-- Giữ nguyên: 44 bài.
+- Bài đã xuất bản: 127, trong đó 45 bài đạt chuẩn 3.0.
+- Giữ nguyên: 45 bài.
 - Biên tập lại: 24 bài.
 - Viết lại toàn diện: 56 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
-- Trùng lặp hoặc giá trị thấp: 3 bài.
-- Bài chưa có ảnh nào: 53. Bài có ít nhất một nguồn tổng quát: 40.
+- Trùng lặp hoặc giá trị thấp: 2 bài.
+- Bài chưa có ảnh nào: 53. Bài có ít nhất một nguồn tổng quát: 39.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -121,7 +121,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-077 | Món không ai mua trên bảng giá: hiệu ứng chim mồi mạnh tới đâu ngoài đời? | Tiền bạc và cuộc sống | Câu chuyện | 1.538 | 6 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-078 | Ngân hàng sống bằng gì khi cho phép chuyển khoản miễn phí không thu một đồng nào? | Tiền bạc và cuộc sống | Câu chuyện | 661 | 1 | 0 | 2 | Trùng lặp hoặc giá trị thấp | Chồng lấn với st-041 (tiền trong ngân hàng nằm ở đâu); nên giữ một bài cơ chế và một bài mô hình kinh doanh tách bạch. |
 | st-079 | Bảo hiểm nhân thọ hay bảo hiểm y tế lấy tiền đâu chi trả cho những ca bệnh hàng tỷ đồng? | Tiền bạc và cuộc sống | Câu chuyện | 731 | 0 | 0 | 2 | Viết lại toàn diện | 731 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
-| st-080 | Vì sao tờ tiền giấy hay polymer gần như vô giá trị vật chất lại đổi được bao hàng hóa? | Tiền bạc và cuộc sống | Đọc nhanh | 329 | 1 | 0 | 3 | Trùng lặp hoặc giá trị thấp | Bài 329 từ chồng lấn st-045 (nguồn gốc tiền); nên gộp làm một mục trong st-045. |
+| st-080 | Tờ tiền polymer gần như vô giá trị vật chất, vì sao phải chống giả kỹ đến vậy? | Tiền bạc và cuộc sống | Đọc nhanh | 896 | 4 | 0 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-081 | Nhiệt hạch đã đánh lửa mười hai lần ở Mỹ, vậy bao giờ mới có điện? | Tương lai của chúng ta | Câu chuyện | 1.135 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-082 | Pin thể rắn: xe chạy thử được 1.205 km, vậy bao giờ đến lượt xe bán ở đại lý? | Tương lai của chúng ta | Câu chuyện | 1.322 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-083 | Khi robot hình người vào nhà máy thật, việc gì dễ và việc gì vẫn khó? | Tương lai của chúng ta | Câu chuyện | 1.154 | 6 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
