@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 45 bài đạt chuẩn 3.0.
-- Giữ nguyên: 45 bài.
+- Bài đã xuất bản: 127, trong đó 46 bài đạt chuẩn 3.0.
+- Giữ nguyên: 46 bài.
 - Biên tập lại: 24 bài.
 - Viết lại toàn diện: 56 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
-- Trùng lặp hoặc giá trị thấp: 2 bài.
-- Bài chưa có ảnh nào: 53. Bài có ít nhất một nguồn tổng quát: 39.
+- Trùng lặp hoặc giá trị thấp: 1 bài.
+- Bài chưa có ảnh nào: 52. Bài có ít nhất một nguồn tổng quát: 39.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -117,7 +117,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-073 | Nghịch lý tiết kiệm: Khi mọi người cùng thắt lưng buộc bụng, cả xã hội lại nghèo đi? | Những nghịch lý kỳ lạ | Câu chuyện | 628 | 0 | 0 | 2 | Viết lại toàn diện | 628 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-074 | Nghịch lý lựa chọn: Tại sao một kệ hàng có 24 loại mứt lại bán được ít hơn kệ chỉ bày 6 loại? | Những nghịch lý kỳ lạ | Câu chuyện | 669 | 0 | 0 | 3 | Viết lại toàn diện | 669 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-075 | Nghịch lý Braess: Vì sao mở thêm đường tắt đôi khi khiến cả thành phố tắc nặng hơn? | Những nghịch lý kỳ lạ | Câu chuyện | 686 | 0 | 0 | 2 | Viết lại toàn diện | 686 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
-| st-076 | Vì sao cùng một tờ 100.000 đồng bạn tiêu hôm nay sau 15 năm nữa lại mua được ít phở hơn? | Tiền bạc và cuộc sống | Câu chuyện | 697 | 0 | 0 | 3 | Trùng lặp hoặc giá trị thấp | Trùng chủ đề lạm phát với st-022; nên gộp hoặc đổi sang góc giá một bát phở qua các năm có số liệu thật. |
+| st-076 | Tờ 100.000 đồng sau 15 năm chỉ còn khoảng nửa sức mua: ai đo, và giá tô phở được tính vào thế nào? | Tiền bạc và cuộc sống | Câu chuyện | 1.718 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-077 | Món không ai mua trên bảng giá: hiệu ứng chim mồi mạnh tới đâu ngoài đời? | Tiền bạc và cuộc sống | Câu chuyện | 1.538 | 6 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-078 | Ngân hàng sống bằng gì khi cho phép chuyển khoản miễn phí không thu một đồng nào? | Tiền bạc và cuộc sống | Câu chuyện | 661 | 1 | 0 | 2 | Trùng lặp hoặc giá trị thấp | Chồng lấn với st-041 (tiền trong ngân hàng nằm ở đâu); nên giữ một bài cơ chế và một bài mô hình kinh doanh tách bạch. |
 | st-079 | Bảo hiểm nhân thọ hay bảo hiểm y tế lấy tiền đâu chi trả cho những ca bệnh hàng tỷ đồng? | Tiền bạc và cuộc sống | Câu chuyện | 731 | 0 | 0 | 2 | Viết lại toàn diện | 731 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
