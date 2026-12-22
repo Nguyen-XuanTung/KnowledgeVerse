@@ -21,12 +21,12 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 43 bài đạt chuẩn 3.0.
-- Giữ nguyên: 43 bài.
+- Bài đã xuất bản: 127, trong đó 44 bài đạt chuẩn 3.0.
+- Giữ nguyên: 44 bài.
 - Biên tập lại: 24 bài.
 - Viết lại toàn diện: 56 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
-- Cần xác minh: 1 bài.
+- Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 3 bài.
 - Bài chưa có ảnh nào: 53. Bài có ít nhất một nguồn tổng quát: 40.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
@@ -65,7 +65,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-021 | Bài toán ba cánh cửa từng khiến gần một nghìn tiến sĩ viết thư bắt lỗi | Những nghịch lý kỳ lạ | Câu chuyện | 1.592 | 5 | 1 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-022 | Tại sao chính phủ không in thêm thật nhiều tiền giấy để chia cho mọi người đều giàu? | Tiền bạc và cuộc sống | Câu chuyện | 623 | 1 | 0 | 3 | Biên tập lại | 623 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-023 | Lãi kép thực chất vận hành thế nào mà biến một khoản nhỏ đều đặn thành gia tài? | Tiền bạc và cuộc sống | Câu chuyện | 634 | 0 | 0 | 2 | Viết lại toàn diện | 634 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
-| st-024 | Trí tuệ nhân tạo hiện tại đã làm được gì xuất sắc và đâu là điểm mù lớn nhất? | Tương lai của chúng ta | Khám phá sâu | 959 | 1 | 0 | 3 | Cần xác minh | Chủ đề AI thay đổi nhanh; số liệu và mốc thời gian cần cập nhật trước khi biên tập lại. |
+| st-024 | Trí tuệ nhân tạo giỏi đến đâu, và vì sao vẫn bịa ra được cả một bản án? | Tương lai của chúng ta | Khám phá sâu | 3.359 | 10 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-025 | Trên màn hình điện thoại bạn đang cầm lúc này có hệ sinh thái vi sinh vật nào? | Thế giới vô hình | Câu chuyện | 576 | 0 | 0 | 2 | Viết lại toàn diện | 576 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-026 | Đại dương tạo ra bao nhiêu oxy? | Thế giới vô hình | Đọc nhanh | 232 | 1 | 0 | 2 | Viết lại toàn diện | Chỉ 232 từ, quá mỏng so với chuẩn 3.0; 1 hình. |
 | st-027 | Loài tôm tít tung cú đấm gia tốc ngang viên đạn và tạo tia chớp dưới nước? | Những sinh vật kỳ lạ | Câu chuyện | 597 | 0 | 0 | 2 | Viết lại toàn diện | 597 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
