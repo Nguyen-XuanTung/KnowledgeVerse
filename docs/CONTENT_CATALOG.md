@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 49 bài đạt chuẩn 3.0.
-- Giữ nguyên: 49 bài.
+- Bài đã xuất bản: 127, trong đó 50 bài đạt chuẩn 3.0.
+- Giữ nguyên: 50 bài.
 - Biên tập lại: 24 bài.
-- Viết lại toàn diện: 54 bài.
+- Viết lại toàn diện: 53 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 51. Bài có ít nhất một nguồn tổng quát: 38.
+- Bài chưa có ảnh nào: 50. Bài có ít nhất một nguồn tổng quát: 38.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -106,7 +106,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-062 | Nếu vũ trụ rộng lớn đến thế, tại sao ta vẫn chưa thấy dấu vết của nền văn minh ngoài Trái Đất? | Những câu hỏi chưa có lời giải | Câu chuyện | 716 | 0 | 0 | 3 | Viết lại toàn diện | 716 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-063 | Vũ trụ của chúng ta kéo dài vô tận hay khép kín như một mặt cầu ba chiều hữu hạn? | Những câu hỏi chưa có lời giải | Câu chuyện | 746 | 0 | 0 | 3 | Viết lại toàn diện | 746 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-064 | Giấc mơ xuất hiện để làm gì: dọn dẹp ký ức, tập dượt hiểm họa hay sản phẩm phụ của não? | Những câu hỏi chưa có lời giải | Câu chuyện | 701 | 1 | 0 | 2 | Biên tập lại | 701 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
-| st-065 | Tại sao vũ trụ sau Big Bang lại dư vật chất mà không bị phản vật chất hủy diệt hết? | Những câu hỏi chưa có lời giải | Câu chuyện | 746 | 0 | 0 | 2 | Viết lại toàn diện | 746 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
+| st-065 | Phản vật chất đã đi đâu? Từ tấm ảnh năm 1932 đến phát hiện của CERN năm 2025 | Những câu hỏi chưa có lời giải | Câu chuyện | 2.552 | 6 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-066 | Thử nghiệm chế tạo keo siêu dính thất bại và sự ra đời của tờ giấy nhớ Post-it | Những phát minh tình cờ | Câu chuyện | 648 | 0 | 0 | 2 | Viết lại toàn diện | 648 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-067 | Chuyến đi dạo cùng chú chó trên núi và những hạt gai móc sinh ra khóa dán Velcro | Những phát minh tình cờ | Câu chuyện | 635 | 0 | 0 | 2 | Viết lại toàn diện | 635 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-068 | Bàn tay đeo nhẫn và cơn sốt tia X năm 1896 | Những phát minh tình cờ | Câu chuyện | 1.877 | 6 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
