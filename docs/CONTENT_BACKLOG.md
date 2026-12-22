@@ -35,7 +35,6 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 
 | Ý tưởng | Chuyên mục | Trạng thái |
 |---|---|---|
-| Tám cánh tay của bạch tuộc tự nghĩ | Những sinh vật kỳ lạ | Đã xác định nguồn chính, chưa viết |
 | Hồ Whillans dưới băng Nam Cực và vi khuẩn sống trong bóng tối | Vũ trụ và sự tồn tại | Đã xác định nguồn chính, chưa viết |
 | Nếu mọi vệ tinh nhân tạo ngừng hoạt động cùng lúc | Nếu như? | Cần lập bảng giả định trước khi viết |
 | Viết lại st-093 về chim choắt mỏ thẳng bay 11 ngày | Những sinh vật kỳ lạ | Cần tìm video nhúng được |
@@ -278,19 +277,18 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 
 | # | Ý tưởng | Điều bất ngờ | Nguồn nên đọc trước | Gợi ý hình | Định dạng |
 |---:|---|---|---|---|---|
-| 1 | Tám cánh tay của bạch tuộc tự nghĩ | Phần lớn nơ-ron của bạch tuộc nằm ở các cánh tay | Hochner 2012, Current Biology; Smithsonian Ocean | Ảnh bạch tuộc của NOAA | Câu chuyện |
-| 2 | Cá ngựa đực mang thai | Con đực có túi ấp và nuôi phôi | Stölting và Wilson 2007, BioEssays | Ảnh Commons | Đọc nhanh |
-| 3 | Nhện sống trong chuông khí dưới nước | Chuông khí còn hút thêm oxy từ nước như một lá mang | Seymour và Hetz 2011, Journal of Experimental Biology | Ảnh Commons | Đọc nhanh |
-| 4 | Cá cần câu đực hòa vào thân con cái | Hệ miễn dịch của loài này khác thường để không đào thải bạn đời | Swann và cộng sự 2020, Science | Ảnh mẫu vật bảo tàng trên Commons | Câu chuyện |
-| 5 | Chim cánh cụt hoàng đế lặn sâu hơn 500 m | Chúng nín thở lâu hơn nhiều so với dự đoán từ kích thước | Các nghiên cứu của Gerald Kooyman | Ảnh Commons | Đọc nhanh |
-| 6 | Cây bẫy ruồi biết đếm | Bẫy chỉ khép khi lông cảm giác bị chạm hai lần | Böhm và cộng sự 2016, Current Biology | Ảnh Commons | Đọc nhanh |
-| 7 | Lần đầu chụp được mực ống khổng lồ còn sống ngoài biển | Năm 2004 một nhóm Nhật Bản chụp được nó ở độ sâu gần 900 m | Kubodera và Mori 2005, Proceedings of the Royal Society B | Ảnh Commons, kiểm giấy phép | Câu chuyện |
-| 8 | Lươn điện nhảy lên khỏi mặt nước để chích | Nhảy lên giúp dòng điện đi thẳng vào kẻ đe dọa | Catania 2016, PNAS | Ảnh Commons | Đọc nhanh |
-| 9 | Sóc đất Bắc Cực ngủ đông dưới 0 độ C | Thân nhiệt hạ xuống khoảng âm 3 độ C mà máu không đóng băng | Barnes 1989, Science | Ảnh của Cơ quan Cá và Động vật hoang dã Mỹ | Đọc nhanh |
-| 10 | Đàn chim sáo bay như một đám mây | Mỗi con chỉ theo dõi khoảng bảy con gần nhất | Ballerini và cộng sự 2008, PNAS | Ảnh Commons có giấy phép CC | Câu chuyện |
-| 11 | Cá chình châu Âu bơi tới biển Sargasso để đẻ | Năm 2022 lần đầu có cá chình được theo dõi tới tận vùng đẻ | Wright và cộng sự 2022, Scientific Reports | Bản đồ hành trình tự vẽ | Câu chuyện |
-| 12 | Ốc chân vảy sắt ở miệng phun thủy nhiệt | Chân ốc phủ vảy sắt sunfua | Chen và cộng sự 2015, Journal of Molluscan Studies | Ảnh Commons có giấy phép CC | Đọc nhanh |
-| 13 | Rùa biển định hướng nhờ từ trường | Rùa con đọc được "bản đồ từ" để tìm đường | Các nghiên cứu của Lohmann, Đại học North Carolina | Ảnh NOAA | Câu chuyện |
+| 1 | Cá ngựa đực mang thai | Con đực có túi ấp và nuôi phôi | Stölting và Wilson 2007, BioEssays | Ảnh Commons | Đọc nhanh |
+| 2 | Nhện sống trong chuông khí dưới nước | Chuông khí còn hút thêm oxy từ nước như một lá mang | Seymour và Hetz 2011, Journal of Experimental Biology | Ảnh Commons | Đọc nhanh |
+| 3 | Cá cần câu đực hòa vào thân con cái | Hệ miễn dịch của loài này khác thường để không đào thải bạn đời | Swann và cộng sự 2020, Science | Ảnh mẫu vật bảo tàng trên Commons | Câu chuyện |
+| 4 | Chim cánh cụt hoàng đế lặn sâu hơn 500 m | Chúng nín thở lâu hơn nhiều so với dự đoán từ kích thước | Các nghiên cứu của Gerald Kooyman | Ảnh Commons | Đọc nhanh |
+| 5 | Cây bẫy ruồi biết đếm | Bẫy chỉ khép khi lông cảm giác bị chạm hai lần | Böhm và cộng sự 2016, Current Biology | Ảnh Commons | Đọc nhanh |
+| 6 | Lần đầu chụp được mực ống khổng lồ còn sống ngoài biển | Năm 2004 một nhóm Nhật Bản chụp được nó ở độ sâu gần 900 m | Kubodera và Mori 2005, Proceedings of the Royal Society B | Ảnh Commons, kiểm giấy phép | Câu chuyện |
+| 7 | Lươn điện nhảy lên khỏi mặt nước để chích | Nhảy lên giúp dòng điện đi thẳng vào kẻ đe dọa | Catania 2016, PNAS | Ảnh Commons | Đọc nhanh |
+| 8 | Sóc đất Bắc Cực ngủ đông dưới 0 độ C | Thân nhiệt hạ xuống khoảng âm 3 độ C mà máu không đóng băng | Barnes 1989, Science | Ảnh của Cơ quan Cá và Động vật hoang dã Mỹ | Đọc nhanh |
+| 9 | Đàn chim sáo bay như một đám mây | Mỗi con chỉ theo dõi khoảng bảy con gần nhất | Ballerini và cộng sự 2008, PNAS | Ảnh Commons có giấy phép CC | Câu chuyện |
+| 10 | Cá chình châu Âu bơi tới biển Sargasso để đẻ | Năm 2022 lần đầu có cá chình được theo dõi tới tận vùng đẻ | Wright và cộng sự 2022, Scientific Reports | Bản đồ hành trình tự vẽ | Câu chuyện |
+| 11 | Ốc chân vảy sắt ở miệng phun thủy nhiệt | Chân ốc phủ vảy sắt sunfua | Chen và cộng sự 2015, Journal of Molluscan Studies | Ảnh Commons có giấy phép CC | Đọc nhanh |
+| 12 | Rùa biển định hướng nhờ từ trường | Rùa con đọc được "bản đồ từ" để tìm đường | Các nghiên cứu của Lohmann, Đại học North Carolina | Ảnh NOAA | Câu chuyện |
 
 ## Vũ trụ và sự tồn tại
 
@@ -339,3 +337,4 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | Bồn chất tẩy rửa dưới mỏ vàng và neutrino Mặt Trời | st-087 | 2026-12-22 |
 | Ngày nước Mỹ có hai buổi trưa | st-009 | 2026-12-22 |
 | Những cục vôi trắng trong bê tông La Mã (bài mới) | st-125 | 2026-12-22 |
+| Hai phần ba nơ-ron của bạch tuộc nằm trong tám cánh tay (bài mới) | st-126 | 2026-12-22 |

@@ -21,8 +21,8 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 125, trong đó 27 bài đạt chuẩn 3.0.
-- Giữ nguyên: 27 bài.
+- Bài đã xuất bản: 126, trong đó 28 bài đạt chuẩn 3.0.
+- Giữ nguyên: 28 bài.
 - Biên tập lại: 24 bài.
 - Viết lại toàn diện: 56 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
@@ -167,3 +167,4 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-123 | Một siêu thị biết nhập thêm bao nhiêu hàng bằng cách nào? | Tiền bạc và cuộc sống | Câu chuyện | 1.005 | 6 | 1 | 2 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-124 | Nếu toàn bộ loài người đột ngột biến mất khỏi Trái Đất ngay hôm nay | Nếu như? | Khám phá sâu | 2.631 | 9 | 1 | 2 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-125 | Những cục vôi trắng trong bê tông La Mã từng bị coi là lỗi của thợ | Thế giới đã từng | Câu chuyện | 1.799 | 6 | 1 | 9 | Giữ nguyên | Bài mới trong đợt Content Renaissance (2026-12-22). |
+| st-126 | Hai phần ba nơ-ron của bạch tuộc nằm trong tám cánh tay | Những sinh vật kỳ lạ | Câu chuyện | 1.330 | 6 | 1 | 9 | Giữ nguyên | Bài mới trong đợt Content Renaissance (2026-12-22). |
