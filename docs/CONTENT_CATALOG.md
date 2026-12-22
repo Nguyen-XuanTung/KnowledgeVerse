@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 36 bài đạt chuẩn 3.0.
-- Giữ nguyên: 36 bài.
+- Bài đã xuất bản: 127, trong đó 39 bài đạt chuẩn 3.0.
+- Giữ nguyên: 39 bài.
 - Biên tập lại: 24 bài.
 - Viết lại toàn diện: 56 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
-- Cần xác minh: 8 bài.
+- Cần xác minh: 5 bài.
 - Trùng lặp hoặc giá trị thấp: 3 bài.
-- Bài chưa có ảnh nào: 58. Bài có ít nhất một nguồn tổng quát: 42.
+- Bài chưa có ảnh nào: 56. Bài có ít nhất một nguồn tổng quát: 41.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -91,7 +91,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-047 | Văn Miếu Quốc Tử Giám và hệ thống thi cử Đại Việt từng tuyển chọn nhân tài ra sao? | Thế giới đã từng | Câu chuyện | 616 | 1 | 0 | 3 | Biên tập lại | 616 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-048 | Tại sao chúng ta hay trì hoãn việc quan trọng dù biết rõ hậu quả? | Bộ não kỳ lạ | Câu chuyện | 570 | 0 | 0 | 3 | Viết lại toàn diện | 570 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-049 | Tại sao một điệp khúc bài hát cứ lặp đi lặp lại mãi trong đầu không chịu tắt? | Bộ não kỳ lạ | Đọc nhanh | 283 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 283 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. |
-| st-050 | Tại sao nhiều người biết mình đang sai nhưng vẫn cố tranh luận đến cùng? | Bộ não kỳ lạ | Câu chuyện | 639 | 0 | 0 | 3 | Cần xác minh | Nghiên cứu "motivated numeracy" của Kahan có kết quả tái lập không đồng nhất; cần ghi rõ mức chắc chắn. |
+| st-050 | Cùng bốn con số, hai cách đọc: khoa học nói gì về chuyện cãi đến cùng | Bộ não kỳ lạ | Câu chuyện | 1.973 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-051 | Hiện tượng Deja Vu có phải ký ức kiếp trước hay cú trượt nhỏ của bộ não? | Bộ não kỳ lạ | Câu chuyện | 675 | 0 | 0 | 3 | Viết lại toàn diện | 675 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-052 | Nước nóng đôi khi có thể biến thành băng nhanh hơn nước lạnh đặt cạnh nhau? | Nghe vô lý nhưng có thật | Câu chuyện | 659 | 0 | 0 | 3 | Viết lại toàn diện | 659 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-053 | Hành tinh Sao Thổ có khối lượng riêng nhẹ hơn nước tới mức nổi trên một bể nước khổng lồ | Nghe vô lý nhưng có thật | Đọc nhanh | 236 | 1 | 0 | 2 | Viết lại toàn diện | Chỉ 236 từ, quá mỏng so với chuẩn 3.0; 1 hình. |
@@ -118,7 +118,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-074 | Nghịch lý lựa chọn: Tại sao một kệ hàng có 24 loại mứt lại bán được ít hơn kệ chỉ bày 6 loại? | Những nghịch lý kỳ lạ | Câu chuyện | 669 | 0 | 0 | 3 | Viết lại toàn diện | 669 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-075 | Nghịch lý Braess: Vì sao mở thêm đường tắt đôi khi khiến cả thành phố tắc nặng hơn? | Những nghịch lý kỳ lạ | Câu chuyện | 686 | 0 | 0 | 2 | Viết lại toàn diện | 686 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-076 | Vì sao cùng một tờ 100.000 đồng bạn tiêu hôm nay sau 15 năm nữa lại mua được ít phở hơn? | Tiền bạc và cuộc sống | Câu chuyện | 697 | 0 | 0 | 3 | Trùng lặp hoặc giá trị thấp | Trùng chủ đề lạm phát với st-022; nên gộp hoặc đổi sang góc giá một bát phở qua các năm có số liệu thật. |
-| st-077 | Tại sao ly cà phê cỡ vừa thường đứng cạnh ly cỡ đại có giá chỉ nhỉnh hơn một chút? | Tiền bạc và cuộc sống | Câu chuyện | 637 | 1 | 0 | 3 | Cần xác minh | Dựa vào giai thoại tạp chí The Economist do Dan Ariely kể; cần nguồn gốc độc lập vì các tranh cãi về dữ liệu của tác giả. |
+| st-077 | Món không ai mua trên bảng giá: hiệu ứng chim mồi mạnh tới đâu ngoài đời? | Tiền bạc và cuộc sống | Câu chuyện | 1.538 | 6 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-078 | Ngân hàng sống bằng gì khi cho phép chuyển khoản miễn phí không thu một đồng nào? | Tiền bạc và cuộc sống | Câu chuyện | 661 | 1 | 0 | 2 | Trùng lặp hoặc giá trị thấp | Chồng lấn với st-041 (tiền trong ngân hàng nằm ở đâu); nên giữ một bài cơ chế và một bài mô hình kinh doanh tách bạch. |
 | st-079 | Bảo hiểm nhân thọ hay bảo hiểm y tế lấy tiền đâu chi trả cho những ca bệnh hàng tỷ đồng? | Tiền bạc và cuộc sống | Câu chuyện | 731 | 0 | 0 | 2 | Viết lại toàn diện | 731 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-080 | Vì sao tờ tiền giấy hay polymer gần như vô giá trị vật chất lại đổi được bao hàng hóa? | Tiền bạc và cuộc sống | Đọc nhanh | 329 | 1 | 0 | 3 | Trùng lặp hoặc giá trị thấp | Bài 329 từ chồng lấn st-045 (nguồn gốc tiền); nên gộp làm một mục trong st-045. |
@@ -142,7 +142,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-098 | Tấm ảnh Trái Đất phải xin tới lần thứ sáu mới được chụp | Vũ trụ và sự tồn tại | Câu chuyện | 1.247 | 6 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-099 | Vành đai Sao Thổ rộng hàng trăm nghìn km thực chất mỏng hơn một tòa nhà | Vũ trụ và sự tồn tại | Đọc nhanh | 314 | 1 | 0 | 2 | Viết lại toàn diện | Chỉ 314 từ, quá mỏng so với chuẩn 3.0; 1 hình. |
 | st-100 | Nếu rơi về phía hố đen, hiện tượng 'kéo sợi mì Ý' xảy ra theo cơ chế nào? | Vũ trụ và sự tồn tại | Khám phá sâu | 1.066 | 1 | 0 | 3 | Biên tập lại | 1066 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
-| st-101 | Tại sao hầu hết thang máy nhà cao tầng đều gắn một tấm gương lớn? | Những thứ bình thường không hề bình thường | Câu chuyện | 710 | 0 | 0 | 2 | Cần xác minh | Các khẳng định về gương trong thang máy thiếu nguồn; luật ADA của Mỹ không bắt buộc lắp gương. |
+| st-101 | Tấm gương trong thang máy: giai thoại về sự chờ đợi và một công dụng ít ai để ý | Những thứ bình thường không hề bình thường | Đọc nhanh | 964 | 3 | 0 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-102 | Điều gì thực sự tạo nên mùi thơm khó cưỡng của ổ bánh mì mới nướng? | Những thứ bình thường không hề bình thường | Câu chuyện | 635 | 0 | 0 | 2 | Viết lại toàn diện | 635 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-103 | Hai vạch gờ trên phím F và J, và bằng sáng chế bị dẫn sai | Những thứ bình thường không hề bình thường | Đọc nhanh | 593 | 4 | 0 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-104 | Hai lỗ nhỏ cứu mạng và tránh bỏng trên nắp bút bi và cốc cà phê hoạt động ra sao? | Những thứ bình thường không hề bình thường | Đọc nhanh | 272 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 272 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
