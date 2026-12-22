@@ -1,5 +1,13 @@
 # Nhật ký KnowledgeVerse
 
+## 2026-12-22 | Content Renaissance đợt 1 (nhánh feature/knowledgeverse-content-renaissance)
+- Viết lại 6 bài (st-029, st-068, st-098, st-070, st-087, st-009) và viết mới 3 bài (st-125 bê tông La Mã, st-126 bạch tuộc, st-127 hồ Whillans), cùng bản 3.1.0. Nguồn gốc được kiểm DOI, ảnh Commons kiểm giấy phép từng tệp, sơ đồ tự vẽ ghi cơ sở số liệu trong scripts/data/renaissance-diagrams.json, video đã kiểm nhúng được.
+- Tài liệu: docs/CONTENT_CATALOG.md phân loại 127 bài (giữ 29, biên tập 24, viết lại 56, cần xác minh 15, trùng 3); docs/CONTENT_BACKLOG.md khoảng 200 ý tưởng có nguồn và gợi ý hình; mục 7 của docs/EDITORIAL_GUIDELINES_VI.md; danh mục chủ đề cũ chuyển sang docs/TOPIC_BACKLOG_INDEX.md.
+- Tệp chính: content/v2/stories/batch-08-renaissance-01.json và các batch có bài viết lại; scripts/data/renaissance-{media,diagrams,videos}.json; content/registries/{assets,videos}/renaissance-*.json; public/media/{photos,diagrams,covers}; scripts/build-story-catalog.ts.
+- Đạt content:validate (127 bài, 609 tài sản, 634 video, anti-slop 0 lỗi), typecheck, lint, Vitest 80/80, build. Playwright trên preview 4173: 212 đạt, 6 bỏ qua, 1 trượt chập chờn ở Firefox (service worker lỗi khi tải bìa Trieste và Sahara lúc chạy song song); chạy riêng bài đó 3/3 đạt. Từng bài mới đã xem trên giao diện thật, các chủ đề Sáng, Giấy, Tối, desktop và điện thoại.
+- Commit 2267e5d đến 5668d88 và commit chứa mục này. Chưa push, merge hay deploy; chờ chủ dự án nghiệm thu.
+- Còn lại: bài Nếu như về vệ tinh ngừng hoạt động; viết lại st-093 và st-027. Lỗi giao diện chưa sửa vì ngoài phạm vi nội dung: src/ui/components/FigureLightbox.tsx:63 không nhận "CC0", nên dòng ghi công ảnh CC0 lặp nhãn giấy phép.
+
 ## 2026-12-22 | Phát hành production: giao diện mới 3.0
 - [Production](https://knowledgeverse.hanpath.workers.dev/) nhận 100% lưu lượng từ 17:46 UTC ngày 21/12 (00:46 ngày 22/12 giờ Việt Nam). Commit ee40e219; deployment fdecd951-1b05-4633-bc84-b16c03602415; Worker version f3a97b0d-6077-4bee-b813-08af6d9b6a5d, tag kv3-ee40e21; vỏ ngoại tuyến c49dfa5e8630; nội dung ad66170b437b không đổi.
 - main trên GitHub tiến thẳng (fast-forward) từ 8ed65e1 tới ee40e21, giữ nguyên commit và tác giả. Nhánh main trên máy còn 4 commit chưa công bố có ảnh bị loại (010d7b0): không push nhánh đó.
