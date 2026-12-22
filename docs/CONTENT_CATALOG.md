@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 64 bài đạt chuẩn 3.0.
-- Giữ nguyên: 64 bài.
+- Bài đã xuất bản: 127, trong đó 65 bài đạt chuẩn 3.0.
+- Giữ nguyên: 65 bài.
 - Biên tập lại: 23 bài.
-- Viết lại toàn diện: 40 bài.
+- Viết lại toàn diện: 39 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 37. Bài có ít nhất một nguồn tổng quát: 33.
+- Bài chưa có ảnh nào: 36. Bài có ít nhất một nguồn tổng quát: 32.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -51,7 +51,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-007 | Người xưa không có đồng hồ báo thức thì dậy đúng giờ đi làm bằng cách nào? | Thế giới đã từng | Câu chuyện | 604 | 0 | 0 | 2 | Viết lại toàn diện | 604 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-008 | Đô thị cổ Hội An thế kỷ 16 đến 18 vận hành như trạm trung chuyển quốc tế ra sao? | Thế giới đã từng | Câu chuyện | 614 | 1 | 0 | 2 | Biên tập lại | 614 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-009 | Ngày nước Mỹ có hai buổi trưa và đường đi của giờ chuẩn tới Việt Nam | Thế giới đã từng | Câu chuyện | 1.177 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-010 | Tại sao càng lớn tuổi ta càng cảm thấy một năm trôi qua nhanh vùn vụt? | Bộ não kỳ lạ | Câu chuyện | 586 | 0 | 0 | 2 | Viết lại toàn diện | 586 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-010 | Vì sao càng lớn, năm tháng càng trôi nhanh? Các khảo sát chỉ thấy điều đó ở quãng 10 năm | Bộ não kỳ lạ | Câu chuyện | 1.719 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-011 | Tại sao ta nhớ rành rọt cả chuyện chưa từng xảy ra? Thí nghiệm kính vỡ năm 1974 | Bộ não kỳ lạ | Câu chuyện | 1.649 | 6 | 1 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-012 | Cá mập có trước cây gỗ, có khi trước cả vành đai Sao Thổ: câu nghe vô lý ấy đúng tới đâu? | Nghe vô lý nhưng có thật | Câu chuyện | 2.675 | 7 | 1 | 15 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-013 | Chuối ăn hằng ngày thực chất là quả mọng còn dâu tây lại không phải | Nghe vô lý nhưng có thật | Đọc nhanh | 333 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 333 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
