@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 52 bài đạt chuẩn 3.0.
-- Giữ nguyên: 52 bài.
+- Bài đã xuất bản: 127, trong đó 53 bài đạt chuẩn 3.0.
+- Giữ nguyên: 53 bài.
 - Biên tập lại: 23 bài.
-- Viết lại toàn diện: 52 bài.
+- Viết lại toàn diện: 51 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 49. Bài có ít nhất một nguồn tổng quát: 37.
+- Bài chưa có ảnh nào: 48. Bài có ít nhất một nguồn tổng quát: 37.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -84,7 +84,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-040 | Một tin nhắn vượt Thái Bình Dương thế nào? | Thế giới vận hành thế nào? | Khám phá sâu | 2.636 | 10 | 2 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-041 | Tiền trong tài khoản ngân hàng của bạn thực sự nằm ở đâu? | Thế giới vận hành thế nào? | Câu chuyện | 643 | 1 | 0 | 3 | Biên tập lại | 643 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-042 | Điều gì thực sự xảy ra khi bạn bấm xóa một bức ảnh trên điện thoại? | Thế giới vận hành thế nào? | Câu chuyện | 709 | 0 | 0 | 2 | Viết lại toàn diện | 709 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
-| st-043 | Vì sao một chiếc máy bay nặng hơn 300 tấn vẫn cất cánh và bay nhẹ nhàng? | Thế giới vận hành thế nào? | Câu chuyện | 687 | 0 | 0 | 3 | Viết lại toàn diện | 687 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
+| st-043 | Vì sao chiếc máy bay nặng 575 tấn vẫn bay lên được? Lời giải thích quen thuộc sai ở đâu | Thế giới vận hành thế nào? | Câu chuyện | 1.811 | 6 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-044 | Cuộc sống hằng ngày của một gia đình trước khi có tủ lạnh diễn ra thế nào? | Thế giới đã từng | Câu chuyện | 664 | 0 | 0 | 3 | Viết lại toàn diện | 664 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-045 | Tại sao loài người phát minh ra tiền thay vì tiếp tục đổi gà lấy thóc? | Thế giới đã từng | Câu chuyện | 644 | 1 | 0 | 3 | Biên tập lại | 644 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 2/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-046 | Một ngày học tập của sinh viên đại học thời Trung cổ khác gì ngày nay? | Thế giới đã từng | Câu chuyện | 646 | 0 | 0 | 2 | Viết lại toàn diện | 646 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
