@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 55 bài đạt chuẩn 3.0.
-- Giữ nguyên: 55 bài.
+- Bài đã xuất bản: 127, trong đó 56 bài đạt chuẩn 3.0.
+- Giữ nguyên: 56 bài.
 - Biên tập lại: 23 bài.
-- Viết lại toàn diện: 49 bài.
+- Viết lại toàn diện: 48 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 46. Bài có ít nhất một nguồn tổng quát: 36.
+- Bài chưa có ảnh nào: 45. Bài có ít nhất một nguồn tổng quát: 35.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -93,7 +93,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-049 | Tại sao một điệp khúc bài hát cứ lặp đi lặp lại mãi trong đầu không chịu tắt? | Bộ não kỳ lạ | Đọc nhanh | 283 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 283 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. |
 | st-050 | Cùng bốn con số, hai cách đọc: khoa học nói gì về chuyện cãi đến cùng | Bộ não kỳ lạ | Câu chuyện | 1.973 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-051 | Hiện tượng Deja Vu có phải ký ức kiếp trước hay cú trượt nhỏ của bộ não? | Bộ não kỳ lạ | Câu chuyện | 675 | 0 | 0 | 3 | Viết lại toàn diện | 675 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
-| st-052 | Nước nóng đôi khi có thể biến thành băng nhanh hơn nước lạnh đặt cạnh nhau? | Nghe vô lý nhưng có thật | Câu chuyện | 659 | 0 | 0 | 3 | Viết lại toàn diện | 659 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-052 | Nước nóng có đông đá nhanh hơn nước lạnh? Câu hỏi của cậu học trò Mpemba sau sáu mươi năm | Nghe vô lý nhưng có thật | Câu chuyện | 2.074 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-053 | Hành tinh Sao Thổ có khối lượng riêng nhẹ hơn nước tới mức nổi trên một bể nước khổng lồ | Nghe vô lý nhưng có thật | Đọc nhanh | 236 | 1 | 0 | 2 | Viết lại toàn diện | Chỉ 236 từ, quá mỏng so với chuẩn 3.0; 1 hình. |
 | st-054 | Cây xanh trên Trái Đất thực tế còn nhiều hơn số lượng sao trong Dải Ngân Hà | Nghe vô lý nhưng có thật | Đọc nhanh | 280 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 280 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. |
 | st-055 | Khi Đại Kim tự tháp sắp hoàn thành, voi ma mút vẫn còn sống trên một hòn đảo Bắc Cực | Nghe vô lý nhưng có thật | Câu chuyện | 2.020 | 8 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
