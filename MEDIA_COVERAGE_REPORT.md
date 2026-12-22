@@ -2,11 +2,11 @@
 
 Số liệu tổng hợp trực tiếp từ `scripts/lib/corpusStats.ts` và kiểm đối chiếu với tệp trên đĩa `public/media/`.
 
-- Tổng tài nguyên hình ảnh duy nhất đã xuất bản: 727 (427 nền + 300 mới cho What If?; tái sử dụng từ kho nền: 152; trên đĩa: 249 tệp raster trong `photos/`, 478 tệp SVG)
-- Ảnh tư liệu / khoa học / lịch sử / giải phẫu thực tế (raster): 234
+- Tổng tài nguyên hình ảnh duy nhất đã xuất bản: 733 (433 nền + 300 mới cho What If?; tái sử dụng từ kho nền: 152; trên đĩa: 250 tệp raster trong `photos/`, 483 tệp SVG)
+- Ảnh tư liệu / khoa học / lịch sử / giải phẫu thực tế (raster): 235
 - Sơ đồ minh họa dạng ảnh raster (`diagram_raster`): 15
-- Sơ đồ vector SVG biên soạn nguyên bản: 478
-- Tài nguyên hình ảnh đã kiểm định ngữ nghĩa khớp bài học (`verified_semantic`): 727 / 727
+- Sơ đồ vector SVG biên soạn nguyên bản: 483
+- Tài nguyên hình ảnh đã kiểm định ngữ nghĩa khớp bài học (`verified_semantic`): 733 / 733
 - Tổng lượt gắn kết hình ảnh trong các bài học: 5918
 - Tổng số video trong danh mục kiểm định: 649 (hoạt động: 649, gồm 244 nền và 405 bổ sung cho What If?)
 - Phân bố ngôn ngữ video hoạt động: Tiếng Việt 25, Tiếng Anh 624
