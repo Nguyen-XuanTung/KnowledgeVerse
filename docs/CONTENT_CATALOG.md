@@ -21,9 +21,9 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 69 bài đạt chuẩn 3.0.
-- Giữ nguyên: 69 bài.
-- Biên tập lại: 23 bài.
+- Bài đã xuất bản: 127, trong đó 70 bài đạt chuẩn 3.0.
+- Giữ nguyên: 70 bài.
+- Biên tập lại: 22 bài.
 - Viết lại toàn diện: 35 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
@@ -47,7 +47,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-003 | Tại sao giọng nói trong bản ghi âm nghe khác hẳn giọng của chính mình? | Tại sao lại thế? | Câu chuyện | 523 | 0 | 0 | 2 | Viết lại toàn diện | 523 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-004 | Vì sao tự cù mình thì chẳng thấy nhột? Lời giải đến từ hai cánh tay robot | Tại sao lại thế? | Câu chuyện | 1.644 | 9 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-005 | Điều gì thực sự xảy ra trong 2 giây sau khi bạn quẹt thẻ ngân hàng? | Thế giới vận hành thế nào? | Câu chuyện | 588 | 0 | 0 | 2 | Viết lại toàn diện | 588 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
-| st-006 | Làm sao Google Maps biết trước con đường phía trước đang tắc nghẽn? | Thế giới vận hành thế nào? | Câu chuyện | 483 | 1 | 0 | 3 | Biên tập lại | 483 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
+| st-006 | Làm sao Google Maps biết đường phía trước đang tắc? Một xe kéo chở 99 chiếc điện thoại đã cho thấy câu trả lời | Thế giới vận hành thế nào? | Câu chuyện | 1.607 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-007 | Người xưa không có đồng hồ báo thức thì dậy đúng giờ đi làm bằng cách nào? | Thế giới đã từng | Câu chuyện | 604 | 0 | 0 | 2 | Viết lại toàn diện | 604 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-008 | Đô thị cổ Hội An thế kỷ 16 đến 18 vận hành như trạm trung chuyển quốc tế ra sao? | Thế giới đã từng | Câu chuyện | 614 | 1 | 0 | 2 | Biên tập lại | 614 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-009 | Ngày nước Mỹ có hai buổi trưa và đường đi của giờ chuẩn tới Việt Nam | Thế giới đã từng | Câu chuyện | 1.177 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
