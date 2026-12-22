@@ -2359,8 +2359,8 @@
     "schemaVersion": "2.0.0",
     "id": "st-042",
     "slug": "dieu-gi-xay-ra-khi-xoa-anh-tren-dien-thoai",
-    "title": "Điều gì thực sự xảy ra khi bạn bấm xóa một bức ảnh trên điện thoại?",
-    "dek": "Hệ điều hành không tẩy sạch từng bit dữ liệu ngay lập tức mà chỉ gỡ con trỏ mục lục; phần việc dọn dẹp điện tích thực sự được bộ nhớ NAND âm thầm hoãn lại phía sau.",
+    "title": "Bấm xóa một bức ảnh, nó biến khỏi màn hình nhưng chưa chắc đã rời khỏi chip nhớ",
+    "dek": "Năm 2011, bốn nhà nghiên cứu ở San Diego tháo ổ SSD ra đọc thẳng từ chip nhớ và vẫn thấy phần lớn những tệp đã \"xóa an toàn\". Lý do nằm ở cách chip flash ghi và xóa. Điện thoại ngày nay giải bài toán đó bằng khóa mã hóa.",
     "categoryId": "the-gioi-van-hanh",
     "topics": [
       "công nghệ",
@@ -2369,97 +2369,287 @@
     ],
     "searchTags": [
       "xóa ảnh",
+      "bộ nhớ flash",
       "NAND flash",
-      "inode",
+      "ổ SSD",
+      "eMMC",
       "TRIM",
       "thu gom rác",
-      "cân bằng hao mòn"
+      "cân bằng hao mòn",
+      "Đã xóa gần đây",
+      "khôi phục cài đặt gốc",
+      "mã hóa theo từng tệp",
+      "xóa bằng mật mã",
+      "NIST SP 800-88",
+      "Fujio Masuoka"
     ],
     "format": "story",
-    "readingMinutes": 4,
+    "edition": "3.0",
+    "storytellingMode": "scientist_detective",
+    "difficulty": "Nền tảng",
+    "readingMinutes": 11,
+    "wordCount": 2265,
+    "heroAssetId": "kv-flash-iphone6s-nand",
+    "heroCaptionVi": "Chip nhớ flash NAND của Toshiba trên bo mạch một chiếc iPhone 6s. Ảnh chụp bằng máy được ghi vào con chip cỡ đầu ngón tay này, và việc xóa thật sự cũng diễn ra bên trong nó, theo luật riêng của chip.",
     "blocks": [
       {
         "id": "b1",
         "type": "paragraph",
-        "text": "Ngón tay vừa chạm vào biểu tượng thùng rác, bức ảnh dung lượng năm megabyte biến mất khỏi thư viện nhanh như chưa từng tồn tại. Thử quay một đoạn video nặng bốn gigabyte rồi xóa nó đi, bạn sẽ nhận ra một nghịch lý kỳ lạ: chép đoạn phim vào máy mất gần nửa phút, nhưng xóa sạch nó lại chỉ mất chưa tới một phần mười giây."
+        "text": "Bức ảnh biến khỏi thư viện ngay khi ngón tay chạm vào biểu tượng thùng rác. Màn hình không cho biết nó đi đâu. Năm 2011, bốn nhà nghiên cứu ở Đại học California tại San Diego (UCSD) công bố kết quả của một phép thử rất thẳng tay. Họ xóa dữ liệu theo đúng những cách vẫn được khuyên dùng, rồi tháo tung ổ lưu trữ, gỡ chip nhớ ra và đọc trực tiếp từng con chip, bỏ qua mọi thứ máy tính được phép nhìn thấy."
       },
       {
         "id": "b2",
         "type": "paragraph",
-        "text": "Chênh lệch tốc độ hàng trăm lần đó tiết lộ sự thật đằng sau nút \"Xóa\": điện thoại hầu như không đi xóa dữ liệu ảnh ngay lúc bạn bấm tay. Cú chạm đầu tiên thậm chí còn chẳng đụng tới tệp gốc mà chỉ chuyển mục lục của bức ảnh vào thư mục tạm mang tên \"Đã xóa gần đây\" trong ba mươi ngày, giống như cất cuốn sách vào ngăn kéo dưới gầm bàn phòng khi bạn đổi ý."
+        "text": "Michael Wei, Laura Grupp, Frederick Spada và Steven Swanson làm việc với ổ SSD, loại ổ dùng chip nhớ flash thay cho đĩa từ quay. Họ ghi lên ổ những mẫu dữ liệu có cấu trúc dễ nhận ra, gọi là dấu vân tay, rồi chạy thử từng cách xóa. Xong, ổ bị tháo ra, chip nhớ được nối vào một cỗ máy đọc tự chế dựng trên mạch FPGA. Trong bài báo, ảnh cỗ máy mang chú thích \"Ming the Merciless\", trùng tên kẻ phản diện trong truyện Flash Gordon. Nhóm tốn 1.000 đô la để làm nó, và ghi thêm rằng một phiên bản đơn giản hơn chỉ tốn khoảng 200 đô la, cần tay nghề kỹ thuật ở mức vừa phải."
       },
       {
         "id": "b3",
-        "type": "subheading",
-        "text": "Gỡ tấm biển chỉ đường trong mục lục hệ thống tệp"
+        "type": "paragraph",
+        "text": "Kết quả làm những ai tin vào nút xóa phải giật mình. Nhóm thử 13 quy trình xóa từng tệp, nhiều quy trình trong số đó là tiêu chuẩn của chính phủ các nước. Không quy trình nào xóa sạch trong mọi lần thử: trên các ổ SSD, từ 4% tới 75% nội dung tệp vẫn còn trên chip. Tính năng dọn thùng rác an toàn của hệ điều hành Mac OS X để lại 67%. Quy trình ghi đè 35 lượt do Peter Gutmann mô tả năm 1996, nhiều lượt nhất trong danh sách, vẫn để lại tới 4,3%. Họ còn thử lệnh xóa toàn ổ có sẵn trong chính các ổ đĩa. Một ổ báo đã xóa xong, trong khi toàn bộ dữ liệu vẫn nằm nguyên."
       },
       {
         "id": "b4",
         "type": "paragraph",
-        "text": "Ngay cả khi bạn mở tiếp thư mục thùng rác và chọn \"Xóa vĩnh viễn\", hệ điều hành vẫn chọn cách làm tiết kiệm công sức nhất. Mọi tệp tin trong bộ nhớ được quản lý qua một bảng mục lục gồm các nút chỉ mục (như inode trên hệ thống nhân Unix/Linux). Nút chỉ mục ghi rõ tên ảnh, ngày chụp và dãy địa chỉ các ô nhớ đang chứa từng mảnh dữ liệu của bức ảnh."
+        "text": "Điện thoại không lắp ổ SSD như máy tính, nhưng ảnh của bạn cũng nằm trên chip flash NAND, và chip ấy cũng có bộ điều khiển riêng quyết định dữ liệu nằm ở ô nào. Theo một nghiên cứu ở Đại học Cambridge mà bài này sẽ quay lại, từ Android 2.3, điện thoại thường dùng chip eMMC có thuật toán quản lý riêng gắn trong phần cứng, và hệ điều hành không được chạm thẳng vào các ô nhớ. Muốn biết bức ảnh đi đâu, phải theo nó qua bốn chặng."
       },
       {
         "id": "b5",
-        "type": "paragraph",
-        "text": "Khi nhận lệnh xóa vĩnh viễn, hệ điều hành đơn giản chỉ gỡ liên kết trong thư mục, giải phóng nút chỉ mục và đánh dấu các khối dữ liệu logic đó là \"đất trống sẵn sàng ghi đè\". Hàng triệu điện tích đại diện cho nụ cười hay bầu trời trong bức ảnh vẫn nằm nguyên trên chip nhớ như một ngôi nhà vẫn còn nguyên đồ đạc bên trong nhưng đã bị gỡ biển số nhà khỏi bản đồ thành phố."
+        "type": "subheading",
+        "text": "Bốn chặng sau một cú chạm"
       },
       {
         "id": "b6",
-        "type": "subheading",
-        "text": "Luật chơi khắc nghiệt của chip NAND flash: viết nhỏ nhưng xóa to"
+        "type": "paragraph",
+        "text": "Chặng đầu tiên chưa xóa gì cả. Trên iPhone, ảnh bị xóa chuyển vào album Đã xóa gần đây và nằm đó 30 ngày rồi mới bị xóa hẳn. Nếu bật Ảnh iCloud, xóa trên một máy là xóa trên mọi thiết bị đăng nhập cùng tài khoản Apple và trên cả iCloud. Google Photos cũng giữ ảnh đã xóa trong thùng rác 30 ngày, kể cả ảnh chưa sao lưu nếu máy chạy Android 11 trở lên. Riêng ảnh trong Thư mục khóa của Google Photos bị xóa vĩnh viễn ngay, không qua thùng rác."
       },
       {
         "id": "b7",
         "type": "paragraph",
-        "text": "Vì sao bộ nhớ flash của điện thoại và ổ SSD không xóa luôn điện tích ngay lúc đó cho gọn? Câu trả lời nằm ở cấu tạo vật lý của chip nhớ NAND flash. Trong ổ cứng đĩa từ ngày xưa, đầu từ có thể ghi đè trực tiếp dữ liệu mới lên đúng rãnh cũ. Nhưng NAND flash không thể ghi đè thẳng lên ô nhớ đang có dữ liệu; muốn viết mới vào một ô đã dùng, chip buộc phải xóa trắng nó bằng xung điện áp cao trước."
+        "text": "Chặng thứ hai bắt đầu khi thùng rác được dọn, hoặc khi bạn chọn xóa vĩnh viễn. Lúc ấy hệ điều hành làm việc ít tốn công nhất. Nhóm Cambridge viết: \"Khi xóa một tệp, hệ điều hành thường chỉ xóa tên của nó khỏi một bảng, chứ không xóa nội dung.\" Tấm ảnh mất lối vào. Các ô nhớ chứa nó vẫn giữ nguyên dữ liệu, chỉ được tính là chỗ trống có thể dùng lại."
       },
       {
         "id": "b8",
-        "type": "paragraph",
-        "text": "Rắc rối ở chỗ NAND flash đọc và ghi theo từng \"trang\" nhỏ khoảng 4 đến 16 kilobyte, nhưng phần cứng chỉ cho phép xóa trắng theo từng \"khối\" khổng lồ chứa hàng trăm trang, thường rộng từ 2 đến 8 megabyte. Nếu xóa một bức ảnh nằm chung khối với những dữ liệu ứng dụng khác còn dùng được, bộ điều khiển phải đọc các trang sống sang một khối trống mới rồi mới dám phóng điện xóa cả khối cũ. Nếu làm việc này ngay giây bạn bấm xóa từng tấm ảnh, điện thoại sẽ giật tung và hao mòn chip nhớ cực nhanh."
+        "type": "figure",
+        "assetId": "kv-diag-flash-delete-steps",
+        "captionVi": "Bốn chặng sau khi bấm xóa một bức ảnh. Dữ liệu trên chip thường chỉ bị xóa ở chặng cuối, khi chip tự dọn rác vào lúc nó chọn."
       },
       {
         "id": "b9",
-        "type": "subheading",
-        "text": "Lệnh TRIM, dọn rác nền và chiếc khóa mã hóa"
+        "type": "paragraph",
+        "text": "Chặng thứ ba chỉ là một lời nhắn. Hệ điều hành gửi xuống chip lệnh TRIM, trên eMMC còn gọi là DISCARD, báo rằng những khối dữ liệu ấy không còn cần nữa. Theo nhóm Cambridge, lệnh này không yêu cầu chip xóa ngay; nó chỉ cho chip biết để chip xóa khi cần, trong những lần dọn dẹp chạy ngầm. Năm 2011, nhóm UCSD đã ghi chú rằng TRIM không có tác dụng đáng tin cậy nào cho việc bảo mật dữ liệu."
       },
       {
         "id": "b10",
         "type": "paragraph",
-        "text": "Để giải bài toán đó, hệ điều hành hiện đại gửi một tín hiệu nhỏ gọi là lệnh TRIM xuống bộ điều khiển chip nhớ: \"Các trang dữ liệu này đã hết giá trị, không cần giữ nữa\". Khi điện thoại rảnh tay lúc cắm sạc ban đêm, thuật toán Thu gom rác (Garbage Collection) kết hợp với thuật toán Cân bằng hao mòn (Wear-Leveling) sẽ gom các trang còn sống sang khối ít bị xóa nhất để mọi ô nhớ mòn đều nhau, rồi mới phóng điện xóa hẳn khối cũ."
+        "text": "Chặng thứ tư mới là lúc dữ liệu thật sự bị xóa: chip tự dọn rác, chép những trang còn dùng sang chỗ mới rồi xóa trắng cả khối cũ. Lúc nào việc đó xảy ra là do bộ điều khiển trong chip tự quyết; cả bạn lẫn hệ điều hành đều không ra lệnh được."
       },
       {
         "id": "b11",
-        "type": "callout",
-        "title": "Vậy dữ liệu cũ có còn khôi phục được không?",
-        "text": "Trên điện thoại mã hóa theo từng tệp theo chuẩn hiện đại, mỗi bức ảnh được khóa bằng một khóa mật mã riêng và chuẩn NIST SP 800-88 gọi việc hủy khóa là Cryptographic Erase: chỉ cần hủy khóa mã hóa của tệp hoặc của máy khi khôi phục cài đặt gốc, toàn bộ điện tích cũ còn sót lại trên NAND lập tức biến thành chuỗi bit vô nghĩa không thể giải mã."
+        "type": "subheading",
+        "text": "Chip ghi từng trang nhưng xóa cả khối"
+      },
+      {
+        "id": "b12",
+        "type": "paragraph",
+        "text": "Chip trì hoãn việc xóa vì cấu tạo của bộ nhớ flash. Bộ nhớ flash chia thành trang và khối, mỗi khối gồm nhiều trang. Thao tác ghi tác động lên từng trang và chỉ đổi được bit 1 thành bit 0. Thao tác xóa tác động lên cả khối, đưa mọi bit trong khối về 1. Một khối thường gồm 64 tới 256 trang. Muốn sửa vài trang ngay tại chỗ, chip sẽ phải xóa cả khối, kéo theo hàng chục, hàng trăm trang khác đang chứa dữ liệu còn dùng. Vì thế nó không sửa tại chỗ."
+      },
+      {
+        "id": "b13",
+        "type": "figure",
+        "assetId": "kv-flash-ssd-board-2011",
+        "captionVi": "Bên trong một ổ SSD có bo mạch ghi năm 2011: chip điều khiển ở giữa, tám chip nhớ flash bên phải. Chip điều khiển tự quyết định dữ liệu nằm ở ô nhớ nào, máy tính không thấy được."
+      },
+      {
+        "id": "b14",
+        "type": "paragraph",
+        "text": "Thay vào đó, bộ điều khiển dùng một lớp trung gian gọi là lớp chuyển đổi flash (FTL). Khi dữ liệu ở một địa chỉ thay đổi, FTL ghi nội dung mới vào chỗ khác rồi sửa bản đồ để địa chỉ ấy trỏ tới chỗ mới. Bản cũ nằm lại trên chip, nhóm UCSD gọi là tàn dư số. Họ tạo 1.000 tệp nhỏ trên một ổ SSD, tháo ổ ra tìm, và thấy có tệp còn tới 16 bản cũ. Bộ nhớ flash thật trong các ổ họ thử còn nhiều hơn dung lượng công bố từ 6 tới 25%, và hệ điều hành không thấy phần dôi ra ấy."
+      },
+      {
+        "id": "b15",
+        "type": "paragraph",
+        "text": "Thêm một lý do nữa: mỗi khối chỉ chịu được số lần xóa có hạn. Chip dùng thuật toán cân bằng hao mòn để rải việc ghi và xóa đều khắp các khối, nên dữ liệu càng hay bị dời từ chỗ này sang chỗ khác."
+      },
+      {
+        "id": "b16",
+        "type": "figure",
+        "assetId": "kv-diag-flash-page-block",
+        "captionVi": "Chip flash không ghi đè tại chỗ được. Ghi số 0 lên một tệp thì số 0 đi chỗ khác, còn nội dung cũ nằm lại cho tới khi cả khối được xóa."
+      },
+      {
+        "id": "b17",
+        "type": "paragraph",
+        "text": "Đến đây mới hiểu vì sao 35 lượt ghi đè vẫn sót. Ghi đè một tệp trên ổ SSD chỉ làm dữ liệu cũ khuất khỏi tầm nhìn của máy tính. Mỗi lượt ghi mới bị FTL đưa tới một chỗ khác, còn những trang cũ nằm im chờ ngày cả khối bị xóa. Cách mà nhiều phần mềm dùng để \"dọn sạch\" tệp đã xóa là ghi đè toàn bộ vùng trống. Ghi đè vùng trống 100 lần vẫn để lại 79 tới 87% dữ liệu trên một ổ SSD trong thí nghiệm."
+      },
+      {
+        "id": "b18",
+        "type": "figure",
+        "assetId": "kv-chart-flash-wei-remnants",
+        "captionVi": "Phần nội dung tệp còn đọc được từ chip sau các cách xóa nhóm UCSD thử năm 2011. Mỗi khoảng là kết quả của nhiều lần thử."
+      },
+      {
+        "id": "b29",
+        "type": "deeper_note",
+        "title": "Ba mức của chữ \"xóa\"",
+        "text": "Hai bài nghiên cứu dùng ba mức để nói dữ liệu đã bị xóa tới đâu. Xóa ở mức logic nghĩa là không đọc lại được qua các lệnh thông thường của thiết bị; theo nhóm Cambridge, đây là mức \"clearing\" trong hướng dẫn của NIST. Xóa ở mức số nghĩa là không khôi phục được bằng bất kỳ cách số nào, kể cả khi vượt qua bộ điều khiển hay dùng lệnh không công bố. Mức cao nhất làm suy biến chính tín hiệu điện lưu thông tin, để thiết bị đo tinh vi nhất cũng không dựng lại được. Theo nhóm UCSD, ghi đè dữ liệu trên ổ SSD chỉ đạt mức logic: máy tính không đọc lại được, nhưng chip vẫn còn."
+      },
+      {
+        "id": "b19",
+        "type": "video",
+        "videoId": "5Mh3o886qpg",
+        "captionVi": "Video của kênh Branch Education dựng hình 3D bên trong ổ SSD và bộ nhớ điện thoại (tiếng Anh, có thể bật phụ đề tiếng Việt dịch tự động). Đường đi của một bức ảnh khi được lưu bắt đầu ở phút 2:06; phần các ô nhớ ghép thành trang bắt đầu ở phút 7:59."
+      },
+      {
+        "id": "b20",
+        "type": "subheading",
+        "text": "Hai mươi mốt chiếc điện thoại cũ"
+      },
+      {
+        "id": "b21",
+        "type": "paragraph",
+        "text": "Ổ SSD trong phòng thí nghiệm là một chuyện. Điện thoại cũ được bán lại là chuyện khác, vì nó đi qua tay người lạ. Từ tháng 1 tới tháng 5 năm 2014, Laurent Simon và Ross Anderson ở Đại học Cambridge mua điện thoại Android cũ trên eBay và từ các công ty thu mua điện thoại ở Anh. Vì dự án có thể đụng tới thông tin cá nhân, họ đưa nó qua hội đồng đạo đức trước. Tổng cộng có 21 chiếc của 5 hãng, chạy Android từ 2.3 tới 4.3. Họ ghi các mẫu dữ liệu đánh dấu lên máy, tự khôi phục cài đặt gốc theo cách các hãng hướng dẫn, rồi đọc lại bộ nhớ."
+      },
+      {
+        "id": "b22",
+        "type": "paragraph",
+        "text": "Trên mọi máy mà lệnh khôi phục cài đặt gốc để sót, họ tìm lại được tin nhắn, email hoặc đoạn chat. Ảnh và video chụp bằng camera cũng được dò lại bằng phần mềm khôi phục tệp. Thông tin đăng nhập Google cũng lấy được trên tất cả các máy ấy; nhóm nhấn mạnh họ chưa từng dùng chúng để vào tài khoản của ai. Từ số máy đã kích hoạt của từng phiên bản Android, họ ước tính tới 500 triệu máy có thể không xóa sạch phân vùng chứa mật khẩu và dữ liệu nhạy cảm, và tới 630 triệu máy không xóa sạch thẻ nhớ trong, nơi thường chứa ảnh và video."
+      },
+      {
+        "id": "b23",
+        "type": "figure",
+        "assetId": "kv-flash-htc-emmc",
+        "captionVi": "Chip nhớ eMMC khoảng 4 GB trong một điện thoại Android HTC Desire Z. Loại chip này tự lo việc ghi và xóa bên trong; hệ điều hành chỉ thấy các khối dữ liệu theo địa chỉ logic."
+      },
+      {
+        "id": "b24",
+        "type": "paragraph",
+        "text": "Lỗi nằm đúng ở các chặng vừa kể. Trên Android 2.3, lệnh khôi phục chỉ định dạng lại thẻ nhớ trong, tức là làm mới bảng mục lục; không máy Android 2.3 nào nhóm kiểm tra xóa sạch được vùng ấy. Android 4.1 thêm bước xóa bằng lệnh DISCARD, mà như đã thấy, DISCARD chỉ là lời nhắn; nhóm Cambridge gọi đó là xóa không an toàn. Khoảng 40% máy chạy Android 4.1 tới 4.3 vẫn không xóa sạch thẻ nhớ trong. Mã hóa toàn bộ bộ nhớ lẽ ra cứu được tình thế, nhưng sau một lần khôi phục không sạch, dữ liệu còn lại đủ để lấy lại khóa mã hóa. Mã PIN 4 tới 6 chữ số mà phần lớn người dùng chọn thì thường dò ra rất dễ."
+      },
+      {
+        "id": "b25",
+        "type": "subheading",
+        "text": "Mỗi tệp một khóa riêng"
+      },
+      {
+        "id": "b26",
+        "type": "paragraph",
+        "text": "Nhóm UCSD kết luận rằng muốn xóa sạch ổ SSD thì cần những lệnh xóa dựng sẵn trong ổ và kiểm chứng được. Điện thoại ngày nay đi theo hướng mật mã: nếu dữ liệu trên chip luôn được mã hóa, xóa khóa là đủ. Phần sót lại trên chip khi đó chỉ còn là chuỗi bit không giải mã được."
+      },
+      {
+        "id": "b27",
+        "type": "paragraph",
+        "text": "Trên iPhone, ứng dụng Ảnh dùng cơ chế Bảo vệ dữ liệu của Apple theo mặc định. Mỗi lần một tệp được tạo, hệ thống sinh một khóa 256 bit riêng cho tệp đó và giao cho bộ mã hóa AES trong phần cứng, nên tệp được mã hóa ngay khi ghi xuống bộ nhớ flash. Ai tháo chip ra đọc cũng chỉ thấy dữ liệu đã mã hóa. Khóa của từng tệp lại được bọc kín và cất trong siêu dữ liệu của tệp. Siêu dữ liệu được mã hóa bằng khóa của hệ thống tệp, và khóa này được bọc thêm một lớp bằng một khóa nằm trong vùng nhớ thiết kế để xóa nhanh. Khi bạn chọn Xóa tất cả nội dung và cài đặt, khóa trong vùng nhớ ấy bị xóa. Theo tài liệu bảo mật của Apple, việc này khiến mọi tệp không còn truy cập được về mặt mật mã."
+      },
+      {
+        "id": "b28",
+        "type": "paragraph",
+        "text": "Apple không mô tả điều gì xảy ra với khóa riêng của một tấm ảnh khi bạn chỉ xóa tấm đó, nên bài này không khẳng định khóa ấy bị hủy ngay lúc bạn bấm. Android đi cùng hướng. Mã hóa theo từng tệp có từ Android 7.0: các tệp khác nhau dùng các khóa khác nhau. Mọi điện thoại ra mắt với Android 10 trở lên bắt buộc dùng cách này, và trên máy có phần cứng hỗ trợ, khóa có thể được xóa an toàn. Tháng 9 năm 2025, Viện Tiêu chuẩn và Công nghệ Mỹ (NIST) phát hành bản sửa đổi thứ hai của hướng dẫn xóa dữ liệu SP 800-88, thay cho bản năm 2014. Tài liệu ấy có bàn tới xóa bằng mật mã: hủy khóa thay vì đuổi theo từng bản sao dữ liệu."
+      },
+      {
+        "id": "b30",
+        "type": "subheading",
+        "text": "Cái tên \"flash\" đến từ tốc độ xóa"
+      },
+      {
+        "id": "b31",
+        "type": "paragraph",
+        "text": "Có một chút trớ trêu trong tên gọi. Năm 1980, Fujio Masuoka, kỹ sư của Toshiba, kéo bốn kỹ sư vào một dự án nửa bí mật để làm loại bộ nhớ mà mỗi ô chỉ cần một transistor. Theo IEEE Spectrum, chip được gọi là \"flash\", nghĩa là chớp nhoáng, vì khả năng xóa cực nhanh. Cấp trên từng bảo ông dừng dự án. Năm 1984, ông trình bày công trình tại hội nghị IEDM. Intel đưa chip NOR flash 256 kilobit ra thị trường năm 1988, và chip NAND flash đầu tiên của Toshiba lên kệ năm 1989."
+      },
+      {
+        "id": "b32",
+        "type": "figure",
+        "assetId": "kv-flash-nand-die",
+        "captionVi": "Bề mặt tấm silic bên trong một chip NAND 4 GB, chụp từ trên xuống. Phần lớn diện tích là các mảng ô nhớ."
+      },
+      {
+        "id": "b33",
+        "type": "paragraph",
+        "text": "Tốc độ ấy đi kèm một điều kiện: chip flash chỉ xóa theo cả khối. Cũng vì xóa cả khối, nó không xóa riêng được một bức ảnh, và bức ảnh có khi phải chờ khá lâu mới thật sự mất. Trong 30 ngày đầu, ảnh vẫn nằm trong thùng rác, khôi phục được bằng một cú chạm. Sau đó tên ảnh biến khỏi bảng mục lục, còn nội dung chờ chip dọn rác; trên điện thoại có mã hóa, phần sót lại ấy chỉ là dữ liệu đã mã hóa."
+      },
+      {
+        "id": "b34",
+        "type": "paragraph",
+        "text": "Nếu cần một tấm ảnh biến mất sớm hơn, hãy dọn luôn album Đã xóa gần đây hoặc thùng rác. Với Ảnh iCloud, lệnh xóa đi tới mọi máy dùng cùng tài khoản. Google còn lưu ý rằng ảnh đã xóa có thể vẫn nằm trên thẻ nhớ rời cắm trong máy. Còn trước khi bán một chiếc iPhone, Xóa tất cả nội dung và cài đặt là bước xóa khóa gốc trong vùng nhớ xóa nhanh, thay cho việc cố đuổi theo từng bản sao nằm rải rác trên chip."
       }
     ],
+    "epistemicNote": "Các tỷ lệ dữ liệu còn sót là kết quả đo trên những ổ SSD và điện thoại Android đời 2010 tới 2014; điện thoại ngày nay mã hóa theo từng tệp nên rủi ro khác hẳn. Apple không công bố điều gì xảy ra với khóa riêng của một tệp khi chỉ xóa tệp đó, nên bài không khẳng định chuyện ấy. Lời trích của nhóm Cambridge được dịch từ nguyên bản tiếng Anh.",
     "sources": [
       {
-        "title": "NIST SP 800-88 Rev. 2: Guidelines for Media Sanitization",
-        "organization": "National Institute of Standards and Technology (NIST)",
-        "year": "2024",
-        "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
-        "claimNote": "Phân tích sự khác biệt giữa xóa logic, hành vi wear-leveling của bộ nhớ flash và cơ chế Cryptographic Erase.",
+        "title": "Reliably Erasing Data From Flash-Based Solid State Drives",
+        "organization": "USENIX FAST 2011 (M. Wei, L. M. Grupp, F. E. Spada, S. Swanson, University of California, San Diego)",
+        "year": "2011",
+        "url": "https://www.usenix.org/legacy/events/fast11/tech/full_papers/Wei.pdf",
+        "claimNote": "Đọc trực tiếp chip flash bằng máy đọc FPGA tự chế (1.000 đô la; bản đơn giản khoảng 200 đô la); 13 quy trình xóa từng tệp đều thất bại, 4 tới 75% nội dung còn lại; Mac OS X Secure Empty Trash 67%; Gutmann 35 lượt 0,8 tới 4,3%; ghi đè vùng trống 100 lần còn 79 tới 87%; một ổ báo xóa thành công nhưng dữ liệu còn nguyên; trang, khối, 64 tới 256 trang mỗi khối, FTL, tới 16 bản cũ, dư 6 tới 25% bộ nhớ; TRIM không có tác dụng đáng tin cậy cho bảo mật.",
+        "sourceType": "journal"
+      },
+      {
+        "title": "Security Analysis of Android Factory Resets",
+        "organization": "Mobile Security Technologies (MoST) 2015 (L. Simon, R. Anderson, University of Cambridge)",
+        "year": "2015",
+        "url": "https://www.cl.cam.ac.uk/~rja14/Papers/fr_most15.pdf",
+        "claimNote": "21 điện thoại Android cũ của 5 hãng, mua từ tháng 1 tới tháng 5/2014, có phê duyệt đạo đức; ước tính tới 500 triệu máy không xóa sạch phân vùng dữ liệu, 630 triệu máy không xóa sạch thẻ nhớ trong; hệ điều hành thường chỉ xóa tên tệp khỏi bảng; DISCARD/TRIM chỉ báo dữ liệu hết cần; eMMC từ Android 2.3; 40% máy Jelly Bean vẫn lỗi; khóa mã hóa toàn ổ có thể bị lấy lại.",
+        "sourceType": "journal"
+      },
+      {
+        "title": "Data Protection overview (Apple Platform Security)",
+        "organization": "Apple",
+        "year": "2026",
+        "url": "https://support.apple.com/guide/security/data-protection-overview-secf6276da8a/web",
+        "claimNote": "Ứng dụng Ảnh dùng Bảo vệ dữ liệu theo mặc định; mỗi tệp mới có một khóa 256 bit riêng, giao cho bộ mã hóa AES phần cứng, mã hóa khi ghi xuống flash.",
         "sourceType": "technical_spec"
       },
       {
-        "title": "MIT OCW 6.004: Computation Structures, Memory Hierarchy & Storage",
-        "organization": "Massachusetts Institute of Technology (MIT)",
+        "title": "Data Protection in Apple devices (Apple Platform Security)",
+        "organization": "Apple",
+        "year": "2021",
+        "url": "https://support.apple.com/guide/security/data-protection-sece8608431d/web",
+        "claimNote": "Khóa từng tệp được bọc và cất trong siêu dữ liệu; khóa hệ thống tệp được bọc bởi khóa trong vùng nhớ xóa nhanh; Xóa tất cả nội dung và cài đặt xóa khóa này, khiến mọi tệp không còn truy cập được về mặt mật mã.",
+        "sourceType": "technical_spec"
+      },
+      {
+        "title": "Delete photos on your iPhone or iPad",
+        "organization": "Apple Support",
+        "year": "2026",
+        "url": "https://support.apple.com/en-us/104967",
+        "claimNote": "Ảnh đã xóa nằm trong Đã xóa gần đây 30 ngày; với Ảnh iCloud, xóa trên một thiết bị là xóa trên mọi thiết bị cùng tài khoản và trên iCloud.",
+        "sourceType": "technical_spec"
+      },
+      {
+        "title": "Delete photos & videos (Google Photos Help)",
+        "organization": "Google",
+        "year": "2026",
+        "url": "https://support.google.com/photos/answer/6128858",
+        "claimNote": "Thùng rác giữ 30 ngày, kể cả ảnh chưa sao lưu trên Android 11 trở lên; ảnh trong Thư mục khóa bị xóa vĩnh viễn ngay; ảnh đã xóa có thể còn trên thẻ nhớ rời.",
+        "sourceType": "technical_spec"
+      },
+      {
+        "title": "File-based encryption",
+        "organization": "Android Open Source Project",
+        "year": "2026",
+        "url": "https://source.android.com/docs/security/features/encryption/file-based",
+        "claimNote": "Android 7.0 trở lên hỗ trợ mã hóa theo từng tệp, các tệp khác nhau dùng khóa khác nhau; máy ra mắt với Android 10 trở lên bắt buộc dùng; khóa có thể xóa an toàn trên máy có KeyMint hỗ trợ chống quay lui.",
+        "sourceType": "technical_spec"
+      },
+      {
+        "title": "Guidelines for Media Sanitization (NIST SP 800-88 Rev. 2)",
+        "organization": "National Institute of Standards and Technology (R. Chandramouli, E. Hibbard)",
+        "year": "2025",
+        "url": "https://doi.org/10.6028/NIST.SP.800-88r2",
+        "claimNote": "Bản cuối phát hành tháng 9/2025, thay cho Rev. 1 năm 2014; xóa bằng mật mã nằm trong các kỹ thuật được đề cập.",
+        "sourceType": "technical_spec"
+      },
+      {
+        "title": "Chip Hall of Fame: Toshiba NAND Flash Memory",
+        "organization": "IEEE Spectrum",
         "year": "2017",
-        "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c11/",
-        "claimNote": "Cơ sở phân cấp bộ nhớ, địa chỉ logic và cơ chế quản lý khối lưu trữ.",
-        "sourceType": "university"
+        "url": "https://spectrum.ieee.org/chip-hall-of-fame-toshiba-nand-flash-memory",
+        "claimNote": "Masuoka lập dự án nửa bí mật năm 1980 với bốn kỹ sư; ô nhớ một transistor; tên \"flash\" do khả năng xóa cực nhanh; cấp trên bảo dừng; bài IEDM năm 1984; chip NOR 256 kilobit của Intel năm 1988; NAND đầu tiên của Toshiba năm 1989.",
+        "sourceType": "archive"
       }
     ],
     "relatedStoryIds": [
+      "st-040",
       "st-006",
-      "st-018",
-      "st-040"
-    ],
-    "anthologyIds": [
-      "ant-03"
+      "st-018"
     ],
     "verificationStatus": "verified",
     "editorialStatus": "published",
@@ -2467,19 +2657,25 @@
       "accuracyAndFactCheck": 24,
       "clarityAndAccessibility": 18,
       "topicAppeal": 14,
-      "storytellingQuality": 14,
+      "storytellingQuality": 12,
       "naturalVietnamese": 9,
       "originality": 8,
-      "presentation": 4,
-      "totalScore": 91,
-      "evidenceNotes": "Phân biệt chính xác trang (4-16 KB) và khối xóa (2-8 MB) trên NAND flash, cơ chế unlink inode, TRIM, Garbage Collection, Wear-Leveling và Cryptographic Erase (NIST SP 800-88).",
-      "factCheckNotes": "Giải thích mạch lạc cả khía cạnh vật lý phần cứng lẫn bảo mật mã hóa hiện đại.",
-      "checkedDate": "2026-12-07",
-      "reviewerRole": "Biên tập viên khoa học"
+      "presentation": 5,
+      "totalScore": 90,
+      "evidenceNotes": "Viết lại từ bản 709 chữ. Đọc toàn văn Wei và cộng sự (USENIX FAST 2011) và Simon, Anderson (MoST 2015); hai trang Apple Platform Security về Bảo vệ dữ liệu; trang hỗ trợ Apple 104967 và Google Photos 6128858; trang mã hóa theo từng tệp của Android; trang NIST SP 800-88 Rev. 2; bài Chip Hall of Fame của IEEE Spectrum. Bốn ảnh CC BY-SA 4.0 từ Wikimedia Commons, ba hình vẽ mới dựng từ số liệu trong các nguồn, một video.",
+      "factCheckNotes": "Bản cũ ghi NIST SP 800-88 Rev. 2 năm 2024; bản cuối phát hành tháng 9/2025. Bỏ kích thước trang 4 tới 16 KB và khối 2 tới 8 MB vì không có nguồn; dùng \"64 tới 256 trang mỗi khối\" của Wei 2011. Bỏ câu nói cú chạm đầu tiên \"chuyển mục lục vào thư mục tạm\" và các con số thời gian chép, xóa video không có nguồn. Bỏ khẳng định hủy khóa từng tệp khi xóa một ảnh vì Apple không công bố. Tỷ lệ 40% áp dụng cho máy Jelly Bean (Android 4.1 tới 4.3), không áp dụng cho Ice Cream Sandwich.",
+      "checkedDate": "2026-12-23",
+      "reviewerRole": "Biên tập viên KnowledgeVerse, đợt Content Renaissance"
     },
-    "updatedAt": "2026-12-07",
-    "version": "2.0.0",
-    "wordCount": 709
+    "updatedAt": "2026-12-23",
+    "version": "3.1.0",
+    "audioMeta": {
+      "estimatedMinutes": 15,
+      "voiceHint": "Giọng kể như điều tra viên, tò mò ở đoạn phòng thí nghiệm, chậm và rõ ở phần trang và khối, thực tế ở đoạn cuối"
+    },
+    "anthologyIds": [
+      "ant-03"
+    ]
   },
   {
     "schemaVersion": "2.0.0",
