@@ -21,10 +21,10 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 47 bài đạt chuẩn 3.0.
-- Giữ nguyên: 47 bài.
+- Bài đã xuất bản: 127, trong đó 48 bài đạt chuẩn 3.0.
+- Giữ nguyên: 48 bài.
 - Biên tập lại: 24 bài.
-- Viết lại toàn diện: 56 bài.
+- Viết lại toàn diện: 55 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
@@ -96,7 +96,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-052 | Nước nóng đôi khi có thể biến thành băng nhanh hơn nước lạnh đặt cạnh nhau? | Nghe vô lý nhưng có thật | Câu chuyện | 659 | 0 | 0 | 3 | Viết lại toàn diện | 659 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-053 | Hành tinh Sao Thổ có khối lượng riêng nhẹ hơn nước tới mức nổi trên một bể nước khổng lồ | Nghe vô lý nhưng có thật | Đọc nhanh | 236 | 1 | 0 | 2 | Viết lại toàn diện | Chỉ 236 từ, quá mỏng so với chuẩn 3.0; 1 hình. |
 | st-054 | Cây xanh trên Trái Đất thực tế còn nhiều hơn số lượng sao trong Dải Ngân Hà | Nghe vô lý nhưng có thật | Đọc nhanh | 280 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 280 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. |
-| st-055 | Khi kim tự tháp Giza hoàn thành, voi ma mút lông xoăn vẫn còn sống trên Trái Đất | Nghe vô lý nhưng có thật | Đọc nhanh | 254 | 1 | 0 | 2 | Viết lại toàn diện | Chỉ 254 từ, quá mỏng so với chuẩn 3.0; 1 hình. |
+| st-055 | Khi Đại Kim tự tháp sắp hoàn thành, voi ma mút vẫn còn sống trên một hòn đảo Bắc Cực | Nghe vô lý nhưng có thật | Câu chuyện | 2.020 | 8 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-056 | Trên Trạm Vũ trụ ISS lực hấp dẫn có thực sự bằng không như cách gọi "không trọng lực"? | Những điều chúng ta hiểu sai | Câu chuyện | 727 | 0 | 0 | 2 | Viết lại toàn diện | 727 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-057 | Mặt Trăng có một "mặt tối vĩnh viễn" không bao giờ nhận ánh sáng Mặt Trời? | Những điều chúng ta hiểu sai | Đọc nhanh | 322 | 0 | 0 | 3 | Viết lại toàn diện | Chỉ 322 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. |
 | st-058 | Bò tót có thực sự nổi điên vì màu đỏ của tấm vải người đấu bò? | Những điều chúng ta hiểu sai | Đọc nhanh | 322 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 322 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
