@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 60 bài đạt chuẩn 3.0.
-- Giữ nguyên: 60 bài.
+- Bài đã xuất bản: 127, trong đó 61 bài đạt chuẩn 3.0.
+- Giữ nguyên: 61 bài.
 - Biên tập lại: 23 bài.
-- Viết lại toàn diện: 44 bài.
+- Viết lại toàn diện: 43 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 41. Bài có ít nhất một nguồn tổng quát: 33.
+- Bài chưa có ảnh nào: 40. Bài có ít nhất một nguồn tổng quát: 33.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -97,7 +97,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-053 | Hành tinh Sao Thổ có khối lượng riêng nhẹ hơn nước tới mức nổi trên một bể nước khổng lồ | Nghe vô lý nhưng có thật | Đọc nhanh | 236 | 1 | 0 | 2 | Viết lại toàn diện | Chỉ 236 từ, quá mỏng so với chuẩn 3.0; 1 hình. |
 | st-054 | Cây xanh trên Trái Đất thực tế còn nhiều hơn số lượng sao trong Dải Ngân Hà | Nghe vô lý nhưng có thật | Đọc nhanh | 280 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 280 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. |
 | st-055 | Khi Đại Kim tự tháp sắp hoàn thành, voi ma mút vẫn còn sống trên một hòn đảo Bắc Cực | Nghe vô lý nhưng có thật | Câu chuyện | 2.020 | 8 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-056 | Trên Trạm Vũ trụ ISS lực hấp dẫn có thực sự bằng không như cách gọi "không trọng lực"? | Những điều chúng ta hiểu sai | Câu chuyện | 727 | 0 | 0 | 2 | Viết lại toàn diện | 727 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-056 | Ở trạm ISS, Trái Đất vẫn kéo mạnh gần bằng mặt đất. Vậy sao phi hành gia lại lơ lửng? | Những điều chúng ta hiểu sai | Câu chuyện | 2.242 | 9 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-057 | Mặt Trăng có "mặt tối vĩnh viễn" không? Nửa ta không bao giờ thấy vẫn có ngày và đêm | Những điều chúng ta hiểu sai | Câu chuyện | 1.694 | 7 | 1 | 16 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-058 | Bò tót có thực sự nổi điên vì màu đỏ của tấm vải người đấu bò? | Những điều chúng ta hiểu sai | Đọc nhanh | 322 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 322 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-059 | Mùa đông ra đường đầu ướt có thực sự làm bạn "cảm lạnh" chỉ vì hơi lạnh lùa vào người? | Những điều chúng ta hiểu sai | Câu chuyện | 663 | 0 | 0 | 3 | Viết lại toàn diện | 663 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
