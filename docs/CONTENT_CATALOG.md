@@ -21,10 +21,10 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 66 bài đạt chuẩn 3.0.
-- Giữ nguyên: 66 bài.
+- Bài đã xuất bản: 127, trong đó 67 bài đạt chuẩn 3.0.
+- Giữ nguyên: 67 bài.
 - Biên tập lại: 23 bài.
-- Viết lại toàn diện: 38 bài.
+- Viết lại toàn diện: 37 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
@@ -67,7 +67,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-023 | Lãi kép thực chất vận hành thế nào mà biến một khoản nhỏ đều đặn thành gia tài? | Tiền bạc và cuộc sống | Câu chuyện | 634 | 0 | 0 | 2 | Viết lại toàn diện | 634 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-024 | Trí tuệ nhân tạo giỏi đến đâu, và vì sao vẫn bịa ra được cả một bản án? | Tương lai của chúng ta | Khám phá sâu | 3.359 | 10 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-025 | Trên màn hình điện thoại bạn đang cầm lúc này có hệ sinh thái vi sinh vật nào? | Thế giới vô hình | Câu chuyện | 576 | 0 | 0 | 2 | Viết lại toàn diện | 576 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
-| st-026 | Đại dương tạo ra bao nhiêu oxy? | Thế giới vô hình | Đọc nhanh | 232 | 1 | 0 | 2 | Viết lại toàn diện | Chỉ 232 từ, quá mỏng so với chuẩn 3.0; 1 hình. |
+| st-026 | Biển tạo ra khoảng một nửa lượng oxy của Trái Đất, rồi tự dùng lại gần hết | Thế giới vô hình | Câu chuyện | 1.684 | 6 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-027 | Tôm tít công đập vỡ vỏ ốc bằng hai cú đánh cách nhau chưa tới nửa phần nghìn giây | Những sinh vật kỳ lạ | Câu chuyện | 1.517 | 6 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-028 | Ánh sáng ngôi sao bạn nhìn thấy đêm nay thực chất là bức ảnh quá khứ? | Vũ trụ và sự tồn tại | Câu chuyện | 641 | 1 | 0 | 3 | Biên tập lại | 641 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-029 | Vì sao nắp cống tròn không thể rơi xuống chính cái hố của nó? | Những thứ bình thường không hề bình thường | Đọc nhanh | 812 | 5 | 0 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
