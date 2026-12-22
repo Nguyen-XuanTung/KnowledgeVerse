@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 63 bài đạt chuẩn 3.0.
-- Giữ nguyên: 63 bài.
+- Bài đã xuất bản: 127, trong đó 64 bài đạt chuẩn 3.0.
+- Giữ nguyên: 64 bài.
 - Biên tập lại: 23 bài.
-- Viết lại toàn diện: 41 bài.
+- Viết lại toàn diện: 40 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 38. Bài có ít nhất một nguồn tổng quát: 33.
+- Bài chưa có ảnh nào: 37. Bài có ít nhất một nguồn tổng quát: 33.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -53,7 +53,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-009 | Ngày nước Mỹ có hai buổi trưa và đường đi của giờ chuẩn tới Việt Nam | Thế giới đã từng | Câu chuyện | 1.177 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-010 | Tại sao càng lớn tuổi ta càng cảm thấy một năm trôi qua nhanh vùn vụt? | Bộ não kỳ lạ | Câu chuyện | 586 | 0 | 0 | 2 | Viết lại toàn diện | 586 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-011 | Tại sao ta nhớ rành rọt cả chuyện chưa từng xảy ra? Thí nghiệm kính vỡ năm 1974 | Bộ não kỳ lạ | Câu chuyện | 1.649 | 6 | 1 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-012 | Cá mập đã bơi ngoài đại dương lâu đời hơn cả cây thân gỗ và vành đai Sao Thổ | Nghe vô lý nhưng có thật | Đọc nhanh | 280 | 0 | 0 | 3 | Viết lại toàn diện | Chỉ 280 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. |
+| st-012 | Cá mập có trước cây gỗ, có khi trước cả vành đai Sao Thổ: câu nghe vô lý ấy đúng tới đâu? | Nghe vô lý nhưng có thật | Câu chuyện | 2.675 | 7 | 1 | 15 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-013 | Chuối ăn hằng ngày thực chất là quả mọng còn dâu tây lại không phải | Nghe vô lý nhưng có thật | Đọc nhanh | 333 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 333 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-014 | Con người thực sự chỉ dùng có 10% bộ não của mình như lời đồn điện ảnh? | Những điều chúng ta hiểu sai | Câu chuyện | 586 | 1 | 0 | 2 | Biên tập lại | 586 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-015 | Mùa hè có phải vì Trái Đất tới gần Mặt Trời hơn? Lịch thiên văn năm 2026 nói ngược lại | Những điều chúng ta hiểu sai | Câu chuyện | 1.154 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
