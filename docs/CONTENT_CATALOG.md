@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 33 bài đạt chuẩn 3.0.
-- Giữ nguyên: 33 bài.
+- Bài đã xuất bản: 127, trong đó 36 bài đạt chuẩn 3.0.
+- Giữ nguyên: 36 bài.
 - Biên tập lại: 24 bài.
 - Viết lại toàn diện: 56 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
-- Cần xác minh: 11 bài.
+- Cần xác minh: 8 bài.
 - Trùng lặp hoặc giá trị thấp: 3 bài.
-- Bài chưa có ảnh nào: 61. Bài có ít nhất một nguồn tổng quát: 45.
+- Bài chưa có ảnh nào: 58. Bài có ít nhất một nguồn tổng quát: 42.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -59,7 +59,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-015 | Mùa hè có thật xảy ra vì Trái Đất chạy lại gần Mặt Trời hơn không? | Những điều chúng ta hiểu sai | Đọc nhanh | 296 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 296 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-016 | Ý thức thực sự là gì và làm sao tín hiệu điện tạo ra cảm giác "tôi đang sống"? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.037 | 1 | 0 | 2 | Biên tập lại | 1037 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-017 | Vật chất tối chiếm tới 85% vật chất vũ trụ thực sự là thứ gì? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.022 | 1 | 0 | 3 | Biên tập lại | 1022 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
-| st-018 | Thanh kẹo sô-cô-la chảy mềm trong túi áo kỹ sư radar và chiếc lò vi sóng đầu tiên | Những phát minh tình cờ | Câu chuyện | 626 | 0 | 0 | 2 | Cần xác minh | Các giai thoại thanh kẹo, bỏng ngô và quả trứng quanh phát minh lò vi sóng cần đối chiếu nguồn gốc. |
+| st-018 | Thanh kẹo tan trong túi áo kỹ sư radar: giai thoại lò vi sóng và điều hồ sơ ghi lại | Những phát minh tình cờ | Câu chuyện | 1.928 | 6 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-019 | Đĩa nấm mốc của Fleming phải chờ mười hai năm mới thành thuốc | Những phát minh tình cờ | Câu chuyện | 1.876 | 7 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-020 | Nghịch lý sinh nhật: Tại sao chỉ cần 23 người là xác suất trùng ngày sinh đã quá nửa? | Những nghịch lý kỳ lạ | Câu chuyện | 615 | 1 | 0 | 2 | Biên tập lại | 615 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-021 | Bài toán ba cánh cửa từng khiến gần một nghìn tiến sĩ viết thư bắt lỗi | Những nghịch lý kỳ lạ | Câu chuyện | 1.592 | 5 | 1 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
@@ -71,14 +71,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-027 | Loài tôm tít tung cú đấm gia tốc ngang viên đạn và tạo tia chớp dưới nước? | Những sinh vật kỳ lạ | Câu chuyện | 597 | 0 | 0 | 2 | Viết lại toàn diện | 597 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-028 | Ánh sáng ngôi sao bạn nhìn thấy đêm nay thực chất là bức ảnh quá khứ? | Vũ trụ và sự tồn tại | Câu chuyện | 641 | 1 | 0 | 3 | Biên tập lại | 641 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-029 | Vì sao nắp cống tròn không thể rơi xuống chính cái hố của nó? | Những thứ bình thường không hề bình thường | Đọc nhanh | 812 | 5 | 0 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-030 | Tại sao bàn phím máy tính không xếp theo thứ tự A B C D E cho dễ tìm? | Những thứ bình thường không hề bình thường | Câu chuyện | 595 | 0 | 0 | 2 | Cần xác minh | Thuyết bàn phím QWERTY sinh ra để chống kẹt cần là vẫn đang bị tranh luận; cần nói rõ đây là giả thuyết. |
+| st-030 | Bàn phím từng xếp theo A B C. Vì sao nó thành QWERTY? | Những thứ bình thường không hề bình thường | Câu chuyện | 1.549 | 6 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-031 | Nếu Mặt Trăng có bầu khí quyển dày như Trái Đất? | Nếu như? | Câu chuyện | 723 | 0 | 0 | 3 | Viết lại toàn diện | 723 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-032 | Nếu mọi chiếc đồng hồ trên thế giới chạy sai cùng một lúc? | Nếu như? | Câu chuyện | 739 | 1 | 0 | 4 | Biên tập lại | 739 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-033 | Nếu mọi người đều có trí nhớ hoàn hảo không quên gì? | Nếu như? | Câu chuyện | 700 | 0 | 0 | 3 | Viết lại toàn diện | 700 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-034 | Nếu Internet biến mất hoàn toàn trong một tuần? | Nếu như? | Khám phá sâu | 1.057 | 1 | 0 | 4 | Biên tập lại | 1057 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-035 | Nếu bạn nhảy vào một đường hầm xuyên thẳng qua tâm Trái Đất? | Nếu như? | Câu chuyện | 694 | 1 | 0 | 3 | Biên tập lại | 694 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-036 | Chiếc bánh madeleine của Proust và vì sao mùi hương kéo ta về tuổi thơ | Tại sao lại thế? | Câu chuyện | 1.288 | 5 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-037 | Tại sao tiếng mưa rơi lại khiến nhiều người cảm thấy dễ ngủ hơn? | Tại sao lại thế? | Đọc nhanh | 247 | 0 | 0 | 3 | Cần xác minh | Bằng chứng về tác dụng của tiếng ồn hồng với giấc ngủ còn yếu; cần hạ mức chắc chắn. |
+| st-037 | Tiếng mưa ru ngủ: điều khoa học đo được và điều còn chưa chắc | Tại sao lại thế? | Đọc nhanh | 684 | 3 | 0 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-038 | Tại sao quãng đường đi chơi xa luôn có cảm giác lâu hơn lúc quay về? | Tại sao lại thế? | Câu chuyện | 636 | 0 | 0 | 3 | Viết lại toàn diện | 636 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-039 | Tại sao bầu trời ban ngày có màu xanh còn hoàng hôn lại hóa đỏ cam? | Tại sao lại thế? | Câu chuyện | 577 | 2 | 0 | 3 | Biên tập lại | 577 từ, dưới mức 1.000 từ; đã có 2 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-040 | Một tin nhắn vượt Thái Bình Dương thế nào? | Thế giới vận hành thế nào? | Khám phá sâu | 2.636 | 10 | 2 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
