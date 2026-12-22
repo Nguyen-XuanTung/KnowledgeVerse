@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 59 bài đạt chuẩn 3.0.
-- Giữ nguyên: 59 bài.
+- Bài đã xuất bản: 127, trong đó 60 bài đạt chuẩn 3.0.
+- Giữ nguyên: 60 bài.
 - Biên tập lại: 23 bài.
-- Viết lại toàn diện: 45 bài.
+- Viết lại toàn diện: 44 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 42. Bài có ít nhất một nguồn tổng quát: 33.
+- Bài chưa có ảnh nào: 41. Bài có ít nhất một nguồn tổng quát: 33.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -104,7 +104,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-060 | Tóc và móng tay có tiếp tục mọc dài ra sau khi con người đã qua đời? | Những điều chúng ta hiểu sai | Đọc nhanh | 307 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 307 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-061 | Sự sống đầu tiên trên Trái Đất đã bùng lên từ hóa chất vô cơ bằng bước ngoặt nào? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.005 | 1 | 0 | 3 | Biên tập lại | 1005 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-062 | Vũ trụ rộng thế, sao chưa thấy ai? Câu hỏi bên bàn ăn trưa của Enrico Fermi | Những câu hỏi chưa có lời giải | Câu chuyện | 2.706 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-063 | Vũ trụ của chúng ta kéo dài vô tận hay khép kín như một mặt cầu ba chiều hữu hạn? | Những câu hỏi chưa có lời giải | Câu chuyện | 746 | 0 | 0 | 3 | Viết lại toàn diện | 746 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-063 | Vũ trụ kéo dài vô tận, hay khép kín mà không có mép? | Những câu hỏi chưa có lời giải | Câu chuyện | 1.817 | 7 | 1 | 12 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-064 | Giấc mơ xuất hiện để làm gì: dọn dẹp ký ức, tập dượt hiểm họa hay sản phẩm phụ của não? | Những câu hỏi chưa có lời giải | Câu chuyện | 701 | 1 | 0 | 2 | Biên tập lại | 701 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-065 | Phản vật chất đã đi đâu? Từ tấm ảnh năm 1932 đến phát hiện của CERN năm 2025 | Những câu hỏi chưa có lời giải | Câu chuyện | 2.552 | 6 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-066 | Thử nghiệm chế tạo keo siêu dính thất bại và sự ra đời của tờ giấy nhớ Post-it | Những phát minh tình cờ | Câu chuyện | 648 | 0 | 0 | 2 | Viết lại toàn diện | 648 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
