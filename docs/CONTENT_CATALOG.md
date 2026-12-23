@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 90 bài đạt chuẩn 3.0.
-- Giữ nguyên: 90 bài.
+- Bài đã xuất bản: 127, trong đó 91 bài đạt chuẩn 3.0.
+- Giữ nguyên: 91 bài.
 - Biên tập lại: 18 bài.
-- Viết lại toàn diện: 19 bài.
+- Viết lại toàn diện: 18 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 19. Bài có ít nhất một nguồn tổng quát: 32.
+- Bài chưa có ảnh nào: 18. Bài có ít nhất một nguồn tổng quát: 32.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -115,7 +115,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-071 | Con tàu Theseus: Thay sạch từng tấm ván gỗ cũ theo năm tháng, liệu đó còn là con tàu ban đầu? | Những nghịch lý kỳ lạ | Câu chuyện | 735 | 0 | 0 | 2 | Viết lại toàn diện | 735 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-072 | Berkeley có thiên vị nam giới không? Nghịch lý Simpson trong bảng tuyển sinh năm 1973 | Những nghịch lý kỳ lạ | Câu chuyện | 2.129 | 8 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-073 | Nghịch lý tiết kiệm: Khi mọi người cùng thắt lưng buộc bụng, cả xã hội lại nghèo đi? | Những nghịch lý kỳ lạ | Câu chuyện | 628 | 0 | 0 | 2 | Viết lại toàn diện | 628 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
-| st-074 | Nghịch lý lựa chọn: Tại sao một kệ hàng có 24 loại mứt lại bán được ít hơn kệ chỉ bày 6 loại? | Những nghịch lý kỳ lạ | Câu chuyện | 669 | 0 | 0 | 3 | Viết lại toàn diện | 669 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
+| st-074 | Quầy 24 loại mứt đông khách hơn mà chỉ 4 người mua, quầy 6 loại có 31 người: nghịch lý ấy đúng tới đâu? | Những nghịch lý kỳ lạ | Câu chuyện | 1.501 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-075 | Mở thêm một con đường, ai cũng về nhà muộn hơn: bài toán bốn ngã tư của Dietrich Braess | Những nghịch lý kỳ lạ | Câu chuyện | 2.384 | 7 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-076 | Tờ 100.000 đồng sau 15 năm chỉ còn khoảng nửa sức mua: ai đo, và giá tô phở được tính vào thế nào? | Tiền bạc và cuộc sống | Câu chuyện | 1.718 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-077 | Món không ai mua trên bảng giá: hiệu ứng chim mồi mạnh tới đâu ngoài đời? | Tiền bạc và cuộc sống | Câu chuyện | 1.538 | 6 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
