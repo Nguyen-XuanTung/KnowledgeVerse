@@ -21,9 +21,9 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 75 bài đạt chuẩn 3.0.
-- Giữ nguyên: 75 bài.
-- Biên tập lại: 19 bài.
+- Bài đã xuất bản: 127, trong đó 76 bài đạt chuẩn 3.0.
+- Giữ nguyên: 76 bài.
+- Biên tập lại: 18 bài.
 - Viết lại toàn diện: 33 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
@@ -141,7 +141,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-097 | Vì sao vụ nổ ngoài vũ trụ không có tiếng? Năm 1660, Robert Boyle hút không khí quanh một chiếc đồng hồ đang chạy | Vũ trụ và sự tồn tại | Câu chuyện | 1.992 | 7 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-098 | Tấm ảnh Trái Đất phải xin tới lần thứ sáu mới được chụp | Vũ trụ và sự tồn tại | Câu chuyện | 1.247 | 6 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-099 | Năm 1612, hai "ngôi sao" bên Sao Thổ biến mất khỏi kính của Galileo vì vành đai mỏng tới khó tin | Vũ trụ và sự tồn tại | Câu chuyện | 1.715 | 6 | 1 | 13 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
-| st-100 | Nếu rơi về phía hố đen, hiện tượng 'kéo sợi mì Ý' xảy ra theo cơ chế nào? | Vũ trụ và sự tồn tại | Khám phá sâu | 1.066 | 1 | 0 | 3 | Biên tập lại | 1066 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-100 | Rơi vào hố đen, cơ thể có bị kéo dài như sợi mì? Năm 1992, Sao Mộc đã xé một sao chổi theo đúng cách ấy | Vũ trụ và sự tồn tại | Câu chuyện | 2.505 | 7 | 1 | 12 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-101 | Tấm gương trong thang máy: giai thoại về sự chờ đợi và một công dụng ít ai để ý | Những thứ bình thường không hề bình thường | Đọc nhanh | 964 | 3 | 0 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-102 | Điều gì thực sự tạo nên mùi thơm khó cưỡng của ổ bánh mì mới nướng? | Những thứ bình thường không hề bình thường | Câu chuyện | 635 | 0 | 0 | 2 | Viết lại toàn diện | 635 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-103 | Hai vạch gờ trên phím F và J, và bằng sáng chế bị dẫn sai | Những thứ bình thường không hề bình thường | Đọc nhanh | 593 | 4 | 0 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
