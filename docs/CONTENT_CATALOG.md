@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 111 bài đạt chuẩn 3.0.
-- Giữ nguyên: 111 bài.
-- Biên tập lại: 16 bài.
+- Bài đã xuất bản: 127, trong đó 114 bài đạt chuẩn 3.0.
+- Giữ nguyên: 114 bài.
+- Biên tập lại: 13 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 0. Bài có ít nhất một nguồn tổng quát: 26.
+- Bài chưa có ảnh nào: 0. Bài có ít nhất một nguồn tổng quát: 25.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -49,13 +49,13 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-005 | Vài giây sau khi quẹt thẻ, con chip nói gì với ngân hàng? Một nhóm ở Cambridge từng nghe lén cuộc trò chuyện ấy | Thế giới vận hành thế nào? | Câu chuyện | 1.502 | 7 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-006 | Làm sao Google Maps biết đường phía trước đang tắc? Một xe kéo chở 99 chiếc điện thoại đã cho thấy câu trả lời | Thế giới vận hành thế nào? | Câu chuyện | 1.607 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-007 | Trước khi đồng hồ báo thức thành đồ thường dùng, ai gõ cửa sổ gọi công nhân dậy lúc 3 giờ sáng? | Thế giới đã từng | Câu chuyện | 1.028 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
-| st-008 | Đô thị cổ Hội An thế kỷ 16 đến 18 vận hành như trạm trung chuyển quốc tế ra sao? | Thế giới đã từng | Câu chuyện | 614 | 1 | 0 | 2 | Biên tập lại | 614 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-008 | Đô thị cổ Hội An thế kỷ 16 đến 18 vận hành như trạm trung chuyển quốc tế ra sao? | Thế giới đã từng | Câu chuyện | 2.463 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
 | st-009 | Ngày nước Mỹ có hai buổi trưa và đường đi của giờ chuẩn tới Việt Nam | Thế giới đã từng | Câu chuyện | 1.177 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-010 | Vì sao càng lớn, năm tháng càng trôi nhanh? Các khảo sát chỉ thấy điều đó ở quãng 10 năm | Bộ não kỳ lạ | Câu chuyện | 1.719 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-011 | Tại sao ta nhớ rành rọt cả chuyện chưa từng xảy ra? Thí nghiệm kính vỡ năm 1974 | Bộ não kỳ lạ | Câu chuyện | 1.649 | 6 | 1 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-012 | Cá mập có trước cây gỗ, có khi trước cả vành đai Sao Thổ: câu nghe vô lý ấy đúng tới đâu? | Nghe vô lý nhưng có thật | Câu chuyện | 2.675 | 7 | 1 | 15 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-013 | Chuối là quả mọng còn dâu tây thì không? Một vụ kiện cà chua, quả chuối dại đầy hạt và thí nghiệm bóc hạt dâu | Nghe vô lý nhưng có thật | Câu chuyện | 1.638 | 6 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
-| st-014 | Con người thực sự chỉ dùng có 10% bộ não của mình như lời đồn điện ảnh? | Những điều chúng ta hiểu sai | Câu chuyện | 586 | 1 | 0 | 2 | Biên tập lại | 586 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-014 | Con người thực sự chỉ dùng có 10% bộ não của mình như lời đồn điện ảnh? | Những điều chúng ta hiểu sai | Câu chuyện | 1.531 | 8 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
 | st-015 | Mùa hè có phải vì Trái Đất tới gần Mặt Trời hơn? Lịch thiên văn năm 2026 nói ngược lại | Những điều chúng ta hiểu sai | Câu chuyện | 1.154 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-016 | Ý thức thực sự là gì và làm sao tín hiệu điện tạo ra cảm giác "tôi đang sống"? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.037 | 1 | 0 | 2 | Biên tập lại | 1037 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-017 | Vật chất tối chiếm tới 85% vật chất vũ trụ thực sự là thứ gì? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.022 | 1 | 0 | 3 | Biên tập lại | 1022 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
@@ -80,7 +80,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-036 | Chiếc bánh madeleine của Proust và vì sao mùi hương kéo ta về tuổi thơ | Tại sao lại thế? | Câu chuyện | 1.288 | 5 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-037 | Tiếng mưa ru ngủ: điều khoa học đo được và điều còn chưa chắc | Tại sao lại thế? | Đọc nhanh | 684 | 3 | 0 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-038 | Vì sao đường đi chơi có vẻ dài hơn đường về? Các thí nghiệm chỉ ra kỳ vọng ở chặng đi | Tại sao lại thế? | Câu chuyện | 1.439 | 5 | 1 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
-| st-039 | Tại sao bầu trời ban ngày có màu xanh còn hoàng hôn lại hóa đỏ cam? | Tại sao lại thế? | Câu chuyện | 577 | 2 | 0 | 3 | Biên tập lại | 577 từ, dưới mức 1.000 từ; đã có 2 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-039 | Tại sao bầu trời ban ngày có màu xanh còn hoàng hôn lại hóa đỏ cam? | Tại sao lại thế? | Câu chuyện | 2.137 | 8 | 3 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
 | st-040 | Một tin nhắn vượt Thái Bình Dương thế nào? | Thế giới vận hành thế nào? | Khám phá sâu | 2.636 | 10 | 2 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-041 | Tiền trong tài khoản ngân hàng thực sự nằm ở đâu? Hàng người trước Northern Rock năm 2007 cho thấy câu trả lời | Thế giới vận hành thế nào? | Câu chuyện | 2.420 | 7 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-042 | Bấm xóa một bức ảnh, nó biến khỏi màn hình nhưng chưa chắc đã rời khỏi chip nhớ | Thế giới vận hành thế nào? | Câu chuyện | 2.265 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
