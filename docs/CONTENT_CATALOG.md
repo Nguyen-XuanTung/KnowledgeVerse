@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 84 bài đạt chuẩn 3.0.
-- Giữ nguyên: 84 bài.
+- Bài đã xuất bản: 127, trong đó 85 bài đạt chuẩn 3.0.
+- Giữ nguyên: 85 bài.
 - Biên tập lại: 18 bài.
-- Viết lại toàn diện: 25 bài.
+- Viết lại toàn diện: 24 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 25. Bài có ít nhất một nguồn tổng quát: 33.
+- Bài chưa có ảnh nào: 24. Bài có ít nhất một nguồn tổng quát: 32.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -132,7 +132,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-088 | Bên trong cốc nước đứng yên, phân tử nước đang lao đi nhanh cỡ nào? | Thế giới vô hình | Đọc nhanh | 310 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 310 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-089 | Trên mặt bạn có bọ sống không? Từ con số 14% đến 100% của một nghiên cứu năm 2014 | Thế giới vô hình | Câu chuyện | 2.049 | 7 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-090 | Vì sao bức xạ hồng ngoại biến cơ thể bạn thành bóng đèn 100 watt trong đêm? | Thế giới vô hình | Đọc nhanh | 320 | 0 | 0 | 3 | Viết lại toàn diện | Chỉ 320 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
-| st-091 | Vì sao kiến vác nặng gấp hàng chục lần cơ thể mà không gãy chân như người khổng lồ? | Những sinh vật kỳ lạ | Đọc nhanh | 314 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 314 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-091 | Kiến khỏe thật hay chỉ vì nhỏ? Từ khúc xương phóng to của Galileo tới những miếng băng dán trên lá | Những sinh vật kỳ lạ | Câu chuyện | 2.343 | 7 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-092 | Sao mực và bạch tuộc mù màu mà ngụy trang khớp hoàn hảo với san hô? | Những sinh vật kỳ lạ | Câu chuyện | 719 | 0 | 0 | 2 | Viết lại toàn diện | 719 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-093 | Bay 11 ngày không nghỉ từ Alaska tới Tasmania: theo chân một con chim choắt non bốn tháng tuổi | Những sinh vật kỳ lạ | Câu chuyện | 2.551 | 6 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-094 | Không có não, sao nấm nhầy vẽ được mạng gần giống đường sắt Tokyo? Đi từ một ống nhỏ tới cả tấm bản đồ | Những sinh vật kỳ lạ | Câu chuyện | 2.217 | 6 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
