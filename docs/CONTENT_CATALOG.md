@@ -21,9 +21,9 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 91 bài đạt chuẩn 3.0.
-- Giữ nguyên: 91 bài.
-- Biên tập lại: 18 bài.
+- Bài đã xuất bản: 127, trong đó 92 bài đạt chuẩn 3.0.
+- Giữ nguyên: 92 bài.
+- Biên tập lại: 17 bài.
 - Viết lại toàn diện: 18 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
@@ -76,7 +76,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-032 | Nếu mọi chiếc đồng hồ trên thế giới chạy sai cùng một lúc? | Nếu như? | Câu chuyện | 739 | 1 | 0 | 4 | Biên tập lại | 739 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-033 | Nếu ai cũng nhớ được từng ngày trong đời, chuyện gì sẽ đổi khác? | Nếu như? | Câu chuyện | 2.329 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-034 | Nếu Internet biến mất hoàn toàn trong một tuần? | Nếu như? | Khám phá sâu | 1.057 | 1 | 0 | 4 | Biên tập lại | 1057 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
-| st-035 | Nếu bạn nhảy vào một đường hầm xuyên thẳng qua tâm Trái Đất? | Nếu như? | Câu chuyện | 694 | 1 | 0 | 3 | Biên tập lại | 694 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
+| st-035 | Nhảy vào đường hầm xuyên qua tâm Trái Đất, bao lâu sau bạn trồi lên ở đầu bên kia? | Nếu như? | Câu chuyện | 1.968 | 5 | 1 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-036 | Chiếc bánh madeleine của Proust và vì sao mùi hương kéo ta về tuổi thơ | Tại sao lại thế? | Câu chuyện | 1.288 | 5 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-037 | Tiếng mưa ru ngủ: điều khoa học đo được và điều còn chưa chắc | Tại sao lại thế? | Đọc nhanh | 684 | 3 | 0 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-038 | Tại sao quãng đường đi chơi xa luôn có cảm giác lâu hơn lúc quay về? | Tại sao lại thế? | Câu chuyện | 636 | 0 | 0 | 3 | Viết lại toàn diện | 636 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
