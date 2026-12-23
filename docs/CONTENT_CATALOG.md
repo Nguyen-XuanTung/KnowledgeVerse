@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 74 bài đạt chuẩn 3.0.
-- Giữ nguyên: 74 bài.
+- Bài đã xuất bản: 127, trong đó 75 bài đạt chuẩn 3.0.
+- Giữ nguyên: 75 bài.
 - Biên tập lại: 19 bài.
-- Viết lại toàn diện: 34 bài.
+- Viết lại toàn diện: 33 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 33. Bài có ít nhất một nguồn tổng quát: 32.
+- Bài chưa có ảnh nào: 32. Bài có ít nhất một nguồn tổng quát: 32.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -138,7 +138,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-094 | Loài nấm nhầy không não bộ vẽ lại mạng lưới đường sắt tối ưu giống Tokyo thế nào? | Những sinh vật kỳ lạ | Câu chuyện | 724 | 0 | 0 | 2 | Viết lại toàn diện | 724 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-095 | Rừng ngập mặn ven biển Việt Nam đứng vững giữa triều cường và bùn mặn bằng cách nào? | Những sinh vật kỳ lạ | Câu chuyện | 714 | 1 | 0 | 2 | Biên tập lại | 714 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-096 | Đi tới tương lai không cần cỗ máy thời gian? Năm 1971, bốn đồng hồ nguyên tử được mua vé bay vòng quanh Trái Đất | Vũ trụ và sự tồn tại | Câu chuyện | 2.463 | 8 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
-| st-097 | Tại sao không có tiếng nổ ầm ĩ nào truyền tới được tai ta trong không gian vũ trụ? | Vũ trụ và sự tồn tại | Đọc nhanh | 332 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 332 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-097 | Vì sao vụ nổ ngoài vũ trụ không có tiếng? Năm 1660, Robert Boyle hút không khí quanh một chiếc đồng hồ đang chạy | Vũ trụ và sự tồn tại | Câu chuyện | 1.992 | 7 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-098 | Tấm ảnh Trái Đất phải xin tới lần thứ sáu mới được chụp | Vũ trụ và sự tồn tại | Câu chuyện | 1.247 | 6 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-099 | Năm 1612, hai "ngôi sao" bên Sao Thổ biến mất khỏi kính của Galileo vì vành đai mỏng tới khó tin | Vũ trụ và sự tồn tại | Câu chuyện | 1.715 | 6 | 1 | 13 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-100 | Nếu rơi về phía hố đen, hiện tượng 'kéo sợi mì Ý' xảy ra theo cơ chế nào? | Vũ trụ và sự tồn tại | Khám phá sâu | 1.066 | 1 | 0 | 3 | Biên tập lại | 1066 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
