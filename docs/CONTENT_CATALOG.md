@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 102 bài đạt chuẩn 3.0.
-- Giữ nguyên: 102 bài.
+- Bài đã xuất bản: 127, trong đó 105 bài đạt chuẩn 3.0.
+- Giữ nguyên: 105 bài.
 - Biên tập lại: 17 bài.
-- Viết lại toàn diện: 8 bài.
+- Viết lại toàn diện: 5 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 8. Bài có ít nhất một nguồn tổng quát: 28.
+- Bài chưa có ảnh nào: 5. Bài có ít nhất một nguồn tổng quát: 27.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -66,7 +66,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-022 | Tại sao chính phủ không in thêm thật nhiều tiền giấy để chia cho mọi người đều giàu? | Tiền bạc và cuộc sống | Câu chuyện | 623 | 1 | 0 | 3 | Biên tập lại | 623 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-023 | Lãi kép thực chất vận hành thế nào mà biến một khoản nhỏ đều đặn thành gia tài? | Tiền bạc và cuộc sống | Câu chuyện | 634 | 0 | 0 | 2 | Viết lại toàn diện | 634 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-024 | Trí tuệ nhân tạo giỏi đến đâu, và vì sao vẫn bịa ra được cả một bản án? | Tương lai của chúng ta | Khám phá sâu | 3.359 | 10 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-025 | Trên màn hình điện thoại bạn đang cầm lúc này có hệ sinh thái vi sinh vật nào? | Thế giới vô hình | Câu chuyện | 576 | 0 | 0 | 2 | Viết lại toàn diện | 576 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-025 | Trên màn hình điện thoại có những vi khuẩn nào? Phần lớn là vi khuẩn của chính chủ máy | Thế giới vô hình | Câu chuyện | 1.345 | 6 | 2 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-026 | Biển tạo ra khoảng một nửa lượng oxy của Trái Đất, rồi tự dùng lại gần hết | Thế giới vô hình | Câu chuyện | 1.684 | 6 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-027 | Tôm tít công đập vỡ vỏ ốc bằng hai cú đánh cách nhau chưa tới nửa phần nghìn giây | Những sinh vật kỳ lạ | Câu chuyện | 1.517 | 6 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-028 | Ánh sao bạn thấy đêm nay rời đi từ bao giờ? Ngôi sao "nổ năm 1987" thật ra đã nổ từ khoảng 168.000 năm trước | Vũ trụ và sự tồn tại | Câu chuyện | 2.233 | 8 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
@@ -79,13 +79,13 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-035 | Nhảy vào đường hầm xuyên qua tâm Trái Đất, bao lâu sau bạn trồi lên ở đầu bên kia? | Nếu như? | Câu chuyện | 1.968 | 5 | 1 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-036 | Chiếc bánh madeleine của Proust và vì sao mùi hương kéo ta về tuổi thơ | Tại sao lại thế? | Câu chuyện | 1.288 | 5 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-037 | Tiếng mưa ru ngủ: điều khoa học đo được và điều còn chưa chắc | Tại sao lại thế? | Đọc nhanh | 684 | 3 | 0 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-038 | Tại sao quãng đường đi chơi xa luôn có cảm giác lâu hơn lúc quay về? | Tại sao lại thế? | Câu chuyện | 636 | 0 | 0 | 3 | Viết lại toàn diện | 636 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
+| st-038 | Vì sao đường đi chơi có vẻ dài hơn đường về? Các thí nghiệm chỉ ra kỳ vọng ở chặng đi | Tại sao lại thế? | Câu chuyện | 1.439 | 5 | 1 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-039 | Tại sao bầu trời ban ngày có màu xanh còn hoàng hôn lại hóa đỏ cam? | Tại sao lại thế? | Câu chuyện | 577 | 2 | 0 | 3 | Biên tập lại | 577 từ, dưới mức 1.000 từ; đã có 2 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-040 | Một tin nhắn vượt Thái Bình Dương thế nào? | Thế giới vận hành thế nào? | Khám phá sâu | 2.636 | 10 | 2 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-041 | Tiền trong tài khoản ngân hàng thực sự nằm ở đâu? Hàng người trước Northern Rock năm 2007 cho thấy câu trả lời | Thế giới vận hành thế nào? | Câu chuyện | 2.420 | 7 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-042 | Bấm xóa một bức ảnh, nó biến khỏi màn hình nhưng chưa chắc đã rời khỏi chip nhớ | Thế giới vận hành thế nào? | Câu chuyện | 2.265 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-043 | Vì sao chiếc máy bay nặng 575 tấn vẫn bay lên được? Lời giải thích quen thuộc sai ở đâu | Thế giới vận hành thế nào? | Câu chuyện | 1.811 | 6 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-044 | Cuộc sống hằng ngày của một gia đình trước khi có tủ lạnh diễn ra thế nào? | Thế giới đã từng | Câu chuyện | 664 | 0 | 0 | 3 | Viết lại toàn diện | 664 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
+| st-044 | Trước khi có tủ lạnh, người ta giữ thức ăn ra sao? Từ hố cá ủ chua 9.200 năm tuổi tới tàu chở băng | Thế giới đã từng | Câu chuyện | 1.875 | 7 | 2 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-045 | Tại sao loài người phát minh ra tiền thay vì tiếp tục đổi gà lấy thóc? | Thế giới đã từng | Câu chuyện | 644 | 1 | 0 | 3 | Biên tập lại | 644 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 2/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-046 | Một ngày học tập của sinh viên đại học thời Trung cổ khác gì ngày nay? | Thế giới đã từng | Câu chuyện | 646 | 0 | 0 | 2 | Viết lại toàn diện | 646 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-047 | Văn Miếu Quốc Tử Giám và hệ thống thi cử Đại Việt từng tuyển chọn nhân tài ra sao? | Thế giới đã từng | Câu chuyện | 616 | 1 | 0 | 3 | Biên tập lại | 616 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
