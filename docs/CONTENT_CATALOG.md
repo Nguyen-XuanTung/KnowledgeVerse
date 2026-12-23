@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 79 bài đạt chuẩn 3.0.
-- Giữ nguyên: 79 bài.
+- Bài đã xuất bản: 127, trong đó 80 bài đạt chuẩn 3.0.
+- Giữ nguyên: 80 bài.
 - Biên tập lại: 18 bài.
-- Viết lại toàn diện: 30 bài.
+- Viết lại toàn diện: 29 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 29. Bài có ít nhất một nguồn tổng quát: 32.
+- Bài chưa có ảnh nào: 28. Bài có ít nhất một nguồn tổng quát: 31.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -54,7 +54,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-010 | Vì sao càng lớn, năm tháng càng trôi nhanh? Các khảo sát chỉ thấy điều đó ở quãng 10 năm | Bộ não kỳ lạ | Câu chuyện | 1.719 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-011 | Tại sao ta nhớ rành rọt cả chuyện chưa từng xảy ra? Thí nghiệm kính vỡ năm 1974 | Bộ não kỳ lạ | Câu chuyện | 1.649 | 6 | 1 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-012 | Cá mập có trước cây gỗ, có khi trước cả vành đai Sao Thổ: câu nghe vô lý ấy đúng tới đâu? | Nghe vô lý nhưng có thật | Câu chuyện | 2.675 | 7 | 1 | 15 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-013 | Chuối ăn hằng ngày thực chất là quả mọng còn dâu tây lại không phải | Nghe vô lý nhưng có thật | Đọc nhanh | 333 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 333 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-013 | Chuối là quả mọng còn dâu tây thì không? Một vụ kiện cà chua, quả chuối dại đầy hạt và thí nghiệm bóc hạt dâu | Nghe vô lý nhưng có thật | Câu chuyện | 1.638 | 6 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-014 | Con người thực sự chỉ dùng có 10% bộ não của mình như lời đồn điện ảnh? | Những điều chúng ta hiểu sai | Câu chuyện | 586 | 1 | 0 | 2 | Biên tập lại | 586 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-015 | Mùa hè có phải vì Trái Đất tới gần Mặt Trời hơn? Lịch thiên văn năm 2026 nói ngược lại | Những điều chúng ta hiểu sai | Câu chuyện | 1.154 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-016 | Ý thức thực sự là gì và làm sao tín hiệu điện tạo ra cảm giác "tôi đang sống"? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.037 | 1 | 0 | 2 | Biên tập lại | 1037 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
