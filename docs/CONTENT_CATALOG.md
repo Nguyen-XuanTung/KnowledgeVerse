@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 89 bài đạt chuẩn 3.0.
-- Giữ nguyên: 89 bài.
+- Bài đã xuất bản: 127, trong đó 90 bài đạt chuẩn 3.0.
+- Giữ nguyên: 90 bài.
 - Biên tập lại: 18 bài.
-- Viết lại toàn diện: 20 bài.
+- Viết lại toàn diện: 19 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 20. Bài có ít nhất một nguồn tổng quát: 32.
+- Bài chưa có ảnh nào: 19. Bài có ít nhất một nguồn tổng quát: 32.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -110,7 +110,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-066 | Thử nghiệm chế tạo keo siêu dính thất bại và sự ra đời của tờ giấy nhớ Post-it | Những phát minh tình cờ | Câu chuyện | 648 | 0 | 0 | 2 | Viết lại toàn diện | 648 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-067 | Chuyến đi dạo cùng chú chó trên núi và những hạt gai móc sinh ra khóa dán Velcro | Những phát minh tình cờ | Câu chuyện | 635 | 0 | 0 | 2 | Viết lại toàn diện | 635 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-068 | Bàn tay đeo nhẫn và cơn sốt tia X năm 1896 | Những phát minh tình cờ | Câu chuyện | 1.877 | 6 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-069 | Tai nạn đổ hỗn hợp cao su lên bếp lò nóng mở đường cho toàn bộ ngành lốp xe hơi | Những phát minh tình cờ | Câu chuyện | 725 | 0 | 0 | 2 | Viết lại toàn diện | 725 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
+| st-069 | Miếng cao su cháy sém trên bếp lò năm 1839 là tai nạn, hay kết quả của bốn năm mày mò? | Những phát minh tình cờ | Câu chuyện | 2.321 | 6 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-070 | Tiếng ồn mà lau sạch phân chim cũng không hết | Những phát minh tình cờ | Câu chuyện | 1.591 | 6 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-071 | Con tàu Theseus: Thay sạch từng tấm ván gỗ cũ theo năm tháng, liệu đó còn là con tàu ban đầu? | Những nghịch lý kỳ lạ | Câu chuyện | 735 | 0 | 0 | 2 | Viết lại toàn diện | 735 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-072 | Berkeley có thiên vị nam giới không? Nghịch lý Simpson trong bảng tuyển sinh năm 1973 | Những nghịch lý kỳ lạ | Câu chuyện | 2.129 | 8 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
