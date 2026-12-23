@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 87 bài đạt chuẩn 3.0.
-- Giữ nguyên: 87 bài.
+- Bài đã xuất bản: 127, trong đó 88 bài đạt chuẩn 3.0.
+- Giữ nguyên: 88 bài.
 - Biên tập lại: 18 bài.
-- Viết lại toàn diện: 22 bài.
+- Viết lại toàn diện: 21 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 22. Bài có ít nhất một nguồn tổng quát: 32.
+- Bài chưa có ảnh nào: 21. Bài có ít nhất một nguồn tổng quát: 32.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -127,7 +127,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-083 | Khi robot hình người vào nhà máy thật, việc gì dễ và việc gì vẫn khó? | Tương lai của chúng ta | Câu chuyện | 1.154 | 6 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-084 | CRISPR đã chữa được bệnh gì ngoài đời thật? Một danh sách rất ngắn, tính đến cuối năm 2026 | Tương lai của chúng ta | Câu chuyện | 1.479 | 6 | 2 | 18 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-085 | Thành phố bọt biển chống ngập lụt và nắng nóng đô thị được thiết kế ra sao? | Tương lai của chúng ta | Câu chuyện | 716 | 1 | 0 | 3 | Biên tập lại | 716 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
-| st-086 | Vì sao bức tường gạch cản ánh sáng Mặt Trời nhưng vẫn cho Wi-Fi xuyên qua? | Thế giới vô hình | Câu chuyện | 716 | 0 | 0 | 2 | Viết lại toàn diện | 716 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-086 | Vì sao tường gạch chặn được nắng mà không chặn được Wi-Fi? Câu trả lời bắt đầu từ tia lửa của Hertz năm 1888 | Thế giới vô hình | Câu chuyện | 3.133 | 7 | 1 | 12 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-087 | Bồn chất tẩy rửa dưới mỏ vàng và hai phần ba số neutrino Mặt Trời mất tích | Thế giới vô hình | Câu chuyện | 1.457 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-088 | Bên trong cốc nước đứng yên, phân tử nước đang lao đi nhanh cỡ nào? | Thế giới vô hình | Câu chuyện | 3.414 | 7 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-089 | Trên mặt bạn có bọ sống không? Từ con số 14% đến 100% của một nghiên cứu năm 2014 | Thế giới vô hình | Câu chuyện | 2.049 | 7 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
