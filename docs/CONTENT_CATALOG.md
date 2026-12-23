@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 88 bài đạt chuẩn 3.0.
-- Giữ nguyên: 88 bài.
+- Bài đã xuất bản: 127, trong đó 89 bài đạt chuẩn 3.0.
+- Giữ nguyên: 89 bài.
 - Biên tập lại: 18 bài.
-- Viết lại toàn diện: 21 bài.
+- Viết lại toàn diện: 20 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 21. Bài có ít nhất một nguồn tổng quát: 32.
+- Bài chưa có ảnh nào: 20. Bài có ít nhất một nguồn tổng quát: 32.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -131,7 +131,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-087 | Bồn chất tẩy rửa dưới mỏ vàng và hai phần ba số neutrino Mặt Trời mất tích | Thế giới vô hình | Câu chuyện | 1.457 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-088 | Bên trong cốc nước đứng yên, phân tử nước đang lao đi nhanh cỡ nào? | Thế giới vô hình | Câu chuyện | 3.414 | 7 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-089 | Trên mặt bạn có bọ sống không? Từ con số 14% đến 100% của một nghiên cứu năm 2014 | Thế giới vô hình | Câu chuyện | 2.049 | 7 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-090 | Vì sao bức xạ hồng ngoại biến cơ thể bạn thành bóng đèn 100 watt trong đêm? | Thế giới vô hình | Đọc nhanh | 320 | 0 | 0 | 3 | Viết lại toàn diện | Chỉ 320 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-090 | Nếu mắt nhìn được tia hồng ngoại, phòng tối sẽ ra sao? Cơ thể bạn mất chừng 100 watt qua thứ ánh sáng ấy | Thế giới vô hình | Đọc nhanh | 1.025 | 6 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-091 | Kiến khỏe thật hay chỉ vì nhỏ? Từ khúc xương phóng to của Galileo tới những miếng băng dán trên lá | Những sinh vật kỳ lạ | Câu chuyện | 2.343 | 7 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-092 | Mực và bạch tuộc mù màu, sao vẫn đổi màu khớp với nền? Hồ sơ một vụ án thị giác chưa khép | Những sinh vật kỳ lạ | Câu chuyện | 3.040 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-093 | Bay 11 ngày không nghỉ từ Alaska tới Tasmania: theo chân một con chim choắt non bốn tháng tuổi | Những sinh vật kỳ lạ | Câu chuyện | 2.551 | 6 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
