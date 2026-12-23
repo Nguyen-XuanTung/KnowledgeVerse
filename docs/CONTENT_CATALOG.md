@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 105 bài đạt chuẩn 3.0.
-- Giữ nguyên: 105 bài.
+- Bài đã xuất bản: 127, trong đó 108 bài đạt chuẩn 3.0.
+- Giữ nguyên: 108 bài.
 - Biên tập lại: 17 bài.
-- Viết lại toàn diện: 5 bài.
+- Viết lại toàn diện: 2 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 5. Bài có ít nhất một nguồn tổng quát: 27.
+- Bài chưa có ảnh nào: 2. Bài có ít nhất một nguồn tổng quát: 26.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -87,7 +87,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-043 | Vì sao chiếc máy bay nặng 575 tấn vẫn bay lên được? Lời giải thích quen thuộc sai ở đâu | Thế giới vận hành thế nào? | Câu chuyện | 1.811 | 6 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-044 | Trước khi có tủ lạnh, người ta giữ thức ăn ra sao? Từ hố cá ủ chua 9.200 năm tuổi tới tàu chở băng | Thế giới đã từng | Câu chuyện | 1.875 | 7 | 2 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-045 | Tại sao loài người phát minh ra tiền thay vì tiếp tục đổi gà lấy thóc? | Thế giới đã từng | Câu chuyện | 644 | 1 | 0 | 3 | Biên tập lại | 644 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 2/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
-| st-046 | Một ngày học tập của sinh viên đại học thời Trung cổ khác gì ngày nay? | Thế giới đã từng | Câu chuyện | 646 | 0 | 0 | 2 | Viết lại toàn diện | 646 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-046 | Đi học đại học thời Trung cổ: sinh viên Bologna đặt luật cho thầy, sinh viên khắp nơi viết thư xin tiền nhà | Thế giới đã từng | Câu chuyện | 1.990 | 6 | 2 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-047 | Văn Miếu Quốc Tử Giám và hệ thống thi cử Đại Việt từng tuyển chọn nhân tài ra sao? | Thế giới đã từng | Câu chuyện | 616 | 1 | 0 | 3 | Biên tập lại | 616 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-048 | Biết rõ hậu quả mà vẫn trì hoãn? Một học kỳ theo dõi sinh viên: người dồn việc được lợi trước, trả giá sau | Bộ não kỳ lạ | Câu chuyện | 1.831 | 6 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-049 | Một câu hát cứ phát lại mãi trong đầu? Lần theo con sâu tai từ vài nốt nhạc tới cái lưỡi, vỏ não và giấc ngủ | Bộ não kỳ lạ | Câu chuyện | 2.594 | 6 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
@@ -112,9 +112,9 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-068 | Bàn tay đeo nhẫn và cơn sốt tia X năm 1896 | Những phát minh tình cờ | Câu chuyện | 1.877 | 6 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-069 | Miếng cao su cháy sém trên bếp lò năm 1839 là tai nạn, hay kết quả của bốn năm mày mò? | Những phát minh tình cờ | Câu chuyện | 2.321 | 6 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-070 | Tiếng ồn mà lau sạch phân chim cũng không hết | Những phát minh tình cờ | Câu chuyện | 1.591 | 6 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-071 | Con tàu Theseus: Thay sạch từng tấm ván gỗ cũ theo năm tháng, liệu đó còn là con tàu ban đầu? | Những nghịch lý kỳ lạ | Câu chuyện | 735 | 0 | 0 | 2 | Viết lại toàn diện | 735 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
+| st-071 | Con tàu Theseus: thay hết ván cũ thì còn là con tàu ấy không? Một chiến hạm và một ngôi đền trả lời khác nhau | Những nghịch lý kỳ lạ | Câu chuyện | 2.277 | 6 | 2 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-072 | Berkeley có thiên vị nam giới không? Nghịch lý Simpson trong bảng tuyển sinh năm 1973 | Những nghịch lý kỳ lạ | Câu chuyện | 2.129 | 8 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-073 | Nghịch lý tiết kiệm: Khi mọi người cùng thắt lưng buộc bụng, cả xã hội lại nghèo đi? | Những nghịch lý kỳ lạ | Câu chuyện | 628 | 0 | 0 | 2 | Viết lại toàn diện | 628 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-073 | Nghịch lý tiết kiệm: một nhà bớt ăn tiệm là khôn, cả nước cùng bớt thì thu nhập của ai cũng hụt | Những nghịch lý kỳ lạ | Câu chuyện | 2.029 | 7 | 2 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
 | st-074 | Quầy 24 loại mứt đông khách hơn mà chỉ 4 người mua, quầy 6 loại có 31 người: nghịch lý ấy đúng tới đâu? | Những nghịch lý kỳ lạ | Câu chuyện | 1.501 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-075 | Mở thêm một con đường, ai cũng về nhà muộn hơn: bài toán bốn ngã tư của Dietrich Braess | Những nghịch lý kỳ lạ | Câu chuyện | 2.384 | 7 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-076 | Tờ 100.000 đồng sau 15 năm chỉ còn khoảng nửa sức mua: ai đo, và giá tô phở được tính vào thế nào? | Tiền bạc và cuộc sống | Câu chuyện | 1.718 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
