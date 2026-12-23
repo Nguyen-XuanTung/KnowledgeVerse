@@ -4562,8 +4562,8 @@
     "schemaVersion": "2.0.0",
     "id": "st-020",
     "slug": "nghich-ly-sinh-nhat-chi-can-23-nguoi-xac-suat-trung-da-qua-nua",
-    "title": "Nghịch lý sinh nhật: Tại sao chỉ cần 23 người là xác suất trùng ngày sinh đã quá nửa?",
-    "dek": "Trực giác của bạn thua xác suất ở chỗ bạn lầm tưởng mình đang tìm người trùng sinh nhật với riêng mình, thay vì đếm tới 253 cặp người có thể bắt tay nhau trong phòng.",
+    "title": "Nghịch lý sinh nhật: vì sao chỉ cần 23 người, khả năng có hai người trùng ngày sinh đã quá nửa",
+    "dek": "Ở World Cup 2014, theo hãng tin AFP, 16 trong 32 đội tuyển có ít nhất hai cầu thủ trùng ngày sinh. Mỗi đội có 23 người, và toán xác suất đoán trước gần đúng tỷ lệ ấy. Trực giác hụt vì ta đếm người, trong khi thứ cần đếm là các cặp.",
     "categoryId": "nghich-ly",
     "topics": [
       "toán học",
@@ -4572,86 +4572,189 @@
     ],
     "searchTags": [
       "nghịch lý sinh nhật",
+      "bài toán ngày sinh",
       "xác suất",
       "tổ hợp",
-      "monte carlo",
-      "toán học"
+      "World Cup 2014",
+      "xác suất phần bù",
+      "hàm băm",
+      "va chạm băm",
+      "SHA-256",
+      "dữ liệu ngày sinh"
     ],
     "format": "story",
-    "readingMinutes": 4,
-    "wordCount": 615,
+    "edition": "3.0",
+    "storytellingMode": "everyday_mystery",
+    "difficulty": "Nền tảng",
+    "readingMinutes": 5,
+    "wordCount": 1099,
+    "heroAssetId": "kv-birthday-mineirao-world-cup-2014",
+    "heroCaptionVi": "Sân Mineirão ở Belo Horizonte trước trận bán kết World Cup 2014, ngày 8 tháng 7 năm 2014. Giải năm ấy có 32 đội, mỗi đội 23 cầu thủ. Ảnh: dronepicr, Wikimedia Commons, CC BY 2.0.",
     "blocks": [
       {
         "id": "b1",
         "type": "paragraph",
-        "text": "Hãy nhìn quanh một phòng họp hoặc một toa xe buýt có đúng 23 người hoàn toàn xa lạ. Nếu ai đó gạ cá cược rằng trong nhóm nhỏ xíu ấy có ít nhất hai người trùng ngày tháng sinh nhật, hầu hết mọi người đều tự tin bắt kèo ngược lại. Một năm có tới 365 ngày cơ mà; 23 người chưa bằng một phần mười lăm số ngày trong năm, lấy đâu ra cơ hội cao hơn tung đồng xu sấp ngửa được?"
+        "text": "Tháng 6 năm 2014, khi World Cup đang diễn ra ở Brazil, hãng tin AFP đưa một con số lạ: trong 32 đội tuyển, mỗi đội đăng ký 23 cầu thủ, có 16 đội có ít nhất hai cầu thủ cùng ngày sinh. Đội Hàn Quốc có Kwak Tae-hwi và Son Heung-min cùng sinh ngày 8 tháng 7. Đội Bosnia và Herzegovina có Asmir Begović và Sead Kolašinac cùng sinh ngày 20 tháng 6, đúng hôm trước trận gặp Nigeria. Argentina, Pháp, Hàn Quốc, Thụy Sĩ và Iran mỗi đội có tới hai cặp."
       },
       {
         "id": "b2",
+        "type": "paragraph",
+        "text": "Có cặp còn hiếm hơn. Benedikt Höwedes của đội Đức và Saphir Taider của đội Algeria cùng sinh ngày 29 tháng 2, ngày bốn năm mới có một lần. Hai người khác đội nên cặp này không được tính. Những chuyện trùng ngày như thế trông giống trò đùa của số phận, nhưng nhà toán học Peter Frankl nói với AFP rằng tỷ lệ một nửa số đội không phải trùng hợp đơn thuần."
+      },
+      {
+        "id": "f1",
+        "type": "figure",
+        "assetId": "kv-birthday-hoewedes-world-cup-2014",
+        "captionVi": "Benedikt Höwedes (số 4, giữa), một trong hai cầu thủ ở World Cup 2014 sinh ngày 29 tháng 2, đứng cùng Mesut Özil (số 8) và Sami Khedira (số 6) trong trận Brazil gặp Đức ngày 8 tháng 7 năm 2014. Ảnh: Agência Brasil, Wikimedia Commons, CC BY 3.0 BR."
+      },
+      {
+        "id": "h1",
         "type": "subheading",
-        "text": "Bẫy tâm lý mang tên \"so với riêng tôi\""
+        "text": "Vì sao 23 người là đủ"
       },
       {
         "id": "b3",
         "type": "paragraph",
-        "text": "Lý do trực giác phản bội ta nằm ngay ở câu hỏi ta vô thức tráo đổi trong đầu. Khi nghe tới cụm từ \"trùng ngày sinh\", não bạn lập tức lấy ngày sinh của chính mình làm tâm điểm rồi tưởng tượng đi hỏi 22 người còn lại: \"Có ai sinh đúng ngày 15 tháng 8 giống tôi không?\" Nếu chỉ tính riêng mình bạn, đúng là chỉ có 22 lần so sánh, và xác suất tìm được người trùng ngày sinh với bạn chỉ loanh quanh mức 6% rất khiêm tốn."
+        "text": "Câu hỏi gốc của bài toán là trong một nhóm n người, khả năng có ít nhất hai người trùng ngày sinh, chỉ tính ngày và tháng, là bao nhiêu. Nhiều người đoán phải cần cả trăm người, vì một năm có tới 365 ngày. Đáp án là 23 người cho khả năng khoảng 50,7%. Trang Wolfram MathWorld ghi đúng con số ấy: nếu coi 365 ngày khả năng như nhau, 23 là số người nhỏ nhất để xác suất vượt một nửa."
       },
       {
         "id": "b4",
         "type": "paragraph",
-        "text": "Nhưng bài toán hoàn toàn không bắt buộc ai đó phải trùng với riêng bạn! Nó chỉ hỏi có BẤT KỲ HAI NGƯỜI NÀO trong nhóm 23 người đó trùng sinh nhật với nhau hay không. Bạn không phải nhân vật trung tâm duy nhất của căn phòng: người thứ nhất có thể trùng với 22 người kia, người thứ hai có thể trùng với 21 người còn lại, người thứ ba trùng với 20 người kế tiếp, cứ thế cộng dồn xuống."
+        "text": "Trực giác hụt vì ta ngầm đổi câu hỏi. Ta tự hỏi có ai trùng ngày với mình không, và với 22 người còn lại, khả năng ấy chỉ khoảng 5,9%. Câu hỏi thật là có cặp nào trùng nhau, bất kể cặp nào. 23 người tạo ra 23 × 22 ÷ 2 = 253 cặp, và cặp nào cũng có một cơ hội nhỏ trùng ngày. Một mình ta chỉ nằm trong 22 cặp."
+      },
+      {
+        "id": "f2",
+        "type": "figure",
+        "assetId": "kv-diag-birthday-23-people-253-pairs",
+        "captionVi": "Cùng 23 người: so với riêng một người chỉ có 22 cặp, so từng đôi một thì có 253 cặp. Sơ đồ của KnowledgeVerse."
       },
       {
         "id": "b5",
-        "type": "subheading",
-        "text": "Sức mạnh bùng nổ của 253 cái bắt tay"
+        "type": "paragraph",
+        "text": "Cách tính gọn nhất là tính ngược, tìm xác suất không ai trùng ai. Người thứ nhất sinh ngày nào cũng được. Người thứ hai phải tránh ngày của người thứ nhất, khả năng 364/365. Người thứ ba phải tránh hai ngày đã có, khả năng 363/365. Cứ thế tới người thứ 23, khả năng 343/365. Nhân 22 phân số ấy được khoảng 0,493: có 49,3% khả năng không ai trùng ai, và 50,7% khả năng có ít nhất một cặp trùng. Mỗi phân số chỉ nhỏ hơn 1 một chút, nhưng nhân với nhau 22 lần thì tích giảm xuống dưới một nửa."
       },
       {
         "id": "b6",
-        "type": "paragraph",
-        "text": "Thử tưởng tượng tất cả 23 người đứng dậy bắt tay làm quen từng cặp một, mỗi cái bắt tay đại diện cho một cơ hội so sánh hai ngày sinh. Tổng số cái bắt tay độc lập trong căn phòng nhỏ ấy lên tới 253 cặp! Với 253 cơ hội khớp ngày từ rổ 365 ngày trong năm, việc không có bất kỳ cặp nào vô tình chạm mặt nhau mới thực sự là điều hiếm hoi. Nói cách khác, xác suất để toàn bộ 253 cặp đều né được ngày sinh của nhau tụt xuống dưới 50%, tức là khả năng có ít nhất một cặp trùng ngày sinh đã vượt qua vạch 50%."
+        "type": "deeper_note",
+        "title": "Công thức và một phép xấp xỉ gọn",
+        "text": "Với n người và 365 ngày như nhau, xác suất có ít nhất một cặp trùng là 1 trừ tích (365 × 364 × ... × (366 - n)) chia 365 mũ n. MathWorld nêu một phép xấp xỉ: 1 trừ e mũ âm n(n - 1)/(2 × 365). Phần n(n - 1)/2 chính là số cặp, và mỗi cặp có khả năng 1/365 trùng ngày. Với 23 người, 253 cặp chia 365 được khoảng 0,693, và 1 - e^(-0,693) ≈ 0,500, rất sát con số chính xác 0,507.",
+        "formulaLatex": "P(n) = 1 - \\frac{365!}{(365-n)!\\,365^{n}} \\approx 1 - e^{-\\frac{n(n-1)}{2 \\cdot 365}}"
+      },
+      {
+        "id": "f3",
+        "type": "figure",
+        "assetId": "kv-chart-birthday-probability-curve",
+        "captionVi": "Xác suất có ít nhất một cặp trùng ngày sinh tăng nhanh hơn nhiều so với xác suất có người trùng ngày với riêng bạn. Biểu đồ của KnowledgeVerse."
       },
       {
         "id": "b7",
-        "type": "figure",
-        "assetId": "diag-04-birthday-pairs",
-        "captionVi": "So với 22 lần đối chiếu từ một cá nhân duy nhất, nhóm 23 người tạo thành 253 cặp so sánh chéo khác nhau."
+        "type": "paragraph",
+        "text": "Thêm người, xác suất tăng rất nhanh. Frankl nói với AFP rằng một lớp 30 học sinh có khoảng 70% khả năng có hai bạn trùng ngày sinh, lớp 41 học sinh thì khoảng 90%. Tính chính xác, 30 người cho 70,6%, 41 người cho 90,3%, và tới 57 người thì đã là 99,0%. Bài toán khó hơn nhiều nếu đòi ba người cùng ngày sinh. Theo MathWorld, phải có 88 người thì khả năng ấy mới vượt một nửa."
       },
       {
         "id": "b8",
-        "type": "paragraph",
-        "text": "Điều tương tự giải thích vì sao ta hay thấy những sự trùng hợp ngoài đời kỳ lạ đến mức \"khó tin\": gặp đồng hương ở sân bay nước ngoài, hay hai người bạn mới quen cùng mặc chiếc áo giống hệt nhau. Bộ não người tính nhẩm theo đường thẳng dựa trên số lượng người (23 người), trong khi số cặp tương tác thực tế lại tăng vọt theo bình phương số người."
+        "type": "simulation",
+        "simulationId": "sim-36",
+        "captionVi": "Chạy thử hàng nghìn nhóm ngẫu nhiên 23 người rồi kéo lên 50 người để xem tỷ lệ nhóm có cặp trùng tiến về khoảng 50,7% và 97%."
+      },
+      {
+        "id": "h2",
+        "type": "subheading",
+        "text": "World Cup có khớp với phép tính không"
       },
       {
         "id": "b9",
-        "type": "simulation",
-        "simulationId": "sim-36",
-        "captionVi": "Thử chạy hàng nghìn ván mô phỏng Monte Carlo tại n = 23 (khoảng 50,7%) và kéo lên n = 50 để xem xác suất vọt lên hơn 97%."
+        "type": "paragraph",
+        "text": "Mỗi đội có 23 cầu thủ, nên 32 đội là 32 lần thử với nhóm 23 người. Phép tính dự đoán trung bình khoảng 16,2 đội có cặp trùng, tức 32 × 0,507. Thực tế là 16. AFP dẫn thêm kết quả khi gộp cả World Cup 2010: 31 trong 64 đội, gần một nửa. Con số này không phải lúc nào cũng đúng một nửa. Số đội có cặp trùng dao động như số lần ra mặt sấp khi tung 32 đồng xu, và theo phân phối nhị thức, khoảng 95% số kỳ World Cup như vậy sẽ có từ 11 tới 22 đội có cặp trùng."
+      },
+      {
+        "id": "h3",
+        "type": "subheading",
+        "text": "Ngày sinh thật không chia đều"
       },
       {
         "id": "b10",
-        "type": "deeper_note",
-        "title": "Kiểm tra phép nhân xác suất phần bù",
-        "text": "Thay vì đếm trực tiếp vô số trường hợp có hai, ba hay nhiều cặp trùng nhau, toán học chọn cách tính ngược: xác suất tất cả n người đều sinh khác ngày nhau. Người thứ nhất chọn thoải mái trong 365 ngày (365/365); người thứ hai chỉ còn 364/365 ngày chưa dùng; người thứ ba còn 363/365, cứ nhân liên tiếp tới người thứ n. Với n = 23, tích xác suất né nhau chỉ còn 0,4927, suy ra xác suất trùng ít nhất một cặp bằng 1 trừ 0,4927 = 50,73%. Tại n = 50 người (có tới 1.225 cặp), xác suất trùng vọt lên 97,04%. Kết quả giả định bỏ qua ngày nhuận 29/2 và coi 365 ngày phân bố đều; ngoài đời tỷ lệ sinh thực tế hơi lệch theo mùa nên xác suất trùng thực ra còn cao hơn một chút.",
-        "formulaLatex": "P(\\text{trùng}) = 1 - \\prod_{i=0}^{n-1} \\frac{365 - i}{365}"
+        "type": "paragraph",
+        "text": "Phép tính trên giả định mọi ngày trong năm như nhau. Dữ liệu của Cục An sinh Xã hội Mỹ về hơn 62 triệu ca sinh từ năm 2000 tới 2014, do trang FiveThirtyEight tổng hợp, cho thấy không phải vậy. Trung bình mỗi ngày có khoảng 11.351 trẻ chào đời ở Mỹ, nhưng ngày 25 tháng 12 chỉ có 6.438, ngày 1 tháng 1 có 7.735, ngày 4 tháng 7 có 8.815. Ngày đông nhất là 12 tháng 9, với 12.735 trẻ. Tính theo ngày trong tuần, thứ Ba trung bình có 13.122 ca sinh, Chủ nhật chỉ 7.518."
+      },
+      {
+        "id": "f4",
+        "type": "figure",
+        "assetId": "kv-chart-birthday-us-births-by-date",
+        "captionVi": "Số trẻ sinh trung bình mỗi ngày ở Mỹ theo ngày trong năm, 2000 tới 2014. Biểu đồ của KnowledgeVerse theo dữ liệu của Cục An sinh Xã hội Mỹ do FiveThirtyEight tổng hợp."
+      },
+      {
+        "id": "b11",
+        "type": "paragraph",
+        "text": "Phân bố lệch như vậy không làm nghịch lý yếu đi. KnowledgeVerse tính lại với đúng tỷ lệ của từng ngày trong bộ dữ liệu này: xác suất 23 người có ít nhất một cặp trùng ngày là 50,79%, nhỉnh hơn 50,73% khi coi mọi ngày như nhau. Khi một số ngày đông hơn hẳn những ngày khác, hai người dễ rơi vào cùng một ngày hơn."
+      },
+      {
+        "id": "h4",
+        "type": "subheading",
+        "text": "Từ đội bóng tới mật mã"
+      },
+      {
+        "id": "b12",
+        "type": "paragraph",
+        "text": "Phép đếm cặp ấy cũng có mặt trong an ninh máy tính. Hàm băm biến một tệp hay một đoạn văn bản thành một dãy bit có độ dài cố định. Nếu hai đầu vào khác nhau cho ra cùng một dãy, ta có một va chạm. Trong khuyến nghị SP 800-107 năm 2012, Viện Tiêu chuẩn và Công nghệ Quốc gia Mỹ (NIST) ghi rằng độ bền chống va chạm kỳ vọng của một hàm băm chỉ bằng một nửa độ dài giá trị băm: SHA-256 cho ra 256 bit nhưng độ bền chống va chạm là 128 bit. Người đi tìm va chạm không cần khớp với một giá trị cho trước, chỉ cần hai giá trị bất kỳ trùng nhau, giống như câu hỏi về 23 cầu thủ."
+      },
+      {
+        "id": "v1",
+        "type": "video",
+        "videoId": "KtT_cgMzHx8",
+        "captionVi": "Bài toán ngày sinh và vì sao trực giác về xác suất dễ sai, bài học hoạt hình của David Knuffke (TED-Ed, có phụ đề tiếng Việt)."
+      },
+      {
+        "id": "v2",
+        "type": "video",
+        "videoId": "a2ey9a70yY0",
+        "captionVi": "23 người trên sân bóng, gồm 22 cầu thủ và trọng tài: James Grime tính khả năng có hai người trùng ngày sinh (Numberphile, có phụ đề tiếng Anh)."
+      },
+      {
+        "id": "v3",
+        "type": "video",
+        "videoId": "jsraR-el8_o",
+        "captionVi": "Mike Pound nói về va chạm hàm băm và nghịch lý sinh nhật (Computerphile, phụ đề tiếng Anh tự động)."
+      },
+      {
+        "id": "b13",
+        "type": "paragraph",
+        "text": "Lần tới khi đứng trong một nhóm 23 người, chẳng hạn hai đội bóng cùng trọng tài trên sân như ví dụ của Numberphile, cược rằng có hai người trùng ngày sinh là một ván cược chỉ hơi nghiêng về phía mình. Ở World Cup 2014, ván cược ấy thắng ở 16 đội và thua ở 16 đội, đúng như một đồng xu hơi lệch về một phía."
       }
     ],
+    "epistemicNote": "Số đội có cầu thủ trùng ngày sinh ở World Cup 2010 và 2014 lấy theo AFP; KnowledgeVerse không tự đối chiếu danh sách cầu thủ. Các xác suất, khoảng 11 tới 22 đội và con số 50,79% với phân bố ngày sinh thật do KnowledgeVerse tính; phép tính chuẩn coi 365 ngày như nhau và bỏ qua ngày 29 tháng 2. Dữ liệu ngày sinh là của Mỹ, có thể khác ở nước khác.",
     "sources": [
       {
-        "title": "Wolfram MathWorld: Birthday Problem",
-        "organization": "Wolfram Research",
-        "year": "2024",
-        "url": "https://mathworld.wolfram.com/BirthdayProblem.html",
-        "claimNote": "Cung cấp công thức phần bù chính xác cho n=23 (50,73%) và n=50 (97,04%) cùng số cặp ghép 253 tại n=23.",
+        "title": "「誕生日のパラドクス」、W杯に当てはめ 数学者 (Nghịch lý sinh nhật áp vào World Cup)",
+        "organization": "AFPBB News (AFP), Alastair Himmer",
+        "year": "2014",
+        "url": "https://www.afpbb.com/articles/-/3018011",
+        "claimNote": "Bài ngày 18/6/2014, hai trang: 16 trong 32 đội có ít nhất một cặp cầu thủ trùng ngày sinh; Argentina, Pháp, Hàn Quốc, Thụy Sĩ, Iran có hai cặp; Begović và Kolašinac sinh ngày 20; Kwak Tae-hwi và Son Heung-min sinh ngày 8/7; Höwedes và Taider sinh ngày 29/2; gộp World Cup 2010 thì 31 trong 64 đội; Peter Frankl nói đây không phải trùng hợp đơn thuần, lớp 30 học sinh khoảng 70%, lớp 41 học sinh khoảng 90%.",
         "sourceType": "archive"
       },
       {
-        "title": "OpenStax Introductory Statistics 2e: Probability Foundations",
-        "organization": "OpenStax (Rice University)",
-        "year": "2024",
-        "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution",
-        "claimNote": "Nền tảng lý thuyết xác suất biến cố độc lập và quy tắc phần bù trong thống kê nhập môn.",
-        "sourceType": "book"
+        "title": "Birthday Problem",
+        "organization": "Wolfram MathWorld (Eric W. Weisstein)",
+        "year": "2026",
+        "url": "https://mathworld.wolfram.com/BirthdayProblem.html",
+        "claimNote": "Với 365 ngày như nhau, 23 là số người nhỏ nhất để xác suất có cặp trùng đạt ít nhất 1/2, khoảng 0,507297; phép xấp xỉ 1 - e^(-n(n - 1)/2d); cần 88 người để có 50% khả năng ba người cùng ngày sinh (Diaconis và Mosteller 1989).",
+        "sourceType": "archive"
+      },
+      {
+        "title": "U.S. Births: US_births_2000-2014_SSA.csv",
+        "organization": "FiveThirtyEight, dữ liệu của Cục An sinh Xã hội Mỹ (SSA), giấy phép CC BY 4.0",
+        "year": "2016",
+        "url": "https://github.com/fivethirtyeight/data/tree/master/births",
+        "claimNote": "Số ca sinh theo từng ngày ở Mỹ từ 2000 tới 2014, tổng 62.187.024 ca, tải ngày 24/12/2026. KnowledgeVerse tính trung bình theo ngày trong năm (thấp nhất 25/12: 6.438; 1/1: 7.735; 4/7: 8.815; cao nhất 12/9: 12.735; trung bình 11.351), theo ngày trong tuần (thứ Ba 13.122, Chủ nhật 7.518) và xác suất 50,79% cho 23 người với phân bố này.",
+        "sourceType": "archive"
+      },
+      {
+        "title": "NIST SP 800-107 Revision 1: Recommendation for Applications Using Approved Hash Algorithms",
+        "organization": "National Institute of Standards and Technology (Quynh Dang)",
+        "year": "2012",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-107r1.pdf",
+        "claimNote": "Độ bền chống va chạm kỳ vọng của một hàm băm bằng một nửa độ dài giá trị băm (L/2 bit); SHA-256 có độ bền chống va chạm 128 bit.",
+        "sourceType": "technical_spec"
       }
     ],
     "relatedStoryIds": [
@@ -4661,31 +4764,31 @@
       "st-075",
       "st-079"
     ],
-    "anthologyIds": [
-      "ant-06"
-    ],
     "verificationStatus": "verified",
     "editorialStatus": "published",
     "review": {
-      "accuracyAndFactCheck": 25,
-      "clarityAndAccessibility": 20,
-      "topicAppeal": 15,
-      "storytellingQuality": 14,
+      "accuracyAndFactCheck": 24,
+      "clarityAndAccessibility": 18,
+      "topicAppeal": 14,
+      "storytellingQuality": 12,
       "naturalVietnamese": 9,
       "originality": 8,
       "presentation": 5,
-      "totalScore": 96,
-      "evidenceNotes": "Kiểm chứng phép tính 23*22/2 = 253 cặp và các giá trị xác suất 50,73% (n=23), 97,04% (n=50) từ Wolfram MathWorld.",
-      "factCheckNotes": "Đưa trực giác 253 cặp bắt tay lên trước hoàn toàn rồi mới đặt công thức phần bù vào hộp deeper_note đúng chuẩn biên tập.",
-      "checkedDate": "2026-12-07",
-      "reviewerRole": "Tổng biên tập & Kiểm chứng khoa học KnowledgeVerse 2.0"
+      "totalScore": 90,
+      "evidenceNotes": "Viết lại từ bản 615 chữ không có ảnh và không có video. Đọc hai trang bài của AFP (bản tiếng Nhật trên AFPBB News), trang Birthday Problem của MathWorld, khuyến nghị NIST SP 800-107 Rev. 1 và tải bộ dữ liệu ngày sinh của SSA do FiveThirtyEight tổng hợp. Mọi xác suất trong bài do KnowledgeVerse tính lại. Hai ảnh kiểm giấy phép trên Wikimedia Commons và xem trước khi viết mô tả. Mô tả ba video đọc từ trang YouTube.",
+      "factCheckNotes": "Bản cũ dùng nguồn OpenStax về phân phối nhị thức không nói tới bài toán ngày sinh; thay bằng MathWorld và tính lại. Bỏ ví dụ gặp đồng hương ở sân bay vì không có nguồn. Con số 16 trên 32 đội lấy theo AFP; không tự đếm lại từ danh sách cầu thủ. Bài không nói hai cầu thủ sinh ngày 29/2 có gặp nhau trên sân hay không.",
+      "checkedDate": "2026-12-24",
+      "reviewerRole": "Biên tập viên KnowledgeVerse, đợt Content Renaissance"
     },
-    "updatedAt": "2026-12-07",
-    "version": "2.0.0",
+    "updatedAt": "2026-12-24",
+    "version": "3.1.0",
     "audioMeta": {
-      "estimatedMinutes": 4,
-      "voiceHint": "Giọng đọc rõ ràng, nhịp kể tự nhiên"
-    }
+      "estimatedMinutes": 7,
+      "voiceHint": "Giọng kể vui, nhịp nhanh ở phần World Cup, chậm lại ở phép tính"
+    },
+    "anthologyIds": [
+      "ant-06"
+    ]
   },
   {
     "schemaVersion": "2.0.0",
@@ -5092,91 +5195,242 @@
     "schemaVersion": "2.0.0",
     "id": "st-023",
     "slug": "lai-kep-van-hanh-the-nao-ma-bien-khoan-nho-thanh-gia-tai",
-    "title": "Lãi kép thực chất vận hành thế nào mà biến một khoản nhỏ đều đặn thành gia tài?",
-    "dek": "Không phải phép màu làm giàu sau một đêm; lãi kép giống hòn tuyết lăn chậm chạp suốt thập kỷ đầu tiên trước khi bẻ dốc dựng đứng nhờ thời gian và kỷ luật.",
+    "title": "Lãi kép vận hành thế nào: 1.000 bảng của Benjamin Franklin và một kế hoạch kéo dài 200 năm",
+    "dek": "Năm 1789, Benjamin Franklin viết vào di chúc một phép tính: 1.000 bảng cho thợ trẻ vay lãi 5% một năm, sau 100 năm thành 131.000 bảng, sau 200 năm thành hơn 4 triệu. Phép tính ấy đúng. Thứ không theo kịp là đời thực, và câu chuyện của hai quỹ Franklin cho thấy lãi kép cần những điều kiện gì.",
     "categoryId": "tien-bac-cuoc-song",
     "topics": [
       "tài chính",
       "toán học",
-      "kinh tế"
+      "lịch sử"
     ],
     "searchTags": [
       "lãi kép",
+      "lãi đơn",
+      "Benjamin Franklin",
+      "di chúc Franklin",
+      "quỹ Franklin",
+      "Boston",
+      "Philadelphia",
       "quy tắc 72",
-      "tiết kiệm",
+      "tăng trưởng hàm mũ",
       "lạm phát",
-      "tài chính cá nhân"
+      "tiết kiệm"
     ],
     "format": "story",
-    "readingMinutes": 4,
-    "wordCount": 634,
+    "edition": "3.0",
+    "storytellingMode": "historical_scene",
+    "difficulty": "Nền tảng",
+    "readingMinutes": 8,
+    "wordCount": 1534,
+    "heroAssetId": "kv-franklin-technical-institute-postcard",
+    "heroCaptionVi": "Bưu thiếp Viện Kỹ thuật Franklin ở Boston, khoảng 1930 tới 1945, với dòng chữ \"món quà của Benjamin Franklin\". Ngôi trường được xây bằng một phần tiền của quỹ Franklin để lại cho Boston. Ảnh: Tichnor Brothers, Thư viện Công cộng Boston; Wikimedia Commons, phạm vi công cộng.",
     "blocks": [
       {
         "id": "b1",
         "type": "paragraph",
-        "text": "Truyền thuyết Ấn Độ cổ kể rằng khi nhà vua hỏi vị học giả sáng tạo ra bàn cờ vua muốn phần thưởng gì, ông chỉ xin đặt 1 hạt thóc vào ô đầu tiên, 2 hạt ở ô thứ hai, 4 hạt ở ô thứ ba và cứ thế nhân đôi qua đủ 64 ô bàn cờ. Nhà vua bật cười chê phần thưởng quá bèo bọt, cho tới khi quan tính toán báo tin rằng cả sản lượng lúa mì nhân loại nhiều thế kỷ cộng lại cũng không đủ trả riêng cho nửa sau bàn cờ."
+        "text": "Ngày 23 tháng 6 năm 1789, chưa đầy một năm trước khi mất, Benjamin Franklin viết thêm một phụ lục vào di chúc. Franklin hủy khoản 2.000 bảng từng định tặng bang Pennsylvania để nạo vét sông Schuylkill, và chia số tiền ấy làm hai: 1.000 bảng cho Boston, nơi Franklin sinh ra, 1.000 bảng cho Philadelphia. Tiền lấy từ lương của chức chủ tịch mà Franklin giữ khi ấy. Phụ lục giải thích rằng người được thừa kế tài sản của tổ tiên thì có bổn phận để lại cho con cháu, còn Franklin \"chưa bao giờ thừa kế một đồng shilling nào\" (bản dịch của KnowledgeVerse, như mọi trích dẫn phụ lục trong bài)."
       },
       {
         "id": "b2",
+        "type": "paragraph",
+        "text": "Số tiền không được tiêu ngay. Mỗi thành phố phải đem 1.000 bảng cho vay với lãi 5% một năm, chỉ cho những thợ thủ công trẻ đã lập gia đình, dưới 25 tuổi, đã học nghề xong ở thành phố ấy và có hai người bảo lãnh. Mỗi người vay từ 15 tới 60 bảng, mỗi năm trả lãi cùng một phần mười tiền gốc, và tiền thu về lại được cho người khác vay. Lý do nằm ngay trong phụ lục. Franklin học nghề in ở thành phố quê nhà, rồi mở được xưởng ở Philadelphia nhờ hai người bạn cho vay tiền, khoản vay mà Franklin gọi là \"nền móng cho cơ nghiệp của tôi\". Franklin mong \"không phần nào của số tiền ấy có lúc nằm chết hay bị dùng vào việc khác, mà luôn tăng lên nhờ tiền lãi\"."
+      },
+      {
+        "id": "f1",
+        "type": "figure",
+        "assetId": "kv-franklin-duplessis-portrait",
+        "captionVi": "Benjamin Franklin trong bức chân dung của Joseph-Siffred Duplessis, khoảng năm 1785, vài năm trước khi viết phụ lục di chúc. Wikimedia Commons, phạm vi công cộng."
+      },
+      {
+        "id": "h1",
         "type": "subheading",
-        "text": "Khác biệt giữa cộng đều và đẻ lãi nối tiếp"
+        "text": "Phép tính trong di chúc"
       },
       {
         "id": "b3",
         "type": "paragraph",
-        "text": "Trong đời sống tài chính, lãi đơn hoạt động theo phép cộng thẳng: bạn gửi 100 triệu đồng với lãi 8% mỗi năm và rút riêng 8 triệu tiền lãi đi tiêu mỗi cuối năm, sau 25 năm bạn vẫn chỉ có 100 triệu gốc cộng thêm 200 triệu lãi đã nhận, tổng cộng 300 triệu. Còn lãi kép xảy ra khi bạn giữ nguyên phần tiền lãi ở lại cùng vốn gốc để năm sau tiền lãi mới được tính trên cả gốc lẫn lãi cũ."
+        "text": "Franklin tính luôn kết quả. Nếu kế hoạch chạy suôn sẻ liên tục 100 năm, số tiền ở Boston sẽ là 131.000 bảng. Khi ấy những người quản lý chi 100.000 bảng cho công trình công cộng như cầu, cống dẫn nước, nhà tắm công cộng, lát đường, và để 31.000 bảng tiếp tục cho vay thêm 100 năm nữa. Hết kỳ thứ hai, \"nếu không có tai nạn đáng tiếc nào cản trở\", số tiền sẽ là 4.061.000 bảng, trong đó 1.061.000 bảng dành cho người dân Boston và 3 triệu cho chính quyền bang. Franklin viết thêm rằng mình \"không dám tính xa hơn nữa\"."
       },
       {
         "id": "b4",
         "type": "paragraph",
-        "text": "Điều đánh lừa phần lớn người mới bắt đầu là sự chậm chạp đáng chán của lãi kép trong những năm đầu. Với 100 triệu ở mức 8%/năm, hết năm thứ nhất bạn chỉ hơn lãi đơn đúng... 0 đồng; hết năm thứ hai bạn mới lời thêm vỏn vẹn 640.000 đồng tiền \"lãi của lãi\". Chính đoạn dốc thoai thoải suốt 5 đến 7 năm đầu khiến nhiều người sốt ruột rút tiền giữa chừng. Nhưng nếu kiên nhẫn giữ sang năm thứ 20 đến 25, hòn tuyết đã lăn đủ to: số tiền vượt lên gần 685 triệu đồng (gấp hơn hai lần lãi đơn), và phần lớn khối tài sản lúc đó do tiền lãi tự đẻ ra chứ không còn do vốn gốc ban đầu nữa."
+        "text": "Phép tính ấy đúng. 1.000 bảng với lãi 5% một năm, sau năm thứ nhất thành 1.050 bảng. Sang năm thứ hai, lãi được tính trên 1.050 chứ không phải 1.000, nên cuối năm có 1.102,5 bảng; 2,5 bảng chênh lệch là lãi của tiền lãi. Đó là lãi kép. Trang giáo dục nhà đầu tư của Ủy ban Chứng khoán Mỹ (SEC) dùng đúng ví dụ này với 100 đô, thành 105 đô sau một năm, 110,25 đô sau hai năm, hơn 162 đô sau 10 năm và gần 340 đô sau 25 năm, dù không gửi thêm đồng nào."
       },
       {
         "id": "b5",
-        "type": "simulation",
-        "simulationId": "sim-47",
-        "captionVi": "Điều chỉnh vốn gốc, lãi suất và số năm từ 5 lên 35 năm để thấy điểm bẻ dốc giữa đường cong lãi kép và đường thẳng lãi đơn."
+        "type": "paragraph",
+        "text": "Nếu mỗi năm rút 50 bảng tiền lãi ra tiêu, tức lãi đơn, thì sau 100 năm chỉ có 1.000 bảng gốc cộng 5.000 bảng lãi, tổng 6.000 bảng. Để lãi nhập vào gốc, con số là 1.000 × 1,05^100, khoảng 131.501 bảng, khớp với 131.000 bảng Franklin ghi. Trong 20 năm đầu, hai cách gần như đi cùng nhau: 2.653 bảng so với 2.000. Sau 50 năm, khoảng cách là 11.467 so với 3.500. Mỗi năm, phần lãi là 5% của một số tiền lớn hơn năm trước, nên đường lãi kép càng về sau càng dốc."
+      },
+      {
+        "id": "f2",
+        "type": "figure",
+        "assetId": "kv-chart-franklin-compound-vs-simple",
+        "captionVi": "Lãi kép và lãi đơn của 1.000 bảng với lãi 5% một năm, trong 100 năm. Biểu đồ của KnowledgeVerse theo mức lãi ghi trong phụ lục di chúc của Franklin."
       },
       {
         "id": "b6",
+        "type": "simulation",
+        "simulationId": "sim-47",
+        "captionVi": "Thay đổi vốn gốc, lãi suất và số năm từ 5 lên 35 năm để thấy đường lãi kép tách khỏi đường thẳng của lãi đơn ở đâu."
+      },
+      {
+        "id": "h2",
         "type": "subheading",
-        "text": "Hai mặt sắc lẹm ít được quảng cáo"
+        "text": "Những điều kiện mà phép tính đòi hỏi"
       },
       {
         "id": "b7",
         "type": "paragraph",
-        "text": "Các bài viết cổ động tài chính hay dừng lại ở bảng tính màu hồng mà quên nhắc hai thực tế gai góc. Thứ nhất, lạm phát cũng hoạt động theo hàm mũ y hệt lãi kép nhưng theo chiều ăn mòn sức mua: nếu tài khoản sinh lời danh nghĩa 8%/năm trong khi lạm phát trung bình là 3,5%/năm, sức mua thực của bạn chỉ tăng xấp xỉ hơn 4%/năm chứ không phải con số trên sổ sách. Thứ hai, lãi kép không chỉ đứng về phía người tiết kiệm; với người nợ thẻ tín dụng hay vay lãi suất 20 đến 30%/năm, chính con quái vật hàm mũ đó quay ngược lại nhân đôi khoản nợ sau mỗi ba bốn năm nếu chỉ trả mức tối thiểu."
+        "text": "Công thức lãi kép A = P × (1 + r)^t chỉ cho ra con số của Franklin khi mọi điều kiện cùng đúng trong suốt 100 năm. Lãi suất giữ ở 5%. Toàn bộ tiền lãi và tiền gốc thu về được cho vay lại ngay, không đồng nào nằm chờ. Không người vay nào vỡ nợ, và không ai rút tiền ra giữa chừng. Chính Franklin cũng đặt điều kiện vào câu chữ: \"nếu người ta làm theo kế hoạch này và nó thành công như dự tính, không gián đoạn trong một trăm năm\"."
       },
       {
         "id": "b8",
-        "type": "callout",
-        "title": "Biến số lớn nhất lại không phải lãi suất cao ngất",
-        "text": "Đi săn mức lợi suất hứa hẹn 30% một năm thường đẩy người mới vào bẫy lừa đảo mất sạch vốn gốc. Trong công thức tăng trưởng mũ, chính độ dài thời gian t và tính đều đặn không ngắt quãng mới là đòn bẩy an toàn và bền bỉ nhất."
+        "type": "paragraph",
+        "text": "Hàm mũ khuếch đại cả những chênh lệch nhỏ. Với lãi 5%, phải khoảng 14,2 năm tiền mới tăng gấp đôi, nên 100 năm là chừng bảy lần gấp đôi. Nếu tiền nằm không một năm, hay lãi chỉ còn 4%, thì tới cuối chặng số tiền mất hẳn một lần gấp đôi. 1.000 bảng với lãi 4% sau 100 năm chỉ còn khoảng 50.500 bảng, chưa tới 40% của 131.501."
+      },
+      {
+        "id": "h3",
+        "type": "subheading",
+        "text": "Một trăm năm đầu ở Boston và Philadelphia"
       },
       {
         "id": "b9",
+        "type": "paragraph",
+        "text": "Theo tạp chí Philanthropy của tổ chức Philanthropy Roundtable, hết 100 năm đầu, quỹ ở Boston có 391.000 đô la. Boston đã bỏ việc cho thợ vay theo kế hoạch của Franklin và đem tiền đầu tư chứng khoán. Quỹ ở Philadelphia tới năm 1907 có 172.350 đô, chưa tới một phần tư con số Franklin dự tính; 133.076 đô trong đó được chuyển cho Viện Franklin. Theo tạp chí, phép tính của Franklin đúng nhưng dự tính thì lạc quan, một phần vì hệ thống học nghề mà Franklin từng trải qua đã tàn lụi."
+      },
+      {
+        "id": "b10",
+        "type": "paragraph",
+        "text": "Hồ sơ của Lưu trữ thành phố Boston cho thấy phần còn lại cũng không suôn sẻ. Thị trấn nhận khoản tặng ngày 1 tháng 6 năm 1790. Năm 1891, những người thừa kế của Franklin kiện, khiến quỹ không được chia đúng hạn 100 năm. Ngày 17 tháng 1 năm 1894, 329.300,48 đô được chuyển cho thủ quỹ thành phố để mua đất, xây và trang bị Viện Franklin Boston, nhưng vì nhiều rắc rối, số tiền vẫn nằm đó. Năm 1903, Tòa án Tư pháp Tối cao bang Massachusetts phải ra ý kiến về việc ai có quyền quản lý quỹ, và năm 1908 ban quản lý được lập thành Quỹ Franklin."
+      },
+      {
+        "id": "f3",
+        "type": "figure",
+        "assetId": "kv-franklin-bfit-building-2012",
+        "captionVi": "Tòa nhà của Học viện Công nghệ Benjamin Franklin ở Boston tháng 1 năm 2012, cùng tòa nhà trên tấm bưu thiếp đầu bài. Ảnh: John Phelan, Wikimedia Commons, CC BY 3.0."
+      },
+      {
+        "id": "c1",
+        "type": "callout",
+        "title": "Thứ tiền mà các khoản vay được tính",
+        "text": "Phụ lục di chúc ghi giấy nợ của người vay phải lập bằng đồng đô la bạc Tây Ban Nha (Spanish milled dollars) hoặc giá trị tương đương bằng vàng đang lưu hành. Đồng 8 real bạc này được dùng rộng rãi ở Bắc Mỹ thời ấy. Vì vậy các con số Franklin dự tính đều bằng bảng, còn số liệu về sau của hai quỹ tính bằng đô la Mỹ; bài giữ đúng đơn vị của từng nguồn và không quy đổi."
+      },
+      {
+        "id": "f4",
+        "type": "figure",
+        "assetId": "kv-franklin-spanish-dollars",
+        "captionVi": "Hai đồng 8 real bạc của Tây Ban Nha thời vua Carlos IV, đúc ở Mexico năm 1807 (trái) và ở Potosí năm 1793 (phải), trưng bày ở Bảo tàng Winterthur, Mỹ. Ảnh: Daderot, Wikimedia Commons, CC0."
+      },
+      {
+        "id": "h4",
+        "type": "subheading",
+        "text": "Hai trăm năm sau"
+      },
+      {
+        "id": "b11",
+        "type": "paragraph",
+        "text": "Năm 1990, tròn 200 năm sau khi Franklin mất, quỹ ở Boston trị giá gần 5 triệu đô, và việc chia số tiền ấy lại thành tranh chấp. Phần còn lại ở Philadelphia khoảng 2 triệu đô. Thành phố định dùng phần của mình, 520.000 đô, để quảng bá du lịch; sau khi dư luận phản đối, một hội đồng đề nghị dùng tiền theo cách gần với ý Franklin hơn: giúp người trẻ học nghề và học khoa học ứng dụng. Viện Franklin ở Philadelphia cho biết đã nhận thêm 850.000 đô từ quỹ, góp vào chiến dịch xây dựng năm 1990 của viện."
+      },
+      {
+        "id": "f5",
+        "type": "figure",
+        "assetId": "kv-diag-franklin-plan-vs-reality",
+        "captionVi": "Kế hoạch trong phụ lục di chúc của Franklin và những gì đã xảy ra ở Boston, Philadelphia. Sơ đồ của KnowledgeVerse theo phụ lục di chúc, Lưu trữ thành phố Boston, Philanthropy Roundtable và Viện Franklin."
+      },
+      {
+        "id": "b12",
+        "type": "paragraph",
+        "text": "Không thể đặt 4.061.000 bảng của năm 1790 cạnh 5 triệu đô của năm 1990 để so, vì hai đơn vị khác nhau và giá cả đã thay đổi qua hai thế kỷ. Riêng các mốc 100 năm đã đủ rõ. Philadelphia đạt chưa tới một phần tư dự tính. Quỹ không mất trắng, cũng không thành gia tài như Franklin hình dung, vì những năm tiền không được cho vay, những khoản bị chi sớm và những năm lãi thấp hơn 5% cứ thế cộng dồn theo hàm mũ."
+      },
+      {
+        "id": "h5",
+        "type": "subheading",
+        "text": "Lãi kép chạy theo cả hai chiều"
+      },
+      {
+        "id": "b13",
+        "type": "paragraph",
+        "text": "Cùng một phép nhân lặp lại cũng áp vào giá cả. Theo số liệu của Ngân hàng Thế giới, chỉ số giá tiêu dùng Việt Nam lấy năm 2010 bằng 100 đã lên 196,0 vào năm 2025, nghĩa là 100.000 đồng năm 2025 chỉ mua được lượng hàng mà khoảng 51.000 đồng mua được năm 2010. Một khoản gửi tiết kiệm chỉ thật sự lớn lên khi lãi suất cao hơn tốc độ tăng giá, và phần chênh lệch ấy cũng nhân lên theo năm. Với khoản nợ, lãi kép làm điều ngược lại: tiền lãi không trả được cộng vào gốc và sinh lãi tiếp."
+      },
+      {
+        "id": "f6",
+        "type": "figure",
+        "assetId": "kv-chart-franklin-rule-of-72",
+        "captionVi": "Số năm để tiền tăng gấp đôi ở các mức lãi khác nhau, tính chính xác và tính nhẩm theo quy tắc 72. Biểu đồ của KnowledgeVerse."
+      },
+      {
+        "id": "b14",
         "type": "deeper_note",
-        "title": "Quy tắc 72 để nhẩm nhanh số năm tăng gấp đôi",
-        "text": "Muốn ước lượng nhanh một khoản tiền gửi với lãi suất cố định r% mỗi năm sẽ mất bao lâu để tăng gấp đôi, bạn chỉ cần lấy 72 chia cho r. Ví dụ với lãi suất 8%/năm, số năm gấp đôi là 72 / 8 = 9 năm; với lãi suất 6%/năm là 12 năm; còn nếu lạm phát duy trì đều ở mức 4%/năm thì sức mua của tờ tiền nằm im trong két sẽ giảm một nửa sau khoảng 18 năm. Mẹo nhẩm này xấp xỉ rất sát nghiệm logarit tự nhiên ln(2) xấp xỉ 0,693 trong công thức lãi kép tiêu chuẩn và hoạt động hiệu quả nhất cho dải lãi suất từ 4% đến 15%/năm.",
-        "formulaLatex": "A = P\\left(1 + \\frac{r}{n}\\right)^{n t} \\quad ; \\quad T_{\\times 2} \\approx \\frac{72}{r_{\\%}}"
+        "title": "Quy tắc 72 để nhẩm số năm tăng gấp đôi",
+        "text": "Muốn biết một khoản tiền với lãi r% mỗi năm, lãi nhập gốc mỗi năm một lần, mất bao lâu để gấp đôi, có thể lấy 72 chia cho r. Trang của SEC lấy ví dụ lãi 9% thì khoảng 8 năm. Con số chính xác là ln 2 chia cho ln(1 + r): với 5% là 14,2 năm, quy tắc 72 cho 14,4 năm; với 8% là 9,0 năm, quy tắc cho đúng 9 năm. Ở mức 2% hay 20%, quy tắc lệch nhiều hơn: 35,0 so với 36 năm, 3,8 so với 3,6 năm.",
+        "formulaLatex": "A = P\\left(1 + \\frac{r}{n}\\right)^{n t} \\quad ; \\quad T_{\\times 2} = \\frac{\\ln 2}{\\ln(1 + r)} \\approx \\frac{72}{r_{\\%}}"
+      },
+      {
+        "id": "v1",
+        "type": "video",
+        "videoId": "Rm6UdfRs3gw",
+        "captionVi": "Sal Khan giới thiệu lãi kép bằng các phép tính đơn giản (Khan Academy, có phụ đề tiếng Việt)."
+      },
+      {
+        "id": "v2",
+        "type": "video",
+        "videoId": "mec-QpjQMXY",
+        "captionVi": "Sal Khan dùng quy tắc 72 để ước lượng số năm một khoản đầu tư tăng gấp đôi ở một mức lãi cho trước (Khan Academy, có phụ đề tiếng Anh)."
+      },
+      {
+        "id": "b15",
+        "type": "paragraph",
+        "text": "Tấm bưu thiếp ở đầu bài, in tòa nhà xây bằng tiền của quỹ, có lời giới thiệu rằng hơn 50.000 người, cả nam lẫn nữ, đã theo học các lớp ban ngày hoặc buổi tối ở đây. Đó không phải 4 triệu bảng. Nhưng kết quả ấy gần với ý Franklin hơn mọi con số: tiền của một người thợ in từng mở xưởng nhờ bạn bè cho vay, quay lại giúp những người trẻ học nghề."
       }
     ],
-    "epistemicNote": "Ví dụ minh họa trong bài giả định lãi suất danh nghĩa cố định để giải thích toán học tăng trưởng hàm mũ; lợi suất thực tế trên thị trường tài chính luôn biến động, chịu tác động của lạm phát, thuế và phí giao dịch. Nội dung chỉ phục vụ giáo dục tài chính phổ thông, không phải khuyến nghị đầu tư cá nhân.",
+    "epistemicNote": "Các con số dự tính lấy từ phụ lục di chúc của Franklin; phép tính lãi kép, lãi đơn, quy tắc 72 và con số 50.500 bảng ở lãi 4% do KnowledgeVerse tính. Số liệu về hai quỹ lấy theo Lưu trữ thành phố Boston, tạp chí Philanthropy (2000) và Viện Franklin; các nguồn ghi bằng đô la Mỹ ở những thời điểm khác nhau nên bài không quy đổi sang bảng hay so theo sức mua. Bài không khuyên ai đầu tư vào sản phẩm nào.",
     "sources": [
       {
-        "title": "SEC Investor.gov: What Is Compound Interest?",
-        "organization": "U.S. Securities and Exchange Commission",
-        "year": "2024",
+        "title": "Benjamin Franklin, Codicil to his Will, 1789",
+        "organization": "Explore PA History (WITF), bản chép phụ lục di chúc",
+        "year": "1789",
+        "url": "https://explorepahistory.com/odocument.php?docId=1-4-2DE",
+        "claimNote": "Hủy khoản 2.000 bảng cho việc nạo vét sông Schuylkill; 1.000 bảng cho Boston và 1.000 bảng cho Philadelphia; cho thợ trẻ đã lập gia đình dưới 25 tuổi vay lãi 5% một năm, có hai người bảo lãnh, mỗi người 15 tới 60 bảng, mỗi năm trả một phần mười gốc; giấy nợ lập bằng đô la bạc Tây Ban Nha; mong tiền không lúc nào nằm chết; dự tính 131.000 bảng sau 100 năm, chi 100.000 bảng cho công trình công cộng, 4.061.000 bảng sau 200 năm.",
+        "sourceType": "archive"
+      },
+      {
+        "title": "Guide to the Franklin Fund records",
+        "organization": "City of Boston Archives and Records Management Division",
+        "year": "2010",
+        "url": "https://www.cityofboston.gov/images_documents/Guide%20to%20the%20Franklin%20Fund%20records_tcm3-20691.pdf",
+        "claimNote": "Phụ lục ngày 23/6/1789; Franklin mất ngày 17/4/1790; thị trấn nhận khoản tặng ngày 1/6/1790; vụ kiện của người thừa kế năm 1891; ngày 17/1/1894 chuyển 329.300,48 đô để xây Viện Franklin Boston; ý kiến của tòa ngày 25/11/1903; năm 1908 lập Quỹ Franklin.",
+        "sourceType": "archive"
+      },
+      {
+        "title": "What \"Miracle of Compound Interest\"?",
+        "organization": "Philanthropy Roundtable, tạp chí Philanthropy",
+        "year": "2000",
+        "url": "https://www.philanthropyroundtable.org/magazine/what-miracle-of-compound-interest/",
+        "claimNote": "Quỹ Boston sau 100 năm có 391.000 đô, đã bỏ việc cho vay và đầu tư chứng khoán; năm 1990 gần 5 triệu đô, việc chia gây tranh chấp. Quỹ Philadelphia năm 1907 có 172.350 đô, chưa tới một phần tư dự tính, 133.076 đô chuyển cho Viện Franklin; năm 1990 còn 2 triệu đô, thành phố định chi 520.000 đô cho du lịch rồi đổi hướng sang đào tạo nghề. Phép tính đúng nhưng dự tính lạc quan vì hệ thống học nghề tàn lụi.",
+        "sourceType": "archive"
+      },
+      {
+        "title": "Benjamin Franklin's Donor Story",
+        "organization": "The Franklin Institute",
+        "year": "2026",
+        "url": "https://fi.edu/en/support/benjamin-franklins-donor-story",
+        "claimNote": "100 năm đầu cho thợ trẻ vay lãi thấp; sau 100 năm khoảng ba phần tư dùng cho công trình công cộng; 200 năm sau Viện Franklin nhận thêm 850.000 đô cho chiến dịch xây dựng năm 1990.",
+        "sourceType": "archive"
+      },
+      {
+        "title": "What is compound interest?",
+        "organization": "U.S. Securities and Exchange Commission, Investor.gov",
+        "year": "2026",
         "url": "https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest",
-        "claimNote": "Giải thích cơ chế lãi kép, sự khác biệt với lãi đơn theo thời gian và tác động ngược chiều lên nợ vay.",
+        "claimNote": "Lãi kép là lãi sinh ra từ lãi; 100 đô lãi 5% thành 105 đô sau một năm, 110,25 đô sau hai năm, hơn 162 đô sau 10 năm, gần 340 đô sau 25 năm; quy tắc 72, ví dụ lãi 9% thì khoảng 8 năm gấp đôi.",
         "sourceType": "agency"
       },
       {
-        "title": "OECD Financial Education Framework",
-        "organization": "Organisation for Economic Co-operation and Development (OECD)",
-        "year": "2024",
-        "url": "https://www.oecd.org/en/topics/sub-issues/financial-education.html",
-        "claimNote": "Nhấn mạnh yêu cầu hiểu đúng lạm phát, lãi suất thực và rủi ro nợ vay trong giáo dục tài chính phổ thông.",
+        "title": "Consumer price index (2010 = 100), Viet Nam",
+        "organization": "World Bank",
+        "year": "2026",
+        "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=VN",
+        "claimNote": "Chỉ tiêu FP.CPI.TOTL, cập nhật 16/12/2026: chỉ số 196,0 năm 2025 (2010 = 100). Sức mua khoảng 51.000 đồng do KnowledgeVerse tính từ chuỗi này.",
         "sourceType": "agency"
       }
     ],
@@ -5187,31 +5441,31 @@
       "st-076",
       "st-077"
     ],
-    "anthologyIds": [
-      "ant-10"
-    ],
     "verificationStatus": "verified",
     "editorialStatus": "published",
     "review": {
       "accuracyAndFactCheck": 24,
-      "clarityAndAccessibility": 20,
+      "clarityAndAccessibility": 18,
       "topicAppeal": 14,
-      "storytellingQuality": 14,
-      "naturalVietnamese": 10,
+      "storytellingQuality": 12,
+      "naturalVietnamese": 9,
       "originality": 8,
       "presentation": 5,
-      "totalScore": 95,
-      "evidenceNotes": "Kiểm chứng phép tính 100 triệu ở 8%/năm sau 25 năm (~684,85 triệu) và quy tắc 72 từ SEC Investor.gov và OECD.",
-      "factCheckNotes": "Làm rõ tác động của lạm phát thực tế, mặt trái lãi kép trên dư nợ tín dụng và miễn trừ tư vấn đầu tư.",
-      "checkedDate": "2026-12-07",
-      "reviewerRole": "Tổng biên tập & Kiểm chứng khoa học KnowledgeVerse 2.0"
+      "totalScore": 90,
+      "evidenceNotes": "Viết lại từ bản 634 chữ không có ảnh. Đọc bản chép phụ lục di chúc năm 1789 của Franklin, hồ sơ Quỹ Franklin của Lưu trữ thành phố Boston, bài của tạp chí Philanthropy năm 2000, trang của Viện Franklin và trang lãi kép của SEC. Các phép tính lãi kép, lãi đơn và quy tắc 72 do KnowledgeVerse tính lại. Bốn ảnh kiểm giấy phép trên Wikimedia Commons và xem trước khi viết mô tả. Lời giới thiệu 50.000 học viên đọc từ mô tả của Thư viện Công cộng Boston cho tấm bưu thiếp. Mô tả hai video đọc từ trang YouTube của Khan Academy.",
+      "factCheckNotes": "Bản cũ mở bằng truyền thuyết bàn cờ và hạt thóc, không có nguồn; thay bằng di chúc của Franklin, một trường hợp có giấy tờ. Bỏ con số 100 triệu ở 8% và câu \"lợi suất hứa hẹn 30% một năm\" vì không có nguồn đi kèm. Câu \"quy tắc 72 hiệu quả nhất trong dải 4 tới 15%\" được thay bằng các con số tính lại. Không so trực tiếp bảng Anh năm 1790 với đô la năm 1990.",
+      "checkedDate": "2026-12-24",
+      "reviewerRole": "Biên tập viên KnowledgeVerse, đợt Content Renaissance"
     },
-    "updatedAt": "2026-12-07",
-    "version": "2.0.0",
+    "updatedAt": "2026-12-24",
+    "version": "3.1.0",
     "audioMeta": {
-      "estimatedMinutes": 4,
-      "voiceHint": "Giọng đọc rõ ràng, nhịp kể tự nhiên"
-    }
+      "estimatedMinutes": 10,
+      "voiceHint": "Giọng kể như đọc lại một bản di chúc cũ; đọc chậm các con số và phép tính"
+    },
+    "anthologyIds": [
+      "ant-10"
+    ]
   },
   {
     "schemaVersion": "2.0.0",

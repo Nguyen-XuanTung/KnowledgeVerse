@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 108 bài đạt chuẩn 3.0.
-- Giữ nguyên: 108 bài.
-- Biên tập lại: 17 bài.
-- Viết lại toàn diện: 2 bài.
+- Bài đã xuất bản: 127, trong đó 111 bài đạt chuẩn 3.0.
+- Giữ nguyên: 111 bài.
+- Biên tập lại: 16 bài.
+- Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 2. Bài có ít nhất một nguồn tổng quát: 26.
+- Bài chưa có ảnh nào: 0. Bài có ít nhất một nguồn tổng quát: 26.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -61,10 +61,10 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-017 | Vật chất tối chiếm tới 85% vật chất vũ trụ thực sự là thứ gì? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.022 | 1 | 0 | 3 | Biên tập lại | 1022 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-018 | Thanh kẹo tan trong túi áo kỹ sư radar: giai thoại lò vi sóng và điều hồ sơ ghi lại | Những phát minh tình cờ | Câu chuyện | 1.928 | 6 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-019 | Đĩa nấm mốc của Fleming phải chờ mười hai năm mới thành thuốc | Những phát minh tình cờ | Câu chuyện | 1.876 | 7 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-020 | Nghịch lý sinh nhật: Tại sao chỉ cần 23 người là xác suất trùng ngày sinh đã quá nửa? | Những nghịch lý kỳ lạ | Câu chuyện | 615 | 1 | 0 | 2 | Biên tập lại | 615 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-020 | Nghịch lý sinh nhật: vì sao chỉ cần 23 người, khả năng có hai người trùng ngày sinh đã quá nửa | Những nghịch lý kỳ lạ | Câu chuyện | 1.099 | 5 | 3 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
 | st-021 | Bài toán ba cánh cửa từng khiến gần một nghìn tiến sĩ viết thư bắt lỗi | Những nghịch lý kỳ lạ | Câu chuyện | 1.592 | 5 | 1 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-022 | Tại sao chính phủ không in thêm thật nhiều tiền giấy để chia cho mọi người đều giàu? | Tiền bạc và cuộc sống | Câu chuyện | 623 | 1 | 0 | 3 | Biên tập lại | 623 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
-| st-023 | Lãi kép thực chất vận hành thế nào mà biến một khoản nhỏ đều đặn thành gia tài? | Tiền bạc và cuộc sống | Câu chuyện | 634 | 0 | 0 | 2 | Viết lại toàn diện | 634 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
+| st-023 | Lãi kép vận hành thế nào: 1.000 bảng của Benjamin Franklin và một kế hoạch kéo dài 200 năm | Tiền bạc và cuộc sống | Câu chuyện | 1.534 | 7 | 2 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
 | st-024 | Trí tuệ nhân tạo giỏi đến đâu, và vì sao vẫn bịa ra được cả một bản án? | Tương lai của chúng ta | Khám phá sâu | 3.359 | 10 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-025 | Trên màn hình điện thoại có những vi khuẩn nào? Phần lớn là vi khuẩn của chính chủ máy | Thế giới vô hình | Câu chuyện | 1.345 | 6 | 2 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-026 | Biển tạo ra khoảng một nửa lượng oxy của Trái Đất, rồi tự dùng lại gần hết | Thế giới vô hình | Câu chuyện | 1.684 | 6 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
@@ -120,7 +120,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-076 | Tờ 100.000 đồng sau 15 năm chỉ còn khoảng nửa sức mua: ai đo, và giá tô phở được tính vào thế nào? | Tiền bạc và cuộc sống | Câu chuyện | 1.718 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-077 | Món không ai mua trên bảng giá: hiệu ứng chim mồi mạnh tới đâu ngoài đời? | Tiền bạc và cuộc sống | Câu chuyện | 1.538 | 6 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-078 | Chuyển khoản miễn phí thì ngân hàng sống bằng gì? Đọc báo cáo năm của một ngân hàng Việt | Tiền bạc và cuộc sống | Câu chuyện | 1.339 | 5 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-079 | Bảo hiểm nhân thọ hay bảo hiểm y tế lấy tiền đâu chi trả cho những ca bệnh hàng tỷ đồng? | Tiền bạc và cuộc sống | Câu chuyện | 731 | 0 | 0 | 2 | Viết lại toàn diện | 731 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-079 | Bảo hiểm lấy tiền đâu để trả những ca bệnh hàng tỷ đồng: lần theo dòng tiền của một quỹ chung | Tiền bạc và cuộc sống | Câu chuyện | 1.882 | 6 | 2 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
 | st-080 | Tờ tiền polymer gần như vô giá trị vật chất, vì sao phải chống giả kỹ đến vậy? | Tiền bạc và cuộc sống | Đọc nhanh | 896 | 4 | 0 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-081 | Nhiệt hạch đã đánh lửa mười hai lần ở Mỹ, vậy bao giờ mới có điện? | Tương lai của chúng ta | Câu chuyện | 1.135 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-082 | Pin thể rắn: xe chạy thử được 1.205 km, vậy bao giờ đến lượt xe bán ở đại lý? | Tương lai của chúng ta | Câu chuyện | 1.322 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
