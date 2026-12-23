@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 93 bài đạt chuẩn 3.0.
-- Giữ nguyên: 93 bài.
+- Bài đã xuất bản: 127, trong đó 96 bài đạt chuẩn 3.0.
+- Giữ nguyên: 96 bài.
 - Biên tập lại: 17 bài.
-- Viết lại toàn diện: 17 bài.
+- Viết lại toàn diện: 14 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 17. Bài có ít nhất một nguồn tổng quát: 31.
+- Bài chưa có ảnh nào: 14. Bài có ít nhất một nguồn tổng quát: 28.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -48,7 +48,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-004 | Vì sao tự cù mình thì chẳng thấy nhột? Lời giải đến từ hai cánh tay robot | Tại sao lại thế? | Câu chuyện | 1.644 | 9 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-005 | Vài giây sau khi quẹt thẻ, con chip nói gì với ngân hàng? Một nhóm ở Cambridge từng nghe lén cuộc trò chuyện ấy | Thế giới vận hành thế nào? | Câu chuyện | 1.502 | 7 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-006 | Làm sao Google Maps biết đường phía trước đang tắc? Một xe kéo chở 99 chiếc điện thoại đã cho thấy câu trả lời | Thế giới vận hành thế nào? | Câu chuyện | 1.607 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
-| st-007 | Người xưa không có đồng hồ báo thức thì dậy đúng giờ đi làm bằng cách nào? | Thế giới đã từng | Câu chuyện | 604 | 0 | 0 | 2 | Viết lại toàn diện | 604 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-007 | Trước khi đồng hồ báo thức thành đồ thường dùng, ai gõ cửa sổ gọi công nhân dậy lúc 3 giờ sáng? | Thế giới đã từng | Câu chuyện | 1.028 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-008 | Đô thị cổ Hội An thế kỷ 16 đến 18 vận hành như trạm trung chuyển quốc tế ra sao? | Thế giới đã từng | Câu chuyện | 614 | 1 | 0 | 2 | Biên tập lại | 614 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-009 | Ngày nước Mỹ có hai buổi trưa và đường đi của giờ chuẩn tới Việt Nam | Thế giới đã từng | Câu chuyện | 1.177 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-010 | Vì sao càng lớn, năm tháng càng trôi nhanh? Các khảo sát chỉ thấy điều đó ở quãng 10 năm | Bộ não kỳ lạ | Câu chuyện | 1.719 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
@@ -101,7 +101,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-057 | Mặt Trăng có "mặt tối vĩnh viễn" không? Nửa ta không bao giờ thấy vẫn có ngày và đêm | Những điều chúng ta hiểu sai | Câu chuyện | 1.694 | 7 | 1 | 16 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-058 | Bò tót có ghét màu đỏ không? Mắt bò chỉ có hai loại tế bào nón, nhưng vẫn phân biệt được màu đỏ | Những điều chúng ta hiểu sai | Đọc nhanh | 826 | 3 | 0 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-059 | Mùa đông ra đường đầu ướt có thực sự làm bạn "cảm lạnh" chỉ vì hơi lạnh lùa vào người? | Những điều chúng ta hiểu sai | Câu chuyện | 663 | 0 | 0 | 3 | Viết lại toàn diện | 663 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
-| st-060 | Tóc và móng tay có tiếp tục mọc dài ra sau khi con người đã qua đời? | Những điều chúng ta hiểu sai | Đọc nhanh | 307 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 307 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-060 | Tóc và móng có mọc tiếp sau khi chết? Phép tính ba ngày và lớp da co lại | Những điều chúng ta hiểu sai | Đọc nhanh | 584 | 4 | 0 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-061 | Sự sống đầu tiên trên Trái Đất đã bùng lên từ hóa chất vô cơ bằng bước ngoặt nào? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.005 | 1 | 0 | 3 | Biên tập lại | 1005 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-062 | Vũ trụ rộng thế, sao chưa thấy ai? Câu hỏi bên bàn ăn trưa của Enrico Fermi | Những câu hỏi chưa có lời giải | Câu chuyện | 2.706 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-063 | Vũ trụ kéo dài vô tận, hay khép kín mà không có mép? | Những câu hỏi chưa có lời giải | Câu chuyện | 1.817 | 7 | 1 | 12 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
@@ -145,7 +145,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-101 | Tấm gương trong thang máy: giai thoại về sự chờ đợi và một công dụng ít ai để ý | Những thứ bình thường không hề bình thường | Đọc nhanh | 964 | 3 | 0 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-102 | Điều gì thực sự tạo nên mùi thơm khó cưỡng của ổ bánh mì mới nướng? | Những thứ bình thường không hề bình thường | Câu chuyện | 635 | 0 | 0 | 2 | Viết lại toàn diện | 635 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-103 | Hai vạch gờ trên phím F và J, và bằng sáng chế bị dẫn sai | Những thứ bình thường không hề bình thường | Đọc nhanh | 593 | 4 | 0 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-104 | Hai lỗ nhỏ cứu mạng và tránh bỏng trên nắp bút bi và cốc cà phê hoạt động ra sao? | Những thứ bình thường không hề bình thường | Đọc nhanh | 272 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 272 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-104 | Lỗ nhỏ trên nắp bút bi và nắp cốc cà phê để làm gì? Một lỗ giữ đường thở, một lỗ cho không khí vào | Những thứ bình thường không hề bình thường | Đọc nhanh | 771 | 3 | 0 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-105 | Tại sao giấy viết tiêu chuẩn khắp thế giới mang tên A4 có tỷ lệ 1 chia căn 2? | Những thứ bình thường không hề bình thường | Câu chuyện | 739 | 0 | 0 | 2 | Viết lại toàn diện | 739 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
 | st-106 | Sự sống dưới đáy vực Mariana | Những sinh vật kỳ lạ | Khám phá sâu | 2.540 | 9 | 1 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-107 | Khi Sahara còn là đồng cỏ và hồ nước | Thế giới đã từng | Câu chuyện | 1.037 | 7 | 1 | 2 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
