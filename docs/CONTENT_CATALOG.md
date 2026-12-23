@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 83 bài đạt chuẩn 3.0.
-- Giữ nguyên: 83 bài.
+- Bài đã xuất bản: 127, trong đó 84 bài đạt chuẩn 3.0.
+- Giữ nguyên: 84 bài.
 - Biên tập lại: 18 bài.
-- Viết lại toàn diện: 26 bài.
+- Viết lại toàn diện: 25 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 26. Bài có ít nhất một nguồn tổng quát: 33.
+- Bài chưa có ảnh nào: 25. Bài có ít nhất một nguồn tổng quát: 33.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -134,7 +134,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-090 | Vì sao bức xạ hồng ngoại biến cơ thể bạn thành bóng đèn 100 watt trong đêm? | Thế giới vô hình | Đọc nhanh | 320 | 0 | 0 | 3 | Viết lại toàn diện | Chỉ 320 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-091 | Vì sao kiến vác nặng gấp hàng chục lần cơ thể mà không gãy chân như người khổng lồ? | Những sinh vật kỳ lạ | Đọc nhanh | 314 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 314 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-092 | Sao mực và bạch tuộc mù màu mà ngụy trang khớp hoàn hảo với san hô? | Những sinh vật kỳ lạ | Câu chuyện | 719 | 0 | 0 | 2 | Viết lại toàn diện | 719 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
-| st-093 | Làm sao chim choắt mỏ thẳng bay 11 ngày liền không nghỉ xuyên Thái Bình Dương? | Những sinh vật kỳ lạ | Câu chuyện | 736 | 0 | 0 | 3 | Viết lại toàn diện | 736 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
+| st-093 | Bay 11 ngày không nghỉ từ Alaska tới Tasmania: theo chân một con chim choắt non bốn tháng tuổi | Những sinh vật kỳ lạ | Câu chuyện | 2.551 | 6 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-094 | Không có não, sao nấm nhầy vẽ được mạng gần giống đường sắt Tokyo? Đi từ một ống nhỏ tới cả tấm bản đồ | Những sinh vật kỳ lạ | Câu chuyện | 2.217 | 6 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-095 | Rừng ngập mặn ven biển Việt Nam đứng vững giữa triều cường và bùn mặn bằng cách nào? | Những sinh vật kỳ lạ | Câu chuyện | 714 | 1 | 0 | 2 | Biên tập lại | 714 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-096 | Đi tới tương lai không cần cỗ máy thời gian? Năm 1971, bốn đồng hồ nguyên tử được mua vé bay vòng quanh Trái Đất | Vũ trụ và sự tồn tại | Câu chuyện | 2.463 | 8 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
