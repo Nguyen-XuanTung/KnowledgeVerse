@@ -14,10 +14,10 @@
 - Tổng bài viết toàn KnowledgeVerse: 2820 bài xuất bản; 100 bộ sưu tập biên tập.
 - Câu hỏi kiểm tra hiểu biết: 1800 câu (nền) + 6301 câu (What If?) = 8101 câu; 300 Hiểu lầm và Sự thật, 30 Câu hỏi lớn.
 - Khám phá trực quan và tương tác: 40 dòng thời gian, 30 bản đồ chuyên đề, 162 phòng thí nghiệm tương tác (62 nền + 100 mới cho What If?; phân loại: 154 định lượng, 8 minh họa cơ chế).
-- Tài nguyên hình ảnh đã xuất bản: 888 (588 nền + 300 mới cho What If?, tái sử dụng 152 tài nguyên nền; 308 ảnh tư liệu, 15 sơ đồ raster, 565 SVG; kiểm định ngữ nghĩa: 888/888).
-- Thư viện video: 671 video khả dụng (266 nền + 405 bổ sung What If?; Tiếng Việt: 25, Tiếng Anh: 646; phụ đề Việt thủ công: 183, ASR: 25, chỉ dịch tự động: 451).
+- Tài nguyên hình ảnh đã xuất bản: 896 (596 nền + 300 mới cho What If?, tái sử dụng 152 tài nguyên nền; 312 ảnh tư liệu, 15 sơ đồ raster, 569 SVG; kiểm định ngữ nghĩa: 896/896).
+- Thư viện video: 672 video khả dụng (267 nền + 405 bổ sung What If?; Tiếng Việt: 25, Tiếng Anh: 647; phụ đề Việt thủ công: 183, ASR: 25, chỉ dịch tự động: 452).
 - Nguồn và tuyên bố: 350 nguồn, 5691 tuyên bố đối chiếu (4201 cho What If?; 0 `human_reviewed`).
-- Kho biên tập kể chuyện 2.0 & 3.0: 127 bài xuất bản (gồm 73 bài mẫu 3.0 tích hợp 453 lượt hình ảnh minh họa và 77 lượt video), 14 tuyển tập (gồm 4 tuyển tập sách 3.0) và 1619 chủ đề trong hàng đợi biên tập.
+- Kho biên tập kể chuyện 2.0 & 3.0: 127 bài xuất bản (gồm 74 bài mẫu 3.0 tích hợp 461 lượt hình ảnh minh họa và 78 lượt video), 14 tuyển tập (gồm 4 tuyển tập sách 3.0) và 1619 chủ đề trong hàng đợi biên tập.
 
 ## 3. Kết quả kiểm thử và giới hạn minh bạch
 
