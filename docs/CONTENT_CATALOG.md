@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 78 bài đạt chuẩn 3.0.
-- Giữ nguyên: 78 bài.
+- Bài đã xuất bản: 127, trong đó 79 bài đạt chuẩn 3.0.
+- Giữ nguyên: 79 bài.
 - Biên tập lại: 18 bài.
-- Viết lại toàn diện: 31 bài.
+- Viết lại toàn diện: 30 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 30. Bài có ít nhất một nguồn tổng quát: 32.
+- Bài chưa có ảnh nào: 29. Bài có ít nhất một nguồn tổng quát: 32.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -90,7 +90,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-046 | Một ngày học tập của sinh viên đại học thời Trung cổ khác gì ngày nay? | Thế giới đã từng | Câu chuyện | 646 | 0 | 0 | 2 | Viết lại toàn diện | 646 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
 | st-047 | Văn Miếu Quốc Tử Giám và hệ thống thi cử Đại Việt từng tuyển chọn nhân tài ra sao? | Thế giới đã từng | Câu chuyện | 616 | 1 | 0 | 3 | Biên tập lại | 616 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-048 | Biết rõ hậu quả mà vẫn trì hoãn? Một học kỳ theo dõi sinh viên: người dồn việc được lợi trước, trả giá sau | Bộ não kỳ lạ | Câu chuyện | 1.831 | 6 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
-| st-049 | Tại sao một điệp khúc bài hát cứ lặp đi lặp lại mãi trong đầu không chịu tắt? | Bộ não kỳ lạ | Đọc nhanh | 283 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 283 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. |
+| st-049 | Một câu hát cứ phát lại mãi trong đầu? Lần theo con sâu tai từ vài nốt nhạc tới cái lưỡi, vỏ não và giấc ngủ | Bộ não kỳ lạ | Câu chuyện | 2.594 | 6 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-050 | Cùng bốn con số, hai cách đọc: khoa học nói gì về chuyện cãi đến cùng | Bộ não kỳ lạ | Câu chuyện | 1.973 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-051 | Déjà vu có phải ký ức kiếp trước? Một ngôi làng ảo dựng bằng The Sims cho thấy cảm giác "đã từng ở đây" đến từ đâu | Bộ não kỳ lạ | Câu chuyện | 2.701 | 6 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-052 | Nước nóng có đông đá nhanh hơn nước lạnh? Câu hỏi của cậu học trò Mpemba sau sáu mươi năm | Nghe vô lý nhưng có thật | Câu chuyện | 2.074 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
