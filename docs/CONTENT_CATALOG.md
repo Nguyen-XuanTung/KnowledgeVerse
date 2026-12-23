@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 99 bài đạt chuẩn 3.0.
-- Giữ nguyên: 99 bài.
+- Bài đã xuất bản: 127, trong đó 102 bài đạt chuẩn 3.0.
+- Giữ nguyên: 102 bài.
 - Biên tập lại: 17 bài.
-- Viết lại toàn diện: 11 bài.
+- Viết lại toàn diện: 8 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 11. Bài có ít nhất một nguồn tổng quát: 28.
+- Bài chưa có ảnh nào: 8. Bài có ít nhất một nguồn tổng quát: 28.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -44,7 +44,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 |---|---|---|---|---:|---:|---:|---:|---|---|
 | st-001 | Nếu Trái Đất có vành đai đá băng như Sao Thổ? | Nếu như? | Câu chuyện | 625 | 1 | 0 | 2 | Biên tập lại | 625 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-002 | Nếu con người đột nhiên không cần ngủ nữa? | Nếu như? | Câu chuyện | 583 | 1 | 0 | 2 | Biên tập lại | 583 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
-| st-003 | Tại sao giọng nói trong bản ghi âm nghe khác hẳn giọng của chính mình? | Tại sao lại thế? | Câu chuyện | 523 | 0 | 0 | 2 | Viết lại toàn diện | 523 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. 2/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-003 | Vì sao nghe lại giọng mình trong bản ghi âm thấy lạ tai? Xương sọ mới giải thích được một phần | Tại sao lại thế? | Câu chuyện | 1.338 | 5 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-004 | Vì sao tự cù mình thì chẳng thấy nhột? Lời giải đến từ hai cánh tay robot | Tại sao lại thế? | Câu chuyện | 1.644 | 9 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-005 | Vài giây sau khi quẹt thẻ, con chip nói gì với ngân hàng? Một nhóm ở Cambridge từng nghe lén cuộc trò chuyện ấy | Thế giới vận hành thế nào? | Câu chuyện | 1.502 | 7 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-006 | Làm sao Google Maps biết đường phía trước đang tắc? Một xe kéo chở 99 chiếc điện thoại đã cho thấy câu trả lời | Thế giới vận hành thế nào? | Câu chuyện | 1.607 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
@@ -100,7 +100,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-056 | Ở trạm ISS, Trái Đất vẫn kéo mạnh gần bằng mặt đất. Vậy sao phi hành gia lại lơ lửng? | Những điều chúng ta hiểu sai | Câu chuyện | 2.242 | 9 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-057 | Mặt Trăng có "mặt tối vĩnh viễn" không? Nửa ta không bao giờ thấy vẫn có ngày và đêm | Những điều chúng ta hiểu sai | Câu chuyện | 1.694 | 7 | 1 | 16 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-058 | Bò tót có ghét màu đỏ không? Mắt bò chỉ có hai loại tế bào nón, nhưng vẫn phân biệt được màu đỏ | Những điều chúng ta hiểu sai | Đọc nhanh | 826 | 3 | 0 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
-| st-059 | Mùa đông ra đường đầu ướt có thực sự làm bạn "cảm lạnh" chỉ vì hơi lạnh lùa vào người? | Những điều chúng ta hiểu sai | Câu chuyện | 663 | 0 | 0 | 3 | Viết lại toàn diện | 663 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
+| st-059 | Đầu ướt ra gió có làm bạn cảm lạnh? Câu trả lời nằm ở nhiệt độ bên trong mũi | Những điều chúng ta hiểu sai | Câu chuyện | 1.617 | 6 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-060 | Tóc và móng có mọc tiếp sau khi chết? Phép tính ba ngày và lớp da co lại | Những điều chúng ta hiểu sai | Đọc nhanh | 584 | 4 | 0 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-061 | Sự sống đầu tiên trên Trái Đất đã bùng lên từ hóa chất vô cơ bằng bước ngoặt nào? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.005 | 1 | 0 | 3 | Biên tập lại | 1005 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-062 | Vũ trụ rộng thế, sao chưa thấy ai? Câu hỏi bên bàn ăn trưa của Enrico Fermi | Những câu hỏi chưa có lời giải | Câu chuyện | 2.706 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
@@ -143,7 +143,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-099 | Năm 1612, hai "ngôi sao" bên Sao Thổ biến mất khỏi kính của Galileo vì vành đai mỏng tới khó tin | Vũ trụ và sự tồn tại | Câu chuyện | 1.715 | 6 | 1 | 13 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-100 | Rơi vào hố đen, cơ thể có bị kéo dài như sợi mì? Năm 1992, Sao Mộc đã xé một sao chổi theo đúng cách ấy | Vũ trụ và sự tồn tại | Câu chuyện | 2.505 | 7 | 1 | 12 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-101 | Tấm gương trong thang máy: giai thoại về sự chờ đợi và một công dụng ít ai để ý | Những thứ bình thường không hề bình thường | Đọc nhanh | 964 | 3 | 0 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-102 | Điều gì thực sự tạo nên mùi thơm khó cưỡng của ổ bánh mì mới nướng? | Những thứ bình thường không hề bình thường | Câu chuyện | 635 | 0 | 0 | 2 | Viết lại toàn diện | 635 từ, dưới mức 1.000 từ của định dạng, chưa có ảnh. |
+| st-102 | Mùi bánh mì mới nướng từ đâu ra? Từ những chất đang rời khỏi ổ bánh, theo hai đợt | Những thứ bình thường không hề bình thường | Câu chuyện | 1.447 | 6 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-103 | Hai vạch gờ trên phím F và J, và bằng sáng chế bị dẫn sai | Những thứ bình thường không hề bình thường | Đọc nhanh | 593 | 4 | 0 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-104 | Lỗ nhỏ trên nắp bút bi và nắp cốc cà phê để làm gì? Một lỗ giữ đường thở, một lỗ cho không khí vào | Những thứ bình thường không hề bình thường | Đọc nhanh | 771 | 3 | 0 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-105 | Vì sao tờ A4 rộng 210 mm, dài 297 mm? Một phép gập đôi không làm đổi hình dạng | Những thứ bình thường không hề bình thường | Câu chuyện | 1.245 | 7 | 1 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
