@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 80 bài đạt chuẩn 3.0.
-- Giữ nguyên: 80 bài.
+- Bài đã xuất bản: 127, trong đó 81 bài đạt chuẩn 3.0.
+- Giữ nguyên: 81 bài.
 - Biên tập lại: 18 bài.
-- Viết lại toàn diện: 29 bài.
+- Viết lại toàn diện: 28 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 28. Bài có ít nhất một nguồn tổng quát: 31.
+- Bài chưa có ảnh nào: 28. Bài có ít nhất một nguồn tổng quát: 32.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -94,7 +94,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-050 | Cùng bốn con số, hai cách đọc: khoa học nói gì về chuyện cãi đến cùng | Bộ não kỳ lạ | Câu chuyện | 1.973 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-051 | Déjà vu có phải ký ức kiếp trước? Một ngôi làng ảo dựng bằng The Sims cho thấy cảm giác "đã từng ở đây" đến từ đâu | Bộ não kỳ lạ | Câu chuyện | 2.701 | 6 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-052 | Nước nóng có đông đá nhanh hơn nước lạnh? Câu hỏi của cậu học trò Mpemba sau sáu mươi năm | Nghe vô lý nhưng có thật | Câu chuyện | 2.074 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-053 | Hành tinh Sao Thổ có khối lượng riêng nhẹ hơn nước tới mức nổi trên một bể nước khổng lồ | Nghe vô lý nhưng có thật | Đọc nhanh | 236 | 1 | 0 | 2 | Viết lại toàn diện | Chỉ 236 từ, quá mỏng so với chuẩn 3.0; 1 hình. |
+| st-053 | Sao Thổ nhẹ hơn nước thì có nổi trong bồn tắm không? Làm thử thí nghiệm tưởng tượng ấy tới tận lõi hành tinh | Nghe vô lý nhưng có thật | Câu chuyện | 2.238 | 6 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-054 | Cây xanh trên Trái Đất thực tế còn nhiều hơn số lượng sao trong Dải Ngân Hà | Nghe vô lý nhưng có thật | Đọc nhanh | 280 | 0 | 0 | 2 | Viết lại toàn diện | Chỉ 280 từ, quá mỏng so với chuẩn 3.0; chưa có ảnh. |
 | st-055 | Khi Đại Kim tự tháp sắp hoàn thành, voi ma mút vẫn còn sống trên một hòn đảo Bắc Cực | Nghe vô lý nhưng có thật | Câu chuyện | 2.020 | 8 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-056 | Ở trạm ISS, Trái Đất vẫn kéo mạnh gần bằng mặt đất. Vậy sao phi hành gia lại lơ lửng? | Những điều chúng ta hiểu sai | Câu chuyện | 2.242 | 9 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
