@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 119 bài đạt chuẩn 3.0.
-- Giữ nguyên: 119 bài.
-- Biên tập lại: 8 bài.
+- Bài đã xuất bản: 127, trong đó 122 bài đạt chuẩn 3.0.
+- Giữ nguyên: 122 bài.
+- Biên tập lại: 5 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 0. Bài có ít nhất một nguồn tổng quát: 25.
+- Bài chưa có ảnh nào: 0. Bài có ít nhất một nguồn tổng quát: 24.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -43,7 +43,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | ID | Tiêu đề | Chuyên mục | Định dạng | Từ | Hình | Video | Nguồn | Phân loại | Ghi chú |
 |---|---|---|---|---:|---:|---:|---:|---|---|
 | st-001 | Nếu Trái Đất có một vành đai như Sao Thổ? | Nếu như? | Câu chuyện | 2.525 | 8 | 1 | 13 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
-| st-002 | Nếu con người đột nhiên không cần ngủ nữa? | Nếu như? | Câu chuyện | 583 | 1 | 0 | 2 | Biên tập lại | 583 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
+| st-002 | Nếu con người đột nhiên không cần ngủ nữa? | Nếu như? | Câu chuyện | 1.383 | 5 | 1 | 12 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-003 | Vì sao nghe lại giọng mình trong bản ghi âm thấy lạ tai? Xương sọ mới giải thích được một phần | Tại sao lại thế? | Câu chuyện | 1.338 | 5 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-004 | Vì sao tự cù mình thì chẳng thấy nhột? Lời giải đến từ hai cánh tay robot | Tại sao lại thế? | Câu chuyện | 1.644 | 9 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-005 | Vài giây sau khi quẹt thẻ, con chip nói gì với ngân hàng? Một nhóm ở Cambridge từng nghe lén cuộc trò chuyện ấy | Thế giới vận hành thế nào? | Câu chuyện | 1.502 | 7 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
@@ -105,7 +105,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-061 | Sự sống đầu tiên trên Trái Đất đã bùng lên từ hóa chất vô cơ bằng bước ngoặt nào? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.005 | 1 | 0 | 3 | Biên tập lại | 1005 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-062 | Vũ trụ rộng thế, sao chưa thấy ai? Câu hỏi bên bàn ăn trưa của Enrico Fermi | Những câu hỏi chưa có lời giải | Câu chuyện | 2.706 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-063 | Vũ trụ kéo dài vô tận, hay khép kín mà không có mép? | Những câu hỏi chưa có lời giải | Câu chuyện | 1.817 | 7 | 1 | 12 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-064 | Giấc mơ xuất hiện để làm gì: dọn dẹp ký ức, tập dượt hiểm họa hay sản phẩm phụ của não? | Những câu hỏi chưa có lời giải | Câu chuyện | 701 | 1 | 0 | 2 | Biên tập lại | 701 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/2 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-064 | Giấc mơ để làm gì, và các nhà khoa học hỏi người đang ngủ bằng cách nào? | Những câu hỏi chưa có lời giải | Câu chuyện | 1.431 | 5 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-065 | Phản vật chất đã đi đâu? Từ tấm ảnh năm 1932 đến phát hiện của CERN năm 2025 | Những câu hỏi chưa có lời giải | Câu chuyện | 2.552 | 6 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-066 | Keo dán yếu tới mức bóc ra được: mười hai năm từ phòng thí nghiệm 3M tới tờ giấy nhớ Post-it | Những phát minh tình cờ | Câu chuyện | 1.097 | 5 | 1 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-067 | Cái móc nhỏ hơn nửa milimét trên quả ngưu bàng đã thành khóa dán Velcro như thế nào? | Những phát minh tình cờ | Câu chuyện | 1.496 | 6 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
@@ -126,7 +126,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-082 | Pin thể rắn: xe chạy thử được 1.205 km, vậy bao giờ đến lượt xe bán ở đại lý? | Tương lai của chúng ta | Câu chuyện | 1.322 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-083 | Khi robot hình người vào nhà máy thật, việc gì dễ và việc gì vẫn khó? | Tương lai của chúng ta | Câu chuyện | 1.154 | 6 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-084 | CRISPR đã chữa được bệnh gì ngoài đời thật? Một danh sách rất ngắn, tính đến cuối năm 2026 | Tương lai của chúng ta | Câu chuyện | 1.479 | 6 | 2 | 18 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-085 | Thành phố bọt biển chống ngập lụt và nắng nóng đô thị được thiết kế ra sao? | Tương lai của chúng ta | Câu chuyện | 716 | 1 | 0 | 3 | Biên tập lại | 716 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
+| st-085 | Vì sao các thành phố bắt đầu giữ nước mưa lại, thay vì vội đẩy nó xuống cống? | Tương lai của chúng ta | Câu chuyện | 1.403 | 8 | 2 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-086 | Vì sao tường gạch chặn được nắng mà không chặn được Wi-Fi? Câu trả lời bắt đầu từ tia lửa của Hertz năm 1888 | Thế giới vô hình | Câu chuyện | 3.133 | 7 | 1 | 12 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-087 | Bồn chất tẩy rửa dưới mỏ vàng và hai phần ba số neutrino Mặt Trời mất tích | Thế giới vô hình | Câu chuyện | 1.457 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-088 | Bên trong cốc nước đứng yên, phân tử nước đang lao đi nhanh cỡ nào? | Thế giới vô hình | Câu chuyện | 3.414 | 7 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
