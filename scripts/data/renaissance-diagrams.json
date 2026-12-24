@@ -3563,5 +3563,161 @@
     "altVi": "Biểu đồ ba cột đứng từ đường mực nước biển theo mốc Hòn Dấu: mô hình vệ tinh MERIT 3,3 m; mô hình vệ tinh SRTM 2,6 m; bản đồ địa hình đo mặt đất 0,82 m, tô màu cam. Bên phải hai ô ghi chú: mặt đất đang lún trung bình hơn 1,1 cm mỗi năm trên toàn đồng bằng do khai thác nước ngầm quá mức; nếu nước biển dâng 50 cm, vùng có khoảng 4,7 triệu người, 27% dân số đồng bằng, nằm thấp hơn mực nước biển; dâng 1 m, hơn 12 triệu người, hơn 70% dân số.",
     "captionVi": "Đo trên mặt đất, đồng bằng sông Cửu Long chỉ cao trung bình 0,82 m so với mực nước biển, bằng chừng một phần ba con số từng dùng. Biểu đồ của KnowledgeVerse theo Minderhoud và cộng sự (2019).",
     "basis": "Minderhoud, Coumou, Erkens, Middelkoop và Stouthamer, Nature Communications 10: 3847 (2019): theo bản đồ địa hình (Topo DEM, mốc Hòn Dấu), độ cao trung bình 0,82 m, bằng một phần ba SRTM (2,6 m), thấp hơn nữa so với MERIT (3,3 m); SRTM và MERIT quy chiếu theo geoid EGM96, mốc 0 từng được giả định trùng mực nước biển; tốc độ lún trung bình toàn đồng bằng hiện vượt 1,1 cm mỗi năm do khai thác nước ngầm quá mức; nước biển dâng 50 cm: vùng có khoảng 4,7 triệu người (27%) thấp hơn mực nước biển; 1 m: hơn 12 triệu người (hơn 70%); khó đoán chính xác nơi nào, lúc nào vì còn tùy lún và nước biển dâng."
+  },
+  {
+    "relatedLessonIds": [
+      "st-032"
+    ],
+    "mediaKind": "diagram_svg",
+    "assetId": "kv-chart-leap-second-step-vs-smear",
+    "file": "kv-chart-leap-second-step-vs-smear.svg",
+    "title": "One leap second handled two ways: a single step at midnight versus Google's 24-hour linear smear from noon to noon UTC",
+    "altVi": "Biểu đồ đường từ 12 giờ trưa 31/12/2016 tới 12 giờ trưa 1/1/2017 theo giờ UTC, trục dọc từ 0 tới 1 giây là phần giây nhuận đã được tính vào đồng hồ. Đường màu cam nằm ở 0 tới đúng nửa đêm thì vọt thẳng lên 1 giây: đồng hồ nhảy một lần. Đường màu xanh đi lên đều từ 0 tới 1 giây suốt 24 giờ: đồng hồ trải giây nhuận, mỗi giây dài thêm khoảng 11,6 micro giây. Lúc nửa đêm đường xanh ở 0,5 giây, một vạch đỏ ghi hai đồng hồ lệch nhau 0,5 giây ngay trước khi nhảy.",
+    "captionVi": "Hai cách xử lý cùng một giây nhuận: nhảy một lần lúc nửa đêm, hoặc trải đều trong 24 giờ như Google. Sau một ngày chúng khớp lại, nhưng lúc nửa đêm hai đồng hồ lệch nhau nửa giây. Biểu đồ của KnowledgeVerse theo mô tả của Google.",
+    "basis": "Google Public NTP, trang Leap Smear: từ năm 2008 Google trải giây nhuận ra các giờ trước và sau thay vì nhảy giờ; chuẩn đề xuất là trải tuyến tính 24 giờ từ trưa tới trưa UTC; mức thay đổi tần số khoảng 11,6 ppm. Mức chênh 0,5 giây lúc nửa đêm giữa đồng hồ trải tuyến tính và đồng hồ nhảy một giây là phép tính của KnowledgeVerse."
+  },
+  {
+    "relatedLessonIds": [
+      "st-032"
+    ],
+    "mediaKind": "diagram_svg",
+    "assetId": "kv-diag-cloudflare-negative-time",
+    "file": "kv-diag-cloudflare-negative-time.svg",
+    "title": "How the 2016 leap second turned into failed DNS queries in Cloudflare's RRDNS: clock stepped back, negative round-trip times, a negative smoothed value, a panic in rand.Int63n",
+    "altVi": "Sơ đồ năm ô xếp dọc nối bằng mũi tên. 1: đồng hồ máy chủ lùi một giây để thêm giây nhuận, hàm time.Now() của Go không bảo đảm giờ chỉ đi tới. 2: đo thời gian trả lời bằng giờ nhận trừ giờ gửi ra số âm. 3: lấy trung bình nhiều lần đo, sau vài lần số trung bình cũng âm. 4: số âm đưa vào hàm rand.Int63n để chọn máy phân giải, hàm báo lỗi panic. 5: lỗi được bắt lại nhưng truy vấn hỏng, chỉ khách dùng bản ghi CNAME, lúc nặng nhất khoảng 0,2% truy vấn DNS. Bên phải là ví dụ minh họa: gửi lúc 23:59:59,998, đồng hồ quay lại 23:59:59,000, nhận trả lời sau 3 mili giây lúc 23:59:59,001, hiệu số âm 0,997 giây. Dưới đó là ô bản vá: thấy giờ lùi thì quên số đo cũ; máy nặng nhất được vá sau 90 phút, toàn hệ thống hết lỗi lúc 06:45 UTC.",
+    "captionVi": "Từ một giây lặp lại tới một truy vấn DNS hỏng: chuỗi lỗi trong phần mềm RRDNS của Cloudflare đêm giao thừa 2016. Sơ đồ của KnowledgeVerse theo bài tường trình của Cloudflare.",
+    "basis": "John Graham-Cumming, How and why the leap second affected Cloudflare DNS, Cloudflare Blog, 1/1/2017: time.Now() của Go không đơn điệu; rtt = time.Now().Sub(start) âm khi giờ lùi; giá trị được làm trơn nên trung bình âm; rand.Int63n panic khi đối số âm; panic được bắt bằng recover nhưng một số truy vấn DNS lỗi; chỉ khách dùng CNAME; đỉnh khoảng 0,2% truy vấn; máy nặng nhất vá sau 90 phút, hết lỗi lúc 06:45 UTC; bản vá cho phép quên số đo khi giờ lùi. Các mốc giờ trong ví dụ là giả định minh họa."
+  },
+  {
+    "relatedLessonIds": [
+      "st-032"
+    ],
+    "mediaKind": "chart_svg",
+    "assetId": "kv-chart-clock-error-ruler",
+    "file": "kv-chart-clock-error-ruler.svg",
+    "title": "A logarithmic ruler from one second to one nanosecond: EU clock-synchronisation limits, the 2016 GPS UTC error, the leap-smear gap and timing-centre offsets in November 2026",
+    "altVi": "Thước dọc chia theo lũy thừa của 10, từ 1 giây ở trên xuống 1 nano giây ở dưới. Các chấm đánh dấu: 1 giây, hạn mức cho giao dịch qua điện thoại ở EU; 0,5 giây, độ lệch giữa máy chủ trải giờ và máy chủ nhảy giờ lúc nửa đêm giây nhuận; 1 mili giây, hạn mức cho phần lớn hoạt động giao dịch khác ở EU; 100 micro giây, hạn mức cho giao dịch tần suất cao ở EU; 13 micro giây, sai số giờ UTC do GPS phát rạng sáng 26/1/2016; 18,6 nano giây, khoảng dao động của bản UTC ở Hà Nội trong tháng 11/2026; 3,5 nano giây, độ lệch lớn nhất của giờ UTC do GPS phát tháng 11/2026; 1 nano giây, ánh sáng đi được khoảng 30 cm. Màu cam là hạn mức của EU, đỏ là sự cố, xanh là số đo của hệ thống giờ chuẩn.",
+    "captionVi": "Từ một giây tới một phần tỷ giây: các hạn mức và sai số trong bài, đặt trên cùng một thước chia theo lũy thừa của 10. Biểu đồ của KnowledgeVerse theo Quy định (EU) 2017/574, thông cáo của Không quân Mỹ năm 2016, Google và bản tin Circular T 467 của BIPM.",
+    "basis": "Quy định (EU) 2017/574, Phụ lục Bảng 2: giao dịch tần suất cao 100 micro giây, giao dịch qua giọng nói 1 giây, hoạt động khác 1 mili giây. Thông cáo của Không quân Mỹ (2016): tín hiệu giờ UTC lệch 13 micro giây. Google Leap Smear: trải 24 giờ; 0,5 giây là phép tính của KnowledgeVerse. BIPM Circular T 467: UTC trừ UTC(VMI) từ âm 15,6 tới 3,0 ns (khoảng 18,6 ns); UTC trừ dự đoán UTC do GPS phát từ âm 1,7 tới 3,5 ns. 1 ns nhân tốc độ ánh sáng khoảng 30 cm."
+  },
+  {
+    "relatedLessonIds": [
+      "st-032"
+    ],
+    "mediaKind": "chart_svg",
+    "assetId": "kv-chart-utc-minus-utck-nov2026",
+    "file": "kv-chart-utc-minus-utck-nov2026.svg",
+    "title": "UTC minus UTC(k) for four timing laboratories, 31 October to 30 November 2026, from BIPM Circular T 467",
+    "altVi": "Biểu đồ đường, trục ngang bảy mốc cách nhau năm ngày từ 31/10 tới 30/11/2026, trục dọc từ âm 40 tới cộng 10 nano giây, đường 0 là đúng bằng UTC. Đường đỏ của VMI, Hà Nội: âm 15,6; âm 11,0; âm 4,3; âm 10,9; âm 4,8; âm 7,6; rồi cộng 3,0. Đường cam của AUS, Sydney: âm 9,4; âm 0,3; âm 19,9; âm 19,4; âm 13,6; âm 36,9; âm 17,0. Hai đường của NIST, Boulder và PTB, Braunschweig nằm sát 0, lệch không quá 1 nano giây. Giá trị âm nghĩa là đồng hồ của viện nhanh hơn UTC. Độ bất định công bố: VMI 3,3 ns, AUS 3,3 ns, NIST 2,1 ns, PTB 1,3 ns.",
+    "captionVi": "Bản UTC của bốn viện đo lường so với UTC trong tháng 11/2026, theo bản tin Circular T 467 của BIPM. Trục dọc là UTC trừ UTC(k), theo quy ước của BIPM: giá trị âm nghĩa là đồng hồ của viện nhanh hơn UTC. Biểu đồ của KnowledgeVerse.",
+    "basis": "BIPM Circular T 467, phát hành 11/12/2026, mục 1, [UTC-UTC(k)]/ns tại 0h UTC các ngày 31/10, 5/11, 10/11, 15/11, 20/11, 25/11, 30/11/2026: VMI (Ha Noi) -15,6 -11,0 -4,3 -10,9 -4,8 -7,6 3,0, u = 3,3; AUS (Sydney) -9,4 -0,3 -19,9 -19,4 -13,6 -36,9 -17,0, u = 3,3; NIST (Boulder) 0,1 -0,2 -0,2 -0,4 -0,5 -0,6 -1,0, u = 2,1; PTB (Braunschweig) -0,1 -0,1 -0,1 -0,2 -0,2 -0,5 -0,5, u = 1,3."
+  },
+  {
+    "relatedLessonIds": [
+      "st-061"
+    ],
+    "mediaKind": "diagram_svg",
+    "assetId": "kv-diag-life-three-jobs",
+    "file": "kv-diag-life-three-jobs.svg",
+    "title": "Three jobs the first cell had to do, heredity, energy and materials, and a compartment, with the laboratory results that reached part of the way for each",
+    "altVi": "Sơ đồ ba cột. Dải trên cùng ghi viên gạch đã có: axit amin từ tia lửa điện (Miller 1953, mẫu năm 1958 phân tích lại năm 2011), bazơ nitơ và đường ribose trong thiên thạch và mẫu Bennu. Cột 1, sao chép thông tin: 1982 RNA tự cắt nối không cần protein (Cech); 2009 tạo nucleotide pyrimidine từ chất đơn giản (Sutherland); 2016 ribozyme khuếch đại RNA hơn 10.000 lần (Horning, Joyce); còn thiếu: polymerase chưa đủ chính xác để tự tiến hóa độc lập. Cột 2, năng lượng và vật liệu: 2001 miệng phun kiềm Lost City pH 9,0 tới 9,8; 2007 chênh lệch proton có sẵn ở miệng phun (Martin, Russell); 2015 chu kỳ ướt khô nối axit amin thành chuỗi (nhóm Hud); còn thiếu: chưa biết bối cảnh nào đúng. Cột 3, lớp vỏ: 2003 túi axit béo thành hình nhanh hơn nhờ sét, lớn lên, chia ra (nhóm Szostak); 2020 giả thuyết tiền tế bào qua chu kỳ ướt khô ở hồ nóng (Damer, Deamer); còn thiếu: vỏ chưa được ghép với một hệ sao chép tự chủ. Dải đỏ dưới cùng: chưa có thí nghiệm nào ghép cả ba việc thành một hệ tự tiến hóa.",
+    "captionVi": "Ba việc mà tế bào đầu tiên phải làm được, và những thí nghiệm đã đi được một phần đường ở mỗi việc. Sơ đồ của KnowledgeVerse theo các bài báo dẫn trong bài.",
+    "basis": "Mốc và số liệu theo tóm tắt và bản ghi đã đọc: Miller 1953 (tiêu đề), Parker và cộng sự 2011, Furukawa và cộng sự 2019, Glavin và cộng sự 2025, thông cáo Nobel Hóa học 1989, Powner và cộng sự 2009, Horning và Joyce 2016, Papastavrou và cộng sự 2024, Kelley và cộng sự 2001, Martin và Russell 2007, Forsythe và cộng sự 2015, Hanczyc và cộng sự 2003, Damer và Deamer 2020. Cách chia thành ba việc và các ô \"còn thiếu\" là cách tóm lược của KnowledgeVerse."
+  },
+  {
+    "relatedLessonIds": [
+      "st-061"
+    ],
+    "mediaKind": "diagram_svg",
+    "assetId": "kv-diag-vent-vs-pond",
+    "file": "kv-diag-vent-vs-pond.svg",
+    "title": "Two proposed settings for the origin of life: an alkaline hydrothermal vent on the sea floor and a fluctuating hot spring pool on land",
+    "altVi": "Hình minh họa hai khung, không theo tỷ lệ. Khung trái, miệng phun kiềm dưới đáy biển: một ống khói carbonate nhô lên từ lớp đá manti nơi phản ứng serpentin hóa sinh nhiệt, mũi tên chỉ nước kiềm 40 tới 75 °C, pH 9,0 tới 9,8 phun lên vào nước biển; ghi chú theo Kelley 2001 và Martin và Russell 2007; dòng cuối ghi dựa vào chênh lệch proton có sẵn ở miệng phun. Khung phải, hồ nước nóng trên đất liền: một vòng ba bước ướt, khô, ẩm nối nhau bằng mũi tên; ghi chú theo Damer và Deamer 2020 và Forsythe 2015; dòng cuối ghi dựa vào chu kỳ ướt khô nối phân tử thành chuỗi. Dưới cùng trích Darwin năm 1871, một vũng nước ấm nhỏ.",
+    "captionVi": "Hai bối cảnh đang được đề xuất cho sự sống đầu tiên, đặt cạnh nhau: miệng phun kiềm dưới đáy biển và hồ nước nóng lúc đầy lúc cạn trên đất liền. Sơ đồ của KnowledgeVerse theo Kelley và cộng sự (2001), Martin và Russell (2007), Damer và Deamer (2020), Forsythe và cộng sự (2015).",
+    "basis": "Kelley và cộng sự, Nature 2001 (Lost City: vỏ 1,5 triệu năm, cách trục gần 15 km, ống khói carbonate, nước 40-75 °C, pH 9,0-9,8, có thể do serpentin hóa); Martin và Russell 2007 (con đường acetyl-CoA, chênh lệch proton có sẵn ở mặt tiếp xúc miệng phun và đại dương); Damer và Deamer 2020 (chu kỳ ướt, khô, ẩm; polymer bọc lipid; tiền tế bào bị chọn lọc); Forsythe và cộng sự 2015 (chu kỳ ướt mát, khô nóng tạo depsipeptide); thư Darwin gửi Hooker 1/2/1871. Hình dạng ống khói và vòng chu kỳ là minh họa của KnowledgeVerse."
+  },
+  {
+    "relatedLessonIds": [
+      "st-061"
+    ],
+    "mediaKind": "chart_svg",
+    "assetId": "kv-chart-early-life-timeline",
+    "file": "kv-chart-early-life-timeline.svg",
+    "title": "The earliest known traces of life on a timeline from 4.5 to 3.4 billion years ago",
+    "altVi": "Trục thời gian ngang từ 4,5 tới 3,4 tỷ năm trước, vạch chia mỗi 0,1 tỷ năm. Các mốc: gần 4,4 tỷ năm, hạt zircon cổ nhất ở Jack Hills; một dải xanh từ 4,33 tới 4,09 với chấm ở 4,2 ghi LUCA, tổ tiên chung cuối cùng của mọi sinh vật; chấm đỏ ở 4,1 ghi carbon có thể do sinh vật tạo, trong zircon; 4,0 tỷ năm, đá cổ nhất còn lại; khoảng 3,8, dấu vết hóa học còn tranh cãi; khoảng 3,5, hóa thạch vi sinh vật. Một mũi tên chỉ sang trái ghi bước chuyển từ hóa học sang sinh học phải xảy ra trước LUCA.",
+    "captionVi": "Những mốc thời gian sớm nhất của sự sống theo các dấu vết đã biết, từ hạt zircon gần 4,4 tỷ năm tuổi tới hóa thạch vi sinh khoảng 3,5 tỷ năm. Biểu đồ của KnowledgeVerse theo Bell và cộng sự (2015) và Moody và cộng sự (2024).",
+    "basis": "Bell và cộng sự, PNAS 2015: hóa thạch vi sinh khoảng 3,5 tỷ năm, dấu vết hóa học có thể tới khoảng 3,8 tỷ năm, đá tới 4,0 tỷ năm, zircon Jack Hills gần 4,4 tỷ năm, hạt zircon 4,10 ± 0,01 tỷ năm chứa than chì δ13C âm 24 ± 5 phần nghìn. Moody và cộng sự, Nature Ecology & Evolution 2024: LUCA khoảng 4,2 tỷ năm (4,09-4,33). Vị trí chấm zircon gần 4,4 đặt ở 4,38 cho dễ đọc."
+  },
+  {
+    "relatedLessonIds": [
+      "st-061"
+    ],
+    "mediaKind": "diagram_svg",
+    "assetId": "kv-diag-nucleotide-bypass",
+    "file": "kv-diag-nucleotide-bypass.svg",
+    "title": "Making an RNA building block: the expected route through ribose and a nucleobase, and the 2009 bypass to activated pyrimidine ribonucleotides",
+    "altVi": "Sơ đồ hai hàng. Hàng trên, lối thông thường: ô đường ribose và ô bazơ nitơ có mũi tên chụm vào ô nucleoside, kèm dấu X đỏ ở chỗ ghép; rồi thêm phosphat thành nucleotide; ghi chú đỏ bên phải: ribose khó tạo một cách chọn lọc, bazơ pyrimidine không tự gắn vào ribose, purine gắn kém hiệu quả. Hàng dưới, đường vòng năm 2009: ô năm nguyên liệu gồm cyanamide, cyanoacetylene, glycolaldehyde, glyceraldehyde và phosphat vô cơ, mũi tên tới arabinose amino-oxazoline, rồi anhydronucleoside, rồi ô đậm nucleotide pyrimidine hoạt hóa; dòng chữ ghi không đi qua ribose tự do hay bazơ rời. Ô vàng bên dưới: phosphat có mặt từ đầu, điều khiển ba phản ứng ở các bước trước bằng cách làm xúc tác acid và base, xúc tác ái nhân, đệm pH và đệm hóa học, và chỉ gắn vào nucleotide ở giai đoạn cuối.",
+    "captionVi": "Lối thông thường ghép ribose với bazơ nitơ không chạy với bazơ pyrimidine; đường vòng của nhóm Sutherland năm 2009 đi qua hai chất trung gian và cần phosphat có mặt từ đầu. Sơ đồ của KnowledgeVerse theo tóm tắt của Powner và cộng sự (2009).",
+    "basis": "Powner, Gerland và Sutherland, Nature 459: 239-242 (2009), tóm tắt trên Europe PMC: ribose khó hình thành chọn lọc; gắn bazơ vào ribose kém hiệu quả với purine, không xảy ra với pyrimidine chuẩn; nucleotide pyrimidine hoạt hóa tạo bằng chuỗi ngắn bỏ qua ribose tự do và bazơ, qua trung gian arabinose amino-oxazoline và anhydronucleoside; nguyên liệu cyanamide, cyanoacetylene, glycolaldehyde, glyceraldehyde và phosphat vô cơ; phosphat chỉ gắn vào ở giai đoạn cuối nhưng phải có từ đầu vì điều khiển ba phản ứng ở các bước trước (xúc tác acid/base, xúc tác ái nhân, đệm pH, đệm hóa học); đã có một số thành công cho thấy ribonucleotide hoạt hóa trùng hợp được thành RNA. Sơ đồ không ghi nguyên liệu nào vào ở bước nào."
+  },
+  {
+    "relatedLessonIds": [
+      "st-017"
+    ],
+    "mediaKind": "chart_svg",
+    "assetId": "kv-chart-galaxy-rotation-curve",
+    "file": "kv-chart-galaxy-rotation-curve.svg",
+    "title": "Galaxy rotation speed versus distance from the centre: the decline expected if mass followed light, and the flat curve of the kind Rubin and Ford measured, with Solar System orbital speeds for comparison",
+    "altVi": "Biểu đồ minh họa, trục ngang là khoảng cách tới tâm thiên hà, trục dọc là tốc độ quay; vùng gần tâm được tô vàng nhạt ghi phần sáng của thiên hà. Đường đứt nét xám tăng nhanh tới mép vùng sáng rồi giảm dần ra ngoài, ghi dự đoán nếu khối lượng chỉ nằm ở phần phát sáng. Đường liền xanh tăng rồi giữ gần như ngang, ghi quan sát: rìa ngoài quay nhanh ngang vùng gần tâm. Ô bên phải, Hệ Mặt Trời: các thanh tốc độ quỹ đạo giảm dần, Sao Thủy 47,4 km/s ở 57,9 triệu km, Trái Đất 29,8 km/s ở 149,6 triệu km, Sao Mộc 13,1 km/s ở 778,5 triệu km, Sao Hải Vương 5,4 km/s ở 4.515 triệu km.",
+    "captionVi": "Tốc độ quay theo khoảng cách tới tâm: đường dự đoán nếu khối lượng chỉ nằm ở phần phát sáng, và đường phẳng kiểu Rubin và Ford đo được. Hình minh họa, không phải số đo của một thiên hà cụ thể; so sánh với Hệ Mặt Trời theo bảng số liệu hành tinh của NASA.",
+    "basis": "Đài quan sát Vera C. Rubin: khi Rubin và Ford nghiên cứu hơn 60 thiên hà, sao ở rìa ngoài chạy nhanh ngang sao gần tâm. NASA Planetary Fact Sheet: khoảng cách trung bình tới Mặt Trời và tốc độ quỹ đạo trung bình của Sao Thủy, Trái Đất, Sao Mộc, Sao Hải Vương. Hình dạng hai đường cong là minh họa định tính của KnowledgeVerse, không phải số đo của một thiên hà cụ thể."
+  },
+  {
+    "relatedLessonIds": [
+      "st-017"
+    ],
+    "mediaKind": "chart_svg",
+    "assetId": "kv-chart-planck-matter-budget",
+    "file": "kv-chart-planck-matter-budget.svg",
+    "title": "Composition of the Universe from Planck 2018 parameters: dark energy, dark matter and ordinary matter, and the dark-matter share of all matter",
+    "altVi": "Hai thanh ngang. Thanh trên, toàn bộ vũ trụ: phần xám năng lượng tối khoảng 68,5%, phần xanh vật chất tối khoảng 26,4%, phần cam nhỏ vật chất thường khoảng 4,9%. Một ngoặc ôm phần vật chất dẫn xuống thanh dưới, riêng phần vật chất: vật chất tối khoảng 84%, vật chất thường khoảng 16%. Dòng dưới ghi vật chất tối nhiều gấp khoảng 5,4 lần vật chất thường, bằng 0,120 chia 0,0224.",
+    "captionVi": "Thành phần của vũ trụ theo kết quả Planck 2018: năng lượng tối khoảng 68,5%, vật chất tối khoảng 26,4%, vật chất thường khoảng 4,9%. Riêng phần vật chất, vật chất tối chiếm khoảng 84%. Biểu đồ của KnowledgeVerse, tính từ các tham số trong tóm tắt bài báo của nhóm Planck.",
+    "basis": "Planck 2018 results VI, tóm tắt: Ωc h² = 0,120 ± 0,001; Ωb h² = 0,0224 ± 0,0001; H0 = 67,4 ± 0,5 km/s/Mpc; Ωm = 0,315 ± 0,007. KnowledgeVerse tính: h² = 0,4543; Ωc ≈ 0,264; Ωb ≈ 0,049; năng lượng tối ≈ 1 trừ 0,315 = 0,685 với vũ trụ phẳng như mô hình cơ sở của bài báo; tỉ lệ 0,120 / 0,0224 ≈ 5,36; phần vật chất tối trong vật chất 0,120 / 0,1424 ≈ 84%."
+  },
+  {
+    "relatedLessonIds": [
+      "st-017"
+    ],
+    "mediaKind": "diagram_svg",
+    "assetId": "kv-diag-xenon-tpc",
+    "file": "kv-diag-xenon-tpc.svg",
+    "title": "How the LZ two-phase liquid xenon time projection chamber records an interaction: prompt S1 light in the liquid, drifting electrons, delayed S2 light in the gas",
+    "altVi": "Sơ đồ một hình trụ đứng: hàng tròn đen ở trên và ở dưới là hai mảng ống nhân quang điện; dải xám mỏng phía trên ghi hơi xenon, thực tế dày 8 mm; phần lớn bên dưới màu xanh nhạt ghi xenon lỏng, 7 tấn hoạt động, cao và rộng khoảng 1,5 m. Một mũi tên hạt bay vào tới một ngôi sao cam ghi va chạm, quanh đó các tia đứt nét vàng ghi S1, chớp sáng tức thì. Từ chỗ va chạm, một mũi tên đứt nét đi thẳng lên lớp hơi, ghi electron bị điện trường kéo lên, kết thúc ở một chấm vàng ghi S2. Bên phải là đồ thị tín hiệu theo thời gian: một xung nhỏ S1, rồi sau một khoảng ghi độ trễ cho biết độ sâu là một xung lớn S2. Dòng chữ dưới: tỉ lệ năng lượng giữa S1 và S2 cho biết thứ bị đẩy là hạt nhân hay electron.",
+    "captionVi": "Cách buồng xenon hai pha của LZ ghi một va chạm: chớp sáng S1 trong chất lỏng, electron trôi lên lớp hơi tạo chớp sáng S2, hai mảng ống nhân quang điện ghi cả hai. Sơ đồ đơn giản hóa của KnowledgeVerse theo bài mô tả thiết bị của nhóm LZ (2020).",
+    "basis": "LZ Collaboration, NIM A 953 (2020) 163047, toàn văn arXiv 1910.09124 mục 1 và 2: TPC theo dõi 7 tấn xenon lỏng hoạt động (5,6 tấn chuẩn), khoảng 1,5 m đường kính và chiều cao, quan sát bởi hai mảng ống nhân quang điện; chất lỏng tạo xung S1 tức thì; lớp hơi dày 8 mm tạo ánh sáng S2 trễ từ electron ion hóa được kéo lên và phát ra vào pha khí; loại tương tác suy từ tỉ lệ năng lượng S1 và S2; độ sâu từ độ trễ giữa S1 và S2. Kích thước tương đối, hình dạng xung và độ lớn S2 so với S1 là minh họa."
+  },
+  {
+    "relatedLessonIds": [
+      "st-017"
+    ],
+    "mediaKind": "chart_svg",
+    "assetId": "kv-chart-wimp-limits-2016-2024",
+    "file": "kv-chart-wimp-limits-2016-2024.svg",
+    "title": "Upper limits on the spin-independent WIMP-nucleon cross section from LUX (2016), XENON1T (2018) and LZ (2022, 2024), log scale",
+    "altVi": "Biểu đồ thang logarit, trục dọc từ 10 mũ âm 46 xuống 10 mũ âm 48 centimét vuông, trục ngang là năm. Bốn chấm xanh nối nhau đi xuống: 2016 LUX 1,1 nhân 10 mũ âm 46 ở 50 GeV; 2018 XENON1T 4,1 nhân 10 mũ âm 47 ở 30 GeV; 2022 LZ 9,2 nhân 10 mũ âm 48 ở 36 GeV; 2024 LZ 2,2 nhân 10 mũ âm 48 ở 40 GeV. Vùng phía trên đường được tô hồng nhạt, ghi vùng đã bị loại trừ. Một đường ngang đứt nét ngay dưới điểm cuối ghi mục tiêu thiết kế của LZ: 1,5 nhân 10 mũ âm 48 ở 40 GeV.",
+    "captionVi": "Giới hạn trên của tiết diện tương tác WIMP với hạt nhân qua bốn kết quả từ 2016 tới 2024, thang logarit. Mỗi giới hạn lấy ở khối lượng WIMP mà bài báo nêu, từ 30 tới 50 GeV, nên chỉ so sánh gần đúng. Biểu đồ của KnowledgeVerse theo tóm tắt các bài báo của LUX, XENON1T và LZ.",
+    "basis": "Tóm tắt các bài báo: LUX, PRL 118, 021303 (2017; arXiv tháng 8/2016): 1,1 × 10⁻⁴⁶ cm² ở 50 GeV (gộp dữ liệu); XENON1T, PRL 121, 111302 (2018): 4,1 × 10⁻⁴⁷ cm² ở 30 GeV; LZ, PRL 131, 041002 (2023; arXiv tháng 7/2022): 9,2 × 10⁻⁴⁸ cm² ở 36 GeV; LZ, PRL 135, 011802 (2025; arXiv tháng 10/2024): 2,2 × 10⁻⁴⁸ cm² ở 40 GeV. Mục tiêu thiết kế 1,5 × 10⁻⁴⁸ cm² ở 40 GeV theo LZ Collaboration, NIM A 953 (2020). Các điểm đặt theo năm công bố trên arXiv; vùng loại trừ tô giữa các điểm là minh họa."
+  },
+  {
+    "relatedLessonIds": [
+      "st-017"
+    ],
+    "mediaKind": "diagram_svg",
+    "assetId": "kv-diag-dark-matter-suspects",
+    "file": "kv-diag-dark-matter-suspects.svg",
+    "title": "A suspects board for dark matter as of December 2026: WIMPs, axions and modified gravity, with the LZ230616 event",
+    "altVi": "Bảng ba cột. Cột WIMP, hạt nặng tương tác yếu: cách tìm, chờ một cú giật hạt nhân trong xenon lỏng dưới lòng đất; kết quả, chưa thấy tín hiệu, giới hạn chặt nhất 2,2 nhân 10 mũ âm 48 centimét vuông ở 40 GeV; vướng mắc, máy dò bắt đầu thấy neutrino Mặt Trời. Cột axion, hạt giả định rất nhẹ: kính dò quầng làm lạnh dưới 1 kelvin; loại trừ các mô hình hợp lý chỉ ở 2,66 tới 2,81 micro electronvolt; dải khối lượng còn phải quét rất rộng. Cột sửa hấp dẫn, MOND: ở gia tốc cực nhỏ lực hấp dẫn mạnh hơn mức Newton dự đoán; thách thức là Cụm Viên Đạn với độ lệch 8 sigma; tranh cãi về sao đôi rộng Gaia, Banik bác MOND 16 sigma, Chae thấy lệch 5 sigma. Dải đỏ dưới cùng: sự kiện LZ230616, bản thảo ngày 2/9/2026, một cú giật hạt nhân khoảng 248 keV, 2,6 sigma toàn cục, 3,4 sigma cục bộ, không phải phát hiện; có bản thảo phản bác.",
+    "captionVi": "Bảng nghi phạm: ba hướng giải thích vật chất tối, bằng chứng ủng hộ, kết quả tìm kiếm và điều còn tranh cãi tới tháng 12/2026. Sơ đồ của KnowledgeVerse theo các bài báo dẫn trong bài.",
+    "basis": "Tóm tắt các bài: LZ 2024 (PRL 135, 011802); XENONnT (PRL 133, 191002) và PandaX-4T (arXiv 2407.10892) về neutrino boron-8; ADMX (PRL 120, 151301); bản ghi Crossref của Milgrom (ApJ 270, 365) kèm mô tả trong thông cáo Chandra 2006 và tóm tắt của Chae; Clowe và cộng sự (ApJ 648, L109); Banik và cộng sự (MNRAS 527, 4573); Chae (arXiv 2309.10404); LZ (arXiv 2609.02823); Bose và cộng sự (arXiv 2609.07807); Newstead và Dent (arXiv 2612.25030). Cách sắp xếp thành bảng nghi phạm là của KnowledgeVerse."
   }
 ]

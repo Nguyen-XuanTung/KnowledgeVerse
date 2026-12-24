@@ -348,135 +348,342 @@
     "id": "st-032",
     "slug": "moi-dong-ho-chay-sai-cung-luc",
     "title": "Nếu mọi chiếc đồng hồ trên thế giới chạy sai cùng một lúc?",
-    "dek": "Nhảy đồng loạt một giờ chỉ làm rối lịch tàu bay, nhưng nếu nhịp đồng hồ nguyên tử trượt lệch vài phần tỷ giây thì bản đồ GPS và chứng chỉ mạng sẽ lập tức rối loạn.",
+    "dek": "Câu trả lời tùy vào kiểu sai. Nếu mọi đồng hồ cùng sai như nhau, máy móc gần như không để ý. Hệ thống chỉ vấp khi các đồng hồ sai mỗi chiếc một kiểu, dù chỉ một giây như đêm giao thừa năm 2016, hay 13 phần triệu giây như rạng sáng 26/1/2016.",
     "categoryId": "neu-nhu",
     "topics": [
       "công nghệ",
       "vật lý",
-      "viễn thông"
+      "đo lường"
     ],
     "searchTags": [
+      "đồng hồ sai",
+      "giây nhuận",
+      "leap second",
+      "UTC",
+      "BIPM",
+      "Circular T",
       "đồng hồ nguyên tử",
       "GPS",
-      "NTP",
-      "TLS",
-      "nanogiây",
-      "UTC"
+      "Galileo",
+      "Cloudflare",
+      "chứng chỉ HTTPS",
+      "leap smear",
+      "đồng bộ thời gian",
+      "Viện Đo lường Việt Nam",
+      "thí nghiệm tưởng tượng"
     ],
     "format": "story",
-    "readingMinutes": 4,
+    "edition": "3.0",
+    "storytellingMode": "thought_experiment",
+    "difficulty": "Nền tảng",
+    "readingMinutes": 11,
+    "wordCount": 2105,
+    "heroAssetId": "kv-time-nist-f2-fountain-clock",
+    "heroCaptionVi": "Hai nhà vật lý Steve Jefferts (phía trước) và Tom Heavner bên đồng hồ nguyên tử đài phun cesium NIST-F2 ở Boulder (Mỹ), năm 2014, khi nó được giới thiệu là chuẩn giờ dân sự mới của nước này. Ảnh: NIST, Wikimedia Commons, miền công cộng.",
+    "whatIfAssumptions": {
+      "changed": [
+        "Kịch bản thứ nhất: đúng một thời điểm, mọi đồng hồ trên Trái Đất, kể cả đồng hồ nguyên tử của các viện đo lường, cùng nhảy thêm đúng một giờ rồi chạy tiếp với nhịp chuẩn",
+        "Kịch bản thứ hai: các đồng hồ vẫn chạy nhưng lệch nhau, từ vài micro giây tới một giây, như những sự cố có thật năm 2016, 2017 và 2019"
+      ],
+      "unchanged": [
+        "Tốc độ ánh sáng không đổi, nên 1 nano giây sai số thời gian vẫn ứng với khoảng 30 cm quãng đường tín hiệu đi",
+        "các quy tắc hiện hành không đổi: chứng chỉ HTTPS có hạn dùng ghi bằng ngày giờ, Quy định (EU) 2017/574 về độ lệch so với UTC, cách BIPM tính UTC mỗi tháng"
+      ],
+      "magnitudeNote": "1 nano giây nhân 299.792 km/s là khoảng 30 cm; 13 micro giây là khoảng 3,9 km. Sai số 13 micro giây năm 2016 bằng 13% hạn mức 100 micro giây mà châu Âu đặt cho giao dịch tần suất cao. Một máy chủ trải giây nhuận trong 24 giờ và một máy chủ nhảy giây lúc nửa đêm lệch nhau tối đa 0,5 giây. Các con số này là phép tính của KnowledgeVerse.",
+      "limits": "Kịch bản thứ nhất là giả định thuần túy, không có cơ chế vật lý nào làm mọi đồng hồ nhảy cùng lúc; bài không suy đoán hệ quả với quỹ đạo vệ tinh, lịch tàu xe hay thị trường. Mọi con số về hậu quả lấy từ sự cố đã xảy ra và văn bản gốc."
+    },
     "blocks": [
       {
         "id": "b1",
         "type": "paragraph",
-        "text": "Đúng bảy giờ sáng thứ Hai, hàng tỷ màn hình điện thoại từ Tokyo đến Hà Nội bỗng nhảy vọt thêm đúng mười phút hoặc tụt lại vài phần nghìn giây không báo trước. Trên tường phòng khách, đồng hồ kim vẫn gõ đều nhịp, còn bạn chỉ nhíu mày kiểm tra lại giờ họp. Thế nhưng phía sau màn hình, hàng triệu máy chủ tài chính, trạm phát sóng 5G và vệ tinh định vị đang dựa vào một sợi dây vô hình có tên đồng bộ thời gian."
+        "text": "Đêm 31/12/2016, đồng hồ trên trang time.gov của Viện Tiêu chuẩn và Công nghệ Quốc gia Mỹ (NIST) hiện một con số hiếm gặp: 23:59:60. Đó là giây nhuận, giây thứ 61 của phút cuối cùng trong năm theo Giờ phối hợp quốc tế, gọi tắt là UTC. Cùng lúc ấy, sâu trong phần mềm DNS của công ty Cloudflare, thứ giúp trình duyệt tìm ra địa chỉ của các trang web dùng dịch vụ này, một con số lẽ ra không bao giờ nhỏ hơn 0 bỗng thành số âm. Một lúc sau, chương trình gặp số âm ấy và báo lỗi."
+      },
+      {
+        "id": "f1",
+        "type": "figure",
+        "assetId": "kv-time-leap-second-2016-timegov",
+        "captionVi": "Đồng hồ UTC trên trang time.gov của NIST trong giây nhuận đêm 31/12/2016. Ảnh chụp màn hình: NIST, Wikimedia Commons, miền công cộng."
       },
       {
         "id": "b2",
         "type": "paragraph",
-        "text": "Để hình dung hậu quả thật sự, cần tách hai kịch bản rất khác nhau. Nếu mọi đồng hồ trên Trái Đất chỉ nhảy cùng một lượng thời gian tuyệt đối, ví dụ đồng loạt cộng thêm đúng một giờ mà tần suất đếm giây vẫn khớp nhau, thế giới phần mềm lại chịu đựng tốt hơn ta tưởng. Nhiều hệ thống máy tính dùng bộ đếm đơn điệu để đo khoảng thời gian trôi qua thay vì xem giờ treo tường, nên chuyến bay có thể lỡ nhịp vì con người đổi giờ hẹn nhưng dây chuyền điện toán vẫn tính được độ dài một giây chính xác."
+        "text": "Lúc nặng nhất, khoảng 0,2% truy vấn DNS gửi tới Cloudflare bị ảnh hưởng, và chưa tới 1% yêu cầu web gặp lỗi, theo bài tường trình John Graham-Cumming viết cho blog của công ty ngay trong ngày. Sự cố nhỏ, nhưng nó trả lời khá rõ câu hỏi của bài này. Hệ thống không gãy chỉ vì đồng hồ sai giờ. Nó gãy khi các đồng hồ thôi đồng ý với nhau, hoặc khi thời gian làm một việc mà phần mềm tin là không thể xảy ra."
+      },
+      {
+        "id": "h1",
+        "type": "subheading",
+        "text": "Phép thử thứ nhất: mọi đồng hồ cùng nhảy một giờ"
       },
       {
         "id": "b3",
-        "type": "subheading",
-        "text": "Khi từng phần tỷ giây quyết định khoảng cách hàng mét"
+        "type": "paragraph",
+        "text": "Thử làm một phép thử trong đầu. Đúng 7 giờ sáng thứ Hai, mọi đồng hồ trên Trái Đất, từ đồng hồ đeo tay, điện thoại, máy chủ tới đồng hồ nguyên tử trong các viện đo lường, cùng nhảy thêm đúng một giờ rồi chạy tiếp với nhịp chuẩn. Mặt Trời bỗng mọc muộn một giờ so với mọi mặt đồng hồ. Người ta sẽ phàn nàn, sẽ tranh cãi có nên chỉnh lại hay không. Nhưng vì mọi đồng hồ cùng chỉ một giờ như nhau, cuộc họp lúc 9 giờ vẫn đủ người tới đúng lúc."
       },
       {
         "id": "b4",
         "type": "paragraph",
-        "text": "Ác mộng thực sự nổ ra ở kịch bản thứ hai: các đồng hồ không sai giống hệt nhau mà chạy lệch nhịp với tốc độ khác nhau, làm vỡ chuẩn Giờ phối hợp quốc tế UTC. Nạn nhân đầu tiên chính là hệ thống định vị vệ tinh GPS. Điện thoại của bạn biết mình đang đứng ở ngã tư nào bằng cách đo thời gian tín hiệu vô tuyến bay từ ít nhất bốn vệ tinh xuống mặt đất."
+        "text": "Máy móc còn ít bận tâm hơn. Một chứng chỉ HTTPS, thứ chứng minh trang web đúng là trang bạn định vào, có hạn dùng tính bằng ngày và tháng. Trình duyệt chỉ xem giờ trên máy có nằm trong khoảng hạn ấy không, nên lệch một giờ thì gần như không chứng chỉ nào bị coi là hết hạn. Các chương trình đo khoảng thời gian, như thời gian chờ một trang web trả lời, cũng không sao, miễn là đồng hồ không chạy lùi giữa chừng."
       },
       {
         "id": "b5",
         "type": "paragraph",
-        "text": "Sóng vô tuyến di chuyển với tốc độ ánh sáng khoảng 300.000 km/s, nghĩa là chỉ trong một nanogiây, tức một phần tỷ giây, tín hiệu đã đi được quãng đường 30 cm. Nếu đồng hồ trên một vệ tinh GPS bị trôi sai dù chỉ một phần triệu giây (1 microgiây), phép tính khoảng cách lập tức lệch khoảng 300 mét. Thực tế, đồng hồ nguyên tử trên quỹ đạo vốn đã chịu hai hiệu ứng tương đối tính trái chiều từ thuyết tương đối của Einstein, buộc kỹ sư phải hiệu chỉnh liên tục ngay từ khi thiết kế."
+        "text": "Máy thu GPS trong điện thoại thậm chí không tin đồng hồ của chính nó. Theo trang Navipedia của Cơ quan Vũ trụ châu Âu, máy thu đo khoảng cách tới ít nhất bốn vệ tinh rồi giải cùng lúc bốn ẩn số: ba tọa độ vị trí và độ lệch đồng hồ của máy. Một đồng hồ sai được coi là chuyện thường, cứ tính độ sai ấy ra là xong. Thứ máy thu buộc phải tin là các đồng hồ trên vệ tinh khớp với nhau."
+      },
+      {
+        "id": "c1",
+        "type": "callout",
+        "title": "Một chiếc đồng hồ sai giữa một thế giới đúng",
+        "text": "Năm 2017, một nhóm nghiên cứu, phần lớn làm việc ở Google, phân tích các báo cáo lỗi chứng chỉ mà người dùng Chrome gửi về. Trên Windows, đồng hồ máy tính chạy sai gây ra hơn 30% số cảnh báo. Gần như mọi đồng hồ sai đều chậm hơn giờ thật: 6,7% số báo cáo có đồng hồ chậm từ một ngày trở lên, chỉ 0,05% nhanh hơn một ngày."
       },
       {
         "id": "b6",
-        "type": "figure",
-        "assetId": "diag-25-time-dilation-gps",
-        "captionVi": "Chuyển động nhanh khiến đồng hồ vệ tinh GPS chậm 7 microgiây mỗi ngày, còn trọng lực yếu ở độ cao lớn làm nó nhanh hơn 45 microgiây; tổng cộng lệch +38 microgiây/ngày nếu không hiệu chỉnh."
+        "type": "paragraph",
+        "text": "Chrome vì thế thêm một màn hình cảnh báo riêng, nói thẳng rằng đồng hồ của máy đang sai, và không cho bấm bỏ qua. Khi màn hình ấy hiện ra, 53% số lần người dùng đã chỉnh lại đồng hồ trước khi đóng cảnh báo, so với 3,9% khi chỉ có cảnh báo chung chung. Đó là mặt trái của phép thử thứ nhất. Một đồng hồ sai giữa một thế giới đúng bị loại ra ngay, còn khi cả thế giới cùng sai thì chẳng ai bị loại."
+      },
+      {
+        "id": "h2",
+        "type": "subheading",
+        "text": "Phép thử thứ hai: mỗi đồng hồ sai một kiểu"
       },
       {
         "id": "b7",
-        "type": "subheading",
-        "text": "Chứng chỉ bảo mật, sàn giao dịch và nhịp NTP"
+        "type": "paragraph",
+        "text": "Giờ đổi điều kiện. Các đồng hồ vẫn chạy, nhưng mỗi chiếc lệch một kiểu, chiếc nhanh nửa giây, chiếc chậm vài phần triệu giây. Kịch bản này đã xảy ra từng phần, nhiều lần. Giây nhuận là ví dụ quen thuộc nhất. Vì Trái Đất không quay đều như đồng hồ nguyên tử, mỗi khi giờ nguyên tử và giờ theo vòng quay Trái Đất được dự báo sắp lệch nhau tới 0,9 giây, người ta chèn thêm một giây vào UTC."
       },
       {
         "id": "b8",
         "type": "paragraph",
-        "text": "Không chỉ bản đồ vệ tinh trượt khỏi mặt đường, thế giới mạng cũng nhanh chóng mất lòng tin lẫn nhau. Mỗi khi bạn mở trình duyệt có biểu tượng ổ khóa HTTPS, giao thức TLS kiểm tra xem chứng chỉ số của trang web có còn nằm trong khoảng thời gian hợp lệ hay không. Nếu đồng hồ máy tính hoặc điện thoại của bạn chạy lệch sang quá khứ vài tháng hoặc vọt tới vài năm sau, trình duyệt sẽ tưởng chứng chỉ chưa kích hoạt hoặc đã hết hạn và đồng loạt chặn kết nối."
+        "text": "Rắc rối nằm ở chỗ không phải máy nào cũng xử lý giây thừa ấy giống nhau. Có hệ thống cho đồng hồ lặp lại giây cuối cùng, tức là thời gian lùi một giây. Từ năm 2008, Google làm cách khác: trải giây thừa ra nhiều giờ, nay là 24 giờ từ trưa hôm trước tới trưa hôm sau, mỗi giây của máy chủ dài hơn chuẩn khoảng 11,6 micro giây. Sau một ngày, hai cách lại khớp nhau. Nhưng đúng nửa đêm, một máy chủ nhảy giờ và một máy chủ trải giờ lệch nhau nửa giây."
+      },
+      {
+        "id": "f2",
+        "type": "figure",
+        "assetId": "kv-chart-leap-second-step-vs-smear",
+        "captionVi": "Hai cách xử lý cùng một giây nhuận: nhảy một lần lúc nửa đêm, hoặc trải đều trong 24 giờ như Google. Sau một ngày chúng khớp lại, nhưng lúc nửa đêm hai đồng hồ lệch nhau nửa giây. Biểu đồ của KnowledgeVerse theo mô tả của Google."
       },
       {
         "id": "b9",
         "type": "paragraph",
-        "text": "Ở tầng sâu hơn của hạ tầng tài chính và điện lực, thời gian là trọng tài phân xử thứ tự sự kiện. Các sàn giao dịch hiện đại phải đóng dấu thời gian tới mức microgiây để xác định lệnh nào đến trước, còn lưới điện dùng thiết bị đo pha đồng bộ GPS để phát hiện sự cố đường dây trong phần nhỏ của một chu kỳ xoay chiều. Nếu đồng hồ máy chủ chạy loạn, cơ sở dữ liệu ngân hàng có thể ghi nhận lệnh chuyển tiền trước lúc có số dư."
+        "text": "Phần mềm của Cloudflare gặp đúng kiểu lùi giờ ấy. Để chọn máy phân giải tên miền nào trả lời nhanh nhất, chương trình lấy giờ lúc gửi câu hỏi, lấy giờ lúc nhận câu trả lời, rồi trừ cho nhau. Câu trả lời thường về chỉ sau vài phần nghìn giây, nên khi đồng hồ lùi một giây giữa chừng, hiệu số thành âm. Chương trình lại lấy trung bình nhiều lần đo, nên sau vài lần, cả số trung bình cũng âm."
       },
       {
         "id": "b10",
-        "type": "callout",
-        "title": "Bí mật giữ nhịp: không có chiếc đồng hồ vua nào",
-        "text": "Thế giới không phụ thuộc vào một chiếc đồng hồ duy nhất. Giờ UTC được tính bình quân gia quyền từ hơn bốn trăm đồng hồ nguyên tử cesi và rubidi tại hàng chục viện đo lường như NIST và USNO, rồi phân phối qua giao thức NTP (RFC 5905) và tín hiệu GPS."
+        "type": "paragraph",
+        "text": "Số trung bình âm ấy được đưa vào một hàm chọn ngẫu nhiên của ngôn ngữ lập trình Go, và hàm này báo lỗi nghiêm trọng ngay khi nhận số âm. Lỗi được bắt lại, nhưng một phần truy vấn DNS bị hỏng. Gốc rễ, theo chính Cloudflare, là niềm tin rằng thời gian không thể chạy lùi. Bản vá cho chương trình bỏ các số đo cũ mỗi khi thấy đồng hồ lùi, rồi đo lại từ đầu; nó tới những máy bị nặng nhất sau 90 phút, và tới toàn hệ thống lúc 6 giờ 45 sáng theo giờ UTC."
+      },
+      {
+        "id": "f3",
+        "type": "figure",
+        "assetId": "kv-diag-cloudflare-negative-time",
+        "captionVi": "Từ một giây lặp lại tới một truy vấn DNS hỏng: chuỗi lỗi trong phần mềm RRDNS của Cloudflare đêm giao thừa 2016. Sơ đồ của KnowledgeVerse theo bài tường trình của Cloudflare."
+      },
+      {
+        "id": "v1",
+        "type": "video",
+        "videoId": "Uqjg8Kk1HXo",
+        "captionVi": "Video tiếng Anh của Tom Scott, dài hơn 3 phút, đăng ngày 30/6/2015, ngay trước một giây nhuận. Theo phần mô tả, video giải thích vì sao máy tính gặp khó với một việc tưởng như đơn giản. Tác giả có đính chính trong phần mô tả rằng tên đúng là UTC, không phải UCT."
+      },
+      {
+        "id": "h3",
+        "type": "subheading",
+        "text": "Mười ba phần triệu giây"
       },
       {
         "id": "b11",
         "type": "paragraph",
-        "text": "Nhờ kiến trúc tập thể phân tán này, một chiếc đồng hồ hỏng sẽ bị loại khỏi phép tính trung bình trước khi kéo cả mạng lưới sai theo. Nhưng nếu bằng phép màu nào đó toàn bộ hệ quy chiếu thời gian từ vệ tinh tới máy chủ tầng một đều trượt nhịp cùng lúc, con người sẽ nhận ra thứ giữ xã hội vận hành trơn tru không chỉ là điện hay cáp quang, mà là sự đồng thuận vô hình xuống tới từng phần tỷ giây."
+        "text": "Rạng sáng 26/1/2016, mọi máy thu GPS dùng để lấy giờ chuẩn trong xưởng của hãng Meinberg ở Bad Pyrmont (Đức) bắt đầu nhảy giờ, lúc tới lúc lui, mỗi lần khoảng 13 micro giây. Hiện tượng kéo dài từ khoảng 2 giờ tới 12 giờ UTC, và theo Meinberg, các máy thu giờ chính xác cao ở châu Âu, Bắc Mỹ lẫn châu Á đều bị. Không quân Mỹ sau đó cho biết lỗi nằm ở phần mềm của trạm điều khiển mặt đất, lộ ra khi vệ tinh già nhất, SVN 23, được cho nghỉ hưu. Phần dẫn đường vẫn chạy bình thường. Chỉ tín hiệu giờ UTC là lệch 13 micro giây, vượt mức cho phép trong thiết kế."
+      },
+      {
+        "id": "b12",
+        "type": "paragraph",
+        "text": "Mười ba micro giây là bao nhiêu? Trong chừng ấy thời gian, tín hiệu vô tuyến đi được khoảng 3,9 km, nên nếu sai số lọt vào phép đo khoảng cách thì vị trí lệch cả vài cây số. Nó không lọt vào, vì nó nằm ở con số dùng để đổi giờ GPS sang UTC, không nằm ở các đồng hồ dùng để định vị. Người chịu trận là những thiết bị lấy GPS làm nguồn giờ chuẩn, như các máy thu của Meinberg."
+      },
+      {
+        "id": "b13",
+        "type": "paragraph",
+        "text": "Với một số ngành, chừng ấy đã là nhiều. Quy định (EU) 2017/574 buộc các công ty giao dịch tần suất cao ở châu Âu giữ đồng hồ không lệch quá 100 micro giây so với UTC, và ghi dấu thời gian chi tiết tới 1 micro giây. Lý do được ghi ngay trong văn bản: cơ quan quản lý phải dựng lại được đúng thứ tự mọi sự kiện của một lệnh mua bán trên nhiều sàn khác nhau. Sai 13 micro giây đã ăn mất hơn một phần tám hạn mức ấy. Còn với giao dịch qua điện thoại, nơi người nói chuyện với người, hạn mức là một giây."
+      },
+      {
+        "id": "f4",
+        "type": "figure",
+        "assetId": "kv-chart-clock-error-ruler",
+        "captionVi": "Từ một giây tới một phần tỷ giây: các hạn mức và sai số trong bài, đặt trên cùng một thước chia theo lũy thừa của 10. Biểu đồ của KnowledgeVerse theo Quy định (EU) 2017/574, thông cáo của Không quân Mỹ năm 2016, Google và bản tin Circular T 467 của BIPM."
+      },
+      {
+        "id": "h4",
+        "type": "subheading",
+        "text": "Khi nơi tính giờ gặp sự cố"
+      },
+      {
+        "id": "b14",
+        "type": "paragraph",
+        "text": "Tháng 7/2019, hệ thống định vị Galileo của Liên minh châu Âu gặp một kiểu trục trặc khác. Theo Cơ quan GNSS châu Âu (GSA), thiết bị trong hạ tầng mặt đất hỏng, làm hỏng việc tính giờ và dự báo quỹ đạo, hai thứ cần để soạn bản tin dẫn đường mà vệ tinh phát xuống. Dữ liệu trên vệ tinh không được làm mới, nên tín hiệu dần bị gắn cờ không khỏe hoặc chở dữ liệu đã cũ. Galileo gián đoạn dịch vụ định vị và cấp giờ trong sáu ngày: thông báo về khả năng suy giảm phát ngày 11/7, thông báo ngừng dịch vụ ngày 13/7, thông báo khôi phục ngày 18/7."
+      },
+      {
+        "id": "b15",
+        "type": "paragraph",
+        "text": "Điều đáng chú ý là hệ thống chọn im lặng thay vì nói sai. Một tín hiệu bị gắn cờ không khỏe thì máy thu không dùng tới. Trong tháng 7 năm ấy, chỉ tiêu về khả năng xác định giờ của Galileo chỉ đạt 81% thời gian, dưới mức cam kết 87%; sang tháng 8 và tháng 9, nó đạt 100%."
+      },
+      {
+        "id": "d1",
+        "type": "deeper_note",
+        "title": "Một đồng hồ được cố ý chỉnh sai",
+        "text": "Đồng hồ trên vệ tinh GPS nằm ở nơi trọng trường yếu hơn và chuyển động rất nhanh. Theo thuyết tương đối, hai hiệu ứng cộng lại khiến nhìn từ mặt đất, nó chạy nhanh hơn chừng 38 micro giây mỗi ngày. Theo Navipedia, cách chữa là chỉnh từ nhà máy: tần số gốc 10,23 MHz được hạ xuống 10,22999999543 MHz, để khi tới mặt đất nó trông đúng 10,23 MHz. Đó là một chiếc đồng hồ cố ý làm sai để khớp với những chiếc khác."
+      },
+      {
+        "id": "h5",
+        "type": "subheading",
+        "text": "Không ai biết UTC ngay lúc này"
+      },
+      {
+        "id": "b16",
+        "type": "paragraph",
+        "text": "Vậy chiếc đồng hồ đúng nằm ở đâu? Câu trả lời của giới đo lường là không có chiếc nào cả. UTC được Văn phòng Cân đo Quốc tế (BIPM) ở Sèvres, ngoại ô Paris, tính ra từ dữ liệu đồng hồ do các viện đo lường quốc gia gửi về, rồi công bố mỗi tháng một lần trong bản tin Circular T. Mỗi viện giữ một bản UTC thực tế của riêng mình, ký hiệu UTC(k), và bản tin cho biết bản ấy đã lệch UTC bao nhiêu."
+      },
+      {
+        "id": "b17",
+        "type": "paragraph",
+        "text": "Bản tin số 467, phát hành ngày 11/12/2026, mới cho biết các đồng hồ ấy đã chạy thế nào từ 31/10 tới 30/11, cứ năm ngày một số. Bản UTC của Viện Đo lường Việt Nam ở Hà Nội dao động từ nhanh hơn UTC 15,6 nano giây tới chậm hơn 3,0 nano giây. Bản của NIST ở Boulder (Mỹ) và của PTB ở Braunschweig (Đức) lệch không quá 1 nano giây. Giờ UTC mà GPS phát xuống, vốn chỉ là một dự đoán, cũng không lệch quá 3,5 nano giây so với con số tính sau."
+      },
+      {
+        "id": "f5",
+        "type": "figure",
+        "assetId": "kv-chart-utc-minus-utck-nov2026",
+        "captionVi": "Bản UTC của bốn viện đo lường so với UTC trong tháng 11/2026, theo bản tin Circular T 467 của BIPM. Trục dọc là UTC trừ UTC(k), theo quy ước của BIPM: giá trị âm nghĩa là đồng hồ của viện nhanh hơn UTC. Biểu đồ của KnowledgeVerse."
+      },
+      {
+        "id": "b18",
+        "type": "paragraph",
+        "text": "Nói cách khác, ngay lúc bạn đọc dòng này, không ai biết chính xác UTC là mấy giờ. Người ta chỉ biết các đồng hồ chuẩn đang khớp nhau tới vài phần tỷ giây, và vài tuần sau sẽ biết mỗi chiếc đã lệch bao nhiêu. Một nano giây, quãng ánh sáng đi được chừng 30 cm, là cỡ sai lệch mà cả hệ thống ấy đang canh."
+      },
+      {
+        "id": "h6",
+        "type": "subheading",
+        "text": "Bỏ giây nhuận để máy móc khỏi cãi nhau"
+      },
+      {
+        "id": "b19",
+        "type": "paragraph",
+        "text": "Năm 2022, Đại hội Cân đo Quốc tế (CGPM) quyết định nới giới hạn lệch giữa UTC và giờ theo vòng quay Trái Đất, chậm nhất vào năm 2035, để UTC chạy liền mạch trong ít nhất một thế kỷ. Nghị quyết nêu rõ lý do: giây nhuận tạo ra những chỗ đứt quãng, có nguy cơ gây trục trặc nghiêm trọng cho hạ tầng số thiết yếu, gồm các hệ thống định vị vệ tinh, viễn thông và truyền tải điện. Văn bản còn ghi rằng mỗi nhà vận hành mạng và hệ thống định vị đã tự chèn giây nhuận theo cách riêng, không theo chuẩn chung nào. Và các quan sát gần đây về tốc độ quay của Trái Đất cho thấy có thể sẽ cần giây nhuận âm đầu tiên, thứ chưa từng được dự liệu hay thử nghiệm."
+      },
+      {
+        "id": "b20",
+        "type": "paragraph",
+        "text": "Đó là câu trả lời của chính những người giữ giờ cho thế giới. Họ chấp nhận để giờ nguyên tử trôi dần khỏi vòng quay của Trái Đất, còn hơn để máy móc lệch nhau một giây. Nếu mọi đồng hồ cùng sai một lúc và sai như nhau, máy móc khó mà nhận ra, chỉ có Mặt Trời là lệch. Nếu chúng sai mỗi chiếc một kiểu, vài micro giây đã đủ làm hệ thống vấp."
       }
     ],
-    "whatIfAssumptions": {
-      "changed": [
-        "Toàn bộ đồng hồ cơ, đồng hồ điện tử và bộ đếm thời gian nguyên tử đồng loạt nhảy sai hoặc trôi lệch nhịp mất đồng bộ với chuẩn vật lý."
-      ],
-      "unchanged": [
-        "Tốc độ ánh sáng ~300.000 km/s, hiệu ứng giãn nở thời gian tương đối tính trên quỹ đạo GPS (~38 microgiây/ngày) và cấu trúc giao thức TLS, NTP, GNSS không đổi."
-      ],
-      "magnitudeNote": "Mỗi 1 nanogiây sai số đồng hồ tương ứng ~0,3 m sai số khoảng cách vô tuyến; sai lệch 38 microgiây/ngày nếu không bù sẽ làm GPS trôi hơn 11 km mỗi ngày.",
-      "limits": "Hệ thống dùng bộ đếm đơn điệu nội bộ chịu được bước nhảy giờ tường tốt hơn nhiều so với hệ thống cần đồng bộ tuyệt đối xuyên châu lục như GNSS hay phát sóng 5G."
-    },
+    "epistemicNote": "Hai kịch bản là thí nghiệm tưởng tượng. Phần suy luận về chứng chỉ HTTPS và máy thu GPS khi mọi đồng hồ cùng nhảy một giờ là của KnowledgeVerse, dựa trên cách các hệ thống ấy hoạt động, chưa có ai thử. Mọi con số về hậu quả lấy từ sự cố đã xảy ra và văn bản gốc; phép tính 3,9 km, nửa giây và 13% là của KnowledgeVerse. Thông cáo năm 2016 của Không quân Mỹ được đọc qua bản đăng lại của Quỹ RNT, vì trang gốc không còn.",
     "sources": [
       {
-        "title": "GPS.gov: Space Segment and Atomic Clocks",
-        "organization": "U.S. Space Force / National Coordination Office for Space-Based PNT",
-        "year": "2024",
-        "url": "https://www.gps.gov/systems/gps/space/",
-        "claimNote": "Giải thích đồng hồ nguyên tử trên vệ tinh GPS và yêu cầu đồng bộ nano-giây cho định vị chính xác.",
+        "title": "How and why the leap second affected Cloudflare DNS",
+        "organization": "John Graham-Cumming, Cloudflare Blog",
+        "year": "2017",
+        "url": "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+        "claimNote": "Bài tường trình đăng ngày 1/1/2017: lúc nửa đêm UTC một con số trong phần mềm RRDNS thành âm rồi gây panic, được bắt bằng recover; chỉ khách hàng dùng bản ghi CNAME bị ảnh hưởng; đỉnh khoảng 0,2% truy vấn DNS, dưới 1% yêu cầu HTTP lỗi; máy bị nặng nhất được vá sau 90 phút, toàn hệ thống trước 06:45 UTC; time.Now() của Go không bảo đảm đơn điệu; rtt = time.Now().Sub(start) thành âm khi giờ lùi một giây; giá trị được làm trơn nên trung bình thành âm; rand.Int63n panic khi đối số âm; gốc rễ là niềm tin rằng thời gian không chạy lùi; bản vá cho phép quên số đo cũ khi giờ lùi.",
+        "sourceType": "technical_spec"
+      },
+      {
+        "title": "Where the Wild Warnings Are: Root Causes of Chrome HTTPS Certificate Errors",
+        "organization": "Acer, Stark, Felt, Fahl, Bhargava, Dev, Braithwaite, Sleevi và Tabriz, Proceedings of ACM CCS 2017, tr. 1407-1420",
+        "year": "2017",
+        "url": "https://doi.org/10.1145/3133956.3134007",
+        "claimNote": "Toàn văn; sáu trong chín tác giả thuộc Google Inc., ba người còn lại ở Đại học Leibniz Hannover, Đại học Purdue và IIIT Hyderabad: trên Windows, lỗi đồng hồ máy khách gây hơn 30% cảnh báo chứng chỉ; trong mẫu báo cáo thường niên, đồng hồ chậm hơn 24 giờ ở 6,7% báo cáo, nhanh hơn 24 giờ ở 0,05%; 99,8% đồng hồ sai nằm trong vòng 3 tháng; Chrome thêm cảnh báo riêng cho đồng hồ sai, không cho bấm bỏ qua; với cảnh báo này 53% trường hợp người dùng chỉnh đồng hồ trước khi đóng, so với 3,9% với cảnh báo chung; dịch vụ giờ an toàn nâng tỷ lệ phát hiện lên 96%.",
+        "sourceType": "journal"
+      },
+      {
+        "title": "Code Based Positioning (SPS)",
+        "organization": "ESA Navipedia, Cơ quan Vũ trụ châu Âu",
+        "year": "2011",
+        "url": "https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_(SPS)",
+        "claimNote": "Mục tiêu là xác định tọa độ máy thu và độ lệch đồng hồ của máy thu từ giả cự ly của ít nhất 4 vệ tinh; vế phải có bốn ẩn số: ba tọa độ và độ lệch đồng hồ máy thu.",
         "sourceType": "agency"
       },
       {
-        "title": "ESA Navipedia: Relativistic Clock Correction",
-        "organization": "European Space Agency (ESA)",
-        "year": "2023",
+        "title": "Relativistic Clock Correction",
+        "organization": "ESA Navipedia, Cơ quan Vũ trụ châu Âu",
+        "year": "2011",
         "url": "https://gssc.esa.int/navipedia/index.php/Relativistic_Clock_Correction",
-        "claimNote": "Xác nhận hiệu ứng vận tốc (-7 µs/ngày) và thế hấp dẫn (+45 µs/ngày) tạo độ lệch tổng +38 µs/ngày trên vệ tinh GNSS.",
+        "claimNote": "Đồng hồ vệ tinh trông như chạy nhanh hơn trên mặt đất khoảng 38 micro giây mỗi ngày; được chỉnh từ nhà máy bằng cách hạ tần số dao động từ f0 = 10,23 MHz xuống 10,22999999543 MHz.",
         "sourceType": "agency"
       },
       {
-        "title": "RFC 5905: Network Time Protocol Version 4 (NTPv4)",
-        "organization": "Internet Engineering Task Force (IETF)",
-        "year": "2010",
-        "url": "https://www.rfc-editor.org/rfc/rfc5905",
-        "claimNote": "Đặc tả chuẩn đồng bộ đồng hồ phân tầng trên Internet về mốc UTC.",
+        "title": "Leap Smear",
+        "organization": "Google Public NTP, Google for Developers",
+        "year": "2026",
+        "url": "https://developers.google.com/time/smear",
+        "claimNote": "Từ năm 2008 Google không nhảy giờ mà trải giây nhuận ra các giờ trước và sau; chuẩn đề xuất là trải tuyến tính 24 giờ từ trưa tới trưa UTC; mức thay đổi tần số khoảng 11,6 ppm; trước đây dùng 20 giờ; giờ trải lệch khỏi UTC trong lúc trải rồi khớp lại sau 24 giờ.",
         "sourceType": "technical_spec"
       },
       {
-        "title": "RFC 8446: Transport Layer Security (TLS) Protocol Version 1.3",
-        "organization": "Internet Engineering Task Force (IETF)",
-        "year": "2018",
-        "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
-        "claimNote": "Quy định xác thực chứng chỉ X.509 phụ thuộc vào cửa sổ thời gian hợp lệ trên thiết bị.",
+        "title": "Global GPS Time Anomaly on Tue, Jan 26th",
+        "organization": "Meinberg Funkuhren, Bad Pyrmont",
+        "year": "2016",
+        "url": "https://www.meinbergglobal.com/english/news/global-gps-time-anomaly-on-tue-jan-26th.htm",
+        "claimNote": "Từ khoảng 02:00 UTC ngày 26/1/2016 nhiều vệ tinh GPS phát thông tin giờ sai, ảnh hưởng máy thu đồng bộ giờ chính xác cao ở châu Âu, Bắc Mỹ và châu Á; mọi máy thu GPS trong xưởng sản xuất và phòng nghiên cứu ở Bad Pyrmont nhảy khoảng 13 micro giây nhiều lần tới lui, trở lại bình thường khoảng 12:00 UTC; nhiều vệ tinh tự báo khỏe nhưng phát sai tham số hiệu chỉnh UTC; Không quân Mỹ cho biết lỗi phần mềm mặt đất lộ ra khi cho SVN 23 nghỉ.",
         "sourceType": "technical_spec"
+      },
+      {
+        "title": "GPS Anomaly: Official USAF Statement",
+        "organization": "Resilient Navigation and Timing Foundation, đăng lại thông cáo của Không quân Mỹ",
+        "year": "2016",
+        "url": "https://rntfnd.org/2016/01/28/gps-anomaly-official-usaf-statement/",
+        "claimNote": "Thông cáo do Trung tâm Dẫn đường Tuần duyên Mỹ gửi qua thư: ngày 26/1/2016 phi đội 2nd Space Operations Squadron xác nhận người dùng gặp sự cố giờ GPS; lỗi phần mềm mặt đất chỉ ảnh hưởng giờ trên tín hiệu L-band cũ, xảy ra khi SVN 23, vệ tinh già nhất, được rút khỏi chòm; hệ dẫn đường lõi vẫn bình thường, tín hiệu giờ UTC lệch 13 micro giây, vượt chỉ tiêu thiết kế; khắc phục lúc 6:10 sáng giờ MST.",
+        "sourceType": "archive"
+      },
+      {
+        "title": "Commission Delegated Regulation (EU) 2017/574 of 7 June 2016 (accuracy of business clocks)",
+        "organization": "Ủy ban châu Âu, EUR-Lex",
+        "year": "2016",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32017R0574",
+        "claimNote": "Cơ quan quản lý phải dựng lại mọi sự kiện của một lệnh theo đúng trình tự trên nhiều sàn; đồng hồ phải đồng bộ với UTC; Bảng 2: giao dịch thuật toán tần suất cao lệch tối đa 100 micro giây so với UTC, dấu thời gian chi tiết 1 micro giây hoặc tốt hơn; giao dịch qua giọng nói 1 giây; các hoạt động khác 1 mili giây.",
+        "sourceType": "agency"
+      },
+      {
+        "title": "Galileo Initial Services have now been restored",
+        "organization": "Cơ quan GNSS châu Âu (GSA), nay là EUSPA",
+        "year": "2019",
+        "url": "https://www.euspa.europa.eu/newsroom-events/news-archive/galileo-initial-services-have-now-been-restored",
+        "claimNote": "Ngày 18/7/2019: sự cố do thiết bị trong hạ tầng mặt đất trục trặc, ảnh hưởng việc tính giờ và dự báo quỹ đạo dùng để soạn bản tin dẫn đường; thông báo NAGU 2019025 ngày 11/7 về khả năng suy giảm, 2019026 ngày 13/7 về ngừng dịch vụ, 2019027 ngày 18/7 về khôi phục; sẽ lập Ban Điều tra Độc lập.",
+        "sourceType": "agency"
+      },
+      {
+        "title": "Galileo performance assessment",
+        "organization": "Cơ quan Chương trình Vũ trụ EU (EUSPA)",
+        "year": "2019",
+        "url": "https://www.euspa.europa.eu/newsroom-events/news/galileo-performance-assessment",
+        "claimNote": "Báo cáo quý 3/2019: sự cố tháng 7 gây gián đoạn sáu ngày dịch vụ dẫn đường và cấp giờ; dữ liệu không được làm mới nên tín hiệu bị gắn cờ không khỏe hoặc dữ liệu cũ; khả năng xác định giờ cam kết 87%, tháng 7 chỉ đạt 81% thời gian, tháng 8 và 9 đạt 100%.",
+        "sourceType": "agency"
+      },
+      {
+        "title": "BIPM Circular T 467",
+        "organization": "Văn phòng Cân đo Quốc tế (BIPM)",
+        "year": "2026",
+        "url": "https://webtai.bipm.org/ftp/pub/tai/Circular-T/cirt/cirt.467",
+        "claimNote": "Phát hành ngày 11/12/2026, 14 giờ UTC; mục 1 cho [UTC-UTC(k)] cách nhau 5 ngày từ 31/10 tới 30/11/2026: VMI (Hà Nội) từ -15,6 tới 3,0 ns; NIST (Boulder) từ 0,1 tới -1,0 ns; PTB (Braunschweig) từ -0,1 tới -0,5 ns; AUS (Sydney) từ -0,3 tới -36,9 ns; TAI-UTC = 37 s từ 1/1/2017; mục 4: UTC trừ dự đoán UTC do GPS phát từ -1,7 tới 3,5 ns.",
+        "sourceType": "agency"
+      },
+      {
+        "title": "Time metrology",
+        "organization": "Văn phòng Cân đo Quốc tế (BIPM)",
+        "year": "2026",
+        "url": "https://www.bipm.org/en/time-metrology",
+        "claimNote": "Phòng Thời gian của BIPM tạo và phổ biến UTC; các bản thực hiện vật lý UTC(k) do viện đo lường quốc gia giữ và gửi dữ liệu đồng hồ về BIPM; [UTC-UTC(k)] cách 5 ngày được công bố hằng tháng trong Circular T.",
+        "sourceType": "agency"
+      },
+      {
+        "title": "Resolution 4 of the 27th CGPM (2022): On the use and future development of UTC",
+        "organization": "Đại hội Cân đo Quốc tế (CGPM), BIPM",
+        "year": "2022",
+        "url": "https://www.bipm.org/en/cgpm-2022/resolution-4",
+        "claimNote": "Giây nhuận được chèn khi UT1-UTC được dự báo gần tới 0,9 giây; giây nhuận tạo đứt quãng có nguy cơ gây trục trặc nghiêm trọng cho hạ tầng số thiết yếu gồm GNSS, viễn thông, truyền tải điện; các nhà vận hành dùng cách chèn khác nhau không theo chuẩn; có thể cần giây nhuận âm đầu tiên chưa từng được dự liệu hay thử; quyết định tăng giới hạn UT1-UTC vào hoặc trước năm 2035 để UTC liên tục ít nhất một thế kỷ.",
+        "sourceType": "agency"
       }
     ],
     "relatedStoryIds": [
-      "st-006",
-      "st-018",
+      "st-112",
       "st-034",
-      "st-035",
-      "st-040"
-    ],
-    "anthologyIds": [
-      "ant-01"
+      "st-040",
+      "st-006"
     ],
     "verificationStatus": "verified",
     "editorialStatus": "published",
@@ -489,14 +696,20 @@
       "originality": 8,
       "presentation": 5,
       "totalScore": 91,
-      "evidenceNotes": "Số liệu GPS (+38 µs/ngày, ~0,3 m/ns), vai trò NTP RFC 5905 và chứng chỉ TLS RFC 8446 được kiểm chứng trực tiếp.",
-      "factCheckNotes": "Phân biệt rõ nhảy bước đồng loạt với mất đồng bộ nhịp giữa các đồng hồ, tránh phóng đại sự sụp đổ máy tính tức thì.",
-      "checkedDate": "2026-12-07",
-      "reviewerRole": "Biên tập viên khoa học"
+      "evidenceNotes": "Viết lại từ bản 739 chữ có một hình. Đọc toàn văn bài tường trình của Cloudflare, bài của Acer và cộng sự (2017), hai trang Navipedia, trang Leap Smear của Google, ghi chú của Meinberg, thông cáo của Không quân Mỹ qua bản đăng lại, Quy định (EU) 2017/574 trên EUR-Lex, hai thông báo của EUSPA, bản tin Circular T 467 và Nghị quyết 4 của CGPM năm 2022. Hai ảnh Commons và bốn hình vẽ mới đã xem trước khi viết chú thích.",
+      "factCheckNotes": "Bản cũ trùng phần tương đối tính với st-112 và có cảnh mở đầu hư cấu; bản mới mở bằng sự cố có thật và chỉ giữ tương đối tính trong một ghi chú ngắn. Bỏ con số \"hơn bốn trăm đồng hồ\" vì chưa có nguồn đã đọc. PDF chính thức về sự cố GPS năm 2016 trên GPS.gov đã trả về 404 nên dùng ghi chú của Meinberg và bản đăng lại thông cáo. Phép tính 3,9 km, nửa giây, 13% là của KnowledgeVerse.",
+      "checkedDate": "2026-12-25",
+      "reviewerRole": "Biên tập viên KnowledgeVerse, đợt Content Renaissance"
     },
-    "updatedAt": "2026-12-07",
-    "version": "2.0.0",
-    "wordCount": 739
+    "updatedAt": "2026-12-25",
+    "version": "3.1.0",
+    "audioMeta": {
+      "estimatedMinutes": 14,
+      "voiceHint": "Giọng kể điềm tĩnh, chậm lại ở các con số rất nhỏ và ở hai phép thử"
+    },
+    "anthologyIds": [
+      "ant-01"
+    ]
   },
   {
     "schemaVersion": "2.0.0",

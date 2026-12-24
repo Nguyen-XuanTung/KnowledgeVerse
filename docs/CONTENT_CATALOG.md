@@ -21,9 +21,9 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 122 bài đạt chuẩn 3.0.
-- Giữ nguyên: 122 bài.
-- Biên tập lại: 5 bài.
+- Bài đã xuất bản: 127, trong đó 125 bài đạt chuẩn 3.0.
+- Giữ nguyên: 125 bài.
+- Biên tập lại: 2 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
@@ -58,7 +58,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-014 | Con người thực sự chỉ dùng có 10% bộ não của mình như lời đồn điện ảnh? | Những điều chúng ta hiểu sai | Câu chuyện | 1.531 | 8 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
 | st-015 | Mùa hè có phải vì Trái Đất tới gần Mặt Trời hơn? Lịch thiên văn năm 2026 nói ngược lại | Những điều chúng ta hiểu sai | Câu chuyện | 1.154 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-016 | Ý thức thực sự là gì và làm sao tín hiệu điện tạo ra cảm giác "tôi đang sống"? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.037 | 1 | 0 | 2 | Biên tập lại | 1037 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
-| st-017 | Vật chất tối chiếm tới 85% vật chất vũ trụ thực sự là thứ gì? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.022 | 1 | 0 | 3 | Biên tập lại | 1022 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
+| st-017 | Vật chất tối là gì, và vì sao gần một thế kỷ vẫn chưa ai bắt được nó? | Những câu hỏi chưa có lời giải | Khám phá sâu | 3.157 | 10 | 1 | 27 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-018 | Thanh kẹo tan trong túi áo kỹ sư radar: giai thoại lò vi sóng và điều hồ sơ ghi lại | Những phát minh tình cờ | Câu chuyện | 1.928 | 6 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-019 | Đĩa nấm mốc của Fleming phải chờ mười hai năm mới thành thuốc | Những phát minh tình cờ | Câu chuyện | 1.876 | 7 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-020 | Nghịch lý sinh nhật: vì sao chỉ cần 23 người, khả năng có hai người trùng ngày sinh đã quá nửa | Những nghịch lý kỳ lạ | Câu chuyện | 1.099 | 5 | 3 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
@@ -73,7 +73,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-029 | Vì sao nắp cống tròn không thể rơi xuống chính cái hố của nó? | Những thứ bình thường không hề bình thường | Đọc nhanh | 812 | 5 | 0 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-030 | Bàn phím từng xếp theo A B C. Vì sao nó thành QWERTY? | Những thứ bình thường không hề bình thường | Câu chuyện | 1.549 | 6 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-031 | Nếu Mặt Trăng có bầu khí quyển dày như Trái Đất, nó giữ được bao lâu? | Nếu như? | Câu chuyện | 1.921 | 7 | 1 | 12 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-032 | Nếu mọi chiếc đồng hồ trên thế giới chạy sai cùng một lúc? | Nếu như? | Câu chuyện | 739 | 1 | 0 | 4 | Biên tập lại | 739 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
+| st-032 | Nếu mọi chiếc đồng hồ trên thế giới chạy sai cùng một lúc? | Nếu như? | Câu chuyện | 2.105 | 6 | 1 | 13 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-033 | Nếu ai cũng nhớ được từng ngày trong đời, chuyện gì sẽ đổi khác? | Nếu như? | Câu chuyện | 2.329 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-034 | Nếu Internet biến mất hoàn toàn trong một tuần? | Nếu như? | Khám phá sâu | 1.057 | 1 | 0 | 4 | Biên tập lại | 1057 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-035 | Nhảy vào đường hầm xuyên qua tâm Trái Đất, bao lâu sau bạn trồi lên ở đầu bên kia? | Nếu như? | Câu chuyện | 1.968 | 5 | 1 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
@@ -102,7 +102,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-058 | Bò tót có ghét màu đỏ không? Mắt bò chỉ có hai loại tế bào nón, nhưng vẫn phân biệt được màu đỏ | Những điều chúng ta hiểu sai | Đọc nhanh | 826 | 3 | 0 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-059 | Đầu ướt ra gió có làm bạn cảm lạnh? Câu trả lời nằm ở nhiệt độ bên trong mũi | Những điều chúng ta hiểu sai | Câu chuyện | 1.617 | 6 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-060 | Tóc và móng có mọc tiếp sau khi chết? Phép tính ba ngày và lớp da co lại | Những điều chúng ta hiểu sai | Đọc nhanh | 584 | 4 | 0 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
-| st-061 | Sự sống đầu tiên trên Trái Đất đã bùng lên từ hóa chất vô cơ bằng bước ngoặt nào? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.005 | 1 | 0 | 3 | Biên tập lại | 1005 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
+| st-061 | Sự sống bắt đầu từ hóa chất như thế nào, và khoa học đã đi được tới đâu? | Những câu hỏi chưa có lời giải | Khám phá sâu | 3.236 | 9 | 1 | 21 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-062 | Vũ trụ rộng thế, sao chưa thấy ai? Câu hỏi bên bàn ăn trưa của Enrico Fermi | Những câu hỏi chưa có lời giải | Câu chuyện | 2.706 | 7 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-063 | Vũ trụ kéo dài vô tận, hay khép kín mà không có mép? | Những câu hỏi chưa có lời giải | Câu chuyện | 1.817 | 7 | 1 | 12 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-064 | Giấc mơ để làm gì, và các nhà khoa học hỏi người đang ngủ bằng cách nào? | Những câu hỏi chưa có lời giải | Câu chuyện | 1.431 | 5 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
