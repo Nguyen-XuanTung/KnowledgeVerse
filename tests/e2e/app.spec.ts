@@ -154,6 +154,11 @@ test.describe('KnowledgeVerse End-to-End Acceptance', () => {
   test('passes automated axe-core accessibility check on homepage', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    // The surprise card fades in over 240 ms; measure the colours at rest, not a half-transparent frame.
+    await expect(page.locator('.page-loading')).toHaveCount(0);
+    await page.evaluate(() => Promise.all(document.getAnimations()
+      .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+      .map((animation) => animation.finished.catch(() => undefined))));
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations).toEqual([]);
   });
