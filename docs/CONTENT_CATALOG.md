@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 114 bài đạt chuẩn 3.0.
-- Giữ nguyên: 114 bài.
-- Biên tập lại: 13 bài.
+- Bài đã xuất bản: 127, trong đó 116 bài đạt chuẩn 3.0.
+- Giữ nguyên: 116 bài.
+- Biên tập lại: 11 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 0. Bài có ít nhất một nguồn tổng quát: 25.
+- Bài chưa có ảnh nào: 0. Bài có ít nhất một nguồn tổng quát: 26.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -42,7 +42,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 | ID | Tiêu đề | Chuyên mục | Định dạng | Từ | Hình | Video | Nguồn | Phân loại | Ghi chú |
 |---|---|---|---|---:|---:|---:|---:|---|---|
-| st-001 | Nếu Trái Đất có vành đai đá băng như Sao Thổ? | Nếu như? | Câu chuyện | 625 | 1 | 0 | 2 | Biên tập lại | 625 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
+| st-001 | Nếu Trái Đất có một vành đai như Sao Thổ? | Nếu như? | Câu chuyện | 2.525 | 8 | 1 | 13 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
 | st-002 | Nếu con người đột nhiên không cần ngủ nữa? | Nếu như? | Câu chuyện | 583 | 1 | 0 | 2 | Biên tập lại | 583 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
 | st-003 | Vì sao nghe lại giọng mình trong bản ghi âm thấy lạ tai? Xương sọ mới giải thích được một phần | Tại sao lại thế? | Câu chuyện | 1.338 | 5 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-004 | Vì sao tự cù mình thì chẳng thấy nhột? Lời giải đến từ hai cánh tay robot | Tại sao lại thế? | Câu chuyện | 1.644 | 9 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
@@ -63,7 +63,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-019 | Đĩa nấm mốc của Fleming phải chờ mười hai năm mới thành thuốc | Những phát minh tình cờ | Câu chuyện | 1.876 | 7 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-020 | Nghịch lý sinh nhật: vì sao chỉ cần 23 người, khả năng có hai người trùng ngày sinh đã quá nửa | Những nghịch lý kỳ lạ | Câu chuyện | 1.099 | 5 | 3 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
 | st-021 | Bài toán ba cánh cửa từng khiến gần một nghìn tiến sĩ viết thư bắt lỗi | Những nghịch lý kỳ lạ | Câu chuyện | 1.592 | 5 | 1 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-022 | Tại sao chính phủ không in thêm thật nhiều tiền giấy để chia cho mọi người đều giàu? | Tiền bạc và cuộc sống | Câu chuyện | 623 | 1 | 0 | 3 | Biên tập lại | 623 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 1/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-022 | Tại sao chính phủ không in thêm thật nhiều tiền giấy để chia cho mọi người đều giàu? | Tiền bạc và cuộc sống | Câu chuyện | 1.767 | 8 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-023 | Lãi kép vận hành thế nào: 1.000 bảng của Benjamin Franklin và một kế hoạch kéo dài 200 năm | Tiền bạc và cuộc sống | Câu chuyện | 1.534 | 7 | 2 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
 | st-024 | Trí tuệ nhân tạo giỏi đến đâu, và vì sao vẫn bịa ra được cả một bản án? | Tương lai của chúng ta | Khám phá sâu | 3.359 | 10 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-025 | Trên màn hình điện thoại có những vi khuẩn nào? Phần lớn là vi khuẩn của chính chủ máy | Thế giới vô hình | Câu chuyện | 1.345 | 6 | 2 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
