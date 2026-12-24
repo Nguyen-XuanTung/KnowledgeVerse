@@ -21,14 +21,14 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 116 bài đạt chuẩn 3.0.
-- Giữ nguyên: 116 bài.
-- Biên tập lại: 11 bài.
+- Bài đã xuất bản: 127, trong đó 119 bài đạt chuẩn 3.0.
+- Giữ nguyên: 119 bài.
+- Biên tập lại: 8 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
 - Trùng lặp hoặc giá trị thấp: 0 bài.
-- Bài chưa có ảnh nào: 0. Bài có ít nhất một nguồn tổng quát: 26.
+- Bài chưa có ảnh nào: 0. Bài có ít nhất một nguồn tổng quát: 25.
 - Kho lưu trữ 1.x (3.150 mục bài học, What If và ngộ nhận) đã được máy phân loại ngày 2026-12-10 trong `content/v2/audit/v3-corpus-audit.json`: giữ 929, nên viết lại 531, nên đổi góc 276, trùng lặp 13, chung chung 1.343, rủi ro nguồn hoặc độ chính xác 58. Đợt này không sửa kho 1.x.
 
 ## Thứ tự ưu tiên
@@ -86,9 +86,9 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-042 | Bấm xóa một bức ảnh, nó biến khỏi màn hình nhưng chưa chắc đã rời khỏi chip nhớ | Thế giới vận hành thế nào? | Câu chuyện | 2.265 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-043 | Vì sao chiếc máy bay nặng 575 tấn vẫn bay lên được? Lời giải thích quen thuộc sai ở đâu | Thế giới vận hành thế nào? | Câu chuyện | 1.811 | 6 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-044 | Trước khi có tủ lạnh, người ta giữ thức ăn ra sao? Từ hố cá ủ chua 9.200 năm tuổi tới tàu chở băng | Thế giới đã từng | Câu chuyện | 1.875 | 7 | 2 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
-| st-045 | Tại sao loài người phát minh ra tiền thay vì tiếp tục đổi gà lấy thóc? | Thế giới đã từng | Câu chuyện | 644 | 1 | 0 | 3 | Biên tập lại | 644 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. 2/3 nguồn là tài liệu tổng quát, cần thay bằng nguồn gốc. |
+| st-045 | Trước khi có tiền, loài người có thật sự đổi gà lấy thóc không? | Thế giới đã từng | Câu chuyện | 2.256 | 8 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-046 | Đi học đại học thời Trung cổ: sinh viên Bologna đặt luật cho thầy, sinh viên khắp nơi viết thư xin tiền nhà | Thế giới đã từng | Câu chuyện | 1.990 | 6 | 2 | 3 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
-| st-047 | Văn Miếu Quốc Tử Giám và hệ thống thi cử Đại Việt từng tuyển chọn nhân tài ra sao? | Thế giới đã từng | Câu chuyện | 616 | 1 | 0 | 3 | Biên tập lại | 616 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
+| st-047 | Đỗ tiến sĩ thời Lê khó cỡ nào, và vì sao tên người đỗ được khắc vào đá? | Thế giới đã từng | Câu chuyện | 1.427 | 9 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-048 | Biết rõ hậu quả mà vẫn trì hoãn? Một học kỳ theo dõi sinh viên: người dồn việc được lợi trước, trả giá sau | Bộ não kỳ lạ | Câu chuyện | 1.831 | 6 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-049 | Một câu hát cứ phát lại mãi trong đầu? Lần theo con sâu tai từ vài nốt nhạc tới cái lưỡi, vỏ não và giấc ngủ | Bộ não kỳ lạ | Câu chuyện | 2.594 | 6 | 1 | 14 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-050 | Cùng bốn con số, hai cách đọc: khoa học nói gì về chuyện cãi đến cùng | Bộ não kỳ lạ | Câu chuyện | 1.973 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
@@ -136,7 +136,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-092 | Mực và bạch tuộc mù màu, sao vẫn đổi màu khớp với nền? Hồ sơ một vụ án thị giác chưa khép | Những sinh vật kỳ lạ | Câu chuyện | 3.040 | 7 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-093 | Bay 11 ngày không nghỉ từ Alaska tới Tasmania: theo chân một con chim choắt non bốn tháng tuổi | Những sinh vật kỳ lạ | Câu chuyện | 2.551 | 6 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-094 | Không có não, sao nấm nhầy vẽ được mạng gần giống đường sắt Tokyo? Đi từ một ống nhỏ tới cả tấm bản đồ | Những sinh vật kỳ lạ | Câu chuyện | 2.217 | 6 | 1 | 8 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
-| st-095 | Rừng ngập mặn ven biển Việt Nam đứng vững giữa triều cường và bùn mặn bằng cách nào? | Những sinh vật kỳ lạ | Câu chuyện | 714 | 1 | 0 | 2 | Biên tập lại | 714 từ, dưới mức 1.000 từ; đã có 1 hình, cần dựng lại mạch kể. |
+| st-095 | Rừng ngập mặn chặn sóng bằng cách nào, và phải rộng bao nhiêu mới đủ? | Những sinh vật kỳ lạ | Câu chuyện | 2.152 | 8 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-096 | Đi tới tương lai không cần cỗ máy thời gian? Năm 1971, bốn đồng hồ nguyên tử được mua vé bay vòng quanh Trái Đất | Vũ trụ và sự tồn tại | Câu chuyện | 2.463 | 8 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-097 | Vì sao vụ nổ ngoài vũ trụ không có tiếng? Năm 1660, Robert Boyle hút không khí quanh một chiếc đồng hồ đang chạy | Vũ trụ và sự tồn tại | Câu chuyện | 1.992 | 7 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-098 | Tấm ảnh Trái Đất phải xin tới lần thứ sáu mới được chụp | Vũ trụ và sự tồn tại | Câu chuyện | 1.247 | 6 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
