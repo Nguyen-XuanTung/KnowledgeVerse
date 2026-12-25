@@ -52,7 +52,8 @@ async function shrinkJpeg(buffer: Buffer, maxWidth: number, mime = 'image/jpeg')
         canvas.width = width;
         canvas.height = Math.round((image.naturalHeight / image.naturalWidth) * width);
         const context = canvas.getContext('2d')!;
-        context.fillStyle = '#000';
+        // JPEG has no transparency. White keeps the dark text of a transparent PNG chart readable; black hid it.
+        context.fillStyle = '#fff';
         context.fillRect(0, 0, canvas.width, canvas.height);
         context.imageSmoothingQuality = 'high';
         context.drawImage(image, 0, 0, canvas.width, canvas.height);
