@@ -4,7 +4,7 @@ Cập nhật 2026-12-25. Đây là danh sách ý tưởng đã chọn lọc bằ
 
 Tệp này bổ sung cho hai tài liệu khác:
 
-- [CONTENT_CATALOG.md](CONTENT_CATALOG.md): danh mục 130 bài đã xuất bản và nhãn kiểm duyệt của từng bài.
+- [CONTENT_CATALOG.md](CONTENT_CATALOG.md): danh mục 133 bài đã xuất bản và nhãn kiểm duyệt của từng bài.
 - [TOPIC_BACKLOG_INDEX.md](TOPIC_BACKLOG_INDEX.md): chỉ mục 1.619 chủ đề trong `content/v2/topic-backlog.json`. Kho này có trường `sourceLead` cụ thể, nhưng các trường "kiến thức thu được" và "tiềm năng hình ảnh" phần lớn là câu mẫu lặp lại, nên chưa dùng thẳng để viết được.
 
 ## Cách dùng danh sách này
@@ -134,14 +134,13 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | 3 | Vi khuẩn chịu được phóng xạ gấp hàng nghìn lần liều gây chết người | Deinococcus radiodurans vá lại bộ gen bị cắt vụn; bài không bàn chuyện an toàn phóng xạ cho người | Daly 2009, Nature Reviews Microbiology | Ảnh hiển vi trên Commons, kiểm giấy phép | Đọc nhanh |
 | 4 | Loài sứa có thể quay ngược vòng đời | Turritopsis dohrnii trở lại giai đoạn polyp khi gặp bất lợi | Piraino và cộng sự 1996, Biological Bulletin | Ảnh Commons | Đọc nhanh |
 | 5 | Trên Sao Hải Vương có thể mưa kim cương | Thí nghiệm laser đã tạo ra kim cương nano từ hydrocarbon ở áp suất cực lớn | Kraus và cộng sự 2017, Nature Astronomy | Ảnh Sao Hải Vương của Voyager 2 | Đọc nhanh |
-| 6 | Tiếng nổ Krakatoa năm 1883 | Tiếng nổ nghe thấy ở nơi cách hàng nghìn km, sóng áp suất đi vòng quanh Trái Đất nhiều lần | Báo cáo của Ủy ban Krakatoa, Hội Hoàng gia Anh, 1888 | Hình vẽ trong báo cáo 1888 trên Commons | Câu chuyện |
-| 7 | Ếch gỗ đông cứng cả mùa đông rồi sống lại | Gan bơm đường vào máu làm chất chống đông | Larson và cộng sự 2014, Journal of Experimental Biology | Ảnh của Cơ quan Cá và Động vật hoang dã Mỹ | Đọc nhanh |
-| 8 | Cá mập Greenland sống hàng trăm năm | Tuổi được xác định bằng carbon phóng xạ trong thủy tinh thể mắt, ít nhất khoảng 270 năm | Nielsen và cộng sự 2016, Science | Ảnh NOAA | Đọc nhanh |
-| 9 | Kim loại nhớ hình dạng | Uốn cong rồi hơ nóng, sợi dây tự thẳng lại | NASA Glenn, tài liệu về hợp kim nhớ hình | Ảnh NASA | Đọc nhanh |
-| 10 | Thời gian trôi nhanh hơn khi bạn đứng cao hơn 33 cm | Đồng hồ quang học đã đo được chênh lệch ấy | Chou và cộng sự 2010, Science; NIST | Ảnh NIST; viết sao cho không lặp st-112 và st-096 | Đọc nhanh |
-| 11 | Cây phản ứng với tiếng sâu nhai lá | Cây nghe lại tiếng nhai đã tăng chất tự vệ | Appel và Cocroft 2014, Oecologia | Ảnh Commons | Đọc nhanh |
-| 12 | Hồ nước nằm dưới gần 4 km băng Nam Cực | Hồ Vostok bị băng phủ kín hàng triệu năm | Siegert và cộng sự; Ủy ban Khoa học về Nghiên cứu Nam Cực (SCAR) | Ảnh radar băng của NASA; sơ đồ mặt cắt tự vẽ | Câu chuyện |
-| 13 | Một vụ nổ hạt nhân từng tạo cực quang nhân tạo | Vụ thử Starfish Prime năm 1962 làm hỏng vệ tinh và tạo cực quang | Báo cáo của Cơ quan Hạt nhân Quốc phòng Mỹ | Ảnh lịch sử của Bộ Năng lượng Mỹ | Câu chuyện |
+| 6 | Ếch gỗ đông cứng cả mùa đông rồi sống lại | Gan bơm đường vào máu làm chất chống đông | Larson và cộng sự 2014, Journal of Experimental Biology | Ảnh của Cơ quan Cá và Động vật hoang dã Mỹ | Đọc nhanh |
+| 7 | Cá mập Greenland sống hàng trăm năm | Tuổi được xác định bằng carbon phóng xạ trong thủy tinh thể mắt, ít nhất khoảng 270 năm | Nielsen và cộng sự 2016, Science | Ảnh NOAA | Đọc nhanh |
+| 8 | Kim loại nhớ hình dạng | Uốn cong rồi hơ nóng, sợi dây tự thẳng lại | NASA Glenn, tài liệu về hợp kim nhớ hình | Ảnh NASA | Đọc nhanh |
+| 9 | Thời gian trôi nhanh hơn khi bạn đứng cao hơn 33 cm | Đồng hồ quang học đã đo được chênh lệch ấy | Chou và cộng sự 2010, Science; NIST | Ảnh NIST; viết sao cho không lặp st-112 và st-096 | Đọc nhanh |
+| 10 | Cây phản ứng với tiếng sâu nhai lá | Cây nghe lại tiếng nhai đã tăng chất tự vệ | Appel và Cocroft 2014, Oecologia | Ảnh Commons | Đọc nhanh |
+| 11 | Hồ nước nằm dưới gần 4 km băng Nam Cực | Hồ Vostok bị băng phủ kín hàng triệu năm | Siegert và cộng sự; Ủy ban Khoa học về Nghiên cứu Nam Cực (SCAR) | Ảnh radar băng của NASA; sơ đồ mặt cắt tự vẽ | Câu chuyện |
+| 12 | Một vụ nổ hạt nhân từng tạo cực quang nhân tạo | Vụ thử Starfish Prime năm 1962 làm hỏng vệ tinh và tạo cực quang | Báo cáo của Cơ quan Hạt nhân Quốc phòng Mỹ | Ảnh lịch sử của Bộ Năng lượng Mỹ | Câu chuyện |
 
 ## Những điều chúng ta hiểu sai
 
@@ -170,14 +169,13 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | 3 | Vì sao chúng ta ngáp | Có nhiều giả thuyết, chưa giả thuyết nào giải thích hết | Gallup 2011; Provine 2005, American Scientist | Ảnh động vật ngáp trên Commons | Đọc nhanh |
 | 4 | Năng lượng tối là gì | Vũ trụ giãn nở ngày càng nhanh mà chưa ai biết vì sao | Thông tin giải Nobel Vật lý 2011; kết quả DESI | Ảnh NASA | Câu chuyện |
 | 5 | Tín hiệu "Wow!" năm 1977 | Một tín hiệu vô tuyến mạnh bất thường chưa bao giờ lặp lại | Lưu trữ kính thiên văn Big Ear, Đại học bang Ohio | Sơ đồ tự vẽ | Đọc nhanh |
-| 6 | Những tảng đá tự trượt ở Thung lũng Chết | Từng là bí ẩn, năm 2014 mới được quay lại cảnh băng mỏng và gió đẩy đá | Norris và cộng sự 2014, PLOS ONE | Ảnh Cơ quan Công viên Quốc gia Mỹ | Câu chuyện |
-| 7 | Vì sao lực hấp dẫn yếu đến vậy | Một nam châm nhỏ thắng cả lực hút của Trái Đất | Tài liệu giáo dục của CERN và Fermilab | Sơ đồ so sánh các lực tự vẽ | Câu chuyện |
-| 8 | Vì sao vành nhật hoa nóng hơn bề mặt Mặt Trời | Lớp khí ngoài cùng nóng hơn bề mặt hàng trăm lần | NASA Parker Solar Probe; ESA Solar Orbiter | Ảnh của đài quan sát SDO thuộc NASA | Câu chuyện |
-| 9 | Cá hồi tìm về đúng dòng sông nơi nó nở | Từ trường và khứu giác đều góp phần, cơ chế chưa trọn | Putman và cộng sự 2013, Current Biology | Ảnh của Cơ quan Cá và Động vật hoang dã Mỹ | Câu chuyện |
-| 10 | Vì sao con người có nhiều nhóm máu | Chọn lọc do bệnh tật là giả thuyết mạnh nhưng chưa đủ | Laura Dean, Blood Groups and Red Cell Antigens, NCBI Bookshelf | Sơ đồ kháng nguyên tự vẽ | Câu chuyện |
-| 11 | Mặt Trăng ra đời thế nào | Giả thuyết va chạm lớn vẫn còn nhiều biến thể | Canup 2012, Science; NASA | Ảnh Apollo của NASA | Câu chuyện |
-| 12 | Vì sao hố đen siêu khối lượng xuất hiện sớm vậy | Kính James Webb thấy hố đen lớn khi vũ trụ mới vài trăm triệu năm tuổi | Thông cáo của NASA về UHZ1 năm 2023 | Ảnh ESA/Webb | Câu chuyện |
-| 13 | Động vật có biết trước động đất | Bằng chứng còn rời rạc, chưa dùng để dự báo được | USGS, Animals and Earthquake Prediction | Ảnh USGS | Đọc nhanh |
+| 6 | Vì sao lực hấp dẫn yếu đến vậy | Một nam châm nhỏ thắng cả lực hút của Trái Đất | Tài liệu giáo dục của CERN và Fermilab | Sơ đồ so sánh các lực tự vẽ | Câu chuyện |
+| 7 | Vì sao vành nhật hoa nóng hơn bề mặt Mặt Trời | Lớp khí ngoài cùng nóng hơn bề mặt hàng trăm lần | NASA Parker Solar Probe; ESA Solar Orbiter | Ảnh của đài quan sát SDO thuộc NASA | Câu chuyện |
+| 8 | Cá hồi tìm về đúng dòng sông nơi nó nở | Từ trường và khứu giác đều góp phần, cơ chế chưa trọn | Putman và cộng sự 2013, Current Biology | Ảnh của Cơ quan Cá và Động vật hoang dã Mỹ | Câu chuyện |
+| 9 | Vì sao con người có nhiều nhóm máu | Chọn lọc do bệnh tật là giả thuyết mạnh nhưng chưa đủ | Laura Dean, Blood Groups and Red Cell Antigens, NCBI Bookshelf | Sơ đồ kháng nguyên tự vẽ | Câu chuyện |
+| 10 | Mặt Trăng ra đời thế nào | Giả thuyết va chạm lớn vẫn còn nhiều biến thể | Canup 2012, Science; NASA | Ảnh Apollo của NASA | Câu chuyện |
+| 11 | Vì sao hố đen siêu khối lượng xuất hiện sớm vậy | Kính James Webb thấy hố đen lớn khi vũ trụ mới vài trăm triệu năm tuổi | Thông cáo của NASA về UHZ1 năm 2023 | Ảnh ESA/Webb | Câu chuyện |
+| 12 | Động vật có biết trước động đất | Bằng chứng còn rời rạc, chưa dùng để dự báo được | USGS, Animals and Earthquake Prediction | Ảnh USGS | Đọc nhanh |
 
 ## Những phát minh tình cờ
 
@@ -187,15 +185,14 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | 2 | Phóng xạ và tấm phim trong ngăn kéo năm 1896 | Becquerel cất muối urani cạnh phim ảnh vì trời nhiều mây | Thông tin giải Nobel Vật lý 1903 | Ảnh tấm phim gốc của Becquerel trên Commons | Câu chuyện |
 | 3 | Máy tạo nhịp tim và chiếc điện trở lắp nhầm | Năm 1956, Wilson Greatbatch lắp sai linh kiện và nghe thấy nhịp đều | Lemelson MIT; IEEE | Ảnh máy tạo nhịp của Smithsonian | Câu chuyện |
 | 4 | Giấy gói bong bóng vốn định làm giấy dán tường | Năm 1957, hai kỹ sư định bán giấy dán tường có vân nổi | Smithsonian Magazine; lịch sử của Sealed Air | Ảnh Commons | Đọc nhanh |
-| 5 | Herschel đặt nhiệt kế ra ngoài vùng ánh sáng đỏ | Năm 1800, chỗ nóng nhất lại nằm ở nơi mắt không thấy gì | NASA, bài về thí nghiệm của Herschel | Sơ đồ thí nghiệm tự vẽ | Câu chuyện |
-| 6 | Sợi nylon kéo dài trong hành lang DuPont | Các nhà hóa học kéo polymer thành sợi khi đùa nhau | Science History Institute, hồ sơ Wallace Carothers | Ảnh lưu trữ, kiểm giấy phép | Câu chuyện |
-| 7 | Que diêm ma sát năm 1826 | John Walker quệt que khuấy dính hóa chất và nó bốc cháy; cần đối chiếu giai thoại | Royal Society of Chemistry | Ảnh Commons | Đọc nhanh |
-| 8 | Xương bám chặt vào titan | Năm 1952, Per Ingvar Brånemark không gỡ được buồng quan sát bằng titan khỏi xương thỏ | Các bài tổng quan về tích hợp xương | Ảnh minh họa cấy ghép trên Commons | Câu chuyện |
-| 9 | Keo dán siêu tốc bị bỏ qua hai lần | Harry Coover gặp chất này năm 1942 và năm 1951 trước khi nhận ra công dụng | National Inventors Hall of Fame | Ảnh Commons | Đọc nhanh |
-| 10 | Hạt phấn hoa nhảy múa dưới kính hiển vi | Robert Brown thấy năm 1827, Einstein giải thích năm 1905 | Brown 1828; Einstein 1905 | Mô phỏng chuyển động Brown tự làm | Câu chuyện |
-| 11 | Chân ếch co giật và chiếc pin đầu tiên | Tranh luận giữa Galvani và Volta dẫn tới pin Volta năm 1800 | Royal Institution; Smithsonian | Hình khắc trong sách Galvani 1791 trên Commons | Câu chuyện |
-| 12 | Kính an toàn từ chiếc bình rơi không vỡ vụn | Lớp màng trong bình giữ các mảnh vỡ lại; cần đối chiếu giai thoại | Corning Museum of Glass | Ảnh Commons | Đọc nhanh |
-| 13 | Saccharin và bàn tay quên rửa | Năm 1879 một nhà hóa học thấy bánh mì có vị ngọt lạ; cần đối chiếu giai thoại | Science History Institute; American Chemical Society | Ảnh lưu trữ trên Commons | Đọc nhanh |
+| 5 | Sợi nylon kéo dài trong hành lang DuPont | Các nhà hóa học kéo polymer thành sợi khi đùa nhau | Science History Institute, hồ sơ Wallace Carothers | Ảnh lưu trữ, kiểm giấy phép | Câu chuyện |
+| 6 | Que diêm ma sát năm 1826 | John Walker quệt que khuấy dính hóa chất và nó bốc cháy; cần đối chiếu giai thoại | Royal Society of Chemistry | Ảnh Commons | Đọc nhanh |
+| 7 | Xương bám chặt vào titan | Năm 1952, Per Ingvar Brånemark không gỡ được buồng quan sát bằng titan khỏi xương thỏ | Các bài tổng quan về tích hợp xương | Ảnh minh họa cấy ghép trên Commons | Câu chuyện |
+| 8 | Keo dán siêu tốc bị bỏ qua hai lần | Harry Coover gặp chất này năm 1942 và năm 1951 trước khi nhận ra công dụng | National Inventors Hall of Fame | Ảnh Commons | Đọc nhanh |
+| 9 | Hạt phấn hoa nhảy múa dưới kính hiển vi | Robert Brown thấy năm 1827, Einstein giải thích năm 1905 | Brown 1828; Einstein 1905 | Mô phỏng chuyển động Brown tự làm | Câu chuyện |
+| 10 | Chân ếch co giật và chiếc pin đầu tiên | Tranh luận giữa Galvani và Volta dẫn tới pin Volta năm 1800 | Royal Institution; Smithsonian | Hình khắc trong sách Galvani 1791 trên Commons | Câu chuyện |
+| 11 | Kính an toàn từ chiếc bình rơi không vỡ vụn | Lớp màng trong bình giữ các mảnh vỡ lại; cần đối chiếu giai thoại | Corning Museum of Glass | Ảnh Commons | Đọc nhanh |
+| 12 | Saccharin và bàn tay quên rửa | Năm 1879 một nhà hóa học thấy bánh mì có vị ngọt lạ; cần đối chiếu giai thoại | Science History Institute; American Chemical Society | Ảnh lưu trữ trên Commons | Đọc nhanh |
 
 ## Những nghịch lý kỳ lạ
 
@@ -337,3 +334,6 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | Bản đồ dịch tả của John Snow năm 1854: điều gì thật sự cho thấy ông đúng (bài mới) | st-128 | 2026-12-25 |
 | Cỗ máy Antikythera: đọc một cỗ máy chỉ còn một phần ba (bài mới) | st-129 | 2026-12-25 |
 | Bản tin thời tiết mỗi sáng được tính ra thế nào (bài mới) | st-130 | 2026-12-25 |
+| Đá tự trượt ở Thung lũng Chết: năm 2013 đã có người tận mắt thấy, còn những tảng nặng nhất thì chưa (bài mới) | st-131 | 2026-12-25 |
+| Năm 1883, Sài Gòn nghe thấy tiếng nổ Krakatoa, còn khí áp kế ở London ghi được sóng của nó bảy lần (bài mới) | st-132 | 2026-12-25 |
+| Năm 1800, Herschel đặt nhiệt kế ra ngoài mép đỏ của dải màu và thấy nó nóng lên ở chỗ mắt không thấy gì (bài mới) | st-133 | 2026-12-25 |

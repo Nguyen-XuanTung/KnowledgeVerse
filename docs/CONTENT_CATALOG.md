@@ -21,8 +21,8 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 130, trong đó 130 bài đạt chuẩn 3.0.
-- Giữ nguyên: 130 bài.
+- Bài đã xuất bản: 133, trong đó 133 bài đạt chuẩn 3.0.
+- Giữ nguyên: 133 bài.
 - Biên tập lại: 0 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
@@ -172,3 +172,6 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-128 | Năm 1854, John Snow lần theo dịch tả tới một chiếc bơm nước. Điều gì thật sự cho thấy ông đúng? | Thế giới đã từng | Câu chuyện | 2.069 | 10 | 1 | 6 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-129 | Khối đồng gỉ vớt từ tàu đắm năm 1900 từng tính được nhật thực. Làm sao biết điều đó, khi hai phần ba đã mất? | Thế giới đã từng | Câu chuyện | 2.250 | 10 | 1 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-130 | Bản tin thời tiết sáng nay được tính ra thế nào? Năm 1950, ENIAC mất 24 giờ để tính dự báo cho 24 giờ | Thế giới vận hành thế nào? | Câu chuyện | 1.964 | 9 | 1 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-131 | Đá tự trượt ở Thung lũng Chết: năm 2013 đã có người tận mắt thấy, còn những tảng nặng nhất thì chưa | Những câu hỏi chưa có lời giải | Câu chuyện | 2.358 | 9 | 1 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-132 | Năm 1883, Sài Gòn nghe thấy tiếng nổ Krakatoa, còn khí áp kế ở London ghi được sóng của nó bảy lần | Nghe vô lý nhưng có thật | Câu chuyện | 2.559 | 9 | 1 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-133 | Năm 1800, Herschel đặt nhiệt kế ra ngoài mép đỏ của dải màu và thấy nó nóng lên ở chỗ mắt không thấy gì | Những phát minh tình cờ | Câu chuyện | 2.206 | 7 | 1 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
