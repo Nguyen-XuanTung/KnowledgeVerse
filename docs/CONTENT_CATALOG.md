@@ -21,8 +21,8 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 139, trong đó 139 bài đạt chuẩn 3.0.
-- Giữ nguyên: 139 bài.
+- Bài đã xuất bản: 142, trong đó 142 bài đạt chuẩn 3.0.
+- Giữ nguyên: 142 bài.
 - Biên tập lại: 0 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
@@ -181,3 +181,6 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-137 | Chân ếch đã chết co giật trên lan can sắt ở Bologna, và cuộc tranh cãi sau đó sinh ra chiếc pin của Volta | Những phát minh tình cờ | Câu chuyện | 1.614 | 10 | 1 | 6 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-138 | Năm 1865, Jevons viết rằng máy hơi nước càng tiết kiệm than, nước Anh sẽ càng đốt nhiều than hơn | Những nghịch lý kỳ lạ | Câu chuyện | 1.341 | 8 | 1 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-139 | Năm 2015, hai cánh tay dài 4 km co giãn chưa bằng một phần trăm proton, và LIGO bắt được sóng từ hai lỗ đen va nhau | Thế giới vô hình | Câu chuyện | 1.244 | 8 | 1 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-140 | Năm 1800, Humboldt tả lươn điện lao vào đánh ngựa. Hơn 200 năm sau, người ta mới thấy lươn thật sự làm vậy | Những sinh vật kỳ lạ | Câu chuyện | 1.209 | 6 | 1 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-141 | Sau ca mổ năm 1953, H.M. quên điều mới ngay khi chúng xảy ra, nhưng vẫn giỏi dần một kỹ năng ông không nhớ đã học | Bộ não kỳ lạ | Câu chuyện | 1.262 | 6 | 1 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-142 | Mùa hè năm 1816 lạnh và mưa đến mức châu Âu mất mùa. Trước đó hơn một năm, một ngọn núi lửa ở Indonesia đã nổ | Thế giới đã từng | Câu chuyện | 1.067 | 7 | 1 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |

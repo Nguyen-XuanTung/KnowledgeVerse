@@ -4,7 +4,7 @@ Cập nhật 2026-12-25. Đây là danh sách ý tưởng đã chọn lọc bằ
 
 Tệp này bổ sung cho hai tài liệu khác:
 
-- [CONTENT_CATALOG.md](CONTENT_CATALOG.md): danh mục 139 bài đã xuất bản và nhãn kiểm duyệt của từng bài.
+- [CONTENT_CATALOG.md](CONTENT_CATALOG.md): danh mục 142 bài đã xuất bản và nhãn kiểm duyệt của từng bài.
 - [TOPIC_BACKLOG_INDEX.md](TOPIC_BACKLOG_INDEX.md): chỉ mục 1.619 chủ đề trong `content/v2/topic-backlog.json`. Kho này có trường `sourceLead` cụ thể, nhưng các trường "kiến thức thu được" và "tiềm năng hình ảnh" phần lớn là câu mẫu lặp lại, nên chưa dùng thẳng để viết được.
 
 ## Cách dùng danh sách này
@@ -36,8 +36,6 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | Ý tưởng | Chuyên mục | Trạng thái |
 |---|---|---|
 | Nếu mọi vệ tinh nhân tạo ngừng hoạt động cùng lúc | Nếu như? | Cần lập bảng giả định trước khi viết |
-| Viết lại st-093 về chim choắt mỏ thẳng bay 11 ngày | Những sinh vật kỳ lạ | Cần tìm video nhúng được |
-| Viết lại st-027 về tôm tít | Những sinh vật kỳ lạ | Đã có video đăng ký, cần ảnh có giấy phép |
 
 ## Nếu như?
 
@@ -99,13 +97,12 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | 1 | Người Ai Cập kéo khối đá trên cát ướt | Tranh mộ Djehutihotep vẽ một người tưới nước trước xe trượt | Fall và cộng sự 2014, Physical Review Letters | Bản vẽ tranh tường Djehutihotep trên Commons | Đọc nhanh |
 | 2 | Thư viện Alexandria không cháy trong một đêm | Thư viện suy tàn dần qua nhiều thế kỷ | Roger Bagnall 2002, Alexandria: Library of Dreams | Tranh khắc thế kỷ 19 trên Commons | Câu chuyện |
 | 3 | Người Viking định hướng bằng "đá Mặt Trời" | Tinh thể canxit có thể chỉ hướng Mặt Trời khi trời mây; bằng chứng khảo cổ còn tranh luận | Ropars và cộng sự 2011, Proceedings of the Royal Society A | Ảnh tinh thể canxit trên Commons | Câu chuyện |
-| 4 | Năm không có mùa hè 1816 | Một núi lửa ở Indonesia làm mất mùa tận châu Âu và Bắc Mỹ | Oppenheimer 2003, Progress in Physical Geography; NOAA | Ảnh vệ tinh núi Tambora của NASA | Câu chuyện |
-| 5 | Đường hầm Eupalinos đào từ hai đầu gặp nhau | Thế kỷ 6 trước Công nguyên, hai đội đào gặp nhau giữa lòng núi | Herodotus, Sử ký quyển 3; Tom Apostol 2004, Engineering and Science | Ảnh đường hầm trên Commons | Câu chuyện |
-| 6 | Eratosthenes đo Trái Đất bằng bóng nắng | So bóng nắng ở hai thành phố là đủ để ước tính chu vi hành tinh | Bản tường thuật của Cleomedes; tài liệu giáo dục của NASA | Sơ đồ hình học tự vẽ | Đọc nhanh |
-| 7 | Trống đồng Đông Sơn kể chuyện gì | Mặt trống khắc nhà sàn, thuyền và người hóa trang lông chim | Bảo tàng Lịch sử Quốc gia Việt Nam; công trình khảo cổ về văn hóa Đông Sơn | Ảnh trống đồng trên Commons, kiểm giấy phép từng ảnh | Câu chuyện |
-| 8 | Thành nhà Hồ ghép từ những khối đá nặng hàng chục tấn | Tường thành dựng bằng đá xếp khít, được UNESCO công nhận năm 2011 | Hồ sơ Di sản Thế giới UNESCO, Citadel of the Ho Dynasty | Ảnh Commons có giấy phép CC | Câu chuyện |
-| 9 | Vì sao tháng Hai chỉ có 28 ngày | Dấu vết của lịch La Mã và cải cách năm 46 trước Công nguyên | Royal Museums Greenwich, các bài về lịch | Ảnh lịch cổ trên Commons | Đọc nhanh |
-| 10 | Tháp đồng hồ thiên văn của Tô Tụng năm 1092 | Một tháp đồng hồ chạy bằng nước có cơ cấu thoát rất sớm | Joseph Needham, Heavenly Clockwork | Hình vẽ trong sách Tân nghi tượng pháp yếu trên Commons | Câu chuyện |
+| 4 | Đường hầm Eupalinos đào từ hai đầu gặp nhau | Thế kỷ 6 trước Công nguyên, hai đội đào gặp nhau giữa lòng núi | Herodotus, Sử ký quyển 3; Tom Apostol 2004, Engineering and Science | Ảnh đường hầm trên Commons | Câu chuyện |
+| 5 | Eratosthenes đo Trái Đất bằng bóng nắng | So bóng nắng ở hai thành phố là đủ để ước tính chu vi hành tinh | Bản tường thuật của Cleomedes; tài liệu giáo dục của NASA | Sơ đồ hình học tự vẽ | Đọc nhanh |
+| 6 | Trống đồng Đông Sơn kể chuyện gì | Mặt trống khắc nhà sàn, thuyền và người hóa trang lông chim | Bảo tàng Lịch sử Quốc gia Việt Nam; công trình khảo cổ về văn hóa Đông Sơn | Ảnh trống đồng trên Commons, kiểm giấy phép từng ảnh | Câu chuyện |
+| 7 | Thành nhà Hồ ghép từ những khối đá nặng hàng chục tấn | Tường thành dựng bằng đá xếp khít, được UNESCO công nhận năm 2011 | Hồ sơ Di sản Thế giới UNESCO, Citadel of the Ho Dynasty | Ảnh Commons có giấy phép CC | Câu chuyện |
+| 8 | Vì sao tháng Hai chỉ có 28 ngày | Dấu vết của lịch La Mã và cải cách năm 46 trước Công nguyên | Royal Museums Greenwich, các bài về lịch | Ảnh lịch cổ trên Commons | Đọc nhanh |
+| 9 | Tháp đồng hồ thiên văn của Tô Tụng năm 1092 | Một tháp đồng hồ chạy bằng nước có cơ cấu thoát rất sớm | Joseph Needham, Heavenly Clockwork | Hình vẽ trong sách Tân nghi tượng pháp yếu trên Commons | Câu chuyện |
 
 ## Bộ não kỳ lạ
 
@@ -113,17 +110,16 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 |---:|---|---|---|---|---|
 | 1 | Vì sao ta quên tên người vừa gặp | Cùng một từ, nhớ là nghề dễ hơn nhớ là tên riêng | McWeeny và cộng sự 1987, British Journal of Psychology | Sơ đồ tự vẽ | Đọc nhanh |
 | 2 | Chiếc váy xanh đen hay trắng vàng năm 2015 | Não tự đoán ánh sáng đang chiếu vào chiếc váy, và mỗi người đoán một kiểu | Lafer-Sousa, Hermann và Conway 2015, Current Biology | Sơ đồ ánh sáng tự vẽ; không dùng ảnh gốc nếu chưa rõ giấy phép | Câu chuyện |
-| 3 | Bệnh nhân H.M. và hai loại trí nhớ | Ông không nhớ được chuyện mới nhưng vẫn giỏi dần một kỹ năng vẽ qua gương | Scoville và Milner 1957; Suzanne Corkin 2013, Permanent Present Tense | Sơ đồ vùng hồi hải mã tự vẽ | Câu chuyện |
-| 4 | Vì sao ta không thấy điểm mù của mắt | Não tự lấp chỗ trống bằng những gì xung quanh | National Eye Institute | Hình thử điểm mù tự vẽ | Đọc nhanh |
-| 5 | Ảo giác bàn tay cao su | Vài phút vuốt đồng bộ đủ để não nhận bàn tay giả là của mình | Botvinick và Cohen 1998, Nature | Sơ đồ thí nghiệm tự vẽ | Đọc nhanh |
-| 6 | Mù khuôn mặt bẩm sinh | Khoảng 2% người gặp khó khăn rõ rệt khi nhận ra khuôn mặt | Kennerknecht và cộng sự 2006 | Sơ đồ tự vẽ | Câu chuyện |
-| 7 | Con khỉ đột vô hình | Khoảng một nửa số người đang đếm đường chuyền không thấy con khỉ đột đi ngang | Simons và Chabris 1999, Perception | Sơ đồ thí nghiệm tự vẽ | Đọc nhanh |
-| 8 | Vì sao tiếng móng tay cào bảng khó chịu | Dải tần khó chịu nhất nằm quanh vùng tai người nhạy nhất | Kumar và cộng sự 2012, Journal of Neuroscience | Sơ đồ phổ âm tự vẽ | Đọc nhanh |
-| 9 | Hiệu ứng McGurk | Nhìn môi người nói có thể làm tai nghe ra một âm khác | McGurk và MacDonald 1976, Nature | Sơ đồ tự vẽ | Đọc nhanh |
-| 10 | Người nhìn thấy màu của con số | Hiện tượng cảm giác kèm gặp ở vài phần trăm dân số | Simner và cộng sự 2006, Perception | Minh họa tự vẽ, ghi rõ là minh họa | Câu chuyện |
-| 11 | Ta có nhớ việc dang dở lâu hơn không | Hiệu ứng Zeigarnik nổi tiếng nhưng kết quả tái lập không đồng nhất | Zeigarnik 1927; cần tìm phân tích tổng hợp gần đây | Sơ đồ tự vẽ | Đọc nhanh |
-| 12 | Bóng đè khi ngủ | Cơ thể vẫn bị khóa vận động của giấc ngủ REM khi đầu óc đã tỉnh | Sharpless và Barber 2011, Sleep Medicine Reviews | Tranh The Nightmare của Füssli trên Commons | Câu chuyện |
-| 13 | Vì sao tiếng ồn đều đặn che được tiếng người nói | Âm này lấp vùng tần số mà tai cần để tách tiếng nói | Hiệp hội Âm học Hoa Kỳ, tài liệu về che lấp âm | Sơ đồ phổ tự vẽ | Đọc nhanh |
+| 3 | Vì sao ta không thấy điểm mù của mắt | Não tự lấp chỗ trống bằng những gì xung quanh | National Eye Institute | Hình thử điểm mù tự vẽ | Đọc nhanh |
+| 4 | Ảo giác bàn tay cao su | Vài phút vuốt đồng bộ đủ để não nhận bàn tay giả là của mình | Botvinick và Cohen 1998, Nature | Sơ đồ thí nghiệm tự vẽ | Đọc nhanh |
+| 5 | Mù khuôn mặt bẩm sinh | Khoảng 2% người gặp khó khăn rõ rệt khi nhận ra khuôn mặt | Kennerknecht và cộng sự 2006 | Sơ đồ tự vẽ | Câu chuyện |
+| 6 | Con khỉ đột vô hình | Khoảng một nửa số người đang đếm đường chuyền không thấy con khỉ đột đi ngang | Simons và Chabris 1999, Perception | Sơ đồ thí nghiệm tự vẽ | Đọc nhanh |
+| 7 | Vì sao tiếng móng tay cào bảng khó chịu | Dải tần khó chịu nhất nằm quanh vùng tai người nhạy nhất | Kumar và cộng sự 2012, Journal of Neuroscience | Sơ đồ phổ âm tự vẽ | Đọc nhanh |
+| 8 | Hiệu ứng McGurk | Nhìn môi người nói có thể làm tai nghe ra một âm khác | McGurk và MacDonald 1976, Nature | Sơ đồ tự vẽ | Đọc nhanh |
+| 9 | Người nhìn thấy màu của con số | Hiện tượng cảm giác kèm gặp ở vài phần trăm dân số | Simner và cộng sự 2006, Perception | Minh họa tự vẽ, ghi rõ là minh họa | Câu chuyện |
+| 10 | Ta có nhớ việc dang dở lâu hơn không | Hiệu ứng Zeigarnik nổi tiếng nhưng kết quả tái lập không đồng nhất | Zeigarnik 1927; cần tìm phân tích tổng hợp gần đây | Sơ đồ tự vẽ | Đọc nhanh |
+| 11 | Bóng đè khi ngủ | Cơ thể vẫn bị khóa vận động của giấc ngủ REM khi đầu óc đã tỉnh | Sharpless và Barber 2011, Sleep Medicine Reviews | Tranh The Nightmare của Füssli trên Commons | Câu chuyện |
+| 12 | Vì sao tiếng ồn đều đặn che được tiếng người nói | Âm này lấp vùng tần số mà tai cần để tách tiếng nói | Hiệp hội Âm học Hoa Kỳ, tài liệu về che lấp âm | Sơ đồ phổ tự vẽ | Đọc nhanh |
 
 ## Nghe vô lý nhưng có thật
 
@@ -269,12 +265,11 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | 4 | Chim cánh cụt hoàng đế lặn sâu hơn 500 m | Chúng nín thở lâu hơn nhiều so với dự đoán từ kích thước | Các nghiên cứu của Gerald Kooyman | Ảnh Commons | Đọc nhanh |
 | 5 | Cây bẫy ruồi biết đếm | Bẫy chỉ khép khi lông cảm giác bị chạm hai lần | Böhm và cộng sự 2016, Current Biology | Ảnh Commons | Đọc nhanh |
 | 6 | Lần đầu chụp được mực ống khổng lồ còn sống ngoài biển | Năm 2004 một nhóm Nhật Bản chụp được nó ở độ sâu gần 900 m | Kubodera và Mori 2005, Proceedings of the Royal Society B | Ảnh Commons, kiểm giấy phép | Câu chuyện |
-| 7 | Lươn điện nhảy lên khỏi mặt nước để chích | Nhảy lên giúp dòng điện đi thẳng vào kẻ đe dọa | Catania 2016, PNAS | Ảnh Commons | Đọc nhanh |
-| 8 | Sóc đất Bắc Cực ngủ đông dưới 0 độ C | Thân nhiệt hạ xuống khoảng âm 3 độ C mà máu không đóng băng | Barnes 1989, Science | Ảnh của Cơ quan Cá và Động vật hoang dã Mỹ | Đọc nhanh |
-| 9 | Đàn chim sáo bay như một đám mây | Mỗi con chỉ theo dõi khoảng bảy con gần nhất | Ballerini và cộng sự 2008, PNAS | Ảnh Commons có giấy phép CC | Câu chuyện |
-| 10 | Cá chình châu Âu bơi tới biển Sargasso để đẻ | Năm 2022 lần đầu có cá chình được theo dõi tới tận vùng đẻ | Wright và cộng sự 2022, Scientific Reports | Bản đồ hành trình tự vẽ | Câu chuyện |
-| 11 | Ốc chân vảy sắt ở miệng phun thủy nhiệt | Chân ốc phủ vảy sắt sunfua | Chen và cộng sự 2015, Journal of Molluscan Studies | Ảnh Commons có giấy phép CC | Đọc nhanh |
-| 12 | Rùa biển định hướng nhờ từ trường | Rùa con đọc được "bản đồ từ" để tìm đường | Các nghiên cứu của Lohmann, Đại học North Carolina | Ảnh NOAA | Câu chuyện |
+| 7 | Sóc đất Bắc Cực ngủ đông dưới 0 độ C | Thân nhiệt hạ xuống khoảng âm 3 độ C mà máu không đóng băng | Barnes 1989, Science | Ảnh của Cơ quan Cá và Động vật hoang dã Mỹ | Đọc nhanh |
+| 8 | Đàn chim sáo bay như một đám mây | Mỗi con chỉ theo dõi khoảng bảy con gần nhất | Ballerini và cộng sự 2008, PNAS | Ảnh Commons có giấy phép CC | Câu chuyện |
+| 9 | Cá chình châu Âu bơi tới biển Sargasso để đẻ | Năm 2022 lần đầu có cá chình được theo dõi tới tận vùng đẻ | Wright và cộng sự 2022, Scientific Reports | Bản đồ hành trình tự vẽ | Câu chuyện |
+| 10 | Ốc chân vảy sắt ở miệng phun thủy nhiệt | Chân ốc phủ vảy sắt sunfua | Chen và cộng sự 2015, Journal of Molluscan Studies | Ảnh Commons có giấy phép CC | Đọc nhanh |
+| 11 | Rùa biển định hướng nhờ từ trường | Rùa con đọc được "bản đồ từ" để tìm đường | Các nghiên cứu của Lohmann, Đại học North Carolina | Ảnh NOAA | Câu chuyện |
 
 ## Vũ trụ và sự tồn tại
 
@@ -337,3 +332,6 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | Chân ếch đã chết co giật trên lan can sắt ở Bologna, và cuộc tranh cãi sinh ra chiếc pin của Volta (bài mới) | st-137 | 2026-12-25 |
 | Năm 1865, Jevons viết rằng máy hơi nước càng tiết kiệm than, nước Anh sẽ càng đốt nhiều than hơn (bài mới) | st-138 | 2026-12-25 |
 | Năm 2015, hai cánh tay 4 km co giãn chưa bằng một phần trăm proton và LIGO bắt được sóng từ hai lỗ đen (bài mới) | st-139 | 2026-12-25 |
+| Năm 1800, Humboldt tả lươn điện lao vào đánh ngựa. Hơn 200 năm sau, người ta mới thấy lươn thật sự làm vậy (bài mới) | st-140 | 2026-12-25 |
+| Sau ca mổ năm 1953, H.M. quên điều mới ngay khi chúng xảy ra, nhưng vẫn giỏi dần một kỹ năng ông không nhớ đã học (bài mới) | st-141 | 2026-12-25 |
+| Mùa hè năm 1816 lạnh và mưa đến mức châu Âu mất mùa. Trước đó hơn một năm, một ngọn núi lửa ở Indonesia đã nổ (bài mới) | st-142 | 2026-12-25 |
