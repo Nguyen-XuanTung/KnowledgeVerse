@@ -1,0 +1,60 @@
+# Mốc phát hành Content Renaissance
+
+Trạng thái của kho nội dung ngày 25/12/2026, khi đợt Content Renaissance khép lại. Đọc tệp này trước khi làm tiếp, khỏi phải quét lại cả repo. Thông tin bản đang chạy trên production nằm ở mục cuối.
+
+## Trạng thái nội dung
+
+- 142 bài đã xuất bản trong `content/v2/stories/` (10 tệp batch). Trong đợt này có 104 bài viết lại và 18 bài viết mới (st-125 tới st-142). 20 bài còn lại giữ nguyên vì đã đạt.
+- `docs/CONTENT_CATALOG.md`: cả 142 bài ở nhãn giữ nguyên; không còn bài cần biên tập, viết lại, xác minh hay trùng.
+- Hình trong bài: 925 tệp khác nhau. 490 là ảnh chụp và tư liệu (ảnh 312, hiện vật và tư liệu lịch sử 107, thiên văn 37, giải phẫu 15, hiển vi 14, bản đồ 5). 435 là sơ đồ và biểu đồ (sơ đồ SVG 274, biểu đồ SVG 85, đồ họa thông tin SVG 60, sơ đồ dạng ảnh 16). Có 156 video nhúng khác nhau.
+- Kho đăng ký của đợt: 427 ảnh (`content/registries/assets/renaissance-photos.json`), 374 sơ đồ (`renaissance-diagrams.json`), 117 video (`content/registries/videos/renaissance-videos.json`).
+- `docs/CONTENT_BACKLOG.md` còn 189 ý tưởng có nguồn và gợi ý hình. Ý tưởng nên viết trước: "Nếu mọi vệ tinh nhân tạo ngừng hoạt động cùng lúc".
+
+## Tệp nào chứa gì
+
+| Nội dung | Tệp |
+|---|---|
+| Bài viết | `content/v2/stories/batch-*.json`; bài mới nhất ở `batch-09-renaissance-02.json` (st-128 tới st-142, theo thứ tự ID) |
+| Ảnh: thông số tải | `scripts/data/renaissance-media.json` |
+| Ảnh: hồ sơ giấy phép | `content/registries/assets/renaissance-photos.json`, tệp ảnh ở `public/media/photos/` |
+| Sơ đồ: chú thích và cơ sở số liệu | `scripts/data/renaissance-diagrams.json` (trường `basis`) |
+| Sơ đồ: tệp SVG | `public/media/diagrams/`; mã sinh của 83 hình ở `scripts/diagram-sources/renaissance/` |
+| Video | `scripts/data/renaissance-videos.json` (bản nhập), `content/registries/videos/renaissance-videos.json` (bản đã kiểm) |
+| Ảnh bìa trang Hôm nay | `public/media/covers/`, sinh bằng `scripts/build-cover-variants.ts` |
+| Danh mục và kho ý tưởng | `docs/CONTENT_CATALOG.md` (sinh tự động), `docs/CONTENT_BACKLOG.md` (sửa tay) |
+
+## Thêm hoặc sửa một bài
+
+Quy tắc viết nằm ở mục 7 của [EDITORIAL_GUIDELINES_VI.md](EDITORIAL_GUIDELINES_VI.md) và [SCIENTIFIC_FACT_CHECKING.md](SCIENTIFIC_FACT_CHECKING.md). Bộ kiểm tra tự động bắt những lỗi sau: tiêu đề quá 115 ký tự, dek quá 340 ký tự, quá 6 tiêu đề phụ, đoạn quá 5 câu, gạch ngang giữa câu, các cụm sáo rỗng. Bài dạng câu chuyện cần ít nhất 1.000 chữ, 5 hình, 1 video và 2 nguồn. `sourceType` chỉ nhận agency, journal, book, university, archive hoặc technical_spec; tạp chí phổ thông ghi archive. Không dùng Wikipedia làm nguồn.
+
+1. Ảnh Commons: thêm thông số vào một tệp tạm, tải về một registry tạm, rồi gộp:
+   ```sh
+   npx tsx scripts/fetch-commons-media.ts new-spec.json new-registry.json
+   node scripts/merge-commons-media.mjs new-spec.json new-registry.json
+   ```
+   Đừng cho `fetch-commons-media.ts` ghi thẳng vào `renaissance-photos.json` với tệp thông số nhỏ: công cụ ghi lại registry chỉ với những ảnh được truyền vào. Đọc chú thích ảnh và đối chiếu giấy phép trong registry trước khi dùng.
+2. Sơ đồ: vẽ SVG (xem `scripts/diagram-sources/renaissance/README.md`), thêm mục vào `scripts/data/renaissance-diagrams.json`, rồi chạy `npx tsx scripts/register-diagrams.ts scripts/data/renaissance-diagrams.json content/registries/assets/renaissance-diagrams.json`.
+3. Video: viết tệp nhập theo mẫu trong `scripts/data/renaissance-videos.json`, chạy `npx tsx scripts/register-videos.ts <tệp nhập> content/registries/videos/renaissance-videos.json`, rồi thêm mục vào `scripts/data/renaissance-videos.json`. Công cụ tự lấy thời lượng và trạng thái phụ đề từ YouTube. Không tự điền hai thông tin này.
+4. Bài: viết một module `.mjs` xuất đối tượng bài (xem các bài trong `batch-09-renaissance-02.json`), rồi chạy `npx tsx scripts/upsert-stories.ts batch-09-renaissance-02.json <tệp bài>...`. Nếu một bài trong lệnh lỗi, không bài nào được ghi, và các bài hợp lệ hiện `NOT WRITTEN`. Sửa bài lỗi rồi chạy lại cả lệnh.
+5. Kiểm và dựng:
+   ```sh
+   npx tsx scripts/build-story-catalog.ts
+   npm run reports
+   npm run content:validate && npm run typecheck && npm run lint && npm run test
+   npm run build && npx tsx scripts/build-cover-variants.ts && npm run build
+   npx playwright test
+   ```
+   Playwright tự mở máy chủ xem trước ở cổng 4173. Tắt mọi máy chủ khác đang chiếm cổng này trước khi chạy.
+6. Chuyển ý tưởng đã viết xuống mục "Đã viết" của `docs/CONTENT_BACKLOG.md`.
+
+## Những điều dễ vấp
+
+- `scripts/fetch-commons-media.ts` đổi PNG sang JPEG trên nền trắng. Trước ngày 25/12/2026 công cụ tô nền đen, làm mất chữ đen trên biểu đồ PNG nền trong suốt; ảnh lõi băng Greenland của st-142 đã được tải lại. Các ảnh đã đổi từ PNG khác đều đã được xem lại và vẫn đọc được.
+- YouTube đôi khi trả mã 302 cho trang xem video, làm `register-videos.ts` không lấy được thời lượng. Chờ rồi chạy lại.
+- API Commons hay trả 429 khi tìm kiếm nhiều. Tra theo tên tệp chính xác hoặc theo thể loại.
+- Kiểm tra liên kết nguồn bằng script: Nature và Springer trả 503; Science, PNAS, Wiley, OUP, APS, Taylor & Francis trả 403 hoặc hết giờ chờ. Đó là chặn máy, không phải liên kết hỏng. Kiểm DOI qua `https://api.crossref.org/works/<DOI>`. Tên miền nso.gov.vn có máy chủ tên miền chập chờn, nên một số mạng không phân giải được; trang vẫn trả 200. NASA NTRS và Mark Twain Project đôi khi quá tải.
+- Kiểm tra cuối ngày 25/12/2026: mọi hình trong 142 bài đều có hồ sơ và tệp trên đĩa; giấy phép ghi trong chú thích khớp registry; 156 video đều đã đăng ký; không trùng ID, slug hay tiêu đề; 1.014 liên kết nguồn, chỉ một liên kết hỏng thật (bài báo Cantor 1891 trong st-122, đã đổi sang bản của GDZ Göttingen).
+
+## Kiểm thử
+
+Kết quả và các bài chập chờn đã biết ghi trong mục mới nhất của [work.log](../work.log).
