@@ -21,8 +21,8 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 136, trong đó 136 bài đạt chuẩn 3.0.
-- Giữ nguyên: 136 bài.
+- Bài đã xuất bản: 139, trong đó 139 bài đạt chuẩn 3.0.
+- Giữ nguyên: 139 bài.
 - Biên tập lại: 0 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
@@ -178,3 +178,6 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-134 | Năm 1896, trời Paris nhiều mây, Becquerel cất thí nghiệm vào ngăn kéo, và tấm phim vẫn đen lại như đã phơi nắng | Những phát minh tình cờ | Câu chuyện | 2.205 | 10 | 1 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-135 | Năm 2017, các nhà vật lý đếm hạt từ vũ trụ xuyên qua Đại Kim tự tháp và thấy một khoảng trống dài ít nhất 30 mét | Thế giới vô hình | Câu chuyện | 2.088 | 10 | 1 | 6 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-136 | Bờ biển Việt Nam dài 3.260 km hay 3.658 km? Câu trả lời tùy vào cây thước bạn cầm | Những nghịch lý kỳ lạ | Câu chuyện | 1.826 | 8 | 1 | 9 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-137 | Chân ếch đã chết co giật trên lan can sắt ở Bologna, và cuộc tranh cãi sau đó sinh ra chiếc pin của Volta | Những phát minh tình cờ | Câu chuyện | 1.614 | 10 | 1 | 6 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-138 | Năm 1865, Jevons viết rằng máy hơi nước càng tiết kiệm than, nước Anh sẽ càng đốt nhiều than hơn | Những nghịch lý kỳ lạ | Câu chuyện | 1.341 | 8 | 1 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-139 | Năm 2015, hai cánh tay dài 4 km co giãn chưa bằng một phần trăm proton, và LIGO bắt được sóng từ hai lỗ đen va nhau | Thế giới vô hình | Câu chuyện | 1.244 | 8 | 1 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |

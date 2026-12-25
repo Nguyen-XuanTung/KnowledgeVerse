@@ -4,7 +4,7 @@ Cập nhật 2026-12-25. Đây là danh sách ý tưởng đã chọn lọc bằ
 
 Tệp này bổ sung cho hai tài liệu khác:
 
-- [CONTENT_CATALOG.md](CONTENT_CATALOG.md): danh mục 136 bài đã xuất bản và nhãn kiểm duyệt của từng bài.
+- [CONTENT_CATALOG.md](CONTENT_CATALOG.md): danh mục 139 bài đã xuất bản và nhãn kiểm duyệt của từng bài.
 - [TOPIC_BACKLOG_INDEX.md](TOPIC_BACKLOG_INDEX.md): chỉ mục 1.619 chủ đề trong `content/v2/topic-backlog.json`. Kho này có trường `sourceLead` cụ thể, nhưng các trường "kiến thức thu được" và "tiềm năng hình ảnh" phần lớn là câu mẫu lặp lại, nên chưa dùng thẳng để viết được.
 
 ## Cách dùng danh sách này
@@ -189,9 +189,8 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | 6 | Xương bám chặt vào titan | Năm 1952, Per Ingvar Brånemark không gỡ được buồng quan sát bằng titan khỏi xương thỏ | Các bài tổng quan về tích hợp xương | Ảnh minh họa cấy ghép trên Commons | Câu chuyện |
 | 7 | Keo dán siêu tốc bị bỏ qua hai lần | Harry Coover gặp chất này năm 1942 và năm 1951 trước khi nhận ra công dụng | National Inventors Hall of Fame | Ảnh Commons | Đọc nhanh |
 | 8 | Hạt phấn hoa nhảy múa dưới kính hiển vi | Robert Brown thấy năm 1827, Einstein giải thích năm 1905 | Brown 1828; Einstein 1905 | Mô phỏng chuyển động Brown tự làm | Câu chuyện |
-| 9 | Chân ếch co giật và chiếc pin đầu tiên | Tranh luận giữa Galvani và Volta dẫn tới pin Volta năm 1800 | Royal Institution; Smithsonian | Hình khắc trong sách Galvani 1791 trên Commons | Câu chuyện |
-| 10 | Kính an toàn từ chiếc bình rơi không vỡ vụn | Lớp màng trong bình giữ các mảnh vỡ lại; cần đối chiếu giai thoại | Corning Museum of Glass | Ảnh Commons | Đọc nhanh |
-| 11 | Saccharin và bàn tay quên rửa | Năm 1879 một nhà hóa học thấy bánh mì có vị ngọt lạ; cần đối chiếu giai thoại | Science History Institute; American Chemical Society | Ảnh lưu trữ trên Commons | Đọc nhanh |
+| 9 | Kính an toàn từ chiếc bình rơi không vỡ vụn | Lớp màng trong bình giữ các mảnh vỡ lại; cần đối chiếu giai thoại | Corning Museum of Glass | Ảnh Commons | Đọc nhanh |
+| 10 | Saccharin và bàn tay quên rửa | Năm 1879 một nhà hóa học thấy bánh mì có vị ngọt lạ; cần đối chiếu giai thoại | Science History Institute; American Chemical Society | Ảnh lưu trữ trên Commons | Đọc nhanh |
 
 ## Những nghịch lý kỳ lạ
 
@@ -201,14 +200,13 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | 2 | Dây quanh xích đạo dài thêm 1 mét | Dây hở khỏi mặt đất khoảng 16 cm ở mọi điểm | Tự tính, chia 1 mét cho 2π | Sơ đồ tự vẽ | Đọc nhanh |
 | 3 | Hai trò chơi thua gộp lại thành thắng | Nghịch lý Parrondo | Harmer và Abbott 1999, Nature | Sơ đồ và mô phỏng tự làm | Đọc nhanh |
 | 4 | Bạn bè của bạn có nhiều bạn hơn bạn | Người nhiều bạn xuất hiện trong danh sách bạn bè của nhiều người hơn | Feld 1991, American Journal of Sociology | Sơ đồ mạng tự vẽ | Đọc nhanh |
-| 5 | Máy hơi nước tiết kiệm than làm nước Anh đốt nhiều than hơn | Nghịch lý Jevons | William Stanley Jevons 1865, The Coal Question | Ảnh trang sách trên Commons | Câu chuyện |
-| 6 | Con mèo của Schrödinger | Thí nghiệm tưởng tượng này vốn để chê một cách hiểu cơ học lượng tử | Schrödinger 1935; Stanford Encyclopedia of Philosophy | Sơ đồ tự vẽ | Câu chuyện |
-| 7 | Ném que diêm để tính số pi | Bài toán cây kim của Buffon | Buffon 1777 | Mô phỏng tự làm | Đọc nhanh |
-| 8 | Câu "câu này sai" và định lý bất toàn | Gödel biến nghịch lý kẻ nói dối thành một định lý toán học | Stanford Encyclopedia of Philosophy, Gödel's Incompleteness Theorems | Sơ đồ tự vẽ | Câu chuyện |
-| 9 | Trò chơi có kỳ vọng vô hạn mà không ai chịu trả nhiều | Nghịch lý St. Petersburg | Daniel Bernoulli 1738; Stanford Encyclopedia of Philosophy | Sơ đồ tự vẽ | Đọc nhanh |
-| 10 | Người đẹp ngủ trong rừng tung đồng xu | Hai câu trả lời 1/2 và 1/3 đều có người bênh | Elga 2000, Analysis | Sơ đồ tự vẽ | Đọc nhanh |
-| 11 | Đồng hồ đứng đúng giờ nhiều hơn đồng hồ chạy chậm | Lewis Carroll chỉ ra đồng hồ hỏng đúng hai lần mỗi ngày | Lewis Carroll, The Two Clocks | Minh họa tự vẽ | Đọc nhanh |
-| 12 | Người càng biết ít càng tự tin | Hiệu ứng Dunning Kruger nổi tiếng nhưng một phần có thể do cách xử lý thống kê | Kruger và Dunning 1999; Nuhfer và cộng sự 2016 | Đồ thị tự vẽ | Câu chuyện |
+| 5 | Con mèo của Schrödinger | Thí nghiệm tưởng tượng này vốn để chê một cách hiểu cơ học lượng tử | Schrödinger 1935; Stanford Encyclopedia of Philosophy | Sơ đồ tự vẽ | Câu chuyện |
+| 6 | Ném que diêm để tính số pi | Bài toán cây kim của Buffon | Buffon 1777 | Mô phỏng tự làm | Đọc nhanh |
+| 7 | Câu "câu này sai" và định lý bất toàn | Gödel biến nghịch lý kẻ nói dối thành một định lý toán học | Stanford Encyclopedia of Philosophy, Gödel's Incompleteness Theorems | Sơ đồ tự vẽ | Câu chuyện |
+| 8 | Trò chơi có kỳ vọng vô hạn mà không ai chịu trả nhiều | Nghịch lý St. Petersburg | Daniel Bernoulli 1738; Stanford Encyclopedia of Philosophy | Sơ đồ tự vẽ | Đọc nhanh |
+| 9 | Người đẹp ngủ trong rừng tung đồng xu | Hai câu trả lời 1/2 và 1/3 đều có người bênh | Elga 2000, Analysis | Sơ đồ tự vẽ | Đọc nhanh |
+| 10 | Đồng hồ đứng đúng giờ nhiều hơn đồng hồ chạy chậm | Lewis Carroll chỉ ra đồng hồ hỏng đúng hai lần mỗi ngày | Lewis Carroll, The Two Clocks | Minh họa tự vẽ | Đọc nhanh |
+| 11 | Người càng biết ít càng tự tin | Hiệu ứng Dunning Kruger nổi tiếng nhưng một phần có thể do cách xử lý thống kê | Kruger và Dunning 1999; Nuhfer và cộng sự 2016 | Đồ thị tự vẽ | Câu chuyện |
 
 ## Tiền bạc và cuộc sống
 
@@ -257,10 +255,9 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | 6 | Hạt muon từ vũ trụ đi qua người bạn | Ở mặt đất, khoảng một hạt muon đi qua mỗi cm² mỗi phút | Particle Data Group, bài tổng quan về tia vũ trụ | Sơ đồ mưa hạt tự vẽ | Đọc nhanh |
 | 7 | Voi nói chuyện bằng âm thanh ta không nghe được | Âm hạ âm đi được nhiều km | Payne, Langbauer và Thomas 1986, Behavioral Ecology and Sociobiology | Ảnh Commons | Đọc nhanh |
 | 8 | Màng vi sinh trong đường ống | Vi khuẩn sống thành lớp màng bám chặt vào thành ống | CDC; Trung tâm Kỹ thuật Màng sinh học, Đại học bang Montana | Ảnh hiển vi điện tử của CDC PHIL | Đọc nhanh |
-| 9 | Sóng hấp dẫn đầu tiên năm 2015 | Cánh tay 4 km của LIGO co giãn nhỏ hơn bề rộng một proton | Abbott và cộng sự 2016, Physical Review Letters; LIGO Caltech | Ảnh LIGO, kiểm giấy phép | Câu chuyện |
-| 10 | Hạt nhựa siêu nhỏ trong nước đóng chai | Kỹ thuật đo mới đếm được nhiều hạt nano nhựa hơn trước; tác động sức khỏe chưa rõ | Qian và cộng sự 2024, PNAS | Sơ đồ kích thước tự vẽ | Câu chuyện |
-| 11 | Tín hiệu GPS yếu cỡ nào khi tới mặt đất | Tín hiệu yếu hơn cả nhiễu nền, máy thu tách nó ra nhờ mã | GPS.gov; tài liệu kỹ thuật về GPS | Sơ đồ tự vẽ; liên kết với st-112 | Câu chuyện |
-| 12 | Một thìa đất chứa bao nhiêu sự sống | Số vi sinh vật trong một thìa đất có thể nhiều hơn số người trên Trái Đất | USDA NRCS, Soil Biology Primer | Ảnh hiển vi trên Commons | Đọc nhanh |
+| 9 | Hạt nhựa siêu nhỏ trong nước đóng chai | Kỹ thuật đo mới đếm được nhiều hạt nano nhựa hơn trước; tác động sức khỏe chưa rõ | Qian và cộng sự 2024, PNAS | Sơ đồ kích thước tự vẽ | Câu chuyện |
+| 10 | Tín hiệu GPS yếu cỡ nào khi tới mặt đất | Tín hiệu yếu hơn cả nhiễu nền, máy thu tách nó ra nhờ mã | GPS.gov; tài liệu kỹ thuật về GPS | Sơ đồ tự vẽ; liên kết với st-112 | Câu chuyện |
+| 11 | Một thìa đất chứa bao nhiêu sự sống | Số vi sinh vật trong một thìa đất có thể nhiều hơn số người trên Trái Đất | USDA NRCS, Soil Biology Primer | Ảnh hiển vi trên Commons | Đọc nhanh |
 
 ## Những sinh vật kỳ lạ
 
@@ -337,3 +334,6 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | Năm 2017, các nhà vật lý đếm hạt muon xuyên qua Đại Kim tự tháp và thấy một khoảng trống dài ít nhất 30 mét (bài mới) | st-135 | 2026-12-25 |
 | Bờ biển Việt Nam dài 3.260 km hay 3.658 km: câu trả lời tùy vào cây thước (bài mới) | st-136 | 2026-12-25 |
 | Đồng tiền đá ở đảo Yap: không viết bài riêng vì st-045 đã kể cả hai giai thoại chính (hòn đá dưới đáy biển và dấu thập đen) | st-045 | 2026-12-25 |
+| Chân ếch đã chết co giật trên lan can sắt ở Bologna, và cuộc tranh cãi sinh ra chiếc pin của Volta (bài mới) | st-137 | 2026-12-25 |
+| Năm 1865, Jevons viết rằng máy hơi nước càng tiết kiệm than, nước Anh sẽ càng đốt nhiều than hơn (bài mới) | st-138 | 2026-12-25 |
+| Năm 2015, hai cánh tay 4 km co giãn chưa bằng một phần trăm proton và LIGO bắt được sóng từ hai lỗ đen (bài mới) | st-139 | 2026-12-25 |
