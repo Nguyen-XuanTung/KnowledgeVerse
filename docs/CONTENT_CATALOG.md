@@ -21,8 +21,8 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 133, trong đó 133 bài đạt chuẩn 3.0.
-- Giữ nguyên: 133 bài.
+- Bài đã xuất bản: 136, trong đó 136 bài đạt chuẩn 3.0.
+- Giữ nguyên: 136 bài.
 - Biên tập lại: 0 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
@@ -175,3 +175,6 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-131 | Đá tự trượt ở Thung lũng Chết: năm 2013 đã có người tận mắt thấy, còn những tảng nặng nhất thì chưa | Những câu hỏi chưa có lời giải | Câu chuyện | 2.358 | 9 | 1 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-132 | Năm 1883, Sài Gòn nghe thấy tiếng nổ Krakatoa, còn khí áp kế ở London ghi được sóng của nó bảy lần | Nghe vô lý nhưng có thật | Câu chuyện | 2.559 | 9 | 1 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-133 | Năm 1800, Herschel đặt nhiệt kế ra ngoài mép đỏ của dải màu và thấy nó nóng lên ở chỗ mắt không thấy gì | Những phát minh tình cờ | Câu chuyện | 2.206 | 7 | 1 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-134 | Năm 1896, trời Paris nhiều mây, Becquerel cất thí nghiệm vào ngăn kéo, và tấm phim vẫn đen lại như đã phơi nắng | Những phát minh tình cờ | Câu chuyện | 2.205 | 10 | 1 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-135 | Năm 2017, các nhà vật lý đếm hạt từ vũ trụ xuyên qua Đại Kim tự tháp và thấy một khoảng trống dài ít nhất 30 mét | Thế giới vô hình | Câu chuyện | 2.088 | 10 | 1 | 6 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-136 | Bờ biển Việt Nam dài 3.260 km hay 3.658 km? Câu trả lời tùy vào cây thước bạn cầm | Những nghịch lý kỳ lạ | Câu chuyện | 1.826 | 8 | 1 | 9 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
