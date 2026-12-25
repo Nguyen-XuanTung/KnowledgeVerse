@@ -40,21 +40,44 @@ async function loadStory(file: string): Promise<StoryV2> {
   return structuredClone(mod.default);
 }
 
-async function main() {
-  const [batchName, ...storyFiles] = process.argv.slice(2);
-  if (!batchName || storyFiles.length === 0) throw new Error('Usage: upsert-stories.ts <new-batch.json> <story files...>');
-  const files = fs.readdirSync(STORIES_DIR).filter((f) => f.endsWith('.json')).sort();
-  const batches = new Map(files.map((f) => [f, JSON.parse(fs.readFileSync(path.join(STORIES_DIR, f), 'utf8')) as StoryV2[]]));
+export interface UpsertLog {
+  info(message: string): void;
+  error(message: string): void;
+}
+
+export interface UpsertResult {
+  /** True only when every story was valid and the changed batch files were written. */
+  ok: boolean;
+  /** Batch files actually written to disk; empty whenever ok is false. */
+  written: string[];
+}
+
+/**
+ * All-or-nothing: if any story is refused or invalid, no batch file is touched. ADDED and UPDATED
+ * are reported only after the write succeeded; valid stories of a failed run are reported as
+ * NOT WRITTEN so the console never suggests that they were saved.
+ */
+export async function upsertStories(opts: {
+  storiesDir: string;
+  batchName: string;
+  stories: StoryV2[];
+  log?: UpsertLog;
+}): Promise<UpsertResult> {
+  const { storiesDir, batchName, stories } = opts;
+  const log = opts.log ?? { info: (m: string) => console.log(m), error: (m: string) => console.error(m) };
+  const files = fs.readdirSync(storiesDir).filter((f) => f.endsWith('.json')).sort();
+  const batches = new Map(files.map((f) => [f, JSON.parse(fs.readFileSync(path.join(storiesDir, f), 'utf8')) as StoryV2[]]));
   if (!batches.has(batchName)) batches.set(batchName, []);
 
   let failed = false;
   const changed = new Set<string>();
-  for (const file of storyFiles) {
-    const story = await loadStory(file);
+  const pending: string[] = [];
+  const pendingIds: string[] = [];
+  for (const story of stories) {
     const home = [...batches.entries()].find(([, arr]) => arr.some((s) => s.id === story.id));
     const old = home?.[1].find((s) => s.id === story.id);
     if (old && old.slug !== story.slug) {
-      console.error(`REFUSED ${story.id}: slug ${old.slug} -> ${story.slug} would break saved links`);
+      log.error(`REFUSED ${story.id}: slug ${old.slug} -> ${story.slug} would break saved links`);
       failed = true;
       continue;
     }
@@ -70,7 +93,7 @@ async function main() {
     };
     const parsed = StoryV2Schema.safeParse(merged);
     if (!parsed.success) {
-      console.error(`INVALID ${story.id}:\n  ${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('\n  ')}`);
+      log.error(`INVALID ${story.id}:\n  ${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('\n  ')}`);
       failed = true;
       continue;
     }
@@ -82,16 +105,30 @@ async function main() {
       batches.get(batchName)!.push(merged);
       changed.add(batchName);
     }
-    console.log(`${old ? 'UPDATED' : 'ADDED'} ${story.id} in ${home?.[0] ?? batchName}: ${words} words, ${merged.readingMinutes} min`);
+    pendingIds.push(story.id);
+    pending.push(`${old ? 'UPDATED' : 'ADDED'} ${story.id} in ${home?.[0] ?? batchName}: ${words} words, ${merged.readingMinutes} min`);
   }
   if (failed) {
-    process.exitCode = 1;
-    return;
+    for (const id of pendingIds) log.error(`NOT WRITTEN ${id}: valid, but nothing was saved because another story in this run failed`);
+    return { ok: false, written: [] };
   }
+  const written: string[] = [];
   for (const name of changed) {
     const arr = batches.get(name)!;
-    fs.writeFileSync(path.join(STORIES_DIR, name), `${JSON.stringify(arr, null, 2)}\n`, 'utf8');
+    fs.writeFileSync(path.join(storiesDir, name), `${JSON.stringify(arr, null, 2)}\n`, 'utf8');
+    written.push(name);
   }
+  for (const line of pending) log.info(line);
+  return { ok: true, written };
+}
+
+async function main() {
+  const [batchName, ...storyFiles] = process.argv.slice(2);
+  if (!batchName || storyFiles.length === 0) throw new Error('Usage: upsert-stories.ts <new-batch.json> <story files...>');
+  const stories: StoryV2[] = [];
+  for (const file of storyFiles) stories.push(await loadStory(file));
+  const result = await upsertStories({ storiesDir: STORIES_DIR, batchName, stories });
+  if (!result.ok) process.exitCode = 1;
 }
 
 if (process.argv[1]?.endsWith('upsert-stories.ts')) void main();
