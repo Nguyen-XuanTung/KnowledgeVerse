@@ -1,10 +1,10 @@
 # Mốc phát hành Content Renaissance
 
-Trạng thái của kho nội dung ngày 25/12/2026, khi đợt Content Renaissance khép lại. Đọc tệp này trước khi làm tiếp, khỏi phải quét lại cả repo. Thông tin bản đang chạy trên production nằm ở mục cuối.
+Trạng thái của kho nội dung ngày 25/12/2026, sau đợt Content Renaissance và đợt Việt Nam kỳ thú. Đọc tệp này trước khi làm tiếp, khỏi phải quét lại cả repo. Thông tin bản đang chạy trên production nằm ở mục cuối.
 
-## Đợt Việt Nam kỳ thú (đang làm)
+## Đợt Việt Nam kỳ thú (đã phát hành 25/12/2026)
 
-Nhánh `feature/knowledgeverse-viet-nam-ky-thu`, tách từ origin/main 0120d08. Chuyên mục thứ 17 `viet-nam-ky-thu` (màu vải #5C1A12, kệ "Đất nước mình" trên trang Khám phá). Số chuyên mục giờ lấy từ `CATEGORY_IDS_V2` trong `src/domain/schemas/storyV2.ts`, không còn ghi cứng 16.
+Nhánh `feature/knowledgeverse-viet-nam-ky-thu`, tách từ origin/main 0120d08, merge vào main qua PR #3 thành f47ad33. Chuyên mục thứ 17 `viet-nam-ky-thu` (màu vải #5C1A12, kệ "Đất nước mình" trên trang Khám phá). Số chuyên mục giờ lấy từ `CATEGORY_IDS_V2` trong `src/domain/schemas/storyV2.ts`, không còn ghi cứng 16.
 
 - Bài: `content/v2/stories/batch-10-viet-nam-ky-thu.json`, bắt đầu từ st-143. Nhóm 1 (st-143 tới st-147): Sơn Đoòng, Hạ Long, sao la, rùa Hồ Gươm, gió Lào.
 - Nhóm 2 (st-148 tới st-150, đều là bài đọc nhanh): Gành Đá Đĩa, Yersin ở Nha Trang, bãi cọc Bạch Đằng ở Cao Quỳ.
@@ -14,13 +14,15 @@ Nhánh `feature/knowledgeverse-viet-nam-ky-thu`, tách từ origin/main 0120d08.
 - Ảnh: thông số ở `scripts/data/vietnam-media.json`, hồ sơ ở `content/registries/assets/vietnam-photos.json`. Luôn chạy `npx tsx scripts/fetch-commons-media.ts scripts/data/vietnam-media.json content/registries/assets/vietnam-photos.json` với cả tệp thông số.
 - Sơ đồ: mã sinh ở `scripts/diagram-sources/vietnam/`, chú thích và cơ sở số liệu ở `scripts/data/vietnam-diagrams.json`, đăng ký bằng `scripts/register-diagrams.ts`.
 - Video: `scripts/data/vietnam-videos.json`, bản đã kiểm ở `content/registries/videos/vietnam-videos.json`.
-- Nguồn không truy cập được bằng công cụ tự động: UNESCO, AMS Glossary, WWF.org, Nature (lỗi 503), USF Digital Commons (PDF trả 403). NCBI E-utilities chặn; dùng Europe PMC.
+- Nguồn không truy cập được bằng công cụ tự động: UNESCO, AMS Glossary, WWF.org, Nature (lỗi 503), USF Digital Commons (PDF trả 403), AmphibiaWeb (trang kiểm tra người dùng). NCBI E-utilities chặn; dùng Europe PMC.
+- Tổng kết: 10 bài (st-143 tới st-152, 5 bài dạng câu chuyện và 5 bài đọc nhanh), 57 ảnh mới (28 CC BY-SA, 17 CC BY, 12 phạm vi công cộng, không có ảnh AI) cùng một ảnh NASA dùng lại từ kho Renaissance, 10 sơ đồ có mã sinh, 5 video. Kho ý tưởng riêng: [VIET_NAM_KY_THU_BACKLOG.md](VIET_NAM_KY_THU_BACKLOG.md), 110 ý tưởng.
+- Bài học của đợt: chạy `npm run content:validate` đầy đủ trước khi push, vì `validate-v2.ts` chạy riêng không bắt ảnh trùng `perceptualHash` (CI trên PR #3 trượt lần đầu vì ảnh Landsat vịnh Bái Tử Long bị đăng ký hai lần). Khi Commons trả lỗi 429, `fetch-commons-media.ts` bỏ bản ghi đó khỏi registry; tải riêng ảnh ấy vào một registry tạm rồi gộp tay.
 
 ## Trạng thái nội dung
 
-- 142 bài đã xuất bản trong `content/v2/stories/` (10 tệp batch). Trong đợt này có 104 bài viết lại và 18 bài viết mới (st-125 tới st-142). 20 bài còn lại giữ nguyên vì đã đạt.
-- `docs/CONTENT_CATALOG.md`: cả 142 bài ở nhãn giữ nguyên; không còn bài cần biên tập, viết lại, xác minh hay trùng.
-- Hình trong bài: 925 tệp khác nhau. 490 là ảnh chụp và tư liệu (ảnh 312, hiện vật và tư liệu lịch sử 107, thiên văn 37, giải phẫu 15, hiển vi 14, bản đồ 5). 435 là sơ đồ và biểu đồ (sơ đồ SVG 274, biểu đồ SVG 85, đồ họa thông tin SVG 60, sơ đồ dạng ảnh 16). Có 156 video nhúng khác nhau.
+- 152 bài đã xuất bản trong `content/v2/stories/` (11 tệp batch), 17 chuyên mục, 15 tuyển tập. Đợt Content Renaissance có 104 bài viết lại và 18 bài viết mới (st-125 tới st-142), 20 bài giữ nguyên vì đã đạt; đợt Việt Nam kỳ thú thêm st-143 tới st-152.
+- `docs/CONTENT_CATALOG.md`: cả 152 bài ở nhãn giữ nguyên; không còn bài cần biên tập, viết lại, xác minh hay trùng.
+- Hình trong bài khi đợt Content Renaissance khép lại: 925 tệp khác nhau. 490 là ảnh chụp và tư liệu (ảnh 312, hiện vật và tư liệu lịch sử 107, thiên văn 37, giải phẫu 15, hiển vi 14, bản đồ 5). 435 là sơ đồ và biểu đồ (sơ đồ SVG 274, biểu đồ SVG 85, đồ họa thông tin SVG 60, sơ đồ dạng ảnh 16). Có 156 video nhúng khác nhau.
 - Kho đăng ký của đợt: 427 ảnh (`content/registries/assets/renaissance-photos.json`), 374 sơ đồ (`renaissance-diagrams.json`), 117 video (`content/registries/videos/renaissance-videos.json`).
 - `docs/CONTENT_BACKLOG.md` còn 189 ý tưởng có nguồn và gợi ý hình. Ý tưởng nên viết trước: "Nếu mọi vệ tinh nhân tạo ngừng hoạt động cùng lúc".
 
@@ -76,7 +78,8 @@ Kết quả kiểm thử, CI và các bài chập chờn đã biết ghi trong h
 ## Bản đang chạy trên production
 
 - Địa chỉ: https://knowledgeverse.hanpath.workers.dev/
-- Dựng từ commit 7513917 trên main, tạo khi merge PR #1. Cây thư mục của commit này trùng commit đã kiểm 1703720. CI đạt trên PR #1 và trên chính 7513917. Các commit chỉ sửa tài liệu sau đó không làm đổi bản đang chạy.
-- Worker version 89eeb5be-ec9e-4343-9b9a-68e673df17c8 (tag kv3-7513917), deployment cb855572-e5e1-42fe-9750-404249deb610, nhận 100% lưu lượng từ 10:46 UTC ngày 25/12/2026. Nội dung 90f9e3bb10ec, 142 bài.
+- Dựng từ commit f47ad33 trên main, tạo khi merge PR #3. Cây thư mục của commit này trùng commit đã kiểm 9bb5b2b. CI đạt trên PR #3 (lượt 51805709664) và trên chính f47ad33 (lượt 51806758894). Các commit chỉ sửa tài liệu sau đó không làm đổi bản đang chạy.
+- Worker version c1ac179b-fed4-4c53-91d9-380c6b275d10 (tag kv3-f47ad33), deployment f3e89422-ba3a-42b9-80e4-3017eaa68e89, nhận 100% lưu lượng từ 15:29 UTC ngày 25/12/2026. Nội dung 96f6d4fa6a41, 152 bài, 17 chuyên mục.
 - Worker, binding, migration và schema không đổi so với bản trước. D1 knowledgeverse-db (07bdb632) có số dòng từng bảng như nhau trước và sau phát hành. Mốc Time Travel trước phát hành lưu ngoài Git, ở chỗ chủ dự án giữ các mốc của những lần phát hành trước.
-- Rollback khi có lỗi nghiêm trọng: `npx wrangler versions deploy f3a97b0d-6077-4bee-b813-08af6d9b6a5d@100% --name knowledgeverse` (bản ngày 21/12/2026, commit ee40e219, cùng schema 0002), rồi kiểm `/api/v1/health` và `/version.json`. Không khôi phục D1 vì phát hành này không ghi gì vào D1. Bản cũ có 124 bài, nên 18 bài mới sẽ hiện "Không tìm thấy câu chuyện". Không có thay đổi lược đồ, nên dấu trang và ghi chú trên máy người đọc vẫn ở nguyên chỗ.
+- Rollback khi có lỗi nghiêm trọng: `npx wrangler versions deploy 89eeb5be-ec9e-4343-9b9a-68e673df17c8@100% --name knowledgeverse` (bản Content Renaissance, commit 7513917, cùng schema 0002), rồi kiểm `/api/v1/health` và `/version.json`. Không khôi phục D1 vì phát hành này không ghi gì vào D1. Bản cũ có 142 bài và 16 chuyên mục, nên 10 bài mới và trang chuyên mục Việt Nam kỳ thú sẽ hiện "Không tìm thấy". Không có thay đổi lược đồ, nên dấu trang và ghi chú trên máy người đọc vẫn ở nguyên chỗ.
+- Bản trước đó: 89eeb5be (commit 7513917, deployment cb855572, từ 10:46 UTC ngày 25/12/2026); bản trước nữa f3a97b0d (commit ee40e219, ngày 21/12/2026).
