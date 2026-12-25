@@ -1,5 +1,17 @@
 # Nhật ký KnowledgeVerse
 
+## 2026-12-25 | Phát hành production: Content Renaissance
+- [Production](https://knowledgeverse.hanpath.workers.dev/) nhận 100% lưu lượng từ 10:46 UTC ngày 25/12 (17:46 giờ Việt Nam). Commit 7513917 trên main, tạo khi merge PR #1 trên GitHub; cây thư mục trùng commit đã kiểm 1703720. Worker version 89eeb5be-ec9e-4343-9b9a-68e673df17c8, tag kv3-7513917; deployment cb855572-e5e1-42fe-9750-404249deb610; nội dung 90f9e3bb10ec, 142 bài (bản trước 124 bài).
+- origin/main chỉ nhận nhánh feature/knowledgeverse-content-renaissance. Bốn commit chưa công bố của nhánh main trên máy (0c70988, 010d7b0, 1d17dc6, 6b4e0bf) không có trên origin/main.
+- Không đổi Worker, binding, secret, migration hay schema. D1 knowledgeverse-db (07bdb632) có số dòng từng bảng như nhau trước và sau; mốc Time Travel lưu ngoài Git.
+- CI đạt trên PR #1 (lượt 51770154744) và trên 7513917 (lượt 51771169964): Vitest 87/87; Playwright 215 đạt, 6 bỏ qua, mỗi lượt 1 bài chập chờn đạt khi chạy lại (Chromium treo lúc đổi khung nhìn ở /myths; WebKit lưu ghi chú ngay sau khi tô sáng, chạy riêng 10/10 đạt). Bản tải lên được kiểm qua địa chỉ xem trước rồi mới nhận lưu lượng. Production đạt 8 trang × 3 cấu hình (desktop Chromium, điện thoại Chromium và WebKit): mã 200, không lỗi trang, không ảnh hỏng, không tràn ngang, có phông và service worker; /api/v1/health trả 200.
+- Rollback: `npx wrangler versions deploy f3a97b0d-6077-4bee-b813-08af6d9b6a5d@100% --name knowledgeverse` (bản 21/12, commit ee40e219, cùng schema 0002), rồi kiểm /api/v1/health và /version.json. Không khôi phục D1.
+- Hạn chế để lại cho bản sau:
+  - Ba bài kiểm thử chập chờn, đều có từ bản trước: Firefox sập khi axe quét trang chủ; WebKit lưu ghi chú ngay sau khi tô sáng dưới tải nặng; Chromium treo lúc đổi khung nhìn ở /myths trên CI.
+  - Chưa thử nâng cấp từ bản cũ ngay trên production, chưa thử trên iPhone thật và trình đọc màn hình. Luồng nâng cấp chỉ được kiểm bằng E2E.
+  - 291 trong 374 sơ đồ của đợt không có mã sinh; muốn sửa thì sửa thẳng tệp SVG.
+  - Kho ý tưởng còn 189 mục; nên viết trước bài "Nếu như" về vệ tinh ngừng hoạt động.
+
 ## 2026-12-25 | Content Renaissance: nhóm cuối, sửa công cụ, kiểm tra trước phát hành
 - Nhóm 73, ba bài mới: st-140 lươn điện của Humboldt và thí nghiệm của Catania, st-141 bệnh nhân H.M. và bài vẽ theo gương của Milner, st-142 mùa hè 1816 và núi Tambora. 13 ảnh Commons, 6 sơ đồ, 3 video. Commit 2d78f8f.
 - Sửa: upsert-stories báo NOT WRITTEN và thoát mã 1 khi một bài trong cùng lệnh lỗi (cf17a06, tests/unit/upsertStories.test.ts). Video giữ khung 16:9 khi ảnh xem trước YouTube lỗi; đây là nguyên nhân bài video Mariana chập chờn trên Firefox (c473686, test mới trong tests/e2e/release-fallbacks.spec.ts). fetch-commons-media đổi PNG sang JPEG trên nền trắng thay vì nền đen; ảnh lõi băng Greenland đã tải lại (9f2f2b1).
