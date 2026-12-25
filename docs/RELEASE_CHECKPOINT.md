@@ -7,6 +7,9 @@ Trạng thái của kho nội dung ngày 25/12/2026, khi đợt Content Renaissa
 Nhánh `feature/knowledgeverse-viet-nam-ky-thu`, tách từ origin/main 0120d08. Chuyên mục thứ 17 `viet-nam-ky-thu` (màu vải #5C1A12, kệ "Đất nước mình" trên trang Khám phá). Số chuyên mục giờ lấy từ `CATEGORY_IDS_V2` trong `src/domain/schemas/storyV2.ts`, không còn ghi cứng 16.
 
 - Bài: `content/v2/stories/batch-10-viet-nam-ky-thu.json`, bắt đầu từ st-143. Nhóm 1 (st-143 tới st-147): Sơn Đoòng, Hạ Long, sao la, rùa Hồ Gươm, gió Lào.
+- Nhóm 2 (st-148 tới st-150, đều là bài đọc nhanh): Gành Đá Đĩa, Yersin ở Nha Trang, bãi cọc Bạch Đằng ở Cao Quỳ.
+- Tuyển tập ant-15 "Đất nước mình, nhìn kỹ hơn" gồm 8 bài mới và hai bài cũ st-136 (bờ biển dài bao nhiêu) và st-132 (Sài Gòn nghe tiếng nổ Krakatoa). ID bài cũ không đổi; hai bài này chỉ được thêm ant-15 vào `anthologyIds`.
+- Vitest trong Git Bash có thể báo cả 21 tệp "failed to find the current suite" do khác chữ hoa ổ đĩa trong đường dẫn. Chạy `npm run test` từ PowerShell thì qua 87/87.
 - Ảnh: thông số ở `scripts/data/vietnam-media.json`, hồ sơ ở `content/registries/assets/vietnam-photos.json`. Luôn chạy `npx tsx scripts/fetch-commons-media.ts scripts/data/vietnam-media.json content/registries/assets/vietnam-photos.json` với cả tệp thông số.
 - Sơ đồ: mã sinh ở `scripts/diagram-sources/vietnam/`, chú thích và cơ sở số liệu ở `scripts/data/vietnam-diagrams.json`, đăng ký bằng `scripts/register-diagrams.ts`.
 - Video: `scripts/data/vietnam-videos.json`, bản đã kiểm ở `content/registries/videos/vietnam-videos.json`.

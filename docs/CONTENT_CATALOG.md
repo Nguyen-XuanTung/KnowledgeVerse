@@ -21,8 +21,8 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 147, trong đó 147 bài đạt chuẩn 3.0.
-- Giữ nguyên: 147 bài.
+- Bài đã xuất bản: 150, trong đó 150 bài đạt chuẩn 3.0.
+- Giữ nguyên: 150 bài.
 - Biên tập lại: 0 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
@@ -189,3 +189,6 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-145 | Cặp sừng trên vách nhà thợ săn | Việt Nam kỳ thú | Câu chuyện | 1.279 | 9 | 1 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-146 | Loài rùa không còn con cái | Việt Nam kỳ thú | Câu chuyện | 1.071 | 8 | 1 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-147 | Ai đã sấy khô gió Lào? | Việt Nam kỳ thú | Đọc nhanh | 593 | 4 | 1 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-148 | Đá cũng biết nứt thành cột | Việt Nam kỳ thú | Đọc nhanh | 588 | 5 | 0 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-149 | Ông bác sĩ tàu biển ở lại Nha Trang | Việt Nam kỳ thú | Đọc nhanh | 524 | 4 | 0 | 2 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-150 | Hàng cọc dưới ruộng lúa | Việt Nam kỳ thú | Đọc nhanh | 535 | 5 | 0 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
