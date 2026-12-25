@@ -21,8 +21,8 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 127 bài đạt chuẩn 3.0.
-- Giữ nguyên: 127 bài.
+- Bài đã xuất bản: 130, trong đó 130 bài đạt chuẩn 3.0.
+- Giữ nguyên: 130 bài.
 - Biên tập lại: 0 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
@@ -169,3 +169,6 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-125 | Những cục vôi trắng trong bê tông La Mã từng bị coi là lỗi của thợ | Thế giới đã từng | Câu chuyện | 1.799 | 6 | 1 | 9 | Giữ nguyên | Bài mới trong đợt Content Renaissance (2026-12-22). |
 | st-126 | Hai phần ba nơ-ron của bạch tuộc nằm trong tám cánh tay | Những sinh vật kỳ lạ | Câu chuyện | 1.330 | 6 | 1 | 9 | Giữ nguyên | Bài mới trong đợt Content Renaissance (2026-12-22). |
 | st-127 | Dưới 800 mét băng Nam Cực có một cái hồ, và nước hồ có sự sống | Vũ trụ và sự tồn tại | Câu chuyện | 1.888 | 6 | 1 | 9 | Giữ nguyên | Bài mới trong đợt Content Renaissance (2026-12-22). |
+| st-128 | Năm 1854, John Snow lần theo dịch tả tới một chiếc bơm nước. Điều gì thật sự cho thấy ông đúng? | Thế giới đã từng | Câu chuyện | 2.069 | 10 | 1 | 6 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-129 | Khối đồng gỉ vớt từ tàu đắm năm 1900 từng tính được nhật thực. Làm sao biết điều đó, khi hai phần ba đã mất? | Thế giới đã từng | Câu chuyện | 2.250 | 10 | 1 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-130 | Bản tin thời tiết sáng nay được tính ra thế nào? Năm 1950, ENIAC mất 24 giờ để tính dự báo cho 24 giờ | Thế giới vận hành thế nào? | Câu chuyện | 1.964 | 9 | 1 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |

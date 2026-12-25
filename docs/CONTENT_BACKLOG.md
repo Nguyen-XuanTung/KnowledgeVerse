@@ -1,10 +1,10 @@
 # Kho ý tưởng tuyển chọn KnowledgeVerse
 
-Cập nhật 2026-12-22. Đây là danh sách ý tưởng đã chọn lọc bằng tay cho các đợt viết tiếp theo. Mỗi dòng có một câu hỏi, điều khiến người đọc thấy "à, ra vậy", nguồn nên đọc trước và gợi ý hình.
+Cập nhật 2026-12-25. Đây là danh sách ý tưởng đã chọn lọc bằng tay cho các đợt viết tiếp theo. Mỗi dòng có một câu hỏi, điều khiến người đọc thấy "à, ra vậy", nguồn nên đọc trước và gợi ý hình.
 
 Tệp này bổ sung cho hai tài liệu khác:
 
-- [CONTENT_CATALOG.md](CONTENT_CATALOG.md): danh mục 124 bài đã xuất bản và nhãn kiểm duyệt của từng bài.
+- [CONTENT_CATALOG.md](CONTENT_CATALOG.md): danh mục 130 bài đã xuất bản và nhãn kiểm duyệt của từng bài.
 - [TOPIC_BACKLOG_INDEX.md](TOPIC_BACKLOG_INDEX.md): chỉ mục 1.619 chủ đề trong `content/v2/topic-backlog.json`. Kho này có trường `sourceLead` cụ thể, nhưng các trường "kiến thức thu được" và "tiềm năng hình ảnh" phần lớn là câu mẫu lặp lại, nên chưa dùng thẳng để viết được.
 
 ## Cách dùng danh sách này
@@ -91,7 +91,6 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | 10 | Cuộc gọi di động tìm thấy bạn bằng cách nào | Mạng đã biết bạn đang ở vùng nào trước khi chuông reo | Tài liệu 3GPP; ITU | Sơ đồ mạng tế bào tự vẽ | Câu chuyện |
 | 11 | Ngân hàng máu ghép đúng nhóm máu ra sao | Hệ nhóm máu ABO được Karl Landsteiner phát hiện năm 1901 | Thông tin giải Nobel Y học 1930; Hội Chữ thập đỏ | Ảnh lịch sử trên Commons | Câu chuyện |
 | 12 | Cầu dây văng giữ mặt cầu bằng những sợi cáp | Lực kéo truyền từ mặt cầu lên tháp rồi xuống móng | FHWA, tài liệu cầu dây văng | Ảnh cầu trên Commons; sơ đồ lực tự vẽ | Đọc nhanh |
-| 13 | Bản tin thời tiết mỗi sáng được tính ra thế nào | Dự báo số đầu tiên chạy trên máy ENIAC năm 1950 và mất gần 24 giờ để tính dự báo cho 24 giờ | Charney, Fjørtoft và von Neumann 1950, Tellus; NOAA; ECMWF | Ảnh ENIAC của Quân đội Mỹ; ảnh vệ tinh NOAA | Câu chuyện |
 
 ## Thế giới đã từng
 
@@ -99,16 +98,14 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 |---:|---|---|---|---|---|
 | 1 | Người Ai Cập kéo khối đá trên cát ướt | Tranh mộ Djehutihotep vẽ một người tưới nước trước xe trượt | Fall và cộng sự 2014, Physical Review Letters | Bản vẽ tranh tường Djehutihotep trên Commons | Đọc nhanh |
 | 2 | Thư viện Alexandria không cháy trong một đêm | Thư viện suy tàn dần qua nhiều thế kỷ | Roger Bagnall 2002, Alexandria: Library of Dreams | Tranh khắc thế kỷ 19 trên Commons | Câu chuyện |
-| 3 | Cỗ máy Antikythera | Hơn 2.000 năm trước, bánh răng đồng đã tính được chu kỳ nhật thực | Freeth và cộng sự 2006, Nature; Freeth và cộng sự 2021, Scientific Reports | Ảnh bảo tàng trên Commons | Câu chuyện |
-| 4 | Người Viking định hướng bằng "đá Mặt Trời" | Tinh thể canxit có thể chỉ hướng Mặt Trời khi trời mây; bằng chứng khảo cổ còn tranh luận | Ropars và cộng sự 2011, Proceedings of the Royal Society A | Ảnh tinh thể canxit trên Commons | Câu chuyện |
-| 5 | Năm không có mùa hè 1816 | Một núi lửa ở Indonesia làm mất mùa tận châu Âu và Bắc Mỹ | Oppenheimer 2003, Progress in Physical Geography; NOAA | Ảnh vệ tinh núi Tambora của NASA | Câu chuyện |
-| 6 | Đường hầm Eupalinos đào từ hai đầu gặp nhau | Thế kỷ 6 trước Công nguyên, hai đội đào gặp nhau giữa lòng núi | Herodotus, Sử ký quyển 3; Tom Apostol 2004, Engineering and Science | Ảnh đường hầm trên Commons | Câu chuyện |
-| 7 | Bản đồ dịch tả của John Snow năm 1854 | Một bản đồ chấm ca bệnh chỉ ra chiếc vòi nước công cộng | John Snow 1855, On the Mode of Communication of Cholera | Bản đồ gốc trên Commons | Câu chuyện |
-| 8 | Eratosthenes đo Trái Đất bằng bóng nắng | So bóng nắng ở hai thành phố là đủ để ước tính chu vi hành tinh | Bản tường thuật của Cleomedes; tài liệu giáo dục của NASA | Sơ đồ hình học tự vẽ | Đọc nhanh |
-| 9 | Trống đồng Đông Sơn kể chuyện gì | Mặt trống khắc nhà sàn, thuyền và người hóa trang lông chim | Bảo tàng Lịch sử Quốc gia Việt Nam; công trình khảo cổ về văn hóa Đông Sơn | Ảnh trống đồng trên Commons, kiểm giấy phép từng ảnh | Câu chuyện |
-| 10 | Thành nhà Hồ ghép từ những khối đá nặng hàng chục tấn | Tường thành dựng bằng đá xếp khít, được UNESCO công nhận năm 2011 | Hồ sơ Di sản Thế giới UNESCO, Citadel of the Ho Dynasty | Ảnh Commons có giấy phép CC | Câu chuyện |
-| 11 | Vì sao tháng Hai chỉ có 28 ngày | Dấu vết của lịch La Mã và cải cách năm 46 trước Công nguyên | Royal Museums Greenwich, các bài về lịch | Ảnh lịch cổ trên Commons | Đọc nhanh |
-| 12 | Tháp đồng hồ thiên văn của Tô Tụng năm 1092 | Một tháp đồng hồ chạy bằng nước có cơ cấu thoát rất sớm | Joseph Needham, Heavenly Clockwork | Hình vẽ trong sách Tân nghi tượng pháp yếu trên Commons | Câu chuyện |
+| 3 | Người Viking định hướng bằng "đá Mặt Trời" | Tinh thể canxit có thể chỉ hướng Mặt Trời khi trời mây; bằng chứng khảo cổ còn tranh luận | Ropars và cộng sự 2011, Proceedings of the Royal Society A | Ảnh tinh thể canxit trên Commons | Câu chuyện |
+| 4 | Năm không có mùa hè 1816 | Một núi lửa ở Indonesia làm mất mùa tận châu Âu và Bắc Mỹ | Oppenheimer 2003, Progress in Physical Geography; NOAA | Ảnh vệ tinh núi Tambora của NASA | Câu chuyện |
+| 5 | Đường hầm Eupalinos đào từ hai đầu gặp nhau | Thế kỷ 6 trước Công nguyên, hai đội đào gặp nhau giữa lòng núi | Herodotus, Sử ký quyển 3; Tom Apostol 2004, Engineering and Science | Ảnh đường hầm trên Commons | Câu chuyện |
+| 6 | Eratosthenes đo Trái Đất bằng bóng nắng | So bóng nắng ở hai thành phố là đủ để ước tính chu vi hành tinh | Bản tường thuật của Cleomedes; tài liệu giáo dục của NASA | Sơ đồ hình học tự vẽ | Đọc nhanh |
+| 7 | Trống đồng Đông Sơn kể chuyện gì | Mặt trống khắc nhà sàn, thuyền và người hóa trang lông chim | Bảo tàng Lịch sử Quốc gia Việt Nam; công trình khảo cổ về văn hóa Đông Sơn | Ảnh trống đồng trên Commons, kiểm giấy phép từng ảnh | Câu chuyện |
+| 8 | Thành nhà Hồ ghép từ những khối đá nặng hàng chục tấn | Tường thành dựng bằng đá xếp khít, được UNESCO công nhận năm 2011 | Hồ sơ Di sản Thế giới UNESCO, Citadel of the Ho Dynasty | Ảnh Commons có giấy phép CC | Câu chuyện |
+| 9 | Vì sao tháng Hai chỉ có 28 ngày | Dấu vết của lịch La Mã và cải cách năm 46 trước Công nguyên | Royal Museums Greenwich, các bài về lịch | Ảnh lịch cổ trên Commons | Đọc nhanh |
+| 10 | Tháp đồng hồ thiên văn của Tô Tụng năm 1092 | Một tháp đồng hồ chạy bằng nước có cơ cấu thoát rất sớm | Joseph Needham, Heavenly Clockwork | Hình vẽ trong sách Tân nghi tượng pháp yếu trên Commons | Câu chuyện |
 
 ## Bộ não kỳ lạ
 
@@ -337,3 +334,6 @@ Những ý tưởng đã có nguồn chính và hướng hình rõ, nên viết 
 | Những cục vôi trắng trong bê tông La Mã (bài mới) | st-125 | 2026-12-22 |
 | Hai phần ba nơ-ron của bạch tuộc nằm trong tám cánh tay (bài mới) | st-126 | 2026-12-22 |
 | Dưới 800 mét băng Nam Cực có một cái hồ, và nước hồ có sự sống (bài mới) | st-127 | 2026-12-22 |
+| Bản đồ dịch tả của John Snow năm 1854: điều gì thật sự cho thấy ông đúng (bài mới) | st-128 | 2026-12-25 |
+| Cỗ máy Antikythera: đọc một cỗ máy chỉ còn một phần ba (bài mới) | st-129 | 2026-12-25 |
+| Bản tin thời tiết mỗi sáng được tính ra thế nào (bài mới) | st-130 | 2026-12-25 |
