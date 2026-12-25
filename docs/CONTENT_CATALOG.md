@@ -21,9 +21,9 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 127, trong đó 125 bài đạt chuẩn 3.0.
-- Giữ nguyên: 125 bài.
-- Biên tập lại: 2 bài.
+- Bài đã xuất bản: 127, trong đó 127 bài đạt chuẩn 3.0.
+- Giữ nguyên: 127 bài.
+- Biên tập lại: 0 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
 - Cần xác minh: 0 bài.
@@ -57,7 +57,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-013 | Chuối là quả mọng còn dâu tây thì không? Một vụ kiện cà chua, quả chuối dại đầy hạt và thí nghiệm bóc hạt dâu | Nghe vô lý nhưng có thật | Câu chuyện | 1.638 | 6 | 1 | 6 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-014 | Con người thực sự chỉ dùng có 10% bộ não của mình như lời đồn điện ảnh? | Những điều chúng ta hiểu sai | Câu chuyện | 1.531 | 8 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-24). |
 | st-015 | Mùa hè có phải vì Trái Đất tới gần Mặt Trời hơn? Lịch thiên văn năm 2026 nói ngược lại | Những điều chúng ta hiểu sai | Câu chuyện | 1.154 | 5 | 1 | 5 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-016 | Ý thức thực sự là gì và làm sao tín hiệu điện tạo ra cảm giác "tôi đang sống"? | Những câu hỏi chưa có lời giải | Khám phá sâu | 1.037 | 1 | 0 | 2 | Biên tập lại | 1037 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
+| st-016 | Ý thức là gì, và làm sao biết một người còn ý thức khi họ không thể lên tiếng? | Những câu hỏi chưa có lời giải | Khám phá sâu | 3.768 | 10 | 1 | 19 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-017 | Vật chất tối là gì, và vì sao gần một thế kỷ vẫn chưa ai bắt được nó? | Những câu hỏi chưa có lời giải | Khám phá sâu | 3.157 | 10 | 1 | 27 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-018 | Thanh kẹo tan trong túi áo kỹ sư radar: giai thoại lò vi sóng và điều hồ sơ ghi lại | Những phát minh tình cờ | Câu chuyện | 1.928 | 6 | 1 | 9 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-019 | Đĩa nấm mốc của Fleming phải chờ mười hai năm mới thành thuốc | Những phát minh tình cờ | Câu chuyện | 1.876 | 7 | 1 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
@@ -75,7 +75,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-031 | Nếu Mặt Trăng có bầu khí quyển dày như Trái Đất, nó giữ được bao lâu? | Nếu như? | Câu chuyện | 1.921 | 7 | 1 | 12 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-032 | Nếu mọi chiếc đồng hồ trên thế giới chạy sai cùng một lúc? | Nếu như? | Câu chuyện | 2.105 | 6 | 1 | 13 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-033 | Nếu ai cũng nhớ được từng ngày trong đời, chuyện gì sẽ đổi khác? | Nếu như? | Câu chuyện | 2.329 | 6 | 1 | 11 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
-| st-034 | Nếu Internet biến mất hoàn toàn trong một tuần? | Nếu như? | Khám phá sâu | 1.057 | 1 | 0 | 4 | Biên tập lại | 1057 từ, dưới mức 2.500 từ; đã có 1 hình, cần dựng lại mạch kể. |
+| st-034 | Nếu Internet biến mất trong một tuần, thứ gì sẽ hỏng trước tiên? | Nếu như? | Khám phá sâu | 2.628 | 11 | 2 | 10 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-25). |
 | st-035 | Nhảy vào đường hầm xuyên qua tâm Trái Đất, bao lâu sau bạn trồi lên ở đầu bên kia? | Nếu như? | Câu chuyện | 1.968 | 5 | 1 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-23). |
 | st-036 | Chiếc bánh madeleine của Proust và vì sao mùi hương kéo ta về tuổi thơ | Tại sao lại thế? | Câu chuyện | 1.288 | 5 | 1 | 7 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
 | st-037 | Tiếng mưa ru ngủ: điều khoa học đo được và điều còn chưa chắc | Tại sao lại thế? | Đọc nhanh | 684 | 3 | 0 | 4 | Giữ nguyên | Viết lại trong đợt Content Renaissance (2026-12-22). |
