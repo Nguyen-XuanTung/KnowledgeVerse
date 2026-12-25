@@ -1,5 +1,12 @@
 # Nhật ký KnowledgeVerse
 
+## 2026-12-25 | Việt Nam kỳ thú: phát hành production
+- PR #3 merge thành f47ad33 (cây thư mục trùng commit đã kiểm 9bb5b2b). Lần chạy CI đầu trên PR trượt ở content:validate vì ảnh Landsat vịnh Bái Tử Long bị đăng ký hai lần (vn-halong-baitulong-landsat trùng kv-coast-bai-tu-long-2020); 9bb5b2b cho st-144 dùng lại ảnh cũ và bỏ bản trùng.
+- CI đạt trên PR #3 (lượt 51805709664: Playwright 215 đạt, 6 bỏ qua, 1 chập chờn là WebKit lưu ghi chú ngay sau khi tô sáng) và trên f47ad33 (lượt 51806758894: 215 đạt, 6 bỏ qua, 1 chập chờn là Firefox khi axe quét trang chủ); cả hai lỗi chập chờn đã ghi từ trước. Trên máy: content:validate đầy đủ, typecheck, lint, Vitest 87/87, build 2.017 tệp; Playwright toàn bộ 207 đạt, 6 bỏ qua, 9 lỗi khi chạy song song, chạy lại tuần tự cả 9 đạt; lặp pwa-offline và app.spec ba lần trên WebKit và Chromium được 64/66, hai lần trượt là lỗi mở thẻ ngoại tuyến của WebKit đã ghi từ trước.
+- Phát hành: Worker version c1ac179b-fed4-4c53-91d9-380c6b275d10 (tag kv3-f47ad33), kiểm qua địa chỉ xem trước rồi mới nhận lưu lượng; deployment f3e89422-ba3a-42b9-80e4-3017eaa68e89, 100% từ 15:29 UTC. Production đạt 8 trang × 3 cấu hình (desktop Chromium, điện thoại Chromium và WebKit): mã 200, không lỗi trang, không ảnh hỏng, không tràn ngang, có phông và service worker; /api/v1/health trả 200; /version.json báo 152 bài, 17 chuyên mục, 15 tuyển tập.
+- D1 knowledgeverse-db: số dòng từng bảng như nhau trước và sau phát hành; không có migration. Mốc Time Travel trước phát hành đã lấy và giao cho chủ dự án, không ghi vào Git. Rollback: `npx wrangler versions deploy 89eeb5be-ec9e-4343-9b9a-68e673df17c8@100% --name knowledgeverse`.
+- Giới hạn: chuyên mục mới có 10 bài, ít hơn mục tiêu 40 đến 50 của bản yêu cầu; chỉ viết những đề tài đọc được nguồn gốc và có ảnh giấy phép rõ. 5 bài đọc nhanh không có video. Kho ý tưởng docs/VIET_NAM_KY_THU_BACKLOG.md có 110 dòng cho các đợt sau.
+
 ## 2026-12-25 | Việt Nam kỳ thú: kho ý tưởng và tài liệu
 - Thêm docs/VIET_NAM_KY_THU_BACKLOG.md: 110 ý tưởng đã sàng lọc theo bảy nhóm đề tài, mỗi dòng có đầu mối nguồn, gợi ý hình và nhãn đánh giá; kèm danh sách bài đã viết và các đề tài đã thử nhưng tạm dừng, có lý do.
 - Cập nhật số liệu 17 chuyên mục, 152 bài, 15 tuyển tập trong README.md, docs/CONTENT_ARCHITECTURE.md, docs/CONTENT_BACKLOG.md và docs/USER_GUIDE_VI.md.
