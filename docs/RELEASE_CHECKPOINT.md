@@ -57,4 +57,12 @@ Quy tắc viết nằm ở mục 7 của [EDITORIAL_GUIDELINES_VI.md](EDITORIAL_
 
 ## Kiểm thử
 
-Kết quả và các bài chập chờn đã biết ghi trong mục mới nhất của [work.log](../work.log).
+Kết quả kiểm thử, CI và các bài chập chờn đã biết ghi trong hai mục ngày 25/12/2026 của [work.log](../work.log).
+
+## Bản đang chạy trên production
+
+- Địa chỉ: https://knowledgeverse.hanpath.workers.dev/
+- Dựng từ commit 7513917 trên main, tạo khi merge PR #1. Cây thư mục của commit này trùng commit đã kiểm 1703720. CI đạt trên PR #1 và trên chính 7513917. Các commit chỉ sửa tài liệu sau đó không làm đổi bản đang chạy.
+- Worker version 89eeb5be-ec9e-4343-9b9a-68e673df17c8 (tag kv3-7513917), deployment cb855572-e5e1-42fe-9750-404249deb610, nhận 100% lưu lượng từ 10:46 UTC ngày 25/12/2026. Nội dung 90f9e3bb10ec, 142 bài.
+- Worker, binding, migration và schema không đổi so với bản trước. D1 knowledgeverse-db (07bdb632) có số dòng từng bảng như nhau trước và sau phát hành. Mốc Time Travel trước phát hành lưu ngoài Git, ở chỗ chủ dự án giữ các mốc của những lần phát hành trước.
+- Rollback khi có lỗi nghiêm trọng: `npx wrangler versions deploy f3a97b0d-6077-4bee-b813-08af6d9b6a5d@100% --name knowledgeverse` (bản ngày 21/12/2026, commit ee40e219, cùng schema 0002), rồi kiểm `/api/v1/health` và `/version.json`. Không khôi phục D1 vì phát hành này không ghi gì vào D1. Bản cũ có 124 bài, nên 18 bài mới sẽ hiện "Không tìm thấy câu chuyện". Không có thay đổi lược đồ, nên dấu trang và ghi chú trên máy người đọc vẫn ở nguyên chỗ.
