@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('KnowledgeVerse 2.0 Curiosity Magazine Experience', () => {
-  test('navigates Today, 16 Categories, Anthologies, Story Reader themes/Aa/highlights/audio, and accent-insensitive Search', async ({ page }) => {
+  test('navigates Today, 17 Categories, Anthologies, Story Reader themes/Aa/highlights/audio, and accent-insensitive Search', async ({ page }) => {
     const consoleErrors: string[] = [];
     page.on('console', (msg) => {
       if (msg.type() === 'error') consoleErrors.push(msg.text());
@@ -22,10 +22,10 @@ test.describe('KnowledgeVerse 2.0 Curiosity Magazine Experience', () => {
     await surpriseBtn.click();
     await page.waitForLoadState('networkidle');
 
-    // 2. Explore 16 categories & open Category page
+    // 2. Explore 17 categories & open Category page
     await page.goto('/explore', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1, name: /16 chuyên mục/i })).toBeVisible();
-    await expect(page.locator('.category-tile')).toHaveCount(16);
+    await expect(page.getByRole('heading', { level: 1, name: /17 chuyên mục/i })).toBeVisible();
+    await expect(page.locator('.category-tile')).toHaveCount(17);
 
     await page.goto('/category/neu-nhu', { waitUntil: 'networkidle' });
     await expect(page.getByRole('heading', { name: /Nếu như\?/i })).toBeVisible();
@@ -82,7 +82,7 @@ test.describe('KnowledgeVerse 2.0 Curiosity Magazine Experience', () => {
 
     // 4. Anthologies & Detail chapter navigation
     await page.goto('/anthologies', { waitUntil: 'networkidle' });
-    await expect(page.locator('.anthology-card')).toHaveCount(14);
+    await expect(page.locator('.anthology-card')).toHaveCount(15);
     await page.locator('.anthology-card').first().click();
     await expect(page.getByRole('button', { name: /Nghe cả tuyển tập/i })).toBeVisible();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));

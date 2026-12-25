@@ -36,7 +36,7 @@ test('keeps filter choices in browser history and gives empty results a recovery
   await page.goto('/explore');
   const filterToggle = page.getByRole('button', { name: /^Lọc bài viết/ });
   await expect(filterToggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('.category-tile')).toHaveCount(16);
+  await expect(page.locator('.category-tile')).toHaveCount(17);
   await filterToggle.click();
 
   const format = page.getByRole('button', { name: 'Đọc nhanh', exact: true });
@@ -56,7 +56,7 @@ test('keeps filter choices in browser history and gives empty results a recovery
   await expect(page).toHaveURL(/\/explore$/);
   await expect(filterToggle).toBeFocused();
   await expect(page.getByRole('region', { name: 'Bài viết phù hợp' })).toHaveCount(0);
-  await expect(page.locator('.category-tile')).toHaveCount(16);
+  await expect(page.locator('.category-tile')).toHaveCount(17);
 });
 
 test.describe('when the article index cannot be loaded', () => {
@@ -72,7 +72,7 @@ test.describe('when the article index cannot be loaded', () => {
     await expect(page.getByRole('alert')).toHaveText('Chưa tải được mục lục bài viết.');
     unavailable = false;
     await page.getByRole('button', { name: 'Thử lại' }).click();
-    await expect(page.locator('.category-tile')).toHaveCount(16);
+    await expect(page.locator('.category-tile')).toHaveCount(17);
   });
 });
 

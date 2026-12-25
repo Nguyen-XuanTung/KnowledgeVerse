@@ -3,6 +3,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
   AnthologyV2Schema,
+  CategoryIdV2Schema,
   CategoryV2Schema,
   StoryV2Schema,
   type AnthologyV2,
@@ -154,8 +155,8 @@ function main() {
   const corpus = loadCorpus();
 
   // 1. Categories validation
-  if (categories.length !== 16) {
-    errors.push(`[categories] Expected exactly 16 categories, got ${categories.length}`);
+  if (categories.length !== CategoryIdV2Schema.options.length) {
+    errors.push(`[categories] Expected exactly ${CategoryIdV2Schema.options.length} categories, got ${categories.length}`);
   }
   const catIds = new Set<string>();
   for (const cat of categories) {
