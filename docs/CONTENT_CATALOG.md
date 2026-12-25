@@ -21,8 +21,8 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 142, trong đó 142 bài đạt chuẩn 3.0.
-- Giữ nguyên: 142 bài.
+- Bài đã xuất bản: 147, trong đó 147 bài đạt chuẩn 3.0.
+- Giữ nguyên: 147 bài.
 - Biên tập lại: 0 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
@@ -184,3 +184,8 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-140 | Năm 1800, Humboldt tả lươn điện lao vào đánh ngựa. Hơn 200 năm sau, người ta mới thấy lươn thật sự làm vậy | Những sinh vật kỳ lạ | Câu chuyện | 1.209 | 6 | 1 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-141 | Sau ca mổ năm 1953, H.M. quên điều mới ngay khi chúng xảy ra, nhưng vẫn giỏi dần một kỹ năng ông không nhớ đã học | Bộ não kỳ lạ | Câu chuyện | 1.262 | 6 | 1 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-142 | Mùa hè năm 1816 lạnh và mưa đến mức châu Âu mất mùa. Trước đó hơn một năm, một ngọn núi lửa ở Indonesia đã nổ | Thế giới đã từng | Câu chuyện | 1.067 | 7 | 1 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-143 | Cái hang thở ra sương | Việt Nam kỳ thú | Câu chuyện | 1.544 | 9 | 1 | 2 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-144 | Biển đến sau núi | Việt Nam kỳ thú | Câu chuyện | 1.223 | 9 | 1 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-145 | Cặp sừng trên vách nhà thợ săn | Việt Nam kỳ thú | Câu chuyện | 1.279 | 9 | 1 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-146 | Loài rùa không còn con cái | Việt Nam kỳ thú | Câu chuyện | 1.071 | 8 | 1 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-147 | Ai đã sấy khô gió Lào? | Việt Nam kỳ thú | Đọc nhanh | 593 | 4 | 1 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |

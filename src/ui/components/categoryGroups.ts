@@ -7,8 +7,14 @@ interface CategoryGroup {
   categoryIds: readonly CategoryIdV2[];
 }
 
-/** Four shelves for sixteen categories. Display order only; content keeps its own order field. */
+/** Display order only; content keeps its own order field. */
 const CATEGORY_GROUPS: readonly CategoryGroup[] = [
+  {
+    id: 'dat-nuoc-minh',
+    title: 'Đất nước mình',
+    note: 'Hang động, sinh vật, cổ vật và tiếng nói ngay quanh ta.',
+    categoryIds: ['viet-nam-ky-thu'],
+  },
   {
     id: 'cau-hoi',
     title: 'Bắt đầu từ một câu hỏi',

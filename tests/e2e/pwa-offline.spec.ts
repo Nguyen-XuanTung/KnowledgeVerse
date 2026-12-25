@@ -107,7 +107,7 @@ test('cold-starts the installed shell and opens a verified story pack with image
     await page.close();
     const cold = await context.newPage();
     await cold.goto(`${origin}/explore`);
-    await expect(cold.locator('.category-tile')).toHaveCount(16);
+    await expect(cold.locator('.category-tile')).toHaveCount(17);
     await cold.goto(origin + story);
     await expect(cold.getByText('Bài này chưa có trên thiết bị.', { exact: false })).toBeVisible();
 

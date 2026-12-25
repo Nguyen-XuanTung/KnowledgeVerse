@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const CategoryIdV2Schema = z.enum([
+export const CATEGORY_IDS_V2 = [
   'neu-nhu',
   'tai-sao-lai-the',
   'the-gioi-van-hanh',
@@ -17,11 +17,14 @@ export const CategoryIdV2Schema = z.enum([
   'sinh-vat-ky-la',
   'vu-tru-ton-tai',
   'binh-thuong-la-thuong',
-]);
+  'viet-nam-ky-thu',
+] as const;
+
+export const CategoryIdV2Schema = z.enum(CATEGORY_IDS_V2);
 
 export const CategoryV2Schema = z.object({
   id: CategoryIdV2Schema,
-  order: z.number().int().min(1).max(16),
+  order: z.number().int().min(1).max(CATEGORY_IDS_V2.length),
   slug: z.string().min(3),
   title: z.string().min(3),
   shortLabel: z.string().min(2),

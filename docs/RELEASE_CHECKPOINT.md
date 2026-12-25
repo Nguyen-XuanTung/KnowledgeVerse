@@ -2,6 +2,16 @@
 
 Trạng thái của kho nội dung ngày 25/12/2026, khi đợt Content Renaissance khép lại. Đọc tệp này trước khi làm tiếp, khỏi phải quét lại cả repo. Thông tin bản đang chạy trên production nằm ở mục cuối.
 
+## Đợt Việt Nam kỳ thú (đang làm)
+
+Nhánh `feature/knowledgeverse-viet-nam-ky-thu`, tách từ origin/main 0120d08. Chuyên mục thứ 17 `viet-nam-ky-thu` (màu vải #5C1A12, kệ "Đất nước mình" trên trang Khám phá). Số chuyên mục giờ lấy từ `CATEGORY_IDS_V2` trong `src/domain/schemas/storyV2.ts`, không còn ghi cứng 16.
+
+- Bài: `content/v2/stories/batch-10-viet-nam-ky-thu.json`, bắt đầu từ st-143. Nhóm 1 (st-143 tới st-147): Sơn Đoòng, Hạ Long, sao la, rùa Hồ Gươm, gió Lào.
+- Ảnh: thông số ở `scripts/data/vietnam-media.json`, hồ sơ ở `content/registries/assets/vietnam-photos.json`. Luôn chạy `npx tsx scripts/fetch-commons-media.ts scripts/data/vietnam-media.json content/registries/assets/vietnam-photos.json` với cả tệp thông số.
+- Sơ đồ: mã sinh ở `scripts/diagram-sources/vietnam/`, chú thích và cơ sở số liệu ở `scripts/data/vietnam-diagrams.json`, đăng ký bằng `scripts/register-diagrams.ts`.
+- Video: `scripts/data/vietnam-videos.json`, bản đã kiểm ở `content/registries/videos/vietnam-videos.json`.
+- Nguồn không truy cập được bằng công cụ tự động: UNESCO, AMS Glossary, WWF.org, Nature (lỗi 503), USF Digital Commons (PDF trả 403). NCBI E-utilities chặn; dùng Europe PMC.
+
 ## Trạng thái nội dung
 
 - 142 bài đã xuất bản trong `content/v2/stories/` (10 tệp batch). Trong đợt này có 104 bài viết lại và 18 bài viết mới (st-125 tới st-142). 20 bài còn lại giữ nguyên vì đã đạt.

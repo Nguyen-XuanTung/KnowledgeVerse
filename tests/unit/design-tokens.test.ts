@@ -19,7 +19,7 @@ describe('design tokens', () => {
     expect([...new Set(unknown)]).toEqual([]);
   });
 
-  it('gives each of the sixteen categories its own cloth', () => {
+  it('gives each category its own cloth', () => {
     const { categories } = JSON.parse(readFileSync('public/content/v2/index.json', 'utf8')) as { categories: Array<{ id: string }> };
     const cloths = new Map([...everything.matchAll(/\[data-tone='([\w-]+)'\]\s*\{\s*--cloth-base:\s*(#[0-9A-F]{6})/gi)].map((match) => [match[1], match[2]]));
     expect([...cloths.keys()].sort()).toEqual(categories.map((category) => category.id).sort());

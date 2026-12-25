@@ -107,7 +107,7 @@ test('keeps every letter of a fast typist and lets Back restore the earlier sear
   const box = page.getByLabel('Nhập từ khóa tìm kiếm');
   await expect(box).toHaveValue('pompeii');
   await page.getByRole('link', { name: 'Khám phá' }).filter({ visible: true }).first().click();
-  await expect(page.locator('.category-tile')).toHaveCount(16);
+  await expect(page.locator('.category-tile')).toHaveCount(17);
   await page.goBack();
   await expect(box).toHaveValue('pompeii');
   await box.fill('');
@@ -119,7 +119,7 @@ test('keeps every letter of a fast typist and lets Back restore the earlier sear
 
 test('searches from the keyboard: slash, arrows, Escape', async ({ page }) => {
   await page.goto('/explore');
-  await expect(page.locator('.category-tile')).toHaveCount(16);
+  await expect(page.locator('.category-tile')).toHaveCount(17);
   await page.keyboard.press('/');
   const box = page.getByLabel('Nhập từ khóa tìm kiếm');
   await expect(box).toBeFocused();
@@ -188,7 +188,7 @@ test('opens lists even when the browser never answers about local storage', asyn
   await page.goto('/');
   await expect(page.locator('.magazine-hero-cover')).toBeVisible();
   await page.goto('/explore');
-  await expect(page.locator('.category-tile')).toHaveCount(16);
+  await expect(page.locator('.category-tile')).toHaveCount(17);
 });
 
 for (const route of ['/lesson/les-02-01', '/what-if/neu-toan-nhan-loai-cung-nhay-mot-luc']) {
