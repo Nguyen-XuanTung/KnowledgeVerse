@@ -59,3 +59,31 @@ export function shelveCategories(categories: readonly CategoryV2[]): ShelvedGrou
   groups.at(-1)?.categories.push(...byId.values());
   return groups.filter((group) => group.categories.length > 0);
 }
+
+export interface StoryShelf<T> {
+  id: string;
+  title: string;
+  stories: T[];
+}
+
+/**
+ * Splits a category's stories onto its editor-made themes, in the order the themes list them.
+ * A story no theme names still shows, on a last shelf, so nothing published ever disappears.
+ */
+export function shelveStories<T extends { id: string }>(
+  themes: NonNullable<CategoryV2['themes']>,
+  stories: readonly T[],
+): StoryShelf<T>[] {
+  const byId = new Map(stories.map((story) => [story.id, story]));
+  const shelves = themes.map((theme) => ({
+    id: theme.id,
+    title: theme.title,
+    stories: theme.storyIds.flatMap((id) => {
+      const story = byId.get(id);
+      byId.delete(id);
+      return story ? [story] : [];
+    }),
+  }));
+  if (byId.size > 0) shelves.push({ id: 'cac-bai-khac', title: 'Các bài khác', stories: [...byId.values()] });
+  return shelves.filter((shelf) => shelf.stories.length > 0);
+}

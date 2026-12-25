@@ -187,7 +187,7 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-143 | Cái hang thở ra sương | Việt Nam kỳ thú | Câu chuyện | 1.544 | 9 | 1 | 2 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-144 | Biển đến sau núi | Việt Nam kỳ thú | Câu chuyện | 1.223 | 9 | 1 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-145 | Cặp sừng trên vách nhà thợ săn | Việt Nam kỳ thú | Câu chuyện | 1.279 | 9 | 1 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
-| st-146 | Loài rùa không còn con cái | Việt Nam kỳ thú | Câu chuyện | 1.071 | 8 | 1 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-146 | Đi tìm những con rùa Hồ Gươm cuối cùng | Việt Nam kỳ thú | Câu chuyện | 1.179 | 8 | 1 | 6 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-147 | Ai đã sấy khô gió Lào? | Việt Nam kỳ thú | Đọc nhanh | 593 | 4 | 1 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-148 | Đá cũng biết nứt thành cột | Việt Nam kỳ thú | Đọc nhanh | 588 | 5 | 0 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-149 | Ông bác sĩ tàu biển ở lại Nha Trang | Việt Nam kỳ thú | Đọc nhanh | 524 | 4 | 0 | 2 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |

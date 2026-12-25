@@ -15,7 +15,7 @@ Nhánh `feature/knowledgeverse-viet-nam-ky-thu`, tách từ origin/main 0120d08,
 - Sơ đồ: mã sinh ở `scripts/diagram-sources/vietnam/`, chú thích và cơ sở số liệu ở `scripts/data/vietnam-diagrams.json`, đăng ký bằng `scripts/register-diagrams.ts`.
 - Video: `scripts/data/vietnam-videos.json`, bản đã kiểm ở `content/registries/videos/vietnam-videos.json`.
 - Nguồn không truy cập được bằng công cụ tự động: UNESCO, AMS Glossary, WWF.org, Nature (lỗi 503), USF Digital Commons (PDF trả 403), AmphibiaWeb (trang kiểm tra người dùng). NCBI E-utilities chặn; dùng Europe PMC.
-- Tổng kết: 10 bài (st-143 tới st-152, 5 bài dạng câu chuyện và 5 bài đọc nhanh), 57 ảnh mới (28 CC BY-SA, 17 CC BY, 12 phạm vi công cộng, không có ảnh AI) cùng một ảnh NASA dùng lại từ kho Renaissance, 10 sơ đồ có mã sinh, 5 video. Kho ý tưởng riêng: [VIET_NAM_KY_THU_BACKLOG.md](VIET_NAM_KY_THU_BACKLOG.md), 110 ý tưởng.
+- Tổng kết: 10 bài (st-143 tới st-152: 4 bài dạng câu chuyện là st-143 tới st-146 và 6 bài đọc nhanh là st-147 tới st-152; bản ghi đầu tiên ghi nhầm 5 và 5, sửa ngày 26/12/2026), 57 ảnh mới (28 CC BY-SA, 17 CC BY, 12 phạm vi công cộng, không có ảnh AI) cùng một ảnh NASA dùng lại từ kho Renaissance, 10 sơ đồ có mã sinh, 5 video. Kho ý tưởng riêng: [VIET_NAM_KY_THU_BACKLOG.md](VIET_NAM_KY_THU_BACKLOG.md), 110 ý tưởng.
 - Bài học của đợt: chạy `npm run content:validate` đầy đủ trước khi push, vì `validate-v2.ts` chạy riêng không bắt ảnh trùng `perceptualHash` (CI trên PR #3 trượt lần đầu vì ảnh Landsat vịnh Bái Tử Long bị đăng ký hai lần). Khi Commons trả lỗi 429, `fetch-commons-media.ts` bỏ bản ghi đó khỏi registry; tải riêng ảnh ấy vào một registry tạm rồi gộp tay.
 
 ## Trạng thái nội dung

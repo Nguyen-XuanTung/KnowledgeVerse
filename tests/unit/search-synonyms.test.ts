@@ -19,6 +19,18 @@ describe('search synonyms', () => {
     expect(expandQueryWithSynonyms('ADN là gì?')).toContain('dna');
   });
 
+  it('finds a Vietnamese place or species by its other names, with or without diacritics', () => {
+    const index = new KnowledgeSearchIndex([
+      doc('turtle', 'Con rùa của hồ Hoàn Kiếm'), doc('saola', 'Cặp sừng trên vách nhà thợ săn', 'sao la vu quang'),
+      doc('quan-ho', 'Hát đối đáp giữa hai làng', 'bac ninh'), doc('other', 'Vì sao nắp cống tròn'),
+    ]);
+    expect(index.search('Hồ Gươm')[0]?.doc.id).toBe('turtle');
+    expect(index.search('ho guom')[0]?.doc.id).toBe('turtle');
+    expect(index.search('saola')[0]?.doc.id).toBe('saola');
+    expect(index.search('Pseudoryx')[0]?.doc.id).toBe('saola');
+    expect(index.search('Kinh Bắc')[0]?.doc.id).toBe('quan-ho');
+  });
+
   it('returns nothing for a word no document contains', () => {
     const index = new KnowledgeSearchIndex([doc('a', 'Trí tuệ nhân tạo làm được gì', 'machine learning'), doc('b', 'Hố đen')]);
     expect(index.search('zzkhongcobainao')).toEqual([]);

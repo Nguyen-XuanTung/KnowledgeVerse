@@ -194,3 +194,40 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Themes: a large category split into editor-made shelves. */
+.themeNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.4rem;
+  margin-block: -0.75rem -0.5rem;
+  font-size: var(--text-small);
+}
+
+.themeNav a {
+  color: var(--ink-secondary);
+  text-underline-offset: 0.2em;
+}
+
+.themeNav span {
+  color: var(--ink-muted);
+}
+
+.themeShelf {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  scroll-margin-top: calc(var(--sticky-top) + 1rem);
+}
+
+.themeGrid {
+  display: grid;
+  gap: 0 clamp(1.75rem, 4cqw, 3.5rem);
+  min-width: 0;
+}
+
+@container app (min-width: 48em) {
+  .themeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

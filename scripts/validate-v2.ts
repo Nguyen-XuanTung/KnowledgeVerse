@@ -442,6 +442,28 @@ function main() {
     }
   }
 
+  // 5b. Category themes: every published story of a themed category sits on exactly one theme.
+  for (const cat of categories) {
+    if (!cat.themes) continue;
+    const own = new Set(stories.filter((s) => s.categoryId === cat.id && s.editorialStatus === 'published').map((s) => s.id));
+    const placed = new Map<string, string>();
+    const themeIds = new Set<string>();
+    for (const theme of cat.themes) {
+      if (themeIds.has(theme.id)) errors.push(`[category:${cat.id}] Duplicate theme id ${theme.id}`);
+      themeIds.add(theme.id);
+      checkTextAntiSlop(`category:${cat.id}.theme.${theme.id}`, theme.title, errors);
+      for (const sid of theme.storyIds) {
+        if (!own.has(sid)) errors.push(`[category:${cat.id}] Theme ${theme.id} lists ${sid}, which is not a published story of this category`);
+        const earlier = placed.get(sid);
+        if (earlier) errors.push(`[category:${cat.id}] ${sid} sits on both ${earlier} and ${theme.id}`);
+        placed.set(sid, theme.id);
+      }
+    }
+    for (const sid of own) {
+      if (!placed.has(sid)) errors.push(`[category:${cat.id}] ${sid} is not on any theme`);
+    }
+  }
+
   // 6. Check docs/*.md anti-slop
   const docsDir = path.join(ROOT_DIR, 'docs');
   if (fs.existsSync(docsDir)) {

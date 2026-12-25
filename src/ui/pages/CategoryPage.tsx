@@ -9,7 +9,7 @@ import { CoverImage } from '../components/CoverImage.tsx';
 import { PageError, PageLoading } from '../components/PageState.tsx';
 import { ReadingStatusBadge } from '../components/ReadingStatusBadge.tsx';
 import { StoryCard } from '../components/StoryCard.tsx';
-import { shelveCategories } from '../components/categoryGroups.ts';
+import { shelveCategories, shelveStories } from '../components/categoryGroups.ts';
 import { formatLabelVi } from '../components/storyLabels.ts';
 import { usePageTitle } from '../utils/usePageTitle.ts';
 import { useReadingProgress } from '../utils/useReadingProgress.ts';
@@ -92,6 +92,11 @@ export function CategoryPage() {
   // The larger group takes the wide column.
   const [main, side] = longReads.length >= quickReads.length ? [longReads, quickReads] : [quickReads, longReads];
 
+  // A large category with editor-made themes shows them as shelves, each story with its cover.
+  const themed = format === 'all' && category.themes?.length
+    ? shelveStories(category.themes, stories.filter((story) => story !== opener))
+    : null;
+
   const anthologyIds = new Set(stories.flatMap((story) => story.anthologyIds));
   const anthologies = index.anthologies.filter((anthology) => anthologyIds.has(anthology.id));
   const shelf = shelveCategories(index.categories).flatMap((group) => group.categories);
@@ -146,6 +151,37 @@ export function CategoryPage() {
         </article>
       )}
 
+      {themed && (
+        <>
+          <nav className={styles.themeNav} aria-label="Các nhóm chủ đề">
+            {themed.map((shelf) => (
+              <a key={shelf.id} href={`#chu-de-${shelf.id}`}>
+                {shelf.title} <span>{shelf.stories.length}</span>
+              </a>
+            ))}
+          </nav>
+          {themed.map((shelf) => (
+            <section key={shelf.id} id={`chu-de-${shelf.id}`} className={styles.themeShelf} aria-labelledby={`chu-de-${shelf.id}-title`}>
+              <h2 className="section-title" id={`chu-de-${shelf.id}-title`}>{shelf.title}</h2>
+              <div className={styles.themeGrid}>
+                {shelf.stories.map((story) => (
+                  <StoryCard
+                    key={story.id}
+                    story={story}
+                    progress={progressById.get(story.id)}
+                    showDek={false}
+                    onListen={(id) => void handleListenStory(id)}
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+        </>
+      )}
+
+      {themed ? (
+        anthologies.length > 0 && <AnthologyList anthologies={anthologies} />
+      ) : (
       <div className={styles.body}>
         {main.length > 0 && (
           <section className={styles.section} aria-labelledby="category-main">
@@ -176,26 +212,10 @@ export function CategoryPage() {
             </section>
           )}
 
-          {anthologies.length > 0 && (
-            <section className={styles.section} aria-labelledby="category-books">
-              <h2 className="section-title" id="category-books">Trong tuyển tập</h2>
-              <ul className={styles.books}>
-                {anthologies.map((anthology) => (
-                  <li key={anthology.id}>
-                    <Link to={`/anthology/${anthology.slug}`}>
-                      <AnthologyCover book={anthology} />
-                      <div>
-                        <strong>{anthology.title}</strong>
-                        <span>{anthology.storyIds.length} chương, {anthology.estimatedMinutes} phút</span>
-                      </div>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          {anthologies.length > 0 && <AnthologyList anthologies={anthologies} />}
         </div>
       </div>
+      )}
 
       {previous && next && (
         <nav className={styles.neighbours} aria-label="Chuyên mục bên cạnh">
@@ -204,6 +224,27 @@ export function CategoryPage() {
         </nav>
       )}
     </div>
+  );
+}
+
+function AnthologyList({ anthologies }: { anthologies: V2IndexBundle['anthologies'] }) {
+  return (
+    <section className={styles.section} aria-labelledby="category-books">
+      <h2 className="section-title" id="category-books">Trong tuyển tập</h2>
+      <ul className={styles.books}>
+        {anthologies.map((anthology) => (
+          <li key={anthology.id}>
+            <Link to={`/anthology/${anthology.slug}`}>
+              <AnthologyCover book={anthology} />
+              <div>
+                <strong>{anthology.title}</strong>
+                <span>{anthology.storyIds.length} chương, {anthology.estimatedMinutes} phút</span>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
