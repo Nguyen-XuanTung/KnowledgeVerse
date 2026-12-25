@@ -21,8 +21,8 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 150, trong đó 150 bài đạt chuẩn 3.0.
-- Giữ nguyên: 150 bài.
+- Bài đã xuất bản: 152, trong đó 152 bài đạt chuẩn 3.0.
+- Giữ nguyên: 152 bài.
 - Biên tập lại: 0 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
@@ -192,3 +192,5 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-148 | Đá cũng biết nứt thành cột | Việt Nam kỳ thú | Đọc nhanh | 588 | 5 | 0 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-149 | Ông bác sĩ tàu biển ở lại Nha Trang | Việt Nam kỳ thú | Đọc nhanh | 524 | 4 | 0 | 2 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-150 | Hàng cọc dưới ruộng lúa | Việt Nam kỳ thú | Đọc nhanh | 535 | 5 | 0 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-151 | Ngọn đồi do người đắp | Việt Nam kỳ thú | Đọc nhanh | 883 | 6 | 0 | 2 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-152 | Chuyến tàu Đà Lạt giờ chạy trên dãy Alps | Việt Nam kỳ thú | Đọc nhanh | 652 | 7 | 0 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
