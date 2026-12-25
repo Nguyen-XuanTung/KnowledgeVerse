@@ -66,3 +66,71 @@ Trước khi gắn `editorialStatus: "published"`, bài viết phải đạt t�
 8. Có đoạn nào dài dòng, máy móc hoặc lặp lại không?
 9. Bài này có khác biệt rõ ràng với các bài khác không?
 10. Nếu đây là một chương sách khoa học phổ thông, nó có đáng để đọc tiếp không?
+
+## 7. Cách làm một đợt viết lại và viết mới (từ tháng 12 năm 2026)
+
+Mục này ghi lại cách đợt Content Renaissance đang làm, để người viết sau làm tiếp được mà không phải đoán. Danh mục bài và nhãn kiểm duyệt nằm ở [CONTENT_CATALOG.md](CONTENT_CATALOG.md); ý tưởng chờ viết nằm ở [CONTENT_BACKLOG.md](CONTENT_BACKLOG.md).
+
+### Giọng văn
+
+- Mở ở chỗ câu hỏi của người đọc bắt đầu: một cảnh có thật, một con số lạ, một đồ vật quen. Định nghĩa để sau, khi người đọc đã cần nó.
+- Không mở bằng "Hãy tưởng tượng..." và không dựng câu theo khuôn "không chỉ... mà còn". Các câu mở sáo khác đã có trong `BANNED_CLICHES` của `scripts/validate-v2.ts`.
+- Giải thích thuật ngữ ngay chỗ nó xuất hiện lần đầu. Đổi con số sang thứ hình dung được: số bể bơi, số ngày, chiều dài một sân bóng.
+- Câu dài ngắn xen nhau. Trên điện thoại, một đoạn quá năm câu đã thành bức tường chữ.
+- Không bịa lời thoại hay tâm trạng của nhân vật lịch sử. Lời trích phải có nguồn và ghi rõ là trích nguyên văn hay diễn ý.
+
+### Nguồn và mức chắc chắn
+
+- Đọc bản gốc: trang của cơ quan khoa học, bài báo, tài liệu khoa học của giải Nobel, văn bản lưu trữ. Wikipedia chỉ dùng để định hướng, không đưa vào `sources`.
+- Mỗi nguồn có `claimNote` nói rõ nguồn đó đỡ cho câu nào trong bài.
+- Câu văn phải cho người đọc biết mình đang đọc loại gì: số đo, kết quả của một nghiên cứu, ước tính, giả thuyết, mô hình, kịch bản hay điều chưa ai biết.
+- Khi các nguồn lệch nhau, viết theo bản gốc hoặc chọn cách nói không vượt quá điều chắc chắn. Ví dụ: sách và trang tham khảo ghi 25 nước dự Hội nghị Kinh tuyến 1884, biên bản liệt kê 26 phái đoàn, nên st-009 viết "hơn hai chục quốc gia".
+- Giai thoại nổi tiếng mà giới nghiên cứu còn tranh cãi thì kể như giai thoại và nói chỗ tranh cãi.
+- Bài về bức xạ, hóa chất, thí nghiệm nguy hiểm hay sức khỏe không hướng dẫn người đọc làm theo và không kết luận "an toàn" khi nguồn không nói vậy.
+- Bài "Nếu như" ghi giả định ở `whatIfAssumptions` và tách phép ước tính khỏi số đo.
+
+### Hình ảnh
+
+- Giấy phép đọc từ trang của chính tệp ảnh, không suy ra từ tên kho. `scripts/fetch-commons-media.ts` lấy giấy phép, tác giả và nguồn của từng tệp trên Wikimedia Commons, từ chối giấy phép không phù hợp, nén JPEG về khổ rộng 1.200 điểm ảnh.
+- Khi trường tác giả trên Commons chỉ là tên tài khoản người tải lên còn nguồn ghi một tổ chức, đặt `creator` trong spec để credit đúng người làm ra ảnh.
+- Với tệp video trên Commons, công cụ chỉ lấy ảnh tĩnh poster và ghi việc đó vào `modificationInfo`.
+- Ảnh do AI tạo không được đưa vào như ảnh chụp, hiện vật khảo cổ hay bằng chứng khoa học. Tranh vẽ minh họa của NASA, ESO hay bảo tàng phải được chú thích là tranh vẽ.
+- Sơ đồ tự vẽ dùng SVG rộng 760, nền `#FAF9F6`, phông Be Vietnam Pro, màu nhấn `#0F4C5C`. Mỗi con số trên sơ đồ phải có trong nguồn của bài, và trường `basis` trong `scripts/data/renaissance-diagrams.json` ghi số liệu lấy từ đâu. Render ra ảnh và xem lại để chắc nhãn không đè lên nhau.
+- Chú thích nói cho người đọc biết họ đang nhìn gì và nhìn vào đâu. Credit hiển thị lấy từ registry, không gõ tay vào chú thích.
+
+### Công cụ
+
+| Việc | Lệnh |
+|---|---|
+| Tải ảnh Commons, kiểm giấy phép, ghi registry | `npx tsx scripts/fetch-commons-media.ts scripts/data/renaissance-media.json content/registries/assets/renaissance-photos.json` |
+| Đăng ký sơ đồ SVG trong `public/media/diagrams/` | `npx tsx scripts/register-diagrams.ts scripts/data/renaissance-diagrams.json content/registries/assets/renaissance-diagrams.json` |
+| Đăng ký video đã kiểm | `npx tsx scripts/register-videos.ts scripts/data/renaissance-videos.json content/registries/videos/renaissance-videos.json` |
+| Đưa bài viết lại về đúng tệp đợt cũ, hoặc thêm bài mới vào tệp đợt mới | `npx tsx scripts/upsert-stories.ts batch-08-renaissance-01.json <bài.mjs>` |
+| Sinh lại danh mục bài và nhãn kiểm duyệt | `npx tsx scripts/build-story-catalog.ts` |
+| Sinh lại bìa sau khi đổi ảnh đầu bài | `npx tsx scripts/build-cover-variants.ts`, rồi `npm run build` |
+
+`upsert-stories.ts` từ chối đổi slug của bài đã có, giữ `anthologyIds`, tính lại `wordCount` và `readingMinutes`.
+
+### Vòng làm một đợt
+
+1. Chọn đề tài trong CONTENT_BACKLOG.md, hoặc bài mang nhãn "Viết lại toàn diện" trong CONTENT_CATALOG.md.
+2. Đọc nguồn gốc, chép số liệu kèm chỗ trích.
+3. Viết. Khi viết lại, giữ nguyên ID, slug và chuyên mục.
+4. Soát lại từng câu có số, tên người và năm với nguồn.
+5. Tìm ảnh, kiểm giấy phép, vẽ sơ đồ nếu cần.
+6. Cập nhật `relatedStoryIds` theo hiện tượng, không theo chuyên mục; tăng `version`.
+7. Chạy `npm run reports`, `npm run content:validate`, `npm run build`, rồi mở bài trên bản preview ở cả ba giao diện Sáng, Giấy, Tối, trên máy tính lẫn điện thoại.
+8. Sửa những gì thấy, chạy lại `build-story-catalog.ts`, rồi commit.
+
+### Nhãn kiểm duyệt
+
+Mỗi bài trong CONTENT_CATALOG.md mang một nhãn. Nhãn do người biên tập đặt nằm trong `content/v2/audit/story-editorial-flags.json`, kèm ghi chú lý do. Bài không có ghi chú thì nhãn được suy từ số đo (số từ, số hình, nguồn chung chung) và chỉ là gợi ý thứ tự làm.
+
+| Nhãn | Nghĩa |
+|---|---|
+| Giữ nguyên | Đã viết lại trong đợt này, hoặc là bài mẫu 3.0 chưa phát hiện lỗi. |
+| Biên tập lại | Nội dung dùng được, cần gọt văn, thêm hình hoặc thay nguồn chung chung. |
+| Viết lại toàn diện | Quá ngắn, thiếu hình hoặc đọc như sách giáo khoa; viết lại từ nguồn gốc. |
+| Bổ sung hình ảnh và nguồn | Văn ổn nhưng chưa có hình hay nguồn cụ thể. |
+| Cần xác minh | Có câu sai, phóng đại, giai thoại bị tranh cãi hoặc số liệu dễ lỗi thời. |
+| Trùng lặp hoặc giá trị thấp | Trùng phần lớn với bài khác; nên gộp hoặc đổi góc, không xóa khi chưa có quyết định. |

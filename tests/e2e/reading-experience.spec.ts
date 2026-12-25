@@ -3,6 +3,15 @@ import { expect, test, type Page } from '@playwright/test';
 
 const LONG_STORY = '/story/chuyen-lan-xuong-day-vuc-mariana';
 
+/**
+ * Lets finite entrance animations end, so axe measures the colours a reader sees at rest.
+ * The surprise card on / fades in over 240 ms; a scan in that window reads a half-transparent
+ * frame, and on the lightest cloth (Tương lai) that frame falls below 4.5:1.
+ */
+const settleAnimations = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations()
+  .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+  .map((animation) => animation.finished.catch(() => undefined))));
+
 const scrollY = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
 const horizontalOverflow = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -225,6 +234,7 @@ test.describe('across the main pages', () => {
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         await expect(page.locator('.page-loading')).toHaveCount(0);
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+        await settleAnimations(page);
         const { violations } = await new AxeBuilder({ page }).exclude('iframe').analyze();
         expect(violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`), route).toEqual([]);
       });

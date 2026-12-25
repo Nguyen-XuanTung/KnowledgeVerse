@@ -188,7 +188,7 @@ function main() {
     md.push('');
   }
 
-  const catalogPath = path.join(rootDir, 'docs', 'CONTENT_CATALOG.md');
+  const catalogPath = path.join(rootDir, 'docs', 'TOPIC_BACKLOG_INDEX.md');
   fs.writeFileSync(catalogPath, md.join('\n'), 'utf8');
 
   console.log(`Built topic backlog: ${allItems.length} unique topics (${duplicatesRemoved.length} duplicates removed).`);

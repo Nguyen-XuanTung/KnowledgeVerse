@@ -88,3 +88,8 @@ export const LICENSE_LABELS_VI: Record<string, string> = {
   cc_by: 'CC BY',
   cc_by_sa: 'CC BY-SA',
 };
+
+/** Many attributions already name the licence; the figure credit then leaves out its own label. */
+export function attributionNamesLicense(attribution: string): boolean {
+  return /\bCC(?:0|\b)|public domain/i.test(attribution);
+}

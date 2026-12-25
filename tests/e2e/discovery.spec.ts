@@ -18,10 +18,17 @@ test('keeps the lead illustration in view and connects Today to quick reads', as
   await page.getByRole('link', { name: 'Tất cả bài đọc nhanh' }).click();
   await expect(page).toHaveURL(/\/explore\?format=quick_read$/);
   await expect(page.getByRole('button', { name: 'Đọc nhanh', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  // The second page holds up to twelve more cards; count against the published index so
+  // turning a quick read into a full story does not break the pagination check.
+  const quickReads = await page.evaluate(async () => {
+    const index = (await (await fetch('/content/v2/index.json')).json()) as { stories: { format: string }[] };
+    return index.stories.filter((story) => story.format === 'quick_read').length;
+  });
+  expect(quickReads).toBeGreaterThan(12);
   const results = page.getByRole('region', { name: 'Bài viết phù hợp' });
   await expect(results.getByRole('heading', { level: 3 })).toHaveCount(12);
   await results.getByRole('button', { name: /Xem thêm/ }).click();
-  await expect(results.getByRole('heading', { level: 3 })).toHaveCount(24);
+  await expect(results.getByRole('heading', { level: 3 })).toHaveCount(Math.min(24, quickReads));
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 

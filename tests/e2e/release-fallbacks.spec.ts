@@ -24,6 +24,49 @@ test('keeps a way to open the source when an embedded video is unavailable', asy
   await expect(video.getByRole('link', { name: 'Mở trên YouTube' })).toHaveAttribute('href', original!);
 });
 
+test.describe('when a video thumbnail cannot load', () => {
+  // A service worker that already controls the page answers the lazy thumbnail itself, and page.route
+  // never sees that request in WebKit; this test is about layout, so it runs without the worker.
+  test.use({ serviceWorkers: 'block' });
+
+  test('keeps the poster space, so the play button does not jump', async ({ page }) => {
+    // Hold every thumbnail request until the button has been measured, then fail them all.
+    const held: Array<() => void> = [];
+    let failing = false;
+    let markRequested: () => void = () => {};
+    const thumbnailRequested = new Promise<void>((resolve) => { markRequested = resolve; });
+    await page.route('https://i.ytimg.com/**', async (route) => {
+      markRequested();
+      if (!failing) await new Promise<void>((release) => held.push(release));
+      await route.fulfill({ status: 404 });
+    });
+    const failThumbnail = () => {
+      failing = true;
+      for (const release of held.splice(0)) release();
+    };
+
+    await page.goto(storyPath);
+    const frame = page.locator('.video-poster-frame').first();
+    const start = frame.getByRole('button', { name: 'Xem video ngay' });
+    await frame.scrollIntoViewIfNeeded();
+    await thumbnailRequested;
+    // Measured inside the poster frame, so scrolling or pictures loading above the video do not count.
+    const offsetInFrame = async () => {
+      const [b, f] = await Promise.all([start.boundingBox(), frame.boundingBox()]);
+      return b!.y - f!.y;
+    };
+    const before = await offsetInFrame();
+    failThumbnail();
+
+    await expect(frame.locator('img')).toHaveCount(0);
+    const fallback = frame.locator('.video-poster-fallback');
+    await expect(fallback).toBeVisible();
+    const box = await fallback.boundingBox();
+    expect(box!.height).toBeGreaterThan(box!.width * 0.5);
+    expect(Math.abs((await offsetInFrame()) - before)).toBeLessThan(2);
+  });
+});
+
 test('tells the reader when only the default voice is available', async ({ page }) => {
   await page.addInitScript(() => {
     let spokenVoice: string | null = null;

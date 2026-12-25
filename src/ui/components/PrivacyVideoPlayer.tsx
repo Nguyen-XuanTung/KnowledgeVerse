@@ -84,7 +84,10 @@ export function PrivacyVideoPlayer({
           </div>
         ) : !loaded ? (
           <div className="video-poster-frame">
-            {!posterHidden && (
+            {posterHidden ? (
+              // Keeps the 16:9 space of a thumbnail that failed, so the buttons below do not jump while being tapped.
+              <div className="video-poster-fallback" aria-hidden="true" />
+            ) : (
               <img
                 src={`https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`}
                 alt={`Ảnh xem trước video: ${video.titleVi}`}

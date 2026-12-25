@@ -1,10 +1,10 @@
 # Bảng theo dõi tiến độ học liệu KnowledgeVerse 3.0
 
-Ngày cập nhật: `2026-12-11` (`checkpoint.json` phiên bản `3.0.0`).
+Ngày cập nhật: `2026-12-11` (`checkpoint.json` phiên bản `3.0.0`). Từ 2026-12-22, trạng thái từng bài và nhãn kiểm duyệt nằm ở [CONTENT_CATALOG.md](CONTENT_CATALOG.md), ý tưởng tuyển chọn cho các đợt tới nằm ở [CONTENT_BACKLOG.md](CONTENT_BACKLOG.md). Số liệu dưới đây là ảnh chụp lúc phát hành 3.0.
 
 ## 1. Tổng quan tiến độ mở rộng kho truyện (mục tiêu dài hạn 1.000 bài chất lượng cao)
 
-- Tổng ý tưởng đã tuyển chọn trong `content/v2/topic-backlog.json`: **1.619** chủ đề (`docs/CONTENT_CATALOG.md`, kèm đủ 7 trường tuyển chọn 3.0).
+- Tổng ý tưởng đã tuyển chọn trong `content/v2/topic-backlog.json`: **1.619** chủ đề (`docs/TOPIC_BACKLOG_INDEX.md`, kèm đủ 7 trường tuyển chọn 3.0).
 - Tổng câu chuyện đã xuất bản: **124** câu chuyện (`batch-00-golden.json`: 30, `batch-01.json`: 25 gồm `st-040` viết lại toàn diện theo chuẩn 3.0, `batch-02.json`: 25, `batch-03.json`: 25, `batch-04-v3-earth-cosmos.json`: 5, `batch-05-v3-invisible-systems.json`: 4, `batch-06-v3-senses-mind.json`: 5, `batch-07-v3-civilization-intuition.json`: 5).
 - Đợt bài viết mẫu KnowledgeVerse 3.0: **20** câu chuyện (`st-040` và `st-106` đến `st-124`), tổng **26.399 từ**, tích hợp **121** lượt ảnh và sơ đồ minh họa, **29** lượt video xác minh, và **6** mô phỏng tương tác.
 - Phân bố định dạng toàn bộ 124 bài: **88** `story`, **24** `quick_read`, **12** `deep_explore`.

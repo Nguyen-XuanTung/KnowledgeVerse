@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './figure-lightbox.css';
 import type { AssetRecord } from '../../domain/schemas/index.ts';
 import coverManifest from '../pages/today-covers.json';
-import { LICENSE_LABELS_VI } from '../utils/labelsVi.ts';
+import { LICENSE_LABELS_VI, attributionNamesLicense } from '../utils/labelsVi.ts';
 
 const coverVariants: Record<string, string> = coverManifest;
 
@@ -59,8 +59,7 @@ export function FigureLightbox({ asset, caption = asset.captionVi, responsive = 
         <div className="figure-credit">
           <p>
             <a href={asset.sourceUrl} target="_blank" rel="noopener noreferrer">{asset.attribution}</a>
-            {/* Many attributions already name the licence. */}
-            {!/\bCC\b|public domain/i.test(asset.attribution) && (
+            {!attributionNamesLicense(asset.attribution) && (
               <>, <a href={asset.licenseUrl} target="_blank" rel="noopener noreferrer">{LICENSE_LABELS_VI[asset.license] ?? asset.license}</a></>
             )}
             {asset.isAiIllustration ? '. Hình minh họa tổng hợp, không phải ảnh tư liệu thực.' : ''}
