@@ -1,6 +1,6 @@
 # Kho ý tưởng chuyên mục Việt Nam kỳ thú
 
-Cập nhật 2026-12-25. Đây là kho ý tưởng riêng của chuyên mục `viet-nam-ky-thu`, tách khỏi [CONTENT_BACKLOG.md](CONTENT_BACKLOG.md). Mỗi dòng là một đầu mối đã sàng lọc sơ bộ: có câu hỏi mở đầu, lý do đáng viết, nơi nên tìm nguồn và nơi nên tìm hình.
+Cập nhật 2026-12-26. Đây là kho ý tưởng riêng của chuyên mục `viet-nam-ky-thu`, tách khỏi [CONTENT_BACKLOG.md](CONTENT_BACKLOG.md). Mỗi dòng là một đầu mối đã sàng lọc sơ bộ: có câu hỏi mở đầu, lý do đáng viết, nơi nên tìm nguồn và nơi nên tìm hình.
 
 ## Cách đọc kho này
 
@@ -44,6 +44,8 @@ Nhãn đánh giá:
 | Những cây cầu không dành cho người (voọc chà vá chân nâu Sơn Trà) | st-160 | IUCN 2020; National Geographic 2023; Smithsonian 2025 |
 | Thuở tiếng Việt chưa có thanh điệu (Haudricourt) | st-163 | Brunelle và Kirby 2016; Shorto 2006; Vũ Đức Nghiệu 2019 |
 | Mười chín nhịp thép bắc qua sông Hồng (cầu Long Biên qua ảnh xưa) | st-164 | Doling 2014; Cunningham 1902; ảnh autochrome Léon Busy |
+| Mảnh đất đã chọn xong cho nhà Quốc hội (khai quật 18 Hoàng Diệu) | st-165 | Tuổi Trẻ 2003 và 2014; Nhân Dân; Trung tâm Bảo tồn Thăng Long, Hà Nội 2015 và 2025 |
+| Người kiến trúc sư ngủ trong tháp Chăm (Kazik ở Mỹ Sơn) | st-166 | Tuổi Trẻ 2017; Thanh Niên 2017, 2020, 2022; Việt Nam News 2019 |
 
 Bài cũ liên quan, giữ nguyên ID: st-008 (Hội An), st-047 (tiến sĩ thời Lê), st-085 (đồng bằng sông Cửu Long sụt lún), st-095 (rừng ngập mặn), st-132 (Sài Gòn nghe tiếng nổ Krakatoa), st-136 (bờ biển dài bao nhiêu).
 
@@ -119,11 +121,9 @@ Bài cũ liên quan, giữ nguyên ID: st-008 (Hội An), st-047 (tiến sĩ th�
 | 43 | Trống đồng Ngọc Lũ được tìm thấy ra sao? | Phát hiện cuối thế kỷ 19 | Bảo tàng Lịch sử quốc gia | Commons nhiều | Ưu tiên |
 | 44 | Vì sao văn hóa Đông Sơn mang tên một làng ở Thanh Hóa? | Khai quật năm 1924 | Tư liệu EFEO | Commons | Ưu tiên |
 | 45 | Người Sa Huỳnh chôn người chết trong chum? | Mộ chum | Nghiên cứu khảo cổ Sa Huỳnh | Commons | Cần nguồn |
-| 46 | Dưới số 18 Hoàng Diệu có gì? | Khai quật năm 2002, di sản UNESCO năm 2010 | UNESCO; Viện Khảo cổ học | Commons | Ưu tiên |
 | 47 | Con tàu đắm ở Cù Lao Chàm chở gì? | Đồ gốm thế kỷ 15 | Báo cáo khai quật; cần nguồn học thuật | Commons | Cần nguồn |
 | 48 | Chiếc bình gốm Việt ở bảo tàng Topkapı cho biết gì? | Bình có niên đại và tên người vẽ | Bảo tàng Topkapı; nghiên cứu gốm Chu Đậu | Ảnh hạn chế | Cần hình |
-| 49 | Gạch tháp Chăm dính vào nhau bằng gì? | Các giả thuyết về chất kết dính | UNESCO (Mỹ Sơn, 1999); nghiên cứu vật liệu | Commons nhiều | Ưu tiên |
-| 50 | Kiến trúc sư Ba Lan nào đã cứu Mỹ Sơn? | Kazimierz Kwiatkowski | Nguồn Ba Lan; UNESCO | Commons | Ưu tiên |
+| 49 | Gạch tháp Chăm dính vào nhau bằng gì? | Các giả thuyết về chất kết dính; st-166 đã có một khung về nhựa cây theo lời một chuyên gia Ấn Độ | UNESCO (Mỹ Sơn, 1999); nghiên cứu vật liệu | Commons nhiều | Trùng một phần |
 | 51 | Chín khẩu thần công ở Huế được đúc từ đâu? | | Trung tâm Bảo tồn Di tích Cố đô Huế | Commons | Cần nguồn |
 | 52 | Ai khắc hình lên bãi đá cổ Sa Pa? | | Viện Khảo cổ học | Commons | Cần nguồn |
 | 53 | Đào kênh Vĩnh Tế mất bao nhiêu sức người? | 1819 đến 1824 | Đại Nam thực lục | Commons | Cần nguồn |

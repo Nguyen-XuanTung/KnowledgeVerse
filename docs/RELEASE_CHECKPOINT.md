@@ -1,7 +1,16 @@
 # Mốc phát hành Content Renaissance
 
-Trạng thái của kho nội dung ngày 26/12/2026, sau đợt Content Renaissance, đợt Việt Nam kỳ thú và đợt Final Expedition. Đọc tệp này trước khi làm tiếp, khỏi phải quét lại cả repo. Thông tin bản đang chạy trên production nằm ở mục cuối.
+Trạng thái của kho nội dung ngày 26/12/2026, sau đợt Content Renaissance, đợt Việt Nam kỳ thú, đợt Final Expedition và đợt One Last Chapter. Đọc tệp này trước khi làm tiếp, khỏi phải quét lại cả repo. Thông tin bản đang chạy trên production nằm ở mục cuối.
 
+## Đợt One Last Chapter (26/12/2026)
+
+Nhánh `feature/knowledgeverse-one-last-chapter`, tách từ origin/main e9b72b7.
+
+- Bài mới, cả hai dạng câu chuyện có video đã kiểm: st-165 "Mảnh đất đã chọn xong cho nhà Quốc hội" (khai quật 18 Hoàng Diệu và quyết định giữ di tích) và st-166 "Người kiến trúc sư ngủ trong tháp Chăm" (Kazimierz Kwiatkowski ở Mỹ Sơn). Cả hai nằm ở nhóm `lich-su-khao-co`. Chuyên mục Việt Nam kỳ thú có 21 bài, toàn kho 163 bài.
+- 22 ảnh Commons mới (13 CC BY-SA, 5 CC0, 4 phạm vi công cộng, không có ảnh AI). Một video mới của Thông tấn xã Việt Nam (`_UZeKOPzzF0`); st-165 dùng lại hai video đã có trong `v12-videos.json`.
+- Tìm kiếm: chỉ mục bài có thêm trường `exact` (tiêu đề, dek, chủ đề, thẻ, giữ dấu). Cụm tên khớp nguyên dấu được cộng điểm cao nhất; truy vấn không dấu vẫn khớp nhưng điểm thấp hơn; truy vấn có dấu không còn ăn theo chữ khác dấu. "Phong Nha" không còn đưa bài kim tự tháp ("phòng nhà vua") lên đầu. Kiểm hồi quy ở `tests/unit/search-exact-names.test.ts`.
+- Bản đồ: map-31 "Việt Nam kỳ thú trên bản đồ" trong `content/maps/thematic-maps.json`, mỗi ghim có `storySlug` mở thẳng bài. Chuyên mục có thể khai báo `mapId` để trang chuyên mục hiện liên kết "Xem trên bản đồ". `validate-v2.ts` bắt `storySlug` và `mapId` phải trỏ tới bài và bản đồ có thật. Ghim sao la chỉ đánh dấu cả vùng rừng; không có ghim cho các hồ rùa.
+- Bài học: `scripts/register-videos.ts` kiểm lại mọi hạt giống trong tệp. Khi YouTube không trả trang xem, nó ghi đè thời lượng thành null và phụ đề thành "unverified" lên các bản ghi đang đúng. Chỉ thêm bản ghi mới, rồi so `git diff` của tệp đăng ký trước khi commit.
 ## Đợt Final Expedition (đã phát hành 26/12/2026)
 
 Nhánh `feature/knowledgeverse-final-expedition`, tách từ origin/main 91aa449, merge vào main qua PR #5 thành 51c16c2.
