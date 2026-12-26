@@ -159,6 +159,7 @@ export function CategoryPage() {
                 {shelf.title} <span>{shelf.stories.length}</span>
               </a>
             ))}
+            {category.mapId && <Link to={`/maps?id=${category.mapId}`}>Xem trên bản đồ</Link>}
           </nav>
           {themed.map((shelf) => (
             <section key={shelf.id} id={`chu-de-${shelf.id}`} className={styles.themeShelf} aria-labelledby={`chu-de-${shelf.id}-title`}>

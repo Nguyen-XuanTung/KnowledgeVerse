@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SIMULATION_CATALOG } from '../src/simulations/catalog.ts';
+import { buildExactField } from '../src/domain/search/searchEngine.ts';
 import { loadCorpus, ROOT_DIR } from './lib/contentLoader.ts';
 import { computeCanonicalStats } from './lib/corpusStats.ts';
 import { loadV2Data } from './validate-v2.ts';
@@ -405,6 +406,7 @@ function main() {
         keywords: removeDiacritics(
           [s.title, s.dek, ...s.topics, ...s.searchTags, proseSnippet.slice(0, 900), mediaSnippet].join(' '),
         ),
+        exact: buildExactField([s.title, s.dek, ...s.topics, ...s.searchTags]),
       };
     }),
     ...v2.anthologies.map((a) => ({

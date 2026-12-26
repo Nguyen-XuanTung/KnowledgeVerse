@@ -216,6 +216,11 @@ export function WorldExplorerPage() {
                   <Link to={`/lesson/${activeMarker.lessonId}`}>Mở bài học liên quan</Link>
                 </div>
               )}
+              {activeMarker.storySlug && (
+                <div style={{ marginTop: '4px' }}>
+                  <Link to={`/story/${activeMarker.storySlug}`}>Đọc bài liên quan</Link>
+                </div>
+              )}
             </div>
           )}
 

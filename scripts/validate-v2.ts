@@ -464,6 +464,24 @@ function main() {
     }
   }
 
+  // 5c. Map markers that point at a story must name a published story.
+  const mapsPath = path.join(ROOT_DIR, 'content', 'maps', 'thematic-maps.json');
+  if (fs.existsSync(mapsPath)) {
+    const publishedSlugs = new Set(stories.filter((s) => s.editorialStatus === 'published').map((s) => s.slug));
+    const maps = JSON.parse(fs.readFileSync(mapsPath, 'utf8')) as Array<{ id: string; markers: Array<{ id: string; storySlug?: string }> }>;
+    const mapIds = new Set(maps.map((map) => map.id));
+    for (const cat of categories) {
+      if (cat.mapId && !mapIds.has(cat.mapId)) errors.push(`[category:${cat.id}] Unknown mapId ${cat.mapId}`);
+    }
+    for (const map of maps) {
+      for (const marker of map.markers) {
+        if (marker.storySlug && !publishedSlugs.has(marker.storySlug)) {
+          errors.push(`[map:${map.id}] Marker ${marker.id} links to ${marker.storySlug}, which is not a published story`);
+        }
+      }
+    }
+  }
+
   // 6. Check docs/*.md anti-slop
   const docsDir = path.join(ROOT_DIR, 'docs');
   if (fs.existsSync(docsDir)) {

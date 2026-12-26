@@ -13,11 +13,11 @@
 - Chuyên mục What If? | Nếu như: 2100 bài xuất bản trên 30 nhóm chủ đề (2072 bài có phép tính tái lập, 24 bài tương tác tham số, 2100 bài có ảnh, 2059 bài có SVG, 1152 bài có video, 418 bài có mô phỏng, 2100 bài có quiz, 0 nháp), 5000 câu hỏi dự phòng đã phân loại.
 - Tổng bài viết toàn KnowledgeVerse: 2820 bài xuất bản; 100 bộ sưu tập biên tập.
 - Câu hỏi kiểm tra hiểu biết: 1800 câu (nền) + 6301 câu (What If?) = 8101 câu; 300 Hiểu lầm và Sự thật, 30 Câu hỏi lớn.
-- Khám phá trực quan và tương tác: 40 dòng thời gian, 30 bản đồ chuyên đề, 162 phòng thí nghiệm tương tác (62 nền + 100 mới cho What If?; phân loại: 154 định lượng, 8 minh họa cơ chế).
-- Tài nguyên hình ảnh đã xuất bản: 1489 (1189 nền + 300 mới cho What If?, tái sử dụng 152 tài nguyên nền; 669 ảnh tư liệu, 24 sơ đồ raster, 796 SVG; kiểm định ngữ nghĩa: 1489/1489).
-- Thư viện video: 752 video khả dụng (347 nền + 405 bổ sung What If?; Tiếng Việt: 25, Tiếng Anh: 727; phụ đề Việt thủ công: 191, ASR: 25, chỉ dịch tự động: 517).
+- Khám phá trực quan và tương tác: 40 dòng thời gian, 31 bản đồ chuyên đề, 162 phòng thí nghiệm tương tác (62 nền + 100 mới cho What If?; phân loại: 154 định lượng, 8 minh họa cơ chế).
+- Tài nguyên hình ảnh đã xuất bản: 1511 (1211 nền + 300 mới cho What If?, tái sử dụng 152 tài nguyên nền; 691 ảnh tư liệu, 24 sơ đồ raster, 796 SVG; kiểm định ngữ nghĩa: 1511/1511).
+- Thư viện video: 753 video khả dụng (348 nền + 405 bổ sung What If?; Tiếng Việt: 25, Tiếng Anh: 728; phụ đề Việt thủ công: 191, ASR: 25, chỉ dịch tự động: 517).
 - Nguồn và tuyên bố: 350 nguồn, 5691 tuyên bố đối chiếu (4201 cho What If?; 0 `human_reviewed`).
-- Kho biên tập kể chuyện 2.0 & 3.0: 161 bài xuất bản (gồm 161 bài mẫu 3.0 tích hợp 1064 lượt hình ảnh minh họa và 161 lượt video), 16 tuyển tập (gồm 6 tuyển tập sách 3.0) và 1619 chủ đề trong hàng đợi biên tập.
+- Kho biên tập kể chuyện 2.0 & 3.0: 163 bài xuất bản (gồm 163 bài mẫu 3.0 tích hợp 1086 lượt hình ảnh minh họa và 164 lượt video), 16 tuyển tập (gồm 6 tuyển tập sách 3.0) và 1619 chủ đề trong hàng đợi biên tập.
 
 ## 3. Kết quả kiểm thử và giới hạn minh bạch
 

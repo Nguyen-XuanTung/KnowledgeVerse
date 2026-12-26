@@ -8,7 +8,7 @@ KnowledgeVerse là tạp chí tri thức tiếng Việt. Bạn có thể đọc 
 
 - **Triết lý tạp chí khám phá, không giáo trình áp lực**: Không yêu cầu học theo thứ tự, không bắt buộc làm bài kiểm tra, không chuỗi ngày gây tội lỗi. Mở bài viết bất kỳ trong bữa sáng, lúc đi đường hoặc trước giờ ngủ.
 - **17 chuyên mục theo dòng tò mò tự nhiên**: Từ *Nếu như?*, *Tại sao lại thế?*, *Thế giới vận hành thế nào?*, *Thế giới đã từng*, *Bộ não kỳ lạ*, *Nghe vô lý nhưng có thật* đến *Những nghịch lý kỳ lạ*, *Tiền bạc và cuộc sống*, *Thế giới vô hình*, *Những sinh vật kỳ lạ* *Những thứ bình thường không hề bình thường* và *Việt Nam kỳ thú*, nơi kể những chuyện có thật đáng ngạc nhiên về thiên nhiên, lịch sử và con người Việt Nam.
-- **161 bài đã xuất bản và 16 tuyển tập**: Hôm nay giới thiệu bài nổi bật và chỗ đọc dở. Khám phá có mục lục 17 chuyên mục và bộ lọc theo nhu cầu. Kho lưu trữ 1.x vẫn mở ở `/lesson`, `/what-if`, `/labs`, `/maps`, `/timelines` và `/graph`.
+- **163 bài đã xuất bản và 16 tuyển tập**: Hôm nay giới thiệu bài nổi bật và chỗ đọc dở. Khám phá có mục lục 17 chuyên mục và bộ lọc theo nhu cầu. Kho lưu trữ 1.x vẫn mở ở `/lesson`, `/what-if`, `/labs`, `/maps`, `/timelines` và `/graph`.
 - **Trình đọc tạp chí 3 nền và chế độ Nghe miễn phí**: Nền Sáng Ngà, Giấy ấm và Tối Mực sâu; tùy chỉnh `Aa` với 3 phông chữ (`Newsreader`, `Lora`, `Be Vietnam Pro`), 4 cỡ chữ, 3 độ giãn dòng; tô sáng đoạn văn trực tiếp; nghe bài viết và trọn bộ Tuyển tập bằng Web Speech API cục bộ miễn phí có lưu vị trí nghe.
 
 ## 2. Lệnh phát triển và kiểm định nhanh
@@ -33,7 +33,7 @@ Bản preview tĩnh không kết nối D1. Khi kiểm tra Worker, dùng cơ sở
 - Quy chuẩn kể chuyện và chống văn phong máy tạo: [`docs/EDITORIAL_GUIDELINES_VI.md`](docs/EDITORIAL_GUIDELINES_VI.md)
 - Quy chuẩn kiểm chứng khoa học: [`docs/SCIENTIFIC_FACT_CHECKING.md`](docs/SCIENTIFIC_FACT_CHECKING.md)
 - Kiểm toán kho v1 và bảng mở rộng 1.000 bài: [`docs/CONTENT_AUDIT_REPORT.md`](docs/CONTENT_AUDIT_REPORT.md) và [`docs/CONTENT_TASK_BOARD.md`](docs/CONTENT_TASK_BOARD.md)
-- Danh mục 161 bài kèm nhãn kiểm duyệt và kho ý tưởng tuyển chọn: [`docs/CONTENT_CATALOG.md`](docs/CONTENT_CATALOG.md), [`docs/CONTENT_BACKLOG.md`](docs/CONTENT_BACKLOG.md) và kho riêng của chuyên mục Việt Nam kỳ thú [`docs/VIET_NAM_KY_THU_BACKLOG.md`](docs/VIET_NAM_KY_THU_BACKLOG.md)
+- Danh mục 163 bài kèm nhãn kiểm duyệt và kho ý tưởng tuyển chọn: [`docs/CONTENT_CATALOG.md`](docs/CONTENT_CATALOG.md), [`docs/CONTENT_BACKLOG.md`](docs/CONTENT_BACKLOG.md) và kho riêng của chuyên mục Việt Nam kỳ thú [`docs/VIET_NAM_KY_THU_BACKLOG.md`](docs/VIET_NAM_KY_THU_BACKLOG.md)
 - Mốc phát hành Content Renaissance (trạng thái nội dung, cách thêm bài, bản production và cách rollback): [`docs/RELEASE_CHECKPOINT.md`](docs/RELEASE_CHECKPOINT.md)
 - Thiết kế và kiến trúc kỹ thuật: [`docs/UI_UX_GUIDE.md`](docs/UI_UX_GUIDE.md) và [`ARCHITECTURE.md`](ARCHITECTURE.md)
 - Báo cáo kiểm thử và phát hành: [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) và [`docs/FINAL_RELEASE_REPORT.md`](docs/FINAL_RELEASE_REPORT.md)

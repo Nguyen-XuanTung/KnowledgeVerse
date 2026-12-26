@@ -14,7 +14,7 @@ Mọi số liệu dưới đây được sinh từ nguồn thống kê duy nhấ
 - Số bài giải thích hiểu lầm (Myth vs Fact): 300
 - Số câu hỏi lớn (Big Questions): 30
 - Số dòng thời gian (Time Machine): 40
-- Số bản đồ chuyên đề (World Explorer): 30
+- Số bản đồ chuyên đề (World Explorer): 31
 - Số nguồn học thuật đã đăng ký: 350
 - Số tuyên bố đã đối chiếu nguồn (Claim Verification): 5691
 - Phân loại trạng thái kiểm chứng: cross_checked: 2747, source_checked: 73

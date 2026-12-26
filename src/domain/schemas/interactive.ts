@@ -130,6 +130,8 @@ export const ThematicMapSchema = z.object({
       lon: z.number().min(-180).max(180),
       detail: z.string().min(8),
       lessonId: z.string().optional(),
+      /** Slug of a published v2 story set at this place; validate-v2 checks it. */
+      storySlug: z.string().regex(/^[a-z0-9-]{3,120}$/).optional(),
     }),
   ).min(2),
 });

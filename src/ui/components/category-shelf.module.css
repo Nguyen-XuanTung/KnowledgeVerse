@@ -48,6 +48,7 @@
 
 @container app (min-width: 48em) {
   .spines {
+    --spine-floor: 15rem;
     display: flex;
     align-items: flex-end;
     gap: 3px;
@@ -68,8 +69,9 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    height: calc(100% * var(--share));
-    min-height: 0;
+    /* Every spine starts tall enough for the longest title and its count; the story count
+       decides how far it rises above that. A longer title still grows its own spine. */
+    min-height: calc(var(--spine-floor) + (100% - var(--spine-floor)) * var(--share));
     padding: 1.35rem 0 0.9rem;
     border-radius: 2px 2px 0 0;
     transition: transform 220ms var(--ease);
