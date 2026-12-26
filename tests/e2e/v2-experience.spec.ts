@@ -4,9 +4,10 @@ test.describe('KnowledgeVerse 2.0 Curiosity Magazine Experience', () => {
   test('navigates Today, 17 Categories, Anthologies, Story Reader themes/Aa/highlights/audio, and accent-insensitive Search', async ({ page }) => {
     const consoleErrors: string[] = [];
     page.on('console', (msg) => {
-      if (msg.type() === 'error') consoleErrors.push(msg.text());
+      // Name the page or frame that logged it, so a failure says whether it came from the app or an embed.
+      if (msg.type() === 'error') consoleErrors.push(`${msg.text()} @ ${msg.location().url || page.url()}`);
     });
-    page.on('pageerror', (err) => consoleErrors.push(err.message));
+    page.on('pageerror', (err) => consoleErrors.push(`${err.message} @ ${page.url()}`));
 
     // 1. Today front page + Surprise Me + desktop horizontal check
     await page.goto('/', { waitUntil: 'networkidle' });
