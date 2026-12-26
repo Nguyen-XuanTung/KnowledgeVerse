@@ -21,8 +21,8 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 161, trong đó 161 bài đạt chuẩn 3.0.
-- Giữ nguyên: 161 bài.
+- Bài đã xuất bản: 163, trong đó 163 bài đạt chuẩn 3.0.
+- Giữ nguyên: 163 bài.
 - Biên tập lại: 0 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
@@ -203,3 +203,5 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-160 | Những cây cầu không dành cho người | Việt Nam kỳ thú | Đọc nhanh | 1.016 | 8 | 0 | 11 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-163 | Thuở tiếng Việt chưa có thanh điệu | Việt Nam kỳ thú | Đọc nhanh | 1.203 | 5 | 0 | 6 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-164 | Mười chín nhịp thép bắc qua sông Hồng | Việt Nam kỳ thú | Đọc nhanh | 986 | 9 | 0 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-165 | Mảnh đất đã chọn xong cho nhà Quốc hội | Việt Nam kỳ thú | Câu chuyện | 1.505 | 11 | 2 | 8 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-166 | Người kiến trúc sư ngủ trong tháp Chăm | Việt Nam kỳ thú | Câu chuyện | 1.342 | 11 | 1 | 6 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
