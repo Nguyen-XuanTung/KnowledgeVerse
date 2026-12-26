@@ -15,6 +15,9 @@ interface GeoFeature {
   };
 }
 
+/** Above this many markers a map only writes the chosen marker's name. */
+const CROWDED_MARKER_COUNT = 12;
+
 function projectLonLat(lon: number, lat: number, center: [number, number], zoom: number): [number, number] {
   const scale = 2.6 * zoom;
   const x = 360 + (lon - center[0]) * scale;
@@ -168,6 +171,9 @@ export function WorldExplorerPage() {
               {activeMap.markers.map((marker) => {
                 const [mx, my] = projectLonLat(marker.lon, marker.lat, activeMap.center, zoom);
                 const selected = marker.id === activeMarker?.id;
+                // On a crowded map the names would stack on top of each other; the buttons below
+                // the map name every place, so only the chosen one is written on the map.
+                const showLabel = selected || activeMap.markers.length <= CROWDED_MARKER_COUNT;
                 let textAnchor: 'start' | 'middle' | 'end' = 'middle';
                 let dx = 0;
                 let dy = -9;
@@ -198,10 +204,13 @@ export function WorldExplorerPage() {
                 }
                 return (
                   <g key={marker.id} onClick={() => setActiveMarkerId(marker.id)} style={{ cursor: 'pointer' }}>
+                    <title>{marker.name}</title>
                     <circle cx={mx} cy={my} r={selected ? 7.5 : 5.5} fill={selected ? '#A63D2B' : '#1F5140'} stroke="#FFFFFF" strokeWidth={1.5} />
-                    <text x={mx + dx} y={my + dy} textAnchor={textAnchor} fontSize="10" fill="#23261F" fontWeight="600">
-                      {marker.name}
-                    </text>
+                    {showLabel && (
+                      <text x={mx + dx} y={my + dy} textAnchor={textAnchor} fontSize="10" fill="#23261F" fontWeight="600">
+                        {marker.name}
+                      </text>
+                    )}
                   </g>
                 );
               })}
