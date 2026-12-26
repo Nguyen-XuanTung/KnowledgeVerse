@@ -82,7 +82,7 @@ test.describe('KnowledgeVerse 2.0 Curiosity Magazine Experience', () => {
 
     // 4. Anthologies & Detail chapter navigation
     await page.goto('/anthologies', { waitUntil: 'networkidle' });
-    await expect(page.locator('.anthology-card')).toHaveCount(15);
+    await expect(page.locator('.anthology-card')).toHaveCount(16);
     await page.locator('.anthology-card').first().click();
     await expect(page.getByRole('button', { name: /Nghe cả tuyển tập/i })).toBeVisible();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
