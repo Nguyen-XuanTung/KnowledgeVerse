@@ -2,7 +2,7 @@
 
 ## 1. Bốn tầng dữ liệu rõ ràng
 
-1. **17 chuyên mục khám phá (`content/v2/categories.json`)**: Lưu danh mục trải nghiệm đọc tự nhiên từ `neu-nhu` đến `viet-nam-ky-thu`, kèm mô tả, màu nhấn và thứ tự hiển thị.
+1. **17 chuyên mục khám phá (`content/v2/categories.json`)**: Lưu danh mục trải nghiệm đọc tự nhiên từ `neu-nhu` đến `viet-nam-ky-thu`, kèm mô tả, màu nhấn và thứ tự hiển thị. Chuyên mục lớn có thể khai báo `themes` (danh sách nhóm, mỗi nhóm một tiêu đề và các ID bài); mỗi bài đã xuất bản của chuyên mục phải nằm ở đúng một nhóm, và trang chuyên mục hiển thị các nhóm thành kệ có ảnh bìa.
 2. **Kho ý tưởng khử trùng lặp (`content/v2/topic-backlog.json`)**: Chứa hơn 1.500 chủ đề được tuyển chọn và lọc trùng lặp theo Jaccard 4-gram và chuẩn hóa không dấu, làm nguồn cấp có kiểm soát cho các đợt xuất bản kế tiếp (`docs/TOPIC_BACKLOG_INDEX.md`).
 3. **Các tập truyện đã kiểm chứng (`content/v2/stories/*.json`)**: Chỉ những câu chuyện đạt `verificationStatus: "verified"`, `editorialStatus: "published"`, điểm chấm rubric từ 85/100 trở lên, nguồn non-homepage hợp lệ và vượt qua cổng anti-slop mới được biên dịch vào gói phân mảnh công khai.
 4. **10 Tuyển tập đọc liền mạch (`content/v2/anthologies.json`)**: Sắp xếp các câu chuyện thành chuỗi chương hồi theo chủ đề thống nhất để đọc hoặc nghe nối tiếp.
