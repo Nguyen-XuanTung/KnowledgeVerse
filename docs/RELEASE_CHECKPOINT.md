@@ -2,9 +2,9 @@
 
 Trạng thái của kho nội dung ngày 26/12/2026, sau đợt Content Renaissance, đợt Việt Nam kỳ thú và đợt Final Expedition. Đọc tệp này trước khi làm tiếp, khỏi phải quét lại cả repo. Thông tin bản đang chạy trên production nằm ở mục cuối.
 
-## Đợt Final Expedition (26/12/2026)
+## Đợt Final Expedition (đã phát hành 26/12/2026)
 
-Nhánh `feature/knowledgeverse-final-expedition`, tách từ origin/main 91aa449.
+Nhánh `feature/knowledgeverse-final-expedition`, tách từ origin/main 91aa449, merge vào main qua PR #5 thành 51c16c2.
 
 - Bài mới, đều là bài đọc nhanh vì kho video đã kiểm chưa có video phù hợp: st-153 tranh Đông Hồ và giấy điệp, st-154 quan họ và lệ kết chạ, st-156 khuôn đúc trống đồng ở Luy Lâu, st-157 nước mắm, st-158 cà phê phin và robusta, st-159 Hòn Tro năm 1923, Lý Sơn và hang Krông Nô, st-160 voọc chà vá chân nâu Sơn Trà, st-163 nguồn gốc thanh điệu, st-164 cầu Long Biên qua ảnh xưa. Chuyên mục Việt Nam kỳ thú có 19 bài.
 - 57 ảnh Commons mới (30 CC BY-SA, 16 phạm vi công cộng, 8 CC0, 3 CC BY) và 6 sơ đồ mới, mã sinh ở `scripts/diagram-sources/vietnam/st-*.mjs`. Tuyển tập ant-16 "Việt Nam dưới góc nhìn khoa học" (9 chương).
@@ -90,8 +90,8 @@ Kết quả kiểm thử, CI và các bài chập chờn đã biết ghi trong h
 ## Bản đang chạy trên production
 
 - Địa chỉ: https://knowledgeverse.hanpath.workers.dev/
-- Dựng từ commit f47ad33 trên main, tạo khi merge PR #3. Cây thư mục của commit này trùng commit đã kiểm 9bb5b2b. CI đạt trên PR #3 (lượt 51805709664) và trên chính f47ad33 (lượt 51806758894). Các commit chỉ sửa tài liệu sau đó không làm đổi bản đang chạy.
-- Worker version c1ac179b-fed4-4c53-91d9-380c6b275d10 (tag kv3-f47ad33), deployment f3e89422-ba3a-42b9-80e4-3017eaa68e89, nhận 100% lưu lượng từ 15:29 UTC ngày 25/12/2026. Nội dung 96f6d4fa6a41, 152 bài, 17 chuyên mục.
+- Dựng từ commit 51c16c2 trên main, tạo khi merge PR #5. Cây thư mục của commit này trùng commit đã kiểm 9dd808a. CI đạt trên PR #5 (lượt 51883066479) và trên chính 51c16c2 (lượt 51884103199). Các commit chỉ sửa tài liệu sau đó không làm đổi bản đang chạy.
+- Worker version ad86254a-bd33-4c7f-bdea-a84397c51e38 (tag kv3-51c16c2), deployment ff3b0cf0-b25b-49b4-b123-1993c3f08f90, nhận 100% lưu lượng từ 02:34 UTC ngày 26/12/2026. Nội dung fcd6d5e87fe4, 161 bài, 17 chuyên mục, 16 tuyển tập.
 - Worker, binding, migration và schema không đổi so với bản trước. D1 knowledgeverse-db (07bdb632) có số dòng từng bảng như nhau trước và sau phát hành. Mốc Time Travel trước phát hành lưu ngoài Git, ở chỗ chủ dự án giữ các mốc của những lần phát hành trước.
-- Rollback khi có lỗi nghiêm trọng: `npx wrangler versions deploy 89eeb5be-ec9e-4343-9b9a-68e673df17c8@100% --name knowledgeverse` (bản Content Renaissance, commit 7513917, cùng schema 0002), rồi kiểm `/api/v1/health` và `/version.json`. Không khôi phục D1 vì phát hành này không ghi gì vào D1. Bản cũ có 142 bài và 16 chuyên mục, nên 10 bài mới và trang chuyên mục Việt Nam kỳ thú sẽ hiện "Không tìm thấy". Không có thay đổi lược đồ, nên dấu trang và ghi chú trên máy người đọc vẫn ở nguyên chỗ.
-- Bản trước đó: 89eeb5be (commit 7513917, deployment cb855572, từ 10:46 UTC ngày 25/12/2026); bản trước nữa f3a97b0d (commit ee40e219, ngày 21/12/2026).
+- Rollback khi có lỗi nghiêm trọng: `npx wrangler versions deploy c1ac179b-fed4-4c53-91d9-380c6b275d10@100% --name knowledgeverse` (bản Việt Nam kỳ thú, commit f47ad33, cùng schema 0002), rồi kiểm `/api/v1/health` và `/version.json`. Không khôi phục D1 vì phát hành này không ghi gì vào D1. Bản cũ có 152 bài và 15 tuyển tập, nên 9 bài mới và tuyển tập ant-16 sẽ hiện "Không tìm thấy", còn trang Việt Nam kỳ thú trở về danh sách không chia nhóm. Không có thay đổi lược đồ, nên dấu trang và ghi chú trên máy người đọc vẫn ở nguyên chỗ.
+- Bản trước đó: c1ac179b (commit f47ad33, deployment f3e89422, từ 15:29 UTC ngày 25/12/2026); bản trước nữa 89eeb5be (commit 7513917, deployment cb855572, từ 10:46 UTC ngày 25/12/2026).
