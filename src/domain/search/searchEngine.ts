@@ -23,6 +23,8 @@ export interface SearchDocument {
   route: string;
   snippet: string;
   keywords: string;
+  /** Title, dek, topics and tags with diacritics kept, from normalizeExact(). Lets "Phong Nha" outrank "phòng nhà". */
+  exact?: string;
 }
 
 export interface SearchResult {
@@ -93,6 +95,37 @@ export function stripVietnameseDiacritics(input: string): string {
     .replace(/đ/g, 'd')
     .replace(/Đ/g, 'D')
     .toLowerCase();
+}
+
+/** Lowercase, NFC, every run of punctuation or space becomes one space; diacritics are kept. */
+export function normalizeExact(input: string): string {
+  return input
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+/** The `exact` field of a search document: each name normalized, kept apart so a phrase cannot run across two tags. */
+export function buildExactField(parts: readonly string[]): string {
+  return parts.map(normalizeExact).filter(Boolean).join(' · ');
+}
+
+/** True when the reader typed tone marks or đ, so "Đông Hồ" should not be read as "đồng hồ". */
+export function hasVietnameseMarks(queryExact: string): boolean {
+  return stripVietnameseDiacritics(queryExact) !== queryExact;
+}
+
+/**
+ * Bonus for a query that names a story's title, place, person or tag as whole words.
+ * A query without marks also matches names after folding; a query with marks must match them as typed.
+ */
+export function exactNameBonus(exact: string | undefined, queryExact: string, queryNorm: string): number {
+  if (!exact || queryExact.length < 3) return 0;
+  if (` ${exact} `.includes(` ${queryExact} `)) return 10;
+  if (hasVietnameseMarks(queryExact)) return 0;
+  const folded = stripVietnameseDiacritics(exact);
+  return ` ${folded} `.includes(` ${queryNorm} `) ? 4 : 0;
 }
 
 export function tokenizeNormalized(input: string): string[] {
@@ -209,6 +242,9 @@ export class KnowledgeSearchIndex {
   ): SearchResult[] {
     const queryNorm = stripNaturalQuestionNoise(rawQuery);
     if (!queryNorm) return [];
+    const queryExact = normalizeExact(rawQuery);
+    const queryFolded = tokenizeNormalized(queryNorm).join(' ');
+    const queryHasMarks = hasVietnameseMarks(queryExact);
 
     const allowedKinds = options.kinds ? new Set(options.kinds) : null;
     const baseTokens = tokenizeNormalized(queryNorm);
@@ -289,9 +325,12 @@ export class KnowledgeSearchIndex {
       }
 
       let score = baseScore;
-      if (doc.titleNorm === queryNorm) score += 20;
-      else if (doc.titleNorm.includes(queryNorm)) score += 14;
+      // With marks typed, a title that agrees only after folding ("đồng hồ" for "Đông Hồ") earns less.
+      const marksAgree = !queryHasMarks || ` ${normalizeExact(doc.title)} `.includes(` ${queryExact} `);
+      if (doc.titleNorm === queryNorm) score += marksAgree ? 20 : 6;
+      else if (doc.titleNorm.includes(queryNorm)) score += marksAgree ? 14 : 4;
       else if (doc.keywords.includes(queryNorm)) score += 6;
+      score += exactNameBonus(doc.exact, queryExact, queryFolded);
 
       if (doc.kind === 'story' || doc.kind === 'anthology') {
         score += 3.5;

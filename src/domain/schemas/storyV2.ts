@@ -42,6 +42,8 @@ export const CategoryV2Schema = z.object({
       }),
     )
     .optional(),
+  /** Optional thematic map whose markers link to this category's stories. */
+  mapId: z.string().regex(/^map-[0-9]{2}$/).optional(),
 });
 
 export const StoryFormatSchema = z.enum(['quick_read', 'story', 'deep_explore']);
