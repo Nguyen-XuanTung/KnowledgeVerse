@@ -1,6 +1,18 @@
 # Mốc phát hành Content Renaissance
 
-Trạng thái của kho nội dung ngày 25/12/2026, sau đợt Content Renaissance và đợt Việt Nam kỳ thú. Đọc tệp này trước khi làm tiếp, khỏi phải quét lại cả repo. Thông tin bản đang chạy trên production nằm ở mục cuối.
+Trạng thái của kho nội dung ngày 26/12/2026, sau đợt Content Renaissance, đợt Việt Nam kỳ thú và đợt Final Expedition. Đọc tệp này trước khi làm tiếp, khỏi phải quét lại cả repo. Thông tin bản đang chạy trên production nằm ở mục cuối.
+
+## Đợt Final Expedition (26/12/2026)
+
+Nhánh `feature/knowledgeverse-final-expedition`, tách từ origin/main 91aa449.
+
+- Bài mới, đều là bài đọc nhanh vì kho video đã kiểm chưa có video phù hợp: st-153 tranh Đông Hồ và giấy điệp, st-154 quan họ và lệ kết chạ, st-156 khuôn đúc trống đồng ở Luy Lâu, st-157 nước mắm, st-158 cà phê phin và robusta, st-159 Hòn Tro năm 1923, Lý Sơn và hang Krông Nô, st-160 voọc chà vá chân nâu Sơn Trà, st-163 nguồn gốc thanh điệu, st-164 cầu Long Biên qua ảnh xưa. Chuyên mục Việt Nam kỳ thú có 19 bài.
+- 57 ảnh Commons mới (30 CC BY-SA, 16 phạm vi công cộng, 8 CC0, 3 CC BY) và 6 sơ đồ mới, mã sinh ở `scripts/diagram-sources/vietnam/st-*.mjs`. Tuyển tập ant-16 "Việt Nam dưới góc nhìn khoa học" (9 chương).
+- st-146 đổi tên thành "Đi tìm những con rùa Hồ Gươm cuối cùng", slug giữ nguyên. Thông cáo WCS tháng 1/2025 ghi con rùa ở hồ Xuân Khanh chưa rõ giới tính, nên bài và sơ đồ không còn nói hai cá thể còn lại đều là con đực.
+- Đề xuất đọc tiếp: bài đọc nhanh nối tiếp bằng bài cùng chuyên mục, xếp theo chủ đề trùng, trước khi sang chuyên mục khác (`src/domain/reading/nextReading.ts`). Thứ tự chương tuyển tập giữ nguyên.
+- Chuyên mục có thể khai báo `themes` trong `content/v2/categories.json`; `validate-v2.ts` bắt mỗi bài đã xuất bản nằm ở đúng một nhóm. Việt Nam kỳ thú có sáu nhóm, hiển thị thành các kệ có ảnh bìa. Thêm bài mới vào chuyên mục này thì phải thêm ID vào một nhóm.
+- Tìm kiếm: thêm nhóm tên gọi khác (Hồ Gươm và Hoàn Kiếm, Kinh Bắc với Bắc Ninh và Bắc Giang, sao la và saola, nước mắm, cà phê, Champa) trong `src/domain/search/searchEngine.ts`.
+- Bài học: chạy song song chín tác tử nghiên cứu làm cạn hạn mức sử dụng giữa chừng; nên chạy ít tác tử hơn và hoàn thiện từng bài. `fetch-commons-media.ts` có thể treo khi chạy lại cả tệp thông số; chỉ tải các thông số mới vào một tệp hồ sơ tạm rồi gộp.
 
 ## Đợt Việt Nam kỳ thú (đã phát hành 25/12/2026)
 
@@ -15,13 +27,13 @@ Nhánh `feature/knowledgeverse-viet-nam-ky-thu`, tách từ origin/main 0120d08,
 - Sơ đồ: mã sinh ở `scripts/diagram-sources/vietnam/`, chú thích và cơ sở số liệu ở `scripts/data/vietnam-diagrams.json`, đăng ký bằng `scripts/register-diagrams.ts`.
 - Video: `scripts/data/vietnam-videos.json`, bản đã kiểm ở `content/registries/videos/vietnam-videos.json`.
 - Nguồn không truy cập được bằng công cụ tự động: UNESCO, AMS Glossary, WWF.org, Nature (lỗi 503), USF Digital Commons (PDF trả 403), AmphibiaWeb (trang kiểm tra người dùng). NCBI E-utilities chặn; dùng Europe PMC.
-- Tổng kết: 10 bài (st-143 tới st-152, 5 bài dạng câu chuyện và 5 bài đọc nhanh), 57 ảnh mới (28 CC BY-SA, 17 CC BY, 12 phạm vi công cộng, không có ảnh AI) cùng một ảnh NASA dùng lại từ kho Renaissance, 10 sơ đồ có mã sinh, 5 video. Kho ý tưởng riêng: [VIET_NAM_KY_THU_BACKLOG.md](VIET_NAM_KY_THU_BACKLOG.md), 110 ý tưởng.
+- Tổng kết: 10 bài (st-143 tới st-152: 4 bài dạng câu chuyện là st-143 tới st-146 và 6 bài đọc nhanh là st-147 tới st-152; bản ghi đầu tiên ghi nhầm 5 và 5, sửa ngày 26/12/2026), 57 ảnh mới (28 CC BY-SA, 17 CC BY, 12 phạm vi công cộng, không có ảnh AI) cùng một ảnh NASA dùng lại từ kho Renaissance, 10 sơ đồ có mã sinh, 5 video. Kho ý tưởng riêng: [VIET_NAM_KY_THU_BACKLOG.md](VIET_NAM_KY_THU_BACKLOG.md), 110 ý tưởng.
 - Bài học của đợt: chạy `npm run content:validate` đầy đủ trước khi push, vì `validate-v2.ts` chạy riêng không bắt ảnh trùng `perceptualHash` (CI trên PR #3 trượt lần đầu vì ảnh Landsat vịnh Bái Tử Long bị đăng ký hai lần). Khi Commons trả lỗi 429, `fetch-commons-media.ts` bỏ bản ghi đó khỏi registry; tải riêng ảnh ấy vào một registry tạm rồi gộp tay.
 
 ## Trạng thái nội dung
 
-- 152 bài đã xuất bản trong `content/v2/stories/` (11 tệp batch), 17 chuyên mục, 15 tuyển tập. Đợt Content Renaissance có 104 bài viết lại và 18 bài viết mới (st-125 tới st-142), 20 bài giữ nguyên vì đã đạt; đợt Việt Nam kỳ thú thêm st-143 tới st-152.
-- `docs/CONTENT_CATALOG.md`: cả 152 bài ở nhãn giữ nguyên; không còn bài cần biên tập, viết lại, xác minh hay trùng.
+- 161 bài đã xuất bản trong `content/v2/stories/` (11 tệp batch), 17 chuyên mục, 16 tuyển tập. Đợt Content Renaissance có 104 bài viết lại và 18 bài viết mới (st-125 tới st-142), 20 bài giữ nguyên vì đã đạt; đợt Việt Nam kỳ thú thêm st-143 tới st-152.
+- `docs/CONTENT_CATALOG.md`: cả 161 bài ở nhãn giữ nguyên; không còn bài cần biên tập, viết lại, xác minh hay trùng.
 - Hình trong bài khi đợt Content Renaissance khép lại: 925 tệp khác nhau. 490 là ảnh chụp và tư liệu (ảnh 312, hiện vật và tư liệu lịch sử 107, thiên văn 37, giải phẫu 15, hiển vi 14, bản đồ 5). 435 là sơ đồ và biểu đồ (sơ đồ SVG 274, biểu đồ SVG 85, đồ họa thông tin SVG 60, sơ đồ dạng ảnh 16). Có 156 video nhúng khác nhau.
 - Kho đăng ký của đợt: 427 ảnh (`content/registries/assets/renaissance-photos.json`), 374 sơ đồ (`renaissance-diagrams.json`), 117 video (`content/registries/videos/renaissance-videos.json`).
 - `docs/CONTENT_BACKLOG.md` còn 189 ý tưởng có nguồn và gợi ý hình. Ý tưởng nên viết trước: "Nếu mọi vệ tinh nhân tạo ngừng hoạt động cùng lúc".

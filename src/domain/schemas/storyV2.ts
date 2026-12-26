@@ -32,6 +32,16 @@ export const CategoryV2Schema = z.object({
   description: z.string().min(20),
   accentColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
   iconName: z.string().min(2),
+  /** Optional shelves inside a large category, in reading order. Every story of the category sits on exactly one. */
+  themes: z
+    .array(
+      z.object({
+        id: z.string().regex(/^[a-z0-9-]{3,40}$/),
+        title: z.string().min(3).max(60),
+        storyIds: z.array(z.string().min(4)).min(1),
+      }),
+    )
+    .optional(),
 });
 
 export const StoryFormatSchema = z.enum(['quick_read', 'story', 'deep_explore']);

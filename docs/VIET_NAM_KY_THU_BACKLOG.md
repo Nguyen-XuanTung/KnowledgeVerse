@@ -28,13 +28,22 @@ Nhãn đánh giá:
 | Cái hang thở ra sương (Sơn Đoòng) | st-143 | Limbert 2016; National Geographic 2011 |
 | Biển đến sau núi (Hạ Long từng là đất khô) | st-144 | IUGS; Lambeck 2014; Hanebuth 2000 |
 | Cặp sừng trên vách nhà thợ săn (sao la) | st-145 | Nature 1993; IUCN 2016; WWF-Canada |
-| Loài rùa không còn con cái (rùa Hồ Gươm) | st-146 | WCS 2020, 2021; Mongabay |
+| Đi tìm những con rùa Hồ Gươm cuối cùng | st-146 | WCS 2020, 2021, 2025; Mongabay; VietNamNet 2026 |
 | Ai đã sấy khô gió Lào? | st-147 | Met Office; Elvidge và Renfrew 2016 |
 | Đá cũng biết nứt thành cột (Gành Đá Đĩa) | st-148 | Lamur 2018; Goehring 2009 |
 | Ông bác sĩ tàu biển ở lại Nha Trang (Yersin) | st-149 | Institut Pasteur; CDC |
 | Hàng cọc dưới ruộng lúa (Bạch Đằng) | st-150 | Archaeology 2009; INA; VnExpress International 2019 |
 | Ngọn đồi do người đắp (Cổ Loa) | st-151 | Archaeology 2016; Antiquity 2010 |
 | Chuyến tàu Đà Lạt giờ chạy trên dãy Alps | st-152 | Historic Vietnam 2013; swissinfo 2010; SRF 2025 |
+| Ánh biển trên những bức tranh gà lợn (tranh Đông Hồ, giấy điệp) | st-153 | UNESCO 2025; EFEO; Đại Đoàn Kết 2020; Nhân Dân 2025 |
+| Hát tình ca cả đêm mà không được lấy nhau (quan họ, kết chạ) | st-154 | Hồ sơ UNESCO 2009; Tạp chí ĐHQGHN 2015 |
+| Trăm năm đoán cách đúc trống đồng (khuôn Luy Lâu) | st-156 | Trương Đắc Chiến 2022; Bảo tàng Lịch sử quốc gia; Antiquity 2019 |
+| Ai làm ra nước mắm: con cá hay vi khuẩn? | st-157 | Mesnard và Rosé 1920; Applied Food Research 2026; hồ sơ PDO của EU |
+| Ly phin nhỏ giọt và hạt cà phê đến muộn | st-158 | ICO 2019, 2026; Planta 2015; PLOS ONE 2019 |
+| Năm 1923, biển Việt Nam mọc thêm một hòn đảo (Hòn Tro, Lý Sơn, Krông Nô) | st-159 | Smithsonian GVP; Viện Khoa học Địa chất và Khoáng sản; NPS |
+| Những cây cầu không dành cho người (voọc chà vá chân nâu Sơn Trà) | st-160 | IUCN 2020; National Geographic 2023; Smithsonian 2025 |
+| Thuở tiếng Việt chưa có thanh điệu (Haudricourt) | st-163 | Brunelle và Kirby 2016; Shorto 2006; Vũ Đức Nghiệu 2019 |
+| Mười chín nhịp thép bắc qua sông Hồng (cầu Long Biên qua ảnh xưa) | st-164 | Doling 2014; Cunningham 1902; ảnh autochrome Léon Busy |
 
 Bài cũ liên quan, giữ nguyên ID: st-008 (Hội An), st-047 (tiến sĩ thời Lê), st-085 (đồng bằng sông Cửu Long sụt lún), st-095 (rừng ngập mặn), st-132 (Sài Gòn nghe tiếng nổ Krakatoa), st-136 (bờ biển dài bao nhiêu).
 
@@ -43,6 +52,7 @@ Bài cũ liên quan, giữ nguyên ID: st-008 (Hội An), st-047 (tiến sĩ th�
 | Ý tưởng | Lý do dừng |
 |---|---|
 | Tết năm 1985 lệch một tháng giữa hai miền và giữa Việt Nam với Trung Quốc | Trang của Hồ Ngọc Đức trả lỗi 404; chưa tìm được văn bản gốc năm 1967 về múi giờ lịch |
+| Mộc bản chùa Vĩnh Nghiêm, Óc Eo và đồng tiền La Mã, gạch tháp Chăm, chữ Quốc ngữ, nhà ống, cao nguyên đá Đồng Văn, rùa biển Côn Đảo, chim yến Khánh Hòa | Bắt đầu nghiên cứu ngày 26/12/2026 nhưng dừng giữa chừng, chưa có bản nháp đạt chuẩn; nên làm lại từ đầu |
 | Chữ Quốc ngữ và cuốn từ điển năm 1651 | Bản PDF trên Persée trả lỗi 403 với công cụ; chỉ còn một bài báo phổ thông đọc được |
 | Tê giác Java ở Cát Tiên, cá thể cuối cùng chết năm 2010 | Quá ít ảnh có giấy phép rõ |
 | Đồng bằng sông Cửu Long đang lún | Trùng với st-085 |

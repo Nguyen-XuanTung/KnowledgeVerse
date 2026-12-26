@@ -4,7 +4,7 @@ Cập nhật 2026-12-25. Đây là danh sách ý tưởng đã chọn lọc bằ
 
 Tệp này bổ sung cho ba tài liệu khác:
 
-- [CONTENT_CATALOG.md](CONTENT_CATALOG.md): danh mục 152 bài đã xuất bản và nhãn kiểm duyệt của từng bài.
+- [CONTENT_CATALOG.md](CONTENT_CATALOG.md): danh mục 161 bài đã xuất bản và nhãn kiểm duyệt của từng bài.
 - [VIET_NAM_KY_THU_BACKLOG.md](VIET_NAM_KY_THU_BACKLOG.md): kho riêng 110 ý tưởng đã sàng lọc cho chuyên mục Việt Nam kỳ thú.
 - [TOPIC_BACKLOG_INDEX.md](TOPIC_BACKLOG_INDEX.md): chỉ mục 1.619 chủ đề trong `content/v2/topic-backlog.json`. Kho này có trường `sourceLead` cụ thể, nhưng các trường "kiến thức thu được" và "tiềm năng hình ảnh" phần lớn là câu mẫu lặp lại, nên chưa dùng thẳng để viết được.
 

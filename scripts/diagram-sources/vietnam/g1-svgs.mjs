@@ -108,7 +108,7 @@ const ROCK = '#D6D0C4', ROCKD = '#A8A091', WATER = '#9CC3D5', LWATER = '#D7E8F0'
 
 // 5. Rùa: những cá thể cuối cùng
 {
-  const W = 760, H = 470; let s = head(W, H, 'Những cá thể cuối cùng được biết của loài rùa Hồ Gươm, 2016 đến 2023');
+  const W = 760, H = 470; let s = head(W, H, 'Những cá thể cuối cùng được biết của loài rùa Hồ Gươm, 2016 đến 2025');
   s += T(24, 36, 'Đếm ngược những cá thể được biết', { s: 17, w: 700 });
   s += T(24, 58, 'Loài Rafetus swinhoei, từng sống ở lưu vực sông Hồng và hạ lưu sông Dương Tử', { s: 12.5, c: SL });
   const ev = [
@@ -116,11 +116,11 @@ const ROCK = '#D6D0C4', ROCKD = '#A8A091', WATER = '#9CC3D5', LWATER = '#D7E8F0'
     ['13/4/2019', 'Con cái cuối cùng được biết ở vườn thú Tô Châu chết sau lần thụ tinh nhân tạo thứ năm. Còn ba cá thể được biết: con đực ở Tô Châu, một con ở hồ Đồng Mô, một con ở hồ Xuân Khanh.', MUTE],
     ['22/10/2020', 'Bắt được con rùa ở Đồng Mô để khám: nặng 86 kg, dài 1 m. Tháng 12, phân tích gen xác nhận đó là một con cái.', TEAL],
     ['21/4/2023', 'Người dân thấy xác một con rùa nặng 93 kg nổi trên hồ Đồng Mô: con cái cuối cùng được biết của loài.', RED],
-    ['Sau 2023', 'Chỉ còn hai cá thể được biết, đều là con đực, ở Tô Châu và Xuân Khanh. Có thể còn một con ở Đồng Mô, nhưng chưa được xác nhận.', RED],
+    ['Sau 2023', 'Còn hai cá thể được biết: con đực ở Tô Châu và một con ở hồ Xuân Khanh. Mongabay (2023) gọi con ở Xuân Khanh là con đực, WCS (1/2025) ghi chưa rõ giới tính. Có thể còn một con ở Đồng Mô, chưa được xác nhận.', RED],
   ];
   let y = 98; const x = 40;
   for (const [d, txt, c] of ev) { s += R(x, y - 18, 110, 26, c, { rx: 13 }); s += T(x + 55, y, d, { s: 12.5, w: 700, a: 'middle', c: '#FFFFFF' }); const words = txt.split(' '); let line = '', ls = []; for (const w of words) { if ((line + ' ' + w).length > 82) { ls.push(line); line = w; } else line = line ? line + ' ' + w : w; } ls.push(line); s += lines(x + 126, y, ls, { s: 12.5, c: INK }); y += 20 + ls.length * 17 + 14; }
-  s += lines(24, 436, ['Nguồn: WCS Việt Nam, thông cáo ngày 18/12/2020; WCS, bài ngày 18/1/2021; Mongabay, 16/4/2019 và 9/5/2023. Cá thể ở Xuân Khanh được', 'nhận ra nhờ ADN môi trường trong nước hồ. KnowledgeVerse.'], SRC, 14);
+  s += lines(24, 436, ['Nguồn: WCS Việt Nam, thông cáo 18/12/2020 và 15/1/2025; WCS, bài ngày 18/1/2021; Mongabay, 16/4/2019 và 9/5/2023. Cá thể ở', 'Xuân Khanh được nhận ra nhờ ADN môi trường trong nước hồ. KnowledgeVerse.'], SRC, 14);
   out('vn-diag-rafetus-count.svg', s + tail);
 }
 

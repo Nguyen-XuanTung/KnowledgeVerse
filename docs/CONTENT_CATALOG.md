@@ -21,8 +21,8 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 
 ## Tổng quan
 
-- Bài đã xuất bản: 152, trong đó 152 bài đạt chuẩn 3.0.
-- Giữ nguyên: 152 bài.
+- Bài đã xuất bản: 161, trong đó 161 bài đạt chuẩn 3.0.
+- Giữ nguyên: 161 bài.
 - Biên tập lại: 0 bài.
 - Viết lại toàn diện: 0 bài.
 - Bổ sung hình ảnh và nguồn: 0 bài.
@@ -187,10 +187,19 @@ Chuẩn độ dài 3.0: đọc nhanh từ 500 từ, câu chuyện từ 1.000 t�
 | st-143 | Cái hang thở ra sương | Việt Nam kỳ thú | Câu chuyện | 1.544 | 9 | 1 | 2 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-144 | Biển đến sau núi | Việt Nam kỳ thú | Câu chuyện | 1.223 | 9 | 1 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-145 | Cặp sừng trên vách nhà thợ săn | Việt Nam kỳ thú | Câu chuyện | 1.279 | 9 | 1 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
-| st-146 | Loài rùa không còn con cái | Việt Nam kỳ thú | Câu chuyện | 1.071 | 8 | 1 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-146 | Đi tìm những con rùa Hồ Gươm cuối cùng | Việt Nam kỳ thú | Câu chuyện | 1.179 | 8 | 1 | 6 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-147 | Ai đã sấy khô gió Lào? | Việt Nam kỳ thú | Đọc nhanh | 593 | 4 | 1 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-148 | Đá cũng biết nứt thành cột | Việt Nam kỳ thú | Đọc nhanh | 588 | 5 | 0 | 3 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-149 | Ông bác sĩ tàu biển ở lại Nha Trang | Việt Nam kỳ thú | Đọc nhanh | 524 | 4 | 0 | 2 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-150 | Hàng cọc dưới ruộng lúa | Việt Nam kỳ thú | Đọc nhanh | 535 | 5 | 0 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-151 | Ngọn đồi do người đắp | Việt Nam kỳ thú | Đọc nhanh | 883 | 6 | 0 | 2 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
 | st-152 | Chuyến tàu Đà Lạt giờ chạy trên dãy Alps | Việt Nam kỳ thú | Đọc nhanh | 652 | 7 | 0 | 4 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-153 | Ánh biển trên những bức tranh gà lợn | Việt Nam kỳ thú | Đọc nhanh | 979 | 7 | 0 | 8 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-154 | Hát tình ca cả đêm mà không được lấy nhau | Việt Nam kỳ thú | Đọc nhanh | 1.054 | 6 | 0 | 8 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-156 | Trăm năm đoán cách đúc trống đồng | Việt Nam kỳ thú | Đọc nhanh | 1.414 | 7 | 0 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-157 | Ai làm ra nước mắm: con cá hay vi khuẩn? | Việt Nam kỳ thú | Đọc nhanh | 1.029 | 7 | 0 | 7 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-158 | Ly phin nhỏ giọt và hạt cà phê đến muộn | Việt Nam kỳ thú | Đọc nhanh | 899 | 9 | 0 | 6 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-159 | Năm 1923, biển Việt Nam mọc thêm một hòn đảo | Việt Nam kỳ thú | Đọc nhanh | 1.044 | 8 | 0 | 11 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-160 | Những cây cầu không dành cho người | Việt Nam kỳ thú | Đọc nhanh | 1.016 | 8 | 0 | 11 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-163 | Thuở tiếng Việt chưa có thanh điệu | Việt Nam kỳ thú | Đọc nhanh | 1.203 | 5 | 0 | 6 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |
+| st-164 | Mười chín nhịp thép bắc qua sông Hồng | Việt Nam kỳ thú | Đọc nhanh | 986 | 9 | 0 | 5 | Giữ nguyên | Bài mẫu chuẩn 3.0; chưa đọc lại trong đợt này. |

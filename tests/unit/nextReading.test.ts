@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { planNextReading, type NextReadingCandidate } from '../../src/domain/reading/nextReading.ts';
-import { shelveCategories } from '../../src/ui/components/categoryGroups.ts';
+import { shelveCategories, shelveStories } from '../../src/ui/components/categoryGroups.ts';
 
 const item = (id: string, categoryId: string, format: NextReadingCandidate['format'] = 'story'): NextReadingCandidate => ({ id, categoryId, format });
 const stories = [
@@ -24,10 +24,26 @@ describe('what comes after a story', () => {
     expect(plan.more.map((story) => story.id)).toEqual(['s2']);
   });
 
-  it('keeps quick reads finite, unread, varied and free of repeats', () => {
+  it('keeps quick reads finite, unread and free of repeats, closest first', () => {
     const plan = planNextReading({ story: read('q1'), stories, readStoryIds: none, anthology: { storyIds: ['q1', 's2'] }, readingAnthology: false });
     expect(plan.kind).toBe('quick');
-    expect([plan.lead, ...plan.more].map((story) => story?.id)).toEqual(['q3', 'q4', 'q2']);
+    expect([plan.lead, ...plan.more].map((story) => story?.id)).toEqual(['q2', 'q3', 'q4']);
+  });
+
+  it('continues a quick read with the same category, ranked by shared topics, before going elsewhere', () => {
+    const vn = (id: string, topics: string[]): NextReadingCandidate => ({ id, categoryId: 'vn', format: 'quick_read', topics });
+    const shelf = [
+      vn('vn-wind', ['khí hậu', 'gió']), item('manhole', 'x', 'quick_read'), item('rain', 'y', 'quick_read'),
+      vn('vn-basalt', ['địa chất', 'núi lửa']), item('bull', 'z', 'quick_read'), vn('vn-rail', ['kỹ thuật']), vn('vn-volcano', ['núi lửa', 'đảo']),
+    ];
+    const story = { id: 'vn-basalt', categoryId: 'vn' as never, format: 'quick_read' as const, relatedStoryIds: [] as string[], topics: ['địa chất', 'núi lửa'] };
+    const plan = planNextReading({ story, stories: shelf, readStoryIds: new Set(['vn-rail']), anthology: null, readingAnthology: false });
+    expect([plan.lead, ...plan.more].map((entry) => entry?.id)).toEqual(['vn-volcano', 'vn-wind', 'bull']);
+
+    const caveStory: NextReadingCandidate = { id: 'vn-cave', categoryId: 'vn', format: 'story', topics: ['hang động'] };
+    const allShortRead = new Set(['vn-wind', 'vn-rail', 'vn-volcano']);
+    const after = planNextReading({ story, stories: [...shelf, caveStory], readStoryIds: allShortRead, anthology: null, readingAnthology: false });
+    expect(after).toMatchObject({ kind: 'related', lead: { id: 'vn-cave' } });
   });
 
   it('stops offering quick reads once every one has been read', () => {
@@ -47,6 +63,18 @@ describe('category shelves', () => {
     const placed = shelveCategories(categories).flatMap((group) => group.categories.map((category) => category.id));
     expect(placed).toHaveLength(categories.length);
     expect(new Set(placed)).toEqual(new Set(categories.map((category) => category.id)));
+  });
+
+  it('puts a themed category on its shelves in the editor\'s order and never drops a story', () => {
+    const themes = [
+      { id: 'thien-nhien', title: 'Thiên nhiên', storyIds: ['b', 'a', 'gone'] },
+      { id: 'trong', title: 'Trống', storyIds: ['gone'] },
+      { id: 'lich-su', title: 'Lịch sử', storyIds: ['c'] },
+    ];
+    const shelves = shelveStories(themes, [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'new' }]);
+    expect(shelves.map((shelf) => [shelf.id, shelf.stories.map((story) => story.id)])).toEqual([
+      ['thien-nhien', ['b', 'a']], ['lich-su', ['c']], ['cac-bai-khac', ['new']],
+    ]);
   });
 
   it('still shows a category nobody has assigned to a shelf', () => {

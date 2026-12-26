@@ -27,7 +27,7 @@ test('resumes the most recently read chapter even when the first chapter is unre
 test('keeps one active navigation label and all chapters reachable at tablet width', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto('/anthologies');
-  await expect(page.locator('.anthology-card')).toHaveCount(15);
+  await expect(page.locator('.anthology-card')).toHaveCount(16);
   await page.evaluate(() => document.fonts.ready);
   const navigation = page.getByRole('navigation', { name: 'Điều hướng chính' });
   const labels = navigation.locator('a span');
