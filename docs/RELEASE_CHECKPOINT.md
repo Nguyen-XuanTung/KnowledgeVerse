@@ -2,14 +2,16 @@
 
 Trạng thái của kho nội dung ngày 26/12/2026, sau đợt Content Renaissance, đợt Việt Nam kỳ thú, đợt Final Expedition và đợt One Last Chapter. Đọc tệp này trước khi làm tiếp, khỏi phải quét lại cả repo. Thông tin bản đang chạy trên production nằm ở mục cuối.
 
-## Đợt One Last Chapter (26/12/2026)
+## Đợt One Last Chapter (đã phát hành 26/12/2026)
 
-Nhánh `feature/knowledgeverse-one-last-chapter`, tách từ origin/main e9b72b7.
+Nhánh `feature/knowledgeverse-one-last-chapter`, tách từ origin/main e9b72b7, merge vào main qua PR #7 thành 28f06e7. Sửa nhãn bản đồ qua PR #8 thành 58330af.
 
 - Bài mới, cả hai dạng câu chuyện có video đã kiểm: st-165 "Mảnh đất đã chọn xong cho nhà Quốc hội" (khai quật 18 Hoàng Diệu và quyết định giữ di tích) và st-166 "Người kiến trúc sư ngủ trong tháp Chăm" (Kazimierz Kwiatkowski ở Mỹ Sơn). Cả hai nằm ở nhóm `lich-su-khao-co`. Chuyên mục Việt Nam kỳ thú có 21 bài, toàn kho 163 bài.
 - 22 ảnh Commons mới (13 CC BY-SA, 5 CC0, 4 phạm vi công cộng, không có ảnh AI). Một video mới của Thông tấn xã Việt Nam (`_UZeKOPzzF0`); st-165 dùng lại hai video đã có trong `v12-videos.json`.
 - Tìm kiếm: chỉ mục bài có thêm trường `exact` (tiêu đề, dek, chủ đề, thẻ, giữ dấu). Cụm tên khớp nguyên dấu được cộng điểm cao nhất; truy vấn không dấu vẫn khớp nhưng điểm thấp hơn; truy vấn có dấu không còn ăn theo chữ khác dấu. "Phong Nha" không còn đưa bài kim tự tháp ("phòng nhà vua") lên đầu. Kiểm hồi quy ở `tests/unit/search-exact-names.test.ts`.
 - Bản đồ: map-31 "Việt Nam kỳ thú trên bản đồ" trong `content/maps/thematic-maps.json`, mỗi ghim có `storySlug` mở thẳng bài. Chuyên mục có thể khai báo `mapId` để trang chuyên mục hiện liên kết "Xem trên bản đồ". `validate-v2.ts` bắt `storySlug` và `mapId` phải trỏ tới bài và bản đồ có thật. Ghim sao la chỉ đánh dấu cả vùng rừng; không có ghim cho các hồ rùa.
+- Kệ chuyên mục trên trang Hôm nay: chiều cao gáy sách tỉ lệ với số bài. Khi Việt Nam kỳ thú lên 21 bài, các gáy 7 tới 11 bài quá thấp, tên và số bài tràn khỏi gáy (axe báo thiếu tương phản). Giờ mỗi gáy có chiều cao nền đủ cho tên dài nhất rồi mới cộng theo số bài, nên gáy cao hơn vẫn là chuyên mục nhiều bài hơn (`tests/e2e/category-shelf.spec.ts`).
+- Bản đồ có hơn 12 ghim chỉ ghi tên ghim đang chọn; hàng nút dưới bản đồ vẫn gọi tên mọi nơi (`tests/e2e/map-labels.spec.ts`). map-31 mở ở mức phóng 6,2, tâm [108.5, 15.5].
 - Bài học: `scripts/register-videos.ts` kiểm lại mọi hạt giống trong tệp. Khi YouTube không trả trang xem, nó ghi đè thời lượng thành null và phụ đề thành "unverified" lên các bản ghi đang đúng. Chỉ thêm bản ghi mới, rồi so `git diff` của tệp đăng ký trước khi commit.
 ## Đợt Final Expedition (đã phát hành 26/12/2026)
 
@@ -88,6 +90,7 @@ Quy tắc viết nằm ở mục 7 của [EDITORIAL_GUIDELINES_VI.md](EDITORIAL_
 
 - `scripts/fetch-commons-media.ts` đổi PNG sang JPEG trên nền trắng. Trước ngày 25/12/2026 công cụ tô nền đen, làm mất chữ đen trên biểu đồ PNG nền trong suốt; ảnh lõi băng Greenland của st-142 đã được tải lại. Các ảnh đã đổi từ PNG khác đều đã được xem lại và vẫn đọc được.
 - YouTube đôi khi trả mã 302 cho trang xem video, làm `register-videos.ts` không lấy được thời lượng. Chờ rồi chạy lại.
+- Đếm dòng D1 trước và sau phát hành: D1 từ chối câu SELECT nối bảy vế bằng UNION ALL ("too many terms in compound SELECT"). Dùng một câu SELECT với bảy truy vấn con, mỗi bảng một cột.
 - API Commons hay trả 429 khi tìm kiếm nhiều. Tra theo tên tệp chính xác hoặc theo thể loại.
 - Kiểm tra liên kết nguồn bằng script: Nature và Springer trả 503; Science, PNAS, Wiley, OUP, APS, Taylor & Francis trả 403 hoặc hết giờ chờ. Đó là chặn máy, không phải liên kết hỏng. Kiểm DOI qua `https://api.crossref.org/works/<DOI>`. Tên miền nso.gov.vn có máy chủ tên miền chập chờn, nên một số mạng không phân giải được; trang vẫn trả 200. NASA NTRS và Mark Twain Project đôi khi quá tải.
 - Kiểm tra cuối ngày 25/12/2026: mọi hình trong 142 bài đều có hồ sơ và tệp trên đĩa; giấy phép ghi trong chú thích khớp registry; 156 video đều đã đăng ký; không trùng ID, slug hay tiêu đề; 1.014 liên kết nguồn, chỉ một liên kết hỏng thật (bài báo Cantor 1891 trong st-122, đã đổi sang bản của GDZ Göttingen).
@@ -99,8 +102,8 @@ Kết quả kiểm thử, CI và các bài chập chờn đã biết ghi trong h
 ## Bản đang chạy trên production
 
 - Địa chỉ: https://knowledgeverse.hanpath.workers.dev/
-- Dựng từ commit 51c16c2 trên main, tạo khi merge PR #5. Cây thư mục của commit này trùng commit đã kiểm 9dd808a. CI đạt trên PR #5 (lượt 51883066479) và trên chính 51c16c2 (lượt 51884103199). Các commit chỉ sửa tài liệu sau đó không làm đổi bản đang chạy.
-- Worker version ad86254a-bd33-4c7f-bdea-a84397c51e38 (tag kv3-51c16c2), deployment ff3b0cf0-b25b-49b4-b123-1993c3f08f90, nhận 100% lưu lượng từ 02:34 UTC ngày 26/12/2026. Nội dung fcd6d5e87fe4, 161 bài, 17 chuyên mục, 16 tuyển tập.
-- Worker, binding, migration và schema không đổi so với bản trước. D1 knowledgeverse-db (07bdb632) có số dòng từng bảng như nhau trước và sau phát hành. Mốc Time Travel trước phát hành lưu ngoài Git, ở chỗ chủ dự án giữ các mốc của những lần phát hành trước.
-- Rollback khi có lỗi nghiêm trọng: `npx wrangler versions deploy c1ac179b-fed4-4c53-91d9-380c6b275d10@100% --name knowledgeverse` (bản Việt Nam kỳ thú, commit f47ad33, cùng schema 0002), rồi kiểm `/api/v1/health` và `/version.json`. Không khôi phục D1 vì phát hành này không ghi gì vào D1. Bản cũ có 152 bài và 15 tuyển tập, nên 9 bài mới và tuyển tập ant-16 sẽ hiện "Không tìm thấy", còn trang Việt Nam kỳ thú trở về danh sách không chia nhóm. Không có thay đổi lược đồ, nên dấu trang và ghi chú trên máy người đọc vẫn ở nguyên chỗ.
-- Bản trước đó: c1ac179b (commit f47ad33, deployment f3e89422, từ 15:29 UTC ngày 25/12/2026); bản trước nữa 89eeb5be (commit 7513917, deployment cb855572, từ 10:46 UTC ngày 25/12/2026).
+- Dựng từ commit 58330af trên main, tạo khi merge PR #8. Cây thư mục của commit này trùng commit đã kiểm 11dd001. CI đạt trên PR #7 (lượt 51900866147, commit 7e32154) và PR #8 (lượt 51903150701). Các commit chỉ sửa tài liệu sau đó không làm đổi bản đang chạy.
+- Worker version 83a8fd4f-58ed-41d9-8dca-c0107c693faf (tag kv3-58330af), deployment e09c604d-95c0-461a-8e14-2f7190d4e257, nhận 100% lưu lượng từ 05:40 UTC ngày 26/12/2026. Nội dung 735529a64f0f, 163 bài, 17 chuyên mục, 16 tuyển tập.
+- Worker, binding, migration và schema không đổi so với bản trước. D1 knowledgeverse-db (07bdb632) có số dòng từng bảng như nhau trước và sau cả hai lần phát hành trong ngày. Mốc Time Travel trước mỗi lần phát hành lưu ngoài Git, ở chỗ chủ dự án giữ các mốc của những lần phát hành trước.
+- Rollback chỉ phần nhãn bản đồ: `npx wrangler versions deploy 290b0c4c-85a6-4fa2-9a97-a44559f169e2@100% --name knowledgeverse` (commit 28f06e7, có đủ bài mới). Rollback cả đợt: `npx wrangler versions deploy ad86254a-bd33-4c7f-bdea-a84397c51e38@100% --name knowledgeverse` (Final Expedition, commit 51c16c2, 161 bài); khi đó st-165, st-166 và map-31 sẽ hiện "Không tìm thấy". Sau rollback kiểm `/api/v1/health` và `/version.json`. Không khôi phục D1 vì phát hành này không ghi gì vào D1. Không có thay đổi lược đồ, nên dấu trang và ghi chú trên máy người đọc vẫn ở nguyên chỗ.
+- Bản trước đó: 290b0c4c (commit 28f06e7, deployment 016ee0bb-395e-42b9-833c-71f64036b690, từ 05:22 UTC ngày 26/12/2026); trước nữa ad86254a (commit 51c16c2, deployment ff3b0cf0, từ 02:34 UTC ngày 26/12/2026).
